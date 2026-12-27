@@ -310,5 +310,197 @@ window.VERIFICHE = {
   "M2.39": [
     "What error results from predicting 35 °C when the thermometer reads 36 °C?",
     "The course uses prediction minus observation. The error is −1 °C."
+  ],
+  "M3.01": [
+    "If births and deaths were unknown, could the annual change identify migration?",
+    "No. A loss of 20,485 before the adjustment is consistent with zero natural change and net emigration of 20,485. The vital records instead give natural change of −283,165 and net immigration of 262,680."
+  ],
+  "M3.02": [
+    "Does a time-dependent coefficient make N′ + sin(t)N = 3 nonlinear?",
+    "No. The coefficient is prescribed independently of N. The highest derivative has coefficient one, so all real times are regular."
+  ],
+  "M3.03": [
+    "Two solutions have the same input g. Which combinations still have input g when g is nonzero?",
+    "Linearity gives (a + b)g. The combination au + bv solves the same problem whenever a + b = 1."
+  ],
+  "M3.04": [
+    "Find the integrating factor for y′ + 2ty = t with initial time 1.",
+    "Integrate 2s from 1 to t and exponentiate. The factor is exp(t² − 1). The solution is 1/2 + (y(1) − 1/2) exp(1 − t²)."
+  ],
+  "M3.05": [
+    "How long does it take to close three quarters of the gap from equilibrium?",
+    "The remaining fraction is exp(−0.2t). Set it equal to 1/4 to obtain 5 ln 4, about 6.93 years."
+  ],
+  "M3.06": [
+    "What proportion of birds alive in year five survives to year ten?",
+    "Cumulative hazard increases from 1 to 3. Conditional survival is exp(−2), about 13.5 percent."
+  ],
+  "M3.07": [
+    "Why is the annual multiplier independent of the starting month?",
+    "The cosine integrates to zero over every full year. The constant term gives exp(−0.24), about 0.787."
+  ],
+  "M3.08": [
+    "Can a solution starting below 2 cross the constant solution?",
+    "The difference is C exp(−x³). The exponential is positive at every finite x, so its sign never changes."
+  ],
+  "M3.09": [
+    "Find the maximum for y = (ln x + 1)/x on x > 0.",
+    "The derivative is −ln(x)/x². It changes from positive to negative at x = 1, where the maximum is 1."
+  ],
+  "M3.10": [
+    "Which solution of xy′ + y = 2x extends smoothly through zero?",
+    "On each side y = x + C/x. Finite limits require both constants to vanish, giving y = x on the whole line."
+  ],
+  "M3.11": [
+    "How would doubling the warming rate affect the time of minimum temperature?",
+    "For b = 2 the time is ln(19)/0.6, about 4.91 minutes. The faster warming brings the crossing forward."
+  ],
+  "M3.12": [
+    "For positive P, how does z = 1/P simplify logistic growth?",
+    "Differentiation gives z′ = −r/P + r/K, so z′ + rz = r/K. The zero population is a separate equilibrium."
+  ],
+  "M3.13": [
+    "How many fish remain at the fixed quota's depletion time under proportional fishing?",
+    "At t = 10 ln 5 the other model gives 800 exp(−0.025t) = 800 divided by the fourth root of 5, about 535."
+  ],
+  "M3.14": [
+    "Why can a single release leave fewer fish at the end but more fish on average?",
+    "Both plans introduce 200 fish. Loss equals the rate constant times the area under the stock curve. The single release loses 100 fish, so its area exceeds that of the gradual plan, which loses about 56."
+  ],
+  "M3.15": [
+    "At equal counts, which way does the net flow run?",
+    "At 500 per reserve, 30 move east and 20 move west per year. The west loses 10 per year. Balanced flows occur at 400 west and 600 east."
+  ],
+  "M3.16": [
+    "Can 12.5 be repaid with one unit per year at a continuous rate of 8 percent?",
+    "The initial interest charge is exactly 1 per year. The balance stays at 12.5, so this payment never clears the principal."
+  ],
+  "M3.17": [
+    "Why is the rate jump independent of the current price?",
+    "Subtract the two one-sided derivatives at the common price. Only the target difference remains, multiplied by the adjustment speed. Here it gives 0.35 × 20 = 7 units per month."
+  ],
+  "M3.18": [
+    "What happens when the exponential trial is substituted in y″ − 4y = 0?",
+    "The common exponential cancels and leaves r² − 4 = 0. The independent modes are exp(2t) and exp(−2t)."
+  ],
+  "M3.19": [
+    "What is the Wronskian of exp(−t) and exp(−3t) at zero?",
+    "The two state columns are (1, −1) and (1, −3). Their determinant is −2, so every pair of initial values determines unique coefficients."
+  ],
+  "M3.20": [
+    "What fraction of the surviving cohort are adults at their peak?",
+    "The peak condition is 0.4J = 0.2A, hence A = 2J. Adults form two thirds of the surviving cohort."
+  ],
+  "M3.21": [
+    "How does doubling the initial seed count change the peak time?",
+    "It doubles the seedling curve to 600t exp(−0.4t). The derivative still changes sign at 2.5 months, so peak height doubles at the same time."
+  ],
+  "M3.22": [
+    "For a double root r, find a solution starting at zero with slope one.",
+    "The function t exp(rt) has the required data. Applying D − r once gives exp(rt) and applying it again gives zero."
+  ],
+  "M3.23": [
+    "Where does the orbit of y″ + 4y = 0 starting at (1,0) first cross the velocity axis?",
+    "The solution is cos(2t). At t = π/4 its position is zero and its velocity is −2, so the first crossing is (0, −2)."
+  ],
+  "M3.24": [
+    "At y(0) = 2, which velocity suppresses the growing mode of y″ + y′ − 6y = 0?",
+    "The stable line is v = −3y. Set v(0) = −6 and obtain y = 2 exp(−3t)."
+  ],
+  "M3.25": [
+    "Does the motion with roots 3 ± 2i repeat after π time units?",
+    "The sine and cosine repeat, but the exponential multiplies the position and velocity by exp(3π). Only the zero solution returns to its initial state."
+  ],
+  "M3.26": [
+    "For y = (1 + Bt)exp(−t), which B makes the solution start from rest?",
+    "Differentiation gives y′(0) = B − 1. Set B = 1. The resulting solution decreases for all positive times."
+  ],
+  "M3.27": [
+    "Are two roots with zero real part enough to guarantee bounded motion?",
+    "No. A double zero root gives y = A + Bt, which grows without bound for nonzero B. Distinct purely imaginary roots give bounded oscillations."
+  ],
+  "M3.28": [
+    "At unit frequency, which damping ratio gives a repeated root?",
+    "The discriminant is 4(ζ² − 1). For positive damping the repeated root occurs at ζ = 1 and equals −1."
+  ],
+  "M3.29": [
+    "Why does the amplitude factor exceed 1 for the inventory path?",
+    "The cosine coefficient is 1 and the sine coefficient is 1/√15. The length of this coefficient pair is 4/√15, about 1.033."
+  ],
+  "M3.30": [
+    "How long after the first shortage does the next positive maximum occur?",
+    "Adjacent extrema are separated by π/ωd. With ωd = √15/4 this is 4π/√15, about 3.24 time units."
+  ],
+  "M3.31": [
+    "What does a ratio of 0.197 between consecutive positive peaks imply?",
+    "The logarithmic decrement is ln(1/0.197) ≈ 1.625. Dividing by √(4π² + 1.625²) gives a damping ratio near 0.25."
+  ],
+  "M3.32": [
+    "Why can one particular solution be replaced by another?",
+    "The difference solves the homogeneous equation. Its two constants can be absorbed into the homogeneous correction."
+  ],
+  "M3.33": [
+    "What trial fits y″ − 2y′ + y = exp(t)?",
+    "The polynomial (r − 1)² has a double root at 1. Try At² exp(t). Applying the operator gives 2A exp(t), so A = 1/2."
+  ],
+  "M3.34": [
+    "Why does the particular solution include a constant when the input is t²?",
+    "Differentiation of the quadratic and linear terms produces constants. Matching the constant coefficient requires 2A + B − 2C = 0, giving C = −3/4."
+  ],
+  "M3.35": [
+    "At rest at the origin, how does the vector field depend on the clock?",
+    "For the input t², the state derivative at (0,0) is (0,t²). It vanishes at time zero and equals (0,4) at time two."
+  ],
+  "M3.36": [
+    "Why does the oscillator grow despite purely imaginary roots?",
+    "The input exp(3t) generates exp(3t)/13. Every homogeneous correction remains bounded, so the growing term is forced."
+  ],
+  "M3.37": [
+    "Find the amplitude of the periodic part of y″ + y′ − 2y = sin t.",
+    "The cosine and sine coefficients are −1/10 and −3/10. Their Euclidean length is √10/10."
+  ],
+  "M3.38": [
+    "For zero starting position, what velocity gives a bounded response?",
+    "Cancel the growing mode. A decaying coefficient of 0.1 cancels the initial position of the periodic part. The initial slope is −0.3 − 0.2 = −0.5."
+  ],
+  "M3.39": [
+    "What distinguishes the rest responses to cos t and cos 2t for natural frequency 2?",
+    "The first is bounded by 2/3. The second is t sin(2t)/4 and attains successively larger magnitudes because the input matches the natural frequency."
+  ],
+  "M3.40": [
+    "For angular frequencies 1.8 and 2, when does the slow modulation first vanish after zero?",
+    "The half-difference is 0.1. The first positive zero of sin(0.1t) is at 10π."
+  ],
+  "M3.41": [
+    "Why does the largest flock occur after the arrival rate has peaked?",
+    "At peak arrivals the flock is still gaining birds. The maximum comes when arrivals fall to equal departures, about 1.54 months later in the settled cycle."
+  ],
+  "M3.42": [
+    "Why is the forcing amplitude 6k when the outdoor swing is six degrees?",
+    "Expanding T′ = k(Q − T) gives T′ + kT = kQ. Multiplication by k changes the amplitude of the rate input to 6k."
+  ],
+  "M3.43": [
+    "How do you check the sign of the fixed point for r = 0.03, φ = 0.05 and s₀ = 0.02?",
+    "The derivative is −0.02B − 0.02. Substituting B = −1 gives zero. At B = 1 the derivative is −0.04."
+  ],
+  "M3.44": [
+    "At a target of 60 percent of GDP and an interest-growth gap of 2 percentage points, what surplus balances the ratio?",
+    "The required annual surplus is 0.02 × 0.60 = 0.012 of GDP, or 1.2 percent. A feedback coefficient above 0.02 makes deviations decay."
+  ],
+  "M3.45": [
+    "Why does the old rule fail to maintain the target when the gap rises to 0.04?",
+    "At B = 0.60 the required surplus doubles to 0.024. The rule still provides only 0.012. Its unchanged slope stabilises the new ratio at 1."
+  ],
+  "M3.46": [
+    "At a herd size of 800 and a capacity of 1,000, what fraction of the linear growth term is discarded?",
+    "In hundreds the displacement is −2. The quadratic term has magnitude 0.4 against a linear magnitude of 2. Their ratio is 20 percent."
+  ],
+  "M3.47": [
+    "Why exclude 1811, 1821 and 1831 from the error comparison?",
+    "Both fits reproduce these three counts exactly by construction. The remaining 18 test interpolation. Their mean absolute errors are 1,046.47 people for the linear fit and 965.33 for the logistic fit."
+  ],
+  "M3.48": [
+    "Which new observations would test a proposed migration mechanism?",
+    "Measure births, deaths and net migration over the same period. Those observations distinguish flows that a single net change cannot separate. A later census would also test extrapolation."
   ]
 };

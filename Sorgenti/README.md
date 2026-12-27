@@ -1,8 +1,8 @@
 # Beamer sources
 
-[Course](../README.md) · [Complex numbers](Modulo_01_en.tex) · [Ordinary differential equations](Modulo_02_en.tex) · [Shared figures](comune/grafici.tex)
+[Course](../README.md) · [Complex numbers](Modulo_01_en.tex) · [Ordinary differential equations](Modulo_02_en.tex) · [Linear differential equations](Modulo_03_en.tex) · [Module 03 figures](comune/lineari.tex) · [Shared figures](comune/grafici.tex)
 
-The two English documents contain the slide text, mathematical derivations and the matching teaching notes. Compile in the current directory with XeLaTeX. For example, run `latexmk Modulo_02_en.tex`. In Overleaf, upload the contents of this directory, choose the module as the main document and set the compiler to XeLaTeX. Keep the `comune` directory intact.
+The three English documents contain the slide text, mathematical derivations and the matching teaching notes. Compile in the current directory with XeLaTeX. For example, run `latexmk Modulo_02_en.tex`. In Overleaf, upload the contents of this directory, choose the module as the main document and set the compiler to XeLaTeX. Keep the `comune` directory intact.
 
 ## Rebuild the teaching notes and slides
 
@@ -12,11 +12,13 @@ Run the following commands at the repository root.
 bash build.sh
 python3 Laboratorio/complex_numbers.py
 python3 Laboratorio/ode.py
+python3 Laboratorio/linear.py
 python3 Slide/Modulo_01/verify.py
 python3 Slide/Modulo_02/verify.py
+python3 Slide/Modulo_03/verify.py
 ```
 
-Use `bash build.sh 02` for the second module alone or `bash build.sh 01` for the first. Without an argument the script builds both. It runs XeLaTeX three times for each lecture and once for its teaching notes. The temporary build directory is removed after the files are copied to the corresponding module folder under `Slide/`. It requires a TeX distribution with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox, ragged2e, booktabs, tabularx and colortbl. To work in a LaTeX editor, select XeLaTeX and compile the module from `Sorgenti/`. The optional PDF checks use PyMuPDF.
+Use `bash build.sh 03` to build Module 03 alone. The same command accepts 01 or 02. Without an argument it builds all three modules. It runs XeLaTeX three times for each lecture and once for its teaching notes. The temporary build directory is removed after the files are copied to the corresponding module folder under `Slide/`. It requires a TeX distribution with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox, ragged2e, booktabs, tabularx and colortbl. To work in a LaTeX editor, select XeLaTeX and compile the module from `Sorgenti/`. The optional PDF checks use PyMuPDF.
 
 Chakra Petch, IBM Plex Sans and IBM Plex Mono are bundled with their licenses. The Laplacian course mark is defined in [comune/marchio.tex](comune/marchio.tex). The slides use the corresponding vector PDF. To rebuild the mark separately, run `xelatex marchio.tex` in `comune/` with the standalone class installed.
 
@@ -25,3 +27,7 @@ Chakra Petch, IBM Plex Sans and IBM Plex Mono are bundled with their licenses. T
 The numerical paths are already embedded in the TikZ source. To resample the escape bands, Newton basins and fern, run `python3 strumenti/contours.py` from the project root with NumPy and contourpy available, then rebuild the PDFs. The script updates only the marked data sections in the drawing archive. Each sampled contour uses the PGF vector path protocol for the XeLaTeX PDF backend.
 
 Escape diagrams use up to 80 steps. A sample that has not escaped is unresolved at that budget. Newton diagrams classify the last iterate by distance to a known root, with a tolerance of 0.000001 and a limit of 36 updates. The fern uses a fixed random seed of 42. The box counts on page 80 are illustrative. No field data are presented.
+
+### Module 03
+
+The [editable lecture](Modulo_03_en.tex) includes the 108 teaching notes. Compile directly with the supplied [TikZ drawings](comune/lineari.tex). To change the graphs, edit `strumenti/lineari.py` in the repository or source archive and run it with Python 3. It replaces the figure file and `Laboratorio/essex_fits.csv`. The two earlier lectures retain their original drawing file.

@@ -45,7 +45,7 @@ def main():
     assert ids == set(questions)
     assert all(len(q) == 2 and all(q) for q in questions.values())
     for r in course['readings']:
-        assert 1 <= r['page'] <= len(course['modules'][1]['titles'])
+        assert 1 <= r['page'] <= len(next(m for m in course['modules'] if m['id']==r.get('module',2))['titles'])
         assert r['url'].startswith('https://')
     for md in ROOT.rglob('*.md'):
         for url in re.findall(r'\]\(([^)]+)\)', md.read_text(encoding='utf-8')):

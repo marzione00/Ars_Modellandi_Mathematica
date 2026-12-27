@@ -1,0 +1,2350 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile three times with XeLaTeX. The first pass sets the references.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2} % English labels in the shared drawings
+\input{comune/lineari.tex}
+
+% Ars Modellandi Mathematica. Layout adapted from Ars Computandi Quantica.
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% The fonts are distributed with the project.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\hfill{\ttfamily AMM\quad/\quad MODULE 03\quad/\quad\DueCifre{\insertframenumber}}\par\smallskip
+    \hrule\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+% The wordmark returns to the cover offline. No public course URL is assumed.
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{03}
+\providecommand{\ParteCorrente}{}
+
+\providecommand{\AutoriBrevi}{M. De Corato}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Typographic coordinate system. Origin at the upper left corner.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[anchor]{x}{y}{size}{color}{text}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% The AMM Laplacian is drawn in comune/marchio.tex.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\hyperlink{page1}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{835}{677}{18}{azzurro}{\hyperlink{contents}{Contents}\qquad\hyperlink{\IndiceParte}{\NomeParte}\qquad\hyperlink{page106}{Sources}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily M\NumeroModulo\quad p. \DueCifre{#1}}}
+\colorlet{pianoFisico}{azzurro}
+\definecolor{pianoTeorico}{HTML}{6CDEC4}
+\colorlet{pianoCodice}{ambra}
+\definecolor{corsoRosso}{HTML}{FF8682}
+\definecolor{corsoRossoScuro}{HTML}{FFA493}
+\definecolor{corsoGrigio}{HTML}{83919B}
+\colorlet{corsoGrigioChiaro}{testata}
+\colorlet{corsoTesto}{testo}
+\definecolor{corsoRosa}{HTML}{362024}
+\colorlet{corsoRosaTitolo}{corsoRosa}
+\colorlet{corsoAzzurroChiaro}{fondoA}
+\definecolor{corsoVerdeChiaro}{HTML}{11302D}
+\colorlet{corsoOcraChiaro}{fondoB}
+\colorlet{SemSecondario}{secondario}
+\colorlet{SemAccento}{azzurro}
+\colorlet{SemCarta}{sfondo}
+\colorlet{SemTesto}{testo}
+\colorlet{SemFiletto}{bordo}
+\colorlet{SemOro}{ambra}
+\colorlet{SemFondo}{testata}
+\newcommand{\DisegnoStatico}[1]{%
+ \colorlet{black}{chiaro}\colorlet{white}{sfondo}\colorlet{gray}{grigio}%
+ \color{testo}\fontsize{10.7}{13.1}\selectfont
+ #1}
+% Grid in page units. The blocks are measured before typesetting.
+\newsavebox{\CorpoACQ}
+\newsavebox{\SchemaACQ}
+\newsavebox{\NotaACQ}
+\newlength{\AltezzaACQ}
+\newlength{\AltoACQ}
+\newcommand{\StileCorpo}{%
+ \fontsize{10.6}{13.1}\selectfont\raggedright
+ \setlength{\abovedisplayskip}{2.8pt}\setlength{\belowdisplayskip}{2.8pt}%
+ \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}%
+ \setlength{\arraycolsep}{3pt}\setlength{\parskip}{2.4pt}\emergencystretch=1.2em}
+\newcommand{\Testata}[2]{%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}
+ \end{PaginaACQ}}
+\newcommand{\MargineInferiore}[1]{%
+ \ifstrempty{#1}{\setlength{\AltezzaACQ}{624\ACQu}}{%
+  \sbox{\NotaACQ}{\begin{minipage}{1148\ACQu}\fontsize{8.55}{10.3}\selectfont\raggedright\color{secondario}#1\end{minipage}}%
+  \setlength{\AltezzaACQ}{\dimexpr 601\ACQu-\ht\NotaACQ-\dp\NotaACQ\relax}%
+  \begin{PaginaACQ}
+  \node[anchor=south west] at (76,614) {\usebox{\NotaACQ}};
+  \draw[ambra,line width=4\ACQu] (53,615) -- ++(0pt,\dimexpr\ht\NotaACQ+\dp\NotaACQ\relax);
+  \end{PaginaACQ}}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\tikzset{gaxis/.style={corsoTesto!40!sfondo,->},
+  ginitial/.style={pianoFisico,line width=1.1pt,->},
+  gfinal/.style={corsoRosso,line width=1.1pt,->},
+  gaux/.style={corsoTesto!35!sfondo,dashed}}
+\newcommand{\norma}[1]{\left\|#1\right\|}
+\tikzset{rcaxis/.style={->,>=Latex,draw=gray!70!sfondo,line width=.65pt},rcvec/.style={->,>=Latex,line width=1.4pt},rclabel/.style={font=\small,align=center},rcsmall/.style={font=\footnotesize,align=center},rcbox/.style={draw=pianoFisico,fill=pianoFisico!5!sfondo,rounded corners=2pt,align=center,inner sep=5pt,font=\small},rcgate/.style={draw=pianoFisico,fill=white,minimum width=.72cm,minimum height=.62cm,font=\small},rcnote/.style={font=\small,align=center,text width=5.8cm}}
+
+% The limits of the boxes are computed from the size of the contents.
+\newcommand{\Esempio}[3]{%
+ \MargineInferiore{#3}%
+ \sbox{\CorpoACQ}{\begin{minipage}{660\ACQu}\StileCorpo #1\end{minipage}}%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#2}}%
+ \setlength{\AltoACQ}{\dimexpr\AltezzaACQ-168\ACQu\relax}%
+ \begin{PaginaACQ}
+ \node[anchor=west] at (51,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{max totalheight=\AltoACQ}{\usebox{\CorpoACQ}}};
+ \node[anchor=center] at (984,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{width=482\ACQu,max totalheight=\AltoACQ}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\Equazione}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{%
+ \adjustbox{max width=\linewidth}{\(\displaystyle #1\)}}\par\smallskip}
+\newcommand{\Apertura}[5]{%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#5}}%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{51}{196}{26}{azzurro}{\ttfamily #2}
+ \node[anchor=west,text=chiaro,font={\TitoliACQ\Corpo{53}}] at (51,317)
+  {\adjustbox{max width=626\ACQu,max totalheight=159\ACQu}{\shortstack[l]{#3}}};
+ \node[anchor=north west,text=testo,font={\sffamily\Corpo{26}},text width=609\ACQu,align=left,execute at begin node={\raggedright\hyphenpenalty=10000}] at (52,439)
+  {#4};
+ \node at (968,357) {\adjustbox{width=504\ACQu,max totalheight=454\ACQu}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\VoceIndice}[6]{%
+ \Scrivi{#1}{#2}{22}{azzurro}{\ttfamily\hyperlink{#3}{#4}}
+ \Scrivi{#1+55}{#2}{23.6}{chiaro}{\hyperlink{#3}{\adjustbox{max width=454\ACQu}{#5}}}
+ \Scrivi[east]{#1+560}{#2}{20.5}{secondario}{\ttfamily\hyperlink{#3}{#6}}
+ \Linea[griglia]{#1}{#2+34}{#1+560}{#2+34}{1.2}}
+\newcommand{\ParteIndice}[6]{%
+ \Scrivi{52}{#1}{28}{azzurro}{\ttfamily\hyperlink{parte#2}{#3}}
+ \Scrivi{145}{#1}{34}{chiaro}{\hyperlink{parte#2}{\RubricheACQ #4}}
+ \Scrivi{145}{#1+46}{24}{secondario}{#5}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{indiceparte#2}{Index\quad#6}}
+ \Linea[griglia]{52}{#1+84}{1228}{#1+84}{1.5}}
+
+
+\title{Linear differential equations}
+\subtitle{Population balance, characteristic roots and forcing}
+\author{Based on lectures by Marzio De Corato}
+\institute{Advanced Calculus and Stochastic Processes}
+\date{}
+\hypersetup{pdftitle={Ars Modellandi Mathematica. Module 03. Linear differential equations},
+  pdfsubject={Population dynamics, oscillations and economic models. CC BY-NC-SA 4.0},
+  pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
+  pdflang={en-US},pdfstartview=Fit}
+\renewcommand{\NumeroModulo}{03}
+\newcommand{\IndiceParte}{page3}
+\newcommand{\NomeParte}{Case 01}
+\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Equazioni_differenziali_lineari/Rev2/Presentation_updated_v9.pdf}
+\newcommand{\IstatURL}{https://www.istat.it/wp-content/uploads/2025/12/Censimento-e-dinamica-della-popolazione-Anno-2024.pdf}
+\newcommand{\EssexURL}{https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf}
+\newcommand{\CourseTwo}{https://github.com/marzione00/Ars_Modellandi_Mathematica/blob/main/Slide/Modulo_02/Modulo_02_en.pdf}
+\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO}
+\newcommand{\TeachingNote}[3]{%
+ \note{\textbf{Notes}\par\smallskip
+ \textbullet\enspace #1\par\medskip
+ \textbullet\enspace #2\par
+ \vspace{1.35\baselineskip}
+ \textbf{Sources}\par\smallskip
+ \textbullet\enspace #3}}
+\newcommand{\SourceRow}[5]{%
+ \Scrivi{52}{#1}{21}{azzurro}{\ttfamily #2}
+ \Scrivi{163}{#1}{24}{chiaro}{\adjustbox{max width=806\ACQu}{#3}}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{page#4}{#5}}
+ \Linea[griglia]{52}{#1+26}{1228}{#1+26}{1.2}}
+\newcommand{\EulerURL}{https://scholarlycommons.pacific.edu/euler-works/62/}
+\newcommand{\MITURL}{https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-ii-second-order-constant-coefficient-linear-equations/pure-resonance/}
+\newcommand{\COREURL}{https://books.core-econ.org/insights/public-debt/05-analyzing-debt-dynamics.html}
+\begin{document}
+% SLIDE [m03:001] Linear differential equations
+\pdfbookmark[0]{Linear differential equations}{module}
+\begin{frame}{Linear differential equations}
+\hypertarget{page1}{}
+\begin{PaginaACQ}
+  \Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \hyperlink{contents}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 03\quad/\quad DIFFERENTIAL EQUATIONS}
+  \Linea[griglia]{54}{105}{1226}{105}{2}
+  \Marchio{862}{181}{345}
+  \Scrivi{51}{274}{68}{chiaro}{\TitoliACQ Linear\\\TitoliACQ differential\\\TitoliACQ \textcolor{azzurro}{equations}}
+  \Scrivi{55}{459}{29}{testo}{Populations, oscillations and economic models}
+  \Scrivi{55}{513}{23.33}{secondario}{Advanced Calculus and Stochastic Processes}
+  \Linea[griglia]{54}{613}{1226}{613}{2}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
+  \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\TeachingNote{Begin with the national population balance. Ask which rates can be inferred from two annual observations. Return to this question with the Essex registers at the end of the lecture.}
+{Use the contents on page 4 and the three linked indexes on pages 103 to 105. The numerical lab uses two published datasets. The biological and economic scenarios elsewhere have illustrative parameters.}
+{\href{\SourceCourse}{M. De Corato, Linear differential equations, 19 February 2026, pp. 1–97.} Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
+\end{frame}
+
+
+% SLIDE [m03:002] Italy's population balance in 2024
+\renewcommand{\ParteCorrente}{ITALY IN 2024}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[1]{Italy's population balance in 2024}{ammthree2}
+\begin{frame}{Italy's population balance in 2024}
+\hypertarget{page2}{}
+\Testata{2}{\insertframetitle}
+\Esempio{%
+Italy recorded more arrivals than departures. Why did the population fall? Start with the difference between births and deaths.
+\Equazione{369{,}944-653{,}109=-283{,}165.}Net migration added $262{,}680$ people. The two flows together give a loss of $20{,}485$.%
+}{\Grafico{2}}{%
+Istat also reports a statistical adjustment of $-7{,}281$. The population fell by $27{,}766$, to $58{,}943{,}464$ residents.}
+\TeachingNote{Ask students to predict the sign before adding the flows. Moves within Italy cancel at national level. The register and census adjustments enter separately.}
+{Start from $58{,}971{,}230$ on 31 December 2023. Add births and arrivals, subtract deaths and departures, then include the adjustment. Keep this final correction outside the differential equation.}
+{\href{\IstatURL}{Istat, \emph{Censimento e dinamica della popolazione}, 2024, Table 6, p. 9.} Release of 18 December 2025.}
+\end{frame}
+
+
+% SLIDE [m03:003] What can two counts tell us about migration?
+\renewcommand{\ParteCorrente}{ITALY IN 2024}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{What can two counts tell us about migration?}{ammthree3}
+\begin{frame}{What can two counts tell us about migration?}
+\hypertarget{page3}{}
+\Testata{3}{\insertframetitle}
+\Esempio{%
+Let $P'=rP+m$, where $r$ is the annual rate of natural change and $m$ is net migration in people per year. Assume both are constant.
+\Equazione{P(1)=P_0e^r+m\frac{e^r-1}{r}\quad(r\ne0).}Can we infer $m$ from a decline of $20{,}485$ people in a year?%
+}{\Grafico{3}}{%
+Both $r=0$, $m=-20{,}485$ and $r=-0.005$, $m\approx274{,}320$ reproduce that decline.}
+\TeachingNote{Use $P_0=58{,}971{,}230$ and $P(1)=58{,}950{,}745$ before the adjustment. Multiply the equation by $e^{-rt}$ and integrate over one year.}
+{These are hypothetical decompositions of the change. The separate counts of births and deaths let us check them. The recorded net migration was $262{,}680$. Two endpoint counts alone cannot determine both rates.}
+{\href{\IstatURL}{Istat, \emph{Censimento e dinamica della popolazione}, 2024, Table 6, p. 9.} Release of 18 December 2025.}
+\end{frame}
+
+
+% SLIDE [m03:004] Contents of the module
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\IndiceParte}{page2}
+\renewcommand{\NomeParte}{Opening}
+\pdfbookmark[1]{Contents of the module}{ammthree4}
+\begin{frame}{Contents of the module}
+\hypertarget{page4}{}\hypertarget{contents}{}
+\Testata{4}{\insertframetitle}
+\begin{PaginaACQ}
+\ParteIndice{222}{1}{I}{First-order equations and population balance}{Integrating factors, survival, harvesting, loans and prices.}{05–36}
+\ParteIndice{372}{2}{II}{Characteristic roots and life stages}{Exponential modes, phase portraits, cohort models and inventory cycles.}{37–64}
+\ParteIndice{522}{3}{III}{Forcing and model comparison}{Periodic inputs, resonance, fiscal rules and the Essex registers.}{65–102}
+\end{PaginaACQ}
+\TeachingNote{Select a part title to open its first slide. The index on the right lists individual topics. The footer links each mathematical example to the guide to sources.}
+{The population studies are distributed across the three parts. The colony introduces equilibrium, the stage models explain the roots, and seasonal arrivals illustrate periodic forcing.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 1–97.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., Chapters 1–4.}
+\end{frame}
+
+
+% SLIDE [m03:005] What makes an equation linear?
+\renewcommand{\ParteCorrente}{LINEAR EQUATIONS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[1]{What makes an equation linear?}{ammthree5}
+\begin{frame}{What makes an equation linear?}
+\hypertarget{page5}{}\hypertarget{parte1}{}
+\Testata{5}{\insertframetitle}
+\Esempio{%
+Write the rate law for a population with local growth and immigration.
+\Equazione{N'-r(t)N=m(t).}The functions $r$ and $m$ are given. Replacing $r(t)$ by $r_0(1-N/K)$ introduces a term in $N^2$. What happens if only the immigration rate varies?%
+}{\Grafico{5}}{%
+Seasonal immigration preserves linearity. Crowding makes the growth rate depend on the unknown population.}
+\TeachingNote{Ask the class to underline the unknown and each derivative. The units of $r$ are inverse time. The units of $m$ are individuals per unit time.}
+{For a prescribed seasonal rate $r(t)$ the term $r(t)N$ is linear in $N$. With crowding the product $N(1-N/K)$ fails the scaling test. Return to this distinction on slide 97.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 4–7.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1.}
+\end{frame}
+
+
+% SLIDE [m03:006] The order and the leading coefficient
+\renewcommand{\ParteCorrente}{LINEAR EQUATIONS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The order and the leading coefficient}{ammthree6}
+\begin{frame}{The order and the leading coefficient}
+\hypertarget{page6}{}
+\Testata{6}{\insertframetitle}
+\Esempio{%
+Let $a_0,\ldots,a_n$ and $g$ be continuous functions on an interval $I$. A linear equation of order $n$ has the form
+\Equazione{L[y]=\sum_{j=0}^n a_j(t)y^{(j)}=g(t).}Where $a_n(t)\ne0$, divide through by it to isolate the highest derivative.%
+}{\Grafico{6}}{%
+In $t^2 y'+ty=1$ the leading coefficient vanishes at zero. An interval containing $t=0$ needs separate analysis.}
+\TeachingNote{Read $y^{(0)}$ as $y$. For a regular initial value problem take an interval on which the leading coefficient never vanishes and specify the first $n$ initial values through order $n-1$.}
+{At zero this particular equation would require $0=1$ for any differentiable solution. A zero of the leading coefficient does not always rule out a solution. Slide 22 gives a contrasting example.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 4–7.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1.}
+\end{frame}
+
+
+% SLIDE [m03:007] Adding solutions
+\renewcommand{\ParteCorrente}{SUPERPOSITION AND THE PRODUCT RULE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Adding solutions}{ammthree7}
+\begin{frame}{Adding solutions}
+\hypertarget{page7}{}
+\Testata{7}{\insertframetitle}
+\Esempio{%
+Suppose $L[u]=f$ and $L[v]=g$. Differentiation distributes over sums and constant multiples, so
+\Equazione{L[au+bv]=af+bg.}If $f=g=0$, every such combination solves the homogeneous equation. What if $f=g=1$?%
+}{\Grafico{7}}{%
+Two solutions with the same input differ by a homogeneous solution. Their sum has twice the input.}
+\TeachingNote{Take $L[y]=y'+y$, $u=1+e^{-t}$ and $v=1-e^{-t}$. The sum equals 2 and the difference equals $2e^{-t}$. Apply the operator to both.}
+{For a nonzero common input, $au+bv$ retains that input exactly when $a+b=1$. The particular choice $a=b=1/2$ gives the mean of the two curves.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 5–15.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:008] A factor that produces a derivative
+\renewcommand{\ParteCorrente}{SUPERPOSITION AND THE PRODUCT RULE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A factor that produces a derivative}{ammthree8}
+\begin{frame}{A factor that produces a derivative}
+\hypertarget{page8}{}
+\Testata{8}{\insertframetitle}
+\Esempio{%
+Consider $y'+p(t)y=g(t)$ with $y(t_0)=y_0$. We want to integrate one derivative. Multiply by $\mu(t)$ and expand
+\Equazione{(\mu y)'=\mu y'+\mu' y.}Which condition makes this equal to $\mu(y'+py)$ for every differentiable $y$?%
+}{\Grafico{8}}{%
+Choose $\mu'=p\mu$ and $\mu(t_0)=1$. The left side becomes $(\mu y)'$.}
+\TeachingNote{The coefficient of $y'$ agrees already. Compare the coefficients of $y$ before making any substitution for the solution.}
+{For the colony equation $N'+0.2N=60$, the factor must grow at rate $0.2$ even though deviations in the population decay. This sign is a frequent source of errors.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 5–15.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:009] The integrating factor
+\renewcommand{\ParteCorrente}{THE INTEGRATING FACTOR}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The integrating factor}{ammthree9}
+\begin{frame}{The integrating factor}
+\hypertarget{page9}{}
+\Testata{9}{\insertframetitle}
+\Esempio{%
+For continuous $p$ and $g$ on $I$, define
+\Equazione{\mu(t)=\exp\!\left(\int_{t_0}^t p(s)\,ds\right).}Integrate $(\mu y)'=\mu g$ from $t_0$ to $t$ and use $\mu(t_0)=1$.
+\Equazione{y(t)=\frac{y_0+\int_{t_0}^t\mu(s)g(s)\,ds}{\mu(t)}.}%
+}{\Grafico{9}}{%
+The exponential is positive throughout $I$. This formula gives a unique solution on the whole interval.}
+\TeachingNote{Differentiate the numerator to obtain $\mu(t)g(t)$ by the fundamental theorem of calculus. The derivative of the denominator is $p(t)\mu(t)$. The quotient rule recovers the equation.}
+{For two solutions with identical initial data the numerator of the difference vanishes. No boundedness assumption on the full interval is needed. Each integral between two interior points is finite.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 5–15.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:010] How long does an input persist?
+\renewcommand{\ParteCorrente}{THE INTEGRATING FACTOR}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{How long does an input persist?}{ammthree10}
+\begin{frame}{How long does an input persist?}
+\hypertarget{page10}{}
+\Testata{10}{\insertframetitle}
+\Esempio{%
+For a constant loss rate $k>0$, set $t_0=0$ and divide the integrating factor through the integral.
+\Equazione{y(t)=y_0e^{-kt}+\int_0^t e^{-k(t-s)}g(s)\,ds.}One unit added at time $s$ contributes $e^{-k(t-s)}$ units at time $t$.%
+}{\Grafico{10}}{%
+At $k=0.2$ per year, an arrival five years before the count contributes a fraction $e^{-1}\approx0.37$.}
+\TeachingNote{Read the horizontal axis as the time of arrival. At a fixed observation date the most recent arrivals have the greatest weight. The area under the weight alone has units of time.}
+{For an input of 60 birds per year, integration gives $60(1-e^{-0.2t})/0.2$. Add the surviving fraction of the original stock. Ask students to predict the limiting size.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 5–15.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:011] Can immigration sustain an island colony?
+\renewcommand{\ParteCorrente}{AN ISLAND COLONY}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Can immigration sustain an island colony?}{ammthree11}
+\begin{frame}{Can immigration sustain an island colony?}
+\hypertarget{page11}{}
+\Testata{11}{\insertframetitle}
+\Esempio{%
+Suppose 60 birds settle on an island each year. Deaths exceed births by $0.2N$ birds per year when the colony has $N$ birds.
+\Equazione{N'+0.2N=60,\qquad N(0)=100.}The colony initially gains 40 birds per year. At what size does immigration just cover the loss?%
+}{\Grafico{11}}{%
+At $N=300$ the two flows balance. Below 300 the colony grows. Above 300 it shrinks.}
+\TeachingNote{Use a continuous approximation for annual arrivals. The horizontal axis in the diagram is colony size. The slope of the line has units of inverse years.}
+{If the arrivals stop, natural change alone gives $N(t)=N_0e^{-0.2t}$. The equilibrium at 300 depends on immigration. Calling this value a carrying capacity would assign it the wrong mechanism.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:012] When will the colony reach 200 birds?
+\renewcommand{\ParteCorrente}{AN ISLAND COLONY}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{When will the colony reach 200 birds?}{ammthree12}
+\begin{frame}{When will the colony reach 200 birds?}
+\hypertarget{page12}{}
+\Testata{12}{\insertframetitle}
+\Esempio{%
+The integrating factor is $e^{0.2t}$. Multiply the equation and integrate from $0$ to $t$.
+\Equazione{e^{0.2t}N(t)-100=300(e^{0.2t}-1).}Hence $N(t)=300-200e^{-0.2t}$. To reach 200, the gap from equilibrium must fall by half.
+\Equazione{t=5\ln 2\approx3.47\ \mathrm{years}.}%
+}{\Grafico{12}}{%
+A colony starting at 500 reaches 400 at the same time. In both cases the initial gap has magnitude 200.}
+\TeachingNote{Ask the class to subtract the equations for two colonies with the same inflow. Their difference satisfies $D'=-0.2D$, so the common forcing cancels.}
+{For any starting size, $N(t)-300=(N_0-300)e^{-0.2t}$. Changing the initial size changes the coefficient of the exponential. The half-life of the gap stays fixed.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:013] A marked cohort with increasing mortality
+\renewcommand{\ParteCorrente}{SURVIVAL OF MARKED BIRDS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A marked cohort with increasing mortality}{ammthree13}
+\begin{frame}{A marked cohort with increasing mortality}
+\hypertarget{page13}{}
+\Testata{13}{\insertframetitle}
+\Esempio{%
+Suppose researchers mark 1,000 birds of the same age. They follow only those birds and can locate every survivor. Let the annual mortality rate at time $t$ be
+\Equazione{h(t)=0.1+0.04t,\qquad S'=-h(t)S.}Here $t$ counts years since marking. How many birds survive the first five years?%
+}{\Grafico{13}}{%
+The shaded area measures cumulative mortality hazard. Over five years it equals $0.1(5)+0.02(5)^2=1$.}
+\TeachingNote{Define the instantaneous hazard as the rate of loss per surviving bird. Its units are inverse years. The coefficient $0.04$ has units of inverse years squared.}
+{An accumulated hazard of one does not mean every bird has died. Ask for the survival fraction before revealing the next slide. No new birds join the marked cohort.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:014] Survival in successive five-year periods
+\renewcommand{\ParteCorrente}{SURVIVAL OF MARKED BIRDS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Survival in successive five-year periods}{ammthree14}
+\begin{frame}{Survival in successive five-year periods}
+\hypertarget{page14}{}
+\Testata{14}{\insertframetitle}
+\Esempio{%
+Write $H(t)=\int_0^t h(s)\,ds$. Since $(e^{H}S)'=0$,
+\Equazione{S(t)=1{,}000e^{-0.1t-0.02t^2}.}About 368 birds survive five years and 50 survive ten. Among the survivors at year five, what fraction survives five more years?
+\Equazione{\frac{S(10)}{S(5)}=e^{-2}\approx0.135.}%
+}{\Grafico{14}}{%
+Survival falls from $36.8\%$ in the first interval to $13.5\%$ in the second. The hazard increases with age.}
+\TeachingNote{The second interval starts with the birds alive at year five. Dividing by 1,000 would instead give survival over all ten years. Round the counts only after taking the ratio.}
+{Ask what changes if living birds can permanently leave the study area. A drop in local sightings can then reflect mortality or emigration. The counts alone cannot separate the two.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:015] A growing spring population of voles
+\renewcommand{\ParteCorrente}{SEASONAL GROWTH IN A MEADOW}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A growing spring population of voles}{ammthree15}
+\begin{frame}{A growing spring population of voles}
+\hypertarget{page15}{}
+\Testata{15}{\insertframetitle}
+\Esempio{%
+A meadow holds 500 voles at the start of spring. Suppose the per capita growth rate varies over a twelve-month cycle. In months, let $\omega=\pi/6$ and
+\Equazione{N'=r(t)N,\quad r(t)=-0.02+0.08\cos(\omega t).}At $t=0$ the population gains 30 voles per month. Will it exceed 500 next spring?%
+}{\Grafico{15}}{%
+The rate changes from positive to negative at $t=\arccos(1/4)/\omega\approx2.52$ months.}
+\TeachingNote{This is a hypothetical population without immigration. The graph shows the rate per vole, with units of inverse months. The two dots mark a maximum and a minimum of the population.}
+{At time zero the rate is $0.06$ per month. Its average over a cycle is $-0.02$. Ask why these two numbers lead to different conclusions about growth.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:016] Seasonal growth over a full year
+\renewcommand{\ParteCorrente}{SEASONAL GROWTH IN A MEADOW}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Seasonal growth over a full year}{ammthree16}
+\begin{frame}{Seasonal growth over a full year}
+\hypertarget{page16}{}
+\Testata{16}{\insertframetitle}
+\Esempio{%
+Integrating the rate gives the log change in abundance.
+\Equazione{\ln\frac{N(t)}{500}=-0.02t+\frac{0.08}{\omega}\sin(\omega t).}The population peaks at about 551 voles. After twelve months the sine term vanishes.
+\Equazione{N(12)=500e^{-0.24}\approx393.}%
+}{\Grafico{16}}{%
+The constant mean rate gives the same count next spring. It misses the peak within the year.}
+\TeachingNote{Compare the two curves at months 0, 6 and 12. The sine integral vanishes at all three times. Sampling only at these dates conceals the seasonal variation.}
+{Over any twelve months, $N(t+12)/N(t)=e^{-0.24}$. The annual decrease is about $21.3\%$. A net log change of $-0.24$ differs from a percentage change of $-24\%$.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:017] A constant solution in a changing field
+\renewcommand{\ParteCorrente}{A CHANGING DIRECTION FIELD}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A constant solution in a changing field}{ammthree17}
+\begin{frame}{A constant solution in a changing field}
+\hypertarget{page17}{}
+\Testata{17}{\insertframetitle}
+\Esempio{%
+Solve $y'+3x^2y=6x^2$ on the real line. The coefficient $3x^2$ vanishes at zero, but the coefficient of $y'$ is one.
+\Equazione{\mu=e^{x^3},\qquad (e^{x^3}y)'=6x^2e^{x^3}.}Which horizontal line follows the direction field for every $x$?%
+}{\Grafico{17}}{%
+At $y=2$ the slope vanishes for all $x$. Along $x=0$ every solution momentarily has zero slope.}
+\TeachingNote{Read $y'=3x^2(2-y)$ before integrating. Below 2 the field points up as $x$ increases. Above 2 it points down. At $x=0$ the segments are horizontal.}
+{The coefficient can vanish without causing a singularity because the equation is already in normal form. Compare the leading coefficient in the next example.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 17–19.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:018] The solution through a given point
+\renewcommand{\ParteCorrente}{A CHANGING DIRECTION FIELD}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The solution through a given point}{ammthree18}
+\begin{frame}{The solution through a given point}
+\hypertarget{page18}{}
+\Testata{18}{\insertframetitle}
+\Esempio{%
+The right side equals $2(e^{x^3})'$. Integrating gives
+\Equazione{e^{x^3}y=2e^{x^3}+C,\qquad y=2+Ce^{-x^3}.}Take $y(0)=1$. Does the horizontal tangent at zero give a maximum, a minimum or neither?%
+}{\Grafico{18}}{%
+Here $C=-1$ and $y'=3x^2e^{-x^3}$. The solution increases on both sides of zero.}
+\TeachingNote{The tangent does not change the sign of the derivative. Expanding near zero gives $y=1+x^3+O(x^6)$, which has a stationary inflection.}
+{For arbitrary data at $x_0$, use $C=(y_0-2)e^{x_0^3}$. Different constants cannot produce a crossing because $e^{-x^3}$ is strictly positive.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 17–19.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:019] Dividing by a variable coefficient
+\renewcommand{\ParteCorrente}{A LOGARITHMIC SOLUTION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Dividing by a variable coefficient}{ammthree19}
+\begin{frame}{Dividing by a variable coefficient}
+\hypertarget{page19}{}
+\Testata{19}{\insertframetitle}
+\Esempio{%
+Consider $x^2y'+xy=1$ with $y(1)=0$. Work on $x>0$.
+\Equazione{y'+\frac1x y=\frac{1}{x^2},\qquad \mu=x.}Multiplication by $x$ gives $(xy)'=1/x$. Where are the horizontal segments of the field?%
+}{\Grafico{19}}{%
+The zero-slope curve is $y=1/x$. It cannot be a solution because its derivative is $-1/x^2$.}
+\TeachingNote{The normalized factor is $\exp(\int_1^x ds/s)=x$. A solution crossing the zero-slope curve has a horizontal tangent at the crossing.}
+{On a negative interval one may use $|x|$ or a nonzero constant multiple. No differentiable solution can satisfy the original equation at zero.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 20–23.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:020] Where does the solution turn?
+\renewcommand{\ParteCorrente}{A LOGARITHMIC SOLUTION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Where does the solution turn?}{ammthree20}
+\begin{frame}{Where does the solution turn?}
+\hypertarget{page20}{}
+\Testata{20}{\insertframetitle}
+\Esempio{%
+Integrating from 1 to $x$ gives $xy=\ln x$. More generally,
+\Equazione{y=\frac{\ln x+C}{x},\qquad y'=\frac{1-\ln x-C}{x^2}.}For $C=0$, find the point at which the solution meets $y=1/x$.%
+}{\Grafico{20}}{%
+The solution through $(1,0)$ reaches its maximum at $(e,1/e)$ and then decreases toward zero.}
+\TeachingNote{For an arbitrary $C$ the maximum is at $x=e^{1-C}$ and equals $e^{C-1}$. The numerator of $y'$ changes sign once because $\ln x$ is strictly increasing.}
+{A quick check is to differentiate $xy$. The field and solution agree at the maximum even though the two curves have different tangents there.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 20–23.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:021] The same factor with a new input
+\renewcommand{\ParteCorrente}{A SINGULAR COEFFICIENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The same factor with a new input}{ammthree21}
+\begin{frame}{The same factor with a new input}
+\hypertarget{page21}{}
+\Testata{21}{\insertframetitle}
+\Esempio{%
+Change only the right side of the normalized equation. On $x>0$ let
+\Equazione{y'+\frac{y}{x}=2,\qquad y(1)=2.}The integrating factor remains $x$, so $(xy)'=2x$. At which points is the slope zero?%
+}{\Grafico{21}}{%
+The field is horizontal on $y=2x$. The slope of that line itself is 2.}
+\TeachingNote{Students often choose the zero-slope curve as a particular solution. Substitute $y=2x$ to get a left side of 4. In contrast $y=x$ gives 2.}
+{Integrate $(xy)'=2x$ and find $xy=x^2+C$. The initial value fixes $C=1$. Check the slope at the initial point.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 24–27.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:022] Which curve can pass through zero?
+\renewcommand{\ParteCorrente}{A SINGULAR COEFFICIENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Which curve can pass through zero?}{ammthree22}
+\begin{frame}{Which curve can pass through zero?}
+\hypertarget{page22}{}
+\Testata{22}{\insertframetitle}
+\Esempio{%
+The family is $y=x+C/x$. The curve through $(1,2)$ has $C=1$ and a minimum at $x=1$.
+\Equazione{xy'+y=2x.}Which member has a differentiable extension through zero that satisfies this last equation?%
+}{\Grafico{22}}{%
+Only $C=0$ gives a finite limit. The extension $y=x$ solves the multiplied equation on the real line.}
+\TeachingNote{The normalized equation $y'+y/x=2$ remains undefined at zero. State explicitly which equation the extension solves.}
+{For $C>0$ the minimum on the positive half-line occurs at $\sqrt C$ and has value $2\sqrt C$. For $C<0$ the derivative is positive on that entire interval.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 24–27.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:023] A probe in a warming room
+\renewcommand{\ParteCorrente}{A PROBE IN A WARMING ROOM}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A probe in a warming room}{ammthree23}
+\begin{frame}{A probe in a warming room}
+\hypertarget{page23}{}
+\Testata{23}{\insertframetitle}
+\Esempio{%
+Return to the last experiment of Module 02. The room starts at $20^\circ$C and warms at $b=1$ degree per minute. The probe reads $80^\circ$C and has $k=0.6$ per minute.
+\Equazione{T'=k(20+bt-T).}Can the reading keep falling while the room warms?%
+}{\Grafico{23}}{%
+The probe cools as long as it is warmer than the room. It reaches a minimum when their temperatures agree.}
+\TeachingNote{Use minutes for this experiment. The rate constant is the one for the moving-room example. The data are illustrative and differ from the first cooling experiment in Module 02.}
+{At equality $T'=0$ while the room continues to warm at $b$. Differentiating gives $T''=k(b-T')$, so the stationary point is a strict local minimum.}
+{\href{\CourseTwo}{M. De Corato, Module 02, slide 72.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5, pp. 45–50 and 55–57. Illustrative measurements.}
+\end{frame}
+
+
+% SLIDE [m03:024] The probe reaches its minimum
+\renewcommand{\ParteCorrente}{A PROBE IN A WARMING ROOM}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The probe reaches its minimum}{ammthree24}
+\begin{frame}{The probe reaches its minimum}
+\hypertarget{page24}{}
+\Testata{24}{\insertframetitle}
+\Esempio{%
+Subtract the room temperature. The difference $u=T-20-bt$ satisfies $u'+ku=-b$, $u(0)=60$.
+\Equazione{u(t)=(60+b/k)e^{-kt}-b/k.}Set $u=0$ to obtain
+\Equazione{t_{\min}=\frac1k\ln(1+60k/b).}%
+}{\Grafico{24}}{%
+The reading reaches its minimum of $26.02^\circ$C after 6.02 minutes. Later the probe trails the room by about $1.67^\circ$C.}
+\TeachingNote{The minimum reading equals the room temperature at the crossing. Evaluate $20+bt_{\min}$ before rounding the time.}
+{As $t$ increases the initial excess decays. The persistent difference $-b/k$ has units of temperature. A faster probe has a smaller limiting lag.}
+{\href{\CourseTwo}{M. De Corato, Module 02, slide 72.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5, pp. 45–50 and 55–57. Illustrative measurements.}
+\end{frame}
+
+
+% SLIDE [m03:025] Turning a growth law into a linear equation
+\renewcommand{\ParteCorrente}{RECIPROCAL POPULATIONS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Turning a growth law into a linear equation}{ammthree25}
+\begin{frame}{Turning a growth law into a linear equation}
+\hypertarget{page25}{}
+\Testata{25}{\insertframetitle}
+\Esempio{%
+Module 02 used the logistic law $P'=rP(1-P/K)$ with $P>0$. Put $z=1/P$ and differentiate.
+\Equazione{z'=-\frac{P'}{P^2}=-rz+\frac rK.}Which population has disappeared from the transformed problem?%
+}{\Grafico{25}}{%
+The zero population must be handled separately. Every positive solution gives a well-defined reciprocal.}
+\TeachingNote{This substitution linearises the logistic equation exactly on the positive half-line. Slide 97 uses a local approximation in the original variable instead.}
+{The transformed equilibrium is $z=1/K$. For $0<P_0<K$, the initial reciprocal lies above this value. It decreases as the population increases.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1–2.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:026] Recovering a population from its reciprocal
+\renewcommand{\ParteCorrente}{RECIPROCAL POPULATIONS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Recovering a population from its reciprocal}{ammthree26}
+\begin{frame}{Recovering a population from its reciprocal}
+\hypertarget{page26}{}
+\Testata{26}{\insertframetitle}
+\Esempio{%
+Solving the linear equation gives
+\Equazione{z(t)=\frac1K+\left(\frac1{P_0}-\frac1K\right)e^{-rt}.}Invert to recover $P$. For $K=1{,}000$, $P_0=200$ and $r=0.5$ per year, when will the population reach 500?%
+}{\Grafico{26}}{%
+At half capacity, $4e^{-0.5t}=1$. The population reaches 500 after $2\ln4\approx2.77$ years.}
+\TeachingNote{The general solution is $P=K/[1+(K/P_0-1)e^{-rt}]$. With a positive initial count and positive $K,r$ the denominator stays positive for all future times.}
+{A linear fit to the reciprocals will later give a logistic fit to the Essex observations. Errors should be compared in the original units of people.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1–2.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:027] A fixed catch in a lake
+\renewcommand{\ParteCorrente}{TWO FISHING RULES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A fixed catch in a lake}{ammthree27}
+\begin{frame}{A fixed catch in a lake}
+\hypertarget{page27}{}
+\Testata{27}{\insertframetitle}
+\Esempio{%
+A lake contains 800 fish. Assume a natural growth rate of $0.10$ per year and a continuous catch of 100 fish per year.
+\Equazione{N'=0.10N-100,\quad N(0)=800.}The catch equals natural growth at 1,000 fish. A stock below this threshold loses fish at an increasing rate.%
+}{\Grafico{27}}{%
+The solution $N(t)=1{,}000-200e^{0.1t}$ first reaches zero at $t=10\ln5\approx16.09$ years. Stop the model there.}
+\TeachingNote{Compare the slope of this rate graph with the slope in the island example. The slope is now positive, so deviations from the equilibrium grow.}
+{This linear example isolates the effect of a quota. It omits density dependence. For the logistic harvest model in the textbook, the growth rate also decreases as the stock approaches its carrying capacity.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1–2.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:028] A catch proportional to the stock
+\renewcommand{\ParteCorrente}{TWO FISHING RULES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A catch proportional to the stock}{ammthree28}
+\begin{frame}{A catch proportional to the stock}
+\hypertarget{page28}{}
+\Testata{28}{\insertframetitle}
+\Esempio{%
+Keep the same initial catch of 100 fish per year. Let the catch vary with the number of fish.
+\Equazione{c=\frac{100}{800}=0.125\ \mathrm{yr}^{-1}.}The stock now satisfies $N'=(0.10-c)N$, so
+\Equazione{N(t)=800e^{-0.025t}.}How many fish remain at the fixed quota's depletion time?%
+}{\Grafico{28}}{%
+The proportional rule leaves about 535 fish. Both rules start with the same slope of $-20$ fish per year.}
+\TeachingNote{Substitute $t=10\ln5$ to obtain $800\,5^{-1/4}$. The proportional model approaches zero only in the limit. The continuous approximation becomes less reliable for very small stocks.}
+{Ask for the critical proportional coefficient. When $c=0.10$, the stock remains constant at every initial size in this model. A smaller coefficient allows exponential growth.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1–2.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:029] When should a lake receive 200 fish?
+\renewcommand{\ParteCorrente}{RESTOCKING A LAKE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{When should a lake receive 200 fish?}{ammthree29}
+\begin{frame}{When should a lake receive 200 fish?}
+\hypertarget{page29}{}
+\Testata{29}{\insertframetitle}
+\Esempio{%
+Consider an empty lake with no reproduction. Half of each group survives one year, so $k=\ln 2$ per year. Compare a release of 200 fish today with a steady inflow of 200 per year for one year.
+\Equazione{N_1(t)=200e^{-kt},\quad N_2'+kN_2=200.}The second plan starts with $N_2(0)=0$.%
+}{\Grafico{29}}{%
+After one year, 100 fish remain from the single release. The steady inflow leaves $200(1-e^{-k})/k\approx144$.}
+\TeachingNote{Write the contribution of arrivals at time $s$ as $200e^{-k(1-s)}\,ds$. Integrating from zero to one weights late arrivals more because they face less exposure to loss.}
+{The steady inflow ends at year one. Beyond that point, each trajectory has the form $N(1)e^{-k(t-1)}$. Both plans introduce exactly 200 fish.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1–2.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:030] Which plan provides more fish over the year?
+\renewcommand{\ParteCorrente}{RESTOCKING A LAKE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Which plan provides more fish over the year?}{ammthree30}
+\begin{frame}{Which plan provides more fish over the year?}
+\hypertarget{page30}{}
+\Testata{30}{\insertframetitle}
+\Esempio{%
+A survey at year one favours the steady inflow. Now measure the total time that fish spend in the lake during that first year.
+\Equazione{F=\int_0^1N(t)\,dt.}In both plans 200 fish enter, and the total loss is $kF$. Thus $N(1)=200-kF$.%
+}{\Grafico{30}}{%
+The single release gives 144.3 fish-years and the steady inflow gives 80.4 fish-years.}
+\TeachingNote{Include the initial release in the total entering the system. For the steady plan the initial stock is zero. In both cases, dividing the number lost by $k$ gives the area under the curve.}
+{Ask students to draw a vertical line at year one, then shade the region to its left under each curve. The height at the line and the area answer different questions.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 2.1–2.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:031] A corridor between two reserves
+\renewcommand{\ParteCorrente}{TWO CONNECTED RESERVES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A corridor between two reserves}{ammthree31}
+\begin{frame}{A corridor between two reserves}
+\hypertarget{page31}{}
+\Testata{31}{\insertframetitle}
+\Esempio{%
+Two reserves share a population of 1,000 animals. Ignore births and deaths during the study. Initially 800 live in the west. Annual transfer rates give
+\Equazione{A'=-0.06A+0.04B.}Every departure from one reserve is an arrival in the other, so $A+B=1{,}000$.%
+}{\Grafico{31}}{%
+Substitute $B=1{,}000-A$ to obtain $A'+0.10A=40$. Conservation reduces the problem to one equation.}
+\TeachingNote{Ask for the initial flow in each direction. West to east gives 48 animals per year and east to west gives 8. The western population therefore starts falling at 40 animals per year.}
+{Write the equation for $B$ and add it to the equation for $A$. The transfer terms cancel exactly. This is the same cancellation as domestic migration in the national balance.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 4.1. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:032] When do the reserves have equal populations?
+\renewcommand{\ParteCorrente}{TWO CONNECTED RESERVES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{When do the reserves have equal populations?}{ammthree32}
+\begin{frame}{When do the reserves have equal populations?}
+\hypertarget{page32}{}
+\Testata{32}{\insertframetitle}
+\Esempio{%
+The western reserve approaches an equilibrium of $40/0.10=400$ animals.
+\Equazione{A(t)=400+400e^{-0.10t}.}The eastern reserve contains the other $1{,}000-A(t)$ animals. Setting $A=500$ gives
+\Equazione{e^{-0.10t}=\tfrac14,\quad t=10\ln4\approx13.86.}%
+}{\Grafico{32}}{%
+The counts match after 13.86 years. The flows balance at 400 animals in the west and 600 in the east.}
+\TeachingNote{With 500 animals on each side, 30 move east and 20 move west per year. At equilibrium both flows equal 24 per year. Ask why the counts can stay constant even as individual animals continue moving.}
+{If births and deaths enter the model, check whether their sum vanishes. Without a conserved total the substitution $B=1{,}000-A$ generally fails.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and 4.1. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:033] Can the payment cover the interest?
+\renewcommand{\ParteCorrente}{LOAN REPAYMENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Can the payment cover the interest?}{ammthree33}
+\begin{frame}{Can the payment cover the interest?}
+\hypertarget{page33}{}
+\Testata{33}{\insertframetitle}
+\Esempio{%
+Let $D$ be a loan balance. Continuous interest accrues at rate $r>0$ and payments flow at $p>0$ per year.
+\Equazione{D'=rD-p,\qquad D(t)=\frac pr+\left(D_0-\frac pr\right)e^{rt}.}For $r=0.08$ and $p=1$, compare balances of 5, 12, 12.5 and 18.%
+}{\Grafico{33}}{%
+At $D_0=12.5$ the payment covers exactly the interest. A larger opening balance grows despite the payments.}
+\TeachingNote{Measure the balance in a fixed currency unit. This is a continuous payment model with no fees or rate changes. The initial slope at 12 is $-0.04$ units per year.}
+{Use the factor $e^{-rt}$ and integrate $(e^{-rt}D)'=-pe^{-rt}$. The algebra matches the fishing example. Here reaching zero is the desired outcome.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 80–84.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:034] The last payment
+\renewcommand{\ParteCorrente}{LOAN REPAYMENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The last payment}{ammthree34}
+\begin{frame}{The last payment}
+\hypertarget{page34}{}
+\Testata{34}{\insertframetitle}
+\Esempio{%
+Assume $0<D_0<p/r$ and stop the model when $D(T)=0$.
+\Equazione{T=\frac1r\ln\!\frac{p}{p-rD_0}.}How much longer does it take to repay 12 units than to repay 5 at the same payment rate?%
+}{\Grafico{34}}{%
+The payoff times are 40.24 and 6.39 years. The time diverges as the balance approaches 12.5 from below.}
+\TeachingNote{The difference is about 33.85 years. A linear estimate based on $D_0/p$ ignores the changing interest charge.}
+{Check $dT/dD_0=1/(p-rD_0)$. Near the threshold a small increase in the opening balance adds many years. In the limit $r\to0$, $T$ tends to $D_0/p$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 80–84.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:035] A price moves toward a target
+\renewcommand{\ParteCorrente}{PRICE ADJUSTMENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A price moves toward a target}{ammthree35}
+\begin{frame}{A price moves toward a target}
+\hypertarget{page35}{}
+\Testata{35}{\insertframetitle}
+\Esempio{%
+Let $P$ denote a price and $Q$ its target. With a fixed adjustment speed $\kappa>0$,
+\Equazione{P'=\kappa(Q-P),\qquad P(0)=130.}For $Q=100$, compare $\kappa=0.15$ and $0.35$ per month. How long does each price take to reach 115?%
+}{\Grafico{35}}{%
+The excess price halves after $\ln2/\kappa$. The two times are 4.62 and 1.98 months.}
+\TeachingNote{Subtract the constant target to get $(P-Q)'=-\kappa(P-Q)$. With identical starting prices the larger speed gives the steeper initial slope.}
+{These are illustrative adjustment paths. The model describes a deterministic return to a price level. There is no random disturbance or uncertainty in the target.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 85–88.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:036] A sudden change of target
+\renewcommand{\ParteCorrente}{PRICE ADJUSTMENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A sudden change of target}{ammthree36}
+\begin{frame}{A sudden change of target}
+\hypertarget{page36}{}
+\Testata{36}{\insertframetitle}
+\Esempio{%
+Let $\kappa=0.35$ per month. At month 4 the target rises from 100 to 120. The price at the switch is $P_4=100+30e^{-1.4}$.
+\Equazione{P(t)=120+(P_4-120)e^{-0.35(t-4)},\quad t\ge4.}Does a sudden revision of the target produce an immediate change in the price?%
+}{\Grafico{36}}{%
+The price stays at $107.40$ at the switch. Its rate jumps by $0.35(120-100)=7$ price units per month.}
+\TeachingNote{The left and right derivatives are about $-2.59$ and $4.41$ respectively. Solve on the two open intervals and match the common price by continuity.}
+{There is no instantaneous price jump in a model with a bounded input. Ask what would have to change to describe a market that reprices at once.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 85–88.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+\end{frame}
+
+
+% SLIDE [m03:037] Why do we need two initial values?
+\renewcommand{\ParteCorrente}{EULER’S EXPONENTIAL TRIAL}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[1]{Why do we need two initial values?}{ammthree37}
+\begin{frame}{Why do we need two initial values?}
+\hypertarget{page37}{}\hypertarget{parte2}{}
+\Testata{37}{\insertframetitle}
+\Esempio{%
+Consider $ay''+by'+cy=0$ with real constants and $a\ne0$. At any time, knowing $y$ and $v=y'$ determines the acceleration.
+\Equazione{y'=v,\qquad v'=-(bv+cy)/a.}Can two solutions start at the same position and separate immediately?%
+}{\Grafico{37}}{%
+For $y''+y=0$, both $\cos t$ and $\cos t+\sin t$ start at 1. Their initial velocities are 0 and 1.}
+\TeachingNote{Specify position and velocity at the same time. The two equations for the state have continuous constant coefficients and determine a unique trajectory through each state.}
+{The two plotted curves are projections onto the position axis. They can intersect at the same time with different velocities without violating uniqueness.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1 and 3.3.}
+\end{frame}
+
+
+% SLIDE [m03:038] Euler and the exponential trial
+\renewcommand{\ParteCorrente}{EULER’S EXPONENTIAL TRIAL}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Euler and the exponential trial}{ammthree38}
+\begin{frame}{Euler and the exponential trial}
+\hypertarget{page38}{}
+\Testata{38}{\insertframetitle}
+\Esempio{%
+In a paper written in 1742 and published in 1743, Euler studied homogeneous linear equations with constant coefficients. In modern notation take $y=e^{rt}$.
+\Equazione{ay''+by'+cy=(ar^2+br+c)e^{rt}.}Why is this trial useful here?%
+}{\Grafico{38}}{%
+Differentiation preserves the exponential factor. Finding a mode reduces to solving $P(r)=ar^2+br+c=0$.}
+\TeachingNote{Euler's paper E62 treats equations of higher order. This calculation uses modern notation and restricts attention to order two. Ask where the assumption of constant coefficients entered.}
+{If the coefficients vary in time, an exponential trial would require the same number $r$ to solve a family of algebraic equations. The method no longer works in general.}
+{\href{\EulerURL}{Euler Archive, E62, University of the Pacific. Written in 1742, printed in 1743.} \href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32.}}
+\end{frame}
+
+
+% SLIDE [m03:039] Two real roots give two modes
+\renewcommand{\ParteCorrente}{INITIAL DATA AND THE WRONSKIAN}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Two real roots give two modes}{ammthree39}
+\begin{frame}{Two real roots give two modes}
+\hypertarget{page39}{}
+\Testata{39}{\insertframetitle}
+\Esempio{%
+If $b^2-4ac>0$, write the two roots as $r_1$ and $r_2$. Each exponential solves the equation. By linearity,
+\Equazione{y=C_1e^{r_1t}+C_2e^{r_2t}.}For roots $-1$ and $-3$, which term usually controls the late response?%
+}{\Grafico{39}}{%
+If $C_1\ne0$ and $r_1=-1$, the ratio of the faster term to the slower one is $(C_2/C_1)e^{-2t}$.}
+\TeachingNote{The sign and relative size of the coefficients can affect the early behaviour. If the slower coefficient vanishes, only the faster exponential remains.}
+{Substituting the sum proves it is a solution. To show that it represents every solution we must be able to fit any initial position and velocity.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1 and 3.3.}
+\end{frame}
+
+
+% SLIDE [m03:040] Fitting position and velocity
+\renewcommand{\ParteCorrente}{INITIAL DATA AND THE WRONSKIAN}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Fitting position and velocity}{ammthree40}
+\begin{frame}{Fitting position and velocity}
+\hypertarget{page40}{}
+\Testata{40}{\insertframetitle}
+\Esempio{%
+Take two solutions $u,v$ and try $y=C_1u+C_2v$. At time $t_0$ the two measurements impose
+\Equazione{\begin{pmatrix}u&v\\u'&v'\end{pmatrix}_{t_0}\!\binom{C_1}{C_2}=\binom{y_0}{v_0}.}The determinant $W=uv'-u'v$ is called the Wronskian.%
+}{\Grafico{40}}{%
+When $W(t_0)\ne0$, every pair of initial values determines exactly one combination of the two solutions.}
+\TeachingNote{Geometrically, each column is a state vector. The absolute determinant is the area of their parallelogram. Parallel columns give no area and cannot span the plane.}
+{Uniqueness for the differential equation then shows that the fitted combination is the solution for all times. The area may change with time.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1 and 3.3.}
+\end{frame}
+
+
+% SLIDE [m03:041] Fitting two decaying modes
+\renewcommand{\ParteCorrente}{INITIAL DATA AND THE WRONSKIAN}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Fitting two decaying modes}{ammthree41}
+\begin{frame}{Fitting two decaying modes}
+\hypertarget{page41}{}
+\Testata{41}{\insertframetitle}
+\Esempio{%
+For roots $r_1\ne r_2$, evaluate the state vectors at zero.
+\Equazione{C_1+C_2=y_0,\qquad r_1C_1+r_2C_2=v_0.}Take $r_1=-1$, $r_2=-3$, $y_0=0$ and $v_0=2$. Can the response rise while both modes decay?%
+}{\Grafico{41}}{%
+The coefficients are 1 and $-1$. The difference $e^{-t}-e^{-3t}$ has positive initial slope and tends to zero.}
+\TeachingNote{Here $W(0)=r_2-r_1=-2$. In general $W(t)=(r_2-r_1)e^{(r_1+r_2)t}$, so independence at one time persists.}
+{The peak occurs at $t=(\ln3)/2$. The cohort example has the same ratio of decay rates, with time measured on a different scale.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1 and 3.3.}
+\end{frame}
+
+
+% SLIDE [m03:042] A cohort of 600 hatchlings
+\renewcommand{\ParteCorrente}{JUVENILES AND ADULTS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A cohort of 600 hatchlings}{ammthree42}
+\begin{frame}{A cohort of 600 hatchlings}
+\hypertarget{page42}{}
+\Testata{42}{\insertframetitle}
+\Esempio{%
+Track one cohort from hatching. Juveniles mature at rate $0.4$ per year. Both stages lose individuals at rate $0.2$ per year.
+\Equazione{J'=-0.6J,\qquad A'=0.4J-0.2A.}Initially $J=600$ and $A=0$. Substitute $J(t)=600e^{-0.6t}$ into the adult equation.%
+}{\Grafico{42}}{%
+The adult population initially grows at 240 birds per year, even as the cohort as a whole shrinks.}
+\TeachingNote{Ask students to add the two equations. Maturation cancels, leaving $(J+A)'=-0.2(J+A)$. The total is $600e^{-0.2t}$, a useful independent check.}
+{To get an equation for adults alone, differentiate $A'+0.2A=0.4J$ and use $J'=-0.6J$. This gives $A''+0.8A'+0.12A=0$.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1, 3.3 and 4.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:043] When does the adult population peak?
+\renewcommand{\ParteCorrente}{JUVENILES AND ADULTS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{When does the adult population peak?}{ammthree43}
+\begin{frame}{When does the adult population peak?}
+\hypertarget{page43}{}
+\Testata{43}{\insertframetitle}
+\Esempio{%
+The adult equation has two characteristic roots, $-0.2$ and $-0.6$.
+\Equazione{A''+0.8A'+0.12A=0.}Use $A(0)=0$ and $A'(0)=240$ to find
+\Equazione{A(t)=600(e^{-0.2t}-e^{-0.6t}).}At the peak, maturation balances adult losses.%
+}{\Grafico{43}}{%
+Setting $A'=0$ gives $t=\ln(3)/0.4\approx2.75$ years. The peak is about 231 adults.}
+\TeachingNote{The zero initial count makes the two coefficients opposite in sign. The initial slope fixes their magnitudes. Both exponential modes decay, yet the difference first rises.}
+{At the peak, $0.4J=0.2A$, so $A=2J$. The total at this time is $600/\sqrt{3}$. Its adult share is two thirds.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1, 3.3 and 4.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:044] Seeds and seedlings with equal loss rates
+\renewcommand{\ParteCorrente}{SEEDS AND SEEDLINGS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Seeds and seedlings with equal loss rates}{ammthree44}
+\begin{frame}{Seeds and seedlings with equal loss rates}
+\hypertarget{page44}{}
+\Testata{44}{\insertframetitle}
+\Esempio{%
+A plot starts with 1,000 seeds and no seedlings. Each month seeds germinate at rate $0.3$ and die at rate $0.1$. Seedlings leave their stage at rate $0.4$ per month.
+\Equazione{S'=-0.4S,\quad L'+0.4L=0.3S.}Both stages now have the same total exit rate.%
+}{\Grafico{44}}{%
+Substituting $S=1{,}000e^{-0.4t}$ gives $L'+0.4L=300e^{-0.4t}$. The forcing has the same exponential as the homogeneous solution.}
+\TeachingNote{The loss of seeds combines germination and death. Only germination contributes to the number of seedlings. The second loss term may include growth beyond the seedling stage.}
+{Differentiate the forced equation and add $0.4$ times the equation itself. The right side vanishes, and the left side becomes $L''+0.8L'+0.16L$.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1, 3.3 and 4.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:045] Why the solution contains a factor of time
+\renewcommand{\ParteCorrente}{SEEDS AND SEEDLINGS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Why the solution contains a factor of time}{ammthree45}
+\begin{frame}{Why the solution contains a factor of time}
+\hypertarget{page45}{}
+\Testata{45}{\insertframetitle}
+\Esempio{%
+Multiplication by $e^{0.4t}$ turns the right side into a constant.
+\Equazione{(e^{0.4t}L)'=300,\qquad L(t)=300te^{-0.4t}.}In the second-order equation the same calculation corresponds to a repeated root.
+\Equazione{\lambda^2+0.8\lambda+0.16=(\lambda+0.4)^2.}%
+}{\Grafico{45}}{%
+Since $L'=300e^{-0.4t}(1-0.4t)$, the peak occurs at 2.5 months, with about 276 seedlings.}
+\TeachingNote{Use $L(0)=0$ and $L'(0)=300$ in the general solution $(C_1+C_2t)e^{-0.4t}$. The initial conditions give $C_1=0$ and $C_2=300$.}
+{Compare the two cohort examples. With distinct rates, the response is a difference of exponentials. With equal rates, integration gives a factor of time. The exponential still drives the count to zero.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1, 3.3 and 4.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:046] What happens when the roots merge?
+\renewcommand{\ParteCorrente}{REPEATED ROOTS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{What happens when the roots merge?}{ammthree46}
+\begin{frame}{What happens when the roots merge?}
+\hypertarget{page46}{}
+\Testata{46}{\insertframetitle}
+\Esempio{%
+The two exponentials approach the same function as $\varepsilon\to0$. Before taking the limit, form a difference quotient.
+\Equazione{\frac{e^{(r+\varepsilon)t}-e^{rt}}{\varepsilon}\longrightarrow te^{rt}.}What initial data does this new function attain at $t=0$?%
+}{\Grafico{46}}{%
+Every difference quotient starts at zero with slope one. Its limit retains both initial values.}
+\TeachingNote{For nonzero $\varepsilon$ each quotient solves the equation with roots $r$ and $r+\varepsilon$. The equation itself changes with $\varepsilon$. Verify the limiting equation on the next slide.}
+{Differentiate $e^{rt}$ with respect to the parameter $r$ at fixed $t$. If $r=-0.4$, the limiting curve multiplied by 300 gives the seedling count.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1 and 3.3.}
+\end{frame}
+
+
+% SLIDE [m03:047] Checking the repeated root
+\renewcommand{\ParteCorrente}{REPEATED ROOTS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Checking the repeated root}{ammthree47}
+\begin{frame}{Checking the repeated root}
+\hypertarget{page47}{}
+\Testata{47}{\insertframetitle}
+\Esempio{%
+Write $D=d/dt$. A double root $r$ gives $(D-r)^2y=0$.
+\Equazione{(D-r)(te^{rt})=e^{rt},\qquad (D-r)e^{rt}=0.}The two candidates $u=e^{rt}$ and $v=te^{rt}$ have $W(t)=e^{2rt}$.%
+}{\Grafico{47}}{%
+Since the Wronskian never vanishes, the general solution is $(C_1+C_2t)e^{rt}$.}
+\TeachingNote{Directly, $v'=(1+rt)e^{rt}$ and $u'=re^{rt}$. Substituting these into $uv'-u'v$ cancels the terms proportional to $rt$.}
+{At zero $C_1=y_0$ and $C_2=v_0-ry_0$. Students can now recover the seedling solution with $r=-0.4$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1 and 3.3.}
+\end{frame}
+
+
+% SLIDE [m03:048] Complex roots and real motion
+\renewcommand{\ParteCorrente}{COMPLEX ROOTS AND PHASE PORTRAITS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Complex roots and real motion}{ammthree48}
+\begin{frame}{Complex roots and real motion}
+\hypertarget{page48}{}
+\Testata{48}{\insertframetitle}
+\Esempio{%
+When $b^2-4ac<0$, the roots are $\alpha\pm i\beta$ with $\beta>0$. Use the identity from Module 01.
+\Equazione{e^{(\alpha+i\beta)t}=e^{\alpha t}(\cos\beta t+i\sin\beta t).}The coefficients of the differential equation are real. Its real and imaginary parts vanish separately.%
+}{\Grafico{48}}{%
+Two real modes are $e^{\alpha t}\cos\beta t$ and $e^{\alpha t}\sin\beta t$. Their Wronskian at zero is $\beta$.}
+\TeachingNote{At zero the columns of the state matrix are $(1,\alpha)$ and $(0,\beta)$. Their determinant is nonzero for every nonreal conjugate pair.}
+{The oscillation period of the sinusoidal factor is $2\pi/\beta$. Unless $\alpha=0$, the full motion is not periodic. Ask what the projection of a shrinking spiral looks like.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1 and 3.3.}
+\end{frame}
+
+
+% SLIDE [m03:049] A phase portrait records the velocity
+\renewcommand{\ParteCorrente}{COMPLEX ROOTS AND PHASE PORTRAITS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A phase portrait records the velocity}{ammthree49}
+\begin{frame}{A phase portrait records the velocity}
+\hypertarget{page49}{}
+\Testata{49}{\insertframetitle}
+\Esempio{%
+Plot position $y$ horizontally and velocity $v=y'$ vertically. For $y''+4y=0$, the tangent vector at $(y,v)$ is $(v,-4y)$.
+\Equazione{4y^2+v^2=\text{constant}.}At the rightmost point of an orbit, which way does the state move?%
+}{\Grafico{49}}{%
+At $y>0$ and $v=0$ the acceleration is negative. The state moves downwards and follows the ellipse clockwise.}
+\TeachingNote{Differentiate the proposed invariant to get $8yv+2v(-4y)=0$. The initial point $(1,0)$ lies on the ellipse with vertical intercepts $\pm2$.}
+{A phase portrait suppresses the time axis. Marking direction is essential because the same geometric curve could be traversed in either direction.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.1 and 3.3.}
+\end{frame}
+
+
+% SLIDE [m03:050] One growing and one decaying mode
+\renewcommand{\ParteCorrente}{A SADDLE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{One growing and one decaying mode}{ammthree50}
+\begin{frame}{One growing and one decaying mode}
+\hypertarget{page50}{}
+\Testata{50}{\insertframetitle}
+\Esempio{%
+Solve $y''+y'-6y=0$. The characteristic polynomial factors as
+\Equazione{(r-2)(r+3)=0.}The solution is $y=C_1e^{2t}+C_2e^{-3t}$. Which initial velocities give decay when $y(0)=1$?%
+}{\Grafico{50}}{%
+The growing coefficient is $(v_0+3)/5$. Only $v_0=-3$ removes the positive root from this solution.}
+\TeachingNote{Solve $C_1+C_2=1$ and $2C_1-3C_2=v_0$. For $v_0=-2.9$ the growing coefficient is only $0.02$, yet it eventually dominates.}
+{Compare the two trajectories before and after one time unit. A short observation window can make both look stable.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 39–42.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.3.}
+\end{frame}
+
+
+% SLIDE [m03:051] The stable line of a saddle
+\renewcommand{\ParteCorrente}{A SADDLE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The stable line of a saddle}{ammthree51}
+\begin{frame}{The stable line of a saddle}
+\hypertarget{page51}{}
+\Testata{51}{\insertframetitle}
+\Esempio{%
+For $y''+y'-6y=0$ the state equations are $y'=v$ and $v'=6y-v$. A pure mode $e^{rt}$ follows the straight line $v=ry$.
+\Equazione{v=-3y,\qquad v=2y.}Which line carries points toward the origin?%
+}{\Grafico{51}}{%
+Only states on $v=-3y$ converge to the origin. Other trajectories eventually align with the growing direction.}
+\TeachingNote{On the stable line the vector is $-3(y,v)$. On the unstable line it is $2(y,v)$. Both statements follow from substituting $v=ry$.}
+{Mark a point near the stable line, then perturb its velocity. This is the geometric counterpart of changing the growing coefficient on slide 50.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 39–42.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.3.}
+\end{frame}
+
+
+% SLIDE [m03:052] Oscillations with growing amplitude
+\renewcommand{\ParteCorrente}{AN OUTWARD SPIRAL}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Oscillations with growing amplitude}{ammthree52}
+\begin{frame}{Oscillations with growing amplitude}
+\hypertarget{page52}{}
+\Testata{52}{\insertframetitle}
+\Esempio{%
+Solve $y''-6y'+13y=0$ by completing the square.
+\Equazione{P(r)=(r-3)^2+4,\qquad r=3\pm2i.}Thus $y=e^{3t}(A\cos2t+B\sin2t)$. Choose $y(0)=1$ and $y'(0)=3$.%
+}{\Grafico{52}}{%
+The data give $A=1$ and $B=0$. Each half-turn takes $\pi/2$ time units and multiplies the amplitude by $e^{3\pi/2}$.}
+\TeachingNote{The growth rate 3 and angular frequency 2 play distinct roles. Recover the initial velocity by differentiating both factors in $e^{3t}\cos2t$.}
+{The first zero occurs at $\pi/4$. The graph shows only the first part of the motion because the exponential grows rapidly.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 43–47.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.3.}
+\end{frame}
+
+
+% SLIDE [m03:053] An outward spiral
+\renewcommand{\ParteCorrente}{AN OUTWARD SPIRAL}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{An outward spiral}{ammthree53}
+\begin{frame}{An outward spiral}
+\hypertarget{page53}{}
+\Testata{53}{\insertframetitle}
+\Esempio{%
+With $v=y'$, put $w=(v-3y)/2$. The equations in $(y,w)$ become
+\Equazione{y'=3y+2w,\qquad w'=-2y+3w.}Differentiate $R^2=y^2+w^2$. The cross terms cancel, leaving $(R^2)'=6R^2$.%
+}{\Grafico{53}}{%
+The radius grows like $e^{3t}$. Transforming back to $(y,v)$ stretches the spiral and preserves its direction.}
+\TeachingNote{In the transformed coordinates the angular speed is $-2$. In the original phase plane the angular speed varies. The plotted axes are the original position and velocity.}
+{The determinant of $(y,w)\mapsto(y,3y+2w)$ is 2. At $(1,0)$ in the original coordinates the vector is $(0,-13)$, consistent with clockwise motion.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 43–47.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.3.}
+\end{frame}
+
+
+% SLIDE [m03:054] Two constants for one repeated root
+\renewcommand{\ParteCorrente}{A REPEATED NEGATIVE ROOT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Two constants for one repeated root}{ammthree54}
+\begin{frame}{Two constants for one repeated root}
+\hypertarget{page54}{}
+\Testata{54}{\insertframetitle}
+\Esempio{%
+For $y''+2y'+y=0$ the polynomial $(r+1)^2$ has one distinct root. The solution is
+\Equazione{y=(A+Bt)e^{-t}.}With $y(0)=1$ and $y'(0)=0$, which coefficient prevents the initial decline of $e^{-t}$?%
+}{\Grafico{54}}{%
+Here $A=B=1$. The derivative of $(1+t)e^{-t}$ is $-te^{-t}$, so the motion starts from rest.}
+\TeachingNote{Differentiate before evaluating at zero. The initial slope is $B-A$. The additional term contributes a slope of one at zero for $B=1$.}
+{For positive time this particular solution stays above zero and decreases monotonically. With other initial data a repeated root can produce one sign change.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 48–52.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.3.}
+\end{frame}
+
+
+% SLIDE [m03:055] Approaching the origin along one direction
+\renewcommand{\ParteCorrente}{A REPEATED NEGATIVE ROOT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Approaching the origin along one direction}{ammthree55}
+\begin{frame}{Approaching the origin along one direction}
+\hypertarget{page55}{}
+\Testata{55}{\insertframetitle}
+\Esempio{%
+For the repeated root $-1$, set $v=y'$. If $B\ne0$ and $y\ne0$ then
+\Equazione{\frac vy=-1+\frac{B}{A+Bt}.}What slope does a trajectory approach as $t$ increases?%
+}{\Grafico{55}}{%
+The ratio tends to $-1$. The pure exponential stays on $v=-y$ for its entire trajectory.}
+\TeachingNote{Each component tends to zero because $te^{-t}$ does. Except for the zero state, trajectories approach the origin tangent to the same line. This is a stable improper node.}
+{If $A+Bt=0$, the ratio is undefined at that instant. The trajectory crosses the vertical axis smoothly. The limit concerns later times.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 48–52.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.3.}
+\end{frame}
+
+
+% SLIDE [m03:056] Reading stability from the roots
+\renewcommand{\ParteCorrente}{STABILITY FROM THE ROOTS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Reading stability from the roots}{ammthree56}
+\begin{frame}{Reading stability from the roots}
+\hypertarget{page56}{}
+\Testata{56}{\insertframetitle}
+\Esempio{%
+For the homogeneous equation, every mode decays if every root has negative real part. A repeated negative root contributes a polynomial factor.
+\Equazione{\lim_{t\to\infty}te^{-ct}=0,\qquad c>0.}What happens when the two roots are purely imaginary and distinct?%
+}{\Grafico{56}}{%
+Distinct purely imaginary roots give bounded oscillations. A double root at zero also allows a term proportional to time.}
+\TeachingNote{Distinguish asymptotic stability from bounded motion. A positive real part permits an initial state that grows, even if a particular initial state suppresses that component.}
+{Classify the three preceding examples from the root diagram. Use $y''=0$ as a counterexample to the claim that zero real parts always imply boundedness.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 48–52.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.3.}
+\end{frame}
+
+
+% SLIDE [m03:057] An inventory returns to its target
+\renewcommand{\ParteCorrente}{INVENTORY AND DAMPING}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{An inventory returns to its target}{ammthree57}
+\begin{frame}{An inventory returns to its target}
+\hypertarget{page57}{}
+\Testata{57}{\insertframetitle}
+\Esempio{%
+Let $x$ denote the deviation of inventories from a target. Firms adjust the rate of production in response to both the deviation and its rate of change.
+\Equazione{x''=-\omega^2x-2\zeta\omega x'.}Here $\omega>0$ has units of inverse time and $\zeta>0$ is dimensionless.%
+}{\Grafico{57}}{%
+An excess stock with $x'=0$ has negative acceleration. A rapid decline in stock produces a positive damping term.}
+\TeachingNote{Treat this as a stylised adjustment rule. The signed deviation can be negative even though physical inventory stays nonnegative. Assume the target is fixed.}
+{Both terms have units of stock divided by time squared. For zero initial velocity, the initial curvature depends on $\omega$ and $x(0)$ alone.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 93–97.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.4.}
+\end{frame}
+
+
+% SLIDE [m03:058] Three levels of damping
+\renewcommand{\ParteCorrente}{INVENTORY AND DAMPING}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Three levels of damping}{ammthree58}
+\begin{frame}{Three levels of damping}
+\hypertarget{page58}{}
+\Testata{58}{\insertframetitle}
+\Esempio{%
+The characteristic polynomial is $r^2+2\zeta\omega r+\omega^2$. Its roots are
+\Equazione{r=-\zeta\omega\pm\omega\sqrt{\zeta^2-1}.}Compare motion from $x(0)=1$, $x'(0)=0$ for $\omega=1$ and three damping ratios.%
+}{\Grafico{58}}{%
+For $0<\zeta<1$ the motion oscillates. At $\zeta=1$ the roots merge. For $\zeta>1$ both roots are real and negative.}
+\TeachingNote{At critical damping $x=(1+t)e^{-t}$ for $\omega=1$. For $\zeta=2$ the slow decay rate is $2-\sqrt3$, smaller than the critical rate.}
+{Very large damping can slow the eventual return. Students can compare the first zero crossing and the time required to remain in a small band about zero.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 93–97.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.4.}
+\end{frame}
+
+
+% SLIDE [m03:059] The oscillation from a given initial stock
+\renewcommand{\ParteCorrente}{THE INVENTORY ENVELOPE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The oscillation from a given initial stock}{ammthree59}
+\begin{frame}{The oscillation from a given initial stock}
+\hypertarget{page59}{}
+\Testata{59}{\insertframetitle}
+\Esempio{%
+For $0<\zeta<1$, put $\omega_d=\omega\sqrt{1-\zeta^2}$. The motion has the form
+\Equazione{x=e^{-\zeta\omega t}(A\cos\omega_dt+B\sin\omega_dt).}Impose $x(0)=1$ and $x'(0)=0$. Why is the sine term necessary?%
+}{\Grafico{59}}{%
+The initial slope is $-\zeta\omega A+\omega_d B$. Thus $A=1$ and $B=\zeta/\sqrt{1-\zeta^2}$.}
+\TeachingNote{Set $\omega=1$ and $\zeta=1/4$. Then $\omega_d=\sqrt{15}/4$ and $B=1/\sqrt{15}$. Differentiate the product to verify cancellation at zero.}
+{The sine term shifts the location of the first zero. Using only the damped cosine would impose a nonzero initial velocity.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 93–97.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.4.}
+\end{frame}
+
+
+% SLIDE [m03:060] The envelope of a damped cycle
+\renewcommand{\ParteCorrente}{THE INVENTORY ENVELOPE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The envelope of a damped cycle}{ammthree60}
+\begin{frame}{The envelope of a damped cycle}
+\hypertarget{page60}{}
+\Testata{60}{\insertframetitle}
+\Esempio{%
+Take $\zeta=1/4$ and $\omega=1$. The two trigonometric coefficients are $1$ and $1/\sqrt{15}$. Their combined amplitude is
+\Equazione{R=\sqrt{1+\frac1{15}}=\frac4{\sqrt{15}}.}Bound the absolute inventory deviation for every future time.%
+}{\Grafico{60}}{%
+The correct bound is $|x(t)|\le(4/\sqrt{15})e^{-t/4}$. It starts at about 1.033 even though $x(0)=1$.}
+\TeachingNote{The bound follows from Cauchy–Schwarz applied to the coefficient pair and the unit vector $(\cos\omega_dt,\sin\omega_dt)$. The envelope need not pass through the initial point.}
+{The bound falls below $0.05$ once $t>4\ln(80/\sqrt{15})$. This gives a sufficient time for the deviation to remain small.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 93–97.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.4.}
+\end{frame}
+
+
+% SLIDE [m03:061] When is the first shortage largest?
+\renewcommand{\ParteCorrente}{INVENTORY TURNING POINTS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{When is the first shortage largest?}{ammthree61}
+\begin{frame}{When is the first shortage largest?}
+\hypertarget{page61}{}
+\Testata{61}{\insertframetitle}
+\Esempio{%
+Differentiate the solution for unit initial displacement and zero initial velocity.
+\Equazione{x'=-\frac{\omega^2}{\omega_d}e^{-\zeta\omega t}\sin(\omega_dt).}The first minimum occurs when $\omega_dt=\pi$. How large is the shortage?%
+}{\Grafico{61}}{%
+With $\zeta=1/4$ and $\omega=1$, the first minimum is $-e^{-\pi/\sqrt{15}}\approx-0.444$ at $t\approx3.24$.}
+\TeachingNote{At this time the sine term vanishes and the cosine is $-1$. The sign of velocity changes from negative to positive. The deviation is below the target.}
+{Successive extrema are separated by $\pi/\omega_d$. Their absolute values have the common ratio $e^{-\zeta\omega\pi/\omega_d}$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 93–97.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.4.}
+\end{frame}
+
+
+% SLIDE [m03:062] The inventory cycle in the phase plane
+\renewcommand{\ParteCorrente}{INVENTORY TURNING POINTS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The inventory cycle in the phase plane}{ammthree62}
+\begin{frame}{The inventory cycle in the phase plane}
+\hypertarget{page62}{}
+\Testata{62}{\insertframetitle}
+\Esempio{%
+Set $v=x'$ and measure time so that $\omega=1$. For $\zeta=1/4$,
+\Equazione{x'=v,\qquad v'=-x-0.5v.}Mark the initial point $(1,0)$ and the first minimum. What happens when the trajectory crosses the vertical axis?%
+}{\Grafico{62}}{%
+At $x=0$ the stock equals the target. A nonzero adjustment rate carries it past the target.}
+\TeachingNote{At $(1,0)$ the vector points downwards. At the first passage through $x=0$, velocity is negative. It reaches zero only when $x$ has become negative.}
+{Read subsequent extrema from the intersections with the horizontal axis. Their distances from the origin decrease geometrically.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 93–97.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.4.}
+\end{frame}
+
+
+% SLIDE [m03:063] Why the spiral contracts
+\renewcommand{\ParteCorrente}{ESTIMATING THE DAMPING RATIO}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Why the spiral contracts}{ammthree63}
+\begin{frame}{Why the spiral contracts}
+\hypertarget{page63}{}
+\Testata{63}{\insertframetitle}
+\Esempio{%
+For $x''+2\zeta\omega x'+\omega^2x=0$, define
+\Equazione{E=\tfrac12(v^2+\omega^2x^2),\qquad v=x'.}Along a solution $E'=v(v'+\omega^2x)=-2\zeta\omega v^2$. What happens at a turning point?%
+}{\Grafico{63}}{%
+At $v=0$ the instantaneous loss vanishes. Over every nontrivial interval a moving solution loses energy.}
+\TeachingNote{Integrate to obtain $E(t_2)-E(t_1)=-2\zeta\omega\int_{t_1}^{t_2}v^2\,dt$. The integral can vanish only if velocity stays zero, which also forces $x=0$.}
+{Here energy measures the size of the state in a convenient quadratic scale. It has no direct interpretation as an accounting cost.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 93–97.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.4. The estimates use the simulated trajectory.}
+\end{frame}
+
+
+% SLIDE [m03:064] Estimating damping from two peaks
+\renewcommand{\ParteCorrente}{ESTIMATING THE DAMPING RATIO}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Estimating damping from two peaks}{ammthree64}
+\begin{frame}{Estimating damping from two peaks}
+\hypertarget{page64}{}
+\Testata{64}{\insertframetitle}
+\Esempio{%
+Take two consecutive positive maxima $M_1,M_2$. The time between them is $2\pi/\omega_d$.
+\Equazione{d=\ln(M_1/M_2)=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}}.}If $M_1=1$ and $M_2\approx0.197$, what damping ratio fits the data?%
+}{\Grafico{64}}{%
+Solving for $\zeta$ gives $d/\sqrt{4\pi^2+d^2}\approx0.25$. The peak spacing then determines $\omega_d$.}
+\TeachingNote{A pair of opposite extrema is only half a period apart. Choosing two positive peaks avoids the factor-of-two ambiguity. The values come from the simulated inventory path.}
+{With a measured spacing near $6.49$, $\omega_d\approx0.968$. Divide by $\sqrt{1-\zeta^2}$ to recover $\omega\approx1$. A persistent input would change this calculation.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 93–97.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.4. The estimates use the simulated trajectory.}
+\end{frame}
+
+
+% SLIDE [m03:065] What changes when a force acts?
+\renewcommand{\ParteCorrente}{PARTICULAR SOLUTIONS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[1]{What changes when a force acts?}{ammthree65}
+\begin{frame}{What changes when a force acts?}
+\hypertarget{page65}{}\hypertarget{parte3}{}
+\Testata{65}{\insertframetitle}
+\Esempio{%
+Write $L[y]=ay''+by'+cy$. Suppose $L[y_p]=g$ and $L[y]=g$. Subtract the equations.
+\Equazione{L[y-y_p]=0,\qquad y=y_p+y_h.}Which part of this expression lets us enforce arbitrary initial data?%
+}{\Grafico{65}}{%
+Find one particular solution. Then fit the homogeneous part to the two differences $y_0-y_p(0)$ and $v_0-y_p'(0)$.}
+\TeachingNote{Any two particular solutions differ by a homogeneous solution. This explains why different-looking answers can describe the same family.}
+{For $y''+y=1$ the constant 1 is a particular solution. The rest solution with zero initial position and velocity is $1-\cos t$. Check both initial values.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 33–38.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:066] Choosing a trial function
+\renewcommand{\ParteCorrente}{UNDETERMINED COEFFICIENTS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Choosing a trial function}{ammthree66}
+\begin{frame}{Choosing a trial function}
+\hypertarget{page66}{}
+\Testata{66}{\insertframetitle}
+\Esempio{%
+For constant coefficients, look for a short list of functions closed under differentiation. For $g(t)=3t^2-t+5$, try
+\Equazione{y_p=At^2+Bt+C.}Why include a linear term even when the input is just $t^2$?%
+}{\Grafico{66}}{%
+Differentiating a quadratic produces a linear term. Matching every power requires all three coefficients.}
+\TeachingNote{Undetermined coefficients works for finite sums of products of polynomials, exponentials and sines or cosines. Differentiating keeps the result in a finite-dimensional space.}
+{Check the characteristic polynomial first. If a trial duplicates a homogeneous mode, differentiation alone will not resolve the overlap. Slide 67 treats that case.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 33–38.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:067] When the trial is already a solution
+\renewcommand{\ParteCorrente}{UNDETERMINED COEFFICIENTS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{When the trial is already a solution}{ammthree67}
+\begin{frame}{When the trial is already a solution}
+\hypertarget{page67}{}
+\Testata{67}{\insertframetitle}
+\Esempio{%
+Let $L=P(D)$ with constant coefficients. For an exponential input $e^{\lambda t}$ use
+\Equazione{P(D)(e^{\lambda t}u)=e^{\lambda t}P(D+\lambda)u.}If $\lambda$ is a root of multiplicity $m$, the shifted operator contains $D^m$.%
+}{\Grafico{67}}{%
+Multiply the usual trial by $t^m$. For a sinusoid, test the complex frequency $i\omega$ and retain both sine and cosine.}
+\TeachingNote{Factor $P(z)=(z-\lambda)^mQ(z)$ with $Q(\lambda)\ne0$. Taking $u=t^m$ gives $P(D+\lambda)u=m!Q(\lambda)$. Divide by this constant for a unit exponential input.}
+{For an input $e^{\lambda t}$ times a polynomial of degree $n$, multiply the full degree-$n$ polynomial trial by $t^m$. The seedling problem had $m=1$ in its first-order form.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 33–38.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:068] A quadratic input
+\renewcommand{\ParteCorrente}{A QUADRATIC INPUT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A quadratic input}{ammthree68}
+\begin{frame}{A quadratic input}
+\hypertarget{page68}{}
+\Testata{68}{\insertframetitle}
+\Esempio{%
+Solve $y''+y'-2y=t^2$. The polynomial $P(r)=(r-1)(r+2)$ has no zero root. Try $y_p=At^2+Bt+C$.
+\Equazione{y_p'=2At+B,\qquad y_p''=2A.}What coefficients must vanish when the derivatives are combined?%
+}{\Grafico{68}}{%
+Only the quadratic term survives on the right. The coefficients of $t$ and of 1 on the left must both be zero.}
+\TeachingNote{The homogeneous part is $C_1e^t+C_2e^{-2t}$. A polynomial is an exponential with exponent zero multiplied by a polynomial, so the trial needs no extra factor.}
+{Have students write the contributions of $y_p''$, $y_p'$ and $-2y_p$ in columns. Start with the highest power and work downward.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 53–61.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:069] Matching the three powers
+\renewcommand{\ParteCorrente}{A QUADRATIC INPUT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Matching the three powers}{ammthree69}
+\begin{frame}{Matching the three powers}
+\hypertarget{page69}{}
+\Testata{69}{\insertframetitle}
+\Esempio{%
+Equate coefficients in $y_p''+y_p'-2y_p=t^2$.
+\Equazione{\begin{aligned}-2A&=1,\\2A-2B&=0,\\2A+B-2C&=0.\end{aligned}}Substituting successively gives $A=B=-1/2$ and $C=-3/4$.%
+}{\Grafico{69}}{%
+A particular solution is $-t^2/2-t/2-3/4$. The input vanishes at zero even though this particular solution does not.}
+\TeachingNote{Check the constant term directly. At zero the sum is $-1-1/2+3/2=0$. The linear coefficient vanishes because $A=B$.}
+{A particular solution need not meet either initial condition. Compare the plotted input with the particular solution and ask which quantities have different units.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 53–61.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:070] The quadratic response from rest
+\renewcommand{\ParteCorrente}{A FORCED SADDLE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The quadratic response from rest}{ammthree70}
+\begin{frame}{The quadratic response from rest}
+\hypertarget{page70}{}
+\Testata{70}{\insertframetitle}
+\Esempio{%
+Set $y(0)=y'(0)=0$ and write $y=y_p+A e^t+B e^{-2t}$. The initial conditions give
+\Equazione{A+B=3/4,\qquad A-2B=1/2.}Thus $A=2/3$ and $B=1/12$. Which term eventually dominates?%
+}{\Grafico{70}}{%
+The full solution grows exponentially although the particular solution is a negative quadratic. The input excites the unstable mode.}
+\TeachingNote{At zero the second derivative also vanishes. Differentiate the equation twice to see $y'''(0)=0$ and $y^{(4)}(0)=2$. Initially $y(t)$ is close to $t^4/12$.}
+{Show the homogeneous phase portrait next. The time plot here includes the input and the two constants chosen to enforce rest.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 53–61.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:071] Which phase portrait belongs to the model?
+\renewcommand{\ParteCorrente}{A FORCED SADDLE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Which phase portrait belongs to the model?}{ammthree71}
+\begin{frame}{Which phase portrait belongs to the model?}
+\hypertarget{page71}{}
+\Testata{71}{\insertframetitle}
+\Esempio{%
+For $y''+y'-2y=0$, the state vector satisfies $v'=2y-v$. The lines $v=y$ and $v=-2y$ are invariant. With the quadratic input,
+\Equazione{v'=2y-v+t^2.}Does the same point in the phase plane always have the same tangent vector?%
+}{\Grafico{71}}{%
+At $(0,0)$ the forced vector is $(0,t^2)$. The portrait shown describes the homogeneous equation only.}
+\TeachingNote{At $t=0$ the two vector fields agree. At $t=2$ the vertical component is larger by four everywhere. A portrait in $(y,v)$ alone omits this time dependence.}
+{A trajectory from a specified start time can still be projected into the phase plane. Adding a clock variable makes the full system autonomous.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 53–61.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:072] An oscillator driven by an exponential
+\renewcommand{\ParteCorrente}{AN EXPONENTIAL INPUT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{An oscillator driven by an exponential}{ammthree72}
+\begin{frame}{An oscillator driven by an exponential}
+\hypertarget{page72}{}
+\Testata{72}{\insertframetitle}
+\Esempio{%
+Solve $y''+4y=e^{3t}$. The unforced modes are $\cos2t$ and $\sin2t$. Try $y_p=Ae^{3t}$.
+\Equazione{y_p''+4y_p=(9+4)Ae^{3t}.}The trial exponent is real. Where is it relative to the two characteristic roots?%
+}{\Grafico{72}}{%
+Since $P(3)=13$, a particular solution is $e^{3t}/13$. No extra factor of time is needed.}
+\TeachingNote{The roots are $\pm2i$, so the real exponent 3 is distinct from both. Evaluating $P$ at 3 avoids repeated differentiation.}
+{A growing input can produce a growing output without a positive characteristic root. Compare this example with the quadratic input on slide 70.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 62–69.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:073] An exponential response from rest
+\renewcommand{\ParteCorrente}{AN EXPONENTIAL INPUT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{An exponential response from rest}{ammthree73}
+\begin{frame}{An exponential response from rest}
+\hypertarget{page73}{}
+\Testata{73}{\insertframetitle}
+\Esempio{%
+Include the two homogeneous modes and set $y(0)=y'(0)=0$.
+\Equazione{y(t)=\frac{e^{3t}-\cos2t-\tfrac32\sin2t}{13}.}How large can the difference between $y$ and $e^{3t}/13$ become?%
+}{\Grafico{73}}{%
+The difference is bounded by $\sqrt{13}/26$. All unbounded growth here comes from the input.}
+\TeachingNote{The cosine coefficient is $-1/13$ and the sine coefficient is $-3/26$. Check the initial derivative $3/13-3/13=0$.}
+{The norm of the coefficient vector is $\sqrt{4+9}/26$. A small time window makes the correction visible. On a longer interval the exponential dominates the vertical scale.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 62–69.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:074] Energy supplied by an input
+\renewcommand{\ParteCorrente}{AN EXPONENTIAL INPUT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Energy supplied by an input}{ammthree74}
+\begin{frame}{Energy supplied by an input}
+\hypertarget{page74}{}
+\Testata{74}{\insertframetitle}
+\Esempio{%
+The homogeneous phase portrait of $y''+4y=0$ consists of ellipses. With $y''+4y=f(t)$ define
+\Equazione{E=\tfrac12(v^2+4y^2),\qquad E'=vf(t).}What determines whether the force adds or removes energy at a given instant?%
+}{\Grafico{74}}{%
+A force acting in the direction of motion increases energy. With no input, every solution stays on its initial ellipse.}
+\TeachingNote{Use $v=y'$ and multiply the differential equation by $v$. The derivative of $2y^2$ is $4yv$. The graph shows only the unforced field.}
+{With a periodic force, average work over many cycles depends on the phase of the response. Resonance provides an example of cumulative energy input.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 62–69.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:075] A sinusoidal input and a positive root
+\renewcommand{\ParteCorrente}{A SINUSOIDAL INPUT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A sinusoidal input and a positive root}{ammthree75}
+\begin{frame}{A sinusoidal input and a positive root}
+\hypertarget{page75}{}
+\Testata{75}{\insertframetitle}
+\Esempio{%
+Now take $y''+y'-2y=\sin t$. The homogeneous modes are still $e^t$ and $e^{-2t}$. Try
+\Equazione{y_p=A\cos t+B\sin t.}Differentiation mixes the two functions. Which two equations determine $A$ and $B$?%
+}{\Grafico{75}}{%
+Matching cosine and sine gives $-3A+B=0$ and $-A-3B=1$.}
+\TeachingNote{Write the derivatives on separate lines. The first is $-A\sin t+B\cos t$ and the second is $-A\cos t-B\sin t$.}
+{The first derivative causes the mixing. If its coefficient were zero, a sine alone would suffice here. Check that $i$ is not a root of the polynomial.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 70–78.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:076] A bounded particular solution
+\renewcommand{\ParteCorrente}{A SINUSOIDAL INPUT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A bounded particular solution}{ammthree76}
+\begin{frame}{A bounded particular solution}
+\hypertarget{page76}{}
+\Testata{76}{\insertframetitle}
+\Esempio{%
+The first coefficient equation gives $B=3A$. The second gives $-10A=1$. Hence
+\Equazione{y_p=-\frac{\cos t+3\sin t}{10}.}Find the initial data that produce exactly this periodic motion.%
+}{\Grafico{76}}{%
+Use $y(0)=-0.1$ and $y'(0)=-0.3$. The amplitude of this particular solution is $1/\sqrt{10}$.}
+\TeachingNote{Substitute the coefficients back into the two equations to check signs. The sine coefficient must give a positive unit input after applying the operator.}
+{For these data both homogeneous coefficients vanish. Even a small initial error can introduce a growing exponential because the positive root is still present.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 70–78.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:077] Why does the response grow?
+\renewcommand{\ParteCorrente}{SUPPRESSING AN UNSTABLE MODE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Why does the response grow?}{ammthree77}
+\begin{frame}{Why does the response grow?}
+\hypertarget{page77}{}
+\Testata{77}{\insertframetitle}
+\Esempio{%
+Keep the sinusoidal input and start from rest at zero. The initial data now require
+\Equazione{y=y_p-\frac{e^{-2t}}{15}+\frac{e^t}{6}.}At $t=12$ the periodic term has magnitude below $0.32$. Estimate the full solution.%
+}{\Grafico{77}}{%
+The response reaches about $27{,}126$ at $t=12$. The positive root accounts for the growth. The forcing frequency is off resonance.}
+\TeachingNote{Let $C$ multiply $e^t$ and $D$ multiply $e^{-2t}$. Solve $C+D=1/10$ and $C-2D=3/10$ to get $C=1/6$ and $D=-1/15$.}
+{The previous slide and this one share the same time interval. Compare their vertical scales before interpreting the shape of either curve.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 70–78.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:078] Removing the growing mode
+\renewcommand{\ParteCorrente}{SUPPRESSING AN UNSTABLE MODE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Removing the growing mode}{ammthree78}
+\begin{frame}{Removing the growing mode}
+\hypertarget{page78}{}
+\Testata{78}{\insertframetitle}
+\Esempio{%
+Keep $y(0)=0$ and allow the initial velocity to vary. A bounded solution must have the form
+\Equazione{y=y_p+De^{-2t}.}The position fixes $D=0.1$. What initial velocity removes the growing component?%
+}{\Grafico{78}}{%
+Use $y'(0)=-0.3-0.2=-0.5$. A velocity error $\delta$ adds $\delta(e^t-e^{-2t})/3$ to the response.}
+\TeachingNote{For an error of $0.01$ the added term reaches roughly 1 at $t=\ln300$. The bounded solution is therefore sensitive to the initial velocity.}
+{Distinguish a carefully chosen bounded trajectory from a stable system. The first exists even though the second property fails.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 70–78.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.5.}
+\end{frame}
+
+
+% SLIDE [m03:079] Driving below the natural frequency
+\renewcommand{\ParteCorrente}{PURE RESONANCE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Driving below the natural frequency}{ammthree79}
+\begin{frame}{Driving below the natural frequency}
+\hypertarget{page79}{}
+\Testata{79}{\insertframetitle}
+\Esempio{%
+Consider $x''+4x=\cos t$ with $x(0)=x'(0)=0$. A trial $A\cos t$ gives $3A=1$. Fit the free oscillation to the initial data.
+\Equazione{x_1(t)=\frac{\cos t-\cos2t}{3}.}How large can the displacement become?%
+}{\Grafico{79}}{%
+The absolute displacement never exceeds $2/3$. It reaches that bound at $t=\pi$.}
+\TeachingNote{The natural angular frequency is 2. At input frequency 1, $P(i)=3$ is nonzero. The homogeneous correction is $-\cos2t/3$.}
+{For general frequency $\nu\ne2$, $\nu>0$, the rest solution is $(\cos\nu t-\cos2t)/(4-\nu^2)$. Use this expression again on slide 81.}
+{\href{\MITURL}{MIT OpenCourseWare, 18.03SC, Pure Resonance.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.6.}
+\end{frame}
+
+
+% SLIDE [m03:080] Driving at the natural frequency
+\renewcommand{\ParteCorrente}{PURE RESONANCE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Driving at the natural frequency}{ammthree80}
+\begin{frame}{Driving at the natural frequency}
+\hypertarget{page80}{}
+\Testata{80}{\insertframetitle}
+\Esempio{%
+Change the input to $\cos2t$. Both $\cos2t$ and $\sin2t$ already solve the homogeneous equation. Try $x=At\sin2t$.
+\Equazione{x''+4x=4A\cos2t.}This trial also starts at rest at zero. What value of $A$ is required?%
+}{\Grafico{80}}{%
+The resonant response is $x_2(t)=t\sin(2t)/4$. Its envelope grows linearly with time.}
+\TeachingNote{Differentiate once to get $A\sin2t+2At\cos2t$. On differentiating again, the term $-4At\sin2t$ cancels $4x$. The remaining two cosine contributions add.}
+{The roots $\pm2i$ are simple. Only one factor of $t$ is needed. The input supplies energy coherently in the absence of damping.}
+{\href{\MITURL}{MIT OpenCourseWare, 18.03SC, Pure Resonance.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.6.}
+\end{frame}
+
+
+% SLIDE [m03:081] Approaching resonance by a limit
+\renewcommand{\ParteCorrente}{BEATS AND DAMPING}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Approaching resonance by a limit}{ammthree81}
+\begin{frame}{Approaching resonance by a limit}
+\hypertarget{page81}{}
+\Testata{81}{\insertframetitle}
+\Esempio{%
+For a positive driving frequency $\nu\ne2$, the solution from rest is
+\Equazione{x_\nu(t)=\frac{\cos(\nu t)-\cos(2t)}{4-\nu^2}.}For fixed $t$, differentiate numerator and denominator with respect to $\nu$ and let $\nu\to2$.%
+}{\Grafico{81}}{%
+The limit is $t\sin(2t)/4$. At a nearby frequency the response can follow the resonant curve for many cycles before separating.}
+\TeachingNote{The derivatives are $-t\sin(\nu t)$ and $-2\nu$. This calculation concerns the frequency parameter, with time held fixed.}
+{For any fixed $\nu\ne2$ the bound $2/|4-\nu^2|$ is finite. It becomes large near resonance. Pointwise convergence in time gives no uniform bound on the half-line.}
+{\href{\MITURL}{MIT OpenCourseWare, 18.03SC, Pure Resonance.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.6.}
+\end{frame}
+
+
+% SLIDE [m03:082] Beats at two nearby frequencies
+\renewcommand{\ParteCorrente}{BEATS AND DAMPING}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Beats at two nearby frequencies}{ammthree82}
+\begin{frame}{Beats at two nearby frequencies}
+\hypertarget{page82}{}
+\Testata{82}{\insertframetitle}
+\Esempio{%
+Take $\nu=1.8$. Rewrite the numerator using the difference of cosines.
+\Equazione{x_{1.8}(t)=\frac{2\sin(1.9t)\sin(0.1t)}{0.76}.}When does the slow modulation first return to zero?%
+}{\Grafico{82}}{%
+The modulation vanishes at $10\pi$. The response is bounded by $2/0.76$ even over very long intervals.}
+\TeachingNote{The rapid factor has the mean angular frequency and the slow factor has half the frequency difference. Use the absolute value of the slow factor to describe the amplitude.}
+{Contrast this finite beat cycle with exact resonance. A short plot near the start can suggest growth in both cases.}
+{\href{\MITURL}{MIT OpenCourseWare, 18.03SC, Pure Resonance.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.6.}
+\end{frame}
+
+
+% SLIDE [m03:083] Damping limits the periodic response
+\renewcommand{\ParteCorrente}{BEATS AND DAMPING}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Damping limits the periodic response}{ammthree83}
+\begin{frame}{Damping limits the periodic response}
+\hypertarget{page83}{}
+\Testata{83}{\insertframetitle}
+\Esempio{%
+Drive $x''+2\gamma x'+4x=\cos\nu t$ with $\gamma>0$. Use the real part of $He^{i\nu t}$.
+\Equazione{H=\frac1{4-\nu^2+2i\gamma\nu}.}The amplitude after transients decay is $|H|$. Evaluate it at $\nu=2$.%
+}{\Grafico{83}}{%
+At the undamped natural frequency, the amplitude is $1/(4\gamma)$. For $\gamma=0.2$ it is 1.25.}
+\TeachingNote{The maximum for small damping occurs at $\sqrt{4-2\gamma^2}$, slightly below 2. Differentiate the squared denominator. A positive peak frequency exists for $\gamma<\sqrt2$.}
+{With $\gamma>0$ the homogeneous roots have negative real parts, so the steady periodic response attracts every trajectory. At zero damping that reasoning fails.}
+{\href{\MITURL}{MIT OpenCourseWare, 18.03SC, Pure Resonance.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S3.6.}
+\end{frame}
+
+
+% SLIDE [m03:084] A periodic input with one loss rate
+\renewcommand{\ParteCorrente}{MIGRATING BIRDS AT A WETLAND}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A periodic input with one loss rate}{ammthree84}
+\begin{frame}{A periodic input with one loss rate}
+\hypertarget{page84}{}
+\Testata{84}{\insertframetitle}
+\Esempio{%
+Return to $y'+ky=a+b\cos\omega t$ with $k,\omega>0$ and $b>0$. After the transient decays,
+\Equazione{y_p=\frac ak+\frac{b\cos(\omega t-\phi)}{\sqrt{k^2+\omega^2}},\quad\phi=\arctan\frac\omega k.}What time delay corresponds to this phase?%
+}{\Grafico{84}}{%
+The peak delay is $\phi/\omega$. The phase is an angle, while the delay is measured in units of time.}
+\TeachingNote{Solve for the complex amplitude $b/(k+i\omega)$ or equate real coefficients. The constant $a$ fixes the mean and $b$ sets the scale of the oscillation.}
+{A single positive loss rate cannot produce the unbounded resonance of the undamped second-order equation. Its frequency denominator never vanishes.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5 and \S3.5. The periodic response follows by matching coefficients.}
+\end{frame}
+
+
+% SLIDE [m03:085] Seasonal arrivals at a wetland
+\renewcommand{\ParteCorrente}{MIGRATING BIRDS AT A WETLAND}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Seasonal arrivals at a wetland}{ammthree85}
+\begin{frame}{Seasonal arrivals at a wetland}
+\hypertarget{page85}{}
+\Testata{85}{\insertframetitle}
+\Esempio{%
+Suppose birds arrive at a wetland at a rate of $I(t)$ birds per month. Each month the departure rate is $kN$ with $k=0.5$ per month.
+\Equazione{I(t)=60+30\cos(\omega t),\quad\omega=\pi/6.}The count satisfies $N'+kN=I(t)$. Does the largest flock occur when arrivals peak?%
+}{\Grafico{85}}{%
+The flock grows as long as arrivals exceed departures, even when the arrival rate is falling.}
+\TeachingNote{Time zero is the maximum of the annual arrival rate. Compare this example with the voles. There the seasonal term multiplies population. Here it enters as an external flow.}
+{Over a periodic cycle the integral of the derivative vanishes. Mean arrivals are 60 per month. Hence the mean flock size is $60/0.5=120$ birds.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:086] The flock peaks 1.54 months later
+\renewcommand{\ParteCorrente}{MIGRATING BIRDS AT A WETLAND}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The flock peaks 1.54 months later}{ammthree86}
+\begin{frame}{The flock peaks 1.54 months later}
+\hypertarget{page86}{}
+\Testata{86}{\insertframetitle}
+\Esempio{%
+After the transient decays, write the periodic response as
+\Equazione{N_p(t)=120+A\cos(\omega t-\phi).}Matching the sine and cosine terms gives
+\Equazione{A=\frac{30}{\sqrt{k^2+\omega^2}},\quad\phi=\arctan\frac{\omega}{k}.}The largest flock has about 161 birds and occurs $\phi/\omega\approx1.54$ months after peak arrivals.%
+}{\Grafico{86}}{%
+The flock peaks where its count meets the falling dashed curve $I(t)/k$. At that instant $N'=0$.}
+\TeachingNote{Try $N_p=120+a\cos(\omega t)+b\sin(\omega t)$. Then $ka+\omega b=30$ and $kb-\omega a=0$. The coefficients are $a\approx28.62$ and $b\approx29.97$.}
+{Module 01 gives another route. Take the real part of $30e^{i\omega t}/(k+i\omega)$ and add 120. An arbitrary initial count adds a multiple of $e^{-kt}$, which can move the first peak.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:087] When is the room warmest?
+\renewcommand{\ParteCorrente}{THE DAILY TEMPERATURE CYCLE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{When is the room warmest?}{ammthree87}
+\begin{frame}{When is the room warmest?}
+\hypertarget{page87}{}
+\Testata{87}{\insertframetitle}
+\Esempio{%
+Let $t$ count hours from noon. The outdoor temperature is $Q=20+6\cos(\omega t)$ with $\omega=\pi/12$. Set $T'=k(Q-T)$ and $k=0.25$ per hour.
+\Equazione{A=\frac{6k}{\sqrt{k^2+\omega^2}},\qquad \Delta t=\frac{\arctan(\omega/k)}{\omega}.}%
+}{\Grafico{87}}{%
+The indoor temperature peaks near 15:05 at $24.14^\circ$C once the daily pattern has settled.}
+\TeachingNote{Here the input amplitude in the differential equation is $6k$, because the outside temperature is multiplied by $k$. The phase equals that of the migrating flock after rescaling time.}
+{The delay is about $3.088$ hours. Convert the decimal fraction of an hour to minutes. This example uses hours, while the warming probe used minutes.}
+{\href{\CourseTwo}{M. De Corato, Module 02, slide 72.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5, pp. 45–50 and 55–57. Illustrative measurements.}
+\end{frame}
+
+
+% SLIDE [m03:088] Changing the thermal response time
+\renewcommand{\ParteCorrente}{THE DAILY TEMPERATURE CYCLE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Changing the thermal response time}{ammthree88}
+\begin{frame}{Changing the thermal response time}
+\hypertarget{page88}{}
+\Testata{88}{\insertframetitle}
+\Esempio{%
+Keep the same outdoor cycle and reduce $k$ from $0.25$ to $0.10$ per hour. How does the indoor cycle change?
+\Equazione{\frac A6=\frac1{\sqrt{1+(\omega/k)^2}}.}The time constant $1/k$ grows from four to ten hours.%
+}{\Grafico{88}}{%
+The indoor swing falls from $4.14$ to $2.14$ degrees. The delay increases from $3.09$ to about $4.61$ hours.}
+\TeachingNote{Compute the smaller amplitude as $0.6/\sqrt{0.01+(\pi/12)^2}$. The mean remains 20 degrees in both settled cycles.}
+{As $k$ decreases toward zero, the periodic amplitude vanishes and the limiting phase approaches a quarter cycle. At $k=0$ itself the initial temperature never changes.}
+{\href{\CourseTwo}{M. De Corato, Module 02, slide 72.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5, pp. 45–50 and 55–57. Illustrative measurements.}
+\end{frame}
+
+
+% SLIDE [m03:089] Transient and daily cycle
+\renewcommand{\ParteCorrente}{THE DAILY TEMPERATURE CYCLE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Transient and daily cycle}{ammthree89}
+\begin{frame}{Transient and daily cycle}
+\hypertarget{page89}{}
+\Testata{89}{\insertframetitle}
+\Esempio{%
+At noon a window closes with the room at $16^\circ$C. Restore $k=0.25$ per hour. Let $T_p$ denote the settled cycle from slide 87.
+\Equazione{T(t)=T_p(t)+(16-T_p(0))e^{-0.25t}.}How long will the initial discrepancy exceed one degree?%
+}{\Grafico{89}}{%
+At noon $T_p(0)\approx22.86^\circ$C. The discrepancy falls to one degree after about 7.70 hours.}
+\TeachingNote{The initial difference is $16-[20+6k^2/(k^2+\omega^2)]$. Its magnitude decays at rate $k$ even though both temperatures keep changing.}
+{The first maximum may occur later than the maximum of the settled cycle. Compute the first crossing of $T$ and $Q$ before comparing predictions with a measurement.}
+{\href{\CourseTwo}{M. De Corato, Module 02, slide 72.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5, pp. 45–50 and 55–57. Illustrative measurements.}
+\end{frame}
+
+
+% SLIDE [m03:090] From a debt level to a debt ratio
+\renewcommand{\ParteCorrente}{DEBT RATIOS AND FEEDBACK}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{From a debt level to a debt ratio}{ammthree90}
+\begin{frame}{From a debt level to a debt ratio}
+\hypertarget{page90}{}
+\Testata{90}{\insertframetitle}
+\Esempio{%
+Let $D$ be public debt, $Y>0$ nominal GDP and $S$ the primary surplus per year. Assume $D'=iD-S$ and $Y'=gY$.
+\Equazione{B=\frac DY,\qquad B'=(i-g)B-s,\qquad s=S/Y.}What happens when the interest and growth rates agree?%
+}{\Grafico{90}}{%
+If $i=g$, the primary balance alone determines the rate of change of the debt ratio. A surplus reduces it.}
+\TeachingNote{Apply the quotient rule. Take nominal interest and nominal growth over the same time unit. The continuous model abstracts from valuation changes and other stock adjustments.}
+{For $B=0.8$, $i=0.05$ and $g=0.03$, a surplus flow of $0.016$ times GDP per year keeps the ratio constant. This is a classroom calculation.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 89–92.} \href{\COREURL}{CORE Econ, Public Debt, section 5.} The continuous model and numerical targets are classroom examples.}
+\end{frame}
+
+
+% SLIDE [m03:091] Which sign gives the equilibrium?
+\renewcommand{\ParteCorrente}{DEBT RATIOS AND FEEDBACK}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Which sign gives the equilibrium?}{ammthree91}
+\begin{frame}{Which sign gives the equilibrium?}
+\hypertarget{page91}{}
+\Testata{91}{\insertframetitle}
+\Esempio{%
+Put $r=i-g$ and adopt the rule $s=s_0+\phi B$. The equation is
+\Equazione{B'=(r-\phi)B-s_0.}Set the derivative to zero and solve when $r\ne\phi$. Check the sign by substitution.%
+}{\Grafico{91}}{%
+The equilibrium is $B_*=s_0/(r-\phi)$. With $r=0.03$, $\phi=0.05$ and $s_0=0.02$, it equals $-1$.}
+\TeachingNote{Substitute $-1$ to obtain $(-0.02)(-1)-0.02=0$. Substituting $+1$ gives $-0.04$. The equilibrium is stable because the slope is negative.}
+{A negative ratio represents assets if $B$ measures net debt. For gross debt the model needs a boundary rule at zero. The algebra alone cannot supply that interpretation.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 89–92.} \href{\COREURL}{CORE Econ, Public Debt, section 5.} The continuous model and numerical targets are classroom examples.}
+\end{frame}
+
+
+% SLIDE [m03:092] The equal-rate case
+\renewcommand{\ParteCorrente}{DEBT RATIOS AND FEEDBACK}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The equal-rate case}{ammthree92}
+\begin{frame}{The equal-rate case}
+\hypertarget{page92}{}
+\Testata{92}{\insertframetitle}
+\Esempio{%
+Let $a=r-\phi$. For $a\ne0$, the solution through $B_0$ is
+\Equazione{B(t)=B_*+(B_0-B_*)e^{at}.}At $a=0$ the formula for $B_*$ fails. Solve the differential equation directly.%
+}{\Grafico{92}}{%
+When $r=\phi$ the path is $B_0-s_0t$. If $s_0=0$ as well, every starting ratio stays constant.}
+\TeachingNote{With $B_0=0.8$ and $s_0=0.02$ the equal-rate path reaches zero after 40 years. Continuing below zero assumes net debt.}
+{The limit also follows from $B_0e^{at}-s_0(e^{at}-1)/a$. On a finite time interval the paths vary continuously through $a=0$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 89–92.} \href{\COREURL}{CORE Econ, Public Debt, section 5.} The continuous model and numerical targets are classroom examples.}
+\end{frame}
+
+
+% SLIDE [m03:093] A rule for a positive target
+\renewcommand{\ParteCorrente}{A POSITIVE DEBT TARGET}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A rule for a positive target}{ammthree93}
+\begin{frame}{A rule for a positive target}
+\hypertarget{page93}{}
+\Testata{93}{\insertframetitle}
+\Esempio{%
+Choose a desired ratio $b_*>0$ and write $r=i-g$. The primary surplus at the target must equal $rb_*$. Set
+\Equazione{s(B)=rb_*+\phi(B-b_*).}Substituting gives $(B-b_*)'=(r-\phi)(B-b_*)$.%
+}{\Grafico{93}}{%
+For $r=0.02$ and $b_*=0.60$, the rule requires an annual surplus of 1.2 percent of GDP at the target.}
+\TeachingNote{When $\phi>r$, the gap contracts from either side. The intercept of the surplus rule is $(r-\phi)b_*$, which is negative in this case.}
+{The target and response coefficients are illustrative. Ask students to separate the accounting identity from the behavioural rule added to close the model.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 89–92.} \href{\COREURL}{CORE Econ, Public Debt, section 5.} The continuous model and numerical targets are classroom examples.}
+\end{frame}
+
+
+% SLIDE [m03:094] How fast does the gap close?
+\renewcommand{\ParteCorrente}{A POSITIVE DEBT TARGET}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{How fast does the gap close?}{ammthree94}
+\begin{frame}{How fast does the gap close?}
+\hypertarget{page94}{}
+\Testata{94}{\insertframetitle}
+\Esempio{%
+Take $B_0=0.90$, $b_*=0.60$, $r=0.02$ and $\phi=0.07$ per year. Then
+\Equazione{B(t)=0.60+0.30e^{-0.05t}.}When does the ratio first reach 0.75? What feedback would halve the gap in ten years?%
+}{\Grafico{94}}{%
+The half-life is 13.86 years. A ten-year half-life requires $\phi=0.02+\ln2/10\approx0.0893$ per year.}
+\TeachingNote{The half-life concerns the gap from the target. Halving the debt ratio itself would take it below the limiting value in this example.}
+{The same exponential appears for the island colony. The rate now equals the difference between feedback and the interest-growth gap.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 89–92.} \href{\COREURL}{CORE Econ, Public Debt, section 5.} The continuous model and numerical targets are classroom examples.}
+\end{frame}
+
+
+% SLIDE [m03:095] A change in the interest-growth gap
+\renewcommand{\ParteCorrente}{A CHANGE IN EQUILIBRIUM}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A change in the interest-growth gap}{ammthree95}
+\begin{frame}{A change in the interest-growth gap}
+\hypertarget{page95}{}
+\Testata{95}{\insertframetitle}
+\Esempio{%
+Keep the rule $s(B)=0.012+0.07(B-0.60)$. Suppose $r$ rises from 0.02 to 0.04 when $B=0.60$.
+\Equazione{B'=0.04B-0.012-0.07(B-0.60).}Does the old target remain an equilibrium?%
+}{\Grafico{95}}{%
+The new equation is $B'=0.03-0.03B$. The ratio rises toward 1 even though deviations from that new level decay.}
+\TeachingNote{At the old target the derivative is $0.012$ per year. To keep the target fixed, raise the surplus at that point from $0.012$ to $0.024$.}
+{Separate the position of the equilibrium from its stability. A stable adjustment process can converge to a different target after parameters change.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 89–92.} \href{\COREURL}{CORE Econ, Public Debt, section 5.} The continuous model and numerical targets are classroom examples.}
+\end{frame}
+
+
+% SLIDE [m03:096] Testing a proposed equilibrium
+\renewcommand{\ParteCorrente}{A CHANGE IN EQUILIBRIUM}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Testing a proposed equilibrium}{ammthree96}
+\begin{frame}{Testing a proposed equilibrium}
+\hypertarget{page96}{}
+\Testata{96}{\insertframetitle}
+\Esempio{%
+For $y'=a+by$ with $b\ne0$, first solve $a+by_*=0$. Then subtract the equilibrium equation.
+\Equazione{u=y-y_*,\qquad u'=bu.}Compare immigration into a colony, a loan with steady payments and the debt target.%
+}{\Grafico{96}}{%
+The sign of $b$ determines stability. The units and allowed range of $y$ determine whether the equilibrium is meaningful.}
+\TeachingNote{For the colony $b=-0.2$ and $y_*=300$. For the loan $b=0.08$ and $y_*=12.5$. The latter separates repayment from growth.}
+{For a nonlinear growth law the slope need not be constant. Use the derivative at a chosen equilibrium and keep track of the discarded terms on slide 97.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 89–92.} \href{\COREURL}{CORE Econ, Public Debt, section 5.} The continuous model and numerical targets are classroom examples.}
+\end{frame}
+
+
+% SLIDE [m03:097] A linear approximation near carrying capacity
+\renewcommand{\ParteCorrente}{NEAR CARRYING CAPACITY}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A linear approximation near carrying capacity}{ammthree97}
+\begin{frame}{A linear approximation near carrying capacity}
+\hypertarget{page97}{}
+\Testata{97}{\insertframetitle}
+\Esempio{%
+Return to the logistic model of Module 02. Measure a herd in hundreds of animals and time in years. Put $N=10+u$.
+\Equazione{N'=N(1-N/10)=-u-u^2/10.}When $|u|$ is small relative to 10, dropping the quadratic term gives $u'=-u$.%
+}{\Grafico{97}}{%
+For $u\ne0$, the magnitude of the quadratic term relative to the linear term is $|u|/10$.}
+\TeachingNote{This is a local approximation to a nonlinear law. At $N=8$ the quadratic term is one fifth of the linear term in magnitude. At $N=2$ it is four fifths.}
+{Both growth rates use hundreds of animals per year. The tangent line lies above the concave parabola. The original model also has an equilibrium at zero that the approximation loses.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:098] How accurate is the linear approximation?
+\renewcommand{\ParteCorrente}{NEAR CARRYING CAPACITY}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{How accurate is the linear approximation?}{ammthree98}
+\begin{frame}{How accurate is the linear approximation?}
+\hypertarget{page98}{}
+\Testata{98}{\insertframetitle}
+\Esempio{%
+Use the exact logistic solution and its linear approximation for the same initial herd size.
+\Equazione{N(t)=\frac{10}{1+(10/N_0-1)e^{-t}},}
+\Equazione{N_{\rm lin}(t)=10+(N_0-10)e^{-t}.}Compare the predictions after one year for $N_0=8$ and $N_0=2$.%
+}{\Grafico{98}}{%
+The linear estimate is high by about 11 animals for a herd of 800 and by 301 for a herd of 200.}
+\TeachingNote{With $N_0=8$, the exact value is 9.158 and the linear value is 9.264. With $N_0=2$, they are 4.046 and 7.057. Multiply by 100 before rounding differences.}
+{Compare solutions under identical initial conditions. Agreement on the limiting population is a weak test of the approximation during the transition.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. The chosen parameters are illustrative.}
+\end{frame}
+
+
+% SLIDE [m03:099] The Essex registers, 1811 to 1831
+\renewcommand{\ParteCorrente}{THE ESSEX REGISTERS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The Essex registers, 1811 to 1831}{ammthree99}
+\begin{frame}{The Essex registers, 1811 to 1831}
+\hypertarget{page99}{}
+\Testata{99}{\insertframetitle}
+\Esempio{%
+Verhulst published annual register counts for Essex in 1838. Module 02 used three of them to fit a logistic curve. Can a linear equation fit the same observations?
+\Equazione{\begin{array}{c|rrr}\text{Year}&1811&1821&1831\\\hline P&252{,}473&289{,}424&317{,}233\end{array}}Keep the other 18 years for a separate check.%
+}{\Grafico{99}}{%
+Use the gold points to fit both models, then compare their errors at each blue point.}
+\TeachingNote{Use the parish register column. The separate historical formula column belongs to Verhulst. Both fits in this exercise use modern calculations from the register counts.}
+{Let $t=0$ in 1811. Write $P_j=P(10j)$ for the three chosen years. The first decade adds 36,951 people, the second adds 27,809. What equation could produce decreasing increments?}
+{\href{\EssexURL}{P.-F. Verhulst (1838), English translation by D. H. Delphenich, pp. 6–7.} \href{\CourseTwo}{Module 02, slides 49 and 59–60.}}
+\end{frame}
+
+
+% SLIDE [m03:100] A linear fit to the three counts
+\renewcommand{\ParteCorrente}{THE ESSEX REGISTERS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A linear fit to the three counts}{ammthree100}
+\begin{frame}{A linear fit to the three counts}
+\hypertarget{page100}{}
+\Testata{100}{\insertframetitle}
+\Esempio{%
+Try $P'=k(L-P)$, with $P(0)=P_0$. The solution is $P(t)=L+(P_0-L)e^{-kt}$. Successive ten-year increments have ratio
+\Equazione{q=\frac{P_2-P_1}{P_1-P_0}=e^{-10k}\approx0.75259.}This gives $k\approx0.02842$ per year and $L\approx401{,}825$ people.%
+}{\Grafico{100}}{%
+For 1816, the linear fit gives 272,259 people. The register reports 270,270.}
+\TeachingNote{Subtract two consecutive solution values to obtain $P_{j+1}-P_j=(P_0-L)(q-1)q^j$. The ratio cancels the scale. The annual coefficient is about 0.0284233 and the fitted limit is 401,825.}
+{Use $k=-\ln(q)/10$ and $L=(P_1-qP_0)/(1-q)$. The counts determine these parameters. They give no separate evidence for a particular migration mechanism. Keep full precision in the calculation.}
+{\href{\EssexURL}{P.-F. Verhulst (1838), English translation by D. H. Delphenich, pp. 6–7.} \href{\CourseTwo}{Module 02, slides 49 and 59–60.}}
+\end{frame}
+
+
+% SLIDE [m03:101] Which curve fits the other 18 years?
+\renewcommand{\ParteCorrente}{THE ESSEX REGISTERS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Which curve fits the other 18 years?}{ammthree101}
+\begin{frame}{Which curve fits the other 18 years?}
+\hypertarget{page101}{}
+\Testata{101}{\insertframetitle}
+\Esempio{%
+For the logistic model, $1/P$ follows a linear equation. Apply the same three-point calculation to the reciprocals and invert the result.\par For each unused year, set $e_j=\widehat P_j-P_j$. Compare the mean absolute errors.
+\Equazione{\mathrm{MAE}=\frac{1}{18}\sum_{j\ \mathrm{unused}}|e_j|.}%
+}{\Grafico{101}}{%
+The mean absolute errors are 1,046 people for the linear fit and 965 for the logistic fit.}
+\TeachingNote{For logistic growth, $U=1/P$ satisfies $U'+rU=r/K$. The fit gives $K\approx370{,}384$ and $r\approx0.05126$ per year. The two limits differ by over 31,000 people.}
+{The signed errors cluster across nearby years. Neither method uses the 18 check values for fitting. A forecast beyond 1831 would need later observations for evaluation.}
+{\href{\EssexURL}{P.-F. Verhulst (1838), English translation by D. H. Delphenich, pp. 6–7.} \href{\CourseTwo}{Module 02, slides 49 and 59–60.}}
+\end{frame}
+
+
+% SLIDE [m03:102] What can a population count establish?
+\renewcommand{\ParteCorrente}{WHAT COUNTS CAN TELL US}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{What can a population count establish?}{ammthree102}
+\begin{frame}{What can a population count establish?}
+\hypertarget{page102}{}
+\Testata{102}{\insertframetitle}
+\Esempio{%
+The Italian balance gives a net change before the adjustment. The Essex table gives 21 annual counts. Which extra observations would help us distinguish the mechanisms?
+\Equazione{P'=rP+m,\qquad P'=rP(1-P/K).}Both laws can describe growth over a finite interval.%
+}{\Grafico{102}}{%
+Counts constrain a trajectory. Separate records of births, deaths and migration let us test the proposed flows.}
+\TeachingNote{Return to slide 3. If independent vital statistics fix natural change, the remaining balance identifies net migration after the statistical adjustment. A single net change alone was insufficient.}
+{For Essex the withheld counts compare interpolation between calibration dates. A later census would test extrapolation. Ask for one new measurement that would discriminate between the two mechanisms.}
+{\href{\IstatURL}{Istat, Table 6.} \href{\EssexURL}{P.-F. Verhulst (1838), English translation by D. H. Delphenich, pp. 6–7.} \href{\CourseTwo}{Module 02, slides 49 and 59–60.}}
+\end{frame}
+
+
+% SLIDE [m03:103] Part I. First-order equations and population balance
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte1}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part I. First-order equations and population balance}{ammthree103}
+\begin{frame}{Part I. First-order equations and population balance}
+\hypertarget{page103}{}\hypertarget{indiceparte1}{}
+\Testata{103}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{185}{page2}{01}{Italy in 2024}{02}
+\VoceIndice{51}{238}{page5}{02}{Linear equations}{05}
+\VoceIndice{51}{291}{page7}{03}{Superposition and the product rule}{07}
+\VoceIndice{51}{344}{page9}{04}{The integrating factor}{09}
+\VoceIndice{51}{397}{page11}{05}{An island colony}{11}
+\VoceIndice{51}{450}{page13}{06}{Survival of marked birds}{13}
+\VoceIndice{51}{503}{page15}{07}{Seasonal growth in a meadow}{15}
+\VoceIndice{51}{556}{page17}{08}{A changing direction field}{17}
+\VoceIndice{51}{609}{page19}{09}{A logarithmic solution}{19}
+\VoceIndice{669}{185}{page21}{10}{A singular coefficient}{21}
+\VoceIndice{669}{238}{page23}{11}{A probe in a warming room}{23}
+\VoceIndice{669}{291}{page25}{12}{Reciprocal populations}{25}
+\VoceIndice{669}{344}{page27}{13}{Two fishing rules}{27}
+\VoceIndice{669}{397}{page29}{14}{Restocking a lake}{29}
+\VoceIndice{669}{450}{page31}{15}{Two connected reserves}{31}
+\VoceIndice{669}{503}{page33}{16}{Loan repayment}{33}
+\VoceIndice{669}{556}{page35}{17}{Price adjustment}{35}
+\end{PaginaACQ}
+\TeachingNote{Begin with the annual balance, then compare the contributions from initial conditions and subsequent arrivals. Finish with the price adjustment after a change of target.}
+{Each entry opens the first slide for that topic. The study guide includes a question and a worked answer. Slide numbers and note numbers match.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 4–27 and 80–88.}}
+\end{frame}
+
+
+% SLIDE [m03:104] Part II. Characteristic roots and life stages
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte2}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part II. Characteristic roots and life stages}{ammthree104}
+\begin{frame}{Part II. Characteristic roots and life stages}
+\hypertarget{page104}{}\hypertarget{indiceparte2}{}
+\Testata{104}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{185}{page37}{18}{Euler’s exponential trial}{37}
+\VoceIndice{51}{256}{page39}{19}{Initial data and the Wronskian}{39}
+\VoceIndice{51}{327}{page42}{20}{Juveniles and adults}{42}
+\VoceIndice{51}{398}{page44}{21}{Seeds and seedlings}{44}
+\VoceIndice{51}{469}{page46}{22}{Repeated roots}{46}
+\VoceIndice{51}{540}{page48}{23}{Complex roots and phase portraits}{48}
+\VoceIndice{51}{611}{page50}{24}{A saddle}{50}
+\VoceIndice{669}{185}{page52}{25}{An outward spiral}{52}
+\VoceIndice{669}{256}{page54}{26}{A repeated negative root}{54}
+\VoceIndice{669}{327}{page56}{27}{Stability from the roots}{56}
+\VoceIndice{669}{398}{page57}{28}{Inventory and damping}{57}
+\VoceIndice{669}{469}{page59}{29}{The inventory envelope}{59}
+\VoceIndice{669}{540}{page61}{30}{Inventory turning points}{61}
+\VoceIndice{669}{611}{page63}{31}{Estimating the damping ratio}{63}
+\end{PaginaACQ}
+\TeachingNote{Use the cohort and germination problems to distinguish the two real-root cases. Compare the three phase portraits before moving to the inventory model.}
+{Each entry opens the first slide for that topic. The study guide includes a question and a worked answer. Slide numbers and note numbers match.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 29–32, 39–52 and 93–97.}}
+\end{frame}
+
+
+% SLIDE [m03:105] Part III. Forcing and model comparison
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte3}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part III. Forcing and model comparison}{ammthree105}
+\begin{frame}{Part III. Forcing and model comparison}
+\hypertarget{page105}{}\hypertarget{indiceparte3}{}
+\Testata{105}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{185}{page65}{32}{Particular solutions}{65}
+\VoceIndice{51}{238}{page66}{33}{Undetermined coefficients}{66}
+\VoceIndice{51}{291}{page68}{34}{A quadratic input}{68}
+\VoceIndice{51}{344}{page70}{35}{A forced saddle}{70}
+\VoceIndice{51}{397}{page72}{36}{An exponential input}{72}
+\VoceIndice{51}{450}{page75}{37}{A sinusoidal input}{75}
+\VoceIndice{51}{503}{page77}{38}{Suppressing an unstable mode}{77}
+\VoceIndice{51}{556}{page79}{39}{Pure resonance}{79}
+\VoceIndice{51}{609}{page81}{40}{Beats and damping}{81}
+\VoceIndice{669}{185}{page84}{41}{Migrating birds at a wetland}{84}
+\VoceIndice{669}{238}{page87}{42}{The daily temperature cycle}{87}
+\VoceIndice{669}{291}{page90}{43}{Debt ratios and feedback}{90}
+\VoceIndice{669}{344}{page93}{44}{A positive debt target}{93}
+\VoceIndice{669}{397}{page95}{45}{A change in equilibrium}{95}
+\VoceIndice{669}{450}{page97}{46}{Near carrying capacity}{97}
+\VoceIndice{669}{503}{page99}{47}{The Essex registers}{99}
+\VoceIndice{669}{556}{page102}{48}{What counts can tell us}{102}
+\end{PaginaACQ}
+\TeachingNote{Start from one forced solution, then fit initial data. Contrast the unbounded responses on slides 73, 77 and 80 before asking how to evaluate a population model.}
+{Each entry opens the first slide for that topic. The study guide includes a question and a worked answer. Slide numbers and note numbers match.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 33–38, 53–78 and 89–92.}}
+\end{frame}
+
+
+% SLIDE [m03:106] Data and historical readings
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page107}
+\renewcommand{\NomeParte}{Methods}
+\pdfbookmark[1]{Data and historical readings}{ammthree106}
+\begin{frame}{Data and historical readings}
+\hypertarget{page106}{}
+\Testata{106}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{2024}{\href{\IstatURL}{Istat, Italian demographic balance, Table 6, p. 9}}{2}{p. 02}
+\SourceRow{240}{1743}{\href{\EulerURL}{Euler, De integratione aequationum differentialium altiorum graduum, E62}}{38}{p. 38}
+\SourceRow{294}{1838}{\href{\EssexURL}{Verhulst, annual Essex register counts, English edition, pp. 6–7}}{99}{p. 99}
+\SourceRow{348}{MIT}{\href{\MITURL}{MIT OpenCourseWare, 18.03SC, Pure Resonance}}{80}{p. 80}
+\SourceRow{402}{CORE}{\href{\COREURL}{CORE Econ, Public Debt, section 5, the interest-growth gap}}{90}{p. 90}
+\SourceRow{456}{AMM 02}{\href{\CourseTwo}{Ordinary differential equations, Essex and the warming room}}{23}{p. 23}
+\SourceRow{510}{Next}{\hyperlink{page107}{Textbook chapters and worked examples}}{107}{p. 107}
+\Scrivi{52}{575}{21}{secondario}{Select a title to open the reading or a page number to return to the lecture.}
+\Scrivi{52}{607}{20}{secondario}{The Italian and Essex counts are historical data. The other ten population examples use illustrative parameters.}
+\end{PaginaACQ}
+\TeachingNote{The Italian balance uses the final figures for 2024. The Essex table distinguishes the register counts from the figures obtained with the published historical formula.}
+{The English edition of Verhulst contains the table on pages 6 and 7. Both fitted models in this lecture use the same three observations.}
+{\href{\IstatURL}{Istat, \emph{Censimento e dinamica della popolazione}, 2024, Table 6, p. 9.} Release of 18 December 2025. \href{\EssexURL}{P.-F. Verhulst (1838), English translation by D. H. Delphenich, pp. 6–7.} \href{\CourseTwo}{Module 02, slides 49 and 59–60.}}
+\end{frame}
+
+
+% SLIDE [m03:107] Mathematical methods
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page108}
+\renewcommand{\NomeParte}{Lecture}
+\pdfbookmark[1]{Mathematical methods}{ammthree107}
+\begin{frame}{Mathematical methods}
+\hypertarget{page107}{}
+\Testata{107}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{1.5}{Integrating factors and thermal response}{9}{p. 09}
+\SourceRow{240}{2.1–2.2}{Population models, logistic growth and withdrawal}{27}{p. 27}
+\SourceRow{294}{3.1–3.3}{Initial data, linear independence and characteristic roots}{40}{p. 40}
+\SourceRow{348}{3.4}{Free oscillations and damping}{58}{p. 58}
+\SourceRow{402}{3.5}{Particular solutions and undetermined coefficients}{66}{p. 66}
+\SourceRow{456}{3.6}{Forced oscillations and resonance}{80}{p. 80}
+\SourceRow{510}{4.1–4.2}{First-order systems and elimination}{42}{p. 42}
+\Scrivi{52}{575}{21}{secondario}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th edition.}
+\Scrivi{52}{607}{20}{secondario}{The left column gives textbook sections. \hyperlink{page108}{Select here for the original lecture and its worked examples.}}
+\end{PaginaACQ}
+\TeachingNote{Use the first-order chapter for the integrating factor. Chapters 3 and 4 give complementary ways of studying a two-stage cohort.}
+{For a second derivation of the repeated mode, compare the integrating factor for the seedling count with the limit of two distinct modes.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., Chapters 1–4. \href{\MITURL}{MIT OpenCourseWare, Pure Resonance.}}
+\end{frame}
+
+
+% SLIDE [m03:108] The original lecture
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page106}
+\renewcommand{\NomeParte}{Readings}
+\pdfbookmark[1]{The original lecture}{ammthree108}
+\begin{frame}{The original lecture}
+\hypertarget{page108}{}
+\Testata{108}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{4–27}{Linearity, integrating factors and three first-order examples}{5}{p. 05}
+\SourceRow{240}{29–32}{Second-order equations and the characteristic polynomial}{37}{p. 37}
+\SourceRow{294}{39–52}{Three homogeneous equations and phase portraits}{50}{p. 50}
+\SourceRow{348}{33–38}{Particular solutions and trial functions}{65}{p. 65}
+\SourceRow{402}{53–78}{Polynomial, exponential and trigonometric inputs}{68}{p. 68}
+\SourceRow{456}{80–88}{Loan balances and price adjustment}{33}{p. 33}
+\SourceRow{510}{89–97}{Fiscal feedback and inventory adjustment}{91}{p. 91}
+\Scrivi{52}{575}{21}{secondario}{\href{\SourceCourse}{M. De Corato, Linear differential equations, 19 February 2026, version 9. Open the original lecture.}}
+\Scrivi{52}{607}{20}{secondario}{Left column, pages in the original lecture. Right column, pages in this edition. \hyperlink{page2}{Return to the opening problem.}}
+\end{PaginaACQ}
+\TeachingNote{The original examples appear beside the methods they illustrate. The study guide lists each example and its page in this edition.}
+{The new examples use the English course template, including vector drawings, linked topic indexes and separate teaching notes. The lab records each numerical assumption.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear differential equations}, pp. 1–97.} \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica.}}
+\end{frame}
+
+\end{document}

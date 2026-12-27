@@ -744,6 +744,459 @@ window.CORSO = {
         }
       ],
       "intro": "Use two temperature readings to predict a third. The same question about rates of change arises in a mixing tank and in the growth of a population."
+    },
+    {
+      "id": 3,
+      "name": "Linear differential equations",
+      "titles": [
+        "Linear differential equations",
+        "Italy's population balance in 2024",
+        "What can two counts tell us about migration?",
+        "Contents of the module",
+        "What makes an equation linear?",
+        "The order and the leading coefficient",
+        "Adding solutions",
+        "A factor that produces a derivative",
+        "The integrating factor",
+        "How long does an input persist?",
+        "Can immigration sustain an island colony?",
+        "When will the colony reach 200 birds?",
+        "A marked cohort with increasing mortality",
+        "Survival in successive five-year periods",
+        "A growing spring population of voles",
+        "Seasonal growth over a full year",
+        "A constant solution in a changing field",
+        "The solution through a given point",
+        "Dividing by a variable coefficient",
+        "Where does the solution turn?",
+        "The same factor with a new input",
+        "Which curve can pass through zero?",
+        "A probe in a warming room",
+        "The probe reaches its minimum",
+        "Turning a growth law into a linear equation",
+        "Recovering a population from its reciprocal",
+        "A fixed catch in a lake",
+        "A catch proportional to the stock",
+        "When should a lake receive 200 fish?",
+        "Which plan provides more fish over the year?",
+        "A corridor between two reserves",
+        "When do the reserves have equal populations?",
+        "Can the payment cover the interest?",
+        "The last payment",
+        "A price moves toward a target",
+        "A sudden change of target",
+        "Why do we need two initial values?",
+        "Euler and the exponential trial",
+        "Two real roots give two modes",
+        "Fitting position and velocity",
+        "Fitting two decaying modes",
+        "A cohort of 600 hatchlings",
+        "When does the adult population peak?",
+        "Seeds and seedlings with equal loss rates",
+        "Why the solution contains a factor of time",
+        "What happens when the roots merge?",
+        "Checking the repeated root",
+        "Complex roots and real motion",
+        "A phase portrait records the velocity",
+        "One growing and one decaying mode",
+        "The stable line of a saddle",
+        "Oscillations with growing amplitude",
+        "An outward spiral",
+        "Two constants for one repeated root",
+        "Approaching the origin along one direction",
+        "Reading stability from the roots",
+        "An inventory returns to its target",
+        "Three levels of damping",
+        "The oscillation from a given initial stock",
+        "The envelope of a damped cycle",
+        "When is the first shortage largest?",
+        "The inventory cycle in the phase plane",
+        "Why the spiral contracts",
+        "Estimating damping from two peaks",
+        "What changes when a force acts?",
+        "Choosing a trial function",
+        "When the trial is already a solution",
+        "A quadratic input",
+        "Matching the three powers",
+        "The quadratic response from rest",
+        "Which phase portrait belongs to the model?",
+        "An oscillator driven by an exponential",
+        "An exponential response from rest",
+        "Energy supplied by an input",
+        "A sinusoidal input and a positive root",
+        "A bounded particular solution",
+        "Why does the response grow?",
+        "Removing the growing mode",
+        "Driving below the natural frequency",
+        "Driving at the natural frequency",
+        "Approaching resonance by a limit",
+        "Beats at two nearby frequencies",
+        "Damping limits the periodic response",
+        "A periodic input with one loss rate",
+        "Seasonal arrivals at a wetland",
+        "The flock peaks 1.54 months later",
+        "When is the room warmest?",
+        "Changing the thermal response time",
+        "Transient and daily cycle",
+        "From a debt level to a debt ratio",
+        "Which sign gives the equilibrium?",
+        "The equal-rate case",
+        "A rule for a positive target",
+        "How fast does the gap close?",
+        "A change in the interest-growth gap",
+        "Testing a proposed equilibrium",
+        "A linear approximation near carrying capacity",
+        "How accurate is the linear approximation?",
+        "The Essex registers, 1811 to 1831",
+        "A linear fit to the three counts",
+        "Which curve fits the other 18 years?",
+        "What can a population count establish?",
+        "Part I. First-order equations and population balance",
+        "Part II. Characteristic roots and life stages",
+        "Part III. Forcing and model comparison",
+        "Data and historical readings",
+        "Mathematical methods",
+        "The original lecture"
+      ],
+      "pdf": "Slide/Modulo_03/Modulo_03_en.pdf",
+      "notes": "Slide/Modulo_03/Modulo_03_notes_en.pdf",
+      "source": "Sorgenti/Modulo_03_en.tex",
+      "lab": "Laboratorio/linear.py",
+      "parts": [
+        {
+          "name": "First-order equations and population balance",
+          "index": 103,
+          "lessons": [
+            {
+              "id": "M3.01",
+              "name": "Italy in 2024",
+              "start": 2,
+              "end": 3
+            },
+            {
+              "id": "M3.02",
+              "name": "Linear equations",
+              "start": 5,
+              "end": 6
+            },
+            {
+              "id": "M3.03",
+              "name": "Superposition and the product rule",
+              "start": 7,
+              "end": 8
+            },
+            {
+              "id": "M3.04",
+              "name": "The integrating factor",
+              "start": 9,
+              "end": 10
+            },
+            {
+              "id": "M3.05",
+              "name": "An island colony",
+              "start": 11,
+              "end": 12
+            },
+            {
+              "id": "M3.06",
+              "name": "Survival of marked birds",
+              "start": 13,
+              "end": 14
+            },
+            {
+              "id": "M3.07",
+              "name": "Seasonal growth in a meadow",
+              "start": 15,
+              "end": 16
+            },
+            {
+              "id": "M3.08",
+              "name": "A changing direction field",
+              "start": 17,
+              "end": 18
+            },
+            {
+              "id": "M3.09",
+              "name": "A logarithmic solution",
+              "start": 19,
+              "end": 20
+            },
+            {
+              "id": "M3.10",
+              "name": "A singular coefficient",
+              "start": 21,
+              "end": 22
+            },
+            {
+              "id": "M3.11",
+              "name": "A probe in a warming room",
+              "start": 23,
+              "end": 24
+            },
+            {
+              "id": "M3.12",
+              "name": "Reciprocal populations",
+              "start": 25,
+              "end": 26
+            },
+            {
+              "id": "M3.13",
+              "name": "Two fishing rules",
+              "start": 27,
+              "end": 28
+            },
+            {
+              "id": "M3.14",
+              "name": "Restocking a lake",
+              "start": 29,
+              "end": 30
+            },
+            {
+              "id": "M3.15",
+              "name": "Two connected reserves",
+              "start": 31,
+              "end": 32
+            },
+            {
+              "id": "M3.16",
+              "name": "Loan repayment",
+              "start": 33,
+              "end": 34
+            },
+            {
+              "id": "M3.17",
+              "name": "Price adjustment",
+              "start": 35,
+              "end": 36
+            }
+          ]
+        },
+        {
+          "name": "Characteristic roots and life stages",
+          "index": 104,
+          "lessons": [
+            {
+              "id": "M3.18",
+              "name": "Euler’s exponential trial",
+              "start": 37,
+              "end": 38
+            },
+            {
+              "id": "M3.19",
+              "name": "Initial data and the Wronskian",
+              "start": 39,
+              "end": 41
+            },
+            {
+              "id": "M3.20",
+              "name": "Juveniles and adults",
+              "start": 42,
+              "end": 43
+            },
+            {
+              "id": "M3.21",
+              "name": "Seeds and seedlings",
+              "start": 44,
+              "end": 45
+            },
+            {
+              "id": "M3.22",
+              "name": "Repeated roots",
+              "start": 46,
+              "end": 47
+            },
+            {
+              "id": "M3.23",
+              "name": "Complex roots and phase portraits",
+              "start": 48,
+              "end": 49
+            },
+            {
+              "id": "M3.24",
+              "name": "A saddle",
+              "start": 50,
+              "end": 51
+            },
+            {
+              "id": "M3.25",
+              "name": "An outward spiral",
+              "start": 52,
+              "end": 53
+            },
+            {
+              "id": "M3.26",
+              "name": "A repeated negative root",
+              "start": 54,
+              "end": 55
+            },
+            {
+              "id": "M3.27",
+              "name": "Stability from the roots",
+              "start": 56,
+              "end": 56
+            },
+            {
+              "id": "M3.28",
+              "name": "Inventory and damping",
+              "start": 57,
+              "end": 58
+            },
+            {
+              "id": "M3.29",
+              "name": "The inventory envelope",
+              "start": 59,
+              "end": 60
+            },
+            {
+              "id": "M3.30",
+              "name": "Inventory turning points",
+              "start": 61,
+              "end": 62
+            },
+            {
+              "id": "M3.31",
+              "name": "Estimating the damping ratio",
+              "start": 63,
+              "end": 64
+            }
+          ]
+        },
+        {
+          "name": "Forcing and model comparison",
+          "index": 105,
+          "lessons": [
+            {
+              "id": "M3.32",
+              "name": "Particular solutions",
+              "start": 65,
+              "end": 65
+            },
+            {
+              "id": "M3.33",
+              "name": "Undetermined coefficients",
+              "start": 66,
+              "end": 67
+            },
+            {
+              "id": "M3.34",
+              "name": "A quadratic input",
+              "start": 68,
+              "end": 69
+            },
+            {
+              "id": "M3.35",
+              "name": "A forced saddle",
+              "start": 70,
+              "end": 71
+            },
+            {
+              "id": "M3.36",
+              "name": "An exponential input",
+              "start": 72,
+              "end": 74
+            },
+            {
+              "id": "M3.37",
+              "name": "A sinusoidal input",
+              "start": 75,
+              "end": 76
+            },
+            {
+              "id": "M3.38",
+              "name": "Suppressing an unstable mode",
+              "start": 77,
+              "end": 78
+            },
+            {
+              "id": "M3.39",
+              "name": "Pure resonance",
+              "start": 79,
+              "end": 80
+            },
+            {
+              "id": "M3.40",
+              "name": "Beats and damping",
+              "start": 81,
+              "end": 83
+            },
+            {
+              "id": "M3.41",
+              "name": "Migrating birds at a wetland",
+              "start": 84,
+              "end": 86
+            },
+            {
+              "id": "M3.42",
+              "name": "The daily temperature cycle",
+              "start": 87,
+              "end": 89
+            },
+            {
+              "id": "M3.43",
+              "name": "Debt ratios and feedback",
+              "start": 90,
+              "end": 92
+            },
+            {
+              "id": "M3.44",
+              "name": "A positive debt target",
+              "start": 93,
+              "end": 94
+            },
+            {
+              "id": "M3.45",
+              "name": "A change in equilibrium",
+              "start": 95,
+              "end": 96
+            },
+            {
+              "id": "M3.46",
+              "name": "Near carrying capacity",
+              "start": 97,
+              "end": 98
+            },
+            {
+              "id": "M3.47",
+              "name": "The Essex registers",
+              "start": 99,
+              "end": 101
+            },
+            {
+              "id": "M3.48",
+              "name": "What counts can tell us",
+              "start": 102,
+              "end": 102
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "page": 43,
+          "label": "Hatchlings and adults",
+          "alt": "The juvenile count falls as the adult count rises to 231 and then declines.",
+          "file": "sito/figure/linear43.svg"
+        },
+        {
+          "page": 28,
+          "label": "Two fishing rules",
+          "alt": "A quota exhausts the stock after sixteen years. Proportional fishing leaves about 535 fish at that time.",
+          "file": "sito/figure/linear28.svg"
+        },
+        {
+          "page": 80,
+          "label": "Resonance",
+          "alt": "The response to a resonant force oscillates between two straight lines of increasing separation.",
+          "file": "sito/figure/linear80.svg"
+        },
+        {
+          "page": 101,
+          "label": "Essex prediction errors",
+          "alt": "Paired deviations from the Essex registers in the eighteen years excluded from both fits.",
+          "file": "sito/figure/linear101.svg"
+        }
+      ],
+      "intro": "How can the adult population grow while the whole cohort shrinks? Follow twelve population studies from annual counts to models with two life stages. Test the predictions against the Essex registers."
     }
   ],
   "readings": [
@@ -890,6 +1343,51 @@ window.CORSO = {
       "description": "Local existence and uniqueness under a Lipschitz bound in the state variable.",
       "edition": "Encyclopedia of Mathematics",
       "page": 20
+    },
+    {
+      "year": "2024",
+      "title": "The Italian demographic balance",
+      "url": "https://www.istat.it/wp-content/uploads/2025/12/Censimento-e-dinamica-della-popolazione-Anno-2024.pdf",
+      "description": "Separate natural change, international migration and the statistical adjustment.",
+      "edition": "Istat, census and population dynamics, Table 6, p. 9",
+      "page": 2,
+      "module": 3
+    },
+    {
+      "year": "1743",
+      "title": "Linear equations with constant coefficients",
+      "url": "https://scholarlycommons.pacific.edu/euler-works/62/",
+      "description": "How differentiation of an exponential leads to an algebraic equation.",
+      "edition": "University of the Pacific, Euler Archive, E62",
+      "page": 38,
+      "module": 3
+    },
+    {
+      "year": "MIT",
+      "title": "Pure resonance",
+      "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-ii-second-order-constant-coefficient-linear-equations/pure-resonance/",
+      "description": "Compare a periodic input at the natural frequency with one below it.",
+      "edition": "MIT OpenCourseWare, 18.03SC, Unit II",
+      "page": 79,
+      "module": 3
+    },
+    {
+      "year": "CORE",
+      "title": "Analysing debt dynamics",
+      "url": "https://books.core-econ.org/insights/public-debt/05-analyzing-debt-dynamics.html",
+      "description": "Account for the interest-growth gap before introducing a feedback rule.",
+      "edition": "CORE Econ, Public Debt, section 5",
+      "page": 90,
+      "module": 3
+    },
+    {
+      "year": "1838",
+      "title": "A comparison using the Essex registers",
+      "url": "https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf",
+      "description": "Exclude the three calibration years and compare the two curves on the remaining counts.",
+      "edition": "Verhulst, English translation by D. H. Delphenich, pp. 6–7",
+      "page": 99,
+      "module": 3
     }
   ]
 };

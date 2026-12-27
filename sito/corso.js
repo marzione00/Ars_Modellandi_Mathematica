@@ -49,12 +49,12 @@ function home(onlyModules){
     main.innerHTML=hero('Programme','Modules','Select a module to browse the topics. Each topic includes a question and a worked answer.')+markLink()+directory();
     return;
   }
-  const images=[plots(modules[0])[0],plots(modules[1])[1],plots(modules[0])[3],plots(modules[1])[2]];
+  const images=[plots(modules[0])[0],plots(modules[1])[1],plots(modules[0])[3],plots(modules[2])[0]];
   main.innerHTML=`<section class="hero"><div>
     <div class="kicker">UNICATT &nbsp; / &nbsp; Course</div>
     <h1>Advanced Calculus and <span>Stochastic Processes</span></h1>
-    <p class="lead">How does a complex number describe an oscillation? How much can two temperature readings tell us about the next one? The first two modules develop these models and test their predictions.</p>
-    <div class="actions">${link('#modulo/1','Start Module 01','btn')}${link('#modulo/2','Open Module 02','btn ghost')}</div>${markLink()}</div>
+    <p class="lead">How does a complex number describe an oscillation? How much can two temperature readings tell us about the next one? Why can a population grow in spring and end the year smaller?</p>
+    <div class="actions">${link('#modulo/1','Start Module 01','btn')}${link('#modulo/2','Module 02','btn ghost')}${link('#modulo/3','Module 03','btn ghost')}</div>${markLink()}</div>
     ${gallery(images)}</section><div class="heading"><h2>Modules</h2>${link('#esercizi','Numerical lab')}</div>${directory()}`;
   chooseFigures(images);
 }
@@ -76,15 +76,19 @@ function moduleView(m){
 function readingRow(r){
   return `<article class="reading"><span class="num">${r.year}</span><div><h3>${link(r.url,r.title)}</h3>
     <p>${r.description}</p><span class="intro">${r.edition}</span></div>
-    ${link(pageURL(modules[1].pdf,r.page),'Slide '+pad(r.page),'num')}</article>`;
+    ${link(pageURL(modules.find(m=>m.id===(r.module||2)).pdf,r.page),'M'+(r.module||2)+' · '+pad(r.page),'num')}</article>`;
 }
 function lessonView(l){
   const m=l.module;
   const [question,answer]=window.VERIFICHE[l.id];
   const i=lessons.indexOf(l);
-  const refs=m.id===1?[]:readings.filter(r=>r.page>=l.start&&r.page<=l.end || (r.page===49&&l.start===59) || (r.page===6&&l.start===36));
+  const refs=readings.filter(r=>(r.module||2)===m.id && (
+    (r.page>=l.start && r.page<=l.end) ||
+    (m.id===2 && ((r.page===49 && l.start===59) || (r.page===6 && l.start===36))) ||
+    (m.id===3 && ((r.page===79 && l.start===81) || (r.page===90 && [93,95].includes(l.start)) ||
+      ([2,99].includes(r.page) && l.start===102)))));
   const sources=m.id===1 ? (l.start>=61 && l.start<=67?'Lyubich, Six Lectures on Real and Complex Dynamics, Lecture 1.':'See the teaching notes for the original lecture pages.') :
-    (l.start>=65&&l.start<=70?'Sornette, Critical Phenomena in Natural Sciences, Chapter 10, pp. 256–259.':'Edwards, Penney and Calvis, Differential Equations and Boundary Value Problems, 5th edition. See the notes for the relevant sections.');
+    (m.id===2&&l.start>=65&&l.start<=70?'Sornette, Critical Phenomena in Natural Sciences, Chapter 10, pp. 256–259.':'Edwards, Penney and Calvis, Differential Equations and Boundary Value Problems, 5th edition. See the notes for the relevant sections.');
   main.innerHTML=`<article class="lesson">
     <div class="crumb">${link('#modulo/'+m.id,'Module '+pad(m.id))} &nbsp; / &nbsp; ${l.part}</div>
     <h1>${l.name}</h1>
@@ -121,21 +125,26 @@ function bibliography(){
   <p>Edwards, Penney and Calvis, <em>Differential Equations and Boundary Value Problems</em>, 5th ed. Sections 1.1–1.5, 2.1–2.2, 2.4–2.5, 3.1 and 3.4.</p>
   <p>Didier Sornette, <em>Critical Phenomena in Natural Sciences</em>, 2nd ed. Chapter 10, pp. 256–259.</p>
   <div class="links">${link('#lezione/M2.18','The implicit cubic')}${link('#lezione/M2.35','Amplitude and stability')}</div></div></section>
-  <div class="heading"><h2>Historical readings</h2>${link(pageURL(modules[1].pdf,76),'PDF reading guide')}</div>${readings.map(readingRow).join('')}`;
+  <section class="chapter"><div><h3>Linear differential equations</h3></div><div>
+  <p>Edwards, Penney and Calvis, 5th ed. Sections 1.5, 2.1–2.2, 3.1–3.6 and 4.1–4.2.</p>
+  <div class="links">${link(pageURL(modules[2].pdf,106),'Sources and data')}${link('#lezione/M3.47','The Essex registers')}</div></div></section>
+  <div class="heading"><h2>Module 02 readings</h2>${link(pageURL(modules[1].pdf,76),'PDF reading guide')}</div>${readings.filter(r=>!r.module||r.module===2).map(readingRow).join('')}
+  <div class="heading"><h2>Module 03 readings</h2>${link(pageURL(modules[2].pdf,106),'PDF reading guide')}</div>
+  ${readings.filter(r=>r.module===3).map(readingRow).join('')}`;
 }
 function labs(){
   main.innerHTML=hero('Python 3','Numerical lab','Run the scripts with the Python standard library. Each example includes a calculation and a check.')+
   modules.map((m,i)=>`<section class="chapter"><div><div class="kicker">Module ${pad(m.id)}</div><h3>${m.name}</h3>
-  ${link('#modulo/'+m.id,'Study guide')}</div><div><p>${i?'Seven examples cover cooling, the Euler method, an implicit cubic, adjustment, Essex population growth, withdrawal and amplitude. Save the Essex CSV next to the script.':'Six examples cover sensor coordinates, fourth roots, the image of a grid, sampled rotations, escape and Newton iteration.'}</p>
-  <div class="links"><a href="${m.lab}" download>Download Python</a>${i?'<a href="Laboratorio/essex.csv" download>Essex CSV</a>':''}</div>
+  ${link('#modulo/'+m.id,'Study guide')}</div><div><p>${m.id===3?'Check twelve population studies, nine differential equations, loan payments, inventory cycles and resonance. Save all three CSV files beside the script.':i?'Seven examples cover cooling, the Euler method, an implicit cubic, adjustment, Essex population growth, withdrawal and amplitude. Save the Essex CSV next to the script.':'Six examples cover sensor coordinates, fourth roots, the image of a grid, sampled rotations, escape and Newton iteration.'}</p>
+  <div class="links"><a href="${m.lab}" download>Download Python</a>${i?'<a href="Laboratorio/essex.csv" download>Essex CSV</a>':''}${m.id===3?'<a href="Laboratorio/italy_2024.csv" download>Italy CSV</a><a href="Laboratorio/essex_fits.csv" download>Fitted counts CSV</a>':''}</div>
   <pre>python3 ${m.lab}</pre></div></section>`).join('')+
-  `<section class="chapter"><h3>Essex, 1811–1831</h3><div>Fit the logistic curve using 1811, 1821 and 1831. Compare the reconstructed count for 1816 with both columns of the original table.<div class="links">${link('#lezione/M2.32','Study the fit')}${link(readings.find(r=>r.page===49).url,'Verhulst’s table, pp. 6–7')}</div></div></section>`;
+  `<section class="chapter"><h3>Essex, 1811–1831</h3><div>Fit the logistic curve using 1811, 1821 and 1831. Compare the reconstructed count for 1816 with both columns of the original table.<div class="links">${link('#lezione/M2.32','Study the fit')}${link('#lezione/M3.47','Compare the fits')}${link(readings.find(r=>r.page===49).url,'Verhulst’s table, pp. 6–7')}</div></div></section>`;
 }
 function sources(){
   main.innerHTML=hero('XeLaTeX · Beamer · TikZ','Source files','The English Beamer documents include lecture slides and teaching notes. The shared directory contains the fonts, drawings and course mark.')+
   `<div class="links"><a class="btn" href="Sorgenti.zip" download>Download sources</a>${link('https://github.com/marzione00/Ars_Modellandi_Mathematica/tree/main/Sorgenti','Browse on GitHub')}</div>`+
   modules.map(m=>`<section class="chapter"><div><div class="kicker">Module ${pad(m.id)}</div><h3>${m.name}</h3></div><div><a download href="${m.source}">${m.source.split('/').pop()}</a><pre>bash build.sh ${pad(m.id)}</pre></div></section>`).join('')+
-  `<section class="chapter"><h3>Compilation</h3><div>Extract the source archive. In its root directory, run <code>bash build.sh</code> to produce both sets of slides and notes. To compile an individual lecture from the Sorgenti directory, use <code>latexmk Modulo_01_en.tex</code> or <code>latexmk Modulo_02_en.tex</code>.<div class="links"><a download href="Sorgenti/comune/grafici.tex">TikZ figures</a><a download href="Sorgenti/comune/marchio.tex">Course mark</a></div></div></section>`;
+  `<section class="chapter"><h3>Compilation</h3><div>Extract the source archive. In its root directory, run <code>bash build.sh</code> to produce all three sets of slides and notes. To compile an individual lecture from the Sorgenti directory, use <code>latexmk Modulo_01_en.tex</code>, <code>latexmk Modulo_02_en.tex</code> or <code>latexmk Modulo_03_en.tex</code>.<div class="links"><a download href="Sorgenti/comune/grafici.tex">TikZ for Modules 01 and 02</a><a download href="Sorgenti/comune/lineari.tex">TikZ for Module 03</a><a download href="Sorgenti/comune/marchio.tex">Course mark</a></div></div></section>`;
 }
 function render(){
   const route=location.hash.slice(1)||'corso';

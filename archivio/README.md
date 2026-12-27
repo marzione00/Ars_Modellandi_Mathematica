@@ -6,5 +6,6 @@ The English edition develops material from Marzio De Corato’s original lecture
 
 - [Complex numbers, trigonometry and fractals](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/tree/95229f0fe9baa113973dedf54c30c4118c67eb3b/Numeri_complessi)
 - [Introduction to ordinary differential equations and the exercise collection](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/tree/95229f0fe9baa113973dedf54c30c4118c67eb3b/Introduzione_eq_differenziali)
+- [Linear differential equations, version 9, 19 February 2026](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Equazioni_differenziali_lineari/Rev2/Presentation_updated_v9.pdf)
 
 The original repositories may require access. The current lectures, notes, figures, fonts and lab files are distributed in this repository. For earlier states of this edition see the [commit history](https://github.com/marzione00/Ars_Modellandi_Mathematica/commits/main/).

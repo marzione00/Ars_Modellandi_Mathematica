@@ -4,7 +4,7 @@
 
 Based on lectures by Marzio De Corato. All teaching material is in English.
 
-[Module 01](Slide/Modulo_01/README.md) · [Module 02](Slide/Modulo_02/README.md) · [Numerical lab](Laboratorio/README.md) · [LaTeX sources](Sorgenti/README.md)
+[Module 01](Slide/Modulo_01/README.md) · [Module 02](Slide/Modulo_02/README.md) · [Module 03](Slide/Modulo_03/README.md) · [Numerical lab](Laboratorio/README.md) · [LaTeX sources](Sorgenti/README.md)
 
 ## Open the interactive course
 
@@ -12,7 +12,7 @@ Based on lectures by Marzio De Corato. All teaching material is in English.
 2. Open **index.html** in a browser. GitHub displays the HTML source when you browse the file in the repository.
 3. Choose a module and a topic. Each topic links to the lecture and teaching notes and includes a question with a worked solution.
 
-Press **/** or **Ctrl + K** to search both lectures. Enter a page such as `60` or restrict it to a module with `2:60`. Bookmark a lesson to resume it in the same browser.
+Press **/** or **Ctrl + K** to search all three lectures. Enter a page such as `60` or restrict it to a module with `2:60`. Bookmark a lesson to resume it in the same browser.
 
 ## Course programme
 
@@ -20,6 +20,7 @@ Press **/** or **Ctrl + K** to search both lectures. Enter a page such as `60` o
 | --- | --- | --- | --- | ---: |
 | 01 | [Complex numbers](Slide/Modulo_01/README.md) | [85 slides](Slide/Modulo_01/Modulo_01_en.pdf) | [85 pages](Slide/Modulo_01/Modulo_01_notes_en.pdf) | 39 |
 | 02 | [Ordinary differential equations](Slide/Modulo_02/README.md) | [78 slides](Slide/Modulo_02/Modulo_02_en.pdf) | [78 pages](Slide/Modulo_02/Modulo_02_notes_en.pdf) | 39 |
+| 03 | [Linear differential equations](Slide/Modulo_03/README.md) | [108 slides](Slide/Modulo_03/Modulo_03_en.pdf) | [108 pages](Slide/Modulo_03/Modulo_03_notes_en.pdf) | 48 |
 
 ### Complex numbers
 
@@ -29,9 +30,13 @@ The two roots of a quadratic introduce arithmetic and geometry in the complex pl
 
 A cooling experiment introduces rates and initial data. The module develops direction fields, existence and uniqueness, separation of variables, equilibrium and bifurcations. The [Essex table](Laboratorio/essex.csv) provides 21 years of observations for a comparison with Verhulst’s formula. [Run the seven Python examples](Laboratorio/ode.py).
 
+### Linear differential equations
+
+Twelve population studies connect the integrating factor, characteristic roots and forcing. The [Italian balance](Laboratorio/italy_2024.csv) opens a question about migration. The [Essex comparison](Slide/Modulo_03/Modulo_03_en.pdf#page=99) tests two fitted curves against eighteen intermediate observations. Nine worked equations and four economic models cover the other applications. [Run the lab](Laboratorio/linear.py).
+
 ## Readings
 
-- Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, 5th ed., Chapters 1–3.
+- Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, 5th ed., Chapters 1–4.
 - Sornette, *Critical Phenomena in Natural Sciences*, 2nd ed., Chapter 10, pp. 256–259.
 - Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1.
 

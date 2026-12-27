@@ -2,14 +2,15 @@
 
 [Course](../README.md) · [Complex numbers](../Slide/Modulo_01/README.md) · [Differential equations](../Slide/Modulo_02/README.md)
 
-Both scripts use only Python 3 and its standard library. Run them from the project root.
+All three scripts use only Python 3 and its standard library. Run them from the project root.
 
 ```sh
 python3 Laboratorio/complex_numbers.py
 python3 Laboratorio/ode.py
+python3 Laboratorio/linear.py
 ```
 
-[Module 01](complex_numbers.py) contains six worked examples on complex numbers. [Module 02](ode.py) contains seven short experiments. Each function can be run separately.
+[Module 01](complex_numbers.py) contains six worked examples on complex numbers. [Module 02](ode.py) contains seven short experiments. [Module 03](linear.py) checks twelve population examples, nine equations, four economic models and the response to forcing.
 
 ### Complex numbers
 
@@ -45,3 +46,15 @@ The [data](essex.csv) come from P.-F. Verhulst, *Notice sur la loi que la popula
 The lab estimates a modern logistic curve using only the register entries for 1811, 1821 and 1831. The published formula column is reserved for comparison. An error is the reconstructed count minus the register count. The three fitted years agree by construction. The remaining 18 years test interpolation. Call the fitted capacity a model estimate for these data. Extrapolation beyond the observation window needs separate evidence.
 
 For 1816, compare 270,270 in the registers, 272,100 in the historical formula column and about 272,053 from the reconstruction. Refit after replacing the middle year with another year only if you also change the estimation procedure. The ratio of reciprocal differences used here assumes equal time steps.
+
+### Linear differential equations
+
+[Study guide](../Slide/Modulo_03/README.md) · [Python script](linear.py)
+
+Save these three files beside the script. The lab uses only the standard library.
+
+- [Italy, 2024](italy_2024.csv) records the two annual totals and the five components of the change. See [Istat, Table 6, p. 9](https://www.istat.it/wp-content/uploads/2025/12/Censimento-e-dinamica-della-popolazione-Anno-2024.pdf).
+- [Essex registers](essex.csv) contains the observations and published formula values from [Verhulst, pp. 6–7](https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf). Use the register column for fitting.
+- [Fitted counts and residuals](essex_fits.csv) contains both reconstructions. Each error is the estimated count minus the register count. Only the 18 rows with used_to_fit equal to zero enter the mean absolute errors.
+
+The lab computes the two fits independently, verifies all reported errors and checks the annual balance. The other ten population examples use illustrative parameters. Five-point finite differences evaluate the residuals of the nine worked equations away from singular endpoints. Rebuild the table and the vector drawings with `python3 strumenti/lineari.py` from the repository root.
