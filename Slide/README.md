@@ -11,8 +11,9 @@ Each study guide links a topic code to its worked question and the page range to
 | 03 | [Linear differential equations](Modulo_03/README.md) | [108 slides](Modulo_03/Modulo_03_en.pdf) | [108 pages](Modulo_03/Modulo_03_notes_en.pdf) | 100 | [Python](../Laboratorio/linear.py) |
 | 04 | [Bernoulli, Riccati and homogeneous equations](Modulo_04/README.md) | [78 slides](Modulo_04/Modulo_04_en.pdf) | [78 pages](Modulo_04/Modulo_04_notes_en.pdf) | 70 | [Python](../Laboratorio/substitutions.py) |
 | 05 | [Linear systems and population dynamics](Modulo_05/README.md) | [104 slides](Modulo_05/Modulo_05_en.pdf) | [104 pages](Modulo_05/Modulo_05_notes_en.pdf) | 96 | [Python](../Laboratorio/systems.py) |
+| 06 | [Laplace transforms and differential equations](Modulo_06/README.md) | [104 slides](Modulo_06/Modulo_06_en.pdf) | [104 pages](Modulo_06/Modulo_06_notes_en.pdf) | 96 | [Python](../Laboratorio/laplace.py) |
 
-The five modules cover 215 topics in 453 slides, with 453 pages of teaching notes. The [laboratory guide](../Laboratorio/README.md) gives the slide numbers for each investigation.
+The six modules cover 263 topics in 557 slides, with 557 pages of teaching notes. The [laboratory guide](../Laboratorio/README.md) gives the slide numbers for each investigation.
 
 ## Presentation format
 

@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
-files = [root/'build.sh', root/'LICENSE-QuantumComputing_CORSO.txt', root/'strumenti/contours.py', root/'strumenti/lineari.py', root/'strumenti/sostituzioni.py', root/'strumenti/sistemi.py']
+files = [root/'build.sh', root/'LICENSE-QuantumComputing_CORSO.txt', root/'strumenti/contours.py', root/'strumenti/lineari.py', root/'strumenti/sostituzioni.py', root/'strumenti/sistemi.py', root/'strumenti/laplace.py']
 files += sorted((root/'Slide').glob('Modulo_*/verify.py'))
 for directory in ['Sorgenti', 'Laboratorio']:
     for path in sorted((root/directory).rglob('*')):

@@ -9,8 +9,9 @@
 | [Module 03 · Linear differential equations](../Slide/Modulo_03/README.md) | [linear.py](linear.py) | [Juveniles and adults](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.20) |
 | [Module 04 · Bernoulli, Riccati and homogeneous equations](../Slide/Modulo_04/README.md) | [substitutions.py](substitutions.py) | [Two fishing rules](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) |
 | [Module 05 · Linear systems and population dynamics](../Slide/Modulo_05/README.md) | [systems.py](systems.py) | [Two connected reserves](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.03) |
+| [Module 06 · Laplace transforms and differential equations](../Slide/Modulo_06/README.md) | [laplace.py](laplace.py) | [Two census dates](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M6.44) |
 
-All five scripts use only Python 3 and its standard library. Run them from the project root.
+All six scripts use only Python 3 and its standard library. Run them from the project root.
 
 ```sh
 python3 Laboratorio/complex_numbers.py
@@ -18,6 +19,7 @@ python3 Laboratorio/ode.py
 python3 Laboratorio/linear.py
 python3 Laboratorio/substitutions.py
 python3 Laboratorio/systems.py
+python3 Laboratorio/laplace.py
 ```
 
 ## Complex numbers
@@ -101,3 +103,27 @@ Run `python3 Laboratorio/systems.py` using Python 3.8 or later. The population d
 | 91–98 | Compare the two stocks with their linear prediction. Locate the first maximum and the first zero at three step sizes. |
 
 The fourth-order Runge–Kutta solver advances all coordinates together. The event calculation brackets a downward crossing and bisects the step with a new integration from the last accepted state. The prediction under a fixed quota ends when either stock first reaches zero.
+
+## Laplace transforms and differential equations
+
+| Slides | Investigation |
+| --- | --- |
+| 12–28 | Integrate five transform pairs at three positive weights. Check the ten partial fraction identities using rational arithmetic. |
+| 33–60 | Test the initial data and equations for all thirteen problems. For the coupled system, check the force on each mass separately. |
+| 73–82 | Check the five adjustment models. Explain why the undamped oscillator fails the final value test. |
+| 83–92 | Compare the expected numbers of adults for releases of the same size at different dates. Find the crossing and both maxima. |
+| 93–98 | Calculate the expected total time in the adult population. Approximate a continuous release by successively smaller batches. |
+
+### Reading the hatchery results
+
+The model starts with 600 juveniles released at once or 300 juveniles per year for two years. We count the expected number of adults in the lake. The last column of [releases.csv](releases.csv) gives the gradual count minus the batch count. The rates are illustrative.
+
+| Year | Single batch | Two-year stream | Difference |
+| ---: | ---: | ---: | ---: |
+| 3 | 230.11 | 213.12 | −16.99 |
+| 3.506737 | 224.37 | 224.37 | 0.00 |
+| 4 | 215.17 | 226.25 | 11.08 |
+
+Compare `adults(4, 2)` with `midpoint(4, 8)` and `midpoint(4, 16)`. The function `integrate(4, 2, 400)` solves the two balances directly and returns juveniles first and adults second. The calculation splits the time interval where the release ends.
+
+Run `python3 Laboratorio/laplace.py` to test the predictions and check the CSV if present. Run `python3 Laboratorio/laplace.py --csv` to regenerate it.

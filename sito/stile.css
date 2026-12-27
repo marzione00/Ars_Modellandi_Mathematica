@@ -231,3 +231,8 @@ dialog button{color:var(--blue)}
   .actions{gap:.65rem}.btn{font-size:.93rem;padding:.7rem .82rem}
 }
 @media(max-width:360px){nav{font-size:.82rem}.brand{white-space:normal}.wave label{flex-wrap:wrap}}
+
+/* Selected census dates in the release experiment */
+.wave .dates{margin:.65rem 0}
+.wave .dates button{font-size:.77rem;padding:.38em .7em}
+.wave .comparison{color:var(--mint);font-size:.95rem}

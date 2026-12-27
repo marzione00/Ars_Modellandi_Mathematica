@@ -858,5 +858,197 @@ window.VERIFICHE = {
   "M5.48": [
     "What does a total near 329 at year ten tell us about the linear prediction of 400?",
     "The linear model overestimates the total by about 71 fish. Its stable direction misses the loss of recruitment caused by the initial imbalance."
+  ],
+  "M6.01": [
+    "What are the units of the number 300 in the gradual release? How many fish have entered after 18 months?",
+    "It is a rate in fish per year. Over 1.5 years the hatchery releases 300 × 1.5 = 450 fish. The other 150 have yet to enter the lake."
+  ],
+  "M6.02": [
+    "If time is in years and s = 0.5 per year, how much weight does a reading at year four receive relative to one at year two?",
+    "The ratio is exp(−0.5 × (4 − 2)) = exp(−1), about 0.368. The weight depends on the time difference."
+  ],
+  "M6.03": [
+    "For f(t) = exp(2t), why does substituting s = 1 into 1/(s − 2) give an impossible answer for the integral?",
+    "The integrand becomes exp(t), so the integral diverges. The value −1 comes from evaluating the rational expression outside its region of convergence."
+  ],
+  "M6.04": [
+    "Do two inputs that differ only at the instant t = 2 necessarily have different transforms?",
+    "No. Changing one value leaves every defining integral unchanged. At a switch the model must specify the value by a separate convention."
+  ],
+  "M6.05": [
+    "For real s greater than zero, what is the transform of 3t² − 2t?",
+    "The power formula gives 3 × 2/s³ − 2/s². At s = 1 the weighted integral is 4."
+  ],
+  "M6.06": [
+    "What is the inverse of 5/(s² + 9) for a causal signal?",
+    "The sine with frequency 3 has numerator 3. Multiplying it by 5/3 gives the desired inverse, (5/3) sin(3t)."
+  ],
+  "M6.07": [
+    "Which way does the pole of 1/(s + 1) move when the time signal is multiplied by exp(−3t)?",
+    "Replace s by s + 3. The pole moves from −1 to −4 because the time signal decays four times as fast as exp(−t)."
+  ],
+  "M6.08": [
+    "How can a nonzero transform with two simple poles have an inverse that starts at zero?",
+    "The two exponential coefficients can sum to zero. For 5/((s + 1)(s + 2)) the coefficients are 5 and −5."
+  ],
+  "M6.09": [
+    "The inverse of (3s + 7)/(s(s + 1)) tends to 7. What value does it take at zero?",
+    "Its inverse is 7 − 4 exp(−t), so the initial value is 3. The transient contributes −4 at zero and disappears in the long run."
+  ],
+  "M6.10": [
+    "Can (s² + 3s + 5)/(s + 1) be the transform of an ordinary piecewise continuous function of exponential order?",
+    "No. Division gives s + 2 + 3/(s + 1). The polynomial grows as s increases, whereas an ordinary transform under these assumptions tends to zero."
+  ],
+  "M6.11": [
+    "Why begin with a linear numerator over s² + 1 if the coefficient of s eventually vanishes?",
+    "A real quadratic allows both a sine and a cosine term. Matching coefficients decides whether either contribution vanishes."
+  ],
+  "M6.12": [
+    "What change in the denominator introduces a ramp into the inverse of a rational function?",
+    "A genuine double pole at zero contributes a nonzero multiple of 1/s². Its inverse is a multiple of t."
+  ],
+  "M6.13": [
+    "Let F(s) have a double pole at −1 and set R(s) = (s + 1)²F(s). What do R(−1) and R′(−1) recover?",
+    "R(−1) is the coefficient of the double term. Its derivative at −1 gives the coefficient of the simple term at that pole."
+  ],
+  "M6.14": [
+    "For x(0) = 2 and x′(0) = −1, what is the transform of x″?",
+    "Applying the derivative rule twice gives s²X(s) − 2s + 1. The final plus sign comes from subtracting the negative initial velocity."
+  ],
+  "M6.15": [
+    "Why does the transform of t sin(2t) have a squared denominator?",
+    "Multiplication by t gives minus the s derivative. Differentiating 2/(s² + 4) and changing the sign gives 4s/(s² + 4)²."
+  ],
+  "M6.16": [
+    "For x′ + 2x = 4, suppose the initial value changes from 1 to 3. Which part of the solution changes?",
+    "The equilibrium stays at 2. The transient changes from −exp(−2t) to +exp(−2t), so the solution approaches from above."
+  ],
+  "M6.17": [
+    "For x″ − x′ − 6x = 0 with x(0) = 2, which initial velocity removes the growing mode?",
+    "A pure decay would be 2 exp(−2t). It starts with velocity −4, so choosing x′(0) = −4 cancels the pole at 3."
+  ],
+  "M6.18": [
+    "Why can an exponential sum with a negative coefficient stay positive for every t ≥ 0?",
+    "Here x(t) = exp(−2t)(3 − 2 exp(−t)). The factor in parentheses is at least one, so x(t) remains positive."
+  ],
+  "M6.19": [
+    "If x″ + 4x = 0 starts from zero with unit velocity, what are its amplitude and period?",
+    "The transform is 1/(s² + 4). Its inverse is sin(2t)/2, with amplitude one half and period π."
+  ],
+  "M6.20": [
+    "A constant force shifts the equilibrium to 2. Why does the solution of x″ + 4x = 8 keep moving?",
+    "There is no damping. Relative to the new equilibrium the solution is −cos(2t), which retains its amplitude."
+  ],
+  "M6.21": [
+    "Why is the coefficient of sin(2t) equal to 3/10 in the solution of x″ + 4x = sin(3t) from rest?",
+    "The partial fraction at s² + 4 has numerator 3/5. Inverting 1/(s² + 4) divides that coefficient by 2."
+  ],
+  "M6.22": [
+    "At t = π/2, what is the response of x″ + x = sin(2t) with zero initial data?",
+    "Substitute in (2 sin t − sin(2t))/3. The second sine vanishes and the first equals one, giving 2/3."
+  ],
+  "M6.23": [
+    "How large is x(t) = t sin(t)/2 at the times π/2 and 5π/2?",
+    "The sine equals one at both instants. The values are π/4 and 5π/4, so the displacement increases by π over one cycle."
+  ],
+  "M6.24": [
+    "For a positive natural frequency a, solve x″ + a²x = cos(at) with zero initial data.",
+    "The transform is s/(s² + a²)². Differentiate the transform of sin(at) and divide by 2a to obtain x(t) = t sin(at)/(2a)."
+  ],
+  "M6.25": [
+    "For x′ + 2x = exp(−t) with x(0) = 0, when does the output peak?",
+    "The solution is exp(−t) − exp(−2t). Its derivative vanishes when exp(t) = 2. At t = ln 2 the maximum equals 1/4."
+  ],
+  "M6.26": [
+    "At what time does the tracking error for x′ + x = t, x(0) = 0 reach 90% of its limiting value?",
+    "The error t − x is 1 − exp(−t). Solving 1 − exp(−t) = 0.9 gives t = ln 10, about 2.303."
+  ],
+  "M6.27": [
+    "Why does the coupled system have natural frequencies 1 and 2 even though the diagonal coefficients are 3 and 2?",
+    "The determinant is (s² + 3)(s² + 2) − 2 = (s² + 1)(s² + 4). Its zeros give frequencies 1 and 2. Coupling changes both modes."
+  ],
+  "M6.28": [
+    "How do the coefficients 5, −8 and 3 for X change when recovering Y = (s² + 3)X?",
+    "At s² = −1, −4 and −9 multiply by 2, −1 and −6. This gives 10, 8 and −18. The constant terms cancel because 5 − 8 + 3 = 0."
+  ],
+  "M6.29": [
+    "Why does a pole of a system matrix sometimes disappear from an observed output?",
+    "The input may fail to excite that mode, or the observation may cancel it. In either case its coefficient in the output is zero."
+  ],
+  "M6.30": [
+    "What is the inverse of exp(−3s)/(s + 2)?",
+    "It is zero before time three. From time three onwards it equals exp(−2(t − 3)). The exponential starts at one when the switch closes."
+  ],
+  "M6.31": [
+    "For x′ + x = 1 − H₂ and x(0) = 0, what happens at time two?",
+    "The state reaches 1 − exp(−2) and stays continuous. Its derivative decreases by one when the input stops. Thereafter the state decays exponentially."
+  ],
+  "M6.32": [
+    "A unit impulse enters x′ + 2x at t = 1. If x(1−) = 3, what is x(1+)?",
+    "Integrate over a shrinking interval around one. The bounded loss contributes zero in the limit. The jump equals the impulse area, so x(1+) = 4."
+  ],
+  "M6.33": [
+    "If the input u is constant at 2 and the response to a unit impulse is exp(−t), what is the output from zero initial stock?",
+    "Integrate 2 exp(−(t − τ)) from τ = 0 to τ = t. The answer is 2(1 − exp(−t)). It starts at zero and tends to two."
+  ],
+  "M6.34": [
+    "What happens to the convolution of exp(−at) and exp(−bt) when the rates become equal?",
+    "At a = b the integrand is exp(−at), independent of the integration variable. The integral is t exp(−at), the inverse of 1/(s + a)²."
+  ],
+  "M6.35": [
+    "A hatchery supplies 100 fish per month for one month every four months. What is the average input rate?",
+    "Each period supplies 100 fish. Dividing by four months gives an average of 25 fish per month. That average alone cannot determine a census count."
+  ],
+  "M6.36": [
+    "If the initial price is 14 and the target remains 10, how long does the initial gap take to halve when the rate is 2?",
+    "The gap is 4 exp(−2t). It halves after ln(2)/2, about 0.347 time units, exactly as for an initial price of 6."
+  ],
+  "M6.37": [
+    "How long does the model K(t) = 100 − 40 exp(−t/2) take to close 95% of the original gap?",
+    "The remaining fraction is exp(−t/2). Setting it equal to 0.05 gives t = 2 ln 20, about 5.99 time units."
+  ],
+  "M6.38": [
+    "In the model π′ + π = exp(−t), π(0) = 0, what is the maximum deviation and when does it occur?",
+    "The deviation is t exp(−t). Its derivative is (1 − t) exp(−t), so the unique maximum occurs at one time unit and equals 1/e."
+  ],
+  "M6.39": [
+    "Which model closes 90% of its initial gap sooner, participation with rate 3 or trust with rate 1?",
+    "The remaining fractions are exp(−3t) and exp(−t). Participation needs ln(10)/3 time units and trust needs ln(10), three times as long."
+  ],
+  "M6.40": [
+    "For x(t) = 2 − cos(2t) we have lim sX(s) = 2 as s approaches zero from above. Why is that answer unsafe as a final value?",
+    "The poles of sX at ±2i produce an undamped oscillation. The displacement keeps moving between 1 and 3. The required pole condition fails."
+  ],
+  "M6.41": [
+    "How many adults does the model predict at year two after a single release of 600 juveniles?",
+    "The adult count is 600 times the difference exp(−0.4) − exp(−1.2). This gives 221.48 expected adults, or about 221 fish."
+  ],
+  "M6.42": [
+    "For a continuous release of 300 juveniles per year into an empty lake, how many adults are present after one year?",
+    "The expected count is 300 times the integral of h from zero to one. The integral is about 0.15437 years, giving 46.31 expected adults."
+  ],
+  "M6.43": [
+    "At year four, which ages should enter the integral for a release spread over the first two years?",
+    "The oldest cohort is four and the youngest is two. Integrate h over ages two through four, then multiply by 300. Ages below two would include fish never released."
+  ],
+  "M6.44": [
+    "If the date is uncertain, is there one schedule that maximises the expected count at both year three and year four?",
+    "No. At year three the batch gives about 230 adults against 213. At year four the gradual schedule gives about 226 against 215. The objective must specify a date or a weighting of dates."
+  ],
+  "M6.45": [
+    "Does the crossing of the two curves coincide with the maximum of either one?",
+    "No. The batch peaks near 2.747 years, the curves cross at 3.507 years and the gradual release peaks near 3.878 years. Equality of levels and zero slope are different conditions."
+  ],
+  "M6.46": [
+    "If the adult mortality rate is 0.2 per year, why does one released juvenile contribute 10/3 adult-years on average rather than five?",
+    "The probability of reaching adulthood is 0.4/0.6 = 2/3. Conditional on maturing, the mean adult lifetime is five years. Multiplying gives 10/3 years per released juvenile."
+  ],
+  "M6.47": [
+    "How can we verify the gradual count without using a Laplace transform?",
+    "Divide the release interval into short batches and add the expected contribution of each batch at its midpoint age. Halving the time step tests convergence. A separate check integrates the two balance equations directly."
+  ],
+  "M6.48": [
+    "If the census is fixed at year four and the full batch may be delayed, when should the hatchery release the fish?",
+    "The age that maximises h is ln(3)/0.4, about 2.747 years. Release the batch at 4 − 2.747 = 1.253 years, assuming no cost or mortality before release."
   ]
 };

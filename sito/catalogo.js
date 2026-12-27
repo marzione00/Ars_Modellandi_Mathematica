@@ -2027,6 +2027,455 @@ window.CORSO = {
         }
       ],
       "intro": "A channel connects the two lakes from Module 04. Can both lakes sustain the same catch? Follow the transfers, read the phase portrait and test a linear prediction against the full model."
+    },
+    {
+      "id": 6,
+      "name": "Laplace transforms and differential equations",
+      "titles": [
+        "Laplace transforms and differential equations",
+        "When should a hatchery release 600 fish?",
+        "Which fish enter the census?",
+        "Contents of the module",
+        "How much weight should a late observation carry?",
+        "The one-sided Laplace transform",
+        "How fast may the signal grow?",
+        "A sufficient condition for existence",
+        "A common domain for a sum",
+        "What does the inverse recover?",
+        "Why does a factorial appear?",
+        "Two polynomial inputs",
+        "A rotating complex exponential",
+        "Which numerator gives the sine?",
+        "Where do the poles move?",
+        "A repeated pole in the inverse",
+        "Separating two decay rates",
+        "One growing term",
+        "A constant and a transient",
+        "Recovering the initial gap",
+        "Why keep both powers of a factor?",
+        "Division before inversion",
+        "A real pole and an oscillation",
+        "Two quadratic factors",
+        "A bounded response",
+        "A ramp with a transient",
+        "Removing a double factor",
+        "A derivative recovers the missing term",
+        "Where does the initial value enter?",
+        "The second derivative",
+        "Higher derivatives in time",
+        "Differentiating with respect to the parameter",
+        "Finding the transform of the unknown",
+        "Substitution checks the inverse",
+        "Can an initial decline persist?",
+        "When does the motion turn?",
+        "A solution released from rest",
+        "A sign check for every positive time",
+        "An oscillator starts at the origin",
+        "Reading the orbit in the phase plane",
+        "Where is the new equilibrium?",
+        "Does the motion settle?",
+        "A sine force away from resonance",
+        "Checking both frequencies",
+        "Halving the natural frequency",
+        "What if the frequencies approach each other?",
+        "A repeated quadratic",
+        "A linearly growing envelope",
+        "What changes when the frequency doubles?",
+        "An independent check in time",
+        "Growth driven by a faster input",
+        "A fading input with a delayed peak",
+        "An input that never settles",
+        "Does the tracking error grow without bound?",
+        "Two displacements and one applied force",
+        "Eliminating the second coordinate",
+        "The first displacement",
+        "The second displacement",
+        "Which component carries the force?",
+        "The same calculation for a first-order system",
+        "A switch at time a",
+        "Which clock does the input use?",
+        "Starting and stopping a flow",
+        "The response after the input stops",
+        "A short pulse of fixed area",
+        "Which variable jumps?",
+        "How old is each contribution?",
+        "Why does a product become a convolution?",
+        "Two different decay rates",
+        "When the two rates coincide",
+        "One period determines the transform",
+        "A seasonal input",
+        "A price responds to excess demand",
+        "A price below the target",
+        "How quickly does capital adjust?",
+        "Comparing adjustment speeds",
+        "Can a fading shock produce a rising response?",
+        "A peak and an accumulated effect",
+        "An index of participation",
+        "Recovery of a trust index",
+        "When does the final value exist?",
+        "A finite limit that gives the wrong answer",
+        "The fate of one juvenile",
+        "The adult response to a single release",
+        "Adding cohorts of different ages",
+        "Integrating the cohort response",
+        "Switching off at year two",
+        "A moving interval of ages",
+        "The census at year three",
+        "The census at year four",
+        "When do the schedules give equal counts?",
+        "The two dates of maximum abundance",
+        "What does the area under the curve measure?",
+        "A probability interpretation",
+        "Approximating a continuous release by batches",
+        "What changes if releases last one year?",
+        "Can a delayed batch do better?",
+        "Which schedule meets the objective?",
+        "Part I. Transforms and partial fractions",
+        "Part II. Initial data and timed inputs",
+        "Part III. Convolution and population models",
+        "Models and readings",
+        "Mathematical methods",
+        "The original lecture"
+      ],
+      "pdf": "Slide/Modulo_06/Modulo_06_en.pdf",
+      "notes": "Slide/Modulo_06/Modulo_06_notes_en.pdf",
+      "source": "Sorgenti/Modulo_06_en.tex",
+      "lab": "Laboratorio/laplace.py",
+      "parts": [
+        {
+          "name": "Transforms and partial fractions",
+          "index": 99,
+          "lessons": [
+            {
+              "id": "M6.01",
+              "name": "Two release schedules",
+              "start": 2,
+              "end": 3
+            },
+            {
+              "id": "M6.02",
+              "name": "Weighting a time record",
+              "start": 5,
+              "end": 6
+            },
+            {
+              "id": "M6.03",
+              "name": "Convergence and growth",
+              "start": 7,
+              "end": 8
+            },
+            {
+              "id": "M6.04",
+              "name": "Linearity and inversion",
+              "start": 9,
+              "end": 10
+            },
+            {
+              "id": "M6.05",
+              "name": "Powers and the gamma integral",
+              "start": 11,
+              "end": 12
+            },
+            {
+              "id": "M6.06",
+              "name": "Sine and cosine",
+              "start": 13,
+              "end": 14
+            },
+            {
+              "id": "M6.07",
+              "name": "Exponential weighting",
+              "start": 15,
+              "end": 16
+            },
+            {
+              "id": "M6.08",
+              "name": "Two simple poles",
+              "start": 17,
+              "end": 18
+            },
+            {
+              "id": "M6.09",
+              "name": "A pole at the origin",
+              "start": 19,
+              "end": 20
+            },
+            {
+              "id": "M6.10",
+              "name": "Repeated factors and division",
+              "start": 21,
+              "end": 22
+            },
+            {
+              "id": "M6.11",
+              "name": "Quadratic factors",
+              "start": 23,
+              "end": 24
+            },
+            {
+              "id": "M6.12",
+              "name": "A constant or a ramp",
+              "start": 25,
+              "end": 26
+            },
+            {
+              "id": "M6.13",
+              "name": "Coefficients at a double pole",
+              "start": 27,
+              "end": 28
+            },
+            {
+              "id": "M6.14",
+              "name": "Initial conditions",
+              "start": 29,
+              "end": 30
+            },
+            {
+              "id": "M6.15",
+              "name": "Two differentiation rules",
+              "start": 31,
+              "end": 32
+            },
+            {
+              "id": "M6.16",
+              "name": "A first initial value problem",
+              "start": 33,
+              "end": 34
+            }
+          ]
+        },
+        {
+          "name": "Initial data and timed inputs",
+          "index": 100,
+          "lessons": [
+            {
+              "id": "M6.17",
+              "name": "A growing mode",
+              "start": 35,
+              "end": 36
+            },
+            {
+              "id": "M6.18",
+              "name": "Two decaying modes",
+              "start": 37,
+              "end": 38
+            },
+            {
+              "id": "M6.19",
+              "name": "Initial velocity",
+              "start": 39,
+              "end": 40
+            },
+            {
+              "id": "M6.20",
+              "name": "A constant force",
+              "start": 41,
+              "end": 42
+            },
+            {
+              "id": "M6.21",
+              "name": "Two forcing frequencies",
+              "start": 43,
+              "end": 44
+            },
+            {
+              "id": "M6.22",
+              "name": "A second forced oscillator",
+              "start": 45,
+              "end": 46
+            },
+            {
+              "id": "M6.23",
+              "name": "Resonance at unit frequency",
+              "start": 47,
+              "end": 48
+            },
+            {
+              "id": "M6.24",
+              "name": "Resonance at frequency two",
+              "start": 49,
+              "end": 50
+            },
+            {
+              "id": "M6.25",
+              "name": "Exponential inputs",
+              "start": 51,
+              "end": 52
+            },
+            {
+              "id": "M6.26",
+              "name": "Tracking a ramp",
+              "start": 53,
+              "end": 54
+            },
+            {
+              "id": "M6.27",
+              "name": "A coupled system",
+              "start": 55,
+              "end": 56
+            },
+            {
+              "id": "M6.28",
+              "name": "Recovering both displacements",
+              "start": 57,
+              "end": 58
+            },
+            {
+              "id": "M6.29",
+              "name": "Modes and the resolvent",
+              "start": 59,
+              "end": 60
+            },
+            {
+              "id": "M6.30",
+              "name": "A delayed input",
+              "start": 61,
+              "end": 62
+            },
+            {
+              "id": "M6.31",
+              "name": "A pulse of finite duration",
+              "start": 63,
+              "end": 64
+            },
+            {
+              "id": "M6.32",
+              "name": "An impulse and a jump",
+              "start": 65,
+              "end": 66
+            }
+          ]
+        },
+        {
+          "name": "Convolution and population models",
+          "index": 101,
+          "lessons": [
+            {
+              "id": "M6.33",
+              "name": "Adding responses over time",
+              "start": 67,
+              "end": 68
+            },
+            {
+              "id": "M6.34",
+              "name": "Two consecutive stages",
+              "start": 69,
+              "end": 70
+            },
+            {
+              "id": "M6.35",
+              "name": "Periodic releases",
+              "start": 71,
+              "end": 72
+            },
+            {
+              "id": "M6.36",
+              "name": "Price adjustment",
+              "start": 73,
+              "end": 74
+            },
+            {
+              "id": "M6.37",
+              "name": "Capital adjustment",
+              "start": 75,
+              "end": 76
+            },
+            {
+              "id": "M6.38",
+              "name": "A temporary inflation shock",
+              "start": 77,
+              "end": 78
+            },
+            {
+              "id": "M6.39",
+              "name": "Participation and trust",
+              "start": 79,
+              "end": 80
+            },
+            {
+              "id": "M6.40",
+              "name": "Testing a final value",
+              "start": 81,
+              "end": 82
+            },
+            {
+              "id": "M6.41",
+              "name": "One cohort of juveniles",
+              "start": 83,
+              "end": 84
+            },
+            {
+              "id": "M6.42",
+              "name": "A constant stream of arrivals",
+              "start": 85,
+              "end": 86
+            },
+            {
+              "id": "M6.43",
+              "name": "Stopping the releases",
+              "start": 87,
+              "end": 88
+            },
+            {
+              "id": "M6.44",
+              "name": "Two census dates",
+              "start": 89,
+              "end": 90
+            },
+            {
+              "id": "M6.45",
+              "name": "The crossover and the peaks",
+              "start": 91,
+              "end": 92
+            },
+            {
+              "id": "M6.46",
+              "name": "Expected time as an adult",
+              "start": 93,
+              "end": 94
+            },
+            {
+              "id": "M6.47",
+              "name": "Checking the prediction",
+              "start": 95,
+              "end": 96
+            },
+            {
+              "id": "M6.48",
+              "name": "Choosing a release date",
+              "start": 97,
+              "end": 98
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "page": 91,
+          "label": "Two schedules",
+          "alt": "A single release gives more adults until year 3.507. The two-year release gives more adults after that date.",
+          "file": "sito/figure/lap91.svg"
+        },
+        {
+          "page": 48,
+          "label": "Resonance",
+          "alt": "The solution oscillates between the lines t/2 and −t/2.",
+          "file": "sito/figure/lap48.svg"
+        },
+        {
+          "page": 64,
+          "label": "A pulse",
+          "alt": "The response peaks when the supply stops at time two and then decays.",
+          "file": "sito/figure/lap64.svg"
+        },
+        {
+          "page": 93,
+          "label": "Adult-years",
+          "alt": "Both cumulative totals approach 2,000 adult-years. The batch reaches each intermediate total first.",
+          "file": "sito/figure/lap93.svg"
+        }
+      ],
+      "intro": "A hatchery has 600 juveniles. Should it release them all today or spread the releases over two years? Use a Laplace transform to follow one cohort, then add the contributions of fish of different ages."
     }
   ],
   "readings": [
@@ -2299,6 +2748,60 @@ window.CORSO = {
       "edition": "MIT OpenCourseWare, 18.03SC, Unit IV",
       "page": 65,
       "module": 5
+    },
+    {
+      "year": "NIST",
+      "title": "Integral Transforms",
+      "url": "https://dlmf.nist.gov/1.14",
+      "description": "Check the convergence conditions for the one-sided Laplace transform and its inverse.",
+      "edition": "Digital Library of Mathematical Functions, §1.14",
+      "page": 5,
+      "module": 6
+    },
+    {
+      "year": "Lamar",
+      "title": "Solving IVPs with Laplace Transforms",
+      "url": "https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx",
+      "description": "Track the initial displacement and velocity through the transformation of a second derivative.",
+      "edition": "Paul Dawkins, Lamar University",
+      "page": 33,
+      "module": 6
+    },
+    {
+      "year": "Lamar",
+      "title": "Step Functions",
+      "url": "https://tutorial.math.lamar.edu/Classes/DE/StepFunctions.aspx",
+      "description": "Write a delayed input in terms of the time elapsed since the switch.",
+      "edition": "Paul Dawkins, Lamar University",
+      "page": 61,
+      "module": 6
+    },
+    {
+      "year": "MIT",
+      "title": "Convolution",
+      "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/convolution/",
+      "description": "Express a response as an integral over earlier arrival times.",
+      "edition": "MIT OpenCourseWare, 18.03SC, Unit III",
+      "page": 67,
+      "module": 6
+    },
+    {
+      "year": "AMM 05",
+      "title": "Linear systems and population dynamics",
+      "url": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf",
+      "description": "Recover the two balances for juveniles and adults from slides 9–10.",
+      "edition": "Ars Modellandi Mathematica, Module 05",
+      "page": 2,
+      "module": 6
+    },
+    {
+      "year": "AMM 03",
+      "title": "Linear differential equations",
+      "url": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf",
+      "description": "Find the age at which one cohort contributes the most adults. Compare the experiment in M3.20.",
+      "edition": "Ars Modellandi Mathematica, Module 03",
+      "page": 84,
+      "module": 6
     }
   ]
 };

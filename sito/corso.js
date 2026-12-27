@@ -61,7 +61,7 @@ function home(onlyModules){
     <h1>Advanced Calculus<br>and <span>Stochastic<br>Processes</span></h1>
     <p class="lead">How long will a probe take to cool? Can two lakes sustain the same catch? Use complex numbers and differential equations to make predictions and test them against data.</p>
     <div class="actions">${link('#modulo/1','Start Module 01 →','btn')}${link(modules[0].pdf,'Open slides','btn ghost')}</div>${markLink()}</div>
-    ${experimentPanel(experiments.find(e=>e.id==='M3.20'),true)}</section>
+    ${experimentPanel(experiments.find(e=>e.id==='M6.44'),true)}</section>
     <div class="section"><h2>Course programme</h2><span class="count">${lessons.length} topics</span></div>${directory()}`;
 }
 function moduleView(m){
@@ -105,7 +105,7 @@ function lessonView(l){
     (m.id===2 && ((r.page===49 && l.start===59) || (r.page===6 && l.start===36))) ||
     (m.id===3 && ((r.page===79 && l.start===81) || (r.page===90 && [93,95].includes(l.start)) ||
       ([2,99].includes(r.page) && l.start===102)))));
-  const sources=m.id===1 ? (l.start>=61 && l.start<=67?'Lyubich, Six Lectures on Real and Complex Dynamics, Lecture 1.':'See the teaching notes for the original lecture pages.') :
+  const sources=m.id===6 ? 'Edwards, Penney and Calvis, Differential Equations and Boundary Value Problems, 5th ed., Chapter 7. '+link(pageURL(m.pdf,103),'Textbook guide') : m.id===1 ? (l.start>=61 && l.start<=67?'Lyubich, Six Lectures on Real and Complex Dynamics, Lecture 1.':'See the teaching notes for the original lecture pages.') :
     (m.id===2&&l.start>=65&&l.start<=70?'Sornette, Critical Phenomena in Natural Sciences, Chapter 10, pp. 256–259.':'Edwards, Penney and Calvis, Differential Equations and Boundary Value Problems, 5th edition. See the notes for the relevant sections.');
   const entry=l=>[lessonURL(l),l.name];
   const section=m.parts.findIndex(p=>p.name===l.part);
@@ -157,19 +157,24 @@ function bibliography(){
   <section class="chapter"><div><h3>Linear systems and populations</h3></div><div>
   <p>Edwards, Penney and Calvis, 5th ed. Sections 4.1, 5.1–5.3, 5.5–5.7 and 6.1–6.3. Compare Examples 2 and 4 of Section 5.2 for the two circuits.</p>
   <div class="links">${link(pageURL(modules[4].pdf,103),'Textbook guide')}${link('#lezione/M5.48','The two lakes')}</div></div></section>
+  <section class="chapter"><div><h3>Laplace transforms and differential equations</h3></div><div>
+  <p>Edwards, Penney and Calvis, 5th ed. Sections 7.1–7.6 cover transform pairs, initial values, translation, convolution and impulse inputs.</p>
+  <div class="links">${link(pageURL(modules[5].pdf,103),'Chapter 7 guide')}${link('#lezione/M6.44','Two census dates')}${link('#lezione/M6.46','Expected adult-years')}</div></div></section>
   <div class="section"><h2>Module 02 readings</h2>${link(pageURL(modules[1].pdf,76),'PDF reading guide')}</div>${readings.filter(r=>!r.module||r.module===2).map(readingRow).join('')}
   <div class="section"><h2>Module 03 readings</h2>${link(pageURL(modules[2].pdf,106),'PDF reading guide')}</div>
   ${readings.filter(r=>r.module===3).map(readingRow).join('')}
   <div class="section"><h2>Module 04 readings</h2>${link(pageURL(modules[3].pdf,76),'PDF reading guide')}</div>
   ${readings.filter(r=>r.module===4).map(readingRow).join('')}
   <div class="section"><h2>Module 05 readings</h2>${link(pageURL(modules[4].pdf,102),'PDF reading guide')}</div>
-  ${readings.filter(r=>r.module===5).map(readingRow).join('')}`;
+  ${readings.filter(r=>r.module===5).map(readingRow).join('')}
+  <div class="section"><h2>Module 06 readings</h2>${link(pageURL(modules[5].pdf,102),'PDF reading guide')}</div>
+  ${readings.filter(r=>r.module===6).map(readingRow).join('')}`;
 }
 function labs(){
   main.innerHTML=hero('Python 3','Numerical lab','Run the scripts with the Python standard library. Each example includes a calculation and a check.')+
   modules.map((m,i)=>`<section class="chapter"><div><div class="kicker">Module ${pad(m.id)}</div><h3>${m.name}</h3>
-  <div class="links">${link('#modulo/'+m.id,'Study guide')}${link('#lezione/'+experiments[i].id,'Interactive example')}</div></div><div><p>${m.id===5?'Check the eigenvectors, compare open and closed tanks and follow the two lakes until the first stock reaches zero. The lab includes numerical convergence checks.':m.id===4?'Check fifteen solutions by substitution, then compare two fishing rules using a fourth-order Runge–Kutta method. All parameters are in the script.':m.id===3?'Check twelve population studies, nine differential equations, loan payments, inventory cycles and resonance. Save all three CSV files beside the script.':i?'Seven examples cover cooling, the Euler method, an implicit cubic, adjustment, Essex population growth, withdrawal and amplitude. Save the Essex CSV next to the script.':'Six examples cover sensor coordinates, fourth roots, the image of a grid, sampled rotations, escape and Newton iteration.'}</p>
-  <div class="links"><a href="${m.lab}" download>Download Python</a>${(m.id===2||m.id===3)?'<a href="Laboratorio/essex.csv" download>Essex CSV</a>':''}${m.id===3?'<a href="Laboratorio/italy_2024.csv" download>Italy CSV</a><a href="Laboratorio/essex_fits.csv" download>Fitted counts CSV</a>':''}</div>
+  <div class="links">${link('#modulo/'+m.id,'Study guide')}${link('#lezione/'+experiments[i].id,'Interactive example')}</div></div><div><p>${m.id===6?'Check ten decompositions, thirteen initial value problems and five transform pairs. Compare the release schedules using midpoint sums and direct integration. The CSV contains model predictions.':m.id===5?'Check the eigenvectors, compare open and closed tanks and follow the two lakes until the first stock reaches zero. The lab includes numerical convergence checks.':m.id===4?'Check fifteen solutions by substitution, then compare two fishing rules using a fourth-order Runge–Kutta method. All parameters are in the script.':m.id===3?'Check twelve population studies, nine differential equations, loan payments, inventory cycles and resonance. Save all three CSV files beside the script.':i?'Seven examples cover cooling, the Euler method, an implicit cubic, adjustment, Essex population growth, withdrawal and amplitude. Save the Essex CSV next to the script.':'Six examples cover sensor coordinates, fourth roots, the image of a grid, sampled rotations, escape and Newton iteration.'}</p>
+  <div class="links"><a href="${m.lab}" download>Download Python</a>${m.id===6?'<a href="Laboratorio/releases.csv" download>Release schedules CSV</a>':''}${(m.id===2||m.id===3)?'<a href="Laboratorio/essex.csv" download>Essex CSV</a>':''}${m.id===3?'<a href="Laboratorio/italy_2024.csv" download>Italy CSV</a><a href="Laboratorio/essex_fits.csv" download>Fitted counts CSV</a>':''}</div>
   <pre>python3 ${m.lab}</pre></div></section>`).join('')+
   `<section class="chapter"><h3>Essex, 1811–1831</h3><div>Fit the logistic curve using 1811, 1821 and 1831. Compare the reconstructed count for 1816 with both columns of the original table.<div class="links">${link('#lezione/M2.32','Study the fit')}${link('#lezione/M3.47','Compare the fits')}${link(readings.find(r=>r.page===49).url,'Verhulst’s table, pp. 6–7')}</div></div></section>`;
 }
@@ -177,7 +182,7 @@ function sources(){
   main.innerHTML=hero('XeLaTeX · Beamer · TikZ','Source files','The English Beamer documents include lecture slides and teaching notes. The shared directory contains the fonts, drawings and course mark.')+
   `<div class="links"><a class="btn" href="Sorgenti.zip" download>Download sources</a>${link('https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/Sorgenti','Browse on GitHub')}</div>`+
   modules.map(m=>`<section class="chapter"><div><div class="kicker">Module ${pad(m.id)}</div><h3>${m.name}</h3></div><div><a download href="${m.source}">${m.source.split('/').pop()}</a><pre>bash build.sh ${pad(m.id)}</pre></div></section>`).join('')+
-  `<section class="chapter"><h3>Compilation</h3><div>Extract the source archive. In its root directory, run <code>bash build.sh</code> to produce all five sets of slides and notes. To compile an individual lecture from the Sorgenti directory, use <code>latexmk Modulo_01_en.tex</code>, <code>latexmk Modulo_02_en.tex</code>, <code>latexmk Modulo_03_en.tex</code>, <code>latexmk Modulo_04_en.tex</code> or <code>latexmk Modulo_05_en.tex</code>.<div class="links"><a download href="Sorgenti/comune/grafici.tex">TikZ for Modules 01 and 02</a><a download href="Sorgenti/comune/lineari.tex">TikZ for Module 03</a><a download href="Sorgenti/comune/sostituzioni.tex">TikZ for Module 04</a><a download href="Sorgenti/comune/sistemi.tex">TikZ for Module 05</a><a download href="Sorgenti/comune/marchio.tex">Course mark</a></div></div></section>`;
+  `<section class="chapter"><h3>Compilation</h3><div>Extract the source archive. In its root directory, run <code>bash build.sh</code> to produce all six sets of slides and notes. To compile an individual lecture from the Sorgenti directory, use <code>latexmk Modulo_01_en.tex</code>, <code>latexmk Modulo_02_en.tex</code>, <code>latexmk Modulo_03_en.tex</code>, <code>latexmk Modulo_04_en.tex</code>, <code>latexmk Modulo_05_en.tex</code> or <code>latexmk Modulo_06_en.tex</code>.<div class="links"><a download href="Sorgenti/comune/grafici.tex">TikZ for Modules 01 and 02</a><a download href="Sorgenti/comune/lineari.tex">TikZ for Module 03</a><a download href="Sorgenti/comune/sostituzioni.tex">TikZ for Module 04</a><a download href="Sorgenti/comune/sistemi.tex">TikZ for Module 05</a><a download href="Sorgenti/comune/laplace.tex">TikZ for Module 06</a><a download href="Sorgenti/comune/marchio.tex">Course mark</a></div></div></section>`;
 }
 function render(){
   const route=location.hash.slice(1)||'corso';

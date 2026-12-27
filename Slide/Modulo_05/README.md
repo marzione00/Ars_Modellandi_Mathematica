@@ -119,4 +119,4 @@ From the repository root run `python3 Laboratorio/systems.py` with Python 3.8 or
 
 The [source guide](../../Sorgenti/README.md) explains how to rebuild the figures, lecture and notes. Run `python3 Slide/Modulo_05/verify.py` with PyMuPDF installed to check the compiled files.
 
-[Module 04 · Bernoulli, Riccati and homogeneous equations](../Modulo_04/README.md) · [All modules](../README.md) · [Laboratory](../../Laboratorio/README.md)
+[Module 04 · Bernoulli, Riccati and homogeneous equations](../Modulo_04/README.md) · [All modules](../README.md) · [Module 06 · Laplace transforms and differential equations](../Modulo_06/README.md)

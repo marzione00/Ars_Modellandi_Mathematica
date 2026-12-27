@@ -1,5 +1,7 @@
 'use strict';
 // Each plot uses the axes in grafica/esperimenti.tex. The slider evaluates both curves.
+// Slide 91. Evaluate the crossing before rounding the displayed date.
+const crossover=Math.log((Math.expm1(1.2)/1.2-1)/(Math.expm1(.4)/.4-1))/.4;
 const experiments = [
   {
     id:'M1.08', title:'A point on the unit circle', names:['Cosine','Sine'],
@@ -35,6 +37,19 @@ const experiments = [
     alt:'The western population falls from 800 toward 400. The eastern population rises from 200 toward 600.',
     prompt:'Find the time when the two reserves hold equal numbers of animals. Are the flows in balance?',
     values:t => [400+400*Math.exp(-.1*t),600-400*Math.exp(-.1*t)]
+  },
+  {
+    id:'M6.44', title:'When should the hatchery release 600 fish?', names:['Single batch','Two-year stream'],
+    control:'Census date', unit:' yr', min:2.5, max:4.5, step:.001, start:3, low:185, high:235, digits:2,
+    alt:'Expected adults from years 2.5 to 4.5. The batch curve falls below the stream curve between years three and four.',
+    prompt:'The hatchery releases 600 juveniles today or 300 per year for two years. Which schedule gives more adults on the census date?',
+    snap:crossover,
+    dates:[[3,'Year 3'],[+crossover.toFixed(3),'Crossover ≈ '+crossover.toFixed(3)],[4,'Year 4']],
+    values:t => {
+      // The window begins after all juveniles have arrived.
+      const slow=Math.exp(-.2*t), fast=Math.exp(-.6*t);
+      return [600*(slow-fast),600*(slow*Math.expm1(.4)/.4-fast*Math.expm1(1.2)/1.2)];
+    }
   }
 ];
 
@@ -51,7 +66,9 @@ function experimentPanel(model, home=false){
     </div>
     <div class="legend">${model.names.map(s=>`<span>${s} <b></b></span>`).join('')}</div>
     <label for="parameter">${model.control}<output for="parameter"></output></label>
-    <input id="parameter" type="range" min="0" max="${model.max}" step="${model.step}" value="${model.start}">
+    <input id="parameter" type="range" min="${model.min||0}" max="${model.max}" step="${model.step}" value="${model.start}">
+    ${model.dates?`<div class="tabs dates">${model.dates.map(([t,label])=>`<button type="button" data-time="${t}">${label}</button>`).join('')}</div>
+    <p class="comparison" aria-live="polite"></p>`:''}
     <figcaption>${model.prompt}</figcaption>
   </figure>`;
 }
@@ -65,16 +82,31 @@ function bindExperiment(root){
   const legend=figure.querySelectorAll('.legend b');
   const output=figure.querySelector('output');
   function update(){
-    const t=Number(control.value);
-    const time=control.value+model.unit;
+    const sample=Number(control.value);
+    const atCrossing=model.snap!==undefined && Math.abs(sample-model.snap)<model.step/2;
+    const t=atCrossing?model.snap:sample;
+    const time=(atCrossing?'≈ ':'')+control.value+model.unit;
     output.textContent=time;
-    ruler.style.left=(40+426*t/model.max)/480*100+'%';
-    model.values(t).forEach((value,i)=>{
+    ruler.style.left=(40+426*(t-(model.min||0))/(model.max-(model.min||0)))/480*100+'%';
+    const values=model.values(t);
+    values.forEach((value,i)=>{
       points[i].style.top=100*(model.high-value)/(model.high-model.low)+'%';
       const clean=Math.abs(value)<1e-8?0:value;
       legend[i].textContent=clean.toFixed(model.digits)+(model.suffix||'');
     });
+    if(model.dates){
+      const difference=values[0]-values[1];
+      figure.querySelector('.comparison').textContent=atCrossing
+        ? 'Both schedules give '+values[0].toFixed(2)+' expected adults.'
+        : (difference>0?'The batch':'The stream')+' gives '+Math.abs(difference).toFixed(2)+' more expected adults.';
+      for(const button of figure.querySelectorAll('[data-time]')){
+        button.setAttribute('aria-pressed',String(sample===Number(button.dataset.time)));
+      }
+    }
     control.setAttribute('aria-valuetext',[time,...model.names.map((name,i)=>name+' '+legend[i].textContent)].join(', '));
+  }
+  for(const button of figure.querySelectorAll('[data-time]')){
+    button.onclick=()=>{ control.value=button.dataset.time; update(); };
   }
   control.addEventListener('input',update);
   update();
