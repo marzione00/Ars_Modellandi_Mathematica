@@ -10,7 +10,7 @@
 
 A thermometer reads 80 °C, then 50 °C two minutes later. When will it reach 35 °C? Two models fit both readings. One predicts three minutes, the other four. The choice depends on what we assume about the rate of cooling.
 
-The first six modules develop the mathematics behind predictions of this kind. A quadratic equation introduces complex numbers and rotations. Differential equations describe cooling, growth and harvesting. When a channel opens between two lakes, we need a system of equations to follow both populations. A Laplace transform lets us compare two schedules for releasing fish into a lake. Each module returns to its opening problem after developing the necessary methods.
+The seven modules develop the mathematics behind predictions of this kind. A quadratic equation introduces complex numbers and rotations. Differential equations describe cooling, growth and harvesting. When a channel opens between two lakes, we need a system of equations to follow both populations. A Laplace transform lets us compare two schedules for releasing fish into a lake. A Markov chain follows an individual fish from lake to lake and gives the probability of arriving by a deadline. Each module returns to its opening problem after developing the necessary methods.
 
 <p align="center"><img src="sito/anteprima.png" width="100%" alt="Four lecture slides showing the Douady rabbit, a direction field, the peak of an adult population and a predator–prey phase portrait"></p>
 
@@ -29,13 +29,15 @@ Select a module title for the reading guide. Each topic links to a worked questi
 | | **Systems and Laplace transforms** | | | | |
 | 05 | [Linear systems and population dynamics](Slide/Modulo_05/README.md) | [Slides](Slide/Modulo_05/Modulo_05_en.pdf) · [Notes](Slide/Modulo_05/Modulo_05_notes_en.pdf) | Eigenvalues, phase portraits, stability, connected habitats, reproduction and predator–prey models | 48 | 104 |
 | 06 | [Laplace transforms and differential equations](Slide/Modulo_06/README.md) | [Slides](Slide/Modulo_06/Modulo_06_en.pdf) · [Notes](Slide/Modulo_06/Modulo_06_notes_en.pdf) | Partial fractions, initial values, resonance, delayed inputs, convolution and the timing of fish releases | 48 | 104 |
-| | **Total** | | | **263** | **557** |
+| | **Stochastic processes** | | | | |
+| 07 | [Graphs, random walks and Markov chains](Slide/Modulo_07/README.md) | [Slides](Slide/Modulo_07/Modulo_07_en.pdf) · [Notes](Slide/Modulo_07/Modulo_07_notes_en.pdf) | First passage, extinction, network diffusion, PageRank and uncertainty in a census | 62 | 136 |
+| | **Total** | | | **325** | **693** |
 
 ## Laboratory
 
-Each investigation starts with a prediction. Move the slider on the study page, then explore related calculations in Python. The [laboratory guide](Laboratorio/README.md) lists the calculations and the data sources. The programs use the Python standard library.
+Each investigation starts with a prediction. Move the slider on the study page, then explore related calculations in Python. The [laboratory guide](Laboratorio/README.md) lists the calculations and the data sources. The Python programs use the standard library. Module 07 also has an implementation in base R.
 
-| Module | Interactive investigation | Lecture pages | Python |
+| Module | Interactive investigation | Lecture pages | Program |
 | ---: | --- | :---: | --- |
 | 01 | [Where does the point lie after a quarter turn?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.08) | [16–18](Slide/Modulo_01/Modulo_01_en.pdf#page=16) | [Complex numbers](Laboratorio/complex_numbers.py) |
 | 02 | [When will the probe reach 35 °C?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M2.01) | [2–3](Slide/Modulo_02/Modulo_02_en.pdf#page=2) | [Cooling and growth](Laboratorio/ode.py) |
@@ -43,30 +45,34 @@ Each investigation starts with a prediction. Move the slider on the study page, 
 | 04 | [Which fishing rule allows the stock to reach 350 fish?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) | [71–72](Slide/Modulo_04/Modulo_04_en.pdf#page=71) | [Substitutions](Laboratorio/substitutions.py) |
 | 05 | [Do equal counts imply equal flows?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.03) | [7–8](Slide/Modulo_05/Modulo_05_en.pdf#page=7) | [Systems](Laboratorio/systems.py) |
 | 06 | [When should the hatchery release 600 fish?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M6.44) | [89–90](Slide/Modulo_06/Modulo_06_en.pdf#page=89) | [Laplace transforms](Laboratorio/laplace.py) |
+| 07 | [Which channel can we close?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.41) | [79–84](Slide/Modulo_07/Modulo_07_en.pdf#page=79) | [Python](Laboratorio/markov.py) · [R](Laboratorio/markov.R) |
+| 07 | [What is the risk of ruin?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.32) | [65–68](Slide/Modulo_07/Modulo_07_en.pdf#page=65) | [Capital paths](Laboratorio/markov.py) |
+| 07 | [Can a growing population die out?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.45) | [87–92](Slide/Modulo_07/Modulo_07_en.pdf#page=87) | [Birth and death](Laboratorio/markov.py) |
+| 07 | [Which page gains visits?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.53) | [105–114](Slide/Modulo_07/Modulo_07_en.pdf#page=105) | [PageRank](Laboratorio/markov.R) |
 
 ### Population data
 
 - **Essex, 1811–1831.** Fit a logistic curve to three entries in [Verhulst’s table](Laboratorio/essex.csv) in [Module 02](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M2.32). In [Module 03](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.47), compare [two fitted curves](Laboratorio/essex_fits.csv) against the remaining eighteen observations.
 - **Italy, 2024.** Use the [annual population balance](Laboratorio/italy_2024.csv) to determine which quantities are needed to infer net migration from [two population counts](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.01).
 - **Two lakes.** Derive the [threshold under a fixed quota](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf#page=47). Open a channel between the lakes and [test the ten-year prediction](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.48). The lake parameters are illustrative.
-- **Release schedules.** Compare [predicted adult counts](Laboratorio/releases.csv) at two census dates. Then compare [the areas under the curves](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M6.46). The hatchery model uses illustrative rates.
+- **Release schedules.** Compare [predicted adult counts](Laboratorio/releases.csv) at two census dates. Then compare [the areas under the curves](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M6.46). The hatchery model uses illustrative rates. [Module 07](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.62) calculates the probability that one schedule produces more adults than the other.
 
 ## Study page
 
 [Open the course online](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/) or [download the complete repository](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/archive/refs/heads/main.zip), extract the archive and open `index.html`. Slides, notes, diagrams and exercises work offline. External readings require an internet connection.
 
-Press **/** or **Ctrl + K** to search by title or page. Enter `60` for page 60 in each module or `5:97` for the connected lakes. Enter `6:91` to compare the release schedules. **Bookmark lesson** saves your place in the current browser.
+Press **/** or **Ctrl + K** to search by title or page. Enter `60` for page 60 in each module or `5:97` for the connected lakes. Enter `6:91` to compare the release schedules. Enter `7:83` to open the arrival calculation. **Bookmark lesson** saves your place in the current browser.
 
 ## TeX sources
 
-[Download the source archive](Sorgenti.zip) or browse the [Beamer documents and TikZ drawings](Sorgenti/README.md). To compile the sixth lecture with XeLaTeX, run the following commands from the extracted archive.
+[Download the source archive](Sorgenti.zip) or browse the [Beamer documents and TikZ drawings](Sorgenti/README.md). To compile the seventh lecture with XeLaTeX, run the following commands from the extracted archive.
 
 ```sh
 cd Sorgenti
-latexmk Modulo_06_en.tex
+latexmk Modulo_07_en.tex
 ```
 
-To build the lecture and teaching notes together, run `bash build.sh 06` from the repository root.
+To build the lecture and teaching notes together, run `bash build.sh 07` from the repository root.
 
 ## Repository structure
 
@@ -74,7 +80,7 @@ To build the lecture and teaching notes together, run `bash build.sh 06` from th
 | --- | --- |
 | [Slide](Slide/README.md) | Lecture PDFs, teaching notes, study guides and PDF checks |
 | [Sorgenti](Sorgenti/README.md) | Beamer documents, common TikZ drawings, course mark and fonts |
-| [Laboratorio](Laboratorio/README.md) | Python programs, historical data and numerical comparisons |
+| [Laboratorio](Laboratorio/README.md) | Python and R programs, historical data and numerical comparisons |
 | [sito](sito/README.md) | Study page, topic catalogue, worked answers and graphic sources |
 | [strumenti](strumenti/README.md) | Figure generation, source packaging, course checks and site publication |
 | [archivio](archivio/README.md) | Original lecture material and revision history |
@@ -86,6 +92,7 @@ Run `python3 strumenti/controlla.py` to check the catalogue, local links, archiv
 - C. Henry Edwards, David E. Penney and David T. Calvis, *Differential Equations and Boundary Value Problems*, 5th ed., Chapters 1–7. See the [section guide for linear systems](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf#page=103) and the [guide to Laplace transforms](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_06/Modulo_06_en.pdf#page=103).
 - Didier Sornette, *Critical Phenomena in Natural Sciences*, 2nd ed., Chapter 10, pp. 256–259.
 - Mikhail Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1, Theorems 1.2 and 1.4.
+- David Aldous and James Fill, [Reversible Markov Chains and Random Walks on Graphs](https://stat-www.berkeley.edu/pub/users/aldous/RWG/Book_Ralph/Ch2.S1.html), §2.1. See the [reading guide for networks and stochastic processes](Slide/Modulo_07/Modulo_07_en.pdf#page=133).
 
 The [reading guide](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#libri) pairs historical texts and research papers with the relevant calculations. The [historical notes](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf#page=76) trace the development of differential equations from Newton and Leibniz to Peano and Picard.
 

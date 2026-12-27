@@ -15,7 +15,7 @@ sed -e 's/width="[^"]*" height="[^"]*" viewBox=/width="1280" height="220" viewBo
   -e '/^<svg /a <title>Ars Modellandi Mathematica · Lectiones</title><desc>The course mark and six trajectories approaching a stable focus.</desc>' \
   -e 's/[[:blank:]]*$//' "$stage/testata.svg" > sito/testata.svg
 pdftocairo -singlefile -png -scale-to-x 1980 -scale-to-y 1140 "$stage/anteprima.pdf" sito/anteprima
-for n in 1 2 3 4 5 6; do
+for n in 1 2 3 4 5 6 7 8 9; do
   pdftocairo -f "$n" -l "$n" -svg "$stage/esperimenti.pdf" "$stage/chart.svg"
   sed 's/[[:blank:]]*$//' "$stage/chart.svg" > "sito/figure/experiment$n.svg"
 done

@@ -10,8 +10,9 @@
 | [Module 04 · Bernoulli, Riccati and homogeneous equations](../Slide/Modulo_04/README.md) | [substitutions.py](substitutions.py) | [Two fishing rules](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) |
 | [Module 05 · Linear systems and population dynamics](../Slide/Modulo_05/README.md) | [systems.py](systems.py) | [Two connected reserves](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.03) |
 | [Module 06 · Laplace transforms and differential equations](../Slide/Modulo_06/README.md) | [laplace.py](laplace.py) | [Two census dates](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M6.44) |
+| [Module 07 · Graphs, random walks and Markov chains](../Slide/Modulo_07/README.md) | [markov.py](markov.py) · [markov.R](markov.R) | [Closing a channel](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.41) |
 
-All six scripts use only Python 3 and its standard library. Run them from the project root.
+The seven Python scripts use only Python 3 and its standard library. Run them from the project root.
 
 ```sh
 python3 Laboratorio/complex_numbers.py
@@ -20,6 +21,7 @@ python3 Laboratorio/linear.py
 python3 Laboratorio/substitutions.py
 python3 Laboratorio/systems.py
 python3 Laboratorio/laplace.py
+python3 Laboratorio/markov.py
 ```
 
 ## Complex numbers
@@ -127,3 +129,57 @@ The model starts with 600 juveniles released at once or 300 juveniles per year f
 Compare `adults(4, 2)` with `midpoint(4, 8)` and `midpoint(4, 16)`. The function `integrate(4, 2, 400)` solves the two balances directly and returns juveniles first and adults second. The calculation splits the time interval where the release ends.
 
 Run `python3 Laboratorio/laplace.py` to test the predictions and check the CSV if present. Run `python3 Laboratorio/laplace.py --csv` to regenerate it.
+
+## Graphs, random walks and Markov chains
+
+Run `python3 Laboratorio/markov.py` and `Rscript Laboratorio/markov.R` from the repository root. The companion scripts require Python 3.8 or later and base R respectively. Save [channels.csv](channels.csv) next to both scripts. Run `python3 Laboratorio/markov.py --csv` to regenerate the file. The CSV contains predictions under stated assumptions. All data in this module are illustrative.
+
+### Closing a channel
+
+Start a fish in C and stop on its first visit to D. In the first model each open channel has rate 1/6 per hour in either direction. In the second the total movement rate of a fish is 1/3 per hour, shared equally among exits. The two models agree on the sequence of lakes visited. Waiting times can differ.
+
+| Closed channel | Mean crossings | Mean hours per-channel model | Arrival by 12 h | Mean hours per-fish model | Arrival by 12 h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| None | 5 | 12 | 62.62% | 15 | 52.96% |
+| A–B | 4 | 12 | 62.62% | 12 | 62.62% |
+| A–D | 9 | 24 | 36.96% | 27 | 32.45% |
+
+Python evaluates the Poisson mixture of successive powers of a stochastic matrix. R diagonalises the transient block of the generator. Each checks [the same six predictions](channels.csv). The [browser experiment](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.41) compares the formula with 2,000 simulated journeys. Change the deadline to observe the same sample again. **New sample** changes the seed. **Reset** restores all starting values.
+
+### The original nineteen examples
+
+The [archived script](R/CodeGraphFIN.R) is distributed with the [original MIT licence](R/LICENSE). It includes package installation commands and assumes an external matrix `P_ho2` in Example 5. The two standalone programs follow its numbering and reproduce the calculations with explicit inputs. They omit the plotting packages. Example 5 uses a synthetic record of four symbols to demonstrate overlapping ordered pairs. The examples share mathematical parameters, while R and Python use different random number generators.
+
+| Example | Calculation in both scripts | Question |
+| ---: | --- | --- |
+| 1 | Empirical weather frequencies | How close are 100 observations to the long-run shares? |
+| 2 | Fair game with two absorbing boundaries | At which boundary does the path stop? |
+| 3 | Probability of reaching ten first | Why is the answer linear for a fair game? |
+| 4 | Single-server queue, capacity five | Which events change the count at capacity? |
+| 5 | Transition counts between overlapping pairs | Which four pairs can follow 00? |
+| 6 | Cumulative weather reward | Does the initial observation earn a reward? |
+| 7 | Weather law after fifty steps | Does the starting state still matter? |
+| 8 | Random five-state stochastic matrix | What does row normalisation guarantee? |
+| 9 | Fit to independent weather draws | Why should the estimated rows be similar? |
+| 10 | Five-year default probabilities | Which initial rating has the smallest risk? |
+| 11 | Business cycle path | Which state occupies the most periods? |
+| 12 | Customer loyalty | Can a lapsed customer return? |
+| 13 | Exchange regime estimates | Which row has the fewest observed departures? |
+| 14 | Compounded regime rewards | Why multiply successive growth factors? |
+| 15 | Mean time to default | What does the row sum of the fundamental matrix represent? |
+| 16 | Weather transition estimates | How does the fitted sunny row compare with Example 9? |
+| 17 | Customer state estimates | What does persistence mean for a dormant account? |
+| 18 | Shutdown and stopped records | Why keep restarted trajectories separate? |
+| 19 | A five-state chain with two absorbing outcomes | Do the observed shares agree with the absorption probabilities? |
+
+For Examples 18 and 19 each program pools transition counts within independent stopped records. A state with no observed departures has no estimated row. The original script is kept separate from the automated checks.
+
+### Three more experiments
+
+- [Capital at risk](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.32) starts with four units. With fair tosses, the probability of reaching ten is 0.4 and the mean duration is 24 tosses.
+- [Growth and extinction](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.45) starts with five independent founders. Annual birth and death rates of 0.6 and 0.4 give 6.73% extinction by year six and 13.17% eventual extinction.
+- [PageRank](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.53) uses a uniform restart and damping 0.85. Adding C → D changes the stationary score of D from 0.04762 to 0.23399.
+
+### Independent censuses
+
+The two schedules in [Module 06](../Slide/Modulo_06/README.md) have different expected counts. An independent census of 600 fish under each schedule also allows ties and reversals. In the gradual plan each fish has an independent release date uniform over the first two years. At year four the gradual plan wins with probability 0.736855 and ties with probability 0.019161. The programs sum the two binomial laws independently.

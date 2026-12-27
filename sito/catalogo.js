@@ -2476,6 +2476,589 @@ window.CORSO = {
         }
       ],
       "intro": "A hatchery has 600 juveniles. Should it release them all today or spread the releases over two years? Use a Laplace transform to follow one cohort, then add the contributions of fish of different ages."
+    },
+    {
+      "id": 7,
+      "name": "Graphs, random walks and Markov chains",
+      "titles": [
+        "Graphs, random walks and Markov chains",
+        "Which channel can we close?",
+        "What should the receiver record?",
+        "Contents of the module",
+        "A map with five edges",
+        "A gate changes the direction",
+        "One row for each origin",
+        "A list of neighbours",
+        "Counting channel ends",
+        "Which lake loses an exit?",
+        "What counts as a path?",
+        "Distances on the map",
+        "A search from C",
+        "When channels have travel costs",
+        "Can every fish reach D?",
+        "A minimal connected network",
+        "Assigning a sign to a channel",
+        "The graph Laplacian",
+        "Which connections arise by chance?",
+        "Two different thresholds",
+        "Holding degrees fixed",
+        "Growth or rewiring?",
+        "Summing distances",
+        "Degree or distance?",
+        "What is a random observation?",
+        "Combining events",
+        "Once we know the starting lake",
+        "Reversing the question",
+        "Does one event change the other?",
+        "Two tagged fish",
+        "Turn a route into a number",
+        "Cumulative probabilities",
+        "Average over possible counts",
+        "How much do counts vary?",
+        "One arrival by a deadline",
+        "A group of independent fish",
+        "A sequence of attempts",
+        "One trial plus a possible restart",
+        "An exit rate per hour",
+        "Mean and median waiting time",
+        "An hour has already passed",
+        "Which exit comes first?",
+        "A stochastic process",
+        "Many fish at a fixed hour",
+        "Which lake receives more visits?",
+        "Which lake holds more fish?",
+        "What does the present tell us?",
+        "What if direction matters?",
+        "One row per starting state",
+        "Moving a probability distribution",
+        "Rain two days from now",
+        "The Chapman–Kolmogorov identity",
+        "Which states communicate?",
+        "A receiver that stops the experiment",
+        "When does the law stay fixed?",
+        "How quickly does weather forget?",
+        "Uniform choice among neighbours",
+        "Why the degrees give visit shares",
+        "When can a fish return?",
+        "Closing the central channel",
+        "First visit or current position?",
+        "The mean number of crossings",
+        "Separate the transient states",
+        "The fundamental matrix",
+        "A walk with two boundaries",
+        "A fair game",
+        "Tilting the odds",
+        "How long does play continue?",
+        "Counting observed transitions",
+        "Estimating a row",
+        "Is one day of memory enough?",
+        "A prediction on later data",
+        "An infinitesimal transition",
+        "One clock on each open channel",
+        "From small intervals to a derivative",
+        "A matrix exponential",
+        "A common clock",
+        "A Poisson mixture",
+        "The first holding time",
+        "Solving the open network",
+        "Close A–B",
+        "Close A–D",
+        "A distribution of arrival times",
+        "Which channel can we close?",
+        "Discounting the first visit",
+        "Two moments from one fraction",
+        "A population as a state",
+        "Recovering exponential growth",
+        "One founding individual",
+        "Will every lineage die out?",
+        "Before the observation ends",
+        "Solving the extinction equation",
+        "When the waiting room fills",
+        "Time spent at capacity",
+        "A patch changes state",
+        "How fast does occupancy recover?",
+        "Energy across channels",
+        "Which difference lasts longest?",
+        "The heat kernel",
+        "Two starting points",
+        "Repeated observations at the origin",
+        "Changing the movement rule",
+        "Powers of the adjacency matrix",
+        "The spectral radius",
+        "Following a hyperlink",
+        "A page with no outgoing link",
+        "Two ways to choose a page",
+        "The ranking is a stationary law",
+        "Why iteration converges",
+        "When is the answer accurate enough?",
+        "Solving instead of iterating",
+        "A random number of steps",
+        "A different starting preference",
+        "What does an extra link change?",
+        "Five years of rating changes",
+        "Time to absorption by rating",
+        "A reward attached to a state",
+        "Economic growth across regimes",
+        "Customer retention",
+        "Learning before shutdown",
+        "The hatchery as a Markov chain",
+        "From a single fish to 600",
+        "Fluctuations around the batch mean",
+        "Random release dates",
+        "How often does the gradual plan win?",
+        "Which observation answers the question?",
+        "Part I. Graphs and network structure",
+        "Part II. Probability and random walks",
+        "Part III. Discrete-time Markov chains",
+        "Part IV. Continuous-time Markov chains",
+        "Part V. Spectral methods and PageRank",
+        "Part VI. Applications and model validation",
+        "Networks and models",
+        "Probability and computation",
+        "The original lecture. Graphs",
+        "The original lecture. Chains"
+      ],
+      "pdf": "Slide/Modulo_07/Modulo_07_en.pdf",
+      "notes": "Slide/Modulo_07/Modulo_07_notes_en.pdf",
+      "source": "Sorgenti/Modulo_07_en.tex",
+      "lab": "Laboratorio/markov.py",
+      "parts": [
+        {
+          "name": "Graphs and network structure",
+          "index": 127,
+          "lessons": [
+            {
+              "id": "M7.01",
+              "name": "Five channels",
+              "start": 2,
+              "end": 3
+            },
+            {
+              "id": "M7.02",
+              "name": "Vertices and edges",
+              "start": 5,
+              "end": 6
+            },
+            {
+              "id": "M7.03",
+              "name": "Recording a network",
+              "start": 7,
+              "end": 8
+            },
+            {
+              "id": "M7.04",
+              "name": "Degrees and counts",
+              "start": 9,
+              "end": 10
+            },
+            {
+              "id": "M7.05",
+              "name": "Walks and distances",
+              "start": 11,
+              "end": 12
+            },
+            {
+              "id": "M7.06",
+              "name": "Searching by layers",
+              "start": 13,
+              "end": 14
+            },
+            {
+              "id": "M7.07",
+              "name": "Connectivity and trees",
+              "start": 15,
+              "end": 16
+            },
+            {
+              "id": "M7.08",
+              "name": "Flows and conservation",
+              "start": 17,
+              "end": 18
+            },
+            {
+              "id": "M7.09",
+              "name": "Random graphs",
+              "start": 19,
+              "end": 20
+            },
+            {
+              "id": "M7.10",
+              "name": "Choosing a network model",
+              "start": 21,
+              "end": 22
+            },
+            {
+              "id": "M7.11",
+              "name": "Comparing networks",
+              "start": 23,
+              "end": 24
+            }
+          ]
+        },
+        {
+          "name": "Probability and random walks",
+          "index": 128,
+          "lessons": [
+            {
+              "id": "M7.12",
+              "name": "Experiments and outcomes",
+              "start": 25,
+              "end": 26
+            },
+            {
+              "id": "M7.13",
+              "name": "Conditional probability",
+              "start": 27,
+              "end": 28
+            },
+            {
+              "id": "M7.14",
+              "name": "Independence",
+              "start": 29,
+              "end": 30
+            },
+            {
+              "id": "M7.15",
+              "name": "Random variables",
+              "start": 31,
+              "end": 32
+            },
+            {
+              "id": "M7.16",
+              "name": "Mean and variance",
+              "start": 33,
+              "end": 34
+            },
+            {
+              "id": "M7.17",
+              "name": "Counting successes",
+              "start": 35,
+              "end": 36
+            },
+            {
+              "id": "M7.18",
+              "name": "Waiting for an event",
+              "start": 37,
+              "end": 38
+            },
+            {
+              "id": "M7.19",
+              "name": "Continuous waiting times",
+              "start": 39,
+              "end": 40
+            },
+            {
+              "id": "M7.20",
+              "name": "Memory and competing clocks",
+              "start": 41,
+              "end": 42
+            },
+            {
+              "id": "M7.21",
+              "name": "Paths and ensembles",
+              "start": 43,
+              "end": 44
+            },
+            {
+              "id": "M7.22",
+              "name": "Choosing an observation rule",
+              "start": 45,
+              "end": 46
+            }
+          ]
+        },
+        {
+          "name": "Discrete-time Markov chains",
+          "index": 129,
+          "lessons": [
+            {
+              "id": "M7.23",
+              "name": "The Markov property",
+              "start": 47,
+              "end": 48
+            },
+            {
+              "id": "M7.24",
+              "name": "The transition matrix",
+              "start": 49,
+              "end": 50
+            },
+            {
+              "id": "M7.25",
+              "name": "Several steps",
+              "start": 51,
+              "end": 52
+            },
+            {
+              "id": "M7.26",
+              "name": "Communication and return",
+              "start": 53,
+              "end": 54
+            },
+            {
+              "id": "M7.27",
+              "name": "Stationary distributions",
+              "start": 55,
+              "end": 56
+            },
+            {
+              "id": "M7.28",
+              "name": "Walking on a graph",
+              "start": 57,
+              "end": 58
+            },
+            {
+              "id": "M7.29",
+              "name": "Periodicity",
+              "start": 59,
+              "end": 60
+            },
+            {
+              "id": "M7.30",
+              "name": "First arrival",
+              "start": 61,
+              "end": 62
+            },
+            {
+              "id": "M7.31",
+              "name": "Expected visits",
+              "start": 63,
+              "end": 64
+            },
+            {
+              "id": "M7.32",
+              "name": "Gambler’s ruin",
+              "start": 65,
+              "end": 66
+            },
+            {
+              "id": "M7.33",
+              "name": "Bias and duration",
+              "start": 67,
+              "end": 68
+            },
+            {
+              "id": "M7.34",
+              "name": "Inference from a path",
+              "start": 69,
+              "end": 70
+            },
+            {
+              "id": "M7.35",
+              "name": "Testing the model",
+              "start": 71,
+              "end": 72
+            }
+          ]
+        },
+        {
+          "name": "Continuous-time Markov chains",
+          "index": 130,
+          "lessons": [
+            {
+              "id": "M7.36",
+              "name": "Rates and the generator",
+              "start": 73,
+              "end": 74
+            },
+            {
+              "id": "M7.37",
+              "name": "Forward equations",
+              "start": 75,
+              "end": 76
+            },
+            {
+              "id": "M7.38",
+              "name": "Counting jumps in continuous time",
+              "start": 77,
+              "end": 78
+            },
+            {
+              "id": "M7.39",
+              "name": "Hours to the first arrival",
+              "start": 79,
+              "end": 80
+            },
+            {
+              "id": "M7.40",
+              "name": "Maintenance decisions",
+              "start": 81,
+              "end": 82
+            },
+            {
+              "id": "M7.41",
+              "name": "A deadline for repairs",
+              "start": 83,
+              "end": 84
+            },
+            {
+              "id": "M7.42",
+              "name": "Laplace transforms of arrival times",
+              "start": 85,
+              "end": 86
+            },
+            {
+              "id": "M7.43",
+              "name": "Birth and death events",
+              "start": 87,
+              "end": 88
+            },
+            {
+              "id": "M7.44",
+              "name": "Extinction despite growth",
+              "start": 89,
+              "end": 90
+            },
+            {
+              "id": "M7.45",
+              "name": "Extinction by a given date",
+              "start": 91,
+              "end": 92
+            },
+            {
+              "id": "M7.46",
+              "name": "A finite queue",
+              "start": 93,
+              "end": 94
+            },
+            {
+              "id": "M7.47",
+              "name": "Colonisation",
+              "start": 95,
+              "end": 96
+            }
+          ]
+        },
+        {
+          "name": "Spectral methods and PageRank",
+          "index": 131,
+          "lessons": [
+            {
+              "id": "M7.48",
+              "name": "Laplacian modes",
+              "start": 97,
+              "end": 98
+            },
+            {
+              "id": "M7.49",
+              "name": "Diffusion on a graph",
+              "start": 99,
+              "end": 100
+            },
+            {
+              "id": "M7.50",
+              "name": "What does a centrality measure count?",
+              "start": 101,
+              "end": 102
+            },
+            {
+              "id": "M7.51",
+              "name": "Counting walks",
+              "start": 103,
+              "end": 104
+            },
+            {
+              "id": "M7.52",
+              "name": "A directed web",
+              "start": 105,
+              "end": 106
+            },
+            {
+              "id": "M7.53",
+              "name": "PageRank with restarts",
+              "start": 107,
+              "end": 108
+            },
+            {
+              "id": "M7.54",
+              "name": "Convergence of PageRank",
+              "start": 109,
+              "end": 110
+            },
+            {
+              "id": "M7.55",
+              "name": "Restart and the resolvent",
+              "start": 111,
+              "end": 112
+            },
+            {
+              "id": "M7.56",
+              "name": "Personalising the walk",
+              "start": 113,
+              "end": 114
+            }
+          ]
+        },
+        {
+          "name": "Applications and model validation",
+          "index": 132,
+          "lessons": [
+            {
+              "id": "M7.57",
+              "name": "Ratings and absorption",
+              "start": 115,
+              "end": 116
+            },
+            {
+              "id": "M7.58",
+              "name": "Regimes and rewards",
+              "start": 117,
+              "end": 118
+            },
+            {
+              "id": "M7.59",
+              "name": "Cohorts and validation",
+              "start": 119,
+              "end": 120
+            },
+            {
+              "id": "M7.60",
+              "name": "One juvenile, three states",
+              "start": 121,
+              "end": 122
+            },
+            {
+              "id": "M7.61",
+              "name": "Uncertainty in a census",
+              "start": 123,
+              "end": 124
+            },
+            {
+              "id": "M7.62",
+              "name": "Two decisions under uncertainty",
+              "start": 125,
+              "end": 126
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "page": 2,
+          "label": "Five channels",
+          "alt": "The two routes from C to D pass through A and B. A fifth channel joins A to B.",
+          "file": "sito/figure/net2.svg"
+        },
+        {
+          "page": 83,
+          "label": "Arrival by a deadline",
+          "alt": "Closing A–D lowers the probability of reaching D by any given positive time.",
+          "file": "sito/figure/net83.svg"
+        },
+        {
+          "page": 91,
+          "label": "Extinction",
+          "alt": "The probability of extinction by a given year increases with time.",
+          "file": "sito/figure/net91.svg"
+        },
+        {
+          "page": 105,
+          "label": "A directed web",
+          "alt": "A links to B and C. B points to C and C back to A. D has no outgoing links.",
+          "file": "sito/figure/net105.svg"
+        }
+      ],
+      "intro": "A fish starts in lake C. A maintenance crew must close one of five channels. Which closure gives the fish a better chance of reaching D in twelve hours? Follow individual paths, calculate the arrival law and test the decision under a different movement rate."
     }
   ],
   "readings": [
@@ -2802,6 +3385,78 @@ window.CORSO = {
       "edition": "Ars Modellandi Mathematica, Module 03",
       "page": 84,
       "module": 6
+    },
+    {
+      "year": "MIT",
+      "title": "Networks",
+      "url": "https://ocw.mit.edu/courses/14-15j-networks-spring-2018/e6759e2fcf98fa9109d70c12e01ea777_MIT14_15JS18_lec4-5-6.pdf",
+      "description": "Use the adjacency matrix to count walks on a fixed network.",
+      "edition": "MIT OpenCourseWare, 14.15J, lectures 4–6",
+      "page": 5,
+      "module": 7
+    },
+    {
+      "year": "Duke",
+      "title": "Random Graph Dynamics",
+      "url": "https://sites.math.duke.edu/~rtd/DoG/Chapter1.pdf",
+      "description": "Compare a random edge model with a fixed map of channels.",
+      "edition": "Rick Durrett, Chapter 1",
+      "page": 19,
+      "module": 7
+    },
+    {
+      "year": "MIT",
+      "title": "Probabilistic Systems Analysis and Applied Probability",
+      "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+      "description": "Work from conditional probability to discrete and continuous Markov chains.",
+      "edition": "MIT OpenCourseWare, 6.041SC",
+      "page": 25,
+      "module": 7
+    },
+    {
+      "year": "Berkeley",
+      "title": "Reversible Markov Chains and Random Walks on Graphs",
+      "url": "https://stat-www.berkeley.edu/pub/users/aldous/RWG/Book_Ralph/Ch2.S1.html",
+      "description": "Compare discrete steps with continuous time. Keep track of the initial state.",
+      "edition": "David Aldous and James Fill, §2.1",
+      "page": 47,
+      "module": 7
+    },
+    {
+      "year": "CRAN",
+      "title": "The markovchain package",
+      "url": "https://cran.r-project.org/web/packages/markovchain/refman/markovchain.html",
+      "description": "Read the conventions for fitting chains from observed sequences.",
+      "edition": "R reference manual",
+      "page": 69,
+      "module": 7
+    },
+    {
+      "year": "TTU",
+      "title": "Continuous-time Markov chains",
+      "url": "https://www.math.ttu.edu/~linallen/BiomathIINotesChap6_LAllen.pdf",
+      "description": "Relate the extinction equation to the rates of births and deaths.",
+      "edition": "Linda J. S. Allen, Chapter 6",
+      "page": 87,
+      "module": 7
+    },
+    {
+      "year": "Stanford",
+      "title": "The PageRank computation",
+      "url": "https://nlp.stanford.edu/IR-book/html/htmledition/the-pagerank-computation-1.html",
+      "description": "Compare a fixed-point calculation with iteration of a stochastic matrix.",
+      "edition": "Manning, Raghavan and Schütze, Introduction to Information Retrieval",
+      "page": 107,
+      "module": 7
+    },
+    {
+      "year": "AMM 06",
+      "title": "Laplace transforms and differential equations",
+      "url": "https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_06/Modulo_06_en.pdf",
+      "description": "Revisit the two release schedules. Add the uncertainty from survival to maturity.",
+      "edition": "Ars Modellandi Mathematica, Module 06",
+      "page": 121,
+      "module": 7
     }
   ]
 };

@@ -55,6 +55,7 @@ const experiments = [
 
 function experimentPanel(model, home=false){
   if(!model) return '';
+  if(model.id.startsWith('M7.')) return markovPanel(model);
   const n=Number(model.id.split('.')[0].slice(1));
   return `<figure class="wave" data-experiment="${model.id}">
     <div class="stat"><span class="over">Module ${String(n).padStart(2,'0')}</span>
@@ -75,6 +76,7 @@ function experimentPanel(model, home=false){
 function bindExperiment(root){
   const figure=root.querySelector('[data-experiment]');
   if(!figure) return;
+  if(figure.dataset.experiment.startsWith('M7.')) return bindMarkov(figure);
   const model=experiments.find(d=>d.id===figure.dataset.experiment);
   const control=figure.querySelector('input');
   const ruler=figure.querySelector('.ruler');

@@ -109,4 +109,4 @@ The [reading guide](Modulo_06_en.pdf#page=102) links to the NIST Digital Library
 
 From the repository root run `python3 Laboratorio/laplace.py` with Python 3.8 or later. Compare the [predicted counts](../../Laboratorio/releases.csv) with your own estimate from eight equal batches. Double the number of batches and calculate the ratio of the two errors. The [build guide](../../Sorgenti/README.md) covers the lecture, diagrams and notes.
 
-[Module 05 · Linear systems and population dynamics](../Modulo_05/README.md) · [All modules](../README.md) · [Laboratory](../../Laboratorio/README.md)
+[Module 05 · Linear systems and population dynamics](../Modulo_05/README.md) · [Module 07 · Graphs, random walks and Markov chains](../Modulo_07/README.md) · [All modules](../README.md) · [Laboratory](../../Laboratorio/README.md)

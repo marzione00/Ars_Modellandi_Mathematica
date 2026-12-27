@@ -236,3 +236,23 @@ dialog button{color:var(--blue)}
 .wave .dates{margin:.65rem 0}
 .wave .dates button{font-size:.77rem;padding:.38em .7em}
 .wave .comparison{color:var(--mint);font-size:.95rem}
+
+/* Module 07. The same controls work with keyboard, touch and pointer. */
+.mk-links{margin:1.55rem 0 1rem}
+.mk-links .links{margin-top:.65rem;gap:.45rem 1.25rem}
+.mk{margin:1.8rem 0}
+.mk p,.mk label,.mk dt{font-size:.96rem;overflow-wrap:anywhere}
+.mk label{flex-wrap:wrap;gap:.35rem}
+.mk select{width:100%;margin-top:.4rem;padding:.45rem;background:var(--bg);border:1px solid var(--line);border-radius:3px}
+.mk .tabs{margin:1.2rem 0 .4rem}
+.mk .tabs button{color:var(--blue)}
+.mk dl{margin:1.1rem 0}
+.mk dl div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem .75rem;border-top:1px solid var(--line);padding:.43rem 0}
+.mk dd{font:1rem var(--mono);color:var(--mint);margin:0}
+.mk dl div:first-child dd{color:var(--gold)}
+.mk-map{display:block;width:min(100%,310px);margin:1.25rem auto;background:var(--bg)}
+.mk table{width:100%;font:clamp(.72rem,2.4vw,.97rem) var(--mono);border-collapse:collapse}
+.mk th,.mk td{text-align:right;border-bottom:1px solid var(--line);padding:.38rem 0}
+.mk th:first-child{text-align:left;color:var(--blue)}
+.mk td:last-child{color:var(--mint)}
+.split>*{min-width:0}

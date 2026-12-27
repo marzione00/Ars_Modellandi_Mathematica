@@ -1,0 +1,2905 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile three times with XeLaTeX. The first pass sets the references.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2} % English labels in the shared drawings
+\input{comune/reti.tex}
+
+% Ars Modellandi Mathematica. Layout adapted from Ars Computandi Quantica.
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% The fonts are distributed with the project.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\hfill{\ttfamily AMM\quad/\quad MODULE 07\quad/\quad\DueCifre{\insertframenumber}}\par\smallskip
+    \hrule\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+% The wordmark returns to the cover offline. No public course URL is assumed.
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{07}
+\providecommand{\ParteCorrente}{}
+
+\providecommand{\AutoriBrevi}{M. De Corato}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Typographic coordinate system. Origin at the upper left corner.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[anchor]{x}{y}{size}{color}{text}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% The AMM Laplacian is drawn in comune/marchio.tex.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\hyperlink{page1}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{835}{677}{18}{azzurro}{\hyperlink{contents}{Contents}\qquad\hyperlink{\IndiceParte}{\NomeParte}\qquad\hyperlink{page133}{Sources}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily M\NumeroModulo\quad p. \DueCifre{#1}}}
+\colorlet{pianoFisico}{azzurro}
+\definecolor{pianoTeorico}{HTML}{6CDEC4}
+\colorlet{pianoCodice}{ambra}
+\definecolor{corsoRosso}{HTML}{FF8682}
+\definecolor{corsoRossoScuro}{HTML}{FFA493}
+\definecolor{corsoGrigio}{HTML}{83919B}
+\colorlet{corsoGrigioChiaro}{testata}
+\colorlet{corsoTesto}{testo}
+\definecolor{corsoRosa}{HTML}{362024}
+\colorlet{corsoRosaTitolo}{corsoRosa}
+\colorlet{corsoAzzurroChiaro}{fondoA}
+\definecolor{corsoVerdeChiaro}{HTML}{11302D}
+\colorlet{corsoOcraChiaro}{fondoB}
+\colorlet{SemSecondario}{secondario}
+\colorlet{SemAccento}{azzurro}
+\colorlet{SemCarta}{sfondo}
+\colorlet{SemTesto}{testo}
+\colorlet{SemFiletto}{bordo}
+\colorlet{SemOro}{ambra}
+\colorlet{SemFondo}{testata}
+\newcommand{\DisegnoStatico}[1]{%
+ \colorlet{black}{chiaro}\colorlet{white}{sfondo}\colorlet{gray}{grigio}%
+ \color{testo}\fontsize{10.7}{13.1}\selectfont
+ #1}
+% Grid in page units. The blocks are measured before typesetting.
+\newsavebox{\CorpoACQ}
+\newsavebox{\SchemaACQ}
+\newsavebox{\NotaACQ}
+\newlength{\AltezzaACQ}
+\newlength{\AltoACQ}
+\newcommand{\StileCorpo}{%
+ \fontsize{10.6}{13.1}\selectfont\raggedright
+ \setlength{\abovedisplayskip}{2.8pt}\setlength{\belowdisplayskip}{2.8pt}%
+ \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}%
+ \setlength{\arraycolsep}{3pt}\setlength{\parskip}{2.4pt}\emergencystretch=1.2em}
+\newcommand{\Testata}[2]{%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}
+ \end{PaginaACQ}}
+\newcommand{\MargineInferiore}[1]{%
+ \ifstrempty{#1}{\setlength{\AltezzaACQ}{624\ACQu}}{%
+  \sbox{\NotaACQ}{\begin{minipage}{1148\ACQu}\fontsize{8.55}{10.3}\selectfont\raggedright\color{secondario}#1\end{minipage}}%
+  \setlength{\AltezzaACQ}{\dimexpr 601\ACQu-\ht\NotaACQ-\dp\NotaACQ\relax}%
+  \begin{PaginaACQ}
+  \node[anchor=south west] at (76,614) {\usebox{\NotaACQ}};
+  \draw[ambra,line width=4\ACQu] (53,615) -- ++(0pt,\dimexpr\ht\NotaACQ+\dp\NotaACQ\relax);
+  \end{PaginaACQ}}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\tikzset{gaxis/.style={corsoTesto!40!sfondo,->},
+  ginitial/.style={pianoFisico,line width=1.1pt,->},
+  gfinal/.style={corsoRosso,line width=1.1pt,->},
+  gaux/.style={corsoTesto!35!sfondo,dashed}}
+\newcommand{\norma}[1]{\left\|#1\right\|}
+\tikzset{rcaxis/.style={->,>=Latex,draw=gray!70!sfondo,line width=.65pt},rcvec/.style={->,>=Latex,line width=1.4pt},rclabel/.style={font=\small,align=center},rcsmall/.style={font=\footnotesize,align=center},rcbox/.style={draw=pianoFisico,fill=pianoFisico!5!sfondo,rounded corners=2pt,align=center,inner sep=5pt,font=\small},rcgate/.style={draw=pianoFisico,fill=white,minimum width=.72cm,minimum height=.62cm,font=\small},rcnote/.style={font=\small,align=center,text width=5.8cm}}
+
+% The limits of the boxes are computed from the size of the contents.
+\newcommand{\Esempio}[3]{%
+ \MargineInferiore{#3}%
+ \sbox{\CorpoACQ}{\begin{minipage}{660\ACQu}\StileCorpo #1\end{minipage}}%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#2}}%
+ \setlength{\AltoACQ}{\dimexpr\AltezzaACQ-168\ACQu\relax}%
+ \begin{PaginaACQ}
+ \node[anchor=west] at (51,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{max totalheight=\AltoACQ}{\usebox{\CorpoACQ}}};
+ \node[anchor=center] at (984,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{width=482\ACQu,max totalheight=\AltoACQ}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\Equazione}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{%
+ \adjustbox{max width=\linewidth}{\(\displaystyle #1\)}}\par\smallskip}
+\newcommand{\Apertura}[5]{%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#5}}%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{51}{196}{26}{azzurro}{\ttfamily #2}
+ \node[anchor=west,text=chiaro,font={\TitoliACQ\Corpo{53}}] at (51,317)
+  {\adjustbox{max width=626\ACQu,max totalheight=159\ACQu}{\shortstack[l]{#3}}};
+ \node[anchor=north west,text=testo,font={\sffamily\Corpo{26}},text width=609\ACQu,align=left,execute at begin node={\raggedright\hyphenpenalty=10000}] at (52,439)
+  {#4};
+ \node at (968,357) {\adjustbox{width=504\ACQu,max totalheight=454\ACQu}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\VoceIndice}[6]{%
+ \Scrivi{#1}{#2}{22}{azzurro}{\ttfamily\hyperlink{#3}{#4}}
+ \Scrivi{#1+55}{#2}{23.6}{chiaro}{\hyperlink{#3}{\adjustbox{max width=454\ACQu}{#5}}}
+ \Scrivi[east]{#1+560}{#2}{20.5}{secondario}{\ttfamily\hyperlink{#3}{#6}}
+ \Linea[griglia]{#1}{#2+34}{#1+560}{#2+34}{1.2}}
+\newcommand{\ParteIndice}[6]{%
+ \Scrivi{52}{#1}{28}{azzurro}{\ttfamily\hyperlink{parte#2}{#3}}
+ \Scrivi{145}{#1}{27}{chiaro}{\hyperlink{parte#2}{\RubricheACQ #4}}
+ \Scrivi{145}{#1+30}{19}{secondario}{#5}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{indiceparte#2}{Index\quad#6}}
+ \Linea[griglia]{52}{#1+46}{1228}{#1+46}{1.5}}
+
+
+\title{Graphs, random walks and Markov chains}
+\subtitle{From individual movements to collective dynamics}
+\author{Based on lectures by Marzio De Corato}
+\institute{Advanced Calculus and Stochastic Processes}
+\date{}
+\hypersetup{pdftitle={Ars Modellandi Mathematica. Module 07. Graphs, random walks and Markov chains},
+  pdfsubject={First passages, population dynamics and network rankings. CC BY-NC-SA 4.0},
+  pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
+  pdflang={en-US},pdfstartview=Fit}
+\renewcommand{\NumeroModulo}{07}
+\newcommand{\IndiceParte}{page3}
+\newcommand{\NomeParte}{Case 01}
+\newcommand{\SourceCourse}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/archivio}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones}
+\newcommand{\CourseFive}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf}
+\newcommand{\CourseSix}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_06/Modulo_06_en.pdf}
+\newcommand{\ProbabilityURL}{https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/}
+\newcommand{\NetworksURL}{https://ocw.mit.edu/courses/14-15j-networks-spring-2018/e6759e2fcf98fa9109d70c12e01ea777_MIT14_15JS18_lec4-5-6.pdf}
+\newcommand{\WalkURL}{https://stat-www.berkeley.edu/pub/users/aldous/RWG/Book_Ralph/Ch2.S1.html}
+\newcommand{\AllenURL}{https://www.math.ttu.edu/~linallen/BiomathIINotesChap6_LAllen.pdf}
+\newcommand{\RankURL}{https://nlp.stanford.edu/IR-book/html/htmledition/the-pagerank-computation-1.html}
+\newcommand{\DurrettURL}{https://sites.math.duke.edu/~rtd/DoG/Chapter1.pdf}
+\newcommand{\IndexURL}{https://www.sciencedirect.com/science/article/pii/S0096300316302739}
+\newcommand{\MarkovURL}{https://cran.r-project.org/web/packages/markovchain/refman/markovchain.html}
+\newcommand{\LabURL}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/Laboratorio}
+\newcommand{\TeachingNote}[3]{%
+ \note{\textbf{Notes}\par\smallskip
+ \textbullet\enspace #1\par\medskip
+ \textbullet\enspace #2\par
+ \vspace{1.35\baselineskip}
+ \textbf{Sources}\par\smallskip
+ \textbullet\enspace #3}}
+\newcommand{\SourceRow}[5]{%
+ \Scrivi{52}{#1}{21}{azzurro}{\ttfamily #2}
+ \Scrivi{163}{#1}{24}{chiaro}{\adjustbox{max width=806\ACQu}{#3}}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{page#4}{#5}}
+ \Linea[griglia]{52}{#1+26}{1228}{#1+26}{1.2}}
+\begin{document}
+% SLIDE [m07:001] Graphs, random walks and Markov chains
+\pdfbookmark[0]{Graphs, random walks and Markov chains}{module}
+\begin{frame}{Graphs, random walks and Markov chains}
+\hypertarget{page1}{}
+\begin{PaginaACQ}
+  \Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \hyperlink{contents}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 07\quad/\quad STOCHASTIC PROCESSES}
+  \Linea[griglia]{54}{105}{1226}{105}{2}
+  \Marchio{862}{181}{345}
+  \Scrivi{51}{274}{68}{chiaro}{\TitoliACQ Graphs, random\\\TitoliACQ walks and\\\TitoliACQ \textcolor{azzurro}{Markov chains}}
+  \Scrivi{55}{459}{29}{testo}{From individual movements to collective dynamics}
+  \Scrivi{55}{513}{23.33}{secondario}{Advanced Calculus and Stochastic Processes}
+  \Linea[griglia]{54}{613}{1226}{613}{2}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
+  \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\TeachingNote{Mark C and D on the map. A maintenance crew can close one of two channels. Which choice gives a fish a better chance of reaching D in twelve hours?}
+{Use the same four lakes throughout. The observations and rates in the exercises are illustrative. Reserve the year-four census for a comparison with the first arrival.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 1–91.} Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
+\end{frame}
+
+
+% SLIDE [m07:002] Which channel can we close?
+\renewcommand{\ParteCorrente}{FIVE CHANNELS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[1]{Which channel can we close?}{ammseven2}
+\begin{frame}{Which channel can we close?}
+\hypertarget{page2}{}
+\Testata{2}{\insertframetitle}
+\Esempio{%
+A fish starts in lake C. Each open channel has a crossing rate of $1/6$ per hour in each direction. A receiver records its first arrival at D. The agency must close either A–B or A–D for repairs. Both plans leave a route of two crossings. Which plan gives the fish a better chance of reaching D within twelve hours?%
+}{\Grafico{2}}{%
+Mark the route you would take. A moving fish can revisit a lake many times.}
+\TeachingNote{Keep the two predictions on the board. Distinguish the arrival deadline from a count taken exactly at noon.}
+{Can closing one channel disconnect the four lakes?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:003] What should the receiver record?
+\renewcommand{\ParteCorrente}{FIVE CHANNELS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{What should the receiver record?}{ammseven3}
+\begin{frame}{What should the receiver record?}
+\hypertarget{page3}{}
+\Testata{3}{\insertframetitle}
+\Esempio{%
+The receiver stores a time and a lake for every crossing. Let $N$ count the crossings up to the first visit to D. Let $T$ count the hours until that visit.
+\Equazione{C\to A\to B\to A\to D.}This record gives $N=4$.%
+}{\Grafico{3}}{%
+A list of visited lakes alone cannot tell us whether the fish met the deadline.}
+\TeachingNote{Use the sample times to obtain $T=10$ h. Include the last crossing and stop at the first D.}
+{No. Every channel lies on a cycle. The remaining edges of that cycle still connect its endpoints.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:004] Contents of the module
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\IndiceParte}{page2}
+\renewcommand{\NomeParte}{Opening}
+\pdfbookmark[1]{Contents of the module}{ammseven4}
+\begin{frame}{Contents of the module}
+\hypertarget{page4}{}\hypertarget{contents}{}
+\Testata{4}{\insertframetitle}
+\begin{PaginaACQ}
+\ParteIndice{183}{1}{I}{Graphs and network structure}{Channels, routes, flows and random graphs.}{05–24}
+\ParteIndice{259}{2}{II}{Probability and random walks}{Outcomes, waiting times and the observation of a path.}{25–46}
+\ParteIndice{335}{3}{III}{Discrete-time Markov chains}{Stationarity, first passage, ruin and inference.}{47–72}
+\ParteIndice{411}{4}{IV}{Continuous-time Markov chains}{Rates, competing events, extinction and queues.}{73–96}
+\ParteIndice{487}{5}{V}{Spectral methods and PageRank}{Diffusion, centrality and a walk with restarts.}{97–114}
+\ParteIndice{563}{6}{VI}{Applications and model validation}{Ratings, rewards and the uncertainty in a census.}{115–126}
+\end{PaginaACQ}
+\TeachingNote{Select a part title to open its first slide. The links on the right open the corresponding topic indexes. The first pair of slides introduces the decision.}
+{Write down two measurements for each fish. How many times does it cross a channel? How many hours does the journey take?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 1–91.}}
+\end{frame}
+
+
+% SLIDE [m07:005] A map with five edges
+\renewcommand{\ParteCorrente}{VERTICES AND EDGES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[1]{A map with five edges}{ammseven5}
+\begin{frame}{A map with five edges}
+\hypertarget{page5}{}\hypertarget{parte1}{}
+\Testata{5}{\insertframetitle}
+\Esempio{%
+Put one vertex at each lake. Record an unordered pair when a channel permits movement both ways.
+\Equazione{V=\{A,B,C,D\},}
+\Equazione{E=\{AB,AC,AD,BC,BD\}.}This simple graph has no loops or parallel edges.%
+}{\Grafico{5}}{%
+A graph records the connections we choose to retain from a physical map.}
+\TeachingNote{Read AB as the set containing A and B. An open channel has no direction in this first model.}
+{What changes if a gate permits movement only from C to A?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:006] A gate changes the direction
+\renewcommand{\ParteCorrente}{VERTICES AND EDGES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A gate changes the direction}{ammseven6}
+\begin{frame}{A gate changes the direction}
+\hypertarget{page6}{}
+\Testata{6}{\insertframetitle}
+\Esempio{%
+Suppose a gate lets fish move from C to A only. Replace every other channel by two opposing arcs. The gate contributes a single arc.
+\Equazione{d_{\rm out}(A)=2,\quad d_{\rm in}(A)=3.}A fish in A can reach C through B.%
+}{\Grafico{6}}{%
+A missing direct link need not prevent a journey.}
+\TeachingNote{Restore the two-way channel after this comparison. Ask which other vertex has unequal in-degree and out-degree.}
+{The single undirected channel becomes an arc from C to A. The adjacency entry in row A, column C becomes zero.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:007] One row for each origin
+\renewcommand{\ParteCorrente}{RECORDING A NETWORK}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{One row for each origin}{ammseven7}
+\begin{frame}{One row for each origin}
+\hypertarget{page7}{}
+\Testata{7}{\insertframetitle}
+\Esempio{%
+Restore the two-way channel. Use $W_{ij}=1$ if a fish can cross directly from $i$ to $j$, and zero otherwise. Read both axes in the order A, B, C, D.
+\Equazione{W=W^{\mathsf T},\quad W_{ii}=0.}The third row gives the two exits from C.%
+}{\Grafico{7}}{%
+The diagonal vanishes because the map contains no channel from a lake to itself.}
+\TeachingNote{A fish may stay in a lake for hours. Waiting and traversing an edge are separate events.}
+{How many entries equal one in the original adjacency matrix?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:008] A list of neighbours
+\renewcommand{\ParteCorrente}{RECORDING A NETWORK}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A list of neighbours}{ammseven8}
+\begin{frame}{A list of neighbours}
+\hypertarget{page8}{}
+\Testata{8}{\insertframetitle}
+\Esempio{%
+Write $\Gamma(i)$ for the set of vertices adjacent to $i$. To generate a route from C we only need the list at the current lake.
+\Equazione{\Gamma(C)=\{A,B\}.}An adjacency list stores one entry per direction of travel.%
+}{\Grafico{8}}{%
+For $n$ vertices and $m$ undirected edges, the lists store $2m$ neighbours plus $n$ list headers.}
+\TeachingNote{Compare a chain of a thousand lakes with a complete network of the same size. Ask when a full matrix is economical.}
+{Ten. Each of the five undirected edges contributes two symmetric entries.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:009] Counting channel ends
+\renewcommand{\ParteCorrente}{DEGREES AND COUNTS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Counting channel ends}{ammseven9}
+\begin{frame}{Counting channel ends}
+\hypertarget{page9}{}
+\Testata{9}{\insertframetitle}
+\Esempio{%
+The degree $d_i$ counts exits at vertex $i$. Sum the entries in row $i$ of the adjacency matrix.
+\Equazione{d_i=\sum_j W_{ij},\quad \sum_i d_i=2m.}The two ends of each channel account for the factor two.%
+}{\Grafico{9}}{%
+The four lakes have ten channel ends and a mean degree of 2.5.}
+\TeachingNote{Count the same ends first by vertex and then by edge. This gives a quick check on a data import.}
+{After closing A–D, what is the new mean degree?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:010] Which lake loses an exit?
+\renewcommand{\ParteCorrente}{DEGREES AND COUNTS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Which lake loses an exit?}{ammseven10}
+\begin{frame}{Which lake loses an exit?}
+\hypertarget{page10}{}
+\Testata{10}{\insertframetitle}
+\Esempio{%
+Closing A–D reduces the degrees of A and D by one. The new list is
+\Equazione{d=(2,3,2,1).}Lake D now has a single entrance. Every successful route from C ends with B–D.%
+}{\Grafico{10}}{%
+A change in the mean degree hides the location of the lost connection.}
+\TeachingNote{Close A–B instead. Both closures give mean degree two, but only one leaves D with a single neighbour.}
+{Four edges contribute eight endpoints. Dividing by four vertices gives a mean degree of two.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:011] What counts as a path?
+\renewcommand{\ParteCorrente}{WALKS AND DISTANCES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{What counts as a path?}{ammseven11}
+\begin{frame}{What counts as a path?}
+\hypertarget{page11}{}
+\Testata{11}{\insertframetitle}
+\Esempio{%
+A walk may repeat edges and vertices. A trail uses each edge at most once. A simple path visits each vertex at most once.
+\Equazione{C\to A\to B\to C\to A.}This walk repeats edge C–A.%
+}{\Grafico{11}}{%
+A trace from a tracking device is a walk. Removing repeated visits discards information about time.}
+\TeachingNote{Ask for a trail that repeats a vertex. The triangle C, A, B, C is one example.}
+{How many shortest paths lead from C to D before maintenance?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:012] Distances on the map
+\renewcommand{\ParteCorrente}{WALKS AND DISTANCES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Distances on the map}{ammseven12}
+\begin{frame}{Distances on the map}
+\hypertarget{page12}{}
+\Testata{12}{\insertframetitle}
+\Esempio{%
+The distance $d(i,j)$ is the length of a shortest path. All pairs except C and D are neighbours. Thus
+\Equazione{d(C,D)=2,\qquad \max_{i,j}d(i,j)=2.}A and B are each within one crossing of every other lake.%
+}{\Grafico{12}}{%
+The diameter is two and the radius is one. The centre consists of A and B.}
+\TeachingNote{Compute each row maximum. Minimise those maxima to obtain the radius and maximise them for the diameter.}
+{There are two, through A and through B. Each has length two.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:013] A search from C
+\renewcommand{\ParteCorrente}{SEARCHING BY LAYERS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A search from C}{ammseven13}
+\begin{frame}{A search from C}
+\hypertarget{page13}{}
+\Testata{13}{\insertframetitle}
+\Esempio{%
+Start with C at distance zero. Add each unseen neighbour to the back of a queue. When A leaves the queue it discovers D. B finds D already marked.
+\Equazione{\{C\}\to\{A,B\}\to\{D\}.}%
+}{\Grafico{13}}{%
+Breadth-first search measures distance in numbers of edges.}
+\TeachingNote{Record a predecessor at discovery. Reversing the predecessor links recovers one shortest path.}
+{Why does the first discovery give a shortest route in breadth-first search?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 21–27.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:014] When channels have travel costs
+\renewcommand{\ParteCorrente}{SEARCHING BY LAYERS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{When channels have travel costs}{ammseven14}
+\begin{frame}{When channels have travel costs}
+\hypertarget{page14}{}
+\Testata{14}{\insertframetitle}
+\Esempio{%
+Give C–A and A–D costs of one and six. Give C–B and B–D costs of three and two. The central channel costs one.
+\Equazione{C\to A\to B\to D:\quad 1+1+2=4.}Both two-edge routes cost more.%
+}{\Grafico{14}}{%
+With nonnegative costs, Dijkstra’s algorithm settles the smallest tentative distance first.}
+\TeachingNote{From C the tentative cost to B drops from three to two via A. Explain why the queue order in breadth-first search misses this improvement.}
+{The queue exhausts every layer of smaller distance before it expands the next. A shorter predecessor would already have discovered the vertex.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 21–27.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:015] Can every fish reach D?
+\renewcommand{\ParteCorrente}{CONNECTIVITY AND TREES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Can every fish reach D?}{ammseven15}
+\begin{frame}{Can every fish reach D?}
+\hypertarget{page15}{}
+\Testata{15}{\insertframetitle}
+\Esempio{%
+A connected component is a maximal group of mutually reachable vertices in an undirected graph. Close both channels incident to D.
+\Equazione{\{A,B,C\},\qquad\{D\}.}A fish starting at C now has no route to D.%
+}{\Grafico{15}}{%
+Reachability is the first check before calculating a travel time.}
+\TeachingNote{If the target cannot be reached, set the first arrival time to infinity. Its unconditional mean is then infinite.}
+{How many edges does a spanning tree of the lake graph contain?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 21–27.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:016] A minimal connected network
+\renewcommand{\ParteCorrente}{CONNECTIVITY AND TREES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A minimal connected network}{ammseven16}
+\begin{frame}{A minimal connected network}
+\hypertarget{page16}{}
+\Testata{16}{\insertframetitle}
+\Esempio{%
+Keep only C–A, A–B and B–D. This network is connected and has no cycle. Every pair of vertices has exactly one simple path between them.
+\Equazione{m=n-1=3.}%
+}{\Grafico{16}}{%
+Removing any edge of a tree disconnects it. Each edge is a bridge.}
+\TeachingNote{Start with four isolated vertices. Every edge joining distinct components reduces their number by one. Three such operations suffice.}
+{Three. Starting from one vertex, each of the three additions reaches one previously unseen vertex.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 21–27.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:017] Assigning a sign to a channel
+\renewcommand{\ParteCorrente}{FLOWS AND CONSERVATION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Assigning a sign to a channel}{ammseven17}
+\begin{frame}{Assigning a sign to a channel}
+\hypertarget{page17}{}
+\Testata{17}{\insertframetitle}
+\Esempio{%
+Choose a reference direction on every edge. Put $-1$ at the tail and $+1$ at the head of the corresponding column of $B$. For a flow $f$,
+\Equazione{x'=Bf,\qquad {\bf1}^{\mathsf T}B=0.}A negative flow runs against the chosen arrow.%
+}{\Grafico{17}}{%
+A closed network conserves the population under transfers alone.}
+\TeachingNote{For one channel A to B, multiply the column by a flow of five fish per hour. Use the same convention in every column.}
+{If five fish move from A to B, which components of the population vector change?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 21–27.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:018] The graph Laplacian
+\renewcommand{\ParteCorrente}{FLOWS AND CONSERVATION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The graph Laplacian}{ammseven18}
+\begin{frame}{The graph Laplacian}
+\hypertarget{page18}{}
+\Testata{18}{\insertframetitle}
+\Esempio{%
+Each diagonal entry of $BB^{\mathsf T}$ counts incident edges. Each off-diagonal entry is $-1$ for neighbours and zero otherwise.
+\Equazione{L=BB^{\mathsf T}=D-W,}where $D$ is the diagonal degree matrix.%
+}{\Grafico{18}}{%
+Changing the reference direction flips one column of $B$ and leaves $L$ unchanged.}
+\TeachingNote{Check that each row sums to zero. Later we use this identity to construct a continuous-time chain.}
+{A loses five and B gains five. The total is unchanged because the signed incidence column sums to zero.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 21–27.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:019] Which connections arise by chance?
+\renewcommand{\ParteCorrente}{RANDOM GRAPHS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Which connections arise by chance?}{ammseven19}
+\begin{frame}{Which connections arise by chance?}
+\hypertarget{page19}{}
+\Testata{19}{\insertframetitle}
+\Esempio{%
+In $G(n,p)$ include each unordered pair independently with probability $p$. Each vertex has $n-1$ potential neighbours.
+\Equazione{\mathbb E[d_i]=(n-1)p.}For $n=30$ and $p=0.05$ the mean degree is 1.45.%
+}{\Grafico{19}}{%
+The realised degree varies across vertices and across independent graphs.}
+\TeachingNote{Count independent indicators incident to a given vertex. Degrees of two different vertices share one edge indicator.}
+{With 30 vertices and edge probability 0.05, how many edges do we expect?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 28–35.} \href{\DurrettURL}{R. Durrett, Random Graph Dynamics, Chapter 1.}}
+\end{frame}
+
+
+% SLIDE [m07:020] Two different thresholds
+\renewcommand{\ParteCorrente}{RANDOM GRAPHS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Two different thresholds}{ammseven20}
+\begin{frame}{Two different thresholds}
+\hypertarget{page20}{}
+\Testata{20}{\insertframetitle}
+\Esempio{%
+For fixed $c>1$ and $p=c/n$, a giant component occupies a positive fraction of a large network. Isolated vertices can remain.
+\Equazione{\Pr(d_i=0)=(1-p)^{n-1}.}Full connectivity has its threshold near $(\log n)/n$.%
+}{\Grafico{20}}{%
+The expected number of isolated vertices is $n(1-p)^{n-1}$.}
+\TeachingNote{At $p=c/n$ the isolated fraction has expectation approaching $e^{-c}$. A large connected group can coexist with many isolated vertices.}
+{There are 435 possible unordered pairs. Multiplying by 0.05 gives 21.75 expected edges.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 28–35.} \href{\DurrettURL}{R. Durrett, Random Graph Dynamics, Chapter 1.}}
+\end{frame}
+
+
+% SLIDE [m07:021] Holding degrees fixed
+\renewcommand{\ParteCorrente}{CHOOSING A NETWORK MODEL}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Holding degrees fixed}{ammseven21}
+\begin{frame}{Holding degrees fixed}
+\hypertarget{page21}{}
+\Testata{21}{\insertframetitle}
+\Esempio{%
+Give vertex $i$ exactly $d_i$ half-edges. Pair available ends uniformly until none remain.
+\Equazione{\sum_i d_i\ \text{must be even}.}In the configuration model two ends of the same vertex can meet.%
+}{\Grafico{21}}{%
+Deleting loops and merging repeated edges can change the degrees.}
+\TeachingNote{For degrees two, two and two, compare a triangle with three separate loops. The degree lists coincide.}
+{What does random pairing of half-edges preserve?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 28–35.} \href{\DurrettURL}{R. Durrett, Random Graph Dynamics, Chapter 1.}}
+\end{frame}
+
+
+% SLIDE [m07:022] Growth or rewiring?
+\renewcommand{\ParteCorrente}{CHOOSING A NETWORK MODEL}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Growth or rewiring?}{ammseven22}
+\begin{frame}{Growth or rewiring?}
+\hypertarget{page22}{}
+\Testata{22}{\insertframetitle}
+\Esempio{%
+In preferential attachment a new edge chooses an existing endpoint with probability proportional to degree.
+\Equazione{p_i=d_i/\sum_jd_j.}A small-world model instead rewires local links to create shortcuts on a ring.%
+}{\Grafico{22}}{%
+A nearly straight line on logarithmic axes alone cannot establish a power law.}
+\TeachingNote{Ask whether the number of vertices changes. Compare a growing network with a fixed set of communities whose channels change.}
+{Every vertex receives its prescribed degree, counting a loop twice. The construction may create loops or parallel edges.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 28–35.} \href{\DurrettURL}{R. Durrett, Random Graph Dynamics, Chapter 1.}}
+\end{frame}
+
+
+% SLIDE [m07:023] Summing distances
+\renewcommand{\ParteCorrente}{COMPARING NETWORKS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Summing distances}{ammseven23}
+\begin{frame}{Summing distances}
+\hypertarget{page23}{}
+\Testata{23}{\insertframetitle}
+\Esempio{%
+For a connected graph the Wiener index adds distances over unordered pairs.
+\Equazione{W_{\rm dist}=\sum_{i<j} d(i,j).}Five distances equal one and one equals two. Closing A–B adds one to the total.%
+}{\Grafico{23}}{%
+The average distance rises from $7/6$ to $8/6$.}
+\TeachingNote{Count pairs before dividing. For disconnected networks specify which pairs enter the average.}
+{What happens to the sum of pairwise distances if A–B closes?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 56–63.} \href{\IndexURL}{Balaban index, definition and distance sums.}}
+\end{frame}
+
+
+% SLIDE [m07:024] Degree or distance?
+\renewcommand{\ParteCorrente}{COMPARING NETWORKS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Degree or distance?}{ammseven24}
+\begin{frame}{Degree or distance?}
+\hypertarget{page24}{}
+\Testata{24}{\insertframetitle}
+\Esempio{%
+The Randi$\acute{\mathrm{c}}$ index sums $(d_i d_j)^{-1/2}$ over edges. Balaban uses $w_i=\sum_j d(i,j)$ instead.
+\Equazione{J=\frac{m}{m-n+2}\sum_{ij\in E}\frac1{\sqrt{w_iw_j}}.}For the original graph $w=(3,3,4,4)$.%
+}{\Grafico{24}}{%
+Both indices describe a fixed network. A prediction about movement also requires a rule for choosing an exit.}
+\TeachingNote{Each undirected edge enters once. The central edge contributes $1/3$ before normalisation, the other four contribute $1/\sqrt{12}$ each.}
+{It rises from seven to eight. Only A and B acquire a longer shortest route.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 56–63.} \href{\IndexURL}{Balaban index, definition and distance sums.}}
+\end{frame}
+
+
+% SLIDE [m07:025] What is a random observation?
+\renewcommand{\ParteCorrente}{EXPERIMENTS AND OUTCOMES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[1]{What is a random observation?}{ammseven25}
+\begin{frame}{What is a random observation?}
+\hypertarget{page25}{}\hypertarget{parte2}{}
+\Testata{25}{\insertframetitle}
+\Esempio{%
+Choose one of the ten directed channels uniformly. The outcome specifies both origin and destination.
+\Equazione{\Omega=\{AB,BA,AC,CA,\ldots,DB\}.}Three outcomes end at A. The probability of an arrival there is $3/10$.%
+}{\Grafico{25}}{%
+The sampling rule gives meaning to the fractions in this calculation.}
+\TeachingNote{Distinguish choosing a channel uniformly from choosing a lake uniformly and then choosing an exit.}
+{Can the same receiver data answer two different probability questions?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:026] Combining events
+\renewcommand{\ParteCorrente}{EXPERIMENTS AND OUTCOMES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Combining events}{ammseven26}
+\begin{frame}{Combining events}
+\hypertarget{page26}{}
+\Testata{26}{\insertframetitle}
+\Esempio{%
+Let $E$ mean the crossing starts at C. Let $F$ mean it ends at A. Only C–A belongs to both.
+\Equazione{\Pr(E\cup F)=\Pr(E)+\Pr(F)-\Pr(E\cap F)}
+\Equazione{=2/10+3/10-1/10=4/10.}%
+}{\Grafico{26}}{%
+Subtract the shared crossing once to avoid counting it twice.}
+\TeachingNote{Enumerate the union as CA, CB, BA and DA. Check its complement by listing the six other outcomes.}
+{Yes. Count arrivals to estimate the share of visits. Weight each visit by its duration to estimate the share of time.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:027] Once we know the starting lake
+\renewcommand{\ParteCorrente}{CONDITIONAL PROBABILITY}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Once we know the starting lake}{ammseven27}
+\begin{frame}{Once we know the starting lake}
+\hypertarget{page27}{}
+\Testata{27}{\insertframetitle}
+\Esempio{%
+Of the ten crossings, only CA and CB can occur given a start at C. Divide by the probability of the conditioning event.
+\Equazione{\Pr(F\mid E)=\frac{\Pr(F\cap E)}{\Pr(E)}=\frac12.}%
+}{\Grafico{27}}{%
+Conditioning reduces the sample space to outcomes compatible with the observation.}
+\TeachingNote{Compare this answer with the unconditional arrival share of 0.3. An origin provides information about the destination.}
+{Given an arrival at A, how likely is it that the fish came from C?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:028] Reversing the question
+\renewcommand{\ParteCorrente}{CONDITIONAL PROBABILITY}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Reversing the question}{ammseven28}
+\begin{frame}{Reversing the question}
+\hypertarget{page28}{}
+\Testata{28}{\insertframetitle}
+\Esempio{%
+The receiver reports A but has lost the origin field. Bayes’ rule gives
+\Equazione{ \Pr(E\mid F)=\frac{\Pr(F\mid E)\Pr(E)}{\Pr(F)}}
+\Equazione{=\frac{(1/2)(2/10)}{3/10}=\frac13.}%
+}{\Grafico{28}}{%
+The two conditional probabilities have the same numerator and different denominators.}
+\TeachingNote{Check positivity of both denominators. In the actual data a missed crossing could alter the sampling probabilities.}
+{Among the three equally likely arrivals BA, CA and DA, one starts at C. The conditional probability is one third.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:029] Does one event change the other?
+\renewcommand{\ParteCorrente}{INDEPENDENCE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Does one event change the other?}{ammseven29}
+\begin{frame}{Does one event change the other?}
+\hypertarget{page29}{}
+\Testata{29}{\insertframetitle}
+\Esempio{%
+Independence requires $\Pr(E\cap F)=\Pr(E)\Pr(F)$. In the channel experiment,
+\Equazione{1/10\ne (2/10)(3/10).}A start at C changes the chance of arrival at A.%
+}{\Grafico{29}}{%
+For two events of positive probability, disjointness rules out independence.}
+\TeachingNote{Use the impossible pair of a C origin and a C destination to illustrate disjointness. No self-channel exists.}
+{If two independent fish each reach D with probability one half, what is the probability that at least one arrives?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:030] Two tagged fish
+\renewcommand{\ParteCorrente}{INDEPENDENCE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Two tagged fish}{ammseven30}
+\begin{frame}{Two tagged fish}
+\hypertarget{page30}{}
+\Testata{30}{\insertframetitle}
+\Esempio{%
+Suppose two fish move independently under the same channel conditions. Each chooses A or B with equal probability on leaving C.
+\Equazione{\Pr(\text{same exit})=2(1/2)^2=1/2.}A shared disturbance could invalidate this assumption.%
+}{\Grafico{30}}{%
+Independence is a modelling choice that repeated paired observations can test.}
+\TeachingNote{If a gate closes at random before either fish moves, both fish may face the same restricted set of exits.}
+{The probability of two failures is one quarter. Its complement is three quarters.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:031] Turn a route into a number
+\renewcommand{\ParteCorrente}{RANDOM VARIABLES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Turn a route into a number}{ammseven31}
+\begin{frame}{Turn a route into a number}
+\hypertarget{page31}{}
+\Testata{31}{\insertframetitle}
+\Esempio{%
+A random variable assigns a number to each outcome. Let $N$ be the first crossing number at D from C.
+\Equazione{\Pr(N=2)=\tfrac12\tfrac13+\tfrac12\tfrac13=\tfrac13.}Each neighbour is chosen uniformly at every move.%
+}{\Grafico{31}}{%
+Two routes contribute to the same value of $N$.}
+\TeachingNote{The shortest route determines the smallest possible value. It says nothing about the upper tail of the distribution.}
+{What is the chance of three or more crossings when the first two end at D with probability one third and D is unreachable in one?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:032] Cumulative probabilities
+\renewcommand{\ParteCorrente}{RANDOM VARIABLES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Cumulative probabilities}{ammseven32}
+\begin{frame}{Cumulative probabilities}
+\hypertarget{page32}{}
+\Testata{32}{\insertframetitle}
+\Esempio{%
+Write $F(k)=\Pr(N\le k)$. A three-step success follows C–A–B–D or C–B–A–D.
+\Equazione{\Pr(N=3)=2(1/2)(1/3)^2=1/9,}
+\Equazione{F(3)=1/3+1/9=4/9.}%
+}{\Grafico{32}}{%
+The probability of first arrival at step three is the increment $F(3)-F(2)$.}
+\TeachingNote{For longer walks stop counting a path as soon as it reaches D. The laboratory makes D absorbing to record this event.}
+{The complement has probability two thirds. Reaching D in two moves is the only way to finish earlier.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:033] Average over possible counts
+\renewcommand{\ParteCorrente}{MEAN AND VARIANCE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Average over possible counts}{ammseven33}
+\begin{frame}{Average over possible counts}
+\hypertarget{page33}{}
+\Testata{33}{\insertframetitle}
+\Esempio{%
+Let $X$ count how many of two independent fish take the exit to A. Its possible values are 0, 1 and 2.
+\Equazione{\mathbb E X=\sum_x x\Pr(X=x)}
+\Equazione{=0/4+1/2+2/4=1.}%
+}{\Grafico{33}}{%
+An expected count is an average over repetitions of the experiment.}
+\TeachingNote{Compare the event of one success with its probability one half. A mean of one does not force the count to equal one.}
+{What is the standard deviation of a fair zero-or-one observation?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:034] How much do counts vary?
+\renewcommand{\ParteCorrente}{MEAN AND VARIANCE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{How much do counts vary?}{ammseven34}
+\begin{frame}{How much do counts vary?}
+\hypertarget{page34}{}
+\Testata{34}{\insertframetitle}
+\Esempio{%
+Measure squared distances from the mean. For the two fish,
+\Equazione{\Var X=\mathbb E[(X-1)^2]}
+\Equazione{=1/4+0+1/4=1/2.}Expanding the square gives $\Var X=\mathbb E[X^2]-(\mathbb E X)^2$.%
+}{\Grafico{34}}{%
+The standard deviation has the same units as the count.}
+\TeachingNote{The two extreme outcomes contribute equally. Change the success probability to break this symmetry.}
+{Its variance is one quarter. The standard deviation is the square root, one half.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:035] One arrival by a deadline
+\renewcommand{\ParteCorrente}{COUNTING SUCCESSES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{One arrival by a deadline}{ammseven35}
+\begin{frame}{One arrival by a deadline}
+\hypertarget{page35}{}
+\Testata{35}{\insertframetitle}
+\Esempio{%
+Let $I$ equal one if a fish reaches D by noon and zero otherwise. For success probability $p$,
+\Equazione{\mathbb EI=p,\quad I^2=I,}
+\Equazione{\Var I=p(1-p).}This is a Bernoulli trial.%
+}{\Grafico{35}}{%
+Uncertainty is largest at $p=1/2$ and vanishes at either endpoint.}
+\TeachingNote{Complete the square to get $1/4-(p-1/2)^2$. At the endpoints the indicator is constant.}
+{If 600 independent fish each have probability 0.25 of being in A, what is the variance of the count?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:036] A group of independent fish
+\renewcommand{\ParteCorrente}{COUNTING SUCCESSES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A group of independent fish}{ammseven36}
+\begin{frame}{A group of independent fish}
+\hypertarget{page36}{}
+\Testata{36}{\insertframetitle}
+\Esempio{%
+With $n$ independent trials of common probability $p$, the number of successes has law
+\Equazione{ \Pr(X=k)=\binom nk p^k(1-p)^{n-k}.}Adding indicators gives mean $np$ and variance $np(1-p)$.%
+}{\Grafico{36}}{%
+The binomial coefficient counts the ways to choose the successful fish.}
+\TeachingNote{For eight fish and $p=1/2$, the probability of exactly four is $70/256$. Check the symmetry around four.}
+{Add the 600 indicator variances. The result is 600 times 0.25 times 0.75, or 112.5.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:037] A sequence of attempts
+\renewcommand{\ParteCorrente}{WAITING FOR AN EVENT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A sequence of attempts}{ammseven37}
+\begin{frame}{A sequence of attempts}
+\hypertarget{page37}{}
+\Testata{37}{\insertframetitle}
+\Esempio{%
+Repeat independent trials with success probability $0<p<1$. If $K$ is the first successful trial,
+\Equazione{\Pr(K>k)=(1-p)^k,}
+\Equazione{\Pr(K=k)=(1-p)^{k-1}p,\quad k\ge1.}%
+}{\Grafico{37}}{%
+The first expression counts failures. The second includes one final success.}
+\TeachingNote{The model allows a fresh attempt in identical circumstances. The lake walk generally changes the options after a move.}
+{If each independent trial succeeds with probability 0.2, how many trials are expected until the first success?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:038] One trial plus a possible restart
+\renewcommand{\ParteCorrente}{WAITING FOR AN EVENT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{One trial plus a possible restart}{ammseven38}
+\begin{frame}{One trial plus a possible restart}
+\hypertarget{page38}{}
+\Testata{38}{\insertframetitle}
+\Esempio{%
+Let $m=\mathbb E K$. The first trial costs one. After failure the expected number of further trials is again $m$.
+\Equazione{m=1+(1-p)m,\qquad m=1/p.}The same reasoning will apply separately at each lake.%
+}{\Grafico{38}}{%
+A first-step equation accounts for what happens now and the expected cost from the next state.}
+\TeachingNote{At $p=1/2$, expansion gives $1+1/2+1/4+\cdots=2$. This geometric series also establishes finiteness.}
+{The expected count including the successful trial is 1/0.2, or five.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:039] An exit rate per hour
+\renewcommand{\ParteCorrente}{CONTINUOUS WAITING TIMES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{An exit rate per hour}{ammseven39}
+\begin{frame}{An exit rate per hour}
+\hypertarget{page39}{}
+\Testata{39}{\insertframetitle}
+\Esempio{%
+Suppose the chance of leaving in a short interval of length $h$, given no departure yet, is $\lambda h+o(h)$. For $S(t)=\Pr(T>t)$,
+\Equazione{S'(t)=-\lambda S(t),\quad S(0)=1,}
+\Equazione{S(t)=e^{-\lambda t}.}%
+}{\Grafico{39}}{%
+A constant conditional rate gives an exponential waiting time.}
+\TeachingNote{Obtain the derivative by subtracting $S(t)$ from $S(t+h)=S(t)(1-\lambda h+o(h))$ and dividing by $h$.}
+{At rate one half per hour, what is the probability of waiting over two hours?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:040] Mean and median waiting time
+\renewcommand{\ParteCorrente}{CONTINUOUS WAITING TIMES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Mean and median waiting time}{ammseven40}
+\begin{frame}{Mean and median waiting time}
+\hypertarget{page40}{}
+\Testata{40}{\insertframetitle}
+\Esempio{%
+The density is $f(t)=-S'(t)$. Integration by parts gives
+\Equazione{ \mathbb ET=\int_0^\infty S(t)\,dt=1/\lambda.}The median solves $S(t)=1/2$, so it equals $(\log 2)/\lambda$.%
+}{\Grafico{40}}{%
+At rate 0.5 per hour the mean is two hours and the median is about 1.39 hours.}
+\TeachingNote{A long right tail pulls the mean above the median. Show the area calculation using the exponential integral from Module 06.}
+{The survival function at two hours is exp($-$1), approximately 0.368.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:041] An hour has already passed
+\renewcommand{\ParteCorrente}{MEMORY AND COMPETING CLOCKS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{An hour has already passed}{ammseven41}
+\begin{frame}{An hour has already passed}
+\hypertarget{page41}{}
+\Testata{41}{\insertframetitle}
+\Esempio{%
+Suppose the fish has stayed for $a$ hours. Its remaining wait satisfies
+\Equazione{ \Pr(T>a+t\mid T>a)=\frac{S(a+t)}{S(a)}=e^{-\lambda t}.}The conditional survival curve starts again at one.%
+}{\Grafico{41}}{%
+The age of an exponential wait gives no information about its remaining duration.}
+\TeachingNote{Contrast a deterministic gate that opens exactly every two hours. The elapsed time would then matter.}
+{Two channels have rates 0.1 and 0.3 per hour. How often does the first win the race?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:042] Which exit comes first?
+\renewcommand{\ParteCorrente}{MEMORY AND COMPETING CLOCKS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Which exit comes first?}{ammseven42}
+\begin{frame}{Which exit comes first?}
+\hypertarget{page42}{}
+\Testata{42}{\insertframetitle}
+\Esempio{%
+Give each available channel an independent exponential clock. The chance of no ring by time $t$ is
+\Equazione{ \prod_j e^{-r_jt}=e^{-qt},\qquad q=\sum_jr_j.}Integrating $r_i e^{-qt}$ gives exit probability $r_i/q$.%
+}{\Grafico{42}}{%
+Three channels at rate $1/6$ each give a total rate of $1/2$ per hour.}
+\TeachingNote{Derive the density by requiring clock $i$ to ring while every other one has survived. Ties have probability zero. Use a rate of $1/6$ per hour in each direction along each open channel.}
+{Its rate is a quarter of the total rate. The chance is 0.25 and the mean waiting time for either exit is 2.5 hours.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:043] A stochastic process
+\renewcommand{\ParteCorrente}{PATHS AND ENSEMBLES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A stochastic process}{ammseven43}
+\begin{frame}{A stochastic process}
+\hypertarget{page43}{}
+\Testata{43}{\insertframetitle}
+\Esempio{%
+For every time $t$, $X_t$ is a random variable. Fixing one outcome gives a function of time called a sample path.
+\Equazione{X_0=C,\quad X_2=A,\quad X_5=B.}We take the new state at the instant of a jump.%
+}{\Grafico{43}}{%
+The path stays constant between jumps. Different realisations can jump at different times.}
+\TeachingNote{Read the trace at hour four, then at hour five. The convention at a jump makes the path right-continuous.}
+{A fish is in B at hour twelve. Can it have visited D before then?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:044] Many fish at a fixed hour
+\renewcommand{\ParteCorrente}{PATHS AND ENSEMBLES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Many fish at a fixed hour}{ammseven44}
+\begin{frame}{Many fish at a fixed hour}
+\hypertarget{page44}{}
+\Testata{44}{\insertframetitle}
+\Esempio{%
+Let $X_t^{(k)}$ be the lake of fish $k$. The empirical fraction in A is
+\Equazione{ \widehat p_A(t)=\frac1n\sum_{k=1}^n{\bf1}\{X_t^{(k)}=A\}.}Independent copies have variance $p_A(t)(1-p_A(t))/n$ for this fraction.%
+}{\Grafico{44}}{%
+Quadrupling the sample size halves the standard deviation of the fraction.}
+\TeachingNote{At occupancy probability one quarter the standard deviation with 600 fish is about 0.0177. Shared shocks can increase it.}
+{Yes. Unless D is made absorbing, the fish can leave it again. A census records its current position only.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:045] Which lake receives more visits?
+\renewcommand{\ParteCorrente}{CHOOSING AN OBSERVATION RULE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Which lake receives more visits?}{ammseven45}
+\begin{frame}{Which lake receives more visits?}
+\hypertarget{page45}{}
+\Testata{45}{\insertframetitle}
+\Esempio{%
+Take 600 tagged fish in a closed system. At equilibrium the arrival log assigns 30 per cent of entries to each of A and B and 20 per cent to each of C and D.
+\Equazione{d=(3,3,2,2).}We will derive these shares from the degrees.%
+}{\Grafico{45}}{%
+The receiver samples events. Its denominator is the number of logged crossings.}
+\TeachingNote{Ask for a prediction about a simultaneous census before revealing the next calculation. Use equal rates in each direction.}
+{Can crossing logs alone recover the mean time spent at each lake?}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:046] Which lake holds more fish?
+\renewcommand{\ParteCorrente}{CHOOSING AN OBSERVATION RULE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Which lake holds more fish?}{ammseven46}
+\begin{frame}{Which lake holds more fish?}
+\hypertarget{page46}{}
+\Testata{46}{\insertframetitle}
+\Esempio{%
+Multiply each arrival share by its mean visit duration.
+\Equazione{0.3\cdot2=0.2\cdot3=0.6.}The four weights sum to 2.4 hours. Normalising gives $1/4$ at every lake, or 150 fish on average.%
+}{\Grafico{46}}{%
+At A, 75 arrivals per hour times two hours per visit gives 150 fish. At C the product is $50\cdot3$.}
+\TeachingNote{Compare the units of arrivals per hour with those of an expected population. These are long-run averages under the stated model.}
+{No. Multiplying every exit rate at one lake by the same factor preserves the destination choices but changes residence times.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:047] What does the present tell us?
+\renewcommand{\ParteCorrente}{THE MARKOV PROPERTY}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[1]{What does the present tell us?}{ammseven47}
+\begin{frame}{What does the present tell us?}
+\hypertarget{page47}{}\hypertarget{parte3}{}
+\Testata{47}{\insertframetitle}
+\Esempio{%
+Let $X_n$ be the lake after crossing $n$. The Markov property reads
+\Equazione{ \Pr(X_{n+1}=j\mid X_n=i,\ldots,X_0=i_0)}
+\Equazione{=\Pr(X_{n+1}=j\mid X_n=i).}We assume the same transition law at every step.%
+}{\Grafico{47}}{%
+Time homogeneity is an additional assumption. A seasonal gate could give a time-dependent Markov chain.}
+\TeachingNote{Make the conditional statement only for histories of positive probability. Compare two possible histories ending at B.}
+{Does the Markov property require successive locations to be independent?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:048] What if direction matters?
+\renewcommand{\ParteCorrente}{THE MARKOV PROPERTY}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{What if direction matters?}{ammseven48}
+\begin{frame}{What if direction matters?}
+\hypertarget{page48}{}
+\Testata{48}{\insertframetitle}
+\Esempio{%
+A fish avoids the channel it just used. Its next choice at B depends on its previous lake. Store an ordered pair instead.
+\Equazione{Y_n=(X_{n-1},X_n).}From $(C,B)$ it can move to $(B,A)$ or $(B,D)$.%
+}{\Grafico{48}}{%
+Expanding the state can recover a first-order Markov model.}
+\TeachingNote{Count ten possible ordered pairs. A record of only the present lake loses the direction of arrival.}
+{No. A location can depend strongly on the current lake. Once that lake is given, earlier locations add no information about the next move.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:049] One row per starting state
+\renewcommand{\ParteCorrente}{THE TRANSITION MATRIX}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{One row per starting state}{ammseven49}
+\begin{frame}{One row per starting state}
+\hypertarget{page49}{}
+\Testata{49}{\insertframetitle}
+\Esempio{%
+Take the states sunny and rainy in that order. The original weather model uses
+\Equazione{P=\begin{pmatrix}.7&.3\\.4&.6\end{pmatrix}.}By definition $P_{ij}=\Pr(X_{n+1}=j\mid X_n=i)$. Every row sums to one.%
+}{\Grafico{49}}{%
+The same weather on successive days gives a diagonal entry.}
+\TeachingNote{Read the second row aloud before computing anything. A column sum need not be one.}
+{If today is sunny, what is the probability of rain tomorrow in the two-state model?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:050] Moving a probability distribution
+\renewcommand{\ParteCorrente}{THE TRANSITION MATRIX}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Moving a probability distribution}{ammseven50}
+\begin{frame}{Moving a probability distribution}
+\hypertarget{page50}{}
+\Testata{50}{\insertframetitle}
+\Esempio{%
+Let $p_n$ be a row vector. Condition on the present state to obtain
+\Equazione{p_{n+1,j}=\sum_i p_{n,i}P_{ij}.}Starting with $p_0=(.8,.2)$ gives
+\Equazione{p_1=(.64,.36).}%
+}{\Grafico{50}}{%
+In row notation the update is $p_{n+1}=p_nP$.}
+\TeachingNote{The two contributions to tomorrow’s rain are 0.24 and 0.12. Check the sum of the updated vector.}
+{Read the sunny row and rainy column. The probability is 0.3.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:051] Rain two days from now
+\renewcommand{\ParteCorrente}{SEVERAL STEPS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Rain two days from now}{ammseven51}
+\begin{frame}{Rain two days from now}
+\hypertarget{page51}{}
+\Testata{51}{\insertframetitle}
+\Esempio{%
+Start in sun. Separate paths by tomorrow’s weather.
+\Equazione{ (P^2)_{SR}=.7(.3)+.3(.6)=.39.}The other entry of that row is $.61$. Matrix multiplication collects the paths through each intermediate state.%
+}{\Grafico{51}}{%
+Squaring individual entries would omit transitions through other states.}
+\TeachingNote{Draw the four possible paths from sun. The probabilities of all four must sum to one.}
+{Starting in rain, what is the two-day probability of sun?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:052] The Chapman–Kolmogorov identity
+\renewcommand{\ParteCorrente}{SEVERAL STEPS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The Chapman–Kolmogorov identity}{ammseven52}
+\begin{frame}{The Chapman–Kolmogorov identity}
+\hypertarget{page52}{}
+\Testata{52}{\insertframetitle}
+\Esempio{%
+Split a journey into $m$ steps followed by $n$ more. Condition on the state at the split.
+\Equazione{ (P^{m+n})_{ij}=\sum_k(P^m)_{ik}(P^n)_{kj}.}From sun, the three-day rain probability is $.61(.3)+.39(.6)=.417$.%
+}{\Grafico{52}}{%
+Each intermediate state accounts for a disjoint group of paths.}
+\TeachingNote{Compare the full matrix with the R lecture exercise. A numerical answer requires a specified starting row.}
+{The paths rain to sun to sun and rain to rain to sun contribute 0.28 and 0.24. Their sum is 0.52.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:053] Which states communicate?
+\renewcommand{\ParteCorrente}{COMMUNICATION AND RETURN}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Which states communicate?}{ammseven53}
+\begin{frame}{Which states communicate?}
+\hypertarget{page53}{}
+\Testata{53}{\insertframetitle}
+\Esempio{%
+State $i$ reaches $j$ if $(P^n)_{ij}>0$ for some $n\ge0$. Mutual reachability groups states into communicating classes. A class is closed if no transition leaves it.%
+}{\Grafico{53}}{%
+In the open lake network every pair communicates. The chain is irreducible.}
+\TeachingNote{Close just the exits from D, leaving its incoming channels unchanged. The other three lakes can still communicate. A state is recurrent if the probability of a future return is one. Otherwise it is transient.}
+{If a state is absorbing, how many different states can communicate with it?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:054] A receiver that stops the experiment
+\renewcommand{\ParteCorrente}{COMMUNICATION AND RETURN}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A receiver that stops the experiment}{ammseven54}
+\begin{frame}{A receiver that stops the experiment}
+\hypertarget{page54}{}
+\Testata{54}{\insertframetitle}
+\Esempio{%
+After first arrival, leave the record at D forever. Then $P_{DD}=1$. Every other state has a route to D and no route back from D.
+\Equazione{\Pr_D(X_n=D)=1.}%
+}{\Grafico{54}}{%
+In a finite chain a closed communicating class is recurrent. The other states are transient.}
+\TeachingNote{A state is recurrent if the chance of returning after departure or a self-transition is one. The modified record changes the question being measured.}
+{None besides itself. An absorbing state cannot reach a different state.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:055] When does the law stay fixed?
+\renewcommand{\ParteCorrente}{STATIONARY DISTRIBUTIONS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{When does the law stay fixed?}{ammseven55}
+\begin{frame}{When does the law stay fixed?}
+\hypertarget{page55}{}
+\Testata{55}{\insertframetitle}
+\Esempio{%
+Write $\pi=(x,1-x)$. A stationary law satisfies $\pi P=\pi$. For the weather chain,
+\Equazione{x=.7x+.4(1-x),\qquad x=4/7.}Thus $\pi=(4/7,3/7)$.%
+}{\Grafico{55}}{%
+Stationarity keeps the proportions fixed while individual days can change state.}
+\TeachingNote{Use the equality of the two opposite fluxes to solve the same equation. Normalisation removes one redundant balance. Every finite irreducible chain has a unique stationary distribution. Convergence from every initial state also requires aperiodicity.}
+{For the weather chain, how much probability flows from sun to rain in equilibrium?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:056] How quickly does weather forget?
+\renewcommand{\ParteCorrente}{STATIONARY DISTRIBUTIONS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{How quickly does weather forget?}{ammseven56}
+\begin{frame}{How quickly does weather forget?}
+\hypertarget{page56}{}
+\Testata{56}{\insertframetitle}
+\Esempio{%
+Let $x_n$ be the probability of sun. Subtract the fixed point from $x_{n+1}=.4+.3x_n$.
+\Equazione{x_n-\tfrac47=(.3)^n(x_0-\tfrac47).}The second eigenvalue determines the decay.%
+}{\Grafico{56}}{%
+Starting in sun and starting in rain give probabilities that differ by $0.3^n$ after $n$ days.}
+\TeachingNote{After three days the difference is 0.027. Check this directly against the two rows on slide 52.}
+{The flux is (4/7) times 0.3, which equals (3/7) times 0.4. Both are 6/35.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:057] Uniform choice among neighbours
+\renewcommand{\ParteCorrente}{WALKING ON A GRAPH}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Uniform choice among neighbours}{ammseven57}
+\begin{frame}{Uniform choice among neighbours}
+\hypertarget{page57}{}
+\Testata{57}{\insertframetitle}
+\Esempio{%
+For an undirected graph without isolated vertices, divide each adjacency row by its degree.
+\Equazione{P=D^{-1}W,\qquad P_{ij}=W_{ij}/d_i.}A row with three neighbours assigns one third to each.%
+}{\Grafico{57}}{%
+The resulting matrix is usually asymmetric, even when the channel map is symmetric.}
+\TeachingNote{Compare the probability of A to C with that of C to A. They differ because the two starting lakes have different degrees.}
+{At equilibrium how often does a crossing follow the directed edge C to A?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:058] Why the degrees give visit shares
+\renewcommand{\ParteCorrente}{WALKING ON A GRAPH}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Why the degrees give visit shares}{ammseven58}
+\begin{frame}{Why the degrees give visit shares}
+\hypertarget{page58}{}
+\Testata{58}{\insertframetitle}
+\Esempio{%
+Set $\pi_i=d_i/(2m)$. Across every edge,
+\Equazione{\pi_iP_{ij}=\frac{W_{ij}}{2m}=\pi_jP_{ji}.}Sum over $i$ to obtain $\pi P=\pi$. These pairwise equalities are detailed balance.%
+}{\Grafico{58}}{%
+Every directed channel carries one tenth of the stationary crossings in the original network.}
+\TeachingNote{Summing arriving fluxes at A gives 0.3. Closing A–B makes all four degrees equal to two.}
+{The stationary mass of C is 0.2 and the conditional chance of choosing A is 0.5. The product is 0.1.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:059] When can a fish return?
+\renewcommand{\ParteCorrente}{PERIODICITY}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{When can a fish return?}{ammseven59}
+\begin{frame}{When can a fish return?}
+\hypertarget{page59}{}
+\Testata{59}{\insertframetitle}
+\Esempio{%
+The period of $i$ is the greatest common divisor of possible positive return times. From C, both C–A–C and C–A–B–C are possible.
+\Equazione{\gcd(2,3)=1.}The open network is aperiodic.%
+}{\Grafico{59}}{%
+A finite irreducible aperiodic chain converges to its unique stationary law from any start.}
+\TeachingNote{A connected undirected graph with an odd cycle allows both even and odd returns. Irreducible states have the same period.}
+{After A–B closes, where can a fish starting at C be after 101 crossings?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:060] Closing the central channel
+\renewcommand{\ParteCorrente}{PERIODICITY}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Closing the central channel}{ammseven60}
+\begin{frame}{Closing the central channel}
+\hypertarget{page60}{}
+\Testata{60}{\insertframetitle}
+\Esempio{%
+Remove A–B. Each crossing takes the fish between $\{A,B\}$ and $\{C,D\}$. A fish starting at C can return only after an even number of moves.
+\Equazione{\pi=(1/4,1/4,1/4,1/4).}%
+}{\Grafico{60}}{%
+A unique stationary law exists, yet the step-by-step distribution from C oscillates.}
+\TeachingNote{After the first move the fish is uniform on the opposite pair. Averaging over consecutive steps restores the stationary proportions.}
+{Only A or B. Each crossing changes the group, and 101 is odd.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:061] First visit or current position?
+\renewcommand{\ParteCorrente}{FIRST ARRIVAL}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{First visit or current position?}{ammseven61}
+\begin{frame}{First visit or current position?}
+\hypertarget{page61}{}
+\Testata{61}{\insertframetitle}
+\Esempio{%
+Let $N=\min\{n\ge0:X_n=D\}$. Replace row D by the unit vector at D to obtain $\widetilde P$.
+\Equazione{ \Pr_C(N\le n)=(\widetilde P^n)_{CD}.}A fish that arrives at step two may leave at step three in the original chain.%
+}{\Grafico{61}}{%
+For the original chain, $(P^n)_{CD}$ counts only fish at D at step $n$.}
+\TeachingNote{At step three the first-arrival cumulative probability is $4/9$. The current occupancy is only $1/9$ because there is no self-loop.}
+{How does making D absorbing turn first arrival into a matrix entry?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:062] The mean number of crossings
+\renewcommand{\ParteCorrente}{FIRST ARRIVAL}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The mean number of crossings}{ammseven62}
+\begin{frame}{The mean number of crossings}
+\hypertarget{page62}{}
+\Testata{62}{\insertframetitle}
+\Esempio{%
+Let $m_i$ denote the expected number of crossings to D. Conditioning on the first gives
+\Equazione{m_D=0,\quad m_i=1+\sum_jP_{ij}m_j.}Symmetry gives $m_A=m_B=x$ and $m_C=1+x$.%
+}{\Grafico{62}}{%
+The equation $3x=3+x+m_C$ gives $x=4$ and $m_C=5$.}
+\TeachingNote{The target is accessible from all states, so the mean is finite. Substitution yields five crossings despite a shortest path of two.}
+{Once the modified chain reaches D it remains there. Its probability of being at D after n moves equals the original probability of arrival by move n.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:063] Separate the transient states
+\renewcommand{\ParteCorrente}{EXPECTED VISITS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Separate the transient states}{ammseven63}
+\begin{frame}{Separate the transient states}
+\hypertarget{page63}{}
+\Testata{63}{\insertframetitle}
+\Esempio{%
+Order the transient lakes A, B, C before D. The transient block $S$ loses mass whenever a fish reaches D.
+\Equazione{\widetilde P=\begin{pmatrix}S&R\\0&1\end{pmatrix}.}The row sum of $S^n$ is the chance of still travelling after $n$ steps from that row.%
+}{\Grafico{63}}{%
+The missing probability in a row of $S$ is the one-step absorption probability.}
+\TeachingNote{Compare row C with rows A and B. All mass from C remains in the transient block for at least one move.}
+{Why does the identity matrix appear in the sum of transient visits?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:064] The fundamental matrix
+\renewcommand{\ParteCorrente}{EXPECTED VISITS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The fundamental matrix}{ammseven64}
+\begin{frame}{The fundamental matrix}
+\hypertarget{page64}{}
+\Testata{64}{\insertframetitle}
+\Esempio{%
+Here $S^n$ tends to zero. Summing the powers gives
+\Equazione{F=I+S+S^2+\cdots=(I-S)^{-1}.}Entry $F_{ij}$ is the expected number of visits to $j$ before absorption from $i$.%
+}{\Grafico{64}}{%
+From C the expected visits to A, B and C are $1.5$, $1.5$ and $2$. They sum to five.}
+\TeachingNote{Multiply the proposed row by $I-S$ to recover the unit row at C. Count departures to see why visits sum to crossings.}
+{The initial observation counts as a visit at step zero. Its transition matrix is the identity.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:065] A walk with two boundaries
+\renewcommand{\ParteCorrente}{GAMBLER’S RUIN}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A walk with two boundaries}{ammseven65}
+\begin{frame}{A walk with two boundaries}
+\hypertarget{page65}{}
+\Testata{65}{\insertframetitle}
+\Esempio{%
+Capital starts at $i$ between 0 and $b$. Each toss adds one with probability $p$ or subtracts one with probability $q=1-p$. Stop at either boundary.
+\Equazione{u_i=p u_{i+1}+q u_{i-1},}
+\Equazione{u_0=0,\quad u_b=1.}%
+}{\Grafico{65}}{%
+The unknown $u_i$ is the probability of reaching $b$ before zero.}
+\TeachingNote{Discuss the boundary values before the recurrence. The two absorbing states encode different outcomes.}
+{Starting at four with a fair coin and a target of ten, how likely is ruin?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:066] A fair game
+\renewcommand{\ParteCorrente}{GAMBLER’S RUIN}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A fair game}{ammseven66}
+\begin{frame}{A fair game}
+\hypertarget{page66}{}
+\Testata{66}{\insertframetitle}
+\Esempio{%
+For $p=q=1/2$, the differences $u_{i+1}-u_i$ are constant. The boundary conditions fix the slope.
+\Equazione{u_i=i/b.}At $i=4$ and $b=10$ the expected final capital is $10(0.4)=4$.%
+}{\Grafico{66}}{%
+A fair increment leaves a substantial risk of losing everything.}
+\TeachingNote{The final capital takes just two values. Its mean can equal the starting amount even though the probability of ruin exceeds one half.}
+{The success probability is 4/10. The probability of hitting zero first is 6/10.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:067] Tilting the odds
+\renewcommand{\ParteCorrente}{BIAS AND DURATION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Tilting the odds}{ammseven67}
+\begin{frame}{Tilting the odds}
+\hypertarget{page67}{}
+\Testata{67}{\insertframetitle}
+\Esempio{%
+For $0<p<1$ and $p\ne1/2$, write $r=q/p$. Successive differences obey $\Delta_{i+1}=r\Delta_i$. Summing gives
+\Equazione{u_i=\frac{1-r^i}{1-r^b}.}The fair case follows by taking $r$ to one.%
+}{\Grafico{67}}{%
+A small change in the step probability can have a large effect over many tosses.}
+\TeachingNote{Derive the ratio from $p(u_{i+1}-u_i)=q(u_i-u_{i-1})$. Normalise by summing all differences from zero to the target.}
+{For a fair game with target ten, which starting capital gives the longest expected duration?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:068] How long does play continue?
+\renewcommand{\ParteCorrente}{BIAS AND DURATION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{How long does play continue?}{ammseven68}
+\begin{frame}{How long does play continue?}
+\hypertarget{page68}{}
+\Testata{68}{\insertframetitle}
+\Esempio{%
+Let $v_i$ be the expected remaining tosses. A fair toss costs one step.
+\Equazione{v_i=1+\tfrac12(v_{i+1}+v_{i-1}),}
+\Equazione{v_0=v_b=0.}The quadratic $v_i=i(b-i)$ has second difference $-2$ and both boundary values.%
+}{\Grafico{68}}{%
+At capital four the mean duration is 24 tosses. The midpoint gives the maximum.}
+\TeachingNote{Substitute the quadratic directly. Compare one trajectory with the average over many independent trajectories.}
+{The mean is i times (10 minus i). The maximum is 25 tosses at i equal to five.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:069] Counting observed transitions
+\renewcommand{\ParteCorrente}{INFERENCE FROM A PATH}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Counting observed transitions}{ammseven69}
+\begin{frame}{Counting observed transitions}
+\hypertarget{page69}{}
+\Testata{69}{\insertframetitle}
+\Esempio{%
+Take the recorded sequence
+\Equazione{S,S,R,R,S,S,S,R,S.}The nine observations yield eight transitions. Let $n_{ij}$ count departures from $i$ to $j$.
+\Equazione{ \widehat P_{ij}=n_{ij}/\sum_k n_{ik}.}%
+}{\Grafico{69}}{%
+There are five departures from S and three from R. Exclude the last observation as an origin.}
+\TeachingNote{Read overlapping pairs aloud. Sliding by two positions instead of one would discard half of the transitions.}
+{What can we estimate for a state seen only at the end of one record?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:070] Estimating a row
+\renewcommand{\ParteCorrente}{INFERENCE FROM A PATH}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Estimating a row}{ammseven70}
+\begin{frame}{Estimating a row}
+\hypertarget{page70}{}
+\Testata{70}{\insertframetitle}
+\Esempio{%
+Condition on the first state. The likelihood of the observed path is
+\Equazione{L(P)=\prod_{ij}P_{ij}^{n_{ij}}.}For departures from S, maximise $3\log p+2\log(1-p)$ over $p=P_{SS}$. The solution is $3/5$.%
+}{\Grafico{70}}{%
+The fitted probability of rain after rain is $1/3$. It rests on only three departures.}
+\TeachingNote{A zero count need not indicate an impossible transition. Compare the estimate with a longer simulated series before using a fit statistic.}
+{We have no observed departure from it. Its transition row is unidentified unless we add information or make an explicit assumption.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:071] Is one day of memory enough?
+\renewcommand{\ParteCorrente}{TESTING THE MODEL}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Is one day of memory enough?}{ammseven71}
+\begin{frame}{Is one day of memory enough?}
+\hypertarget{page71}{}
+\Testata{71}{\insertframetitle}
+\Esempio{%
+Separate sunny days according to yesterday’s weather. Compare the rain frequency after SS with that after RS. The short record gives
+\Equazione{ \widehat p(R\mid SS)=2/3,\quad\widehat p(R\mid RS)=0/1.}%
+}{\Grafico{71}}{%
+One observation after RS gives little evidence about a second-order effect.}
+\TeachingNote{List all seven overlapping triples. The final RS pair has no next observation and cannot supply another trial.}
+{What signal would suggest that the previous two days matter for tomorrow’s weather?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:072] A prediction on later data
+\renewcommand{\ParteCorrente}{TESTING THE MODEL}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A prediction on later data}{ammseven72}
+\begin{frame}{A prediction on later data}
+\hypertarget{page72}{}
+\Testata{72}{\insertframetitle}
+\Esempio{%
+Fit on an early period. For each later move $i\to j$ record the loss $-\log\widehat P_{ij}$. Average over held-out transitions.
+\Equazione{-\log(0.6)\approx0.511.}A zero fitted probability for an observed event gives infinite loss.%
+}{\Grafico{72}}{%
+Compare models on the same held-out observations. Choose any smoothing rule before examining them.}
+\TeachingNote{Adding one to each count in a row gives positive probabilities. It also changes the model and should be reported.}
+{Among records with the same current weather, compare next-day frequencies for different preceding days. Check the difference on held-out data.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:073] An infinitesimal transition
+\renewcommand{\ParteCorrente}{RATES AND THE GENERATOR}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[1]{An infinitesimal transition}{ammseven73}
+\begin{frame}{An infinitesimal transition}
+\hypertarget{page73}{}\hypertarget{parte4}{}
+\Testata{73}{\insertframetitle}
+\Esempio{%
+In a short interval $h$, the chance of moving from $i$ to a different state $j$ is $q_{ij}h+o(h)$. Set
+\Equazione{q_{ii}=-\sum_{j\ne i}q_{ij}.}The transition matrix over that interval satisfies $P(h)=I+hQ+o(h)$.%
+}{\Grafico{73}}{%
+Off-diagonal entries of $Q$ have units of inverse time. The entries of $P(h)$ are probabilities.}
+\TeachingNote{Explain the small remainder by the negligible probability of two jumps in a sufficiently short interval on a finite network.}
+{Why is the diagonal of a generator negative for a lake with an exit?}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:074] One clock on each open channel
+\renewcommand{\ParteCorrente}{RATES AND THE GENERATOR}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{One clock on each open channel}{ammseven74}
+\begin{frame}{One clock on each open channel}
+\hypertarget{page74}{}
+\Testata{74}{\insertframetitle}
+\Esempio{%
+Use a rate of $1/6$ per hour on each directed channel. With the original graph,
+\Equazione{Q=(W-D)/6=-L/6.}At C the total rate is $1/3$ per hour. At A it is $1/2$ per hour.%
+}{\Grafico{74}}{%
+The jump matrix divides each off-diagonal rate by the total exit rate of that row.}
+\TeachingNote{Recover the transition matrix on slide 57. In an absorbing state there is no next jump, so handle its row separately.}
+{The diagonal is the negative sum of all rates leaving that state. It balances the outgoing terms so the row sum is zero.}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:075] From small intervals to a derivative
+\renewcommand{\ParteCorrente}{FORWARD EQUATIONS}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{From small intervals to a derivative}{ammseven75}
+\begin{frame}{From small intervals to a derivative}
+\hypertarget{page75}{}
+\Testata{75}{\insertframetitle}
+\Esempio{%
+Write $p(t+h)=p(t)P(h)$. Subtract $p(t)$, divide by $h$ and let $h$ tend to zero.
+\Equazione{p'(t)=p(t)Q,\qquad p(0)=p_0.}The row sums of $Q$ vanish, so the total probability is constant.%
+}{\Grafico{75}}{%
+For column counts $x$ the equation becomes $x'=Q^{\mathsf T}x$, as in Module 05.}
+\TeachingNote{Take $x=600p^{\mathsf T}$. Compute all four derivatives at the initial state before solving the equations.}
+{If 600 fish start at C, what is the initial rate of change of the expected count at A?}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:076] A matrix exponential
+\renewcommand{\ParteCorrente}{FORWARD EQUATIONS}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{A matrix exponential}{ammseven76}
+\begin{frame}{A matrix exponential}
+\hypertarget{page76}{}
+\Testata{76}{\insertframetitle}
+\Esempio{%
+For a constant generator the solution is
+\Equazione{P(t)=e^{tQ},\qquad p(t)=p_0P(t).}The identity $P(t+s)=P(t)P(s)$ lets us compose two observation periods. From C the chance of being at A tends to $1/4$.%
+}{\Grafico{76}}{%
+At a fixed time the law averages over every possible number of jumps.}
+\TeachingNote{Symmetry gives equal probabilities at A and B. The gap between C and D decays as $e^{-t/3}$.}
+{Each fish has rate 1/6 per hour into A. The initial gain is 100 fish per hour, with no initial loss from A.}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:077] A common clock
+\renewcommand{\ParteCorrente}{COUNTING JUMPS IN CONTINUOUS TIME}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{A common clock}{ammseven77}
+\begin{frame}{A common clock}
+\hypertarget{page77}{}
+\Testata{77}{\insertframetitle}
+\Esempio{%
+Choose $\nu\ge\max_i(-q_{ii})$ with $\nu>0$. Then
+\Equazione{K=I+Q/\nu}has nonnegative entries and rows summing to one. With $\nu=1/2$ a clock tick at C leaves the fish there with probability $1/3$.%
+}{\Grafico{77}}{%
+A tick of the common clock need not be a physical crossing.}
+\TeachingNote{At A the common rate equals the actual exit rate, so every tick there changes the state.}
+{Why can a simulated clock tick leave a fish in the same lake?}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:078] A Poisson mixture
+\renewcommand{\ParteCorrente}{COUNTING JUMPS IN CONTINUOUS TIME}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{A Poisson mixture}{ammseven78}
+\begin{frame}{A Poisson mixture}
+\hypertarget{page78}{}
+\Testata{78}{\insertframetitle}
+\Esempio{%
+The number of ticks by time $t$ has Poisson probabilities $w_k=e^{-\nu t}(\nu t)^k/k!$. Since $Q=\nu(K-I)$,
+\Equazione{e^{tQ}=\sum_{k\ge0} w_k K^k.}The lab accumulates these terms until the omitted mass is negligible.%
+}{\Grafico{78}}{%
+At twelve hours the mean number of ticks is six. The number of crossings can be smaller.}
+\TeachingNote{Each component error from truncation is bounded by the omitted probability. Compute successive weights by multiplying by $\nu t/(k+1)$.}
+{The common clock dominates the local exit rate. Extra ticks are represented by self-transitions with the remaining probability.}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:079] The first holding time
+\renewcommand{\ParteCorrente}{HOURS TO THE FIRST ARRIVAL}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{The first holding time}{ammseven79}
+\begin{frame}{The first holding time}
+\hypertarget{page79}{}
+\Testata{79}{\insertframetitle}
+\Esempio{%
+Let $h_i$ be the expected hours until first arrival at D. Condition on the next exit, with $q_i=-q_{ii}$.
+\Equazione{h_D=0,\quad h_i=\frac1{q_i}+\sum_{j\ne i}\frac{q_{ij}}{q_i}h_j.}The waiting time depends on the starting lake.%
+}{\Grafico{79}}{%
+Compared with the crossing count, each unit step cost becomes a mean residence time.}
+\TeachingNote{Multiply the equation by $q_i$ and move all unknowns to one side. This gives the transient linear system $Q_T h=-{\bf1}$.}
+{What is the mean time from A to D when all five channels are open?}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:080] Solving the open network
+\renewcommand{\ParteCorrente}{HOURS TO THE FIRST ARRIVAL}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Solving the open network}{ammseven80}
+\begin{frame}{Solving the open network}
+\hypertarget{page80}{}
+\Testata{80}{\insertframetitle}
+\Esempio{%
+Symmetry gives $h_A=h_B=x$. Starting in C costs three hours before the first move.
+\Equazione{h_C=3+x,\qquad x=2+\frac{x+h_C}{3}.}Hence $2x=6+h_C$, so $x=9$ and $h_C=12$.%
+}{\Grafico{80}}{%
+Expected visits give the same total, $1.5(2)+1.5(2)+2(3)=12$ hours.}
+\TeachingNote{Use the visits calculated on slide 64. Each visit incurs the mean wait at that lake. Independence of the future given the current state justifies the sum.}
+{It is nine hours. From C we spend three hours on average before reaching A or B, so the mean from C is twelve hours.}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:081] Close A–B
+\renewcommand{\ParteCorrente}{MAINTENANCE DECISIONS}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Close A–B}{ammseven81}
+\begin{frame}{Close A–B}
+\hypertarget{page81}{}
+\Testata{81}{\insertframetitle}
+\Esempio{%
+Every remaining lake has two exits. From A or B the next move reaches D with probability one half. Otherwise the fish returns to C.
+\Equazione{h_C=3+x,\qquad x=3+h_C/2.}Again $h_C=12$. Four crossings now take three hours each on average.%
+}{\Grafico{81}}{%
+The extra steps along A–B disappear, but the fish stays longer on each visit to A or B.}
+\TeachingNote{Group A and B into a single state. From either member, rates to C and D are both $1/6$. Internal jumps do not affect either rate.}
+{Do fewer crossings guarantee a quicker arrival if every channel keeps its rate?}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:082] Close A–D
+\renewcommand{\ParteCorrente}{MAINTENANCE DECISIONS}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Close A–D}{ammseven82}
+\begin{frame}{Close A–D}
+\hypertarget{page82}{}
+\Testata{82}{\insertframetitle}
+\Esempio{%
+A and C are now symmetric relative to the only entrance to D. Write $h_A=h_C=y$ and $h_B=z$.
+\Equazione{y=3+(y+z)/2,\quad z=2+2y/3.}Thus $y=z+6$, which gives $z=18$ and $y=24$.%
+}{\Grafico{82}}{%
+Both closures leave a two-edge route. Removing A–D doubles the mean time from C.}
+\TeachingNote{With unit crossing costs the same equations give nine moves from C. Compare with four when A–B is removed.}
+{No. Closing A–B reduces the mean crossing count from five to four. The longer visits at A and B exactly offset the reduction.}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:083] A distribution of arrival times
+\renewcommand{\ParteCorrente}{A DEADLINE FOR REPAIRS}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{A distribution of arrival times}{ammseven83}
+\begin{frame}{A distribution of arrival times}
+\hypertarget{page83}{}
+\Testata{83}{\insertframetitle}
+\Esempio{%
+Make D absorbing and retain the other rows of $Q$. Call the modified matrix $Q^*$. Then
+\Equazione{F_C(t)=\Pr_C(T_D\le t)=(e^{tQ^*})_{CD}.}At twelve hours the open network gives $F_C(12)\approx0.6262$.%
+}{\Grafico{83}}{%
+The open network and the closure of A–B have the same arrival law because A and B have identical rates to C and D.}
+\TeachingNote{Use the three states C, the pair AB and D. Removing jumps inside AB preserves every rate between these groups.}
+{What is the chance of missing the twelve-hour deadline when A–D closes?}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:084] Which channel can we close?
+\renewcommand{\ParteCorrente}{A DEADLINE FOR REPAIRS}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Which channel can we close?}{ammseven84}
+\begin{frame}{Which channel can we close?}
+\hypertarget{page84}{}
+\Testata{84}{\insertframetitle}
+\Esempio{%
+At twelve hours, closing A–B gives a success probability of 0.6262. Closing A–D gives 0.3696. For 600 independently moving fish the expected numbers arriving by the deadline are about 376 and 222.%
+}{\Grafico{84}}{%
+To protect the arrival probability, close A–B. The recommendation assumes that each remaining channel keeps its rate.}
+\TeachingNote{Change the model to one jump every three hours on average at every lake. The open mean becomes fifteen hours and the A–B closure gives twelve.}
+{Subtract the arrival probability from one. The result is about 63 per cent.}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:085] Discounting the first visit
+\renewcommand{\ParteCorrente}{LAPLACE TRANSFORMS OF ARRIVAL TIMES}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Discounting the first visit}{ammseven85}
+\begin{frame}{Discounting the first visit}
+\hypertarget{page85}{}
+\Testata{85}{\insertframetitle}
+\Esempio{%
+Let $\phi_i(s)=\mathbb E_i[e^{-sT_D}]$, $s\ge0$. At D the transform is one. An exponential wait at rate $q_i$ contributes $q_i/(s+q_i)$.
+\Equazione{ (s+q_i)\phi_i=\sum_{j\ne i}q_{ij}\phi_j.}%
+}{\Grafico{85}}{%
+Conditioning on the first jump turns a distribution problem into simultaneous linear equations.}
+\TeachingNote{The transform of the exponential density is its integral against $e^{-st}$. The holding time and destination are independent here.}
+{What does the first derivative at zero of the transform of a nonnegative arrival time give?}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:086] Two moments from one fraction
+\renewcommand{\ParteCorrente}{LAPLACE TRANSFORMS OF ARRIVAL TIMES}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Two moments from one fraction}{ammseven86}
+\begin{frame}{Two moments from one fraction}
+\hypertarget{page86}{}
+\Testata{86}{\insertframetitle}
+\Esempio{%
+Eliminate $x$ using $(6s+2)y=2x$ and $(6s+2)x=y+1$.
+\Equazione{ \phi_C(s)=\frac{1}{18s^2+12s+1}.}At zero its first two derivatives are $-12$ and $252$. Hence $\Var(T_D)=252-144=108$ square hours.%
+}{\Grafico{86}}{%
+The standard deviation is about 10.39 hours. The mean alone leaves substantial uncertainty about the deadline.}
+\TeachingNote{The poles are $-(2\pm\sqrt2)/6$. Invert by partial fractions and integrate the density to recover the curve on slide 83.}
+{It gives the negative mean, provided the mean is finite. Differentiating exp($-$sT) introduces the factor $-$T.}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:087] A population as a state
+\renewcommand{\ParteCorrente}{BIRTH AND DEATH EVENTS}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{A population as a state}{ammseven87}
+\begin{frame}{A population as a state}
+\hypertarget{page87}{}
+\Testata{87}{\insertframetitle}
+\Esempio{%
+Let $Z_t$ count individuals. Each gives birth at rate $b$ and dies at rate $d$, independently. At population $n$,
+\Equazione{q_{n,n+1}=bn,\qquad q_{n,n-1}=dn.}Zero is absorbing in the absence of immigration.%
+}{\Grafico{87}}{%
+For positive $n$ the next event is a birth with probability $b/(b+d)$ if the total rate is positive.}
+\TeachingNote{Distinguish the chance that the next event is a birth from the chance of at least one birth in a fixed time interval.}
+{With five individuals and per capita rates 0.6 and 0.4 per year, how long is the next wait on average?}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:088] Recovering exponential growth
+\renewcommand{\ParteCorrente}{BIRTH AND DEATH EVENTS}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Recovering exponential growth}{ammseven88}
+\begin{frame}{Recovering exponential growth}
+\hypertarget{page88}{}
+\Testata{88}{\insertframetitle}
+\Esempio{%
+The expected change over a short interval given $Z_t=n$ is $(b-d)nh+o(h)$. Average over $n$ to get
+\Equazione{m'(t)=(b-d)m(t),}
+\Equazione{m(t)=Z_0e^{(b-d)t}.}Here $m(t)=\mathbb E Z_t$ and $Z_0$ is fixed.%
+}{\Grafico{88}}{%
+The deterministic growth law from Module 02 describes an ensemble mean.}
+\TeachingNote{For a quadratic crowding loss the mean equation contains a second moment. Replacing it by the square of the mean would discard variance.}
+{The total event rate is five per year. The mean wait is 0.2 years, and the next event is a birth with probability 0.6.}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:089] One founding individual
+\renewcommand{\ParteCorrente}{EXTINCTION DESPITE GROWTH}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{One founding individual}{ammseven89}
+\begin{frame}{One founding individual}
+\hypertarget{page89}{}
+\Testata{89}{\insertframetitle}
+\Esempio{%
+Let $q$ denote the probability of eventual extinction. With $b,d>0$ the first event kills the founder or produces two independent lineages.
+\Equazione{q=\frac{d}{b+d}+\frac{b}{b+d}q^2.}The roots are 1 and $d/b$.%
+}{\Grafico{89}}{%
+Iteration from zero gives extinction within successive generations. Its limit is the smallest fixed point in the unit interval.}
+\TeachingNote{The offspring count at an event is zero or two. Monotonicity of the generating function bounds the iterates by every nonnegative fixed point.}
+{With birth rate 0.6 and death rate 0.4, what is the eventual extinction probability from three founders?}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:090] Will every lineage die out?
+\renewcommand{\ParteCorrente}{EXTINCTION DESPITE GROWTH}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Will every lineage die out?}{ammseven90}
+\begin{frame}{Will every lineage die out?}
+\hypertarget{page90}{}
+\Testata{90}{\insertframetitle}
+\Esempio{%
+For $b>d$, extinction from $n$ founders requires all $n$ lineages to die out.
+\Equazione{\Pr(\text{eventual extinction})=(d/b)^n.}For $0<b\le d$ extinction is certain, even when the expected count is constant at criticality.%
+}{\Grafico{90}}{%
+With rates 0.6 and 0.4 per year, five founders give a risk of about 13.2 per cent.}
+\TeachingNote{An observed population still alive at the end of a simulation may disappear later. Separate finite-horizon loss from eventual extinction.}
+{One lineage dies out with probability two thirds. Three independent lineages all disappear with probability 8/27.}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:091] Before the observation ends
+\renewcommand{\ParteCorrente}{EXTINCTION BY A GIVEN DATE}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Before the observation ends}{ammseven91}
+\begin{frame}{Before the observation ends}
+\hypertarget{page91}{}
+\Testata{91}{\insertframetitle}
+\Esempio{%
+Let $u(t)=\Pr_1(Z_t=0)$. Condition on the first short interval. No event leaves one lineage, a death leaves none and a birth leaves two.
+\Equazione{u'=d-(b+d)u+bu^2,\qquad u(0)=0.}The two-lineage contribution is $u(t)^2$.%
+}{\Grafico{91}}{%
+This is a Riccati equation with constant solutions 1 and $d/b$ for positive $b$.}
+\TeachingNote{Expand the first interval to order $h$. The argument uses the backward equation because we vary the initial event.}
+{For one founder at equal birth and death rate 0.5 per year, what is the probability of extinction within two years?}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:092] Solving the extinction equation
+\renewcommand{\ParteCorrente}{EXTINCTION BY A GIVEN DATE}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Solving the extinction equation}{ammseven92}
+\begin{frame}{Solving the extinction equation}
+\hypertarget{page92}{}
+\Testata{92}{\insertframetitle}
+\Esempio{%
+Factor the right side as $(1-u)(d-bu)$. For $b\ne d$, separation gives
+\Equazione{u(t)=\frac{d(1-e^{-(b-d)t})}{b-de^{-(b-d)t}}.}If $b=d$, integration gives $u(t)=bt/(1+bt)$. From $n$ founders use $u(t)^n$.%
+}{\Grafico{92}}{%
+The finite-time probability increases towards the eventual extinction probability.}
+\TeachingNote{At zero the derivative must equal the death rate. For pure death the result reduces to $1-e^{-dt}$ for one individual.}
+{At criticality the formula is bt divided by one plus bt. Substituting b equal to 0.5 and t equal to two gives one half.}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:093] When the waiting room fills
+\renewcommand{\ParteCorrente}{A FINITE QUEUE}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{When the waiting room fills}{ammseven93}
+\begin{frame}{When the waiting room fills}
+\hypertarget{page93}{}
+\Testata{93}{\insertframetitle}
+\Esempio{%
+The R example allows at most five customers including the one being served. Arrivals occur at rate $\lambda$ and service completions at rate $\mu$ when busy.
+\Equazione{0\rightleftarrows1\rightleftarrows\cdots\rightleftarrows5.}Arrivals finding five customers leave immediately.%
+}{\Grafico{93}}{%
+This is an M/M/1/5 queue. Rejected arrivals leave the state unchanged.}
+\TeachingNote{State the assumptions of a Poisson input and independent exponential service times. At zero only an arrival can change the state.}
+{With arrival rate 0.8 per minute and service rate one per minute, what is the ratio of successive stationary probabilities below capacity?}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:094] Time spent at capacity
+\renewcommand{\ParteCorrente}{A FINITE QUEUE}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{Time spent at capacity}{ammseven94}
+\begin{frame}{Time spent at capacity}
+\hypertarget{page94}{}
+\Testata{94}{\insertframetitle}
+\Esempio{%
+Balance each adjacent pair, $\pi_n\lambda=\pi_{n+1}\mu$. With $\rho=\lambda/\mu=0.8$,
+\Equazione{\pi_n=\frac{\rho^n}{\sum_{j=0}^5\rho^j}.}Thus $\pi_5\approx0.0888$.%
+}{\Grafico{94}}{%
+The system spends about 8.9 per cent of its time full. Departure logs alone give a different sample.}
+\TeachingNote{Normalise the geometric weights. For equal rates use six identical weights. Compare occupancy times and the jump chain as in the four lakes.}
+{Local balance gives the ratio 0.8, including the last step from four to five.}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:095] A patch changes state
+\renewcommand{\ParteCorrente}{COLONISATION}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{A patch changes state}{ammseven95}
+\begin{frame}{A patch changes state}
+\hypertarget{page95}{}
+\Testata{95}{\insertframetitle}
+\Esempio{%
+A habitat is empty or occupied. An empty patch receives colonists at rate $c$. A local population disappears at rate $e$. For occupancy probability $p$,
+\Equazione{p'=c(1-p)-ep.}The equilibrium is $p_*=c/(c+e)$ for positive rates.%
+}{\Grafico{95}}{%
+The inflow depends on the fraction of patches still empty.}
+\TeachingNote{Compare with a constant source in a linear differential equation. A finite pool of empty sites changes the coefficient of $p$.}
+{If an empty habitat is colonised at twice the rate at which an occupied one is lost, what is its equilibrium occupancy?}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:096] How fast does occupancy recover?
+\renewcommand{\ParteCorrente}{COLONISATION}
+\renewcommand{\IndiceParte}{indiceparte4}
+\renewcommand{\NomeParte}{Part IV}
+\pdfbookmark[2]{How fast does occupancy recover?}{ammseven96}
+\begin{frame}{How fast does occupancy recover?}
+\hypertarget{page96}{}
+\Testata{96}{\insertframetitle}
+\Esempio{%
+For $c=0.4$ and $e=0.2$ per year, an initially empty patch has
+\Equazione{p(t)=\tfrac23(1-e^{-0.6t}).}The gap to equilibrium halves in $(\log2)/0.6\approx1.16$ years.%
+}{\Grafico{96}}{%
+Among 30 identical patches the expected number occupied at equilibrium is 20.}
+\TeachingNote{Independence is needed for a binomial count, but linearity of expectation gives the mean even for dependent patches.}
+{Balance arrivals into the occupied state and losses. The equilibrium probability is two thirds.}
+{\href{\AllenURL}{L. J. S. Allen, continuous-time Markov chains, Chapter 6.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} Illustrative parameters.}
+\end{frame}
+
+
+% SLIDE [m07:097] Energy across channels
+\renewcommand{\ParteCorrente}{LAPLACIAN MODES}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[1]{Energy across channels}{ammseven97}
+\begin{frame}{Energy across channels}
+\hypertarget{page97}{}\hypertarget{parte5}{}
+\Testata{97}{\insertframetitle}
+\Esempio{%
+For a column of values $x$, the signed incidence matrix gives differences across channels.
+\Equazione{x^{\mathsf T}Lx=\lVert B^{\mathsf T}x\rVert^2}
+\Equazione{=\sum_{ij\in E}(x_i-x_j)^2\ge0.}The Laplacian is symmetric and positive semidefinite.%
+}{\Grafico{97}}{%
+Zero energy requires equality across every edge. A connected network therefore has only one independent constant mode.}
+\TeachingNote{Count each undirected edge once. Compare a uniform census with a release concentrated in a single lake.}
+{How many independent zero modes would remain if lake D were isolated from the other three?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 36–48.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:098] Which difference lasts longest?
+\renewcommand{\ParteCorrente}{LAPLACIAN MODES}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{Which difference lasts longest?}{ammseven98}
+\begin{frame}{Which difference lasts longest?}
+\hypertarget{page98}{}
+\Testata{98}{\insertframetitle}
+\Esempio{%
+In the order A, B, C, D take $v=(0,0,1,-1)^{\mathsf T}$. Direct multiplication gives
+\Equazione{Lv=2v,\quad e^{-tL/6}v=e^{-t/3}v.}A difference between A and B instead decays as $e^{-2t/3}$.%
+}{\Grafico{98}}{%
+The smaller positive eigenvalue preserves a difference for longer.}
+\TeachingNote{The other eigenvector of eigenvalue four is proportional to $(1,1,-1,-1)$. These three contrasts and the constant vector form an orthogonal basis.}
+{Two. A vector in the kernel can have one constant value on the connected triple and another on D.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 36–48.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:099] The heat kernel
+\renewcommand{\ParteCorrente}{DIFFUSION ON A GRAPH}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{The heat kernel}{ammseven99}
+\begin{frame}{The heat kernel}
+\hypertarget{page99}{}
+\Testata{99}{\insertframetitle}
+\Esempio{%
+Let $L=U\Lambda U^{\mathsf T}$ with orthonormal columns in $U$. In hours the transition matrix is
+\Equazione{H_t=Ue^{-t\Lambda/6}U^{\mathsf T}.}The constant mode contributes $1/4$ to every entry. The remaining terms decay.%
+}{\Grafico{99}}{%
+Every row of $H_t$ gives a probability distribution from one starting lake.}
+\TeachingNote{At zero the weights are all one and the rows are unit vectors. Verify the limiting projection using the normalised constant vector.}
+{Why do two initially different rows of the heat kernel become identical on this connected graph?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 36–48.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:100] Two starting points
+\renewcommand{\ParteCorrente}{DIFFUSION ON A GRAPH}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{Two starting points}{ammseven100}
+\begin{frame}{Two starting points}
+\hypertarget{page100}{}
+\Testata{100}{\insertframetitle}
+\Esempio{%
+Compare the full distributions from C and D using the Euclidean distance
+\Equazione{d_t(C,D)=\lVert H_t(C,\cdot)-H_t(D,\cdot)\rVert_2.}The difference is a single mode, so $d_t(C,D)=\sqrt2 e^{-t/3}$.%
+}{\Grafico{100}}{%
+The graph distance stays at two while the difference between the two laws tends to zero.}
+\TeachingNote{Use the combinatorial Laplacian here. A symmetric normalisation changes the coordinates and the interpretation of a row.}
+{All nonconstant modes have positive eigenvalues, so their weights decay. Only the common constant component survives.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 36–48.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:101] Repeated observations at the origin
+\renewcommand{\ParteCorrente}{WHAT DOES A CENTRALITY MEASURE COUNT?}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{Repeated observations at the origin}{ammseven101}
+\begin{frame}{Repeated observations at the origin}
+\hypertarget{page101}{}
+\Testata{101}{\insertframetitle}
+\Esempio{%
+Start at $i$. Observe once per hour from zero to $k$. The expected number of observations at $i$ is
+\Equazione{R_k(i)=\sum_{j=0}^k H_j(i,i).}The initial observation contributes one even if the fish never returns.%
+}{\Grafico{101}}{%
+This statistic includes fish that have stayed in place for the whole interval.}
+\TeachingNote{Treat it as a sum of indicator means. A count of distinct visits would require detecting departures between observations.}
+{Is a large probability of returning to a starting lake sufficient to show that many fish reach other lakes?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 36–48.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:102] Changing the movement rule
+\renewcommand{\ParteCorrente}{WHAT DOES A CENTRALITY MEASURE COUNT?}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{Changing the movement rule}{ammseven102}
+\begin{frame}{Changing the movement rule}
+\hypertarget{page102}{}
+\Testata{102}{\insertframetitle}
+\Esempio{%
+Suppose each fish now moves at total rate $1/3$ per hour, regardless of degree. Choose a neighbour uniformly.
+\Equazione{Q_{\rm new}=(P-I)/3.}The jump probabilities stay fixed. All mean waits now equal three hours.%
+}{\Grafico{102}}{%
+Five expected crossings now take fifteen hours. Closing A–B reduces the mean to twelve.}
+\TeachingNote{An observed sequence of locations without times cannot distinguish the two models. Ask which waiting times need to be recorded.}
+{No. A slow exit can make the return probability large while few fish travel far.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 36–48.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:103] Powers of the adjacency matrix
+\renewcommand{\ParteCorrente}{COUNTING WALKS}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{Powers of the adjacency matrix}{ammseven103}
+\begin{frame}{Powers of the adjacency matrix}
+\hypertarget{page103}{}
+\Testata{103}{\insertframetitle}
+\Esempio{%
+The entry $(W^2)_{ij}$ counts walks of length two from $i$ to $j$.
+\Equazione{ (W^2)_{ij}=\sum_k W_{ik}W_{kj}.}For C and D the count is two, through A or B. Longer walks can repeat edges.%
+}{\Grafico{103}}{%
+The entries of $W^n$ count walks. Those of $P^n$ weight the walks by their probabilities.}
+\TeachingNote{For a route through A multiply the two conditional probabilities, one half and one third. The sum over both routes is one third.}
+{How many walks of length two start and end at A?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 36–48.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:104] The spectral radius
+\renewcommand{\ParteCorrente}{COUNTING WALKS}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{The spectral radius}{ammseven104}
+\begin{frame}{The spectral radius}
+\hypertarget{page104}{}
+\Testata{104}{\insertframetitle}
+\Esempio{%
+By symmetry a positive eigenvector takes values $x$ on A and B and $y$ on C and D.
+\Equazione{\lambda x=x+2y,\qquad \lambda y=2x.}The positive root of $\lambda^2-\lambda-4=0$ gives $\rho(W)=(1+\sqrt{17})/2$.%
+}{\Grafico{104}}{%
+The spectral radius is the largest absolute eigenvalue. The leading positive mode controls growth of walk counts here.}
+\TeachingNote{Set $x=1$ to find $y=2/\rho$. Distinguish the spectral radius of the adjacency matrix from that of a stochastic matrix.}
+{Three. Choose any one of the three neighbours and return directly.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 36–48.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:105] Following a hyperlink
+\renewcommand{\ParteCorrente}{A DIRECTED WEB}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{Following a hyperlink}{ammseven105}
+\begin{frame}{Following a hyperlink}
+\hypertarget{page105}{}
+\Testata{105}{\insertframetitle}
+\Esempio{%
+On four pages, A links to B and C, B links to C, C links to A, and D has no outgoing link. Give equal probability to links on the current page.
+\Equazione{P_{AB}=P_{AC}=1/2.}Page D requires an additional rule.%
+}{\Grafico{105}}{%
+Incoming links and outgoing choices play different roles in a directed graph.}
+\TeachingNote{Ask which page would lose all probability after one step if it began empty and there were no restarts. D has no incoming link from another page.}
+{What goes wrong if the transition row of a page with no links is left at zero?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:106] A page with no outgoing link
+\renewcommand{\ParteCorrente}{A DIRECTED WEB}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{A page with no outgoing link}{ammseven106}
+\begin{frame}{A page with no outgoing link}
+\hypertarget{page106}{}
+\Testata{106}{\insertframetitle}
+\Esempio{%
+Choose a restart law $v$ with nonnegative entries summing to one. At a page with no links, draw the next page from $v$. With uniform restart,
+\Equazione{P_{D\cdot}=(1/4,1/4,1/4,1/4).}%
+}{\Grafico{106}}{%
+Every row now sums to one. The distribution still depends on which pages receive links.}
+\TeachingNote{Under pure link following with this repair, D loses three quarters of its mass at each step. No other row sends mass back to D.}
+{When probability reaches that row, the next update loses that mass. The transition matrix must specify a destination even there.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:107] Two ways to choose a page
+\renewcommand{\ParteCorrente}{PAGERANK WITH RESTARTS}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{Two ways to choose a page}{ammseven107}
+\begin{frame}{Two ways to choose a page}
+\hypertarget{page107}{}
+\Testata{107}{\insertframetitle}
+\Esempio{%
+With probability $\alpha$ follow the repaired matrix $P$. Otherwise redraw the page from $v$. For row distributions,
+\Equazione{G=\alpha P+(1-\alpha){\bf1}v,}
+\Equazione{p_{k+1}=\alpha p_kP+(1-\alpha)v.}%
+}{\Grafico{107}}{%
+With $\alpha=0.85$, fifteen per cent of the choices use the restart law directly.}
+\TeachingNote{From A the chance of B is $0.85/2+0.15/4$. Use the same convention for rows and columns as in the weather model.}
+{What ranking results when the probability of following links is zero?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:108] The ranking is a stationary law
+\renewcommand{\ParteCorrente}{PAGERANK WITH RESTARTS}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{The ranking is a stationary law}{ammseven108}
+\begin{frame}{The ranking is a stationary law}
+\hypertarget{page108}{}
+\Testata{108}{\insertframetitle}
+\Esempio{%
+At equilibrium $pG=p$. With uniform $v$ and $\alpha=0.85$ the D coordinate satisfies
+\Equazione{p_D=.85p_D/4+.15/4.}Hence $p_D=1/21$. Iteration gives the other three scores.%
+}{\Grafico{108}}{%
+C ranks just ahead of A. Both receive far more visits than D.}
+\TeachingNote{Repeat with the extra link C to D in the web experiment. Predict which score increases before updating the network.}
+{Every update gives the restart law itself. With a uniform law the four scores are all one quarter.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:109] Why iteration converges
+\renewcommand{\ParteCorrente}{CONVERGENCE OF PAGERANK}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{Why iteration converges}{ammseven109}
+\begin{frame}{Why iteration converges}
+\hypertarget{page109}{}
+\Testata{109}{\insertframetitle}
+\Esempio{%
+For any row vector $z$, nonnegative entries and unit row sums imply $\lVert zP\rVert_1\le\lVert z\rVert_1$. Two iterates obey
+\Equazione{ \lVert p_{k+1}-q_{k+1}\rVert_1\le\alpha\lVert p_k-q_k\rVert_1.}%
+}{\Grafico{109}}{%
+For $0\le\alpha<1$ there is exactly one fixed point, even when the link graph is disconnected.}
+\TeachingNote{Apply the triangle inequality before summing over destinations. Iterating the estimate gives a geometric upper bound.}
+{If the current residual is 0.00015 and the damping factor is 0.85, what upper bound follows for the current error in the sum norm?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:110] When is the answer accurate enough?
+\renewcommand{\ParteCorrente}{CONVERGENCE OF PAGERANK}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{When is the answer accurate enough?}{ammseven110}
+\begin{frame}{When is the answer accurate enough?}
+\hypertarget{page110}{}
+\Testata{110}{\insertframetitle}
+\Esempio{%
+Let $r_k=\lVert p_{k+1}-p_k\rVert_1$. The sum of all future changes is bounded by a geometric series.
+\Equazione{ \lVert p_k-p_*\rVert_1\le\frac{r_k}{1-\alpha}.}The bound grows at high damping if the stopping threshold stays fixed.%
+}{\Grafico{110}}{%
+To certify error at most $\varepsilon$, require $r_k\le(1-\alpha)\varepsilon$.}
+\TeachingNote{A small change in successive iterates has different meaning at 0.5 and 0.99. Compare the bound with a direct solve.}
+{Divide by one minus the damping factor. The bound is 0.001.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:111] Solving instead of iterating
+\renewcommand{\ParteCorrente}{RESTART AND THE RESOLVENT}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{Solving instead of iterating}{ammseven111}
+\begin{frame}{Solving instead of iterating}
+\hypertarget{page111}{}
+\Testata{111}{\insertframetitle}
+\Esempio{%
+Rearrange the fixed point equation.
+\Equazione{p_*(I-\alpha P)=(1-\alpha)v.}Since $\rho(\alpha P)=\alpha<1$, the coefficient matrix is invertible. Solve its transpose for the column $p_*^{\mathsf T}$.%
+}{\Grafico{111}}{%
+Both calculations should agree after allowing for the residual bound.}
+\TeachingNote{An explicit inverse is useful for the derivation. A linear solve is sufficient for the numerical answer.}
+{For damping 0.8, how many link choices occur on average before a restart?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:112] A random number of steps
+\renewcommand{\ParteCorrente}{RESTART AND THE RESOLVENT}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{A random number of steps}{ammseven112}
+\begin{frame}{A random number of steps}
+\hypertarget{page112}{}
+\Testata{112}{\insertframetitle}
+\Esempio{%
+Expand the inverse as a convergent series.
+\Equazione{p_*=(1-\alpha)\sum_{k\ge0}\alpha^k vP^k.}The coefficient of $vP^k$ is the probability of exactly $k$ link choices before a restart.%
+}{\Grafico{112}}{%
+PageRank is a weighted average over walks of every length.}
+\TeachingNote{Compare with the Poisson mixture on slide 78. The transition rules and the laws of the step counts differ.}
+{A geometric number of failures before the first restart has mean 0.8 divided by 0.2, or four link choices.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:113] A different starting preference
+\renewcommand{\ParteCorrente}{PERSONALISING THE WALK}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{A different starting preference}{ammseven113}
+\begin{frame}{A different starting preference}
+\hypertarget{page113}{}
+\Testata{113}{\insertframetitle}
+\Esempio{%
+A reader returns to A more often. Change the restart law to
+\Equazione{v=(.7,.1,.1,.1).}Update the empty row as well. If the damping factor tends to zero the ranking approaches this distribution.%
+}{\Grafico{113}}{%
+Report the restart law alongside a personalised ranking.}
+\TeachingNote{At zero damping the links play no role. Use that endpoint to test the implementation before trying a positive value.}
+{Can two readers rank the same pages differently without changing any hyperlinks?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:114] What does an extra link change?
+\renewcommand{\ParteCorrente}{PERSONALISING THE WALK}
+\renewcommand{\IndiceParte}{indiceparte5}
+\renewcommand{\NomeParte}{Part V}
+\pdfbookmark[2]{What does an extra link change?}{ammseven114}
+\begin{frame}{What does an extra link change?}
+\hypertarget{page114}{}
+\Testata{114}{\insertframetitle}
+\Esempio{%
+Add a link from C to D. Page C now divides its link-following mass equally between A and D.
+\Equazione{P_{CA}=P_{CD}=1/2.}The link changes every later step through the stationary balance.%
+}{\Grafico{114}}{%
+Keep the restart law and damping fixed while testing the new link.}
+\TeachingNote{Compare the two stationary laws in the interactive experiment. The direct gain at D is partly redistributed on subsequent moves.}
+{Yes. Different restart laws assign different weights to the walks starting at each page.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 49–55.} \href{\RankURL}{Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.}}
+\end{frame}
+
+
+% SLIDE [m07:115] Five years of rating changes
+\renewcommand{\ParteCorrente}{RATINGS AND ABSORPTION}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[1]{Five years of rating changes}{ammseven115}
+\begin{frame}{Five years of rating changes}
+\hypertarget{page115}{}\hypertarget{parte6}{}
+\Testata{115}{\insertframetitle}
+\Esempio{%
+The illustrative credit matrix in R Example 10 has seven live states and a default state D. Starting at rating A, the one-year probability of default is 0.01.
+\Equazione{ (P^5)_{A,D}\approx0.05682.}The five-year figure includes paths through other ratings.%
+}{\Grafico{115}}{%
+Default is absorbing, so the five-year entry counts any default by year five.}
+\TeachingNote{Use the supplied transition matrix as a classroom example. No observed portfolio or estimated credit forecast is involved.}
+{Why is the stationary distribution uninformative about differences between initial ratings in this example?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:116] Time to absorption by rating
+\renewcommand{\ParteCorrente}{RATINGS AND ABSORPTION}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{Time to absorption by rating}{ammseven116}
+\begin{frame}{Time to absorption by rating}
+\hypertarget{page116}{}
+\Testata{116}{\insertframetitle}
+\Esempio{%
+Remove the default row and column to obtain $S$. The expected years remaining satisfy
+\Equazione{ (I-S)m={\bf1}.}For rating A, $m_A\approx31.97$ years. For CCC the same calculation gives about 7.19 years.%
+}{\Grafico{116}}{%
+These means assume that the annual transition law remains fixed indefinitely.}
+\TeachingNote{Examples 10 and 15 share a matrix. Compare a finite-horizon probability, a mean duration and a limiting state before interpreting the plot.}
+{Every live rating can reach the only absorbing state. The limiting distribution therefore puts all mass on default whatever the initial rating.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:117] A reward attached to a state
+\renewcommand{\ParteCorrente}{REGIMES AND REWARDS}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{A reward attached to a state}{ammseven117}
+\begin{frame}{A reward attached to a state}
+\hypertarget{page117}{}
+\Testata{117}{\insertframetitle}
+\Esempio{%
+In the three-state weather example assign rewards 1, 0.5 and 0 to sun, cloud and rain. With a sunny start, tomorrow’s expected reward is
+\Equazione{.7(1)+.2(.5)+.1(0)=.8.}Over several days sum the expected daily rewards.%
+}{\Grafico{117}}{%
+The two-state weather chain on slide 49 and the three-state R example use different transition matrices.}
+\TeachingNote{If $r$ is a column of daily rewards, the expectation on day $k$ is $p_0P^k r$. Do not include day zero unless it earns a reward.}
+{A period gains 3 per cent and the next loses 2 per cent. What happens to an index starting at 100?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:118] Economic growth across regimes
+\renewcommand{\ParteCorrente}{REGIMES AND REWARDS}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{Economic growth across regimes}{ammseven118}
+\begin{frame}{Economic growth across regimes}
+\hypertarget{page118}{}
+\Testata{118}{\insertframetitle}
+\Esempio{%
+Let $g_j$ be the growth rate in regime $j$. A simulated index evolves as
+\Equazione{Y_{n+1}=Y_n(1+g_{X_{n+1}}).}An expansion followed by a recession takes 100 to 103 and then 100.94 in the classroom model.%
+}{\Grafico{118}}{%
+For compounded growth, log increments add along the path.}
+\TeachingNote{A four-state transition matrix governs the sequence of regimes. Growth rewards describe what happens during each regime. The lab separates these inputs.}
+{Multiplication gives 100 times 1.03 times 0.98, or 100.94. Adding the rates would give 101.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:119] Customer retention
+\renewcommand{\ParteCorrente}{COHORTS AND VALIDATION}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{Customer retention}{ammseven119}
+\begin{frame}{Customer retention}
+\hypertarget{page119}{}
+\Testata{119}{\insertframetitle}
+\Esempio{%
+In the four-state loyalty model each active category has a 0.1 chance of lapsing. A lapsed customer returns with probability 0.2. If $l_n$ is the lapsed share,
+\Equazione{l_{n+1}=.1+.7l_n.}From zero it tends to one third.%
+}{\Grafico{119}}{%
+Aggregation works because the three active categories have the same probability of entering the lapsed group.}
+\TeachingNote{In the full matrix a returning customer enters the new category. The grouping would fail if different active states had different lapse probabilities.}
+{Why can a single long path be poor evidence for transitions among temporary states?}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:120] Learning before shutdown
+\renewcommand{\ParteCorrente}{COHORTS AND VALIDATION}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{Learning before shutdown}{ammseven120}
+\begin{frame}{Learning before shutdown}
+\hypertarget{page120}{}
+\Testata{120}{\insertframetitle}
+\Esempio{%
+An operating facility can move through overload, backlog or maintenance before shutdown. Shutdown is absorbing. Estimate a row using observed departures from its state.
+\Equazione{\widehat P_{ij}=n_{ij}/n_i.}Pool several independent records up to their stopping times.%
+}{\Grafico{120}}{%
+A thousand repeated shutdown observations add no information about leaving maintenance.}
+\TeachingNote{Never concatenate paths across a restart. A transition from shutdown to a new operating state would be an artefact of data preparation.}
+{After absorption every subsequent observation repeats the absorbing state. Independent restarts supply fresh observations before absorption.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:121] The hatchery as a Markov chain
+\renewcommand{\ParteCorrente}{ONE JUVENILE, THREE STATES}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{The hatchery as a Markov chain}{ammseven121}
+\begin{frame}{The hatchery as a Markov chain}
+\hypertarget{page121}{}
+\Testata{121}{\insertframetitle}
+\Esempio{%
+A fish is juvenile, adult or dead. In years the two competing juvenile rates are 0.4 for maturation and 0.2 for death. Adult mortality has rate 0.2.
+\Equazione{q_{JJ}=-.6,\qquad q_{AA}=-.2.}Death is absorbing.%
+}{\Grafico{121}}{%
+At any age the three state probabilities sum to one.}
+\TeachingNote{The same death rate in both live stages means that overall survival is exponential with rate 0.2. This gives a check independent of the maturation rate.}
+{What is the chance that a juvenile dies before maturing under the rates from Module 06?}
+{\href{\CourseSix}{Module 06, the two releases.} \href{\CourseFive}{Module 05, stage structure.} \href{\LabURL}{Module 07, numerical comparison of independent censuses.}}
+\end{frame}
+
+
+% SLIDE [m07:122] From a single fish to 600
+\renewcommand{\ParteCorrente}{ONE JUVENILE, THREE STATES}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{From a single fish to 600}{ammseven122}
+\begin{frame}{From a single fish to 600}
+\hypertarget{page122}{}
+\Testata{122}{\insertframetitle}
+\Esempio{%
+From one juvenile the forward equations give $p_J(t)=e^{-0.6t}$ and
+\Equazione{p_A'=.4p_J-.2p_A,\qquad p_A(0)=0,}
+\Equazione{p_A(t)=e^{-0.2t}-e^{-0.6t}.}Multiply both state probabilities by 600 to recover the expected counts in Module 06.%
+}{\Grafico{122}}{%
+Linearity of expectation gives the mean counts. Independence is needed for the binomial calculation that follows.}
+\TeachingNote{Subtract the juvenile survival probability from overall survival. This gives the adult curve without another integration.}
+{Juvenile death has rate 0.2 and maturation has rate 0.4. The chance of death first is 0.2 divided by 0.6, or one third.}
+{\href{\CourseSix}{Module 06, the two releases.} \href{\CourseFive}{Module 05, stage structure.} \href{\LabURL}{Module 07, numerical comparison of independent censuses.}}
+\end{frame}
+
+
+% SLIDE [m07:123] Fluctuations around the batch mean
+\renewcommand{\ParteCorrente}{UNCERTAINTY IN A CENSUS}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{Fluctuations around the batch mean}{ammseven123}
+\begin{frame}{Fluctuations around the batch mean}
+\hypertarget{page123}{}
+\Testata{123}{\insertframetitle}
+\Esempio{%
+With 600 independent simultaneous releases, the adult count $X_t$ has a binomial law with probability $p_A(t)$. At year four,
+\Equazione{\mathbb EX_4\approx215.17,\qquad \sqrt{\Var X_4}\approx11.75.}%
+}{\Grafico{123}}{%
+The calculated mean describes repeated releases under identical conditions.}
+\TeachingNote{In a simulation, compare the sample mean across many cohorts with the analytic expectation. The spread of individual counts remains even in a large simulation.}
+{How can a count have a mean of 215.17 if no survey reports a fractional fish?}
+{\href{\CourseSix}{Module 06, the two releases.} \href{\CourseFive}{Module 05, stage structure.} \href{\LabURL}{Module 07, numerical comparison of independent censuses.}}
+\end{frame}
+
+
+% SLIDE [m07:124] Random release dates
+\renewcommand{\ParteCorrente}{UNCERTAINTY IN A CENSUS}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{Random release dates}{ammseven124}
+\begin{frame}{Random release dates}
+\hypertarget{page124}{}
+\Testata{124}{\insertframetitle}
+\Esempio{%
+Draw each of 600 release dates independently and uniformly over the first two years. For $t\ge2$ the adult probability is
+\Equazione{ \bar p(t)=\frac12\int_{t-2}^t p_A(a)\,da.}Independent life histories give a binomial count $Y_t$ with this probability.%
+}{\Grafico{124}}{%
+At year four the mean is 226.25 and the standard deviation is 11.87. The mean agrees with the continuous input model.}
+\TeachingNote{If the dates are fixed in advance, the success probabilities can differ by fish. A sum of independent unequal Bernoulli variables generally has a different variance.}
+{The mean averages across all possible integer counts weighted by their probabilities. A single census always gives an integer.}
+{\href{\CourseSix}{Module 06, the two releases.} \href{\CourseFive}{Module 05, stage structure.} \href{\LabURL}{Module 07, numerical comparison of independent censuses.}}
+\end{frame}
+
+
+% SLIDE [m07:125] How often does the gradual plan win?
+\renewcommand{\ParteCorrente}{TWO DECISIONS UNDER UNCERTAINTY}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{How often does the gradual plan win?}{ammseven125}
+\begin{frame}{How often does the gradual plan win?}
+\hypertarget{page125}{}
+\Testata{125}{\insertframetitle}
+\Esempio{%
+Use two independent cohorts. Sum over the possible gradual counts.
+\Equazione{\Pr(Y_t>X_t)=\sum_{k=0}^{600}\Pr(Y_t=k)\Pr(X_t<k).}The gradual plan wins about 14.8 per cent of trials at year three and 73.7 per cent at year four.%
+}{\Grafico{125}}{%
+At year four ties account for about 1.9 per cent of trials. The batch still wins about 24.4 per cent.}
+\TeachingNote{Compute the cumulative batch probabilities up to $k-1$ so that ties are excluded. Compare exact probabilities with repeated independent trials.}
+{If the batch and gradual releases share a common environmental shock, can we multiply their marginal count probabilities?}
+{\href{\CourseSix}{Module 06, the two releases.} \href{\CourseFive}{Module 05, stage structure.} \href{\LabURL}{Module 07, numerical comparison of independent censuses.}}
+\end{frame}
+
+
+% SLIDE [m07:126] Which observation answers the question?
+\renewcommand{\ParteCorrente}{TWO DECISIONS UNDER UNCERTAINTY}
+\renewcommand{\IndiceParte}{indiceparte6}
+\renewcommand{\NomeParte}{Part VI}
+\pdfbookmark[2]{Which observation answers the question?}{ammseven126}
+\begin{frame}{Which observation answers the question?}
+\hypertarget{page126}{}
+\Testata{126}{\insertframetitle}
+\Esempio{%
+For the channels, the event is arrival at D by hour twelve. For the hatchery, the event is being alive and mature at the census. A fish can reach adulthood and die before the survey.
+\Equazione{\Pr(T_D\le t)\quad\text{and}\quad\Pr(S_t=A)}therefore require different records.%
+}{\Grafico{126}}{%
+Close A–B to preserve the arrival law. For the year-four adult count the gradual release has the larger mean.}
+\TeachingNote{Ask students to specify an initial state, a clock, a transition rule and an observable for each decision. Both answers depend on the assumed rates. Here $S_t$ denotes the state of one fish.}
+{No. A shared shock can make the counts dependent. We would need their joint law or a model conditional on the shock.}
+{\href{\CourseSix}{Module 06, the two releases.} \href{\CourseFive}{Module 05, stage structure.} \href{\LabURL}{Module 07, numerical comparison of independent censuses.}}
+\end{frame}
+
+
+% SLIDE [m07:127] Part I. Graphs and network structure
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte1}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part I. Graphs and network structure}{ammseven127}
+\begin{frame}{Part I. Graphs and network structure}
+\hypertarget{page127}{}\hypertarget{indiceparte1}{}
+\Testata{127}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page2}{01}{Five channels}{02}
+\VoceIndice{51}{273}{page5}{02}{Vertices and edges}{05}
+\VoceIndice{51}{350}{page7}{03}{Recording a network}{07}
+\VoceIndice{51}{427}{page9}{04}{Degrees and counts}{09}
+\VoceIndice{51}{504}{page11}{05}{Walks and distances}{11}
+\VoceIndice{51}{581}{page13}{06}{Searching by layers}{13}
+\VoceIndice{669}{196}{page15}{07}{Connectivity and trees}{15}
+\VoceIndice{669}{273}{page17}{08}{Flows and conservation}{17}
+\VoceIndice{669}{350}{page19}{09}{Random graphs}{19}
+\VoceIndice{669}{427}{page21}{10}{Choosing a network model}{21}
+\VoceIndice{669}{504}{page23}{11}{Comparing networks}{23}
+\end{PaginaACQ}
+\TeachingNote{Trace a route before counting the walks with a given length.}
+{Select a topic to open its first slide. Each topic has a question and a worked solution on the course site. The teaching notes use the same page numbers.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 7–20.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.} Four-lake example developed for this edition.}
+\end{frame}
+
+
+% SLIDE [m07:128] Part II. Probability and random walks
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte2}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part II. Probability and random walks}{ammseven128}
+\begin{frame}{Part II. Probability and random walks}
+\hypertarget{page128}{}\hypertarget{indiceparte2}{}
+\Testata{128}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page25}{12}{Experiments and outcomes}{25}
+\VoceIndice{51}{273}{page27}{13}{Conditional probability}{27}
+\VoceIndice{51}{350}{page29}{14}{Independence}{29}
+\VoceIndice{51}{427}{page31}{15}{Random variables}{31}
+\VoceIndice{51}{504}{page33}{16}{Mean and variance}{33}
+\VoceIndice{51}{581}{page35}{17}{Counting successes}{35}
+\VoceIndice{669}{196}{page37}{18}{Waiting for an event}{37}
+\VoceIndice{669}{273}{page39}{19}{Continuous waiting times}{39}
+\VoceIndice{669}{350}{page41}{20}{Memory and competing clocks}{41}
+\VoceIndice{669}{427}{page43}{21}{Paths and ensembles}{43}
+\VoceIndice{669}{504}{page45}{22}{Choosing an observation rule}{45}
+\end{PaginaACQ}
+\TeachingNote{Decide whether each observation is a count, a waiting time or a state.}
+{Select a topic to open its first slide. Each topic has a question and a worked solution on the course site. The teaching notes use the same page numbers.}
+{\href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.} \href{\WalkURL}{Aldous and Fill, Reversible Markov Chains and Random Walks on Graphs, Section 2.1.}}
+\end{frame}
+
+
+% SLIDE [m07:129] Part III. Discrete-time Markov chains
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte3}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part III. Discrete-time Markov chains}{ammseven129}
+\begin{frame}{Part III. Discrete-time Markov chains}
+\hypertarget{page129}{}\hypertarget{indiceparte3}{}
+\Testata{129}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page47}{23}{The Markov property}{47}
+\VoceIndice{51}{260}{page49}{24}{The transition matrix}{49}
+\VoceIndice{51}{324}{page51}{25}{Several steps}{51}
+\VoceIndice{51}{388}{page53}{26}{Communication and return}{53}
+\VoceIndice{51}{452}{page55}{27}{Stationary distributions}{55}
+\VoceIndice{51}{516}{page57}{28}{Walking on a graph}{57}
+\VoceIndice{51}{580}{page59}{29}{Periodicity}{59}
+\VoceIndice{669}{196}{page61}{30}{First arrival}{61}
+\VoceIndice{669}{260}{page63}{31}{Expected visits}{63}
+\VoceIndice{669}{324}{page65}{32}{Gambler’s ruin}{65}
+\VoceIndice{669}{388}{page67}{33}{Bias and duration}{67}
+\VoceIndice{669}{452}{page69}{34}{Inference from a path}{69}
+\VoceIndice{669}{516}{page71}{35}{Testing the model}{71}
+\end{PaginaACQ}
+\TeachingNote{Explain how a stationary distribution can coexist with oscillation from a point mass.}
+{Select a topic to open its first slide. Each topic has a question and a worked solution on the course site. The teaching notes use the same page numbers.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 64–68.} \href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\ProbabilityURL}{MIT, Probabilistic Systems Analysis and Applied Probability.}}
+\end{frame}
+
+
+% SLIDE [m07:130] Part IV. Continuous-time Markov chains
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte4}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part IV. Continuous-time Markov chains}{ammseven130}
+\begin{frame}{Part IV. Continuous-time Markov chains}
+\hypertarget{page130}{}\hypertarget{indiceparte4}{}
+\Testata{130}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page73}{36}{Rates and the generator}{73}
+\VoceIndice{51}{273}{page75}{37}{Forward equations}{75}
+\VoceIndice{51}{350}{page77}{38}{Counting jumps in continuous time}{77}
+\VoceIndice{51}{427}{page79}{39}{Hours to the first arrival}{79}
+\VoceIndice{51}{504}{page81}{40}{Maintenance decisions}{81}
+\VoceIndice{51}{581}{page83}{41}{A deadline for repairs}{83}
+\VoceIndice{669}{196}{page85}{42}{Laplace transforms of arrival times}{85}
+\VoceIndice{669}{273}{page87}{43}{Birth and death events}{87}
+\VoceIndice{669}{350}{page89}{44}{Extinction despite growth}{89}
+\VoceIndice{669}{427}{page91}{45}{Extinction by a given date}{91}
+\VoceIndice{669}{504}{page93}{46}{A finite queue}{93}
+\VoceIndice{669}{581}{page95}{47}{Colonisation}{95}
+\end{PaginaACQ}
+\TeachingNote{Compare the effects of a closure under the two choices of clock.}
+{Select a topic to open its first slide. Each topic has a question and a worked solution on the course site. The teaching notes use the same page numbers.}
+{\href{\WalkURL}{Aldous and Fill, Section 2.1.} \href{\CourseFive}{Module 05, compartment balances.} \href{\CourseSix}{Module 06, Laplace transforms.} Four-lake model with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m07:131] Part V. Spectral methods and PageRank
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte5}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part V. Spectral methods and PageRank}{ammseven131}
+\begin{frame}{Part V. Spectral methods and PageRank}
+\hypertarget{page131}{}\hypertarget{indiceparte5}{}
+\Testata{131}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page97}{48}{Laplacian modes}{97}
+\VoceIndice{51}{292}{page99}{49}{Diffusion on a graph}{99}
+\VoceIndice{51}{388}{page101}{50}{What does a centrality measure count?}{101}
+\VoceIndice{51}{484}{page103}{51}{Counting walks}{103}
+\VoceIndice{51}{580}{page105}{52}{A directed web}{105}
+\VoceIndice{669}{196}{page107}{53}{PageRank with restarts}{107}
+\VoceIndice{669}{292}{page109}{54}{Convergence of PageRank}{109}
+\VoceIndice{669}{388}{page111}{55}{Restart and the resolvent}{111}
+\VoceIndice{669}{484}{page113}{56}{Personalising the walk}{113}
+\end{PaginaACQ}
+\TeachingNote{Use the extra link to predict which page gains visits.}
+{Select a topic to open its first slide. Each topic has a question and a worked solution on the course site. The teaching notes use the same page numbers.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 36–48.} \href{\NetworksURL}{MIT, Networks, lectures 4–6.}}
+\end{frame}
+
+
+% SLIDE [m07:132] Part VI. Applications and model validation
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte6}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part VI. Applications and model validation}{ammseven132}
+\begin{frame}{Part VI. Applications and model validation}
+\hypertarget{page132}{}\hypertarget{indiceparte6}{}
+\Testata{132}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page115}{57}{Ratings and absorption}{115}
+\VoceIndice{51}{389}{page117}{58}{Regimes and rewards}{117}
+\VoceIndice{51}{582}{page119}{59}{Cohorts and validation}{119}
+\VoceIndice{669}{196}{page121}{60}{One juvenile, three states}{121}
+\VoceIndice{669}{389}{page123}{61}{Uncertainty in a census}{123}
+\VoceIndice{669}{582}{page125}{62}{Two decisions under uncertainty}{125}
+\end{PaginaACQ}
+\TeachingNote{Distinguish a count at a census from a first arrival by that date.}
+{Select a topic to open its first slide. Each topic has a question and a worked solution on the course site. The teaching notes use the same page numbers.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 69–91.} \href{\MarkovURL}{CRAN, markovchain reference manual.} \href{\LabURL}{Worked examples and data for Module 07.}}
+\end{frame}
+
+
+% SLIDE [m07:133] Networks and models
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page134}
+\renewcommand{\NomeParte}{Probability}
+\pdfbookmark[1]{Networks and models}{ammseven133}
+\begin{frame}{Networks and models}
+\hypertarget{page133}{}
+\Testata{133}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{AMM 05}{\href{\CourseFive}{Population balances and the matrix exponential}}{75}{p. 75}
+\SourceRow{240}{AMM 06}{\href{\CourseSix}{One batch and a gradual release of juveniles}}{121}{p. 121}
+\SourceRow{294}{MIT}{\href{\NetworksURL}{Networks, lectures 4–6}}{5}{p. 05}
+\SourceRow{348}{Durrett}{\href{\DurrettURL}{Random Graph Dynamics, Chapter 1}}{19}{p. 19}
+\SourceRow{402}{Index}{\href{\IndexURL}{Distance sums in the Balaban index}}{23}{p. 23}
+\SourceRow{456}{Stanford}{\href{\RankURL}{Manning, Raghavan and Schütze, The PageRank computation}}{107}{p. 107}
+\SourceRow{510}{Code}{\href{\LabURL}{The four lakes and the original examples in R}}{2}{p. 02}
+\Scrivi{52}{575}{21}{secondario}{Select a title to open a reading. The page number on the right returns to the lecture.}
+\Scrivi{52}{607}{20}{secondario}{The model uses illustrative channel rates. Change the clock in the experiment on the course site.}
+\end{PaginaACQ}
+\TeachingNote{Use the network readings to compare the assumptions behind different measures of importance.}
+{Ask which physical assumption selects the clock for a movement model.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 1–91.} \href{\LabURL}{Laboratory materials.}}
+\end{frame}
+
+
+% SLIDE [m07:134] Probability and computation
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page135}
+\renewcommand{\NomeParte}{Graphs}
+\pdfbookmark[1]{Probability and computation}{ammseven134}
+\begin{frame}{Probability and computation}
+\hypertarget{page134}{}
+\Testata{134}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{MIT}{\href{\ProbabilityURL}{Probabilistic Systems Analysis and Applied Probability}}{25}{p. 25}
+\SourceRow{240}{Aldous}{\href{\WalkURL}{Aldous and Fill, Markov chains, Section 2.1}}{47}{p. 47}
+\SourceRow{294}{Allen}{\href{\AllenURL}{Continuous-time Markov chains, Chapter 6}}{87}{p. 87}
+\SourceRow{348}{CRAN}{\href{\MarkovURL}{Reference manual for the markovchain package}}{69}{p. 69}
+\SourceRow{402}{Lab 1}{\href{\LabURL}{Estimate transition probabilities from separate records}}{71}{p. 71}
+\SourceRow{456}{Lab 2}{\href{\LabURL}{Compare clocks and first-passage probabilities}}{83}{p. 83}
+\SourceRow{510}{Lab 3}{\href{\LabURL}{Evaluate the uncertainty in a census of 600 fish}}{123}{p. 123}
+\Scrivi{52}{575}{21}{secondario}{The laboratory includes the original R script and independent implementations in R and Python.}
+\Scrivi{52}{607}{20}{secondario}{The browser experiments use the same examples and parameters as the slides.}
+\end{PaginaACQ}
+\TeachingNote{Fit a chain to several independent records. Explain which transitions you would create by joining their endpoints.}
+{Compute the expected number of adults before comparing the two independent census counts.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 1–91.} \href{\LabURL}{Laboratory materials.}}
+\end{frame}
+
+
+% SLIDE [m07:135] The original lecture. Graphs
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page136}
+\renewcommand{\NomeParte}{Chains}
+\pdfbookmark[1]{The original lecture. Graphs}{ammseven135}
+\begin{frame}{The original lecture. Graphs}
+\hypertarget{page135}{}
+\Testata{135}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{1–6}{Questions about networks and stochastic processes}{2}{p. 02}
+\SourceRow{240}{7–20}{Vertices, edges, representations, walks and connectivity}{5}{p. 05}
+\SourceRow{294}{21–27}{Search, trees and flows}{13}{p. 13}
+\SourceRow{348}{28–35}{Random graphs and network models}{19}{p. 19}
+\SourceRow{402}{36–48}{The graph Laplacian and centrality measures}{97}{p. 97}
+\SourceRow{456}{49–55}{PageRank and the ranking of web pages}{105}{p. 105}
+\SourceRow{510}{56–63}{Comparing networks with distance and degree indices}{23}{p. 23}
+\Scrivi{52}{575}{21}{secondario}{\href{\SourceCourse}{M. De Corato, Graph theory and stochastic process, 2 December 2025. Source record.}}
+\Scrivi{52}{607}{20}{secondario}{Left column, pages in the original lecture. Right column, pages in this edition.}
+\end{PaginaACQ}
+\TeachingNote{Read the first column as a range of pages in the original handout. Follow the links on the right to find the corresponding examples.}
+{Discuss why the graph indices appear next to one another before the introduction of probability.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 1–91.} \href{\LabURL}{Laboratory materials.}}
+\end{frame}
+
+
+% SLIDE [m07:136] The original lecture. Chains
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page133}
+\renewcommand{\NomeParte}{Readings}
+\pdfbookmark[1]{The original lecture. Chains}{ammseven136}
+\begin{frame}{The original lecture. Chains}
+\hypertarget{page136}{}
+\Testata{136}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{64–68}{Markov chains, transitions and stationary laws}{47}{p. 47}
+\SourceRow{240}{69–85}{Building and simulating a chain in R}{49}{p. 49}
+\SourceRow{294}{69–85}{Estimating a transition matrix from a path}{69}{p. 69}
+\SourceRow{348}{69–85}{Checking the order of the chain}{71}{p. 71}
+\SourceRow{402}{86–91}{Credit ratings and absorption}{115}{p. 115}
+\SourceRow{456}{86–91}{Regimes, rewards and loyalty}{117}{p. 117}
+\SourceRow{510}{86–91}{Cohort data and validation}{119}{p. 119}
+\Scrivi{52}{575}{21}{secondario}{\href{\SourceCourse}{M. De Corato, Graph theory and stochastic process, 2 December 2025. Source record.}}
+\Scrivi{52}{607}{20}{secondario}{The teaching notes give the derivations and the course site contains the exercises.}
+\end{PaginaACQ}
+\TeachingNote{The original lecture uses the R package markovchain. The companion scripts make the transition rules explicit.}
+{Example 5 in the original script depends on an external matrix. The companion implementations use an explicitly labelled synthetic record.}
+{\href{\SourceCourse}{M. De Corato, \emph{Graph theory and stochastic process}, pp. 1–91.} \href{\LabURL}{Laboratory materials.}}
+\end{frame}
+
+\end{document}

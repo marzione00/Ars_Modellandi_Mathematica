@@ -16,6 +16,7 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#modulo/4` | Bernoulli, Riccati and homogeneous equations |
 | `#modulo/5` | Linear systems and population dynamics |
 | `#modulo/6` | Laplace transforms and differential equations |
+| `#modulo/7` | Graphs, random walks and Markov chains |
 | `#modulo/3/1` | Part II of Module 03, with chapter numbers starting at zero |
 | `#lezione/M6.44` | Comparing two fish release schedules at different census dates |
 | `#lezione/M6.46` | Computing expected adult-years |
@@ -27,7 +28,7 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#libri` | Bibliography and historical readings |
 | `#sorgenti` | Sources and compilation instructions |
 
-Use **/** or **Ctrl + K** to search. **60** returns a result from each module. **2:60** isolates the second module. **3:101** opens the errors for the Essex comparison. **4:71** opens the two fishing rules. **5:97** opens the connected lakes after migration begins. **6:91** opens the crossing calculation. Select a page title to open its PDF, or choose **Study** to see a question and its solution.
+Use **/** or **Ctrl + K** to search. **60** returns a result from each module. **2:60** isolates the second module. **3:101** opens the errors for the Essex comparison. **4:71** opens the two fishing rules. **5:97** opens the connected lakes after migration begins. **6:91** opens the crossing calculation. **7:83** opens the arrival law. Select a page title to open its PDF, or choose **Study** to see a question and its solution.
 
 ## Interactive figures
 
@@ -41,13 +42,18 @@ The horizontal slider sets the angle or the time. The two markers give the value
 | [M4.41](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) | Two fishing rules | Both rules start with a catch rate of 80 fish per year. Compare the stocks after five and ten years. Can both reach 350 fish? |
 | [M5.03](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.03) | Two connected reserves | Move the slider until the counts are nearly equal. Calculate the two annual flows at that point. Repeat the calculation near the end of the interval. |
 | [M6.44](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M6.44) | Two census dates | Choose years three and four. Why does the advantage change hands? Find the crossing and compare both counts at that date. |
+| [M7.41](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.41) | Closing a channel | Keep the deadline at twelve hours. Compare two closures under both rate assumptions. |
+| [M7.32](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.32) | Capital at risk | Predict the duration of a fair game from four. Increase the probability of a gain. |
+| [M7.45](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.45) | Growth and extinction | Increase the number of founders. What happens to the chance of losing every lineage? |
+| [M7.53](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.53) | PageRank | Link C to D. Compare the score of D after one step with its limiting score. |
 
 ## Editing the course
 
 - [catalogo.js](catalogo.js) contains the module paths, slide titles, parts, page ranges, diagrams and readings. Keep the assigned object in JSON syntax. Slide numbers start at 1.
 - [verifiche.js](verifiche.js) pairs a question with a worked answer for each lesson ID. Preserve existing IDs so that saved bookmarks keep working.
 - [corso.js](corso.js) handles navigation, search and bookmarks. [stile.css](stile.css) uses the bundled [fonts](../Sorgenti/comune/fonts/).
-- [figure](figure/) contains SVG diagrams from the slides and the six interactive plots. Update the linked page numbers when moving a diagram.
+- [markov.js](markov.js) contains the four Module 07 experiments. The paths use a reproducible seed. The network maps come from the TikZ figures on pages 2, 81, 82, 105 and 114. The interactive plots use the axes on pages 7–9 of [esperimenti.tex](grafica/esperimenti.tex).
+- [figure](figure/) contains SVG diagrams from the slides and the nine sets of plot axes. Update the linked page numbers when moving a diagram.
 
 Run `python3 strumenti/pacchetto.py` after changing any distributed source files. Run `python3 strumenti/controlla.py` to validate the catalogue, local files and numerical exercises. Add `--pdf` to include slide and note checks with PyMuPDF.
 

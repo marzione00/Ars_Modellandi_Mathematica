@@ -6,9 +6,10 @@ Run the commands below from the repository root.
 
 | Task | Command | Result |
 | --- | --- | --- |
-| Compile a module | `bash build.sh 06` | Slides and teaching notes in [Modulo_06](../Slide/Modulo_06/) |
+| Compile a module | `bash build.sh 07` | Slides and teaching notes in [Modulo_07](../Slide/Modulo_07/) |
+| Regenerate the network diagrams | `python3 strumenti/reti.py` | [Module 07 TikZ](../Sorgenti/comune/reti.tex) |
 | Refresh the source distribution | `python3 strumenti/pacchetto.py` | [Sorgenti.zip](../Sorgenti.zip), including the numerical lab |
-| Render the web graphics | `bash strumenti/grafica.sh` | Banner, preview of four slides and six interactive plots |
+| Render the web graphics | `bash strumenti/grafica.sh` | Banner, preview of four slides and nine sets of plot axes |
 | Check the course | `python3 strumenti/controlla.py --pdf` | Catalogue, links, Python results, archive, lecture and note checks |
 | Prepare the site | `python3 strumenti/prepara_sito.py _sito` | A new directory containing only files used by the website |
 
@@ -16,7 +17,7 @@ Run the commands below from the repository root.
 
 The [banner](../sito/grafica/testata.tex) shows six trajectories of a stable focus. The [preview](../sito/grafica/anteprima.tex) places four published PDF pages on a single sheet. The [plots](../sito/grafica/esperimenti.tex) use the same scales as the [interactive controls](../sito/esperimenti.js). Run [grafica.sh](grafica.sh) with XeLaTeX, TikZ, the standalone class and Poppler’s `pdftocairo`. The build uses the course fonts.
 
-The [complex dynamics](contours.py), [linear equations](lineari.py), [substitutions](sostituzioni.py), [systems](sistemi.py) and [Laplace transforms](laplace.py) programs prepare data for the drawings in the lectures. See the [build guide](../Sorgenti/README.md) for individual modules.
+The [complex dynamics](contours.py), [linear equations](lineari.py), [substitutions](sostituzioni.py), [systems](sistemi.py), [Laplace transforms](laplace.py) and [networks](reti.py) programs prepare data for the drawings in the lectures. See the [build guide](../Sorgenti/README.md) for individual modules.
 
 ## Publication
 

@@ -6,7 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = (
     "index.html", "Sorgenti.zip", "LICENSE-QuantumComputing_CORSO.txt",
-    "Slide/Modulo_*/Modulo_*.pdf", "Laboratorio/*.py", "Laboratorio/*.csv",
+    "Slide/Modulo_*/Modulo_*.pdf", "Laboratorio/*.py", "Laboratorio/*.R", "Laboratorio/*.csv",
     "Sorgenti/Modulo_*_en.tex", "Sorgenti/comune/*.tex", "Sorgenti/comune/fonts/*.ttf",
     "Sorgenti/comune/fonts/*.txt", "sito/*.svg", "sito/*.css", "sito/*.js",
     "sito/figure/*.svg", "sito/*.png",

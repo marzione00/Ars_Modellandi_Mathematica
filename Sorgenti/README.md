@@ -10,8 +10,9 @@
 | [Module 04 · Bernoulli, Riccati and homogeneous equations](../Slide/Modulo_04/README.md) | [Modulo_04_en.tex](Modulo_04_en.tex) | [sostituzioni.tex](comune/sostituzioni.tex) | [Verify](../Slide/Modulo_04/verify.py) |
 | [Module 05 · Linear systems and population dynamics](../Slide/Modulo_05/README.md) | [Modulo_05_en.tex](Modulo_05_en.tex) | [sistemi.tex](comune/sistemi.tex) | [Verify](../Slide/Modulo_05/verify.py) |
 | [Module 06 · Laplace transforms and differential equations](../Slide/Modulo_06/README.md) | [Modulo_06_en.tex](Modulo_06_en.tex) | [laplace.tex](comune/laplace.tex) | [Verify](../Slide/Modulo_06/verify.py) |
+| [Module 07 · Graphs, random walks and Markov chains](../Slide/Modulo_07/README.md) | [Modulo_07_en.tex](Modulo_07_en.tex) | [reti.tex](comune/reti.tex) | [Verify](../Slide/Modulo_07/verify.py) |
 
-The six English documents contain the slide text, mathematical derivations and the matching teaching notes. Compile in the current directory with XeLaTeX. For example, run `latexmk Modulo_02_en.tex`. In Overleaf, upload the contents of this directory, choose the module as the main document and set the compiler to XeLaTeX. Keep the `comune` directory intact.
+The seven English documents contain the slide text, mathematical derivations and the matching teaching notes. Compile in the current directory with XeLaTeX. For example, run `latexmk Modulo_02_en.tex`. In Overleaf, upload the contents of this directory, choose the module as the main document and set the compiler to XeLaTeX. Keep the `comune` directory intact.
 
 ## Rebuild the teaching notes and slides
 
@@ -25,15 +26,17 @@ python3 Laboratorio/linear.py
 python3 Laboratorio/substitutions.py
 python3 Laboratorio/systems.py
 python3 Laboratorio/laplace.py
+python3 Laboratorio/markov.py
 python3 Slide/Modulo_01/verify.py
 python3 Slide/Modulo_02/verify.py
 python3 Slide/Modulo_03/verify.py
 python3 Slide/Modulo_04/verify.py
 python3 Slide/Modulo_05/verify.py
 python3 Slide/Modulo_06/verify.py
+python3 Slide/Modulo_07/verify.py
 ```
 
-Use `bash build.sh 03` to build Module 03 alone. The same command accepts 01, 02, 04, 05 or 06. Without an argument it builds all six modules. It runs XeLaTeX three times for each lecture and once for its teaching notes. The temporary build directory is removed after the files are copied to the corresponding module folder under `Slide/`. It requires a TeX distribution with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox, ragged2e, booktabs, tabularx and colortbl. To work in a LaTeX editor, select XeLaTeX and compile the module from `Sorgenti/`. The optional PDF checks use PyMuPDF.
+Use `bash build.sh 03` to build Module 03 alone. The same command accepts 01, 02, 04, 05, 06 or 07. Without an argument it builds all seven modules. It runs XeLaTeX three times for each lecture and once for its teaching notes. The temporary build directory is removed after the files are copied to the corresponding module folder under `Slide/`. It requires a TeX distribution with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox, ragged2e, booktabs, tabularx and colortbl. To work in a LaTeX editor, select XeLaTeX and compile the module from `Sorgenti/`. The optional PDF checks use PyMuPDF.
 
 Chakra Petch, IBM Plex Sans and IBM Plex Mono are bundled with their licenses. The Laplacian course mark is defined in [comune/marchio.tex](comune/marchio.tex). The slides use the corresponding vector PDF. To rebuild the mark separately, run `xelatex marchio.tex` in `comune/` with the standalone class installed.
 
@@ -58,3 +61,7 @@ The [lecture](Modulo_05_en.tex) includes the 104 teaching notes. Compile directl
 ### Module 06
 
 The [lecture](Modulo_06_en.tex) contains 104 slides and the matching teaching notes. Compile with the supplied [96 TikZ drawings](comune/laplace.tex). To regenerate the plots, run `python3 strumenti/laplace.py` from the repository root. The generator imports the cohort functions from the laboratory. When the website sources are present, it also writes the TikZ curves for the interactive comparison. Run `bash build.sh 06` to rebuild the PDFs and `python3 Slide/Modulo_06/verify.py` to check page numbers, links and topic indexes.
+
+### Module 07
+
+The [lecture](Modulo_07_en.tex) includes the notes for all 136 pages. The [124 TikZ figures](comune/reti.tex) are ready to compile. To regenerate them, run `python3 strumenti/reti.py` from the repository root. The generator reads [the diagram specifications](../strumenti/reti.json) and imports the numerical functions in [markov.py](../Laboratorio/markov.py). It requires Python 3.8 or later.

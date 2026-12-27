@@ -1,0 +1,716 @@
+{
+  "2": [
+    "L",
+    "The five open channels",
+    "",
+    "CA AD"
+  ],
+  "3": [
+    "T",
+    "A single trace",
+    "Hour 0:C",
+    "Hour 2:A",
+    "Hour 5:B",
+    "Hour 6:A",
+    "Hour 10:D"
+  ],
+  "5": [
+    "L",
+    "Neighbours of C",
+    "",
+    "CA CB"
+  ],
+  "6": [
+    "L",
+    "One-way gate",
+    "",
+    "CA",
+    "CA"
+  ],
+  "7": [
+    "M",
+    "Adjacency matrix",
+    "ABCD",
+    "0111 1011 1100 1100"
+  ],
+  "8": [
+    "T",
+    "Available destinations",
+    "A:B, C, D",
+    "B:A, C, D",
+    "C:A, B",
+    "D:A, B"
+  ],
+  "9": [
+    "B",
+    "Degree with all channels open",
+    "A B C D",
+    "3 3 2 2"
+  ],
+  "10": [
+    "L",
+    "D can only be reached from B",
+    "AD",
+    "BD"
+  ],
+  "11": [
+    "L",
+    "A closed trail through C",
+    "",
+    "CA AB BC"
+  ],
+  "12": [
+    "M",
+    "Shortest distances",
+    "ABCD",
+    "0111 1011 1102 1120"
+  ],
+  "13": [
+    "T",
+    "Queue after each expansion",
+    "Initial:C",
+    "Expand C:A, B",
+    "Expand A:B, D",
+    "Expand B:D",
+    "Expand D:Empty"
+  ],
+  "14": [
+    "L",
+    "Channel costs",
+    "",
+    "CA AB BD",
+    "cost"
+  ],
+  "15": [
+    "L",
+    "Two connected components",
+    "AD BD",
+    "CA CB AB"
+  ],
+  "16": [
+    "L",
+    "A spanning tree",
+    "AD CB",
+    "CA AB BD"
+  ],
+  "17": [
+    "B",
+    "Change per hour for a flow of five",
+    "A B C D",
+    "-5 5 0 0"
+  ],
+  "18": [
+    "M",
+    "Combinatorial Laplacian",
+    "ABCD",
+    "3,-1,-1,-1 -1,3,-1,-1 -1,-1,2,0 -1,-1,0,2"
+  ],
+  "19": [
+    "P",
+    "er"
+  ],
+  "20": [
+    "P",
+    "isolated"
+  ],
+  "21": [
+    "T",
+    "Pairing six labelled ends",
+    "Vertex A:1, 2",
+    "Vertex B:3, 4",
+    "Vertex C:5, 6",
+    "Triangle:13, 45, 62",
+    "Three loops:12, 34, 56"
+  ],
+  "22": [
+    "B",
+    "Next endpoint in the lake network",
+    "A B C D",
+    "0.3 0.3 0.2 0.2"
+  ],
+  "23": [
+    "M",
+    "Distances without A–B",
+    "ABCD",
+    "0211 2011 1102 1120"
+  ],
+  "24": [
+    "T",
+    "Quantities for the open network",
+    "Degree sum:10",
+    "Distance sum:14",
+    "Edges:5",
+    "Balaban factor:$5/3$"
+  ],
+  "25": [
+    "B",
+    "Channels ending at each lake",
+    "A B C D",
+    "3 3 2 2"
+  ],
+  "26": [
+    "T",
+    "Ten possible crossings",
+    "Both:CA",
+    "Only E:CB",
+    "Only F:BA, DA",
+    "Neither:6 crossings"
+  ],
+  "27": [
+    "L",
+    "Exits conditional on a start at C",
+    "",
+    "CA CB"
+  ],
+  "28": [
+    "L",
+    "Possible origins of an arrival at A",
+    "",
+    "CA BA DA"
+  ],
+  "29": [
+    "B",
+    "Joint probability for CA",
+    "Observed Independent",
+    "0.10 0.06"
+  ],
+  "30": [
+    "T",
+    "First two destinations",
+    "AA:0.25",
+    "AB:0.25",
+    "BA:0.25",
+    "BB:0.25"
+  ],
+  "31": [
+    "L",
+    "Both two-step routes",
+    "",
+    "CA AD CB BD"
+  ],
+  "32": [
+    "P",
+    "cdfsteps"
+  ],
+  "33": [
+    "B",
+    "Fish choosing A",
+    "0 1 2",
+    "0.25 0.50 0.25"
+  ],
+  "34": [
+    "T",
+    "Contribution to the variance",
+    "Zero fish:0.25",
+    "One fish:0",
+    "Two fish:0.25",
+    "Total:0.50"
+  ],
+  "35": [
+    "P",
+    "bernoulli"
+  ],
+  "36": [
+    "P",
+    "binomial"
+  ],
+  "37": [
+    "P",
+    "geometric"
+  ],
+  "38": [
+    "P",
+    "geommean"
+  ],
+  "39": [
+    "P",
+    "wait"
+  ],
+  "40": [
+    "T",
+    "Waiting at A",
+    "Exit rate:0.5 per hour",
+    "Median:1.386 h",
+    "Mean:2 h",
+    "Survival at 2 h:0.368"
+  ],
+  "41": [
+    "P",
+    "memory"
+  ],
+  "42": [
+    "B",
+    "Mean visit in hours",
+    "A B C D",
+    "2 2 3 3"
+  ],
+  "43": [
+    "P",
+    "trace"
+  ],
+  "44": [
+    "P",
+    "se"
+  ],
+  "45": [
+    "B",
+    "Long-run arrival share",
+    "A B C D",
+    "0.3 0.3 0.2 0.2"
+  ],
+  "46": [
+    "B",
+    "Expected fish at a census",
+    "A B C D",
+    "150 150 150 150"
+  ],
+  "47": [
+    "T",
+    "Two histories ending at B",
+    "First:C, A, B",
+    "Second:C, B",
+    "Next A:1/3",
+    "Next C:1/3",
+    "Next D:1/3"
+  ],
+  "48": [
+    "L",
+    "No immediate return from B",
+    "BC",
+    "BA BD"
+  ],
+  "49": [
+    "M",
+    "Weather one day ahead",
+    "SR",
+    "0.7,0.3 0.4,0.6"
+  ],
+  "50": [
+    "T",
+    "Contributions to rain",
+    "From sun:$0.8\\times0.3$",
+    "From rain:$0.2\\times0.6$",
+    "Total:0.36"
+  ],
+  "51": [
+    "T",
+    "Two days from sun",
+    "SSS:0.49",
+    "SSR:0.21",
+    "SRS:0.12",
+    "SRR:0.18"
+  ],
+  "52": [
+    "M",
+    "Weather after three days",
+    "SR",
+    ".583,.417 .556,.444"
+  ],
+  "53": [
+    "L",
+    "All four states communicate",
+    "",
+    "CA AB BD"
+  ],
+  "54": [
+    "M",
+    "Arrival recorded permanently",
+    "ABCD",
+    "0,1/3,1/3,1/3 1/3,0,1/3,1/3 1/2,1/2,0,0 0,0,0,1"
+  ],
+  "55": [
+    "B",
+    "Stationary weather probabilities",
+    "Sun Rain",
+    "0.571429 0.428571"
+  ],
+  "56": [
+    "P",
+    "weather"
+  ],
+  "57": [
+    "M",
+    "Jump probabilities",
+    "ABCD",
+    "0,1/3,1/3,1/3 1/3,0,1/3,1/3 1/2,1/2,0,0 1/2,1/2,0,0"
+  ],
+  "58": [
+    "T",
+    "Stationary flow along A–C",
+    "A to C:$0.3/3$",
+    "C to A:$0.2/2$",
+    "Each direction:0.10",
+    "Net flow:0"
+  ],
+  "59": [
+    "L",
+    "Returns in two or three moves",
+    "",
+    "CA AB BC"
+  ],
+  "60": [
+    "P",
+    "periodic"
+  ],
+  "61": [
+    "P",
+    "first"
+  ],
+  "62": [
+    "B",
+    "Mean crossings to D",
+    "A B C D",
+    "4 4 5 0"
+  ],
+  "63": [
+    "M",
+    "Transient block",
+    "ABC",
+    "0,1/3,1/3 1/3,0,1/3 1/2,1/2,0"
+  ],
+  "64": [
+    "B",
+    "Visits before reaching D from C",
+    "A B C",
+    "1.5 1.5 2"
+  ],
+  "65": [
+    "P",
+    "capital"
+  ],
+  "66": [
+    "P",
+    "ruin"
+  ],
+  "67": [
+    "P",
+    "bias"
+  ],
+  "68": [
+    "P",
+    "duration"
+  ],
+  "69": [
+    "M",
+    "Observed transition counts",
+    "SR",
+    "3,2 2,1"
+  ],
+  "70": [
+    "M",
+    "Estimated transition matrix",
+    "SR",
+    ".60,.40 2/3,1/3"
+  ],
+  "71": [
+    "T",
+    "Triples by first two symbols",
+    "SS:SSR, SSS, SSR",
+    "SR:SRR, SRS",
+    "RR:RRS",
+    "RS:RSS"
+  ],
+  "72": [
+    "P",
+    "loss"
+  ],
+  "73": [
+    "T",
+    "A short interval at A",
+    "To B:$h/6+o(h)$",
+    "To C:$h/6+o(h)$",
+    "To D:$h/6+o(h)$",
+    "Still at A:$1-h/2+o(h)$"
+  ],
+  "74": [
+    "M",
+    "Six times the generator",
+    "ABCD",
+    "-3,1,1,1 1,-3,1,1 1,1,-2,0 1,1,0,-2"
+  ],
+  "75": [
+    "B",
+    "Initial change in fish per hour",
+    "A B C D",
+    "100 100 -200 0"
+  ],
+  "76": [
+    "P",
+    "occupancy"
+  ],
+  "77": [
+    "M",
+    "Transition at one clock tick",
+    "ABCD",
+    "0,1/3,1/3,1/3 1/3,0,1/3,1/3 1/3,1/3,1/3,0 1/3,1/3,0,1/3"
+  ],
+  "78": [
+    "P",
+    "poisson"
+  ],
+  "79": [
+    "T",
+    "Cost of the next move",
+    "A:2 hours",
+    "B:2 hours",
+    "C:3 hours",
+    "D:Stop"
+  ],
+  "80": [
+    "B",
+    "Expected hours before D",
+    "A B C D",
+    "9 9 12 0"
+  ],
+  "81": [
+    "L",
+    "The central channel is closed",
+    "AB",
+    "CA AD CB BD"
+  ],
+  "82": [
+    "L",
+    "Only B leads directly to D",
+    "AD",
+    "CB BD"
+  ],
+  "83": [
+    "P",
+    "deadline"
+  ],
+  "84": [
+    "B",
+    "Probability of arrival by hour 12",
+    "Open A–B A–D",
+    "0.6262 0.6262 0.3696"
+  ],
+  "85": [
+    "T",
+    "Transforms from the open lakes",
+    "D:1",
+    "A and B:$x$",
+    "C:$y$",
+    "From C:$(6s+2)y=2x$",
+    "From A:$(6s+2)x=y+1$"
+  ],
+  "86": [
+    "P",
+    "phi"
+  ],
+  "87": [
+    "B",
+    "Total event rate for b + d = 1",
+    "1 2 3 4 5",
+    "1 2 3 4 5"
+  ],
+  "88": [
+    "P",
+    "growth"
+  ],
+  "89": [
+    "P",
+    "fixed"
+  ],
+  "90": [
+    "P",
+    "extinct"
+  ],
+  "91": [
+    "P",
+    "extcurves"
+  ],
+  "92": [
+    "P",
+    "founders"
+  ],
+  "93": [
+    "T",
+    "State-changing rates per minute",
+    "Empty:0.8",
+    "One to four:1.8",
+    "Full:1",
+    "Capacity:5"
+  ],
+  "94": [
+    "P",
+    "queue"
+  ],
+  "95": [
+    "T",
+    "Transitions per year",
+    "Empty to occupied:0.4",
+    "Occupied to empty:0.2",
+    "Total rate scale:0.6",
+    "Equilibrium:2/3"
+  ],
+  "96": [
+    "P",
+    "patch"
+  ],
+  "97": [
+    "B",
+    "Laplacian eigenvalues",
+    "1 2 3 4",
+    "0 2 4 4"
+  ],
+  "98": [
+    "P",
+    "modes"
+  ],
+  "99": [
+    "P",
+    "kernel"
+  ],
+  "100": [
+    "P",
+    "distance"
+  ],
+  "101": [
+    "P",
+    "return"
+  ],
+  "102": [
+    "B",
+    "Mean hours at fixed total rate",
+    "Open A–B A–D",
+    "15 12 27"
+  ],
+  "103": [
+    "M",
+    "Walks of length two",
+    "ABCD",
+    "3211 2311 1122 1122"
+  ],
+  "104": [
+    "B",
+    "Relative eigenvector scores",
+    "A B C D",
+    "1 1 0.7808 0.7808"
+  ],
+  "105": [
+    "W",
+    "Links before restart",
+    "AB AC BC CA"
+  ],
+  "106": [
+    "M",
+    "Repaired transition matrix",
+    "ABCD",
+    "0,.5,.5,0 0,0,1,0 1,0,0,0 .25,.25,.25,.25"
+  ],
+  "107": [
+    "B",
+    "Next page from A",
+    "A B C D",
+    "0.0375 0.4625 0.4625 0.0375"
+  ],
+  "108": [
+    "B",
+    "Stationary share of visits",
+    "A B C D",
+    "0.36932 0.20458 0.37848 0.04762"
+  ],
+  "109": [
+    "P",
+    "contract"
+  ],
+  "110": [
+    "T",
+    "Residual for error below 0.001",
+    "Damping 0.50:0.00050",
+    "Damping 0.85:0.00015",
+    "Damping 0.95:0.00005",
+    "Damping 0.99:0.00001"
+  ],
+  "111": [
+    "T",
+    "Two independent checks",
+    "Sum of scores:1",
+    "Smallest score:0.04762",
+    "Largest score:0.37848",
+    "Leading page:C"
+  ],
+  "112": [
+    "P",
+    "restart"
+  ],
+  "113": [
+    "B",
+    "Personalised restart law",
+    "A B C D",
+    "0.7 0.1 0.1 0.1"
+  ],
+  "114": [
+    "W",
+    "One additional link",
+    "AB AC BC CA CD"
+  ],
+  "115": [
+    "B",
+    "Five-year default probability",
+    "AAA A BBB BB B CCC",
+    "0.0491 0.0568 0.0964 0.1687 0.4240 0.6694"
+  ],
+  "116": [
+    "B",
+    "Expected years until default",
+    "AAA A BBB BB B CCC",
+    "44.04 31.97 25.37 20.30 12.49 7.19"
+  ],
+  "117": [
+    "M",
+    "Three weather states",
+    "SCR",
+    ".7,.2,.1 .3,.4,.3 .2,.5,.3"
+  ],
+  "118": [
+    "T",
+    "Growth rate by regime",
+    "Expansion:3 per cent",
+    "Peak:1 per cent",
+    "Recession:$-2$ per cent",
+    "Trough:0 per cent"
+  ],
+  "119": [
+    "P",
+    "loyalty"
+  ],
+  "120": [
+    "B",
+    "Transitions from maintenance",
+    "Run Load Back Maint Stop",
+    "0.5 0.1 0.05 0.3 0.05"
+  ],
+  "121": [
+    "M",
+    "Generator in years",
+    "JAD",
+    "-.6,.4,.2 0,-.2,.2 0,0,0"
+  ],
+  "122": [
+    "P",
+    "fish"
+  ],
+  "123": [
+    "P",
+    "batch"
+  ],
+  "124": [
+    "P",
+    "stream"
+  ],
+  "125": [
+    "B",
+    "Year four comparison",
+    "Batch Tie Gradual",
+    "0.2440 0.0192 0.7369"
+  ],
+  "126": [
+    "T",
+    "What the model predicts",
+    "Channel decision:Close A–B",
+    "Arrival by 12 hours:62.6 per cent",
+    "Year four mean:226.25 adults",
+    "Gradual win:73.7 per cent"
+  ]
+}

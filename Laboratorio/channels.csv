@@ -1,0 +1,7 @@
+closed_channel,clock,mean_crossings,mean_hours,arrival_by_hour_12
+none,per_channel,5,12,0.626166974
+AB,per_channel,4,12,0.626166974
+AD,per_channel,9,24,0.369639978
+none,per_fish,5,15,0.529599795
+AB,per_fish,4,12,0.626166974
+AD,per_fish,9,27,0.324469192

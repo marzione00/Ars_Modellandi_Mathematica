@@ -48,6 +48,11 @@ def check_study_links(course, ids, counts):
     for asset in ('testata.svg', 'anteprima.png'):
         assert (ROOT / 'sito' / asset).stat().st_size > 0, asset
     script = (ROOT / 'sito/esperimenti.js').read_text(encoding='utf-8')
+    script += (ROOT / 'sito/markov.js').read_text(encoding='utf-8')
+    for path in ('Laboratorio/markov.R', 'Laboratorio/channels.csv',
+                 'sito/figure/experiment8.svg', 'sito/figure/experiment9.svg',
+                 'sito/figure/net81.svg', 'sito/figure/net82.svg', 'sito/figure/net114.svg'):
+        assert (ROOT / path).is_file(), path
     for key in re.findall(r"\bid:\s*'(M\d+\.\d+)'", script):
         assert key in ids, key
         number = key[1:].split('.')[0]
@@ -103,6 +108,9 @@ def main():
             assert (ROOT/path).is_file()
     with zipfile.ZipFile(ROOT/'Sorgenti.zip') as archive:
         assert archive.testzip() is None
+        for path in ('Laboratorio/markov.R', 'Laboratorio/markov.py', 'Laboratorio/R/LICENSE',
+                     'Laboratorio/R/CodeGraphFIN.R', 'strumenti/reti.json', 'strumenti/reti.py'):
+            assert path in archive.namelist(), path
         for name in archive.namelist():
             assert archive.read(name) == (ROOT/name).read_bytes(), name
         assert all(m['source'] in archive.namelist() for m in course['modules'])

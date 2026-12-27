@@ -1050,5 +1050,253 @@ window.VERIFICHE = {
   "M6.48": [
     "If the census is fixed at year four and the full batch may be delayed, when should the hatchery release the fish?",
     "The age that maximises h is ln(3)/0.4, about 2.747 years. Release the batch at 4 − 2.747 = 1.253 years, assuming no cost or mortality before release."
+  ],
+  "M7.01": [
+    "Can closing one channel disconnect the four lakes?",
+    "No. Every channel lies on a cycle. The remaining edges of that cycle still connect its endpoints."
+  ],
+  "M7.02": [
+    "What changes if a gate permits movement only from C to A?",
+    "The single undirected channel becomes an arc from C to A. The adjacency entry in row A, column C becomes zero."
+  ],
+  "M7.03": [
+    "How many entries equal one in the original adjacency matrix?",
+    "Ten. Each of the five undirected edges contributes two symmetric entries."
+  ],
+  "M7.04": [
+    "After closing A–D, what is the new mean degree?",
+    "Four edges contribute eight endpoints. Dividing by four vertices gives a mean degree of two."
+  ],
+  "M7.05": [
+    "How many shortest paths lead from C to D before maintenance?",
+    "There are two, through A and through B. Each has length two."
+  ],
+  "M7.06": [
+    "Why does the first discovery give a shortest route in breadth-first search?",
+    "The queue exhausts every layer of smaller distance before it expands the next. A shorter predecessor would already have discovered the vertex."
+  ],
+  "M7.07": [
+    "How many edges does a spanning tree of the lake graph contain?",
+    "Three. Starting from one vertex, each of the three additions reaches one previously unseen vertex."
+  ],
+  "M7.08": [
+    "If five fish move from A to B, which components of the population vector change?",
+    "A loses five and B gains five. The total is unchanged because the signed incidence column sums to zero."
+  ],
+  "M7.09": [
+    "With 30 vertices and edge probability 0.05, how many edges do we expect?",
+    "There are 435 possible unordered pairs. Multiplying by 0.05 gives 21.75 expected edges."
+  ],
+  "M7.10": [
+    "What does random pairing of half-edges preserve?",
+    "Every vertex receives its prescribed degree, counting a loop twice. The construction may create loops or parallel edges."
+  ],
+  "M7.11": [
+    "What happens to the sum of pairwise distances if A–B closes?",
+    "It rises from seven to eight. Only A and B acquire a longer shortest route."
+  ],
+  "M7.12": [
+    "Can the same receiver data answer two different probability questions?",
+    "Yes. Count arrivals to estimate the share of visits. Weight each visit by its duration to estimate the share of time."
+  ],
+  "M7.13": [
+    "Given an arrival at A, how likely is it that the fish came from C?",
+    "Among the three equally likely arrivals BA, CA and DA, one starts at C. The conditional probability is one third."
+  ],
+  "M7.14": [
+    "If two independent fish each reach D with probability one half, what is the probability that at least one arrives?",
+    "The probability of two failures is one quarter. Its complement is three quarters."
+  ],
+  "M7.15": [
+    "What is the chance of three or more crossings when the first two end at D with probability one third and D is unreachable in one?",
+    "The complement has probability two thirds. Reaching D in two moves is the only way to finish earlier."
+  ],
+  "M7.16": [
+    "What is the standard deviation of a fair zero-or-one observation?",
+    "Its variance is one quarter. The standard deviation is the square root, one half."
+  ],
+  "M7.17": [
+    "If 600 independent fish each have probability 0.25 of being in A, what is the variance of the count?",
+    "Add the 600 indicator variances. The result is 600 times 0.25 times 0.75, or 112.5."
+  ],
+  "M7.18": [
+    "If each independent trial succeeds with probability 0.2, how many trials are expected until the first success?",
+    "The expected count including the successful trial is 1/0.2, or five."
+  ],
+  "M7.19": [
+    "At rate one half per hour, what is the probability of waiting over two hours?",
+    "The survival function at two hours is exp(−1), approximately 0.368."
+  ],
+  "M7.20": [
+    "Two channels have rates 0.1 and 0.3 per hour. How often does the first win the race?",
+    "Its rate is a quarter of the total rate. The chance is 0.25 and the mean waiting time for either exit is 2.5 hours."
+  ],
+  "M7.21": [
+    "A fish is in B at hour twelve. Can it have visited D before then?",
+    "Yes. Unless D is made absorbing, the fish can leave it again. A census records its current position only."
+  ],
+  "M7.22": [
+    "Can crossing logs alone recover the mean time spent at each lake?",
+    "No. Multiplying every exit rate at one lake by the same factor preserves the destination choices but changes residence times."
+  ],
+  "M7.23": [
+    "Does the Markov property require successive locations to be independent?",
+    "No. A location can depend strongly on the current lake. Once that lake is given, earlier locations add no information about the next move."
+  ],
+  "M7.24": [
+    "If today is sunny, what is the probability of rain tomorrow in the two-state model?",
+    "Read the sunny row and rainy column. The probability is 0.3."
+  ],
+  "M7.25": [
+    "Starting in rain, what is the two-day probability of sun?",
+    "The paths rain to sun to sun and rain to rain to sun contribute 0.28 and 0.24. Their sum is 0.52."
+  ],
+  "M7.26": [
+    "If a state is absorbing, how many different states can communicate with it?",
+    "None besides itself. An absorbing state cannot reach a different state."
+  ],
+  "M7.27": [
+    "For the weather chain, how much probability flows from sun to rain in equilibrium?",
+    "The flux is (4/7) times 0.3, which equals (3/7) times 0.4. Both are 6/35."
+  ],
+  "M7.28": [
+    "At equilibrium how often does a crossing follow the directed edge C to A?",
+    "The stationary mass of C is 0.2 and the conditional chance of choosing A is 0.5. The product is 0.1."
+  ],
+  "M7.29": [
+    "After A–B closes, where can a fish starting at C be after 101 crossings?",
+    "Only A or B. Each crossing changes the group, and 101 is odd."
+  ],
+  "M7.30": [
+    "How does making D absorbing turn first arrival into a matrix entry?",
+    "Once the modified chain reaches D it remains there. Its probability of being at D after n moves equals the original probability of arrival by move n."
+  ],
+  "M7.31": [
+    "Why does the identity matrix appear in the sum of transient visits?",
+    "The initial observation counts as a visit at step zero. Its transition matrix is the identity."
+  ],
+  "M7.32": [
+    "Starting at four with a fair coin and a target of ten, how likely is ruin?",
+    "The success probability is 4/10. The probability of hitting zero first is 6/10."
+  ],
+  "M7.33": [
+    "For a fair game with target ten, which starting capital gives the longest expected duration?",
+    "The mean is i times (10 minus i). The maximum is 25 tosses at i equal to five."
+  ],
+  "M7.34": [
+    "What can we estimate for a state seen only at the end of one record?",
+    "We have no observed departure from it. Its transition row is unidentified unless we add information or make an explicit assumption."
+  ],
+  "M7.35": [
+    "What signal would suggest that the previous two days matter for tomorrow’s weather?",
+    "Among records with the same current weather, compare next-day frequencies for different preceding days. Check the difference on held-out data."
+  ],
+  "M7.36": [
+    "Why is the diagonal of a generator negative for a lake with an exit?",
+    "The diagonal is the negative sum of all rates leaving that state. It balances the outgoing terms so the row sum is zero."
+  ],
+  "M7.37": [
+    "If 600 fish start at C, what is the initial rate of change of the expected count at A?",
+    "Each fish has rate 1/6 per hour into A. The initial gain is 100 fish per hour, with no initial loss from A."
+  ],
+  "M7.38": [
+    "Why can a simulated clock tick leave a fish in the same lake?",
+    "The common clock dominates the local exit rate. Extra ticks are represented by self-transitions with the remaining probability."
+  ],
+  "M7.39": [
+    "What is the mean time from A to D when all five channels are open?",
+    "It is nine hours. From C we spend three hours on average before reaching A or B, so the mean from C is twelve hours."
+  ],
+  "M7.40": [
+    "Do fewer crossings guarantee a quicker arrival if every channel keeps its rate?",
+    "No. Closing A–B reduces the mean crossing count from five to four. The longer visits at A and B exactly offset the reduction."
+  ],
+  "M7.41": [
+    "What is the chance of missing the twelve-hour deadline when A–D closes?",
+    "Subtract the arrival probability from one. The result is about 63 per cent."
+  ],
+  "M7.42": [
+    "What does the first derivative at zero of the transform of a nonnegative arrival time give?",
+    "It gives the negative mean, provided the mean is finite. Differentiating exp(−sT) introduces the factor −T."
+  ],
+  "M7.43": [
+    "With five individuals and per capita rates 0.6 and 0.4 per year, how long is the next wait on average?",
+    "The total event rate is five per year. The mean wait is 0.2 years, and the next event is a birth with probability 0.6."
+  ],
+  "M7.44": [
+    "With birth rate 0.6 and death rate 0.4, what is the eventual extinction probability from three founders?",
+    "One lineage dies out with probability two thirds. Three independent lineages all disappear with probability 8/27."
+  ],
+  "M7.45": [
+    "For one founder at equal birth and death rate 0.5 per year, what is the probability of extinction within two years?",
+    "At criticality the formula is bt divided by one plus bt. Substituting b equal to 0.5 and t equal to two gives one half."
+  ],
+  "M7.46": [
+    "With arrival rate 0.8 per minute and service rate one per minute, what is the ratio of successive stationary probabilities below capacity?",
+    "Local balance gives the ratio 0.8, including the last step from four to five."
+  ],
+  "M7.47": [
+    "If an empty habitat is colonised at twice the rate at which an occupied one is lost, what is its equilibrium occupancy?",
+    "Balance arrivals into the occupied state and losses. The equilibrium probability is two thirds."
+  ],
+  "M7.48": [
+    "How many independent zero modes would remain if lake D were isolated from the other three?",
+    "Two. A vector in the kernel can have one constant value on the connected triple and another on D."
+  ],
+  "M7.49": [
+    "Why do two initially different rows of the heat kernel become identical on this connected graph?",
+    "All nonconstant modes have positive eigenvalues, so their weights decay. Only the common constant component survives."
+  ],
+  "M7.50": [
+    "Is a large probability of returning to a starting lake sufficient to show that many fish reach other lakes?",
+    "No. A slow exit can make the return probability large while few fish travel far."
+  ],
+  "M7.51": [
+    "How many walks of length two start and end at A?",
+    "Three. Choose any one of the three neighbours and return directly."
+  ],
+  "M7.52": [
+    "What goes wrong if the transition row of a page with no links is left at zero?",
+    "When probability reaches that row, the next update loses that mass. The transition matrix must specify a destination even there."
+  ],
+  "M7.53": [
+    "What ranking results when the probability of following links is zero?",
+    "Every update gives the restart law itself. With a uniform law the four scores are all one quarter."
+  ],
+  "M7.54": [
+    "If the current residual is 0.00015 and the damping factor is 0.85, what upper bound follows for the current error in the sum norm?",
+    "Divide by one minus the damping factor. The bound is 0.001."
+  ],
+  "M7.55": [
+    "For damping 0.8, how many link choices occur on average before a restart?",
+    "A geometric number of failures before the first restart has mean 0.8 divided by 0.2, or four link choices."
+  ],
+  "M7.56": [
+    "Can two readers rank the same pages differently without changing any hyperlinks?",
+    "Yes. Different restart laws assign different weights to the walks starting at each page."
+  ],
+  "M7.57": [
+    "Why is the stationary distribution uninformative about differences between initial ratings in this example?",
+    "Every live rating can reach the only absorbing state. The limiting distribution therefore puts all mass on default whatever the initial rating."
+  ],
+  "M7.58": [
+    "A period gains 3 per cent and the next loses 2 per cent. What happens to an index starting at 100?",
+    "Multiplication gives 100 times 1.03 times 0.98, or 100.94. Adding the rates would give 101."
+  ],
+  "M7.59": [
+    "Why can a single long path be poor evidence for transitions among temporary states?",
+    "After absorption every subsequent observation repeats the absorbing state. Independent restarts supply fresh observations before absorption."
+  ],
+  "M7.60": [
+    "What is the chance that a juvenile dies before maturing under the rates from Module 06?",
+    "Juvenile death has rate 0.2 and maturation has rate 0.4. The chance of death first is 0.2 divided by 0.6, or one third."
+  ],
+  "M7.61": [
+    "How can a count have a mean of 215.17 if no survey reports a fractional fish?",
+    "The mean averages across all possible integer counts weighted by their probabilities. A single census always gives an integer."
+  ],
+  "M7.62": [
+    "If the batch and gradual releases share a common environmental shock, can we multiply their marginal count probabilities?",
+    "No. A shared shock can make the counts dependent. We would need their joint law or a model conditional on the shock."
   ]
 };
