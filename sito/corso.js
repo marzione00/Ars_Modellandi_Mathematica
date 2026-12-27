@@ -13,7 +13,7 @@ const key = 'amm.bookmark';
 let bookmark = '';
 try { bookmark = localStorage.getItem(key) || ''; } catch {}
 const link = (url,text,css='') => `<a class="${css}" href="${url}">${text}</a>`;
-const hero = (k,title,summary) => `<div class="introhead"><div class="kicker">${k}</div><h1>${title}</h1><p class="lead">${summary}</p></div>`;
+const hero = (k,title,summary) => trail('<b>'+title+'</b>')+`<div class="intro"><div class="kicker">${k}</div><h1>${title}</h1><p class="lead">${summary}</p></div>`;
 function markLink(){
   const l = lessons.find(t => t.id === bookmark);
   return l ? `<p class="resume">${link(lessonURL(l),'Resume '+l.id+' · '+l.name)}</p>` : '';
@@ -38,44 +38,62 @@ function chooseFigures(examples){
     label.textContent=x.page+'   '+x.label;
   };
 }
+const arrow='<i aria-hidden="true">→</i>';
+const trail=(...parts)=>`<div class="crumb">${[link('#corso','Course'),...parts].join(' / ')}</div>`;
+const item=(url,num,name,range='')=>link(url,`<span class="num">${num}</span><strong>${name}</strong>${range?`<small>${range}</small>`:''}${arrow}`,'topic');
+const lessonCount=m=>m.parts.reduce((n,p)=>n+p.lessons.length,0);
+function foot(prev,next){
+  return `<div class="footnav">${link(prev[0],'<small>← Previous</small>'+prev[1])}${link(next[0],'<small>Next →</small>'+next[1])}</div>`;
+}
 function directory(){
-  return modules.map(m=>`<article class="chapter">
-    <div><div class="kicker">Module ${pad(m.id)}</div><h3>${link('#modulo/'+m.id,m.name)}</h3>
-    <div class="intro">${m.titles.length} slides · ${m.parts.length} parts · ${m.parts.flatMap(p=>p.lessons).length} topics</div></div>
-    <div><p>${m.intro}</p><div class="links">${link('#modulo/'+m.id,'Study guide')}${link(m.pdf,'Slides')}${link(m.notes,'Teaching notes')}${link(m.lab,'Python')}</div></div></article>`).join('');
+  return modules.map(m=>link('#modulo/'+m.id,
+    `<span class="num">${pad(m.id)}</span><strong>${m.name}</strong>
+    <span class="stamp live">${m.titles.length} slides</span>
+    <span class="count">${lessonCount(m)} topics</span>${arrow}`,'row')).join('');
 }
 function home(onlyModules){
   if(onlyModules){
-    main.innerHTML=hero('Programme','Modules','Select a module to browse the topics. Each topic includes a question and a worked answer.')+markLink()+directory();
+    main.innerHTML=hero('Course programme','Modules','Each topic opens a question with a worked solution, the lecture pages and the corresponding teaching notes.')+markLink()+directory();
     return;
   }
-  const images=[plots(modules[0])[0],plots(modules[1])[1],plots(modules[2])[0],plots(modules[3])[0],plots(modules[4])[1]];
   main.innerHTML=`<section class="hero"><div>
-    <div class="kicker">UNICATT &nbsp; / &nbsp; Course</div>
-    <h1>Advanced Calculus and <span>Stochastic Processes</span></h1>
-    <p class="lead">How does a complex number describe an oscillation? How much can two temperature readings tell us about the next one? Why can a population grow in spring and end the year smaller?</p>
-    <div class="actions module-links">${link('#modulo/1','Start Module 01','btn')}${modules.slice(1).map(m=>link('#modulo/'+m.id,'Module '+pad(m.id),'btn ghost')).join('')}</div>${markLink()}</div>
-    ${gallery(images)}</section><div class="heading"><h2>Modules</h2>${link('#esercizi','Numerical lab')}</div>${directory()}`;
-  chooseFigures(images);
+    <div class="kicker">Università Cattolica del Sacro Cuore</div>
+    <h1>Advanced Calculus<br>and <span>Stochastic<br>Processes</span></h1>
+    <p class="lead">How long will a probe take to cool? Can two lakes sustain the same catch? Use complex numbers and differential equations to make predictions and test them against data.</p>
+    <div class="actions">${link('#modulo/1','Start Module 01 →','btn')}${link(modules[0].pdf,'Open slides','btn ghost')}</div>${markLink()}</div>
+    ${experimentPanel(experiments.find(e=>e.id==='M3.20'),true)}</section>
+    <div class="section"><h2>Course programme</h2><span class="count">${lessons.length} topics</span></div>${directory()}`;
 }
 function moduleView(m){
-  const images=plots(m);
-  const title=m.name.split(' '), last=title.pop();
-  main.innerHTML=`<section class="hero"><div>
-    <div class="kicker">Module ${pad(m.id)} &nbsp; / &nbsp; UNICATT</div>
-    <h1>${title.join(' ')} <span>${last}</span></h1><p class="lead">${m.intro}</p>
-    <div class="actions">${link(m.pdf,'Open slides','btn')}${link(m.notes,'Teaching notes','btn ghost')}</div>
-    <div class="links">${link(m.lab,'Python lab')}${link(m.source,'Beamer source')}${link('#libri','Readings')}</div></div>
-    ${gallery(images)}</section>
-    <div class="heading"><h2>Study guide</h2>${link(pageURL(m.pdf,4),'PDF contents')}</div>${markLink()}${m.parts.map((p,j)=>`
-    <section class="chapter"><div><div class="kicker">Part ${['I','II','III'][j]}</div><h3>${p.name}</h3>
-    ${link(pageURL(m.pdf,p.index),'PDF index')}</div><div class="list">
-    ${p.lessons.map(l=>link(lessonURL(l),`<span>${pad(l.start)}</span>${l.name}`,'item')).join('')}</div></section>`).join('')}`;
+  const images=plots(m), num=pad(m.id), idx=modules.indexOf(m);
+  const sectionURL=i=>'#modulo/'+m.id+'/'+i;
+  const entry=m=>['#modulo/'+m.id,m.name];
+  const model=experiments.find(d=>d.id.startsWith('M'+m.id+'.'));
+  const partName=i=>'Part '+['I','II','III'][i];
+  main.innerHTML=`${trail(link('#moduli','Modules'),'<b>'+num+'</b>')}
+    <div class="intro">
+    <div class="kicker">Module ${num} · ${m.titles.length} slides</div>
+    <h1>${m.name}</h1><p class="lead">${m.intro}</p>
+    <div class="actions">${link(m.pdf,'Open slides','btn')}${link(m.notes,'Teaching notes','btn ghost')}
+    <a class="btn ghost" download href="${m.source}">TeX source</a>
+    ${link(lessonURL(m.parts[0].lessons[0]),'First topic →')}${model?link(lessonURL(model),model.title+' →'):''}</div>
+    <details class="diagrams"><summary>Lecture diagrams and resources</summary>
+      <div class="resources">${gallery(images)}<div>
+      ${item(pageURL(m.pdf,4),'04','PDF contents')}
+      ${m.parts.map((p,j)=>item(pageURL(m.pdf,p.index),p.index,partName(j)+' index')).join('')}
+      <div class="links"><a download href="${m.lab}">Python lab</a>${link('#libri','Readings')}</div></div></div>
+    </details></div>
+    <div class="section"><h2>Contents</h2><span class="count">${lessonCount(m)} topics</span></div>
+    <div class="tabs">${m.parts.map((p,j)=>`<a href="${sectionURL(j)}" title="${p.name}">${partName(j)}</a>`).join('')}</div>
+    ${m.parts.map((p,j)=>`<section id="part-${j}" class="chapter" tabindex="-1">
+      <h3><small>${partName(j)}</small>${p.name}</h3>
+      <div>${p.lessons.map(l=>item(lessonURL(l),l.id,l.name,(l.end===l.start?'p. ':'pp. ')+pages(l))).join('')}</div></section>`).join('')}
+    ${foot(idx?entry(modules[idx-1]):['#moduli','Modules'],modules[idx+1]?entry(modules[idx+1]):['#esercizi','Numerical lab'])}`;
   chooseFigures(images);
 }
 function readingRow(r){
   return `<article class="reading"><span class="num">${r.year}</span><div><h3>${link(r.url,r.title)}</h3>
-    <p>${r.description}</p><span class="intro">${r.edition}</span></div>
+    <p>${r.description}</p><span class="hint">${r.edition}</span></div>
     ${link(pageURL(modules.find(m=>m.id===(r.module||2)).pdf,r.page),'M'+(r.module||2)+' · '+pad(r.page),'num')}</article>`;
 }
 function lessonView(l){
@@ -89,21 +107,26 @@ function lessonView(l){
       ([2,99].includes(r.page) && l.start===102)))));
   const sources=m.id===1 ? (l.start>=61 && l.start<=67?'Lyubich, Six Lectures on Real and Complex Dynamics, Lecture 1.':'See the teaching notes for the original lecture pages.') :
     (m.id===2&&l.start>=65&&l.start<=70?'Sornette, Critical Phenomena in Natural Sciences, Chapter 10, pp. 256–259.':'Edwards, Penney and Calvis, Differential Equations and Boundary Value Problems, 5th edition. See the notes for the relevant sections.');
+  const entry=l=>[lessonURL(l),l.name];
+  const section=m.parts.findIndex(p=>p.name===l.part);
   main.innerHTML=`<article class="lesson">
-    <div class="crumb">${link('#modulo/'+m.id,'Module '+pad(m.id))} &nbsp; / &nbsp; ${l.part}</div>
+    ${trail(link('#modulo/'+m.id,'Module '+pad(m.id)),link('#modulo/'+m.id+'/'+section,l.part),'<b>'+l.id+'</b>')}
+    <div class="intro"><div class="kicker">${m.name} · ${pages(l)}</div>
     <h1>${l.name}</h1>
-    <div class="links">${link(pageURL(m.pdf,l.start),'Slides '+pages(l),'btn')}${link(pageURL(m.notes,l.start),'Teaching notes','btn ghost')}
-    <button id="bookmark" type="button"></button></div>
-    <div class="chapter"><div><div class="kicker">${l.id}</div><h3>Lecture pages</h3></div><div>
-    ${m.titles.slice(l.start-1,l.end).map((t,j)=>link(pageURL(m.pdf,l.start+j),`<span>${pad(l.start+j)}</span>${t}`,'item')).join('')}
-    </div></div>
-    <section class="chapter"><div><h3>Check your understanding</h3></div><div class="check">
-    <p>${question}</p><details><summary>Solution</summary><p>${answer}</p></details></div></section>
-    <section class="chapter"><div><h3>Reading and practice</h3></div><div><p>${sources}</p>
-    <div class="links">${link('#libri','Bibliography')}${link(m.lab,'Python examples')}</div></div></section>
-    ${refs.map(readingRow).join('')}
-    <div class="step">${i?link(lessonURL(lessons[i-1]),'← '+lessons[i-1].name):link('#moduli','← Modules')}
-    ${lessons[i+1]?link(lessonURL(lessons[i+1]),lessons[i+1].name+' →'):link('#esercizi','Numerical lab →')}</div></article>`;
+    <div class="actions">${link(pageURL(m.pdf,l.start),'Open slide '+l.start,'btn')}${link(pageURL(m.notes,l.start),'Teaching notes','btn ghost')}
+    <button class="btn ghost" id="bookmark" type="button"></button></div></div>
+    <div class="split"><div>
+      <section><h2>Check your understanding</h2><p>${question}</p>
+      <details><summary>Worked solution</summary><p>${answer}</p></details></section>
+      ${experimentPanel(experiments.find(d=>d.id===l.id))}
+      <section><h2>Lecture slides</h2>
+      ${m.titles.slice(l.start-1,l.end).map((t,j)=>item(pageURL(m.pdf,l.start+j),pad(l.start+j),t)).join('')}</section>
+    </div><aside><section>
+      <h2>Readings</h2><p class="cite">${sources}</p>
+      ${refs.map(r=>`<p class="cite">${link(r.url,r.title)}<span>${r.edition} · ${r.year}</span></p>`).join('')}
+      <div class="links">${link('#libri','Bibliography →')}<a download href="${m.lab}">Python lab</a></div>
+    </section></aside></div>
+    ${foot(i?entry(lessons[i-1]):['#moduli','Modules'],lessons[i+1]?entry(lessons[i+1]):['#esercizi','Numerical lab'])}</article>`;
   const btn=main.querySelector('#bookmark');
   function label(){
     btn.textContent=bookmark===l.id?'Remove bookmark':'Bookmark lesson';
@@ -134,32 +157,33 @@ function bibliography(){
   <section class="chapter"><div><h3>Linear systems and populations</h3></div><div>
   <p>Edwards, Penney and Calvis, 5th ed. Sections 4.1, 5.1–5.3, 5.5–5.7 and 6.1–6.3. Compare Examples 2 and 4 of Section 5.2 for the two circuits.</p>
   <div class="links">${link(pageURL(modules[4].pdf,103),'Textbook guide')}${link('#lezione/M5.48','The two lakes')}</div></div></section>
-  <div class="heading"><h2>Module 02 readings</h2>${link(pageURL(modules[1].pdf,76),'PDF reading guide')}</div>${readings.filter(r=>!r.module||r.module===2).map(readingRow).join('')}
-  <div class="heading"><h2>Module 03 readings</h2>${link(pageURL(modules[2].pdf,106),'PDF reading guide')}</div>
+  <div class="section"><h2>Module 02 readings</h2>${link(pageURL(modules[1].pdf,76),'PDF reading guide')}</div>${readings.filter(r=>!r.module||r.module===2).map(readingRow).join('')}
+  <div class="section"><h2>Module 03 readings</h2>${link(pageURL(modules[2].pdf,106),'PDF reading guide')}</div>
   ${readings.filter(r=>r.module===3).map(readingRow).join('')}
-  <div class="heading"><h2>Module 04 readings</h2>${link(pageURL(modules[3].pdf,76),'PDF reading guide')}</div>
+  <div class="section"><h2>Module 04 readings</h2>${link(pageURL(modules[3].pdf,76),'PDF reading guide')}</div>
   ${readings.filter(r=>r.module===4).map(readingRow).join('')}
-  <div class="heading"><h2>Module 05 readings</h2>${link(pageURL(modules[4].pdf,102),'PDF reading guide')}</div>
+  <div class="section"><h2>Module 05 readings</h2>${link(pageURL(modules[4].pdf,102),'PDF reading guide')}</div>
   ${readings.filter(r=>r.module===5).map(readingRow).join('')}`;
 }
 function labs(){
   main.innerHTML=hero('Python 3','Numerical lab','Run the scripts with the Python standard library. Each example includes a calculation and a check.')+
   modules.map((m,i)=>`<section class="chapter"><div><div class="kicker">Module ${pad(m.id)}</div><h3>${m.name}</h3>
-  ${link('#modulo/'+m.id,'Study guide')}</div><div><p>${m.id===5?'Check the eigenvectors, compare open and closed tanks and follow the two lakes until the first stock reaches zero. The lab includes numerical convergence checks.':m.id===4?'Check fifteen solutions by substitution, then compare two fishing rules using a fourth-order Runge–Kutta method. All parameters are in the script.':m.id===3?'Check twelve population studies, nine differential equations, loan payments, inventory cycles and resonance. Save all three CSV files beside the script.':i?'Seven examples cover cooling, the Euler method, an implicit cubic, adjustment, Essex population growth, withdrawal and amplitude. Save the Essex CSV next to the script.':'Six examples cover sensor coordinates, fourth roots, the image of a grid, sampled rotations, escape and Newton iteration.'}</p>
+  <div class="links">${link('#modulo/'+m.id,'Study guide')}${link('#lezione/'+experiments[i].id,'Interactive example')}</div></div><div><p>${m.id===5?'Check the eigenvectors, compare open and closed tanks and follow the two lakes until the first stock reaches zero. The lab includes numerical convergence checks.':m.id===4?'Check fifteen solutions by substitution, then compare two fishing rules using a fourth-order Runge–Kutta method. All parameters are in the script.':m.id===3?'Check twelve population studies, nine differential equations, loan payments, inventory cycles and resonance. Save all three CSV files beside the script.':i?'Seven examples cover cooling, the Euler method, an implicit cubic, adjustment, Essex population growth, withdrawal and amplitude. Save the Essex CSV next to the script.':'Six examples cover sensor coordinates, fourth roots, the image of a grid, sampled rotations, escape and Newton iteration.'}</p>
   <div class="links"><a href="${m.lab}" download>Download Python</a>${(m.id===2||m.id===3)?'<a href="Laboratorio/essex.csv" download>Essex CSV</a>':''}${m.id===3?'<a href="Laboratorio/italy_2024.csv" download>Italy CSV</a><a href="Laboratorio/essex_fits.csv" download>Fitted counts CSV</a>':''}</div>
   <pre>python3 ${m.lab}</pre></div></section>`).join('')+
   `<section class="chapter"><h3>Essex, 1811–1831</h3><div>Fit the logistic curve using 1811, 1821 and 1831. Compare the reconstructed count for 1816 with both columns of the original table.<div class="links">${link('#lezione/M2.32','Study the fit')}${link('#lezione/M3.47','Compare the fits')}${link(readings.find(r=>r.page===49).url,'Verhulst’s table, pp. 6–7')}</div></div></section>`;
 }
 function sources(){
   main.innerHTML=hero('XeLaTeX · Beamer · TikZ','Source files','The English Beamer documents include lecture slides and teaching notes. The shared directory contains the fonts, drawings and course mark.')+
-  `<div class="links"><a class="btn" href="Sorgenti.zip" download>Download sources</a>${link('https://github.com/marzione00/Ars_Modellandi_Mathematica/tree/main/Sorgenti','Browse on GitHub')}</div>`+
+  `<div class="links"><a class="btn" href="Sorgenti.zip" download>Download sources</a>${link('https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/Sorgenti','Browse on GitHub')}</div>`+
   modules.map(m=>`<section class="chapter"><div><div class="kicker">Module ${pad(m.id)}</div><h3>${m.name}</h3></div><div><a download href="${m.source}">${m.source.split('/').pop()}</a><pre>bash build.sh ${pad(m.id)}</pre></div></section>`).join('')+
   `<section class="chapter"><h3>Compilation</h3><div>Extract the source archive. In its root directory, run <code>bash build.sh</code> to produce all five sets of slides and notes. To compile an individual lecture from the Sorgenti directory, use <code>latexmk Modulo_01_en.tex</code>, <code>latexmk Modulo_02_en.tex</code>, <code>latexmk Modulo_03_en.tex</code>, <code>latexmk Modulo_04_en.tex</code> or <code>latexmk Modulo_05_en.tex</code>.<div class="links"><a download href="Sorgenti/comune/grafici.tex">TikZ for Modules 01 and 02</a><a download href="Sorgenti/comune/lineari.tex">TikZ for Module 03</a><a download href="Sorgenti/comune/sostituzioni.tex">TikZ for Module 04</a><a download href="Sorgenti/comune/sistemi.tex">TikZ for Module 05</a><a download href="Sorgenti/comune/marchio.tex">Course mark</a></div></div></section>`;
 }
 function render(){
   const route=location.hash.slice(1)||'corso';
   if(route==='contenuto'){main.focus();return;}
-  const m=modules.find(m=>route==='modulo/'+m.id);
+  const chapter=route.match(/^modulo\/(\d+)(?:\/(\d+))?$/);
+  const m=chapter && modules.find(m=>m.id===Number(chapter[1]));
   const l=lessons.find(l=>route==='lezione/'+l.id);
   if(m) moduleView(m);
   else if(l) lessonView(l);
@@ -167,14 +191,17 @@ function render(){
   else if(route==='sorgenti') sources();
   else if(route==='libri') bibliography();
   else home(route==='moduli');
+  bindExperiment(main);
   for(const a of document.querySelectorAll('nav a')){
     if(a.hash==='#'+(m||l?'moduli':route)) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
-  document.title=main.querySelector('h1').textContent+' · Ars Modellandi Mathematica';
+  document.title=(route==='corso'?'Advanced Calculus and Stochastic Processes':main.querySelector('h1').textContent)+' · Ars Modellandi Mathematica · Lectiones';
   if(finder.open) return;
-  main.focus({preventScroll:true});
-  window.scrollTo(0,0);
+  const target=m && chapter[2]!==undefined && main.querySelector('#part-'+chapter[2]);
+  (target||main).focus({preventScroll:true});
+  if(target) target.scrollIntoView();
+  else window.scrollTo(0,0);
 }
 function normalize(s){
   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -189,7 +216,7 @@ function search(){
       const n=j+1;
       const lesson=lessons.find(l=>l.module===m&&l.start<=n&&l.end>=n);
       const match=number ? (!number[1]||Number(number[1])===m.id)&&Number(number[2])===n :
-        terms.every(term=>normalize(name+' '+(lesson?.name||'')).includes(term));
+        terms.every(term=>normalize(name+' '+(lesson?.name||'')+' '+(lesson?.id||'')).includes(term));
       if(!q||!match) return;
       hits.push(`<div class="result">${link(pageURL(m.pdf,n),`<span>${pad(m.id)} · ${pad(n)}</span>${name}`,'item')}${lesson?link(lessonURL(lesson),'Study'):''}</div>`);
     });

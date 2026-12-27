@@ -1,0 +1,62 @@
+% Interactive study figures. The browser places a movable ruler on these axes.
+\documentclass[tikz,border=0pt,multi=tikzpicture]{standalone}
+\usepackage{fontspec}
+\newfontfamily\ScaleFont{ibm-plex-mono-500.ttf}[Path=Sorgenti/comune/fonts/]
+\definecolor{gridline}{HTML}{2B3C47}
+\definecolor{numbers}{HTML}{B5C9D6}
+\definecolor{sky}{HTML}{43BCFF}
+\definecolor{gold}{HTML}{FFBF4A}
+\tikzset{
+  field/.style={x=1bp,y=1bp,line cap=round,line join=round,
+    every node/.style={inner sep=0pt,text=numbers,font=\ScaleFont\fontsize{13bp}{15bp}\selectfont}},
+  first/.style={sky,line width=2.5bp},
+  second/.style={gold,line width=2.5bp,dash pattern=on 6bp off 4bp}
+}
+% The point (x,y) in the unit square appears at (40+426x,29+164y).
+\newcommand{\axes}[2]{%
+  \path[use as bounding box] (0,0) rectangle (480,210);
+  \begin{pgfinterruptboundingbox}
+  \foreach \x/\lab in {#1}{
+    \draw[gridline] ({40+426*\x},29) -- ++(0,164);
+    \node[anchor=north] at ({40+426*\x},20) {\lab};
+  }
+  \foreach \y/\lab in {#2}{
+    \draw[gridline] (40,{29+164*\y}) -- ++(426,0);
+    \node[anchor=east] at (32,{29+164*\y}) {\lab};
+  }
+  \draw[numbers!65!gridline,line width=.9bp] (40,193) -- (40,29) -- (466,29);
+  \end{pgfinterruptboundingbox}
+}
+\newcommand{\curves}[2]{%
+  \begin{pgfinterruptboundingbox}
+  \draw[first] plot[domain=0:1,samples=161,variable=\u] ({40+426*\u},{29+164*(#1)});
+  \draw[second] plot[domain=0:1,samples=161,variable=\u] ({40+426*\u},{29+164*(#2)});
+  \end{pgfinterruptboundingbox}
+}
+\begin{document}
+% M1.08. Real and imaginary parts of a point on the unit circle.
+\begin{tikzpicture}[field]
+\axes{0/0,.25/90,.5/180,.75/270,1/360}{0/−1,.25/−.5,.5/0,.75/.5,1/1}
+\curves{.5+.5*cos(360*\u)}{.5+.5*sin(360*\u)}
+\end{tikzpicture}
+% M2.01. Constant rate of cooling vs. constant fractional rate.
+\begin{tikzpicture}[field]
+\axes{0/0,.2/1,.4/2,.6/3,.8/4,1/5}{0/0,.25/20,.5/40,.75/60,1/80}
+\curves{.25+.75*exp(-1.73286795*\u)}{1-.9375*\u}
+\end{tikzpicture}
+% M3.20. Adult and juvenile stocks over 15 years.
+\begin{tikzpicture}[field]
+\axes{0/0,.2/3,.4/6,.6/9,.8/12,1/15}{0/0,.25/150,.5/300,.75/450,1/600}
+\curves{exp(-3*\u)-exp(-9*\u)}{exp(-9*\u)}
+\end{tikzpicture}
+% M4.41. Start each policy with a stock of 250 and a catch of 80 per year.
+\begin{tikzpicture}[field]
+\axes{0/0,.25/5,.5/10,.75/15,1/20}{0/200,.25/250,.5/300,.75/350,1/400}
+\curves{1-1/(1+exp(4*\u)/3)}{1.4/(1+.12*exp(-5.6*\u))-1}
+\end{tikzpicture}
+% M5.03. A conserved total of one thousand animals.
+\begin{tikzpicture}[field]
+\axes{0/0,.25/10,.5/20,.75/30,1/40}{0/0,.25/250,.5/500,.75/750,1/1000}
+\curves{.4+.4*exp(-4*\u)}{.6-.4*exp(-4*\u)}
+\end{tikzpicture}
+\end{document}

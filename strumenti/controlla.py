@@ -15,6 +15,45 @@ def data(name, assignment):
     return json.loads(raw[len(assignment):-1])
 
 
+SITE = 'https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/'
+
+
+def check_study_links(course, ids, counts):
+    routes = {'corso', 'moduli', 'sorgenti', 'esercizi', 'libri'}
+    routes.update('lezione/' + key for key in ids)
+    for module in course['modules']:
+        number = module['id']
+        routes.add(f'modulo/{number}')
+        routes.update(f'modulo/{number}/{i}' for i in range(len(module['parts'])))
+        guide = ROOT / 'Slide' / f'Modulo_{number:02}' / 'README.md'
+        rows = [row for row in guide.read_text(encoding='utf-8').splitlines() if row.startswith('| [M')]
+        lessons = [l for part in module['parts'] for l in part['lessons']]
+        assert len(rows) == len(lessons), guide
+        for row, lesson in zip(rows, lessons):
+            key = lesson['id']
+            assert f'[{key}]({SITE}#lezione/{key})' in row, (guide, key)
+            for field in ('pdf', 'notes'):
+                assert f"({Path(module[field]).name}#page={lesson['start']})" in row, (guide, key, field)
+    for md in ROOT.rglob('*.md'):
+        for link in re.findall(r'\]\(([^)]+)\)', md.read_text(encoding='utf-8')):
+            if not link.startswith(SITE):
+                continue
+            path, _, fragment = link[len(SITE):].partition('#')
+            if path:
+                assert (ROOT / path).is_file(), (md, link)
+                if fragment.startswith('page='):
+                    assert 1 <= int(fragment[5:]) <= counts[path], (md, link)
+            elif fragment:
+                assert fragment in routes, (md, link)
+    for asset in ('testata.svg', 'anteprima.png'):
+        assert (ROOT / 'sito' / asset).stat().st_size > 0, asset
+    script = (ROOT / 'sito/esperimenti.js').read_text(encoding='utf-8')
+    for key in re.findall(r"\bid:\s*'(M\d+\.\d+)'", script):
+        assert key in ids, key
+        number = key[1:].split('.')[0]
+        assert (ROOT / f'sito/figure/experiment{number}.svg').is_file(), key
+
+
 def main():
     course = data('catalogo.js', 'window.CORSO = ')
     questions = data('verifiche.js', 'window.VERIFICHE = ')
@@ -42,6 +81,7 @@ def main():
         if '--pdf' in sys.argv:
             subprocess.run([sys.executable, str((ROOT/module['pdf']).with_name('verify.py'))],
                            cwd=ROOT, check=True)
+    check_study_links(course, ids, counts)
     assert ids == set(questions)
     assert all(len(q) == 2 and all(q) for q in questions.values())
     for r in course['readings']:

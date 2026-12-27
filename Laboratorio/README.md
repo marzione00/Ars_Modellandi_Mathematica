@@ -1,6 +1,14 @@
-# Numerical lab
+# Numerical laboratory
 
-[Course](../README.md) · [Complex numbers](../Slide/Modulo_01/README.md) · [Differential equations](../Slide/Modulo_02/README.md)
+[Course](../README.md) · [Modules](../Slide/README.md) · [Study online](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#esercizi) · [Data and programs](../Sorgenti.zip)
+
+| Module | Program | Interactive example |
+| --- | --- | --- |
+| [Module 01 · Complex numbers](../Slide/Modulo_01/README.md) | [complex_numbers.py](complex_numbers.py) | [The unit circle](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.08) |
+| [Module 02 · Ordinary differential equations](../Slide/Modulo_02/README.md) | [ode.py](ode.py) | [Two cooling laws](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M2.01) |
+| [Module 03 · Linear differential equations](../Slide/Modulo_03/README.md) | [linear.py](linear.py) | [Juveniles and adults](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.20) |
+| [Module 04 · Bernoulli, Riccati and homogeneous equations](../Slide/Modulo_04/README.md) | [substitutions.py](substitutions.py) | [Two fishing rules](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) |
+| [Module 05 · Linear systems and population dynamics](../Slide/Modulo_05/README.md) | [systems.py](systems.py) | [Two connected reserves](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.03) |
 
 All five scripts use only Python 3 and its standard library. Run them from the project root.
 
@@ -12,9 +20,7 @@ python3 Laboratorio/substitutions.py
 python3 Laboratorio/systems.py
 ```
 
-[Module 01](complex_numbers.py) contains six worked examples on complex numbers. [Module 02](ode.py) contains seven short experiments. [Module 03](linear.py) checks twelve population examples, nine equations, four economic models and the response to forcing. [Module 04](substitutions.py) checks fifteen solutions and compares two fishing rules. [Module 05](systems.py) studies transfers, eigenvectors and the limits of linearisation.
-
-### Complex numbers
+## Complex numbers
 
 | Slides | Investigation |
 | --- | --- |
@@ -25,7 +31,7 @@ python3 Laboratorio/systems.py
 | 54–70 | Check escape times for a selection of complex parameters. |
 | 71–73, 81–82 | Follow Newton iteration from conjugate starting points. |
 
-### Ordinary differential equations
+## Ordinary differential equations
 
 | Slides | Question | Function |
 | --- | --- | --- |
@@ -37,7 +43,7 @@ python3 Laboratorio/systems.py
 | 61–64 | When do two equilibria merge? | withdrawal |
 | 65–70 | What information is lost on squaring the amplitude? | amplitude |
 
-## Essex, 1811–1831
+### Essex, 1811–1831
 
 The [data](essex.csv) come from P.-F. Verhulst, *Notice sur la loi que la population suit dans son accroissement* (1838), [English translation by D. H. Delphenich](https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf), Essex table on pp. 6–7. The file contains annual entries in people. Thousands separators are omitted.
 
@@ -49,7 +55,7 @@ The lab estimates a modern logistic curve using only the register entries for 18
 
 For 1816, compare 270,270 in the registers, 272,100 in the historical formula column and about 272,053 from the reconstruction. Refit after replacing the middle year with another year only if you also change the estimation procedure. The ratio of reciprocal differences used here assumes equal time steps.
 
-### Linear differential equations
+## Linear differential equations
 
 [Study guide](../Slide/Modulo_03/README.md) · [Python script](linear.py)
 
@@ -61,7 +67,7 @@ Save these three files beside the script. The lab uses only the standard library
 
 The lab computes the two fits independently, verifies all reported errors and checks the annual balance. The other ten population examples use illustrative parameters. Five-point finite differences evaluate the residuals of the nine worked equations away from singular endpoints. Rebuild the table and the vector drawings with `python3 strumenti/lineari.py` from the repository root.
 
-### Bernoulli, Riccati and homogeneous equations
+## Bernoulli, Riccati and homogeneous equations
 
 [Study guide](../Slide/Modulo_04/README.md) · [Python script](substitutions.py)
 
@@ -78,7 +84,7 @@ Use Python 3.8 or later. All lake parameters are illustrative. No data files are
 
 The five-point derivative uses interior points on each branch. The script divides the absolute slope error by one plus the magnitude of the prescribed slope. It also integrates the lake models independently with a fourth-order Runge–Kutta method. Change the initial stock in both models and check whether the initial catches still agree.
 
-### Linear systems and population dynamics
+## Linear systems and population dynamics
 
 [Study guide](../Slide/Modulo_05/README.md) · [Python script](systems.py)
 

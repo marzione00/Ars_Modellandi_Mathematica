@@ -1,6 +1,14 @@
 # Beamer sources
 
-[Course](../README.md) · [Complex numbers](Modulo_01_en.tex) · [Ordinary differential equations](Modulo_02_en.tex) · [Linear differential equations](Modulo_03_en.tex) · [Bernoulli, Riccati and homogeneous equations](Modulo_04_en.tex) · [Linear systems and population dynamics](Modulo_05_en.tex) · [Module 05 figures](comune/sistemi.tex) · [Module 04 figures](comune/sostituzioni.tex) · [Module 03 figures](comune/lineari.tex) · [Shared figures](comune/grafici.tex)
+[Course](../README.md) · [All modules](../Slide/README.md) · [Source archive](../Sorgenti.zip) · [Course mark](comune/marchio.tex) · [Fonts](comune/fonts/)
+
+| Module | Beamer document | TikZ figures | PDF checks |
+| --- | --- | --- | --- |
+| [Module 01 · Complex numbers](../Slide/Modulo_01/README.md) | [Modulo_01_en.tex](Modulo_01_en.tex) | [grafici.tex](comune/grafici.tex) | [Verify](../Slide/Modulo_01/verify.py) |
+| [Module 02 · Ordinary differential equations](../Slide/Modulo_02/README.md) | [Modulo_02_en.tex](Modulo_02_en.tex) | [grafici.tex](comune/grafici.tex) | [Verify](../Slide/Modulo_02/verify.py) |
+| [Module 03 · Linear differential equations](../Slide/Modulo_03/README.md) | [Modulo_03_en.tex](Modulo_03_en.tex) | [lineari.tex](comune/lineari.tex) | [Verify](../Slide/Modulo_03/verify.py) |
+| [Module 04 · Bernoulli, Riccati and homogeneous equations](../Slide/Modulo_04/README.md) | [Modulo_04_en.tex](Modulo_04_en.tex) | [sostituzioni.tex](comune/sostituzioni.tex) | [Verify](../Slide/Modulo_04/verify.py) |
+| [Module 05 · Linear systems and population dynamics](../Slide/Modulo_05/README.md) | [Modulo_05_en.tex](Modulo_05_en.tex) | [sistemi.tex](comune/sistemi.tex) | [Verify](../Slide/Modulo_05/verify.py) |
 
 The five English documents contain the slide text, mathematical derivations and the matching teaching notes. Compile in the current directory with XeLaTeX. For example, run `latexmk Modulo_02_en.tex`. In Overleaf, upload the contents of this directory, choose the module as the main document and set the compiler to XeLaTeX. Keep the `comune` directory intact.
 

@@ -1,0 +1,18 @@
+% Four complete pages from the lectures. All drawings in the slides use TikZ.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{graphicx}
+\definecolor{night}{HTML}{090B0D}
+\definecolor{edge}{HTML}{25323B}
+\newcommand{\samplepage}[4]{%
+  \node[anchor=north west] at (#3,#4)
+    {\includegraphics[width=960bp,height=540bp,page=#2]{Slide/Modulo_#1/Modulo_#1_en.pdf}};
+  \draw[edge,line width=2bp] (#3,#4) rectangle ++(960,540);}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt}]
+\fill[night] (0,0) rectangle (1980,1140);
+\samplepage{01}{67}{20}{20}
+\samplepage{02}{19}{1000}{20}
+\samplepage{03}{43}{20}{580}
+\samplepage{05}{87}{1000}{580}
+\end{tikzpicture}
+\end{document}

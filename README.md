@@ -1,61 +1,93 @@
-# Ars Modellandi Mathematica
+<p align="center"><img src="sito/testata.svg" width="100%" alt="Ars Modellandi Mathematica · Lectiones"></p>
 
-**Advanced Calculus and Stochastic Processes · UNICATT**
+# Advanced Calculus and Stochastic Processes
 
-Based on lectures by Marzio De Corato. All teaching material is in English.
+**Marzio De Corato**, Università Cattolica del Sacro Cuore (UNICATT)
 
-[Module 01](Slide/Modulo_01/README.md) · [Module 02](Slide/Modulo_02/README.md) · [Module 03](Slide/Modulo_03/README.md) · [Module 04](Slide/Modulo_04/README.md) · [Module 05](Slide/Modulo_05/README.md) · [Numerical lab](Laboratorio/README.md) · [LaTeX sources](Sorgenti/README.md)
+**[Open the study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/)** · [Programme](#programme) · [Laboratory](#laboratory) · [TeX sources](#tex-sources) · [References](#references)
 
-## Open the interactive course
+*The course is in English. The **Slides** and **Notes** links open two PDFs with identical page numbering.*
 
-1. [Download the course ZIP](https://github.com/marzione00/Ars_Modellandi_Mathematica/archive/refs/heads/main.zip) and extract it.
-2. Open **index.html** in a browser. GitHub displays the HTML source when you browse the file in the repository.
-3. Choose a module and a topic. Each topic links to the lecture and teaching notes and includes a question with a worked solution.
+A thermometer reads 80 °C, then 50 °C two minutes later. When will it reach 35 °C? Two models fit both readings. One predicts three minutes, the other four. The choice depends on what we assume about the rate of cooling.
 
-Press **/** or **Ctrl + K** to search all five lectures. Enter a page such as `60` or restrict it to a module with `2:60`. Bookmark a lesson to resume it in the same browser.
+The first five modules develop the mathematics behind predictions of this kind. A quadratic equation introduces complex numbers and rotations. Differential equations describe cooling, growth and harvesting. When a channel opens between two lakes, we need a system of equations to follow both populations. Each module returns to its opening problem after developing the necessary methods.
 
-## Course programme
+<p align="center"><img src="sito/anteprima.png" width="100%" alt="Four lecture slides showing the Douady rabbit, a direction field, the peak of an adult population and a predator–prey phase portrait"></p>
 
-| Module | Study guide | Lecture | Teaching notes | Topics |
-| --- | --- | --- | --- | ---: |
-| 01 | [Complex numbers](Slide/Modulo_01/README.md) | [85 slides](Slide/Modulo_01/Modulo_01_en.pdf) | [85 pages](Slide/Modulo_01/Modulo_01_notes_en.pdf) | 39 |
-| 02 | [Ordinary differential equations](Slide/Modulo_02/README.md) | [78 slides](Slide/Modulo_02/Modulo_02_en.pdf) | [78 pages](Slide/Modulo_02/Modulo_02_notes_en.pdf) | 39 |
-| 03 | [Linear differential equations](Slide/Modulo_03/README.md) | [108 slides](Slide/Modulo_03/Modulo_03_en.pdf) | [108 pages](Slide/Modulo_03/Modulo_03_notes_en.pdf) | 48 |
-| 04 | [Bernoulli, Riccati and homogeneous equations](Slide/Modulo_04/README.md) | [78 slides](Slide/Modulo_04/Modulo_04_en.pdf) | [78 pages](Slide/Modulo_04/Modulo_04_notes_en.pdf) | 41 |
-| 05 | [Linear systems and population dynamics](Slide/Modulo_05/README.md) | [104 slides](Slide/Modulo_05/Modulo_05_en.pdf) | [104 pages](Slide/Modulo_05/Modulo_05_notes_en.pdf) | 48 |
+## Programme
 
-### Complex numbers
+Select a module title for the reading guide. Each topic links to a worked question, the relevant slides and the corresponding teaching notes.
 
-The two roots of a quadratic introduce arithmetic and geometry in the complex plane. The course then studies oscillations, the geometry of complex maps, Julia sets and fractals. Newton iteration brings us back to the original roots. [Run the six Python examples](Laboratorio/complex_numbers.py).
+| No. | Module | PDFs | Coverage | Topics | Pages |
+| ---: | --- | :---: | --- | ---: | ---: |
+| | **Foundations** | | | | |
+| 01 | [Complex numbers](Slide/Modulo_01/README.md) | [Slides](Slide/Modulo_01/Modulo_01_en.pdf) · [Notes](Slide/Modulo_01/Modulo_01_notes_en.pdf) | The complex plane, roots, oscillations, complex maps, Julia sets and Newton iteration | 39 | 85 |
+| 02 | [Ordinary differential equations](Slide/Modulo_02/README.md) | [Slides](Slide/Modulo_02/Modulo_02_en.pdf) · [Notes](Slide/Modulo_02/Modulo_02_notes_en.pdf) | Rates, initial values, direction fields, existence and uniqueness, separation of variables and bifurcations | 39 | 78 |
+| | **Scalar equations** | | | | |
+| 03 | [Linear differential equations](Slide/Modulo_03/README.md) | [Slides](Slide/Modulo_03/Modulo_03_en.pdf) · [Notes](Slide/Modulo_03/Modulo_03_notes_en.pdf) | Integrating factors, characteristic roots, age structure, forcing and model comparison | 48 | 108 |
+| 04 | [Bernoulli, Riccati and homogeneous equations](Slide/Modulo_04/README.md) | [Slides](Slide/Modulo_04/Modulo_04_en.pdf) · [Notes](Slide/Modulo_04/Modulo_04_notes_en.pdf) | Changes of variable, lost solutions, intervals of validity, fishing quotas and recovery thresholds | 41 | 78 |
+| | **Systems and population dynamics** | | | | |
+| 05 | [Linear systems and population dynamics](Slide/Modulo_05/README.md) | [Slides](Slide/Modulo_05/Modulo_05_en.pdf) · [Notes](Slide/Modulo_05/Modulo_05_notes_en.pdf) | Eigenvalues, phase portraits, stability, connected habitats, reproduction and predator–prey models | 48 | 104 |
+| | **Total** | | | **215** | **453** |
 
-### Ordinary differential equations
+## Laboratory
 
-A cooling experiment introduces rates and initial data. The module develops direction fields, existence and uniqueness, separation of variables, equilibrium and bifurcations. The [Essex table](Laboratorio/essex.csv) provides 21 years of observations for a comparison with Verhulst’s formula. [Run the seven Python examples](Laboratorio/ode.py).
+Each investigation starts with a prediction. Move the slider on the study page, then explore related calculations in Python. The [laboratory guide](Laboratorio/README.md) lists the calculations and the data sources. The programs use the Python standard library.
 
-### Linear differential equations
+| Module | Interactive investigation | Lecture pages | Python |
+| ---: | --- | :---: | --- |
+| 01 | [Where does the point lie after a quarter turn?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.08) | [16–18](Slide/Modulo_01/Modulo_01_en.pdf#page=16) | [Complex numbers](Laboratorio/complex_numbers.py) |
+| 02 | [When will the probe reach 35 °C?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M2.01) | [2–3](Slide/Modulo_02/Modulo_02_en.pdf#page=2) | [Cooling and growth](Laboratorio/ode.py) |
+| 03 | [When does the adult population peak?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.20) | [42–43](Slide/Modulo_03/Modulo_03_en.pdf#page=42) | [Linear equations](Laboratorio/linear.py) |
+| 04 | [Which fishing rule allows the stock to reach 350 fish?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) | [71–72](Slide/Modulo_04/Modulo_04_en.pdf#page=71) | [Substitutions](Laboratorio/substitutions.py) |
+| 05 | [Do equal counts imply equal flows?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.03) | [7–8](Slide/Modulo_05/Modulo_05_en.pdf#page=7) | [Systems](Laboratorio/systems.py) |
 
-Twelve population studies connect the integrating factor, characteristic roots and forcing. The [Italian balance](Laboratorio/italy_2024.csv) opens a question about migration. The [Essex comparison](Slide/Modulo_03/Modulo_03_en.pdf#page=99) tests two fitted curves against eighteen intermediate observations. Nine worked equations and four economic models cover the other applications. [Run the lab](Laboratorio/linear.py).
+### Population data
 
-### Bernoulli, Riccati and homogeneous equations
+- **Essex, 1811–1831.** Fit a logistic curve to three entries in [Verhulst’s table](Laboratorio/essex.csv) in [Module 02](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M2.32). In [Module 03](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.47), compare [two fitted curves](Laboratorio/essex_fits.csv) against the remaining eighteen observations.
+- **Italy, 2024.** Use the [annual population balance](Laboratorio/italy_2024.csv) to determine which quantities are needed to infer net migration from [two population counts](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.01).
+- **Two lakes.** Derive the [threshold under a fixed quota](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf#page=47). Open a channel between the lakes and [test the ten-year prediction](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.48). The lake parameters are illustrative.
 
-Two lakes have the same carrying capacity and the same fishing quota. One fish population recovers and the other disappears. [Find the threshold](Slide/Modulo_04/Modulo_04_en.pdf#page=47) and [compare the two fishing rules](Slide/Modulo_04/Modulo_04_en.pdf#page=71). Fifteen worked equations cover changes of variable, lost solutions and intervals of validity. [Run the lab](Laboratorio/substitutions.py).
+## Study page
 
-### Linear systems and population dynamics
+[Open the course online](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/) or [download the complete repository](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/archive/refs/heads/main.zip), extract the archive and open `index.html`. Slides, notes, diagrams and exercises work offline. External readings require an internet connection.
 
-A channel connects the two lakes. The smaller stock rises while the total falls. [Follow both stocks](Slide/Modulo_05/Modulo_05_en.pdf#page=97) and compare the result with a linear approximation. The module also covers [phase portraits](Slide/Modulo_05/Modulo_05_en.pdf#page=35), [three connected habitats](Slide/Modulo_05/Modulo_05_en.pdf#page=73) and [the threshold for reproduction](Slide/Modulo_05/Modulo_05_en.pdf#page=78). [Run the lab](Laboratorio/systems.py).
+Press **/** or **Ctrl + K** to search by title or page. Enter `60` for page 60 in each module or `5:97` for the connected lakes. **Bookmark lesson** saves your place in the current browser.
 
-## Readings
+## TeX sources
 
-- Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, 5th ed., Chapters 1–6. See the [section guide for linear systems](Slide/Modulo_05/Modulo_05_en.pdf#page=103).
-- Sornette, *Critical Phenomena in Natural Sciences*, 2nd ed., Chapter 10, pp. 256–259.
-- Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1.
+[Download the source archive](Sorgenti.zip) or browse the [Beamer documents and TikZ drawings](Sorgenti/README.md). To compile the fifth lecture with XeLaTeX, run the following commands from the extracted archive.
 
-The [historical reading guide](Slide/Modulo_02/Modulo_02_en.pdf#page=76) covers Newton and Leibniz through Peano and Picard. The teaching notes link each example to its sources.
+```sh
+cd Sorgenti
+latexmk Modulo_05_en.tex
+```
 
-## Course files
+To build the lecture and teaching notes together, run `bash build.sh 05` from the repository root.
 
-[Slides and graphic conventions](Slide/README.md) · [Build instructions](Sorgenti/README.md) · [Original lectures](archivio/README.md) · [Site guide](sito/README.md) · [Source archive](Sorgenti.zip) · [Course checks](strumenti/controlla.py)
+## Repository structure
 
-## Credits and licences
+| Directory | Contents |
+| --- | --- |
+| [Slide](Slide/README.md) | Lecture PDFs, teaching notes, study guides and PDF checks |
+| [Sorgenti](Sorgenti/README.md) | Beamer documents, common TikZ drawings, course mark and fonts |
+| [Laboratorio](Laboratorio/README.md) | Python programs, historical data and numerical comparisons |
+| [sito](sito/README.md) | Study page, topic catalogue, worked answers and graphic sources |
+| [strumenti](strumenti/README.md) | Figure generation, source packaging, course checks and site publication |
+| [archivio](archivio/README.md) | Original lecture material and revision history |
 
-The Beamer layout and visual conventions follow *Ars Computandi Quantica*, by Marzio De Corato and Danilo Bruschi. Course slides and notes carry the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) notice. The [template licence](LICENSE-QuantumComputing_CORSO.txt) and [font licences](Sorgenti/comune/fonts/) accompany the sources. Third-party works retain their original terms.
+Run `python3 strumenti/controlla.py` to check the catalogue, local links, archive and numerical exercises. With PyMuPDF installed, add `--pdf` to check the lectures and notes.
+
+## References
+
+- C. Henry Edwards, David E. Penney and David T. Calvis, *Differential Equations and Boundary Value Problems*, 5th ed., Chapters 1–6. See the [section guide for linear systems](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf#page=103).
+- Didier Sornette, *Critical Phenomena in Natural Sciences*, 2nd ed., Chapter 10, pp. 256–259.
+- Mikhail Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1, Theorems 1.2 and 1.4.
+
+The [reading guide](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#libri) pairs historical texts and research papers with the relevant calculations. The [historical notes](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf#page=76) trace the development of differential equations from Newton and Leibniz to Peano and Picard.
+
+## Citation and licences
+
+> M. De Corato, *Ars Modellandi Mathematica · Lectiones. Advanced Calculus and Stochastic Processes*, Università Cattolica del Sacro Cuore, 2026. https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones
+
+The lecture slides and teaching notes carry the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) notice. The Beamer template and study page follow [Ars Computandi Quantica](https://github.com/marzione00/QuantumComputing_CORSO) and [Ars Computandi Quantica · Lectiones](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones) by Marzio De Corato and Danilo Bruschi. The [GNU GPL 3.0 licence](LICENSE-QuantumComputing_CORSO.txt) accompanies the adapted template. Chakra Petch and IBM Plex use the [SIL Open Font License](Sorgenti/comune/fonts/). Third-party works retain their original terms.

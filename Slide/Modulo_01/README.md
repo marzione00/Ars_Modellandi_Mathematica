@@ -1,70 +1,74 @@
 # Module 01 · Complex numbers
 
-[Course](../../README.md) · [Slides](Modulo_01_en.pdf) · [Teaching notes](Modulo_01_notes_en.pdf) · [Beamer source](../../Sorgenti/Modulo_01_en.tex) · [Lab](../../Laboratorio/complex_numbers.py)
+[Course](../../README.md) · [Study online](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#modulo/1) · [Slides](Modulo_01_en.pdf) · [Teaching notes](Modulo_01_notes_en.pdf) · [Beamer source](../../Sorgenti/Modulo_01_en.tex) · [Build guide](../../Sorgenti/README.md) · [TikZ figures](../../Sorgenti/comune/grafici.tex) · [Python lab](../../Laboratorio/complex_numbers.py)
 
 Find the two roots of a real quadratic. Their geometry gives us a way to study rotations, complex functions and the attracting regions of Newton’s method.
 
-Select a topic to open the corresponding slide or use the page number in the notes column. Page 4 contains the [main index](Modulo_01_en.pdf#page=4).
+The [contents on page 4](Modulo_01_en.pdf#page=4) link to three parts. The 85 slides and the teaching notes share the same page numbers. Select one of the 39 topic codes to open a question and its worked solution.
+
+## [Interactive study · The unit circle](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.08)
+
+Set the angle to 90° and then to 180°. Which coordinate vanishes at each angle? Compare the signs after another quarter turn.
 
 ## Arithmetic and trigonometry
 
 [Topic index](Modulo_01_en.pdf#page=83)
 
-| Topic | Slides | Notes |
-| --- | --- | --- |
-| [The opening problem](Modulo_01_en.pdf#page=2) | 2–3 | [p. 2](Modulo_01_notes_en.pdf#page=2) |
-| [Real and imaginary parts](Modulo_01_en.pdf#page=5) | 5 | [p. 5](Modulo_01_notes_en.pdf#page=5) |
-| [Addition](Modulo_01_en.pdf#page=6) | 6 | [p. 6](Modulo_01_notes_en.pdf#page=6) |
-| [Products and rotations](Modulo_01_en.pdf#page=7) | 7–8 | [p. 7](Modulo_01_notes_en.pdf#page=7) |
-| [Conjugation and modulus](Modulo_01_en.pdf#page=9) | 9–10 | [p. 9](Modulo_01_notes_en.pdf#page=9) |
-| [Differences and division](Modulo_01_en.pdf#page=11) | 11–13 | [p. 11](Modulo_01_notes_en.pdf#page=11) |
-| [Square roots and coordinates](Modulo_01_en.pdf#page=14) | 14–15 | [p. 14](Modulo_01_notes_en.pdf#page=14) |
-| [The unit circle](Modulo_01_en.pdf#page=16) | 16–18 | [p. 16](Modulo_01_notes_en.pdf#page=16) |
-| [Trigonometric graphs](Modulo_01_en.pdf#page=19) | 19–20 | [p. 19](Modulo_01_notes_en.pdf#page=19) |
-| [Angle formulas](Modulo_01_en.pdf#page=21) | 21–22 | [p. 21](Modulo_01_notes_en.pdf#page=21) |
-| [Derivatives](Modulo_01_en.pdf#page=23) | 23–24 | [p. 23](Modulo_01_notes_en.pdf#page=23) |
-| [Polar coordinates](Modulo_01_en.pdf#page=25) | 25–26 | [p. 25](Modulo_01_notes_en.pdf#page=25) |
-| [Euler's formula](Modulo_01_en.pdf#page=27) | 27–28 | [p. 27](Modulo_01_notes_en.pdf#page=27) |
-| [Oscillations](Modulo_01_en.pdf#page=29) | 29–30 | [p. 29](Modulo_01_notes_en.pdf#page=29) |
+| Code | Topic | Slides | Notes |
+| --- | --- | ---: | ---: |
+| [M1.01](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.01) | The opening problem | [2–3](Modulo_01_en.pdf#page=2) | [2–3](Modulo_01_notes_en.pdf#page=2) |
+| [M1.02](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.02) | Real and imaginary parts | [5](Modulo_01_en.pdf#page=5) | [5](Modulo_01_notes_en.pdf#page=5) |
+| [M1.03](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.03) | Addition | [6](Modulo_01_en.pdf#page=6) | [6](Modulo_01_notes_en.pdf#page=6) |
+| [M1.04](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.04) | Products and rotations | [7–8](Modulo_01_en.pdf#page=7) | [7–8](Modulo_01_notes_en.pdf#page=7) |
+| [M1.05](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.05) | Conjugation and modulus | [9–10](Modulo_01_en.pdf#page=9) | [9–10](Modulo_01_notes_en.pdf#page=9) |
+| [M1.06](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.06) | Differences and division | [11–13](Modulo_01_en.pdf#page=11) | [11–13](Modulo_01_notes_en.pdf#page=11) |
+| [M1.07](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.07) | Square roots and coordinates | [14–15](Modulo_01_en.pdf#page=14) | [14–15](Modulo_01_notes_en.pdf#page=14) |
+| [M1.08](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.08) | The unit circle | [16–18](Modulo_01_en.pdf#page=16) | [16–18](Modulo_01_notes_en.pdf#page=16) |
+| [M1.09](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.09) | Trigonometric graphs | [19–20](Modulo_01_en.pdf#page=19) | [19–20](Modulo_01_notes_en.pdf#page=19) |
+| [M1.10](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.10) | Angle formulas | [21–22](Modulo_01_en.pdf#page=21) | [21–22](Modulo_01_notes_en.pdf#page=21) |
+| [M1.11](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.11) | Derivatives | [23–24](Modulo_01_en.pdf#page=23) | [23–24](Modulo_01_notes_en.pdf#page=23) |
+| [M1.12](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.12) | Polar coordinates | [25–26](Modulo_01_en.pdf#page=25) | [25–26](Modulo_01_notes_en.pdf#page=25) |
+| [M1.13](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.13) | Euler's formula | [27–28](Modulo_01_en.pdf#page=27) | [27–28](Modulo_01_notes_en.pdf#page=27) |
+| [M1.14](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.14) | Oscillations | [29–30](Modulo_01_en.pdf#page=29) | [29–30](Modulo_01_notes_en.pdf#page=29) |
 
 ## Powers, roots and complex maps
 
 [Topic index](Modulo_01_en.pdf#page=84)
 
-| Topic | Slides | Notes |
-| --- | --- | --- |
-| [Products and quotients](Modulo_01_en.pdf#page=31) | 31–32 | [p. 31](Modulo_01_notes_en.pdf#page=31) |
-| [De Moivre's formula](Modulo_01_en.pdf#page=33) | 33–34 | [p. 33](Modulo_01_notes_en.pdf#page=33) |
-| [Roots in polar form](Modulo_01_en.pdf#page=35) | 35–36 | [p. 35](Modulo_01_notes_en.pdf#page=35) |
-| [A fourth root problem](Modulo_01_en.pdf#page=37) | 37–39 | [p. 37](Modulo_01_notes_en.pdf#page=37) |
-| [The square map](Modulo_01_en.pdf#page=40) | 40–41 | [p. 40](Modulo_01_notes_en.pdf#page=40) |
-| [Inversion and exponentials](Modulo_01_en.pdf#page=42) | 42–43 | [p. 42](Modulo_01_notes_en.pdf#page=42) |
-| [The logarithm](Modulo_01_en.pdf#page=44) | 44 | [p. 44](Modulo_01_notes_en.pdf#page=44) |
-| [Complex derivatives](Modulo_01_en.pdf#page=45) | 45–46 | [p. 45](Modulo_01_notes_en.pdf#page=45) |
-| [Local geometry](Modulo_01_en.pdf#page=47) | 47 | [p. 47](Modulo_01_notes_en.pdf#page=47) |
-| [Domain coloring](Modulo_01_en.pdf#page=48) | 48–49 | [p. 48](Modulo_01_notes_en.pdf#page=48) |
-| [Sampling a map](Modulo_01_en.pdf#page=50) | 50 | [p. 50](Modulo_01_notes_en.pdf#page=50) |
-| [Sampled rotations](Modulo_01_en.pdf#page=51) | 51–52 | [p. 51](Modulo_01_notes_en.pdf#page=51) |
+| Code | Topic | Slides | Notes |
+| --- | --- | ---: | ---: |
+| [M1.15](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.15) | Products and quotients | [31–32](Modulo_01_en.pdf#page=31) | [31–32](Modulo_01_notes_en.pdf#page=31) |
+| [M1.16](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.16) | De Moivre's formula | [33–34](Modulo_01_en.pdf#page=33) | [33–34](Modulo_01_notes_en.pdf#page=33) |
+| [M1.17](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.17) | Roots in polar form | [35–36](Modulo_01_en.pdf#page=35) | [35–36](Modulo_01_notes_en.pdf#page=35) |
+| [M1.18](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.18) | A fourth root problem | [37–39](Modulo_01_en.pdf#page=37) | [37–39](Modulo_01_notes_en.pdf#page=37) |
+| [M1.19](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.19) | The square map | [40–41](Modulo_01_en.pdf#page=40) | [40–41](Modulo_01_notes_en.pdf#page=40) |
+| [M1.20](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.20) | Inversion and exponentials | [42–43](Modulo_01_en.pdf#page=42) | [42–43](Modulo_01_notes_en.pdf#page=42) |
+| [M1.21](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.21) | The logarithm | [44](Modulo_01_en.pdf#page=44) | [44](Modulo_01_notes_en.pdf#page=44) |
+| [M1.22](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.22) | Complex derivatives | [45–46](Modulo_01_en.pdf#page=45) | [45–46](Modulo_01_notes_en.pdf#page=45) |
+| [M1.23](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.23) | Local geometry | [47](Modulo_01_en.pdf#page=47) | [47](Modulo_01_notes_en.pdf#page=47) |
+| [M1.24](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.24) | Domain coloring | [48–49](Modulo_01_en.pdf#page=48) | [48–49](Modulo_01_notes_en.pdf#page=48) |
+| [M1.25](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.25) | Sampling a map | [50](Modulo_01_en.pdf#page=50) | [50](Modulo_01_notes_en.pdf#page=50) |
+| [M1.26](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.26) | Sampled rotations | [51–52](Modulo_01_en.pdf#page=51) | [51–52](Modulo_01_notes_en.pdf#page=51) |
 
 ## Iteration and fractals
 
 [Topic index](Modulo_01_en.pdf#page=85)
 
-| Topic | Slides | Notes |
-| --- | --- | --- |
-| [Self-similarity](Modulo_01_en.pdf#page=53) | 53 | [p. 53](Modulo_01_notes_en.pdf#page=53) |
-| [Quadratic orbits](Modulo_01_en.pdf#page=54) | 54–56 | [p. 54](Modulo_01_notes_en.pdf#page=54) |
-| [The escape criterion](Modulo_01_en.pdf#page=57) | 57 | [p. 57](Modulo_01_notes_en.pdf#page=57) |
-| [The Mandelbrot set](Modulo_01_en.pdf#page=58) | 58–60 | [p. 58](Modulo_01_notes_en.pdf#page=58) |
-| [Two critical orbits](Modulo_01_en.pdf#page=61) | 61–63 | [p. 61](Modulo_01_notes_en.pdf#page=61) |
-| [Filled Julia sets](Modulo_01_en.pdf#page=64) | 64–66 | [p. 64](Modulo_01_notes_en.pdf#page=64) |
-| [The Douady rabbit](Modulo_01_en.pdf#page=67) | 67–68 | [p. 67](Modulo_01_notes_en.pdf#page=67) |
-| [Other recurrences](Modulo_01_en.pdf#page=69) | 69–70 | [p. 69](Modulo_01_notes_en.pdf#page=69) |
-| [Newton's method](Modulo_01_en.pdf#page=71) | 71–73 | [p. 71](Modulo_01_notes_en.pdf#page=71) |
-| [The Barnsley fern](Modulo_01_en.pdf#page=74) | 74–75 | [p. 74](Modulo_01_notes_en.pdf#page=74) |
-| [The Koch snowflake](Modulo_01_en.pdf#page=76) | 76–77 | [p. 76](Modulo_01_notes_en.pdf#page=76) |
-| [Scaling and branching](Modulo_01_en.pdf#page=78) | 78–80 | [p. 78](Modulo_01_notes_en.pdf#page=78) |
-| [The original quadratic](Modulo_01_en.pdf#page=81) | 81–82 | [p. 81](Modulo_01_notes_en.pdf#page=81) |
+| Code | Topic | Slides | Notes |
+| --- | --- | ---: | ---: |
+| [M1.27](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.27) | Self-similarity | [53](Modulo_01_en.pdf#page=53) | [53](Modulo_01_notes_en.pdf#page=53) |
+| [M1.28](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.28) | Quadratic orbits | [54–56](Modulo_01_en.pdf#page=54) | [54–56](Modulo_01_notes_en.pdf#page=54) |
+| [M1.29](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.29) | The escape criterion | [57](Modulo_01_en.pdf#page=57) | [57](Modulo_01_notes_en.pdf#page=57) |
+| [M1.30](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.30) | The Mandelbrot set | [58–60](Modulo_01_en.pdf#page=58) | [58–60](Modulo_01_notes_en.pdf#page=58) |
+| [M1.31](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.31) | Two critical orbits | [61–63](Modulo_01_en.pdf#page=61) | [61–63](Modulo_01_notes_en.pdf#page=61) |
+| [M1.32](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.32) | Filled Julia sets | [64–66](Modulo_01_en.pdf#page=64) | [64–66](Modulo_01_notes_en.pdf#page=64) |
+| [M1.33](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.33) | The Douady rabbit | [67–68](Modulo_01_en.pdf#page=67) | [67–68](Modulo_01_notes_en.pdf#page=67) |
+| [M1.34](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.34) | Other recurrences | [69–70](Modulo_01_en.pdf#page=69) | [69–70](Modulo_01_notes_en.pdf#page=69) |
+| [M1.35](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.35) | Newton's method | [71–73](Modulo_01_en.pdf#page=71) | [71–73](Modulo_01_notes_en.pdf#page=71) |
+| [M1.36](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.36) | The Barnsley fern | [74–75](Modulo_01_en.pdf#page=74) | [74–75](Modulo_01_notes_en.pdf#page=74) |
+| [M1.37](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.37) | The Koch snowflake | [76–77](Modulo_01_en.pdf#page=76) | [76–77](Modulo_01_notes_en.pdf#page=76) |
+| [M1.38](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.38) | Scaling and branching | [78–80](Modulo_01_en.pdf#page=78) | [78–80](Modulo_01_notes_en.pdf#page=78) |
+| [M1.39](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.39) | The original quadratic | [81–82](Modulo_01_en.pdf#page=81) | [81–82](Modulo_01_notes_en.pdf#page=81) |
 
 ## Reading
 
@@ -72,4 +76,4 @@ The original lecture is [Complex numbers, Trigonometry and Fractals](https://git
 
 For the quadratic connectedness criterion, see Mikhail Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1, Theorems 1.2 and 1.4.
 
-[Next module](../Modulo_02/README.md)
+[All modules](../README.md) · [Module 02 · Ordinary differential equations](../Modulo_02/README.md)

@@ -1,0 +1,51 @@
+% Compile from the repository root with strumenti/grafica.sh.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec,graphicx}
+\usetikzlibrary{arrows.meta}
+\newfontfamily\Titolo{chakra-petch-700.ttf}[Path=Sorgenti/comune/fonts/]
+\newfontfamily\Etichetta{ibm-plex-mono-500.ttf}[Path=Sorgenti/comune/fonts/,LetterSpace=20]
+\definecolor{night}{HTML}{090B0D}
+\definecolor{edge}{HTML}{25323B}
+\definecolor{paper}{HTML}{F0F5F8}
+\definecolor{sky}{HTML}{43BCFF}
+\definecolor{mint}{HTML}{72DEC8}
+\definecolor{gold}{HTML}{F2B648}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,line cap=round,line join=round,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (1280,220);
+\begin{pgfinterruptboundingbox}
+\filldraw[fill=night,draw=edge,line width=2bp,rounded corners=14bp] (1,1) rectangle (1279,219);
+\begin{scope}
+\clip[rounded corners=14bp] (2,2) rectangle (1278,218);
+% Six trajectories of trajectories for z' = (-.29 + i)z.
+\begin{scope}[shift={(1150,110)}]
+\foreach \x in {-4,...,4}{
+  \foreach \y in {-4,...,4}{
+    \pgfmathtruncatemacro{\d}{\x*\x+\y*\y}
+    \ifnum\d>0 \ifnum\d<24
+      \pgfmathsetmacro{\a}{atan2(\x-.29*\y,-.29*\x-\y)}
+      \draw[edge,line width=1.35bp,-{Stealth[length=4bp,width=3.5bp]}]
+        (26*\x,26*\y) ++(\a:-6bp) -- ++(\a:13bp);
+    \fi\fi
+  }
+}
+\foreach \start/\colour in {0/sky,60/mint,120/sky,180/mint,240/sky,300/mint}{
+  \begin{scope}[rotate=\start]
+    \draw[\colour!73!night,line width=1.95bp]
+      plot[domain=0:10.1,samples=170,variable=\u] ({deg(\u)}:{138*exp(-.29*\u)});
+    \foreach \t in {1.8,4.7}{
+      \pgfmathsetmacro{\a}{deg(\t)}
+      \draw[\colour,line width=1.8bp,-{Stealth[length=8.5bp,width=7bp]}]
+        (\a:{138*exp(-.29*\t)}) ++({\a+106.17}:-5bp) -- ++({\a+106.17}:9bp);
+    }
+  \end{scope}
+}
+\fill[gold] (0,0) circle[radius=4.8bp];
+\end{scope}
+\end{scope}
+\node at (98,110) {\includegraphics[width=96bp]{Sorgenti/comune/marchio.pdf}};
+\node[anchor=base west,text=paper] at (159,107) {\resizebox{819bp}{!}{\Titolo\fontsize{60bp}{65bp}\selectfont ARS MODELLANDI MATHEMATICA}};
+\node[anchor=base west,text=sky] at (163,58) {\Etichetta\fontsize{30bp}{35bp}\selectfont LECTIONES};
+\end{pgfinterruptboundingbox}
+\end{tikzpicture}
+\end{document}
