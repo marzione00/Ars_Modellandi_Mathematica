@@ -1,0 +1,16 @@
+# Lecture slides
+
+[Course](../README.md) · [Laboratory](../Laboratorio/README.md) · [Build guide](../Sorgenti/README.md)
+
+Each topic in a study guide opens its first slide. The lecture and the teaching notes share the same page numbers. Some browser previews ignore PDF fragments. In that case, enter the page number in a PDF reader.
+
+| Module | Study guide | Lecture | Teaching notes | TikZ figures |
+| --- | --- | --- | --- | --- |
+| 01 | [Complex numbers](Modulo_01/README.md) | [85 slides](Modulo_01/Modulo_01_en.pdf) | [85 pages](Modulo_01/Modulo_01_notes_en.pdf) | 80 |
+| 02 | [Ordinary differential equations](Modulo_02/README.md) | [78 slides](Modulo_02/Modulo_02_en.pdf) | [78 pages](Modulo_02/Modulo_02_notes_en.pdf) | 70 |
+
+## Presentation format
+
+Use an English 16:9 Beamer document. The shared typefaces are Chakra Petch for headings, IBM Plex Sans for prose, IBM Plex Mono for navigation and Latin Modern Math for equations. Use the Laplacian course mark from [the shared directory](../Sorgenti/comune/).
+
+Begin with a problem on pages 2 and 3. Page 4 links to the three parts. Present one derivation or question per slide, with a matching TikZ figure, a short mathematical conclusion and a separate note for the lecturer. Close the last part by revisiting the opening problem. Keep the topic indexes, page references and references in the teaching notes synchronized with the PDF.

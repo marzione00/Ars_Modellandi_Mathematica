@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Compile all frames and the corresponding teaching notes with XeLaTeX.
+set -euo pipefail
+cd "$(dirname "$0")"
+base="$PWD"
+case "${1:-all}" in
+  01|02) modules=("$1") ;;
+  all) modules=(01 02) ;;
+  *) printf 'Use bash build.sh [01|02|all]\n' >&2; exit 2 ;;
+esac
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+cp -R Sorgenti "$stage/"
+cd "$stage/Sorgenti"
+opts=(-no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -recorder)
+for mod in "${modules[@]}"; do
+  out="$base/Slide/Modulo_${mod}"
+  filename="Modulo_${mod}_en"
+  notes="Modulo_${mod}_notes_en"
+  if [[ "$mod" == 01 ]]; then title="Complex numbers"; else title="Ordinary differential equations"; fi
+  for pass in 1 2 3; do
+    xelatex "${opts[@]}" "$filename.tex"
+  done
+  xelatex "${opts[@]}" -jobname="$notes" '\PassOptionsToPackage{pdfpagelabels=false}{hyperref}\AddToHook{begindocument/before}{\setbeameroption{show only notes}\hypersetup{pdftitle={'"$title. Teaching notes. Module $mod"'}}}\input{'"$filename"'.tex}'
+  if grep -Ei 'Overfull|Missing character:|Warning:|destination with the same identifier' "$filename.log" "$notes.log"; then
+    exit 1
+  fi
+  mkdir -p "$out"
+  cp "$filename.pdf" "$notes.pdf" "$out/"
+  printf 'Wrote both PDFs to %s\n' "$out"
+done

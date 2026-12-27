@@ -1,0 +1,47 @@
+# Numerical lab
+
+[Course](../README.md) · [Complex numbers](../Slide/Modulo_01/README.md) · [Differential equations](../Slide/Modulo_02/README.md)
+
+Both scripts use only Python 3 and its standard library. Run them from the project root.
+
+```sh
+python3 Laboratorio/complex_numbers.py
+python3 Laboratorio/ode.py
+```
+
+[Module 01](complex_numbers.py) contains six worked examples on complex numbers. [Module 02](ode.py) contains seven short experiments. Each function can be run separately.
+
+### Complex numbers
+
+| Slides | Investigation |
+| --- | --- |
+| 15 | Recover a reading in rotated sensor coordinates. |
+| 35–39 | Compute and verify all four roots. |
+| 40–42, 50 | Map a grid through the reciprocal function and handle its pole. |
+| 51–52 | Compare two rotating signals at the same sample times. |
+| 54–70 | Check escape times for a selection of complex parameters. |
+| 71–73, 81–82 | Follow Newton iteration from conjugate starting points. |
+
+### Ordinary differential equations
+
+| Slides | Question | Function |
+| --- | --- | --- |
+| 2–3, 37–38, 71 | Do the two time intervals imply the same rate? | cooling |
+| 23–24 | What happens to n times the endpoint error as n doubles? | euler |
+| 30–33 | Which branch passes through the initial point? | cubic |
+| 39–45 | Which variables have a constant fractional rate of adjustment? | adjustment |
+| 49, 59–60 | What did Verhulst report for 1816 and what does a modern fit give? | essex |
+| 61–64 | When do two equilibria merge? | withdrawal |
+| 65–70 | What information is lost on squaring the amplitude? | amplitude |
+
+## Essex, 1811–1831
+
+The [data](essex.csv) come from P.-F. Verhulst, *Notice sur la loi que la population suit dans son accroissement* (1838), [English translation by D. H. Delphenich](https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf), Essex table on pp. 6–7. The file contains annual entries in people. Thousands separators are omitted.
+
+- `year` is the calendar year.
+- `registers` is the figure reported for the parish registers.
+- `formula_1838` is the calculated value in the printed table.
+
+The lab estimates a modern logistic curve using only the register entries for 1811, 1821 and 1831. The published formula column is reserved for comparison. An error is the reconstructed count minus the register count. The three fitted years agree by construction. The remaining 18 years test interpolation. Call the fitted capacity a model estimate for these data. Extrapolation beyond the observation window needs separate evidence.
+
+For 1816, compare 270,270 in the registers, 272,100 in the historical formula column and about 272,053 from the reconstruction. Refit after replacing the middle year with another year only if you also change the estimation procedure. The ratio of reciprocal differences used here assumes equal time steps.

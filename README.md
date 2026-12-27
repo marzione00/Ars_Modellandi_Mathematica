@@ -1,0 +1,37 @@
+# Ars Modellandi Mathematica
+
+**Advanced Calculus and Stochastic Processes · UNICATT**  
+Based on lectures by Marzio De Corato. All teaching material is in English.
+
+[Module 01](Slide/Modulo_01/README.md) · [Module 02](Slide/Modulo_02/README.md) · [Numerical lab](Laboratorio/README.md) · [LaTeX sources](Sorgenti/README.md)
+
+## Course programme
+
+| Module | Study guide | Lecture | Teaching notes | Topics |
+| --- | --- | --- | --- | ---: |
+| 01 | [Complex numbers](Slide/Modulo_01/README.md) | [85 slides](Slide/Modulo_01/Modulo_01_en.pdf) | [85 pages](Slide/Modulo_01/Modulo_01_notes_en.pdf) | 39 |
+| 02 | [Ordinary differential equations](Slide/Modulo_02/README.md) | [78 slides](Slide/Modulo_02/Modulo_02_en.pdf) | [78 pages](Slide/Modulo_02/Modulo_02_notes_en.pdf) | 39 |
+
+### Complex numbers
+
+The two roots of a quadratic introduce arithmetic and geometry in the complex plane. The course then studies oscillations, the geometry of complex maps, Julia sets and fractals. Newton iteration brings us back to the original roots. [Run the six Python examples](Laboratorio/complex_numbers.py).
+
+### Ordinary differential equations
+
+A cooling experiment introduces rates and initial data. The module develops direction fields, existence and uniqueness, separation of variables, equilibrium and bifurcations. The [Essex table](Laboratorio/essex.csv) provides 21 years of observations for a comparison with Verhulst’s formula. [Run the seven Python examples](Laboratorio/ode.py).
+
+## Readings
+
+- Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, 5th ed., Chapters 1–3.
+- Sornette, *Critical Phenomena in Natural Sciences*, 2nd ed., Chapter 10, pp. 256–259.
+- Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1.
+
+The [historical reading guide](Slide/Modulo_02/Modulo_02_en.pdf#page=76) covers Newton and Leibniz through Peano and Picard. The teaching notes link each example to its sources.
+
+## Course files
+
+[Slides and graphic conventions](Slide/README.md) · [Build instructions](Sorgenti/README.md) · [Original lectures](archivio/README.md)
+
+## Credits and licences
+
+The Beamer layout and visual conventions follow *Ars Computandi Quantica*, by Marzio De Corato and Danilo Bruschi. Course slides and notes carry the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) notice. The [template licence](LICENSE-QuantumComputing_CORSO.txt) and [font licences](Sorgenti/comune/fonts/) accompany the sources. Third-party works retain their original terms.

@@ -1,0 +1,6 @@
+# Build the English modules with XeLaTeX.
+$pdf_mode = 5;
+$xelatex = 'xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+$max_repeat = 6;
+@default_files = ('Modulo_01_en.tex', 'Modulo_02_en.tex');
+$clean_ext = 'nav snm vrb';
