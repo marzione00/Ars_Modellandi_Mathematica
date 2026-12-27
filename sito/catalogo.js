@@ -1578,6 +1578,455 @@ window.CORSO = {
         }
       ],
       "intro": "Two lakes have the same carrying capacity. Each loses 80 fish a year to fishing. Why does one stock recover while the other collapses? Find the threshold, then change the fishing rule."
+    },
+    {
+      "id": 5,
+      "name": "Linear systems and population dynamics",
+      "titles": [
+        "Linear systems and population dynamics",
+        "Can migration sustain both catches?",
+        "Which lake gains fish today?",
+        "Contents of the module",
+        "What must a survey record?",
+        "Writing two balances",
+        "A corridor between two reserves",
+        "Equal counts or balanced flows?",
+        "Following a cohort of hatchlings",
+        "A check on every census",
+        "One column for each origin",
+        "A conservation test",
+        "Time-dependent rates",
+        "A test for linearity",
+        "One displacement, two measurements",
+        "Recovering the scalar equation",
+        "Eliminating the juvenile count",
+        "The adult maximum",
+        "Combining two motions",
+        "Can we prescribe any initial pair?",
+        "Removing an external input",
+        "Checking a three-component input",
+        "Motion along a fixed line",
+        "Finding the permitted rates",
+        "Two rates with opposite signs",
+        "Two invariant lines",
+        "A sign in the third component",
+        "Completing the forced solution",
+        "The stationary distribution",
+        "Decomposing the first census",
+        "How long does a difference last?",
+        "What can a survey identify?",
+        "One matrix for all initial states",
+        "When an input arrives",
+        "A trajectory in the state plane",
+        "The slope of a trajectory",
+        "Where is the velocity vertical?",
+        "Where does motion stop?",
+        "A stable node",
+        "An unstable node",
+        "A saddle in its own coordinates",
+        "The same saddle in the original plane",
+        "A small error in the starting point",
+        "A temporary decline",
+        "A rotation written as a system",
+        "Why the roots come in pairs",
+        "Choosing a complex vector",
+        "Recovering real initial data",
+        "A spiral that loses amplitude",
+        "A centre and an expanding spiral",
+        "Two matrices with the same roots",
+        "Seeds become seedlings",
+        "Building the second solution",
+        "Why the exponential stops after two terms",
+        "Perturbing a loss rate",
+        "Computing the small difference",
+        "Two numbers for a planar system",
+        "The parabola of repeated roots",
+        "Varying the radial rate",
+        "A zero eigenvalue in the reserves",
+        "A centre drawn in different coordinates",
+        "A conserved quadratic expression",
+        "When both eigenvalues are negative",
+        "What do the eigenvalues miss?",
+        "A local model in two dimensions",
+        "When the linear test is silent",
+        "An open chain of tanks",
+        "Only the final outlet loses salt",
+        "When does the second tank peak?",
+        "The last tank peaks later",
+        "Returning the outflow to the inlet",
+        "What survives after mixing?",
+        "Movement along a river",
+        "Two ways to disturb an equilibrium",
+        "A release at the middle site",
+        "A release at one end",
+        "From one cohort to a breeding population",
+        "A threshold for persistence",
+        "Three birth rates, one initial census",
+        "What persists at the threshold?",
+        "A seasonal input",
+        "Why the count peaks later",
+        "An internal transfer or an exit?",
+        "Why the equations are nonlinear",
+        "Adding a stage to the chain",
+        "What survives aggregation?",
+        "When do the two populations turn?",
+        "Which population peaks first?",
+        "A first estimate of the lag",
+        "Checking the nonlinear orbit",
+        "Returning to the connected lakes",
+        "Two ways to perturb equal stocks",
+        "A promising linear prediction",
+        "What the linear model predicts",
+        "The term lost in linearisation",
+        "Does a smaller gap imply recovery?",
+        "Does the smaller lake recover?",
+        "Can both catches continue?",
+        "Part I. From populations to linear systems",
+        "Part II. Geometry, eigenvalues and stability",
+        "Part III. Compartments and population dynamics",
+        "Models and readings",
+        "Mathematical methods",
+        "The original lecture"
+      ],
+      "pdf": "Slide/Modulo_05/Modulo_05_en.pdf",
+      "notes": "Slide/Modulo_05/Modulo_05_notes_en.pdf",
+      "source": "Sorgenti/Modulo_05_en.tex",
+      "lab": "Laboratorio/systems.py",
+      "parts": [
+        {
+          "name": "From populations to linear systems",
+          "index": 99,
+          "lessons": [
+            {
+              "id": "M5.01",
+              "name": "A channel between two lakes",
+              "start": 2,
+              "end": 3
+            },
+            {
+              "id": "M5.02",
+              "name": "Choosing a state",
+              "start": 5,
+              "end": 6
+            },
+            {
+              "id": "M5.03",
+              "name": "Two connected reserves",
+              "start": 7,
+              "end": 8
+            },
+            {
+              "id": "M5.04",
+              "name": "Life stages and losses",
+              "start": 9,
+              "end": 10
+            },
+            {
+              "id": "M5.05",
+              "name": "Reading a matrix by columns",
+              "start": 11,
+              "end": 12
+            },
+            {
+              "id": "M5.06",
+              "name": "Inputs and interactions",
+              "start": 13,
+              "end": 14
+            },
+            {
+              "id": "M5.07",
+              "name": "From order two to dimension two",
+              "start": 15,
+              "end": 16
+            },
+            {
+              "id": "M5.08",
+              "name": "Recovering a second-order law",
+              "start": 17,
+              "end": 18
+            },
+            {
+              "id": "M5.09",
+              "name": "Superposition and independence",
+              "start": 19,
+              "end": 20
+            },
+            {
+              "id": "M5.10",
+              "name": "A particular solution",
+              "start": 21,
+              "end": 22
+            },
+            {
+              "id": "M5.11",
+              "name": "Exponential solutions",
+              "start": 23,
+              "end": 24
+            },
+            {
+              "id": "M5.12",
+              "name": "A growing and a decaying mode",
+              "start": 25,
+              "end": 26
+            },
+            {
+              "id": "M5.13",
+              "name": "Checking the third mode",
+              "start": 27,
+              "end": 28
+            },
+            {
+              "id": "M5.14",
+              "name": "Resolving the reserve counts",
+              "start": 29,
+              "end": 30
+            },
+            {
+              "id": "M5.15",
+              "name": "Timing the redistribution",
+              "start": 31,
+              "end": 32
+            },
+            {
+              "id": "M5.16",
+              "name": "The matrix exponential",
+              "start": 33,
+              "end": 34
+            }
+          ]
+        },
+        {
+          "name": "Geometry, eigenvalues and stability",
+          "index": 100,
+          "lessons": [
+            {
+              "id": "M5.17",
+              "name": "Reading a phase portrait",
+              "start": 35,
+              "end": 36
+            },
+            {
+              "id": "M5.18",
+              "name": "Nullclines and equilibria",
+              "start": 37,
+              "end": 38
+            },
+            {
+              "id": "M5.19",
+              "name": "Stable and unstable nodes",
+              "start": 39,
+              "end": 40
+            },
+            {
+              "id": "M5.20",
+              "name": "The two directions of a saddle",
+              "start": 41,
+              "end": 42
+            },
+            {
+              "id": "M5.21",
+              "name": "Initial data near a saddle",
+              "start": 43,
+              "end": 44
+            },
+            {
+              "id": "M5.22",
+              "name": "Complex conjugate modes",
+              "start": 45,
+              "end": 46
+            },
+            {
+              "id": "M5.23",
+              "name": "Two real solutions",
+              "start": 47,
+              "end": 48
+            },
+            {
+              "id": "M5.24",
+              "name": "Spirals and centres",
+              "start": 49,
+              "end": 50
+            },
+            {
+              "id": "M5.25",
+              "name": "A repeated root",
+              "start": 51,
+              "end": 52
+            },
+            {
+              "id": "M5.26",
+              "name": "The missing direction",
+              "start": 53,
+              "end": 54
+            },
+            {
+              "id": "M5.27",
+              "name": "Approaching equal rates",
+              "start": 55,
+              "end": 56
+            },
+            {
+              "id": "M5.28",
+              "name": "Trace and determinant",
+              "start": 57,
+              "end": 58
+            },
+            {
+              "id": "M5.29",
+              "name": "Moving across the diagram",
+              "start": 59,
+              "end": 60
+            },
+            {
+              "id": "M5.30",
+              "name": "A chance to classify a system",
+              "start": 61,
+              "end": 62
+            },
+            {
+              "id": "M5.31",
+              "name": "Transient growth",
+              "start": 63,
+              "end": 64
+            },
+            {
+              "id": "M5.32",
+              "name": "From slopes to a Jacobian",
+              "start": 65,
+              "end": 66
+            }
+          ]
+        },
+        {
+          "name": "Compartments and population dynamics",
+          "index": 101,
+          "lessons": [
+            {
+              "id": "M5.33",
+              "name": "Three tanks in series",
+              "start": 67,
+              "end": 68
+            },
+            {
+              "id": "M5.34",
+              "name": "Delayed peaks in an open chain",
+              "start": 69,
+              "end": 70
+            },
+            {
+              "id": "M5.35",
+              "name": "Closing the circuit",
+              "start": 71,
+              "end": 72
+            },
+            {
+              "id": "M5.36",
+              "name": "Three connected habitats",
+              "start": 73,
+              "end": 74
+            },
+            {
+              "id": "M5.37",
+              "name": "Where to release animals",
+              "start": 75,
+              "end": 76
+            },
+            {
+              "id": "M5.38",
+              "name": "Adding reproduction",
+              "start": 77,
+              "end": 78
+            },
+            {
+              "id": "M5.39",
+              "name": "Persistence and composition",
+              "start": 79,
+              "end": 80
+            },
+            {
+              "id": "M5.40",
+              "name": "Seasonal arrivals",
+              "start": 81,
+              "end": 82
+            },
+            {
+              "id": "M5.41",
+              "name": "Closed compartments",
+              "start": 83,
+              "end": 84
+            },
+            {
+              "id": "M5.42",
+              "name": "An intermediate compartment",
+              "start": 85,
+              "end": 86
+            },
+            {
+              "id": "M5.43",
+              "name": "Predators and prey",
+              "start": 87,
+              "end": 88
+            },
+            {
+              "id": "M5.44",
+              "name": "Local rotation and a first integral",
+              "start": 89,
+              "end": 90
+            },
+            {
+              "id": "M5.45",
+              "name": "The lake equilibrium",
+              "start": 91,
+              "end": 92
+            },
+            {
+              "id": "M5.46",
+              "name": "A saddle at the lower threshold",
+              "start": 93,
+              "end": 94
+            },
+            {
+              "id": "M5.47",
+              "name": "The cost of an uneven split",
+              "start": 95,
+              "end": 96
+            },
+            {
+              "id": "M5.48",
+              "name": "Testing the prediction",
+              "start": 97,
+              "end": 98
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "page": 97,
+          "label": "Connected lakes",
+          "alt": "Lake A peaks just below 170 fish after 5.59 years. Lake B declines from 250 to 173 in ten years.",
+          "file": "sito/figure/sys97.svg"
+        },
+        {
+          "page": 42,
+          "label": "Saddle point",
+          "alt": "Trajectories approach along one invariant line and leave along another.",
+          "file": "sito/figure/sys42.svg"
+        },
+        {
+          "page": 70,
+          "label": "Three tanks",
+          "alt": "Salt moves down the chain. Tanks two and three peak at 2.77 and 6.88 minutes.",
+          "file": "sito/figure/sys70.svg"
+        },
+        {
+          "page": 79,
+          "label": "Birth rates",
+          "alt": "Three populations begin with 600 juveniles. The long-term outcomes are decline, persistence and growth.",
+          "file": "sito/figure/sys79.svg"
+        }
+      ],
+      "intro": "A channel connects the two lakes from Module 04. Can both lakes sustain the same catch? Follow the transfers, read the phase portrait and test a linear prediction against the full model."
     }
   ],
   "readings": [
@@ -1814,6 +2263,42 @@ window.CORSO = {
       "edition": "Paul Dawkins, Lamar University, Differential Equations",
       "page": 51,
       "module": 4
+    },
+    {
+      "year": "Lamar",
+      "title": "Systems of Differential Equations",
+      "url": "https://tutorial.math.lamar.edu/Classes/DE/SystemsDE.aspx",
+      "description": "Turn an equation of order two into two equations of order one.",
+      "edition": "Paul Dawkins, Lamar University",
+      "page": 15,
+      "module": 5
+    },
+    {
+      "year": "MIT",
+      "title": "Qualitative Behavior and Phase Portraits",
+      "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/",
+      "description": "Classify the motion near an equilibrium from the trace and determinant.",
+      "edition": "MIT OpenCourseWare, 18.03SC, Unit IV",
+      "page": 35,
+      "module": 5
+    },
+    {
+      "year": "Lamar",
+      "title": "Repeated Eigenvalues",
+      "url": "https://tutorial.math.lamar.edu/Classes/DE/RepeatedEigenvalues.aspx",
+      "description": "Find the missing independent solution when a repeated root has just one eigenvector direction.",
+      "edition": "Paul Dawkins, Lamar University",
+      "page": 53,
+      "module": 5
+    },
+    {
+      "year": "MIT",
+      "title": "Linearization Near Critical Points",
+      "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/linearization-near-critical-points/",
+      "description": "Compare a nonlinear trajectory with the one predicted by its Jacobian.",
+      "edition": "MIT OpenCourseWare, 18.03SC, Unit IV",
+      "page": 65,
+      "module": 5
     }
   ]
 };

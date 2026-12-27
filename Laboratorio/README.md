@@ -2,16 +2,17 @@
 
 [Course](../README.md) · [Complex numbers](../Slide/Modulo_01/README.md) · [Differential equations](../Slide/Modulo_02/README.md)
 
-All four scripts use only Python 3 and its standard library. Run them from the project root.
+All five scripts use only Python 3 and its standard library. Run them from the project root.
 
 ```sh
 python3 Laboratorio/complex_numbers.py
 python3 Laboratorio/ode.py
 python3 Laboratorio/linear.py
 python3 Laboratorio/substitutions.py
+python3 Laboratorio/systems.py
 ```
 
-[Module 01](complex_numbers.py) contains six worked examples on complex numbers. [Module 02](ode.py) contains seven short experiments. [Module 03](linear.py) checks twelve population examples, nine equations, four economic models and the response to forcing. [Module 04](substitutions.py) checks fifteen solutions and compares two fishing rules.
+[Module 01](complex_numbers.py) contains six worked examples on complex numbers. [Module 02](ode.py) contains seven short experiments. [Module 03](linear.py) checks twelve population examples, nine equations, four economic models and the response to forcing. [Module 04](substitutions.py) checks fifteen solutions and compares two fishing rules. [Module 05](systems.py) studies transfers, eigenvectors and the limits of linearisation.
 
 ### Complex numbers
 
@@ -76,3 +77,21 @@ Use Python 3.8 or later. All lake parameters are illustrative. No data files are
 | 71–72 | Compare a catch of 80 fish per year with a catch rate of 0.32 per year, starting at 250 fish. |
 
 The five-point derivative uses interior points on each branch. The script divides the absolute slope error by one plus the magnitude of the prescribed slope. It also integrates the lake models independently with a fourth-order Runge–Kutta method. Change the initial stock in both models and check whether the initial catches still agree.
+
+### Linear systems and population dynamics
+
+[Study guide](../Slide/Modulo_05/README.md) · [Python script](systems.py)
+
+Run `python3 Laboratorio/systems.py` using Python 3.8 or later. The population data are illustrative. No external files are needed.
+
+| Slides | Investigation |
+| --- | --- |
+| 7–32 | Multiply the matrices by the proposed vectors. Check the forced solution and the total in the two reserves. |
+| 51–56 | Compare the repeated-root formula with nearby exit rates. Test the direct quotient and `expm1`. |
+| 67–72 | Track the salt balance. Locate the maxima in the open chain and check the conserved mass in the closed circuit. |
+| 73–80 | Move a release of animals between habitats. Change the birth rate per adult across the persistence threshold. |
+| 81–82 | Recover the phase lag from a clock and a forced balance. |
+| 87–90 | Measure the delay between peaks and the numerical drift in the conserved quantity as the step shrinks. |
+| 91–98 | Compare the two stocks with their linear prediction. Locate the first maximum and the first zero at three step sizes. |
+
+The fourth-order Runge–Kutta solver advances all coordinates together. The event calculation brackets a downward crossing and bisects the step with a new integration from the last accepted state. The prediction under a fixed quota ends when either stock first reaches zero.

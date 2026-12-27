@@ -1,0 +1,2262 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile three times with XeLaTeX. The first pass sets the references.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2} % English labels in the shared drawings
+\input{comune/sistemi.tex}
+
+% Ars Modellandi Mathematica. Layout adapted from Ars Computandi Quantica.
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% The fonts are distributed with the project.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\hfill{\ttfamily AMM\quad/\quad MODULE 05\quad/\quad\DueCifre{\insertframenumber}}\par\smallskip
+    \hrule\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+% The wordmark returns to the cover offline. No public course URL is assumed.
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{05}
+\providecommand{\ParteCorrente}{}
+
+\providecommand{\AutoriBrevi}{M. De Corato}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Typographic coordinate system. Origin at the upper left corner.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[anchor]{x}{y}{size}{color}{text}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% The AMM Laplacian is drawn in comune/marchio.tex.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\hyperlink{page1}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{835}{677}{18}{azzurro}{\hyperlink{contents}{Contents}\qquad\hyperlink{\IndiceParte}{\NomeParte}\qquad\hyperlink{page102}{Sources}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily M\NumeroModulo\quad p. \DueCifre{#1}}}
+\colorlet{pianoFisico}{azzurro}
+\definecolor{pianoTeorico}{HTML}{6CDEC4}
+\colorlet{pianoCodice}{ambra}
+\definecolor{corsoRosso}{HTML}{FF8682}
+\definecolor{corsoRossoScuro}{HTML}{FFA493}
+\definecolor{corsoGrigio}{HTML}{83919B}
+\colorlet{corsoGrigioChiaro}{testata}
+\colorlet{corsoTesto}{testo}
+\definecolor{corsoRosa}{HTML}{362024}
+\colorlet{corsoRosaTitolo}{corsoRosa}
+\colorlet{corsoAzzurroChiaro}{fondoA}
+\definecolor{corsoVerdeChiaro}{HTML}{11302D}
+\colorlet{corsoOcraChiaro}{fondoB}
+\colorlet{SemSecondario}{secondario}
+\colorlet{SemAccento}{azzurro}
+\colorlet{SemCarta}{sfondo}
+\colorlet{SemTesto}{testo}
+\colorlet{SemFiletto}{bordo}
+\colorlet{SemOro}{ambra}
+\colorlet{SemFondo}{testata}
+\newcommand{\DisegnoStatico}[1]{%
+ \colorlet{black}{chiaro}\colorlet{white}{sfondo}\colorlet{gray}{grigio}%
+ \color{testo}\fontsize{10.7}{13.1}\selectfont
+ #1}
+% Grid in page units. The blocks are measured before typesetting.
+\newsavebox{\CorpoACQ}
+\newsavebox{\SchemaACQ}
+\newsavebox{\NotaACQ}
+\newlength{\AltezzaACQ}
+\newlength{\AltoACQ}
+\newcommand{\StileCorpo}{%
+ \fontsize{10.6}{13.1}\selectfont\raggedright
+ \setlength{\abovedisplayskip}{2.8pt}\setlength{\belowdisplayskip}{2.8pt}%
+ \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}%
+ \setlength{\arraycolsep}{3pt}\setlength{\parskip}{2.4pt}\emergencystretch=1.2em}
+\newcommand{\Testata}[2]{%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}
+ \end{PaginaACQ}}
+\newcommand{\MargineInferiore}[1]{%
+ \ifstrempty{#1}{\setlength{\AltezzaACQ}{624\ACQu}}{%
+  \sbox{\NotaACQ}{\begin{minipage}{1148\ACQu}\fontsize{8.55}{10.3}\selectfont\raggedright\color{secondario}#1\end{minipage}}%
+  \setlength{\AltezzaACQ}{\dimexpr 601\ACQu-\ht\NotaACQ-\dp\NotaACQ\relax}%
+  \begin{PaginaACQ}
+  \node[anchor=south west] at (76,614) {\usebox{\NotaACQ}};
+  \draw[ambra,line width=4\ACQu] (53,615) -- ++(0pt,\dimexpr\ht\NotaACQ+\dp\NotaACQ\relax);
+  \end{PaginaACQ}}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\tikzset{gaxis/.style={corsoTesto!40!sfondo,->},
+  ginitial/.style={pianoFisico,line width=1.1pt,->},
+  gfinal/.style={corsoRosso,line width=1.1pt,->},
+  gaux/.style={corsoTesto!35!sfondo,dashed}}
+\newcommand{\norma}[1]{\left\|#1\right\|}
+\tikzset{rcaxis/.style={->,>=Latex,draw=gray!70!sfondo,line width=.65pt},rcvec/.style={->,>=Latex,line width=1.4pt},rclabel/.style={font=\small,align=center},rcsmall/.style={font=\footnotesize,align=center},rcbox/.style={draw=pianoFisico,fill=pianoFisico!5!sfondo,rounded corners=2pt,align=center,inner sep=5pt,font=\small},rcgate/.style={draw=pianoFisico,fill=white,minimum width=.72cm,minimum height=.62cm,font=\small},rcnote/.style={font=\small,align=center,text width=5.8cm}}
+
+% The limits of the boxes are computed from the size of the contents.
+\newcommand{\Esempio}[3]{%
+ \MargineInferiore{#3}%
+ \sbox{\CorpoACQ}{\begin{minipage}{660\ACQu}\StileCorpo #1\end{minipage}}%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#2}}%
+ \setlength{\AltoACQ}{\dimexpr\AltezzaACQ-168\ACQu\relax}%
+ \begin{PaginaACQ}
+ \node[anchor=west] at (51,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{max totalheight=\AltoACQ}{\usebox{\CorpoACQ}}};
+ \node[anchor=center] at (984,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{width=482\ACQu,max totalheight=\AltoACQ}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\Equazione}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{%
+ \adjustbox{max width=\linewidth}{\(\displaystyle #1\)}}\par\smallskip}
+\newcommand{\Apertura}[5]{%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#5}}%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{51}{196}{26}{azzurro}{\ttfamily #2}
+ \node[anchor=west,text=chiaro,font={\TitoliACQ\Corpo{53}}] at (51,317)
+  {\adjustbox{max width=626\ACQu,max totalheight=159\ACQu}{\shortstack[l]{#3}}};
+ \node[anchor=north west,text=testo,font={\sffamily\Corpo{26}},text width=609\ACQu,align=left,execute at begin node={\raggedright\hyphenpenalty=10000}] at (52,439)
+  {#4};
+ \node at (968,357) {\adjustbox{width=504\ACQu,max totalheight=454\ACQu}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\VoceIndice}[6]{%
+ \Scrivi{#1}{#2}{22}{azzurro}{\ttfamily\hyperlink{#3}{#4}}
+ \Scrivi{#1+55}{#2}{23.6}{chiaro}{\hyperlink{#3}{\adjustbox{max width=454\ACQu}{#5}}}
+ \Scrivi[east]{#1+560}{#2}{20.5}{secondario}{\ttfamily\hyperlink{#3}{#6}}
+ \Linea[griglia]{#1}{#2+34}{#1+560}{#2+34}{1.2}}
+\newcommand{\ParteIndice}[6]{%
+ \Scrivi{52}{#1}{28}{azzurro}{\ttfamily\hyperlink{parte#2}{#3}}
+ \Scrivi{145}{#1}{34}{chiaro}{\hyperlink{parte#2}{\RubricheACQ #4}}
+ \Scrivi{145}{#1+46}{24}{secondario}{#5}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{indiceparte#2}{Index\quad#6}}
+ \Linea[griglia]{52}{#1+84}{1228}{#1+84}{1.5}}
+
+
+\title{Linear systems and population dynamics}
+\subtitle{Flows, eigenvalues and stability}
+\author{Based on lectures by Marzio De Corato}
+\institute{Advanced Calculus and Stochastic Processes}
+\date{}
+\hypersetup{pdftitle={Ars Modellandi Mathematica. Module 05. Linear systems and population dynamics},
+  pdfsubject={Migration, life stages and the geometry of linear systems. CC BY-NC-SA 4.0},
+  pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
+  pdflang={en-US},pdfstartview=Fit}
+\renewcommand{\NumeroModulo}{05}
+\newcommand{\IndiceParte}{page3}
+\newcommand{\NomeParte}{Case 01}
+\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Sistemi_Di_Equazioni/LinSys.pdf}
+\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO}
+\newcommand{\CourseFour}{https://github.com/marzione00/Ars_Modellandi_Mathematica/blob/main/Slide/Modulo_04/Modulo_04_en.pdf}
+\newcommand{\CourseThree}{https://github.com/marzione00/Ars_Modellandi_Mathematica/blob/main/Slide/Modulo_03/Modulo_03_en.pdf}
+\newcommand{\SystemsURL}{https://tutorial.math.lamar.edu/Classes/DE/SystemsDE.aspx}
+\newcommand{\PhaseURL}{https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/}
+\newcommand{\RepeatURL}{https://tutorial.math.lamar.edu/Classes/DE/RepeatedEigenvalues.aspx}
+\newcommand{\LocalURL}{https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/linearization-near-critical-points/}
+\newcommand{\TeachingNote}[3]{%
+ \note{\textbf{Notes}\par\smallskip
+ \textbullet\enspace #1\par\medskip
+ \textbullet\enspace #2\par
+ \vspace{1.35\baselineskip}
+ \textbf{Sources}\par\smallskip
+ \textbullet\enspace #3}}
+\newcommand{\SourceRow}[5]{%
+ \Scrivi{52}{#1}{21}{azzurro}{\ttfamily #2}
+ \Scrivi{163}{#1}{24}{chiaro}{\adjustbox{max width=806\ACQu}{#3}}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{page#4}{#5}}
+ \Linea[griglia]{52}{#1+26}{1228}{#1+26}{1.2}}
+\begin{document}
+% SLIDE [m05:001] Linear systems and population dynamics
+\pdfbookmark[0]{Linear systems and population dynamics}{module}
+\begin{frame}{Linear systems and population dynamics}
+\hypertarget{page1}{}
+\begin{PaginaACQ}
+  \Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \hyperlink{contents}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 05\quad/\quad DIFFERENTIAL EQUATIONS}
+  \Linea[griglia]{54}{105}{1226}{105}{2}
+  \Marchio{862}{181}{345}
+  \Scrivi{51}{274}{68}{chiaro}{\TitoliACQ Linear systems\\\TitoliACQ and population\\\TitoliACQ \textcolor{azzurro}{dynamics}}
+  \Scrivi{55}{459}{29}{testo}{Flows, eigenvalues and stability}
+  \Scrivi{55}{513}{23.33}{secondario}{Advanced Calculus and Stochastic Processes}
+  \Linea[griglia]{54}{613}{1226}{613}{2}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
+  \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\TeachingNote{Ask whether a channel can sustain two annual catches. Keep the two initial stocks from Module 04 and change only the connection between them.}
+{The lecture moves from balances to phase portraits and then returns to the lakes. All population counts and rates are illustrative.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 1–68.} Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
+\end{frame}
+
+
+% SLIDE [m05:002] Can migration sustain both catches?
+\renewcommand{\ParteCorrente}{A CHANNEL BETWEEN TWO LAKES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[1]{Can migration sustain both catches?}{ammfive2}
+\begin{frame}{Can migration sustain both catches?}
+\hypertarget{page2}{}
+\Testata{2}{\insertframetitle}
+\Esempio{%
+Lake A holds 150 fish and lake B holds 250. Each lake supplies 80 fish a year. In both lakes the annual recruitment rate is
+\Equazione{G(N)=0.6N(1-N/600).}A channel opens. Fish move in each direction at a per capita rate of $0.20$ per year.%
+}{\Grafico{2}}{%
+Before the channel opens, lake A loses 12.5 fish per year and lake B gains 7.5. Which rate changes sign?}
+\TeachingNote{Use the fixed catch from Module 04 throughout. The quantities 150 and 250 are the two initial stocks, measured at the same instant.}
+{Ask for two predictions, one about the smaller stock and another about the total. Keep both predictions for the last six slides.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:003] Which lake gains fish today?
+\renewcommand{\ParteCorrente}{A CHANNEL BETWEEN TWO LAKES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Which lake gains fish today?}{ammfive3}
+\begin{frame}{Which lake gains fish today?}
+\hypertarget{page3}{}
+\Testata{3}{\insertframetitle}
+\Esempio{%
+The two streams through the channel carry $0.2(150)=30$ and $0.2(250)=50$ fish per year. Lake A gains 20 on balance.
+\Equazione{A'(0)=-12.5+20=7.5}What happens to the combined stock?%
+}{\Grafico{3}}{%
+Both rates change sign. Lake B now loses 12.5 fish per year, so the two lakes together still lose 5.}
+\TeachingNote{The instantaneous flows have units of fish per year. Multiplying an initial flow by a year assumes it remains constant throughout the year.}
+{At an equal split of 200 fish per lake the total would also be 400, yet both rates would vanish. The distribution matters.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:004] Contents of the module
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\IndiceParte}{page2}
+\renewcommand{\NomeParte}{Opening}
+\pdfbookmark[1]{Contents of the module}{ammfive4}
+\begin{frame}{Contents of the module}
+\hypertarget{page4}{}\hypertarget{contents}{}
+\Testata{4}{\insertframetitle}
+\begin{PaginaACQ}
+\ParteIndice{222}{1}{I}{From populations to linear systems}{State variables, transfers, independent modes and initial data.}{05–34}
+\ParteIndice{372}{2}{II}{Geometry, eigenvalues and stability}{Phase portraits, repeated roots and local approximations.}{35–66}
+\ParteIndice{522}{3}{III}{Compartments and population dynamics}{Mixing, migration, reproduction and the catch in two connected lakes.}{67–98}
+\end{PaginaACQ}
+\TeachingNote{Select a part title to open its first slide. The links on the right open the corresponding topic indexes. The footer opens the reference guide.}
+{Ask which rates move individuals between groups and which rates change the total. Check each answer with the column sums.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 1–68.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–6.3.}
+\end{frame}
+
+
+% SLIDE [m05:005] What must a survey record?
+\renewcommand{\ParteCorrente}{CHOOSING A STATE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[1]{What must a survey record?}{ammfive5}
+\begin{frame}{What must a survey record?}
+\hypertarget{page5}{}\hypertarget{parte1}{}
+\Testata{5}{\insertframetitle}
+\Esempio{%
+Suppose the survey reports only 400 fish. The stocks could be $(200,200)$ or $(150,250)$. Compare the two recruitment totals.
+\Equazione{2G(200)=160}The annual catch across both lakes is 160.%
+}{\Grafico{5}}{%
+The unequal split produces only 155 fish per year. One total can describe two different futures.}
+\TeachingNote{Ask students to propose a second statistic. One local count, a fraction or a signed difference would all distinguish the two allocations.}
+{The loss of information comes from the quadratic growth law. If recruitment were proportional to stock, the sum would suffice for the total.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:006] Writing two balances
+\renewcommand{\ParteCorrente}{CHOOSING A STATE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Writing two balances}{ammfive6}
+\begin{frame}{Writing two balances}
+\hypertarget{page6}{}
+\Testata{6}{\insertframetitle}
+\Esempio{%
+Put $f(N)=G(N)-80$ and let $m$ denote the migration rate. Every departure arrives in the other lake.
+\Equazione{\begin{aligned} A'&=f(A)+m(B-A),\\B'&=f(B)+m(A-B).\end{aligned}}Which terms disappear on addition?%
+}{\Grafico{6}}{%
+The state is the ordered pair $(A,B)$. Its sum satisfies $(A+B)'=f(A)+f(B)$.}
+\TeachingNote{Write the two diagonal losses before the incoming terms. Setting $m=0$ must recover the independent equations from Module 04.}
+{This is an autonomous nonlinear system. Later we approximate it near one equilibrium. We stop the fixed-catch model when either stock first reaches zero.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:007] A corridor between two reserves
+\renewcommand{\ParteCorrente}{TWO CONNECTED RESERVES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A corridor between two reserves}{ammfive7}
+\begin{frame}{A corridor between two reserves}
+\hypertarget{page7}{}
+\Testata{7}{\insertframetitle}
+\Esempio{%
+Return to the 1,000 animals of Module 03. Births and deaths are negligible. The annual transfer rates are 0.06 from west to east and 0.04 in reverse.
+\Equazione{W'=-0.06W+0.04E}Write the eastern balance using the same two flows.%
+}{\Grafico{7}}{%
+Every loss in the west is a gain in the east. Hence $E'=0.06W-0.04E$.}
+\TeachingNote{The two coefficients are rates per year. Draw the arrows before multiplying each rate by the population at its tail.}
+{With 800 in the west, the corridor carries 48 animals eastward and 8 westward per year at the start.}
+{\href{\CourseThree}{Module 03, slides 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:008] Equal counts or balanced flows?
+\renewcommand{\ParteCorrente}{TWO CONNECTED RESERVES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Equal counts or balanced flows?}{ammfive8}
+\begin{frame}{Equal counts or balanced flows?}
+\hypertarget{page8}{}
+\Testata{8}{\insertframetitle}
+\Esempio{%
+Adding the two equations gives $W+E=1{,}000$. At equal counts the annual flows are 30 east and 20 west.
+\Equazione{0.06W=0.04E}Which pair of counts keeps both populations constant?%
+}{\Grafico{8}}{%
+At $(400,600)$ each direction carries 24 animals per year. Equal counts would still give a net flow east.}
+\TeachingNote{The conservation equation selects one point on a whole line of equilibria. Change the total and the equilibrium moves along that line.}
+{Use the initial rates to sketch the direction of travel. At 500 animals in the west the western count is still falling.}
+{\href{\CourseThree}{Module 03, slides 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:009] Following a cohort of hatchlings
+\renewcommand{\ParteCorrente}{LIFE STAGES AND LOSSES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Following a cohort of hatchlings}{ammfive9}
+\begin{frame}{Following a cohort of hatchlings}
+\hypertarget{page9}{}
+\Testata{9}{\insertframetitle}
+\Esempio{%
+A cohort begins with 600 juveniles and no adults. Juveniles mature at rate 0.4 per year. Both stages lose individuals at rate 0.2 per year.
+\Equazione{J'=-0.6J,\qquad A'=0.4J-0.2A.}What is the initial rate of change of each count?%
+}{\Grafico{9}}{%
+Juveniles decline at 360 per year and adults increase at 240. The cohort loses 120 per year.}
+\TeachingNote{Keep the same 600 individuals under observation. New hatchlings would change the question from a cohort study to a population model.}
+{The maturation term occurs with opposite signs in the two balances. Mortality appears only as an outflow.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:010] A check on every census
+\renewcommand{\ParteCorrente}{LIFE STAGES AND LOSSES}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A check on every census}{ammfive10}
+\begin{frame}{A check on every census}
+\hypertarget{page10}{}
+\Testata{10}{\insertframetitle}
+\Esempio{%
+Let $T=J+A$. Both stages have the same mortality rate. Add the balances before solving either of them.
+\Equazione{T'=-0.2T,\qquad T(0)=600.}What fraction of the cohort remains after five years?%
+}{\Grafico{10}}{%
+The fraction is $e^{-1}$, about 37 percent. The two counts must sum to about 221 at year five.}
+\TeachingNote{If juvenile and adult mortality differed, the derivative of the total would depend on its composition. Compare this with the two lakes.}
+{Substituting $J=600e^{-0.6t}$ gives $A=600(e^{-0.2t}-e^{-0.6t})$. This recovers the curve from Module 03.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:011] One column for each origin
+\renewcommand{\ParteCorrente}{READING A MATRIX BY COLUMNS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{One column for each origin}{ammfive11}
+\begin{frame}{One column for each origin}
+\hypertarget{page11}{}
+\Testata{11}{\insertframetitle}
+\Esempio{%
+Stack the counts in a column and keep their order fixed. The first column records what one juvenile contributes to both rates.
+\Equazione{\binom{J'}{A'}=\begin{pmatrix}-.6&0\\.4&-.2\end{pmatrix}\binom{J}{A}.}What does the zero entry say?%
+}{\Grafico{11}}{%
+An adult contributes no new juveniles in this cohort. Both columns sum to $-0.2$ per year.}
+\TeachingNote{Read down the first column with 100 juveniles and no adults. The output is $(-60,40)^T$ animals per year.}
+{The column convention matters when we compare the system with a transition matrix later in the course.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:012] A conservation test
+\renewcommand{\ParteCorrente}{READING A MATRIX BY COLUMNS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A conservation test}{ammfive12}
+\begin{frame}{A conservation test}
+\hypertarget{page12}{}
+\Testata{12}{\insertframetitle}
+\Esempio{%
+Write $\mathbf x'=M\mathbf x$ and let $\mathbf 1$ be a column of ones. The total is $\mathbf 1^T\mathbf x$.
+\Equazione{\frac{d}{dt}\mathbf 1^T\mathbf x=\mathbf 1^TM\mathbf x.}Which condition conserves the total for every initial state?%
+}{\Grafico{12}}{%
+Every column must sum to zero. The reserve matrix passes this test. The cohort matrix records losses.}
+\TeachingNote{Sufficiency follows by multiplication. For necessity, test the derivative at each unit vector at time zero.}
+{For a weighted total replace the row of ones by the weights. This is useful when the state records concentrations in vessels of different volumes.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:013] Time-dependent rates
+\renewcommand{\ParteCorrente}{INPUTS AND INTERACTIONS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Time-dependent rates}{ammfive13}
+\begin{frame}{Time-dependent rates}
+\hypertarget{page13}{}
+\Testata{13}{\insertframetitle}
+\Esempio{%
+A changing season can alter a transfer rate. An external release can add animals independently of the current stock.
+\Equazione{\mathbf x'=M(t)\mathbf x+\mathbf b(t).}In which term would you place a scheduled release of 30 animals per year into the west?%
+}{\Grafico{13}}{%
+The input is $\mathbf b=(30,0)^T$. With purely internal transfers, the total now increases at 30 animals per year.}
+\TeachingNote{Call the system homogeneous if the external term vanishes. The coefficients may still depend on time.}
+{Distinguish a release rate from a single release of 30 animals, which would produce a jump in the state.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 5–6.} \href{\SystemsURL}{P. Dawkins, Systems of Differential Equations.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1.}
+\end{frame}
+
+
+% SLIDE [m05:014] A test for linearity
+\renewcommand{\ParteCorrente}{INPUTS AND INTERACTIONS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A test for linearity}{ammfive14}
+\begin{frame}{A test for linearity}
+\hypertarget{page14}{}
+\Testata{14}{\insertframetitle}
+\Esempio{%
+In the lake model the transfer $m(B-A)$ doubles when both stocks double. Recruitment behaves differently.
+\Equazione{G(2N)-2G(N)=-0.002N^2.}Which part of the model couples the lakes? Which part makes the dynamics nonlinear?%
+}{\Grafico{14}}{%
+Migration couples the equations. Crowding makes them nonlinear. A fixed quota contributes a constant input.}
+\TeachingNote{Apply the scaling test to the recruitment term on its own. The complete affine system with a nonzero input also fails the homogeneous scaling test.}
+{Even a single isolated lake has nonlinear growth. Coupling and nonlinearity answer different questions.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 5–6.} \href{\SystemsURL}{P. Dawkins, Systems of Differential Equations.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1.}
+\end{frame}
+
+
+% SLIDE [m05:015] One displacement, two measurements
+\renewcommand{\ParteCorrente}{FROM ORDER TWO TO DIMENSION TWO}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{One displacement, two measurements}{ammfive15}
+\begin{frame}{One displacement, two measurements}
+\hypertarget{page15}{}
+\Testata{15}{\insertframetitle}
+\Esempio{%
+A damped oscillator has displacement $y$ satisfying
+\Equazione{y''+4y'+3y=0.}Two objects pass through $y=1$ with different velocities. Can the displacement alone determine where each goes next?%
+}{\Grafico{15}}{%
+Use $x_1=y$ and $x_2=y'$. The state records both displacement and velocity.}
+\TeachingNote{At the same displacement a positive velocity and a negative velocity give opposite initial motions. Plot the two points in state space.}
+{The two coordinates have different units. Each row of the matrix must produce the units of the corresponding derivative.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 5–6.} \href{\SystemsURL}{P. Dawkins, Systems of Differential Equations.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1.}
+\end{frame}
+
+
+% SLIDE [m05:016] Recovering the scalar equation
+\renewcommand{\ParteCorrente}{FROM ORDER TWO TO DIMENSION TWO}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Recovering the scalar equation}{ammfive16}
+\begin{frame}{Recovering the scalar equation}
+\hypertarget{page16}{}
+\Testata{16}{\insertframetitle}
+\Esempio{%
+Differentiate the first coordinate and use the original equation for the second.
+\Equazione{\binom{x_1'}{x_2'}=\begin{pmatrix}0&1\\-3&-4\end{pmatrix}\binom{x_1}{x_2}.}Eliminate $x_2$ to check the conversion.%
+}{\Grafico{16}}{%
+The second row says $x_1''=-3x_1-4x_1'$. Both initial measurements survive the conversion.}
+\TeachingNote{For $y(0)=1$ and $y'(0)=0$ the initial acceleration is $-3$. Check the downward arrow at $(1,0)$.}
+{For higher orders take successive derivatives up to order $n-1$. The last equation supplies the highest derivative.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 5–6.} \href{\SystemsURL}{P. Dawkins, Systems of Differential Equations.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1.}
+\end{frame}
+
+
+% SLIDE [m05:017] Eliminating the juvenile count
+\renewcommand{\ParteCorrente}{RECOVERING A SECOND-ORDER LAW}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Eliminating the juvenile count}{ammfive17}
+\begin{frame}{Eliminating the juvenile count}
+\hypertarget{page17}{}
+\Testata{17}{\insertframetitle}
+\Esempio{%
+The adult balance contains $J$. Differentiate it and use the juvenile equation.
+\Equazione{A''=0.4(-0.6J)-0.2A'.}Replace $0.4J$ by $A'+0.2A$. Which second-order equation results?%
+}{\Grafico{17}}{%
+The adult count satisfies $A''+0.8A'+0.12A=0$, with $A(0)=0$ and $A'(0)=240$.}
+\TeachingNote{The elimination divides only by the nonzero maturation coefficient. If it vanished, adults would evolve independently and their counts could not reveal juveniles.}
+{The two decay rates can now be found from a quadratic. Compare them with the diagonal of the triangular matrix.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:018] The adult maximum
+\renewcommand{\ParteCorrente}{RECOVERING A SECOND-ORDER LAW}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The adult maximum}{ammfive18}
+\begin{frame}{The adult maximum}
+\hypertarget{page18}{}
+\Testata{18}{\insertframetitle}
+\Esempio{%
+The roots are $-0.6$ and $-0.2$. The initial conditions give
+\Equazione{A(t)=600(e^{-0.2t}-e^{-0.6t}).}When does maturation exactly balance adult mortality?%
+}{\Grafico{18}}{%
+At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At that instant $A=2J$.}
+\TeachingNote{The balance $0.4J=0.2A$ gives a geometric test for the maximum. The state crosses the line $A=2J$.}
+{Before the crossing the adult derivative is positive. Afterwards it is negative even though juveniles continue to mature.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:019] Combining two motions
+\renewcommand{\ParteCorrente}{SUPERPOSITION AND INDEPENDENCE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Combining two motions}{ammfive19}
+\begin{frame}{Combining two motions}
+\hypertarget{page19}{}
+\Testata{19}{\insertframetitle}
+\Esempio{%
+Suppose $\mathbf u'=M(t)\mathbf u$ and $\mathbf v'=M(t)\mathbf v$. Form $\mathbf x=a\mathbf u+b\mathbf v$ with constant coefficients.
+\Equazione{\mathbf x'=aM\mathbf u+bM\mathbf v=M\mathbf x.}What changes if the coefficients vary with time?%
+}{\Grafico{19}}{%
+Variable coefficients contribute $a'\mathbf u+b'\mathbf v$. Constant combinations solve the homogeneous system directly.}
+\TeachingNote{For fixed inputs, summing two forced solutions doubles the input. Their difference cancels it, a fact used on the next pair of slides.}
+{In a population example some combinations have negative components. Superposition describes a mathematical solution space, with feasibility checked separately.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1.}
+\end{frame}
+
+
+% SLIDE [m05:020] Can we prescribe any initial pair?
+\renewcommand{\ParteCorrente}{SUPERPOSITION AND INDEPENDENCE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Can we prescribe any initial pair?}{ammfive20}
+\begin{frame}{Can we prescribe any initial pair?}
+\hypertarget{page20}{}
+\Testata{20}{\insertframetitle}
+\Esempio{%
+For the original example take $M=\left(\begin{smallmatrix}4&-3\\6&-7\end{smallmatrix}\right)$. Two solutions are
+\Equazione{\mathbf u=e^{2t}\binom32,\qquad\mathbf v=e^{-5t}\binom13.}Check their derivatives and form the determinant at zero.%
+}{\Grafico{20}}{%
+The determinant is $3\cdot3-2\cdot1=7$. Every initial pair has a unique expansion in these two directions.}
+\TeachingNote{Compute $M(3,2)^T=(6,4)^T$ and $M(1,3)^T=(-5,-15)^T$. Each derivative therefore agrees with the matrix product.}
+{The determinant at time $t$ is $7e^{-3t}$. A single nonsingular initial matrix suffices by uniqueness for continuous coefficients.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1.}
+\end{frame}
+
+
+% SLIDE [m05:021] Removing an external input
+\renewcommand{\ParteCorrente}{A PARTICULAR SOLUTION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Removing an external input}{ammfive21}
+\begin{frame}{Removing an external input}
+\hypertarget{page21}{}
+\Testata{21}{\insertframetitle}
+\Esempio{%
+Consider $\mathbf x'=M\mathbf x+\mathbf b(t)$. Suppose one function $\mathbf p$ satisfies the full equation. Subtract it.
+\Equazione{(\mathbf x-\mathbf p)'=M(\mathbf x-\mathbf p).}How should we choose the initial data for this difference?%
+}{\Grafico{21}}{%
+Solve the homogeneous system from $\mathbf x_0-\mathbf p(0)$ and add $\mathbf p(t)$ back at the end.}
+\TeachingNote{The graph uses $x'=-x+2$ with $x(0)=4$ and $p(0)=2$. The gap evolves independently of the input.}
+{This argument also works for continuous time-dependent matrices. The constant-matrix exponential will enter only after we specialise.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1, Example 9, p. 279. The third component of the middle mode is negative.}
+\end{frame}
+
+
+% SLIDE [m05:022] Checking a three-component input
+\renewcommand{\ParteCorrente}{A PARTICULAR SOLUTION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Checking a three-component input}{ammfive22}
+\begin{frame}{Checking a three-component input}
+\hypertarget{page22}{}
+\Testata{22}{\insertframetitle}
+\Esempio{%
+Take the matrix shown at right and set
+\Equazione{\mathbf b(t)=\begin{pmatrix}-9t+13\\7t-15\\-6t+7\end{pmatrix},\qquad\mathbf p(t)=\begin{pmatrix}3t\\5\\2t\end{pmatrix}.}Does $\mathbf p$ solve the forced system?%
+}{\Grafico{22}}{%
+The product $M\mathbf p$ cancels all terms in $t$ and leaves $M\mathbf p+\mathbf b=(3,0,2)^T=\mathbf p'$.}
+\TeachingNote{The first component is $9t-10-9t+13=3$. The second is $-7t+15+7t-15=0$. The third is $6t-5-6t+7=2$.}
+{A linear trial function $ut+v$ would give $Mu$ by matching slopes and $u-Mv$ by matching constants. We still need three independent homogeneous solutions.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1, Example 9, p. 279. The third component of the middle mode is negative.}
+\end{frame}
+
+
+% SLIDE [m05:023] Motion along a fixed line
+\renewcommand{\ParteCorrente}{EXPONENTIAL SOLUTIONS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Motion along a fixed line}{ammfive23}
+\begin{frame}{Motion along a fixed line}
+\hypertarget{page23}{}
+\Testata{23}{\insertframetitle}
+\Esempio{%
+For a constant matrix $M$, try $\mathbf x(t)=s(t)\mathbf v$ with $\mathbf v\ne0$. A fixed direction requires $M\mathbf v=\lambda\mathbf v$.
+\Equazione{s'\mathbf v=s\lambda\mathbf v.}What time dependence follows?%
+}{\Grafico{23}}{%
+The amplitude is $s(t)=s(0)e^{\lambda t}$. The sign of a real eigenvalue determines growth or decay along that line.}
+\TeachingNote{A negative eigenvalue reverses the velocity relative to the position. The solution itself stays on its original ray for every finite time.}
+{For $\lambda=0$ the state remains fixed. This is the case that accounts for the reserve equilibrium.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 15–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 1, pp. 285–286.}
+\end{frame}
+
+
+% SLIDE [m05:024] Finding the permitted rates
+\renewcommand{\ParteCorrente}{EXPONENTIAL SOLUTIONS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Finding the permitted rates}{ammfive24}
+\begin{frame}{Finding the permitted rates}
+\hypertarget{page24}{}
+\Testata{24}{\insertframetitle}
+\Esempio{%
+A nonzero vector solves $(M-\lambda I)\mathbf v=0$ only when the matrix is singular. For a two-dimensional system,
+\Equazione{\det(M-\lambda I)=\lambda^2-(a+d)\lambda+ad-bc,}where $a,b$ form the first row and $c,d$ the second.%
+}{\Grafico{24}}{%
+Set the determinant to zero. Each root gives a linear system for the associated directions.}
+\TeachingNote{Expand $(a-\lambda)(d-\lambda)-bc$. Keep the sign of the off-diagonal product visible.}
+{The roots are also the characteristic rates of the scalar equation obtained by eliminating one coordinate when the coupling permits it.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 15–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 1, pp. 285–286.}
+\end{frame}
+
+
+% SLIDE [m05:025] Two rates with opposite signs
+\renewcommand{\ParteCorrente}{A GROWING AND A DECAYING MODE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Two rates with opposite signs}{ammfive25}
+\begin{frame}{Two rates with opposite signs}
+\hypertarget{page25}{}
+\Testata{25}{\insertframetitle}
+\Esempio{%
+Consider the system $x'=4x+2y$, $y'=3x-y$. Its characteristic equation is
+\Equazione{(4-\lambda)(-1-\lambda)-6=0.}Find the two roots and predict the motion along each eigenvector.%
+}{\Grafico{25}}{%
+The polynomial factors as $(\lambda-5)(\lambda+2)$. One direction grows and the other decays.}
+\TeachingNote{The determinant of the matrix is $-10$. The opposite signs can be predicted before computing the roots.}
+{Use the graph of the characteristic polynomial to distinguish the horizontal coordinate, a rate, from physical time.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 15–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 1, pp. 285–286.}
+\end{frame}
+
+
+% SLIDE [m05:026] Two invariant lines
+\renewcommand{\ParteCorrente}{A GROWING AND A DECAYING MODE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Two invariant lines}{ammfive26}
+\begin{frame}{Two invariant lines}
+\hypertarget{page26}{}
+\Testata{26}{\insertframetitle}
+\Esempio{%
+For $\lambda=5$ the first row gives $-x+2y=0$. For $\lambda=-2$ it gives $6x+2y=0$.
+\Equazione{\mathbf v_+=\binom21,\qquad\mathbf v_-=\binom{1}{-3}.}What happens to an initial state on the second line?%
+}{\Grafico{26}}{%
+A point on $y=-3x$ approaches the origin. A point on $y=x/2$ moves away from it unless it starts at zero.}
+\TeachingNote{Multiplying either vector by a nonzero number changes its length without changing its line. Mark both halves of each line.}
+{With the columns in the order shown the determinant is $-7$. Thus both coefficients are determined by the initial state.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 15–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 1, pp. 285–286.}
+\end{frame}
+
+
+% SLIDE [m05:027] A sign in the third component
+\renewcommand{\ParteCorrente}{CHECKING THE THIRD MODE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A sign in the third component}{ammfive27}
+\begin{frame}{A sign in the third component}
+\hypertarget{page27}{}
+\Testata{27}{\insertframetitle}
+\Esempio{%
+For the matrix on slide 22 the eigenvalues are $1,3,5$. At $\lambda=3$ the first and last rows require $v_2=0$. The middle row gives
+\Equazione{-v_1-2v_3=0.}Choose $v_1=2$. What must $v_3$ be?%
+}{\Grafico{27}}{%
+Use $(2,0,-1)^T$. Direct multiplication gives $(6,0,-3)^T$, three times the proposed vector.}
+\TeachingNote{The characteristic determinant is $(3-\lambda)((3-\lambda)^2-4)$. Test all three roots before finding their vectors.}
+{The original slides 12 and 13 show a positive third component for this choice of first component. The product test locates the sign error.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1, Example 9, p. 279. The third component of the middle mode is negative.}
+\end{frame}
+
+
+% SLIDE [m05:028] Completing the forced solution
+\renewcommand{\ParteCorrente}{CHECKING THE THIRD MODE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Completing the forced solution}{ammfive28}
+\begin{frame}{Completing the forced solution}
+\hypertarget{page28}{}
+\Testata{28}{\insertframetitle}
+\Esempio{%
+Let $V$ contain the three checked eigenvectors as columns. With $\mathbf p$ from slide 22,
+\Equazione{\mathbf x(t)=\mathbf p(t)+V\begin{pmatrix}c_1e^t\\c_2e^{3t}\\c_3e^{5t}\end{pmatrix}.}Choose initial data $(2,5,-1)^T$. Which mode remains?%
+}{\Grafico{28}}{%
+Subtract $\mathbf p(0)=(0,5,0)^T$. The remainder is the middle column of $V$, so only $c_2=1$ survives.}
+\TeachingNote{Check the other columns by multiplication. The determinant of the displayed matrix is $-16$, so the expansion is unique.}
+{At zero the derivative is $(3,0,2)^T+3(2,0,-1)^T$. The full equation should return the same vector.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1, Example 9, p. 279. The third component of the middle mode is negative.}
+\end{frame}
+
+
+% SLIDE [m05:029] The stationary distribution
+\renewcommand{\ParteCorrente}{RESOLVING THE RESERVE COUNTS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The stationary distribution}{ammfive29}
+\begin{frame}{The stationary distribution}
+\hypertarget{page29}{}
+\Testata{29}{\insertframetitle}
+\Esempio{%
+For the reserve matrix the column sums vanish. Its determinant is zero and its trace is $-0.10$.
+\Equazione{M\binom23=\binom00,\qquad M\binom{1}{-1}=-0.10\binom{1}{-1}.}Which mode carries the population total?%
+}{\Grafico{29}}{%
+The vector $(2,3)^T$ fixes the equilibrium ratio. The second direction redistributes animals without changing the total.}
+\TeachingNote{The row $(1,1)$ is a left eigenvector for zero. The column $(2,3)^T$ is a right eigenvector for zero. They answer different questions.}
+{Ask students to normalise the right eigenvector to unit sum. The two fractions are 0.4 and 0.6.}
+{\href{\CourseThree}{Module 03, slides 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:030] Decomposing the first census
+\renewcommand{\ParteCorrente}{RESOLVING THE RESERVE COUNTS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Decomposing the first census}{ammfive30}
+\begin{frame}{Decomposing the first census}
+\hypertarget{page30}{}
+\Testata{30}{\insertframetitle}
+\Esempio{%
+At time zero the two reserves contain 800 and 200 animals.
+\Equazione{\binom{800}{200}=200\binom23+400\binom{1}{-1}.}Only the second coefficient changes with time. Recover the western count.%
+}{\Grafico{30}}{%
+We obtain $W(t)=400+400e^{-0.1t}$. The other count is $600-400e^{-0.1t}$.}
+\TeachingNote{This solution agrees with the scalar calculation in Module 03. The stationary part already accounts for all 1,000 animals.}
+{The negative entry of the second mode represents a deficit relative to equilibrium. Both observed counts remain nonnegative.}
+{\href{\CourseThree}{Module 03, slides 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:031] How long does a difference last?
+\renewcommand{\ParteCorrente}{TIMING THE REDISTRIBUTION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{How long does a difference last?}{ammfive31}
+\begin{frame}{How long does a difference last?}
+\hypertarget{page31}{}
+\Testata{31}{\insertframetitle}
+\Esempio{%
+Measure the western excess above 400 animals. Each year its rate of change is proportional to the excess.
+\Equazione{\frac{W(t)-400}{W(0)-400}=e^{-0.10t}.}Find the time to remove half the initial excess.%
+}{\Grafico{31}}{%
+After $10\ln 2$ years, about 6.93, the counts are 600 and 400. Equal counts take twice as long.}
+\TeachingNote{The half-life concerns the distance from equilibrium. Halving the western population itself would require reaching its limiting value of 400.}
+{Sketch two successive halvings of the excess, from 400 to 200 and then from 200 to 100.}
+{\href{\CourseThree}{Module 03, slides 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:032] What can a survey identify?
+\renewcommand{\ParteCorrente}{TIMING THE REDISTRIBUTION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{What can a survey identify?}{ammfive32}
+\begin{frame}{What can a survey identify?}
+\hypertarget{page32}{}
+\Testata{32}{\insertframetitle}
+\Esempio{%
+Suppose field workers know the limiting western share is 0.4. Let the rates eastward and westward be $a$ and $b$.
+\Equazione{\frac{b}{a+b}=0.4.}Would doubling both rates change the limiting share?%
+}{\Grafico{32}}{%
+The share is unchanged. The half-life falls from 6.93 years to 3.47, so a timed observation can distinguish the rates.}
+\TeachingNote{If the decay rate $a+b$ is observed, multiplying it by the limiting share gives $b$. Subtraction gives $a$.}
+{This calculation assumes constant rates and no births or deaths. A survey conducted exactly at equilibrium carries no information about the relaxation time.}
+{\href{\CourseThree}{Module 03, slides 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:033] One matrix for all initial states
+\renewcommand{\ParteCorrente}{THE MATRIX EXPONENTIAL}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{One matrix for all initial states}{ammfive33}
+\begin{frame}{One matrix for all initial states}
+\hypertarget{page33}{}
+\Testata{33}{\insertframetitle}
+\Esempio{%
+For a constant matrix $M$ define
+\Equazione{e^{tM}=I+tM+\frac{t^2M^2}{2!}+\cdots.}Differentiate the series. What initial state does $e^{tM}\mathbf x_0$ have?%
+}{\Grafico{33}}{%
+The matrix starts at $I$ and its derivative is $Me^{tM}$. Each column evolves from a unit initial state.}
+\TeachingNote{Multiplication by the initial column combines the responses to the unit vectors. No assumption of diagonalisation is required.}
+{When $M=V D V^{-1}$, powers of $M$ simplify. The exponential becomes $V e^{tD}V^{-1}$ with a scalar exponential for each diagonal entry.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.6–5.7.}
+\end{frame}
+
+
+% SLIDE [m05:034] When an input arrives
+\renewcommand{\ParteCorrente}{THE MATRIX EXPONENTIAL}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{When an input arrives}{ammfive34}
+\begin{frame}{When an input arrives}
+\hypertarget{page34}{}
+\Testata{34}{\insertframetitle}
+\Esempio{%
+An input delivered at time $s$ evolves for $t-s$ time units. For continuous $\mathbf b$ and constant $M$,
+\Equazione{\mathbf x(t)=e^{tM}\mathbf x_0+\int_0^t e^{(t-s)M}\mathbf b(s)\,ds.}Which term supplies the initial condition?%
+}{\Grafico{34}}{%
+The integral starts at zero. Differentiating its upper limit contributes the current input $\mathbf b(t)$.}
+\TeachingNote{Apply the product rule to the first term and differentiate the integral under its sign. The remaining terms combine into $M\mathbf x(t)$.}
+{The graph splits the solution of $x'=-x+1$, $x(0)=2$, into $2e^{-t}$ and $1-e^{-t}$. A seasonal input will use the same calculation on slide 82.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.6–5.7.}
+\end{frame}
+
+
+% SLIDE [m05:035] A trajectory in the state plane
+\renewcommand{\ParteCorrente}{READING A PHASE PORTRAIT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[1]{A trajectory in the state plane}{ammfive35}
+\begin{frame}{A trajectory in the state plane}
+\hypertarget{page35}{}\hypertarget{parte2}{}
+\Testata{35}{\insertframetitle}
+\Esempio{%
+Take $x'=-x$ and $y'=-3y$. Start at $(2,2)$. Mark the state at times $0,\ln 2,2\ln 2$.
+\Equazione{x=2e^{-t},\qquad y=2e^{-3t}.}Which coordinate falls faster?%
+}{\Grafico{35}}{%
+The marked states are $(2,2)$, $(1,1/4)$ and $(1/2,1/32)$. The path bends towards the horizontal axis.}
+\TeachingNote{Eliminating time gives $y=x^3/4$ on this path. Restrict the curve to the initial quadrant and the stated time interval.}
+{An arrow gives the local direction. Its drawn length may have been normalised for readability.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:036] The slope of a trajectory
+\renewcommand{\ParteCorrente}{READING A PHASE PORTRAIT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The slope of a trajectory}{ammfive36}
+\begin{frame}{The slope of a trajectory}
+\hypertarget{page36}{}
+\Testata{36}{\insertframetitle}
+\Esempio{%
+At a point where $x'\ne0$, divide the vertical rate by the horizontal rate.
+\Equazione{\frac{dy}{dx}=\frac{-3y}{-x}=\frac{3y}{x}.}What happens to the path starting at $(0,2)$?%
+}{\Grafico{36}}{%
+The vertical axis is invariant. Along it $x$ stays zero and $y$ decays exponentially.}
+\TeachingNote{This is the ratio calculation from Module 04. Division by $x'$ omits the very path on which $x'$ vanishes everywhere.}
+{Check the axis directly in the time equations. A vertical tangent at one point alone would not prove invariance.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:037] Where is the velocity vertical?
+\renewcommand{\ParteCorrente}{NULLCLINES AND EQUILIBRIA}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Where is the velocity vertical?}{ammfive37}
+\begin{frame}{Where is the velocity vertical?}
+\hypertarget{page37}{}
+\Testata{37}{\insertframetitle}
+\Esempio{%
+For the original saddle system,
+\Equazione{x'=4x+2y,\qquad y'=3x-y,}the first rate vanishes on $y=-2x$. Evaluate the second rate at $(1,-2)$.%
+}{\Grafico{37}}{%
+The velocity there is $(0,5)$. The path crosses the line vertically. This line is the $x$-nullcline.}
+\TeachingNote{Read the first component as horizontal velocity. A vanishing component fixes the tangent direction at a regular point.}
+{The other nullcline is $y=3x$. At $(1,3)$ the velocity is $(10,0)$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:038] Where does motion stop?
+\renewcommand{\ParteCorrente}{NULLCLINES AND EQUILIBRIA}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Where does motion stop?}{ammfive38}
+\begin{frame}{Where does motion stop?}
+\hypertarget{page38}{}
+\Testata{38}{\insertframetitle}
+\Esempio{%
+A stationary state requires both derivatives to vanish.
+\Equazione{4x+2y=0,\qquad 3x-y=0.}How many equilibria does this system have? Compare the reserve matrix.%
+}{\Grafico{38}}{%
+The two lines meet only at the origin. In the reserve problem both equations vanish on the same line.}
+\TeachingNote{Every homogeneous linear system has the origin as an equilibrium. Invertibility makes it the only equilibrium.}
+{The line of reserve equilibria intersects each fixed-total line once. Stability must be discussed on the relevant set of states.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:039] A stable node
+\renewcommand{\ParteCorrente}{STABLE AND UNSTABLE NODES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A stable node}{ammfive39}
+\begin{frame}{A stable node}
+\hypertarget{page39}{}
+\Testata{39}{\insertframetitle}
+\Esempio{%
+Let $x'=-3x$ and $y'=-y$. Starting away from the horizontal axis, compare the two coordinates.
+\Equazione{\frac{x(t)}{y(t)}=\frac{x_0}{y_0}e^{-2t}.}Which eigendirection dominates late in time?%
+}{\Grafico{39}}{%
+Every trajectory approaches zero. Except on the fast axis, the slower mode sets the final direction.}
+\TeachingNote{Compare the motion from $(2,1)$ and $(2,0)$. The second initial state has zero coefficient in the slow direction.}
+{A coordinate that is initially smaller can dominate later. The asymptotic comparison concerns exponential rates.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:040] An unstable node
+\renewcommand{\ParteCorrente}{STABLE AND UNSTABLE NODES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{An unstable node}{ammfive40}
+\begin{frame}{An unstable node}
+\hypertarget{page40}{}
+\Testata{40}{\insertframetitle}
+\Esempio{%
+Reverse the signs in both equations. The paths in the plane keep their shape. Which arrows change?
+\Equazione{x(t)=x_0e^{3t},\qquad y(t)=y_0e^t.}Compare two initial values of $x_0$ near zero.%
+}{\Grafico{40}}{%
+All arrows reverse. Even a small horizontal component eventually grows faster than a nonzero vertical one.}
+\TeachingNote{Time reversal maps a solution at $t$ to its value at $-t$. The two portraits show the same sets of points with opposite orientations.}
+{The origin itself remains fixed. Instability concerns neighbouring initial states.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:041] A saddle in its own coordinates
+\renewcommand{\ParteCorrente}{THE TWO DIRECTIONS OF A SADDLE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A saddle in its own coordinates}{ammfive41}
+\begin{frame}{A saddle in its own coordinates}
+\hypertarget{page41}{}
+\Testata{41}{\insertframetitle}
+\Esempio{%
+Measure the amplitudes of the two eigenvectors from slide 26. Call them $u$ and $v$.
+\Equazione{u'=5u,\qquad v'=-2v.}Which initial states converge to the origin?%
+}{\Grafico{41}}{%
+Only $u_0=0$ suppresses the growing mode. The stable set is a line through the origin.}
+\TeachingNote{The coordinates record amplitudes along two independent directions. The original eigenvectors need not be perpendicular.}
+{Away from the axes $u^2v^5$ is constant along a path. Use this identity to check the bends in the portrait.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:042] The same saddle in the original plane
+\renewcommand{\ParteCorrente}{THE TWO DIRECTIONS OF A SADDLE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The same saddle in the original plane}{ammfive42}
+\begin{frame}{The same saddle in the original plane}
+\hypertarget{page42}{}
+\Testata{42}{\insertframetitle}
+\Esempio{%
+Transform back to the measured coordinates.
+\Equazione{\binom{x}{y}=u\binom21+v\binom{1}{-3}.}Which line contains all trajectories that converge to the origin?%
+}{\Grafico{42}}{%
+The stable line is $y=-3x$. The unstable line is $y=x/2$. They differ from both nullclines.}
+\TeachingNote{Use the words stable and unstable for invariant directions. The nullclines on slide 37 mark horizontal or vertical velocity.}
+{Test a point on each line by multiplication. The velocity is proportional to the position in both cases.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:043] A small error in the starting point
+\renewcommand{\ParteCorrente}{INITIAL DATA NEAR A SADDLE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A small error in the starting point}{ammfive43}
+\begin{frame}{A small error in the starting point}
+\hypertarget{page43}{}
+\Testata{43}{\insertframetitle}
+\Esempio{%
+A survey gives $(x_0,y_0)$. Solve $x_0=2u_0+v_0$ and $y_0=u_0-3v_0$.
+\Equazione{u_0=\frac{3x_0+y_0}{7},\quad v_0=\frac{x_0-2y_0}{7}.}What if the reported point is $(1.002,-2.999)$?%
+}{\Grafico{43}}{%
+The amplitudes are $0.001$ and $1$. A small change from $(1,-3)$ has introduced the growing direction.}
+\TeachingNote{The example uses a perturbation exactly parallel to the unstable eigenvector. The stable coefficient stays fixed.}
+{Separate the sensitivity of the subsequent dynamics from the accuracy of the initial linear solve.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:044] A temporary decline
+\renewcommand{\ParteCorrente}{INITIAL DATA NEAR A SADDLE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A temporary decline}{ammfive44}
+\begin{frame}{A temporary decline}
+\hypertarget{page44}{}
+\Testata{44}{\insertframetitle}
+\Esempio{%
+The measured amplitudes now evolve as
+\Equazione{u(t)=0.001e^{5t},\qquad v(t)=e^{-2t}.}For how long is the growing amplitude the smaller one?%
+}{\Grafico{44}}{%
+The amplitudes agree at $t=\ln(1000)/7$. A short observation window can hide an unstable mode.}
+\TeachingNote{These are coefficients in the chosen eigenvector basis. Equal coefficients do not imply equal Euclidean lengths of the two vector contributions.}
+{Changing the normalisation of an eigenvector rescales its coefficient. The reconstructed state is unchanged.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:045] A rotation written as a system
+\renewcommand{\ParteCorrente}{COMPLEX CONJUGATE MODES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A rotation written as a system}{ammfive45}
+\begin{frame}{A rotation written as a system}
+\hypertarget{page45}{}
+\Testata{45}{\insertframetitle}
+\Esempio{%
+Consider $x'=4x-3y$ and $y'=3x+4y$. Combine the coordinates as in Module 01.
+\Equazione{z=x+iy,\qquad z'=(4+3i)z.}What does multiplication by $i$ do to the vector $(x,y)$?%
+}{\Grafico{45}}{%
+It sends $(x,y)$ to $(-y,x)$. The velocity combines outward motion with a counterclockwise turn.}
+\TeachingNote{The real part sets the radial rate for this particular matrix. More general real matrices with a complex pair may distort circles into ellipses.}
+{At $(1,0)$ the velocity is $(4,3)$. This fixes the orientation of the portrait.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:046] Why the roots come in pairs
+\renewcommand{\ParteCorrente}{COMPLEX CONJUGATE MODES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Why the roots come in pairs}{ammfive46}
+\begin{frame}{Why the roots come in pairs}
+\hypertarget{page46}{}
+\Testata{46}{\insertframetitle}
+\Esempio{%
+The matrix is real. Its characteristic equation is
+\Equazione{(\lambda-4)^2+9=0.}If $M\mathbf v=\lambda\mathbf v$, take complex conjugates of the whole equality.%
+}{\Grafico{46}}{%
+The roots are $4\pm3i$. Conjugating an eigenvector gives a vector for the conjugate root.}
+\TeachingNote{Conjugation leaves a real matrix unchanged. The same step for a complex matrix would replace it by its conjugate.}
+{The two roots have the same real part. Taking real combinations will produce two independent real solutions.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:047] Choosing a complex vector
+\renewcommand{\ParteCorrente}{TWO REAL SOLUTIONS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Choosing a complex vector}{ammfive47}
+\begin{frame}{Choosing a complex vector}
+\hypertarget{page47}{}
+\Testata{47}{\insertframetitle}
+\Esempio{%
+Use $\lambda=4-3i$. The first row of $(M-\lambda I)\mathbf v=0$ gives $iv_1-v_2=0$.
+\Equazione{\mathbf v=\binom1i,\qquad\mathbf z(t)=e^{(4-3i)t}\mathbf v.}Check the second row before taking real parts.%
+}{\Grafico{47}}{%
+The second row gives $1+i^2=0$. Both components therefore satisfy the complex equation.}
+\TeachingNote{Choosing the conjugate vector with the opposite root merely changes the sign of the imaginary solution.}
+{Write $e^{-3it}=\cos(3t)-i\sin(3t)$. The minus sign fixes both entries of the second column.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:048] Recovering real initial data
+\renewcommand{\ParteCorrente}{TWO REAL SOLUTIONS}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Recovering real initial data}{ammfive48}
+\begin{frame}{Recovering real initial data}
+\hypertarget{page48}{}
+\Testata{48}{\insertframetitle}
+\Esempio{%
+Separate the real and imaginary parts into the two columns of a real matrix.
+\Equazione{\mathbf x(t)=e^{4t}\begin{pmatrix}\cos3t&-\sin3t\\ \sin3t&\cos3t\end{pmatrix}\mathbf x_0.}What does the matrix become at $t=0$?%
+}{\Grafico{48}}{%
+The columns start at the coordinate vectors. The initial state supplies the two coefficients directly.}
+\TeachingNote{For $(1,0)$ the second coordinate initially increases. A wrong sign in the sine would make it decrease.}
+{The determinant is $e^{8t}$. The area scale is the square of the radial scale.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:049] A spiral that loses amplitude
+\renewcommand{\ParteCorrente}{SPIRALS AND CENTRES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A spiral that loses amplitude}{ammfive49}
+\begin{frame}{A spiral that loses amplitude}
+\hypertarget{page49}{}
+\Testata{49}{\insertframetitle}
+\Esempio{%
+Change the real part from $4$ to $-1$. The angular speed remains three radians per time unit.
+\Equazione{z(t)=z_0e^{-t}e^{3it}.}What fraction of the radius remains after one turn?%
+}{\Grafico{49}}{%
+After $2\pi/3$ time units the radius is $e^{-2\pi/3}$ times its starting value, about 12 percent.}
+\TeachingNote{A negative real part brings every orbit towards the origin. Here the Euclidean radius decays exactly exponentially.}
+{Use equal scales on both axes to preserve the angle of rotation. The path never reaches zero in finite time.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:050] A centre and an expanding spiral
+\renewcommand{\ParteCorrente}{SPIRALS AND CENTRES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A centre and an expanding spiral}{ammfive50}
+\begin{frame}{A centre and an expanding spiral}
+\hypertarget{page50}{}
+\Testata{50}{\insertframetitle}
+\Esempio{%
+At $a=0$ the law $z'=(a+3i)z$ gives a circle. For $a=1$ the same starting point moves outwards.
+\Equazione{\frac{d}{dt}(x^2+y^2)=2a(x^2+y^2).}Which case preserves the distance to the origin?%
+}{\Grafico{50}}{%
+The centre preserves every radius. A positive real part yields an unstable spiral with the same period of rotation.}
+\TeachingNote{A centre is stable in the sense that nearby starts stay nearby. They do not converge to the origin.}
+{The energy identity follows by adding $2xx'$ and $2yy'$. The two cross terms cancel.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:051] Two matrices with the same roots
+\renewcommand{\ParteCorrente}{A REPEATED ROOT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Two matrices with the same roots}{ammfive51}
+\begin{frame}{Two matrices with the same roots}
+\hypertarget{page51}{}
+\Testata{51}{\insertframetitle}
+\Esempio{%
+Compare $M=-0.4I$ with the seedling matrix
+\Equazione{H=\begin{pmatrix}-0.4&0\\0.3&-0.4\end{pmatrix}.}Both have characteristic polynomial $(\lambda+0.4)^2$. Count the independent eigenvectors of each.%
+}{\Grafico{51}}{%
+Every direction works for $M$. The equation $(H+0.4I)\mathbf v=0$ forces $v_1=0$.}
+\TeachingNote{The polynomial alone cannot distinguish the two portraits. The dimension of the eigenspace supplies the missing fact.}
+{For a scalar matrix each trajectory remains on its original ray. The off-diagonal entry of $H$ changes that geometry.}
+{\href{\CourseThree}{Module 03, slides 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+\end{frame}
+
+
+% SLIDE [m05:052] Seeds become seedlings
+\renewcommand{\ParteCorrente}{A REPEATED ROOT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Seeds become seedlings}{ammfive52}
+\begin{frame}{Seeds become seedlings}
+\hypertarget{page52}{}
+\Testata{52}{\insertframetitle}
+\Esempio{%
+Start with 1,000 seeds and no seedlings. Seeds germinate at rate 0.3 per month and die at rate 0.1. Seedlings leave at rate 0.4.
+\Equazione{S'=-0.4S,\quad L'=0.3S-0.4L.}Which initial motion does the sole eigenvector miss?%
+}{\Grafico{52}}{%
+At the start $L'=300$ seedlings per month. A solution confined to the seedling axis cannot start at $(1000,0)$.}
+\TeachingNote{This is the same experiment as Module 03, slides 44–45. Here the second independent solution is the object of interest.}
+{Read the column sums. The total leaves the two observed stages at rate $0.1S+0.4L$.}
+{\href{\CourseThree}{Module 03, slides 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+\end{frame}
+
+
+% SLIDE [m05:053] Building the second solution
+\renewcommand{\ParteCorrente}{THE MISSING DIRECTION}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Building the second solution}{ammfive53}
+\begin{frame}{Building the second solution}
+\hypertarget{page53}{}
+\Testata{53}{\insertframetitle}
+\Esempio{%
+Set $K=H+0.4I$. Choose $\mathbf w=(1,0)^T$ and $\mathbf v=K\mathbf w=(0,0.3)^T$. Since $K\mathbf v=0$, try
+\Equazione{\mathbf x(t)=e^{-0.4t}(\mathbf w+t\mathbf v).}What term appears when we differentiate the bracket?%
+}{\Grafico{53}}{%
+The extra $\mathbf v$ equals $K(\mathbf w+t\mathbf v)$. This makes $\mathbf x'=H\mathbf x$.}
+\TeachingNote{The vector $\mathbf w$ is a generalised eigenvector. Its image under $K$ supplies the missing derivative.}
+{At zero the two solutions begin at $\mathbf w$ and $\mathbf v$. These vectors are independent even though only one is an eigenvector.}
+{\href{\CourseThree}{Module 03, slides 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+\end{frame}
+
+
+% SLIDE [m05:054] Why the exponential stops after two terms
+\renewcommand{\ParteCorrente}{THE MISSING DIRECTION}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Why the exponential stops after two terms}{ammfive54}
+\begin{frame}{Why the exponential stops after two terms}
+\hypertarget{page54}{}
+\Testata{54}{\insertframetitle}
+\Esempio{%
+The matrix $K$ satisfies $K^2=0$. Since it commutes with the identity,
+\Equazione{e^{tH}=e^{-0.4t}(I+tK).}Multiply the result by $(1000,0)^T$.%
+}{\Grafico{54}}{%
+The seedling count is $300te^{-0.4t}$. Its maximum is $750/e$, about 276 seedlings at 2.5 months.}
+\TeachingNote{Differentiate the seedling count to recover the maximum. At the peak, germination equals the exit rate of seedlings.}
+{Check the first column of the exponential against the solution just constructed. The second column is a pure exponential.}
+{\href{\CourseThree}{Module 03, slides 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+\end{frame}
+
+
+% SLIDE [m05:055] Perturbing a loss rate
+\renewcommand{\ParteCorrente}{APPROACHING EQUAL RATES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Perturbing a loss rate}{ammfive55}
+\begin{frame}{Perturbing a loss rate}
+\hypertarget{page55}{}
+\Testata{55}{\insertframetitle}
+\Esempio{%
+Change the seedling exit rate to $0.4+h$ and keep the seed equation fixed. An integrating factor gives
+\Equazione{L_h(t)=300e^{-0.4t}\frac{1-e^{-ht}}{h}.}How does this compare with the repeated-root case?%
+}{\Grafico{55}}{%
+As $h$ tends to zero the quotient tends to $t$. The two distinct exponentials give the same limiting solution.}
+\TeachingNote{Integrate the equation for $e^{(0.4+h)t}L_h$. The initial seedling count is zero. Assume $0.4+h>0$.}
+{The diagram compares a faster exit rate with the equal-rate curve. The limit concerns fixed observation times.}
+{\href{\CourseThree}{Module 03, slides 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+\end{frame}
+
+
+% SLIDE [m05:056] Computing the small difference
+\renewcommand{\ParteCorrente}{APPROACHING EQUAL RATES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Computing the small difference}{ammfive56}
+\begin{frame}{Computing the small difference}
+\hypertarget{page56}{}
+\Testata{56}{\insertframetitle}
+\Esempio{%
+When $h$ is tiny, subtracting two nearly equal numbers can erase significant digits.
+\Equazione{\frac{1-e^{-ht}}{h}=t-\frac{ht^2}{2}+O(h^2).}How would you evaluate the quotient at $h=0$?%
+}{\Grafico{56}}{%
+Use the limit $t$ at zero. For small nonzero $h$, the Python function \texttt{expm1} evaluates $e^x-1$ directly.}
+\TeachingNote{In the lab, compare the direct quotient at $h=10^{-12}$ with the expression using \texttt{expm1}. Do this at several times.}
+{For positive $h$ the first correction is negative. The perturbed count is lower than the equal-rate count for positive time.}
+{\href{\CourseThree}{Module 03, slides 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+\end{frame}
+
+
+% SLIDE [m05:057] Two numbers for a planar system
+\renewcommand{\ParteCorrente}{TRACE AND DETERMINANT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Two numbers for a planar system}{ammfive57}
+\begin{frame}{Two numbers for a planar system}
+\hypertarget{page57}{}
+\Testata{57}{\insertframetitle}
+\Esempio{%
+For a real two-by-two matrix set $\tau=\operatorname{tr}M$ and $\Delta=\det M$.
+\Equazione{\lambda_{\pm}=\frac{\tau\pm\sqrt{\tau^2-4\Delta}}{2}.}Which sign of $\Delta$ guarantees a saddle?%
+}{\Grafico{57}}{%
+A negative determinant gives real roots of opposite signs. The trace alone cannot identify a saddle.}
+\TeachingNote{The sum and product of the eigenvalues are $\tau$ and $\Delta$. Use the saddle on slide 25 as a numerical check.}
+{The diagram places the trace horizontally and determinant vertically. The lower half-plane consists entirely of saddles.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:058] The parabola of repeated roots
+\renewcommand{\ParteCorrente}{TRACE AND DETERMINANT}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The parabola of repeated roots}{ammfive58}
+\begin{frame}{The parabola of repeated roots}
+\hypertarget{page58}{}
+\Testata{58}{\insertframetitle}
+\Esempio{%
+Compare $\Delta$ with $\tau^2/4$. Above this parabola the roots are complex. Between the horizontal axis and the curve they are real and have the same sign.%
+}{\Grafico{58}}{%
+For $\Delta>0$ the trace distinguishes decay from growth. At $\tau=0$ the linear system has a centre.}
+\TeachingNote{On the parabola inspect the eigenspace dimension. The trace and determinant do not distinguish a scalar matrix from a defective one.}
+{On the horizontal axis at least one root is zero. An isolated equilibrium is impossible for a singular homogeneous matrix.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:059] Varying the radial rate
+\renewcommand{\ParteCorrente}{MOVING ACROSS THE DIAGRAM}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Varying the radial rate}{ammfive59}
+\begin{frame}{Varying the radial rate}
+\hypertarget{page59}{}
+\Testata{59}{\insertframetitle}
+\Esempio{%
+For $M=\left(\begin{smallmatrix}a&-3\\3&a\end{smallmatrix}\right)$ we have $\tau=2a$ and $\Delta=a^2+9$. Eliminate $a$.
+\Equazione{\Delta=\tau^2/4+9.}Where does this family cross the vertical axis?%
+}{\Grafico{59}}{%
+At $(0,9)$ the radial rate vanishes. The points on either side give spirals of opposite stability.}
+\TeachingNote{Changing $a$ translates the real part of both roots. The distance above the discriminant parabola remains nine at a fixed trace.}
+{Compare the three portraits on slides 49 and 50 with the marked points on this curve.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:060] A zero eigenvalue in the reserves
+\renewcommand{\ParteCorrente}{MOVING ACROSS THE DIAGRAM}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A zero eigenvalue in the reserves}{ammfive60}
+\begin{frame}{A zero eigenvalue in the reserves}
+\hypertarget{page60}{}
+\Testata{60}{\insertframetitle}
+\Esempio{%
+The reserve system has $(\tau,\Delta)=(-0.1,0)$. The full plane contains an entire line of equilibria.
+\Equazione{E=1.5W,\qquad W+E=1000.}How can one equilibrium attract every state with this total?%
+}{\Grafico{60}}{%
+The conserved total restricts motion to a line. Its intersection with the equilibrium line is $(400,600)$.}
+\TeachingNote{A perturbation changing the total leads to a different limiting state. A perturbation preserving the total decays.}
+{This is why the zero eigenvalue does not contradict the observed relaxation within a fixed population.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:061] A centre drawn in different coordinates
+\renewcommand{\ParteCorrente}{A CHANCE TO CLASSIFY A SYSTEM}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A centre drawn in different coordinates}{ammfive61}
+\begin{frame}{A centre drawn in different coordinates}
+\hypertarget{page61}{}
+\Testata{61}{\insertframetitle}
+\Esempio{%
+Consider $M=\left(\begin{smallmatrix}-2&1\\-5&2\end{smallmatrix}\right)$. Its trace is zero and its determinant is one. Multiplication gives $M^2=-I$.
+\Equazione{e^{tM}=I\cos t+M\sin t.}What is the period of a nonzero solution?%
+}{\Grafico{61}}{%
+All nonzero solutions return after $2\pi$. Their paths are ellipses in the original coordinates.}
+\TeachingNote{The even powers of the matrix give the cosine series and the odd powers give the sine series.}
+{Starting at $(0,1)$ gives $x=\sin t$ and $y=\cos t+2\sin t$. This also fixes the direction on the ellipse.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:062] A conserved quadratic expression
+\renewcommand{\ParteCorrente}{A CHANCE TO CLASSIFY A SYSTEM}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A conserved quadratic expression}{ammfive62}
+\begin{frame}{A conserved quadratic expression}
+\hypertarget{page62}{}
+\Testata{62}{\insertframetitle}
+\Esempio{%
+Set $u=x$ and $v=y-2x$. The equations reduce to $u'=v$ and $v'=-u$.
+\Equazione{\frac{d}{dt}(u^2+v^2)=0.}Which expression remains constant in the original coordinates?%
+}{\Grafico{62}}{%
+Each ellipse satisfies $x^2+(y-2x)^2=C$. The transformed coordinates turn it into a circle.}
+\TeachingNote{For the initial state $(0,1)$ the constant is one. Check that the ellipse contains $(1,2)$.}
+{The conserved quantity is positive away from zero. The radius in the original coordinates can vary while this quantity stays fixed.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:063] When both eigenvalues are negative
+\renewcommand{\ParteCorrente}{TRANSIENT GROWTH}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{When both eigenvalues are negative}{ammfive63}
+\begin{frame}{When both eigenvalues are negative}
+\hypertarget{page63}{}
+\Testata{63}{\insertframetitle}
+\Esempio{%
+Let $x'=-x+6y$ and $y'=-2y$, with $(x_0,y_0)=(0,1)$. The eigenvalues are $-1,-2$.
+\Equazione{y=e^{-2t},\qquad x=6(e^{-t}-e^{-2t}).}When is the receiving component largest?%
+}{\Grafico{63}}{%
+At $t=\ln2$ we have $x=1.5$ and $y=0.25$. Even the length of the state vector exceeds its initial value.}
+\TeachingNote{This is a linear demonstration of transient growth. The off-diagonal coefficient amplifies the input from the second coordinate.}
+{The eigenvectors are not orthogonal. Their contributions partly cancel at the start and decay at different rates.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:064] What do the eigenvalues miss?
+\renewcommand{\ParteCorrente}{TRANSIENT GROWTH}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{What do the eigenvalues miss?}{ammfive64}
+\begin{frame}{What do the eigenvalues miss?}
+\hypertarget{page64}{}
+\Testata{64}{\insertframetitle}
+\Esempio{%
+Replace 6 by a positive gain $k$. The matrix stays triangular and its eigenvalues stay fixed.
+\Equazione{x(t)=k(e^{-t}-e^{-2t}).}How large is the maximum for $k=2,4,6$?%
+}{\Grafico{64}}{%
+The maximum is $k/4$. All three systems relax to zero, with peak responses of 0.5, 1 and 1.5.}
+\TeachingNote{Differentiate once. The peak time is independent of the gain because the gain multiplies the whole trajectory.}
+{Compare the peak with that of the adults on slide 18. A stable node can produce a delayed maximum.}
+{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+\end{frame}
+
+
+% SLIDE [m05:065] A local model in two dimensions
+\renewcommand{\ParteCorrente}{FROM SLOPES TO A JACOBIAN}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A local model in two dimensions}{ammfive65}
+\begin{frame}{A local model in two dimensions}
+\hypertarget{page65}{}
+\Testata{65}{\insertframetitle}
+\Esempio{%
+At an equilibrium $\mathbf x_*$ of $\mathbf x'=F(\mathbf x)$ put $\mathbf u=\mathbf x-\mathbf x_*$. The Jacobian collects the partial derivatives.
+\Equazione{\mathbf u'=DF(\mathbf x_*)\mathbf u+o(\lVert\mathbf u\rVert).}What does one column measure?%
+}{\Grafico{65}}{%
+Column $j$ gives the first-order change in every rate when only coordinate $j$ is perturbed by one small unit.}
+\TeachingNote{Take one partial derivative at a time, keeping the other coordinate fixed. The constant term vanishes because the reference point is an equilibrium.}
+{The remainder is small relative to the displacement near the equilibrium. This does not bound the accumulated error over long times.}
+{\href{\LocalURL}{MIT OpenCourseWare, Linearization Near Critical Points.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.2.}
+\end{frame}
+
+
+% SLIDE [m05:066] When the linear test is silent
+\renewcommand{\ParteCorrente}{FROM SLOPES TO A JACOBIAN}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{When the linear test is silent}{ammfive66}
+\begin{frame}{When the linear test is silent}
+\hypertarget{page66}{}
+\Testata{66}{\insertframetitle}
+\Esempio{%
+Both planar systems below have a pure rotation as their linear part. In polar coordinates they satisfy
+\Equazione{\theta'=1,\qquad r'=-r^3\quad\text{or}\quad r'=r^3.}How do small positive radii evolve?%
+}{\Grafico{66}}{%
+The first radius shrinks and the second grows. Imaginary eigenvalues alone cannot establish a nonlinear centre.}
+\TeachingNote{In Cartesian form add $\pm(x^2+y^2)(x,y)$ to the vector $(-y,x)$. The derivative of the cubic term vanishes at zero.}
+{For a continuously differentiable field, strictly negative real parts give local asymptotic stability. A positive real part implies instability. The borderline case needs more information.}
+{\href{\LocalURL}{MIT OpenCourseWare, Linearization Near Critical Points.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.2.}
+\end{frame}
+
+
+% SLIDE [m05:067] An open chain of tanks
+\renewcommand{\ParteCorrente}{THREE TANKS IN SERIES}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[1]{An open chain of tanks}{ammfive67}
+\begin{frame}{An open chain of tanks}
+\hypertarget{page67}{}\hypertarget{parte3}{}
+\Testata{67}{\insertframetitle}
+\Esempio{%
+Fresh water enters tank 1 at 10 gallons per minute. Each tank sends the same volume per minute to the next outlet. The volumes are 20, 40 and 50 gallons.
+\Equazione{k_i=\frac{10}{V_i},\qquad \text{salt flux}=k_ix_i.}Here $x_i$ is the mass of salt in pounds.%
+}{\Grafico{67}}{%
+Perfect mixing gives exit rates of 0.5, 0.25 and 0.2 per minute. The volumes remain constant.}
+\TeachingNote{The first inlet carries no salt. Every other inlet has the concentration of the preceding tank at that instant.}
+{Check dimensions before writing the equations. Salt mass, concentration and salt flux have different units.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 2, pp. 287–288.}
+\end{frame}
+
+
+% SLIDE [m05:068] Only the final outlet loses salt
+\renewcommand{\ParteCorrente}{THREE TANKS IN SERIES}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Only the final outlet loses salt}{ammfive68}
+\begin{frame}{Only the final outlet loses salt}
+\hypertarget{page68}{}
+\Testata{68}{\insertframetitle}
+\Esempio{%
+Begin with 15 pounds of salt in tank 1 and none in the other two. The balances are
+\Equazione{\begin{aligned}x_1'&=-0.5x_1,\\x_2'&=0.5x_1-0.25x_2,\\x_3'&=0.25x_2-0.2x_3.\end{aligned}}How fast does the total fall at time zero?%
+}{\Grafico{68}}{%
+The total derivative is $-0.2x_3$, initially zero. Salt starts leaving tank 1 immediately but has yet to reach the final outlet.}
+\TeachingNote{Use column sums to confirm that the first two transfers are internal. In particular $x_1'(0)=-7.5$ and $x_2'(0)=7.5$.}
+{The triangular system can be solved from the top down. Alternatively read the three distinct eigenvalues from its diagonal.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 2, pp. 287–288.}
+\end{frame}
+
+
+% SLIDE [m05:069] When does the second tank peak?
+\renewcommand{\ParteCorrente}{DELAYED PEAKS IN AN OPEN CHAIN}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{When does the second tank peak?}{ammfive69}
+\begin{frame}{When does the second tank peak?}
+\hypertarget{page69}{}
+\Testata{69}{\insertframetitle}
+\Esempio{%
+Solve the first balance and use its solution as the input to the second.
+\Equazione{\begin{aligned}x_1&=15e^{-0.5t},\\x_2&=30(e^{-0.25t}-e^{-0.5t}).\end{aligned}}At the peak, $0.5x_1=0.25x_2$.%
+}{\Grafico{69}}{%
+The second tank reaches 7.5 pounds after $4\ln2$ minutes, about 2.77. At that time it holds twice the mass in tank 1.}
+\TeachingNote{Multiplying the second equation by $e^{0.25t}$ leaves the integral of $7.5e^{-0.25t}$. The initial amount fixes the integration constant.}
+{The balance implies equal concentrations in tanks 1 and 2. The volumes are different, so equal concentrations give different masses.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 2, pp. 287–288.}
+\end{frame}
+
+
+% SLIDE [m05:070] The last tank peaks later
+\renewcommand{\ParteCorrente}{DELAYED PEAKS IN AN OPEN CHAIN}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The last tank peaks later}{ammfive70}
+\begin{frame}{The last tank peaks later}
+\hypertarget{page70}{}
+\Testata{70}{\insertframetitle}
+\Esempio{%
+Use $x_2$ as the input to tank 3. Multiplication by $e^{0.2t}$ and integration give
+\Equazione{x_3=25e^{-0.5t}-150e^{-0.25t}+125e^{-0.2t}.}Find the positive time at which $0.25x_2=0.2x_3$.%
+}{\Grafico{70}}{%
+The peak is about 5.52 pounds after 6.88 minutes. All three masses tend to zero.}
+\TeachingNote{The flux equation also holds at zero. Bracket the later root between six and eight minutes to isolate the maximum.}
+{The three coefficients add to zero. The initial slope also vanishes. Check these two cancellations before plotting the curve.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 2, pp. 287–288.}
+\end{frame}
+
+
+% SLIDE [m05:071] Returning the outflow to the inlet
+\renewcommand{\ParteCorrente}{CLOSING THE CIRCUIT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Returning the outflow to the inlet}{ammfive71}
+\begin{frame}{Returning the outflow to the inlet}
+\hypertarget{page71}{}
+\Testata{71}{\insertframetitle}
+\Esempio{%
+Connect the last outlet to tank 1 and remove the fresh inlet. For the closed example use volumes 50, 25 and 50 gallons with the same flow of 10 gallons per minute.
+\Equazione{x_1'=-0.2x_1+0.2x_3.}Write the remaining balances.%
+}{\Grafico{71}}{%
+The new rates are $x_2'=0.2x_1-0.4x_2$ and $x_3'=0.4x_2-0.2x_3$. All 15 pounds stay in the circuit.}
+\TeachingNote{Separate the change of plumbing from the change of volumes. Closing the circuit alone conserves salt for any fixed positive volumes.}
+{The outflow from tank 3 now enters tank 1 without dilution. No external stream crosses the boundary.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 4, pp. 291–292. The closed circuit uses different volumes.}
+\end{frame}
+
+
+% SLIDE [m05:072] What survives after mixing?
+\renewcommand{\ParteCorrente}{CLOSING THE CIRCUIT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{What survives after mixing?}{ammfive72}
+\begin{frame}{What survives after mixing?}
+\hypertarget{page72}{}
+\Testata{72}{\insertframetitle}
+\Esempio{%
+The characteristic polynomial of the closed matrix is
+\Equazione{\lambda\big[(\lambda+0.4)^2+0.2^2\big].}One mode is stationary. The other two decay. What determines the final masses?%
+}{\Grafico{72}}{%
+Equal concentrations give the ratio $2:1:2$. Starting with 15 pounds anywhere in the circuit leads to $(6,3,6)$ pounds.}
+\TeachingNote{The complex modes have decay time 2.5 minutes and rotation period about 31.4 minutes. Strong damping makes a full oscillation difficult to see.}
+{With all salt initially in tank 1, use $x_1=6+e^{-0.4t}(9\cos0.2t+3\sin0.2t)$. Check the initial derivative against the first balance.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 4, pp. 291–292. The closed circuit uses different volumes.}
+\end{frame}
+
+
+% SLIDE [m05:073] Movement along a river
+\renewcommand{\ParteCorrente}{THREE CONNECTED HABITATS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Movement along a river}{ammfive73}
+\begin{frame}{Movement along a river}
+\hypertarget{page73}{}
+\Testata{73}{\insertframetitle}
+\Esempio{%
+Animals move between neighbouring habitats at rate 0.1 per year in each direction. The middle habitat has two exits.
+\Equazione{\mathbf x'=0.1\begin{pmatrix}-1&1&0\\1&-2&1\\0&1&-1\end{pmatrix}\mathbf x.}Why is the middle diagonal entry twice as large?%
+}{\Grafico{73}}{%
+Each exit takes 0.1 times the middle count per year. Every column sums to zero, so the total is conserved.}
+\TeachingNote{Check that all off-diagonal entries are nonnegative. At any empty habitat, the instantaneous rate cannot point below zero.}
+{The negative of the matrix apart from the factor 0.1 is the graph Laplacian of a three-vertex path. This construction will recur in the course.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2–5.3. Original three-site exercise with illustrative movement rates.}
+\end{frame}
+
+
+% SLIDE [m05:074] Two ways to disturb an equilibrium
+\renewcommand{\ParteCorrente}{THREE CONNECTED HABITATS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Two ways to disturb an equilibrium}{ammfive74}
+\begin{frame}{Two ways to disturb an equilibrium}
+\hypertarget{page74}{}
+\Testata{74}{\insertframetitle}
+\Esempio{%
+Compare an imbalance between the ends with an excess in the middle.
+\Equazione{\mathbf u=(1,0,-1)^T,\qquad \mathbf v=(-1,2,-1)^T.}Multiply each by the movement matrix. Which disturbance lasts longer?%
+}{\Grafico{74}}{%
+The end imbalance decays at rate 0.1 and the central excess at 0.3. Their decay times are ten years and one third of that.}
+\TeachingNote{The uniform vector supplies the stationary mode. Both disturbances sum to zero, as any change within a fixed total must.}
+{Use the two rates to predict which feature of a local release will remain visible several years later.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2–5.3. Original three-site exercise with illustrative movement rates.}
+\end{frame}
+
+
+% SLIDE [m05:075] A release at the middle site
+\renewcommand{\ParteCorrente}{WHERE TO RELEASE ANIMALS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A release at the middle site}{ammfive75}
+\begin{frame}{A release at the middle site}
+\hypertarget{page75}{}
+\Testata{75}{\insertframetitle}
+\Esempio{%
+Each site holds 200 animals. Release 300 more at the middle site. Symmetry keeps the two end counts equal. Only one decaying mode is present.
+\Equazione{x_2(t)=300+200e^{-0.3t}.}When does the middle count first fall to 350?%
+}{\Grafico{75}}{%
+The excess falls to one quarter after $\ln(4)/0.3$, about 4.62 years. Each end then holds 275 animals.}
+\TeachingNote{Write the initial state as a uniform distribution plus 100 times the fast vector. The measured total is 900 throughout.}
+{The answer assumes movement alone. Births, deaths or continuing releases would change the balance.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2–5.3. Original three-site exercise with illustrative movement rates.}
+\end{frame}
+
+
+% SLIDE [m05:076] A release at one end
+\renewcommand{\ParteCorrente}{WHERE TO RELEASE ANIMALS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A release at one end}{ammfive76}
+\begin{frame}{A release at one end}
+\hypertarget{page76}{}
+\Testata{76}{\insertframetitle}
+\Esempio{%
+Move the 300 additional animals to the first site instead. The counts begin at $(500,200,200)$. Subtract the uniform distribution.
+\Equazione{(200,-100,-100)^T=150\mathbf u-50\mathbf v.}Which contrast isolates the slow mode?%
+}{\Grafico{76}}{%
+The difference $x_1-x_3=300e^{-0.1t}$ contains only the slow mode. The middle count alone cannot detect it.}
+\TeachingNote{Apply the row $(1,0,-1)$ to each eigenvector. The fast contribution cancels exactly, including its initial effect.}
+{At year ten the two ends still differ by about 110 animals. A survey of the middle site alone could suggest nearly complete mixing.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2–5.3. Original three-site exercise with illustrative movement rates.}
+\end{frame}
+
+
+% SLIDE [m05:077] From one cohort to a breeding population
+\renewcommand{\ParteCorrente}{ADDING REPRODUCTION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{From one cohort to a breeding population}{ammfive77}
+\begin{frame}{From one cohort to a breeding population}
+\hypertarget{page77}{}
+\Testata{77}{\insertframetitle}
+\Esempio{%
+Allow each adult to produce $b$ juveniles per year. Retain the maturation and mortality rates from slide 9.
+\Equazione{J'=bA-0.6J,\qquad A'=0.4J-0.2A.}What is the derivative of the total population?%
+}{\Grafico{77}}{%
+The total changes at $bA-0.2(J+A)$. The same total can grow or decline depending on its age composition.}
+\TeachingNote{Here newborns join the count. We have switched from following one cohort to monitoring all individuals in the two stages.}
+{If $b=0$ the equations recover the earlier cohort. If all individuals are juveniles, births vanish initially for every $b$.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:078] A threshold for persistence
+\renewcommand{\ParteCorrente}{ADDING REPRODUCTION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A threshold for persistence}{ammfive78}
+\begin{frame}{A threshold for persistence}
+\hypertarget{page78}{}
+\Testata{78}{\insertframetitle}
+\Esempio{%
+The characteristic equation of the breeding model is
+\Equazione{\lambda^2+0.8\lambda+0.12-0.4b=0.}The trace is fixed. At which value of $b$ does the dominant root cross zero?%
+}{\Grafico{78}}{%
+The critical birth rate is $b=0.3$ per adult per year. Above it the larger root is positive.}
+\TeachingNote{For $b\ge0$ the roots are real, $-0.4\pm\sqrt{0.04+0.4b}$. The larger root is strictly increasing with $b$.}
+{For positive birth rates any nonzero nonnegative initial population has a positive component in the dominant direction.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:079] Three birth rates, one initial census
+\renewcommand{\ParteCorrente}{PERSISTENCE AND COMPOSITION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Three birth rates, one initial census}{ammfive79}
+\begin{frame}{Three birth rates, one initial census}
+\hypertarget{page79}{}
+\Testata{79}{\insertframetitle}
+\Esempio{%
+Start with 600 juveniles and no adults in each trial. Compare $b=0.1$, $0.3$ and $0.5$.
+\Equazione{\lambda_+=-0.4+\sqrt{0.04+0.4b}.}At first all three totals fall. Which will eventually grow?%
+}{\Grafico{79}}{%
+The dominant rates are about $-0.117$, $0$ and $0.090$ per year. Only the last population grows indefinitely in this model.}
+\TeachingNote{Starting from juveniles alone delays births. With $b=0.5$ the initial decline precedes growth even though the dominant rate is positive.}
+{The linear model assumes unlimited resources. Revisit the carrying capacity in Module 04 before extrapolating growth over decades.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:080] What persists at the threshold?
+\renewcommand{\ParteCorrente}{PERSISTENCE AND COMPOSITION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{What persists at the threshold?}{ammfive80}
+\begin{frame}{What persists at the threshold?}
+\hypertarget{page80}{}
+\Testata{80}{\insertframetitle}
+\Esempio{%
+Set $b=0.3$. At equilibrium $A=2J$. The weighted count $2J+3A$ stays constant.
+\Equazione{2J(0)+3A(0)=1200.}Find the limiting population for 600 initial juveniles.%
+}{\Grafico{80}}{%
+Solving $2J+3(2J)=1200$ gives 150 juveniles and 300 adults. The total falls from 600 to 450.}
+\TeachingNote{The zero eigenvalue fixes the ratio. The left eigenvector $(2,3)$ determines the amplitude from the initial counts.}
+{The remaining eigenvalue is $-0.8$. In fact $J=150+450e^{-0.8t}$ and $A=300-300e^{-0.8t}$.}
+{\href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m05:081] A seasonal input
+\renewcommand{\ParteCorrente}{SEASONAL ARRIVALS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A seasonal input}{ammfive81}
+\begin{frame}{A seasonal input}
+\hypertarget{page81}{}
+\Testata{81}{\insertframetitle}
+\Esempio{%
+A stopover site receives $60+30\cos(2\pi t)$ animals per year. Residents leave at rate 0.5 per year. Let $C=\cos(2\pi t)$ and $S=\sin(2\pi t)$.
+\Equazione{N'=-0.5N+60+30C.}Which extra equations describe the clock?%
+}{\Grafico{81}}{%
+The clock satisfies $C'=-2\pi S$ and $S'=2\pi C$. With $U=N-120$ all three equations form a homogeneous linear system.}
+\TeachingNote{Use the initial phase $(C,S)=(1,0)$ so arrivals peak at the start of each year. The clock rotates independently of the count.}
+{The constant 120 solves the mean balance. Other initial counts differ from the periodic response by a multiple of $e^{-0.5t}$.}
+{\href{\CourseThree}{Module 03, slides 85–86.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.7.}
+\end{frame}
+
+
+% SLIDE [m05:082] Why the count peaks later
+\renewcommand{\ParteCorrente}{SEASONAL ARRIVALS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Why the count peaks later}{ammfive82}
+\begin{frame}{Why the count peaks later}
+\hypertarget{page82}{}
+\Testata{82}{\insertframetitle}
+\Esempio{%
+For $\omega=2\pi$ the periodic response is
+\Equazione{N_p=120+\frac{30\cos(\omega t-\phi)}{\sqrt{0.5^2+\omega^2}},\quad \tan\phi=\frac{\omega}{0.5}.}Take $0<\phi<\pi/2$. When is the first peak?%
+}{\Grafico{82}}{%
+The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates by about 4.76 animals around 120.}
+\TeachingNote{Substitute a cosine and sine combination in the scalar equation. The coefficients are $15/(0.25+\omega^2)$ and $30\omega/(0.25+\omega^2)$.}
+{The figure scales each deviation by its own amplitude. A transient can shift the first peak of a newly established population.}
+{\href{\CourseThree}{Module 03, slides 85–86.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.7.}
+\end{frame}
+
+
+% SLIDE [m05:083] An internal transfer or an exit?
+\renewcommand{\ParteCorrente}{CLOSED COMPARTMENTS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{An internal transfer or an exit?}{ammfive83}
+\begin{frame}{An internal transfer or an exit?}
+\hypertarget{page83}{}
+\Testata{83}{\insertframetitle}
+\Esempio{%
+In a closed SIR model let $S,I,R$ be the susceptible, infectious and removed counts. Write $F$ for the flow from $S$ to $I$ and $H$ for the flow from $I$ to $R$.
+\Equazione{S'=-F,\qquad I'=F-H,\qquad R'=H.}Which boundary does either flow cross?%
+}{\Grafico{83}}{%
+Both transfers are internal. The removed group remains in the population, so $S+I+R$ stays constant.}
+\TeachingNote{Contrast the final compartment with the open third tank. In the tank example an outflow crosses the model boundary.}
+{These symbols describe population accounting. No demographic entries or exits appear in this closed version.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 47–54.} Closed SIR and SEIR balances, with counts and fractions distinguished.}
+\end{frame}
+
+
+% SLIDE [m05:084] Why the equations are nonlinear
+\renewcommand{\ParteCorrente}{CLOSED COMPARTMENTS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Why the equations are nonlinear}{ammfive84}
+\begin{frame}{Why the equations are nonlinear}
+\hypertarget{page84}{}
+\Testata{84}{\insertframetitle}
+\Esempio{%
+Use fractions $s,i,r$ of a fixed total. In the standard closed model $F=\beta si$ and $H=\gamma i$ now denote fractions transferred per unit time.
+\Equazione{s'=-\beta si,\qquad i'=\beta si-\gamma i.}What is the equation for $r$?%
+}{\Grafico{84}}{%
+The balance gives $r'=\gamma i$. The product $si$ prevents a constant transfer matrix from describing the full system.}
+\TeachingNote{Keep the distinction between counts on slide 83 and fractions here. The three fractions sum to one.}
+{The same flow appears with opposite signs in adjacent equations. Conservation alone cannot establish linearity.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 47–54.} Closed SIR and SEIR balances, with counts and fractions distinguished.}
+\end{frame}
+
+
+% SLIDE [m05:085] Adding a stage to the chain
+\renewcommand{\ParteCorrente}{AN INTERMEDIATE COMPARTMENT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Adding a stage to the chain}{ammfive85}
+\begin{frame}{Adding a stage to the chain}
+\hypertarget{page85}{}
+\Testata{85}{\insertframetitle}
+\Esempio{%
+In SEIR the intermediate group $E$ contains exposed individuals who are not yet infectious. Write $K$ for the flow from $E$ to $I$.
+\Equazione{S'=-F,\quad E'=F-K,\quad I'=K-H,\quad R'=H.}What total should a census report?%
+}{\Grafico{85}}{%
+The total is $S+E+I+R$. Counting only three compartments omits the people in transit through $E$.}
+\TeachingNote{A standard fractional formulation uses $F=\beta si$, $K=\sigma e$ and $H=\gamma i$ with lowercase state variables.}
+{Keep all the quantities in a given balance in the same units. The transfer identities hold before specifying any rate law.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 47–54.} Closed SIR and SEIR balances, with counts and fractions distinguished.}
+\end{frame}
+
+
+% SLIDE [m05:086] What survives aggregation?
+\renewcommand{\ParteCorrente}{AN INTERMEDIATE COMPARTMENT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{What survives aggregation?}{ammfive86}
+\begin{frame}{What survives aggregation?}
+\hypertarget{page86}{}
+\Testata{86}{\insertframetitle}
+\Esempio{%
+Combine $E$ and $I$ into a single reported quantity $Q$. Then
+\Equazione{Q'=E'+I'=F-H.}Can we recover both component counts from $Q$ alone?%
+}{\Grafico{86}}{%
+The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and different outgoing rates.}
+\TeachingNote{The sum is an observable. Its derivative may still require information about a hidden component. Compare the lake total on slide 5.}
+{A valid lower-dimensional model requires a closed equation for the chosen observables. Simply summing the balances does not guarantee one.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 47–54.} Closed SIR and SEIR balances, with counts and fractions distinguished.}
+\end{frame}
+
+
+% SLIDE [m05:087] When do the two populations turn?
+\renewcommand{\ParteCorrente}{PREDATORS AND PREY}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{When do the two populations turn?}{ammfive87}
+\begin{frame}{When do the two populations turn?}
+\hypertarget{page87}{}
+\Testata{87}{\insertframetitle}
+\Esempio{%
+Use a dimensionless predator–prey model with prey $x$ and predators $y$.
+\Equazione{x'=x(1-y),\qquad y'=y(x-1).}In the positive quadrant, where does each derivative vanish?%
+}{\Grafico{87}}{%
+The prey turn on $y=1$ and the predators turn on $x=1$. The positive equilibrium is $(1,1)$.}
+\TeachingNote{The prey grow below the horizontal nullcline. Predators grow to the right of the vertical nullcline. Mark these signs before drawing a trajectory.}
+{Both axes are invariant. The interior calculation assumes strictly positive counts scaled by the coexistence values.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.3. \href{\LocalURL}{MIT OpenCourseWare, predator and prey example.} Dimensionless classroom model.}
+\end{frame}
+
+
+% SLIDE [m05:088] Which population peaks first?
+\renewcommand{\ParteCorrente}{PREDATORS AND PREY}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Which population peaks first?}{ammfive88}
+\begin{frame}{Which population peaks first?}
+\hypertarget{page88}{}
+\Testata{88}{\insertframetitle}
+\Esempio{%
+Begin at $(1.2,1)$. Predators are increasing and the prey rate is momentarily zero.
+\Equazione{x''=x'(1-y)-xy'.}Determine the sign of $x''$ at this point.%
+}{\Grafico{88}}{%
+The prey have a local maximum since $x''=-0.24$. The predator maximum follows when $x$ falls through one.}
+\TeachingNote{Track the path into the upper-right quadrant. The predator rate stays positive until the prey reach their equilibrium level.}
+{A time series and a phase portrait of the same solution answer different questions. Mark the two maxima on both plots.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.3. \href{\LocalURL}{MIT OpenCourseWare, predator and prey example.} Dimensionless classroom model.}
+\end{frame}
+
+
+% SLIDE [m05:089] A first estimate of the lag
+\renewcommand{\ParteCorrente}{LOCAL ROTATION AND A FIRST INTEGRAL}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A first estimate of the lag}{ammfive89}
+\begin{frame}{A first estimate of the lag}
+\hypertarget{page89}{}
+\Testata{89}{\insertframetitle}
+\Esempio{%
+Write $x=1+u$, $y=1+v$. The exact equations are
+\Equazione{u'=-v-uv,\qquad v'=u+uv.}Drop the quadratic terms. How long is a quarter turn in the resulting system?%
+}{\Grafico{89}}{%
+The linear frequency is one. Near coexistence the predator peak follows the prey peak by about $\pi/2$ time units.}
+\TeachingNote{The Jacobian is a rotation generator. The linear solution from $(u,v)=(0.2,0)$ is $(0.2\cos t,0.2\sin t)$.}
+{In the full model the first predator peak occurs after about 1.452 time units, compared with 1.571 in the linear system. The exact model needs a separate argument to establish closed paths.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.3. \href{\LocalURL}{MIT OpenCourseWare, predator and prey example.} Dimensionless classroom model.}
+\end{frame}
+
+
+% SLIDE [m05:090] Checking the nonlinear orbit
+\renewcommand{\ParteCorrente}{LOCAL ROTATION AND A FIRST INTEGRAL}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Checking the nonlinear orbit}{ammfive90}
+\begin{frame}{Checking the nonlinear orbit}
+\hypertarget{page90}{}
+\Testata{90}{\insertframetitle}
+\Esempio{%
+For $x,y>0$ define
+\Equazione{H=x-\ln x+y-\ln y.}Differentiate. The two terms in $H'$ are $(x-1)(1-y)$ and $(y-1)(x-1)$.%
+}{\Grafico{90}}{%
+The terms cancel. The positive level curves around the minimum at $(1,1)$ are closed orbits for $H>2$.}
+\TeachingNote{The function $z-\ln z$ is strictly convex, tends to infinity at either end of the positive axis and has its minimum at one.}
+{The vector field has no zero on a level above two. It traverses each compact smooth level curve periodically. Check numerical drift in $H$ in the lab.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.3. \href{\LocalURL}{MIT OpenCourseWare, predator and prey example.} Dimensionless classroom model.}
+\end{frame}
+
+
+% SLIDE [m05:091] Returning to the connected lakes
+\renewcommand{\ParteCorrente}{THE LAKE EQUILIBRIUM}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Returning to the connected lakes}{ammfive91}
+\begin{frame}{Returning to the connected lakes}
+\hypertarget{page91}{}
+\Testata{91}{\insertframetitle}
+\Esempio{%
+Take $m=0.20$ per year. Recall that $f(N)=0.6N-0.001N^2-80$.
+\Equazione{A'=f(A)+m(B-A),\quad B'=f(B)+m(A-B).}Find two equilibria with equal stocks.%
+}{\Grafico{91}}{%
+The pairs $(200,200)$ and $(400,400)$ are stationary. They correspond to the two equilibria of the isolated model.}
+\TeachingNote{The annual quota of 80 applies to each lake separately. At equal counts the migration terms vanish for any choice of $m$.}
+{The question asks only for symmetric equilibria. At this rate subtracting the equations also rules out asymmetric positive equilibria.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:092] Two ways to perturb equal stocks
+\renewcommand{\ParteCorrente}{THE LAKE EQUILIBRIUM}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Two ways to perturb equal stocks}{ammfive92}
+\begin{frame}{Two ways to perturb equal stocks}
+\hypertarget{page92}{}
+\Testata{92}{\insertframetitle}
+\Esempio{%
+At a common stock $q$ the Jacobian has diagonal entries $f'(q)-m$ and off-diagonal entries $m$.
+\Equazione{J(q)=\begin{pmatrix}f'(q)-m&m\\m&f'(q)-m\end{pmatrix}.}Test the vectors $(1,1)^T$ and $(1,-1)^T$.%
+}{\Grafico{92}}{%
+The common mode has rate $f'(q)$. The difference mode has rate $f'(q)-2m$.}
+\TeachingNote{Migration leaves an equal perturbation in both lakes unchanged. An excess of one fish in the first lake and a deficit of one in the second create a difference of two.}
+{At 400 fish both rates are negative, $-0.2$ and $-0.6$. The upper symmetric equilibrium is locally attracting.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:093] A promising linear prediction
+\renewcommand{\ParteCorrente}{A SADDLE AT THE LOWER THRESHOLD}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A promising linear prediction}{ammfive93}
+\begin{frame}{A promising linear prediction}
+\hypertarget{page93}{}
+\Testata{93}{\insertframetitle}
+\Esempio{%
+Set $u=A-200$, $v=B-200$. At the lower threshold $f'(200)=0.2$. For $m=0.2$ the linear equations become
+\Equazione{u'=0.2v,\qquad v'=0.2u.}Which direction contains the initial displacement $(-50,50)$?%
+}{\Grafico{93}}{%
+The starting displacement lies exactly on the stable line of the linear system. The common mode initially vanishes.}
+\TeachingNote{For the linear system the common direction grows at $0.2$ and the difference direction decays at the same rate.}
+{The stable line is tangent to the nonlinear stable curve at the equilibrium. Tangency does not put the entire line on that curve.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:094] What the linear model predicts
+\renewcommand{\ParteCorrente}{A SADDLE AT THE LOWER THRESHOLD}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{What the linear model predicts}{ammfive94}
+\begin{frame}{What the linear model predicts}
+\hypertarget{page94}{}
+\Testata{94}{\insertframetitle}
+\Esempio{%
+The initial displacement contains only the decaying mode.
+\Equazione{A_L=200-50e^{-0.2t},\qquad B_L=200+50e^{-0.2t}.}What does this imply for the total at every census?%
+}{\Grafico{94}}{%
+The linear approximation keeps exactly 400 fish. At ten years it predicts roughly 193 in A and 207 in B.}
+\TeachingNote{Compare the predicted initial velocities of $10$ and $-10$ with the exact rates $7.5$ and $-12.5$ on slide 3.}
+{Both discrepancies have the same sign. The discarded terms act on the growing common direction.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:095] The term lost in linearisation
+\renewcommand{\ParteCorrente}{THE COST OF AN UNEVEN SPLIT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The term lost in linearisation}{ammfive95}
+\begin{frame}{The term lost in linearisation}
+\hypertarget{page95}{}
+\Testata{95}{\insertframetitle}
+\Esempio{%
+Define the mean $q=(A+B)/2$ and half the difference $d=(B-A)/2$. Expand the quadratic recruitment exactly.
+\Equazione{q'=f(q)-0.001d^2.}What happens at $q=200$ and $d=50$?%
+}{\Grafico{95}}{%
+The mean falls at 2.5 fish per year. The total therefore falls at five even though migration cancels in the sum.}
+\TeachingNote{The linear terms in $d$ cancel on averaging. Both quadratic terms have the same sign and survive.}
+{An unequal allocation lowers recruitment relative to an equal allocation with the same total. This is a direct consequence of concavity.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:096] Does a smaller gap imply recovery?
+\renewcommand{\ParteCorrente}{THE COST OF AN UNEVEN SPLIT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Does a smaller gap imply recovery?}{ammfive96}
+\begin{frame}{Does a smaller gap imply recovery?}
+\hypertarget{page96}{}
+\Testata{96}{\insertframetitle}
+\Esempio{%
+Subtract the two balances and divide by two.
+\Equazione{d'=(0.6-0.002q-2m)d.}For $m=0.2$ and $q=200$ the gap initially contracts. Can the mean recover once it drops below 200?%
+}{\Grafico{96}}{%
+For $0<q<200$, $f(q)<0$. Subtracting $0.001d^2$ makes the mean fall at least as fast as in the equal split.}
+\TeachingNote{A decreasing gap and a falling mean can occur together. The sign of the gap derivative changes if the mean falls below 100 at this migration rate.}
+{As long as both stocks stay positive and the mean stays below 200, no internal transfer can make the mean increase under the fixed rule.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:097] Does the smaller lake recover?
+\renewcommand{\ParteCorrente}{TESTING THE PREDICTION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Does the smaller lake recover?}{ammfive97}
+\begin{frame}{Does the smaller lake recover?}
+\hypertarget{page97}{}
+\Testata{97}{\insertframetitle}
+\Esempio{%
+Integrate the full two-lake system from $(150,250)$. At first lake A gains 7.5 fish per year. Locate the first time its derivative vanishes.
+\Equazione{f(A)+0.2(B-A)=0.}Is the initial increase sustained?%
+}{\Grafico{97}}{%
+Lake A peaks at about 170 fish after 5.59 years. At year ten its stock is about 155 and lake B holds about 173.}
+\TeachingNote{The peak condition is a balance between net immigration and the local deficit. Locate it by bracketing the first change in the sign of the rate.}
+{The unrounded counts at year ten are about 155.435 and 173.097. Add before rounding. Their sum rounds to 329.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:098] Can both catches continue?
+\renewcommand{\ParteCorrente}{TESTING THE PREDICTION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Can both catches continue?}{ammfive98}
+\begin{frame}{Can both catches continue?}
+\hypertarget{page98}{}
+\Testata{98}{\insertframetitle}
+\Esempio{%
+Compare the predicted totals at ten years. Continue the nonlinear calculation until one stock first reaches zero.
+\Equazione{T_L(10)=400,\qquad T(10)\approx328.53.}Which observation would distinguish the two models earliest?%
+}{\Grafico{98}}{%
+The initial total rate already differs. Lake A reaches zero after about 15.85 years. The fixed catches cannot continue as stated.}
+\TeachingNote{Stop at the first zero. Any later forecast needs a new fishing rule. A negative stock would have no population interpretation.}
+{Record each stock and both catches at the same time. The linear model is a local approximation, and the quadratic correction sends the initial state away from its stable line.}
+{\href{\CourseFour}{Module 04, slides 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\end{frame}
+
+
+% SLIDE [m05:099] Part I. From populations to linear systems
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte1}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part I. From populations to linear systems}{ammfive99}
+\begin{frame}{Part I. From populations to linear systems}
+\hypertarget{page99}{}\hypertarget{indiceparte1}{}
+\Testata{99}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page2}{01}{A channel between two lakes}{02}
+\VoceIndice{51}{252}{page5}{02}{Choosing a state}{05}
+\VoceIndice{51}{308}{page7}{03}{Two connected reserves}{07}
+\VoceIndice{51}{364}{page9}{04}{Life stages and losses}{09}
+\VoceIndice{51}{420}{page11}{05}{Reading a matrix by columns}{11}
+\VoceIndice{51}{476}{page13}{06}{Inputs and interactions}{13}
+\VoceIndice{51}{532}{page15}{07}{From order two to dimension two}{15}
+\VoceIndice{51}{588}{page17}{08}{Recovering a second-order law}{17}
+\VoceIndice{669}{196}{page19}{09}{Superposition and independence}{19}
+\VoceIndice{669}{252}{page21}{10}{A particular solution}{21}
+\VoceIndice{669}{308}{page23}{11}{Exponential solutions}{23}
+\VoceIndice{669}{364}{page25}{12}{A growing and a decaying mode}{25}
+\VoceIndice{669}{420}{page27}{13}{Checking the third mode}{27}
+\VoceIndice{669}{476}{page29}{14}{Resolving the reserve counts}{29}
+\VoceIndice{669}{532}{page31}{15}{Timing the redistribution}{31}
+\VoceIndice{669}{588}{page33}{16}{The matrix exponential}{33}
+\end{PaginaACQ}
+\TeachingNote{Compare the total for a cohort with that for a corridor. Ask which column sums predict the difference.}
+{Select a topic to open its first slide. The website pairs each topic with a question and a worked solution. The notes follow the same page numbers.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 4–25.}}
+\end{frame}
+
+
+% SLIDE [m05:100] Part II. Geometry, eigenvalues and stability
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte2}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part II. Geometry, eigenvalues and stability}{ammfive100}
+\begin{frame}{Part II. Geometry, eigenvalues and stability}
+\hypertarget{page100}{}\hypertarget{indiceparte2}{}
+\Testata{100}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page35}{17}{Reading a phase portrait}{35}
+\VoceIndice{51}{252}{page37}{18}{Nullclines and equilibria}{37}
+\VoceIndice{51}{308}{page39}{19}{Stable and unstable nodes}{39}
+\VoceIndice{51}{364}{page41}{20}{The two directions of a saddle}{41}
+\VoceIndice{51}{420}{page43}{21}{Initial data near a saddle}{43}
+\VoceIndice{51}{476}{page45}{22}{Complex conjugate modes}{45}
+\VoceIndice{51}{532}{page47}{23}{Two real solutions}{47}
+\VoceIndice{51}{588}{page49}{24}{Spirals and centres}{49}
+\VoceIndice{669}{196}{page51}{25}{A repeated root}{51}
+\VoceIndice{669}{252}{page53}{26}{The missing direction}{53}
+\VoceIndice{669}{308}{page55}{27}{Approaching equal rates}{55}
+\VoceIndice{669}{364}{page57}{28}{Trace and determinant}{57}
+\VoceIndice{669}{420}{page59}{29}{Moving across the diagram}{59}
+\VoceIndice{669}{476}{page61}{30}{A chance to classify a system}{61}
+\VoceIndice{669}{532}{page63}{31}{Transient growth}{63}
+\VoceIndice{669}{588}{page65}{32}{From slopes to a Jacobian}{65}
+\end{PaginaACQ}
+\TeachingNote{Draw the nullclines and invariant lines of the saddle on one sheet. Compare their slopes.}
+{Select a topic to open its first slide. The website pairs each topic with a question and a worked solution. The notes follow the same page numbers.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25 and 55–68.}}
+\end{frame}
+
+
+% SLIDE [m05:101] Part III. Compartments and population dynamics
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte3}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part III. Compartments and population dynamics}{ammfive101}
+\begin{frame}{Part III. Compartments and population dynamics}
+\hypertarget{page101}{}\hypertarget{indiceparte3}{}
+\Testata{101}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page67}{33}{Three tanks in series}{67}
+\VoceIndice{51}{252}{page69}{34}{Delayed peaks in an open chain}{69}
+\VoceIndice{51}{308}{page71}{35}{Closing the circuit}{71}
+\VoceIndice{51}{364}{page73}{36}{Three connected habitats}{73}
+\VoceIndice{51}{420}{page75}{37}{Where to release animals}{75}
+\VoceIndice{51}{476}{page77}{38}{Adding reproduction}{77}
+\VoceIndice{51}{532}{page79}{39}{Persistence and composition}{79}
+\VoceIndice{51}{588}{page81}{40}{Seasonal arrivals}{81}
+\VoceIndice{669}{196}{page83}{41}{Closed compartments}{83}
+\VoceIndice{669}{252}{page85}{42}{An intermediate compartment}{85}
+\VoceIndice{669}{308}{page87}{43}{Predators and prey}{87}
+\VoceIndice{669}{364}{page89}{44}{Local rotation and a first integral}{89}
+\VoceIndice{669}{420}{page91}{45}{The lake equilibrium}{91}
+\VoceIndice{669}{476}{page93}{46}{A saddle at the lower threshold}{93}
+\VoceIndice{669}{532}{page95}{47}{The cost of an uneven split}{95}
+\VoceIndice{669}{588}{page97}{48}{Testing the prediction}{97}
+\end{PaginaACQ}
+\TeachingNote{Compare an open tank, a closed circuit and the migration model. Ask which transfers disappear from the total.}
+{Select a topic to open its first slide. The website pairs each topic with a question and a worked solution. The notes follow the same page numbers.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–54.}}
+\end{frame}
+
+
+% SLIDE [m05:102] Models and readings
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page103}
+\renewcommand{\NomeParte}{Methods}
+\pdfbookmark[1]{Models and readings}{ammfive102}
+\begin{frame}{Models and readings}
+\hypertarget{page102}{}
+\Testata{102}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{AMM 04}{\href{\CourseFour}{Two lakes, fixed catches and the lower threshold}}{2}{p. 02}
+\SourceRow{240}{AMM 03}{\href{\CourseThree}{Two reserves, life stages and seasonal migration}}{7}{p. 07}
+\SourceRow{294}{Lamar}{\href{\SystemsURL}{Paul Dawkins, Systems of Differential Equations}}{15}{p. 15}
+\SourceRow{348}{MIT}{\href{\PhaseURL}{Qualitative Behavior, Phase Portraits and the trace–determinant diagram}}{35}{p. 35}
+\SourceRow{402}{Lamar}{\href{\RepeatURL}{Paul Dawkins, Repeated Eigenvalues}}{53}{p. 53}
+\SourceRow{456}{MIT}{\href{\LocalURL}{Linearization Near Critical Points}}{65}{p. 65}
+\SourceRow{510}{Next}{\hyperlink{page103}{Textbook chapters and worked examples}}{103}{p. 103}
+\Scrivi{52}{575}{21}{secondario}{Select a title to open a reading or a page number to return to the lecture.}
+\Scrivi{52}{607}{20}{secondario}{The lab reproduces the numerical examples. The population counts and rates are illustrative.}
+\end{PaginaACQ}
+\TeachingNote{The first two links recover the parameters used in the earlier lectures. The new channel has the same transfer rate in both directions.}
+{Repeat the lake experiment with a smaller initial difference while keeping the total fixed. The initial loss is proportional to the square of that difference.}
+{\href{\PhaseURL}{MIT, Phase Portraits.} \href{\RepeatURL}{Dawkins, Repeated Eigenvalues.}}
+\end{frame}
+
+
+% SLIDE [m05:103] Mathematical methods
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page104}
+\renewcommand{\NomeParte}{Lecture}
+\pdfbookmark[1]{Mathematical methods}{ammfive103}
+\begin{frame}{Mathematical methods}
+\hypertarget{page103}{}
+\Testata{103}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{4.1}{State variables and systems of first-order equations}{15}{p. 15}
+\SourceRow{240}{5.1}{Example 9, a forced system with three independent modes}{27}{p. 27}
+\SourceRow{294}{5.2}{Example 1, two real eigenvalues of opposite signs}{25}{p. 25}
+\SourceRow{348}{5.2}{Examples 2 and 4, open and closed circuits}{67}{p. 67}
+\SourceRow{402}{5.3–5.5}{Solution curves and multiple eigenvalues}{51}{p. 51}
+\SourceRow{456}{5.6–5.7}{Matrix exponentials and external inputs}{33}{p. 33}
+\SourceRow{510}{6.1–6.3}{Local stability, the phase plane and ecological models}{87}{p. 87}
+\Scrivi{52}{575}{21}{secondario}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., Chapters 4–6.}
+\Scrivi{52}{607}{20}{secondario}{The left column gives textbook sections. \hyperlink{page104}{Select here for the original lecture and its worked examples.}}
+\end{PaginaACQ}
+\TeachingNote{Use Example 9 to check the eigenvector on slide 27. Examples 2 and 4 of the next section use different volumes.}
+{The matrix exponential provides a common framework for repeated roots and forcing. Revisit the input formula when introducing Laplace transforms.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1, \S5.1–5.7 and \S6.1–6.3.}
+\end{frame}
+
+
+% SLIDE [m05:104] The original lecture
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page102}
+\renewcommand{\NomeParte}{Readings}
+\pdfbookmark[1]{The original lecture}{ammfive104}
+\begin{frame}{The original lecture}
+\hypertarget{page104}{}
+\Testata{104}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{5–9}{Matrix form and superposition}{19}{p. 19}
+\SourceRow{240}{10–13}{A particular solution and the sign of the third component}{22}{p. 22}
+\SourceRow{294}{14–25}{Real eigenvalues and the saddle}{25}{p. 25}
+\SourceRow{348}{26–33}{Transfer rates in three tanks}{67}{p. 67}
+\SourceRow{402}{34–46}{Three modes and the peak in the last tank}{70}{p. 70}
+\SourceRow{456}{47–54}{Closed SIR and SEIR populations}{83}{p. 83}
+\SourceRow{510}{55–68}{Complex eigenvectors and real solutions}{45}{p. 45}
+\Scrivi{52}{575}{21}{secondario}{\href{\SourceCourse}{M. De Corato, Linear systems of differential equations, 3 March 2025. Open the original lecture.}}
+\Scrivi{52}{607}{20}{secondario}{Left column, pages in the original lecture. Right column, pages in this edition. \hyperlink{page2}{Return to the two lakes.}}
+\end{PaginaACQ}
+\TeachingNote{The middle eigenvector in the original three-component example requires opposite signs in the first and third entries.}
+{The original lecture credits Paul Dawkins, Edwards and coauthors, James Stewart and Alessandro Doldi. The website includes the concordance and lab.}
+{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 1–68.} \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica.}}
+\end{frame}
+
+\end{document}

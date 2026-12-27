@@ -666,5 +666,197 @@ window.VERIFICHE = {
   "M4.41": [
     "Why take a second stock count when the initial catch is the same?",
     "At 250 fish both rules have slope 7.5 fish per year. After five years the fixed quota gives about 295 fish and proportional harvesting gives about 272. A later count distinguishes the paths."
+  ],
+  "M5.01": [
+    "If 20 fish per year move from B to A on balance, how does migration change the initial total rate?",
+    "It adds 20 to A and subtracts 20 from B. The rates become 7.5 and −12.5 fish per year. Their sum is still −5."
+  ],
+  "M5.02": [
+    "Can the total of 400 fish determine its own derivative?",
+    "No. A split of 200 and 200 gives zero change. A split of 150 and 250 gives a loss of five fish per year under the same rules."
+  ],
+  "M5.03": [
+    "With 800 animals in the west and 200 in the east, what are the gross and net westward flows?",
+    "Eight animals per year enter the west and 48 leave it. The net westward rate is −40 animals per year."
+  ],
+  "M5.04": [
+    "How can the adult count rise by 240 per year while the whole cohort shrinks?",
+    "Maturation transfers 240 juveniles per year into adulthood at the start. Only mortality changes the total, initially by −120 per year."
+  ],
+  "M5.05": [
+    "Where does the rate of maturation appear in the juvenile column?",
+    "It contributes −0.4 to the juvenile row and +0.4 to the adult row. The additional juvenile mortality of 0.2 makes the diagonal entry −0.6."
+  ],
+  "M5.06": [
+    "Does a seasonal rate make the reserve equations nonlinear?",
+    "A prescribed rate depending only on time still multiplies the state linearly. A rate depending on the current population can produce a nonlinear term."
+  ],
+  "M5.07": [
+    "What initial state corresponds to y(0) = 3 and y′(0) = −1?",
+    "Using position followed by velocity gives the column (3, −1). The first equation must read x₁′ = x₂."
+  ],
+  "M5.08": [
+    "Why must we specify the initial derivative when we eliminate the juveniles?",
+    "The adult count alone loses the juvenile count. Recover the missing datum from A′(0) = 0.4J(0) − 0.2A(0)."
+  ],
+  "M5.09": [
+    "Why do two trajectories on the same line fail to describe every initial state?",
+    "Their initial vectors span only one direction. No choice of coefficients can reach an initial vector outside that line."
+  ],
+  "M5.10": [
+    "If two solutions have the same input, what equation does their difference satisfy?",
+    "Subtract their equations. The inputs cancel and the difference z solves z′ = Mz."
+  ],
+  "M5.11": [
+    "Why is the zero vector excluded as an eigenvector?",
+    "Every matrix maps zero to zero. That identity imposes no condition on the growth rate and supplies no direction for a solution."
+  ],
+  "M5.12": [
+    "For the matrix with rows (4, 2) and (3, −1), which direction decays?",
+    "Multiplying (1, −3) by the matrix gives (−2, 6), which is −2 times the original vector. Its amplitude decays as exp(−2t)."
+  ],
+  "M5.13": [
+    "For the matrix on slide 22, why does (2, 0, 1) fail at λ = 3?",
+    "The middle component of the product is −4. It must be zero. Replacing the last entry by −1 makes the two terms cancel."
+  ],
+  "M5.14": [
+    "How much of (800, 200) lies in the decaying direction (1, −1)?",
+    "Subtract the equilibrium (400, 600). The difference is (400, −400), so its coefficient is 400."
+  ],
+  "M5.15": [
+    "When is the western excess one quarter of its initial value?",
+    "Solve exp(−0.1t) = 1/4 to obtain 10 ln 4, about 13.86 years. West then holds 500 animals."
+  ],
+  "M5.16": [
+    "For constant M, what is the initial value of the matrix exponential and what is its derivative at zero?",
+    "The constant term is the identity matrix and the linear term is tM. Hence the initial value is I and the initial derivative is M."
+  ],
+  "M5.17": [
+    "What distinguishes a point in the phase plane from a point on a time series?",
+    "A phase point records both state coordinates at one instant. Time is implicit and arrows indicate increasing time."
+  ],
+  "M5.18": [
+    "At a point with x′ = 0 and y′ positive, which way does the trajectory move?",
+    "The velocity has no horizontal component. It points straight up at that instant."
+  ],
+  "M5.19": [
+    "For x′ = −3x and y′ = −y, what is the final approach direction when y starts nonzero?",
+    "The ratio x/y decays by a factor exp(−2t). The path becomes tangent to the vertical axis at the origin."
+  ],
+  "M5.20": [
+    "For x′ = 5x and y′ = −2y, which initial states reach the origin in the limit?",
+    "Exactly those with x₀ = 0. Every nonzero horizontal component grows exponentially."
+  ],
+  "M5.21": [
+    "If the growing coefficient is 0.001 and the decaying coefficient is 1, when are their magnitudes equal?",
+    "Solve 0.001 exp(5t) = exp(−2t). The crossing is at ln(1000)/7, roughly 0.987 time units."
+  ],
+  "M5.22": [
+    "What does an eigenvalue 4 + 3i tell us about the corresponding exponential?",
+    "Its modulus grows as exp(4t) and its phase advances by three radians per time unit. A full turn takes 2π/3 time units."
+  ],
+  "M5.23": [
+    "What are the two initial vectors obtained from the real and imaginary parts of (1, i)?",
+    "They are (1, 0) and (0, 1). They already form a basis, so both real solutions are needed."
+  ],
+  "M5.24": [
+    "Which parameter changes a centre into a stable spiral for z′ = (a + 3i)z?",
+    "Any negative a makes the radius decay as exp(at). The angular frequency stays at three."
+  ],
+  "M5.25": [
+    "Do two equal eigenvalues always produce a factor of t?",
+    "No. A scalar multiple of the identity has two independent directions in the plane. A defective matrix has only one and requires a second construction."
+  ],
+  "M5.26": [
+    "For H on slide 51, what does (H + 0.4I) do to (1, 0)?",
+    "It returns (0, 0.3). Applying the same matrix once more gives zero."
+  ],
+  "M5.27": [
+    "What limit replaces (1 − exp(−ht))/h as h tends to zero?",
+    "For fixed t, the exponential expansion gives t. The limit generates the factor multiplying the common exponential."
+  ],
+  "M5.28": [
+    "A matrix has trace −4 and determinant 3. What type of equilibrium does it have?",
+    "The polynomial is λ² + 4λ + 3. The roots are −1 and −3, so the origin is a stable node."
+  ],
+  "M5.29": [
+    "What happens at a = 0 in the family with eigenvalues a ± 3i?",
+    "The trace vanishes and the determinant is nine. The linear motion is periodic with period 2π/3."
+  ],
+  "M5.30": [
+    "For the matrix with rows (−2, 1) and (−5, 2), what are the trace and determinant?",
+    "They are zero and one. The eigenvalues are ±i and every nonzero orbit is a closed ellipse."
+  ],
+  "M5.31": [
+    "If both modes decay, must every component decrease from the start?",
+    "No. Transfer from a large component can make another component rise temporarily. In the example the receiving component peaks at ln 2."
+  ],
+  "M5.32": [
+    "For a single lake with f(N) = 0.6N − 0.001N² − 80, what are the slopes at 200 and 400?",
+    "The derivative is 0.6 − 0.002N. It gives +0.2 at the lower threshold and −0.2 at the upper equilibrium."
+  ],
+  "M5.33": [
+    "Why does the rate constant for a tank equal the flow divided by the volume?",
+    "The outflow carries the current concentration x/V. Multiplying by the volume flow r gives the salt flux rx/V, so r/V is a rate per minute."
+  ],
+  "M5.34": [
+    "At the peak in tank 3, how do the two masses in tanks 2 and 3 compare?",
+    "The balance 0.25x₂ = 0.20x₃ gives x₃ = 1.25x₂. Equal fluxes need not mean equal masses."
+  ],
+  "M5.35": [
+    "If the closed system contains 15 pounds and volumes are 50, 25 and 50 gallons, what is the equilibrium distribution?",
+    "At equilibrium the concentration is 15/125 = 0.12 pounds per gallon throughout. The three masses are 6, 3 and 6 pounds."
+  ],
+  "M5.36": [
+    "A line of three habitats has symmetric movement at rate 0.1 along each edge. What is the equilibrium for 900 animals?",
+    "Equal neighbouring counts give zero net movement on each edge. The equilibrium is (300, 300, 300)."
+  ],
+  "M5.37": [
+    "What initial redistribution isolates the fast mode while keeping 900 animals?",
+    "For example, start at (200, 500, 200). Subtracting (300, 300, 300) leaves 100 times (−1, 2, −1)."
+  ],
+  "M5.38": [
+    "What birth rate per adult balances mortality for a population with twice as many adults as juveniles?",
+    "With A = 2J, births bA must equal 0.2(J + A). Hence b = 0.3 per year."
+  ],
+  "M5.39": [
+    "At b = 0.3, which weighted count stays constant even while the total changes?",
+    "Differentiate 2J + 3A. The coefficients of J and A both cancel. This conserved quantity fixes the final level."
+  ],
+  "M5.40": [
+    "If the mean arrival rate is 60 per year and the per capita exit rate is 0.5 per year, what is the long-run annual mean count?",
+    "Over one complete periodic year the net change vanishes. The mean count is 60/0.5 = 120."
+  ],
+  "M5.41": [
+    "In a closed SIR model, where do individuals go once they leave the infectious compartment?",
+    "They enter the removed compartment R. They remain part of the total S + I + R."
+  ],
+  "M5.42": [
+    "Does adding a compartment between S and I destroy conservation?",
+    "No. Its incoming flow is subtracted from S and its outgoing flow is added to I. Both terms cancel in the full balance."
+  ],
+  "M5.43": [
+    "For x′ = x(1 − y) and y′ = y(x − 1), which population grows at (1.2, 1)?",
+    "The prey rate is zero and the predator rate is 0.2. The path moves upward at the prey maximum."
+  ],
+  "M5.44": [
+    "Why do imaginary eigenvalues alone fail to establish periodic motion in a nonlinear system?",
+    "The neglected terms can change the radius. Here an additional conserved quantity confines positive solutions to closed curves."
+  ],
+  "M5.45": [
+    "Why is (200, 200) an equilibrium even when fish move between lakes?",
+    "At 200 fish recruitment equals the catch in each lake. Equal stocks also give equal transfers, so both net rates vanish."
+  ],
+  "M5.46": [
+    "At q = 200 and m = 0.2, what are the two linear rates?",
+    "The common rate is +0.2 per year and the difference rate is −0.2. The equilibrium is a saddle."
+  ],
+  "M5.47": [
+    "At fixed mean stock q, how much recruitment is lost when the two stocks are q − d and q + d?",
+    "Expanding the two quadratic terms gives 2G(q) − 0.002d². At d = 50 the loss is five fish per year."
+  ],
+  "M5.48": [
+    "What does a total near 329 at year ten tell us about the linear prediction of 400?",
+    "The linear model overestimates the total by about 71 fish. Its stable direction misses the loss of recruitment caused by the initial imbalance."
   ]
 };

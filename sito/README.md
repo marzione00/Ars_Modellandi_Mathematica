@@ -14,6 +14,8 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#modulo/2` | Ordinary differential equations |
 | `#modulo/3` | Linear differential equations |
 | `#modulo/4` | Bernoulli, Riccati and homogeneous equations |
+| `#modulo/5` | Linear systems and population dynamics |
+| `#lezione/M5.48` | Testing the prediction for the connected lakes |
 | `#lezione/M4.41` | Comparing two fishing rules |
 | `#lezione/M3.47` | Comparing two population models for Essex |
 | `#lezione/M2.32` | Reconstructing the Essex population curve |
@@ -21,7 +23,7 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#libri` | Bibliography and historical readings |
 | `#sorgenti` | Sources and compilation instructions |
 
-Use **/** or **Ctrl + K** to search. **60** returns a result from each module. **2:60** isolates the second module. **3:101** opens the errors for the Essex comparison. **4:71** opens the two fishing rules. Select a page title to open its PDF, or choose **Study** to see a question and its solution.
+Use **/** or **Ctrl + K** to search. **60** returns a result from each module. **2:60** isolates the second module. **3:101** opens the errors for the Essex comparison. **4:71** opens the two fishing rules. **5:97** opens the connected lakes after migration begins. Select a page title to open its PDF, or choose **Study** to see a question and its solution.
 
 ## Editing the course
 

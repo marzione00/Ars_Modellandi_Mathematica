@@ -10,6 +10,7 @@ Each topic in a study guide opens its first slide. The lecture and the teaching 
 | 02 | [Ordinary differential equations](Modulo_02/README.md) | [78 slides](Modulo_02/Modulo_02_en.pdf) | [78 pages](Modulo_02/Modulo_02_notes_en.pdf) | 70 |
 | 03 | [Linear differential equations](Modulo_03/README.md) | [108 slides](Modulo_03/Modulo_03_en.pdf) | [108 pages](Modulo_03/Modulo_03_notes_en.pdf) | 100 |
 | 04 | [Bernoulli, Riccati and homogeneous equations](Modulo_04/README.md) | [78 slides](Modulo_04/Modulo_04_en.pdf) | [78 pages](Modulo_04/Modulo_04_notes_en.pdf) | 70 |
+| 05 | [Linear systems and population dynamics](Modulo_05/README.md) | [104 slides](Modulo_05/Modulo_05_en.pdf) | [104 pages](Modulo_05/Modulo_05_notes_en.pdf) | 96 |
 
 ## Presentation format
 

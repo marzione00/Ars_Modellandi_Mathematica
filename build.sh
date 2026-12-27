@@ -4,9 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 base="$PWD"
 case "${1:-all}" in
-  01|02|03|04) modules=("$1") ;;
-  all) modules=(01 02 03 04) ;;
-  *) printf 'Use bash build.sh [01|02|03|04|all]\n' >&2; exit 2 ;;
+  01|02|03|04|05) modules=("$1") ;;
+  all) modules=(01 02 03 04 05) ;;
+  *) printf 'Use bash build.sh [01|02|03|04|05|all]\n' >&2; exit 2 ;;
 esac
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
@@ -17,7 +17,7 @@ for mod in "${modules[@]}"; do
   out="$base/Slide/Modulo_${mod}"
   filename="Modulo_${mod}_en"
   notes="Modulo_${mod}_notes_en"
-  if [[ "$mod" == 01 ]]; then title="Complex numbers"; elif [[ "$mod" == 02 ]]; then title="Ordinary differential equations"; elif [[ "$mod" == 03 ]]; then title="Linear differential equations"; else title="Bernoulli, Riccati and homogeneous equations"; fi
+  if [[ "$mod" == 01 ]]; then title="Complex numbers"; elif [[ "$mod" == 02 ]]; then title="Ordinary differential equations"; elif [[ "$mod" == 03 ]]; then title="Linear differential equations"; elif [[ "$mod" == 04 ]]; then title="Bernoulli, Riccati and homogeneous equations"; else title="Linear systems and population dynamics"; fi
   for pass in 1 2 3; do
     xelatex "${opts[@]}" "$filename.tex"
   done
