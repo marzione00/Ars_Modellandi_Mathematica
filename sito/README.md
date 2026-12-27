@@ -13,13 +13,15 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#modulo/1` | Complex numbers |
 | `#modulo/2` | Ordinary differential equations |
 | `#modulo/3` | Linear differential equations |
+| `#modulo/4` | Bernoulli, Riccati and homogeneous equations |
+| `#lezione/M4.41` | Comparing two fishing rules |
 | `#lezione/M3.47` | Comparing two population models for Essex |
 | `#lezione/M2.32` | Reconstructing the Essex population curve |
 | `#esercizi` | Laboratory and CSV data |
 | `#libri` | Bibliography and historical readings |
 | `#sorgenti` | Sources and compilation instructions |
 
-Use **/** or **Ctrl + K** to search. **60** returns a result from each module. **2:60** isolates the second module. **3:101** opens the errors for the Essex comparison. Select a page title to open its PDF, or choose **Study** to see a question and its solution.
+Use **/** or **Ctrl + K** to search. **60** returns a result from each module. **2:60** isolates the second module. **3:101** opens the errors for the Essex comparison. **4:71** opens the two fishing rules. Select a page title to open its PDF, or choose **Study** to see a question and its solution.
 
 ## Editing the course
 

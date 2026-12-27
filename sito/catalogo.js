@@ -1197,6 +1197,387 @@ window.CORSO = {
         }
       ],
       "intro": "How can the adult population grow while the whole cohort shrinks? Follow twelve population studies from annual counts to models with two life stages. Test the predictions against the Essex registers."
+    },
+    {
+      "id": 4,
+      "name": "Bernoulli, Riccati and homogeneous equations",
+      "titles": [
+        "Bernoulli, Riccati and homogeneous equations",
+        "Two lakes with the same catch",
+        "How much does the starting stock matter?",
+        "Contents of the module",
+        "A power of the unknown",
+        "The linear equation for the new variable",
+        "A reciprocal term in the rate",
+        "An integrating factor of inverse cube",
+        "Where does the upper branch end?",
+        "A fractional exponent",
+        "A zero of the transformed solution",
+        "The missing zero solution",
+        "Capital per worker",
+        "An equilibrium in transformed units",
+        "Which gap halves first?",
+        "Can growth start from zero?",
+        "A cubic growth term",
+        "Two possible signs",
+        "Predicting a minimum from the field",
+        "A fiscal response that grows with debt",
+        "Checking the sign of the input",
+        "Debt converges from either side",
+        "A different law for crowding",
+        "Time to reach 400 fish",
+        "At which stock is recruitment greatest?",
+        "Why the reciprocal stops working",
+        "A known solution of a Riccati equation",
+        "The reciprocal of the difference",
+        "Two constant solutions in a variable field",
+        "A linear equation for the difference",
+        "The original solution and its limits",
+        "A repeated equilibrium",
+        "Can a solution continue past a pole?",
+        "Testing a proposed particular solution",
+        "A moving reference curve",
+        "A direct substitution check",
+        "An equation with two simple equilibria",
+        "A bounded trajectory through zero",
+        "Time to divergence",
+        "Estimating a state from noisy observations",
+        "A continuous observation model",
+        "How much weight should an observation receive?",
+        "Which root can be a variance?",
+        "The approach to steady uncertainty",
+        "A lake with regular restocking",
+        "A ratio that decays exponentially",
+        "A fixed annual catch of 80 fish",
+        "The clock for recovery",
+        "When will the second lake reach 350 fish?",
+        "When must the first lake stop fishing?",
+        "The same slope along a ray",
+        "The ratio as a new variable",
+        "One field, two substitutions",
+        "Integrating the ratio equation",
+        "Comparing the two calculations",
+        "An invariant horizontal line",
+        "A pole at a predictable scale",
+        "A forbidden direction",
+        "An implicit curve through one point",
+        "Where does the inverse fail?",
+        "A square root in the slope",
+        "Rationalising before integration",
+        "Plotting an implicit solution",
+        "A slope with two reciprocal ratios",
+        "An endpoint from a logarithm",
+        "A maximum with a falling ratio",
+        "Comparing two growing populations",
+        "Estimating relative growth",
+        "Changing the units of both axes",
+        "Choosing a substitution",
+        "Changing the fishing rule",
+        "What should the next survey measure?",
+        "Part I. Bernoulli equations",
+        "Part II. Riccati equations",
+        "Part III. Homogeneous equations and scale",
+        "Models and readings",
+        "Mathematical methods",
+        "The original lecture"
+      ],
+      "pdf": "Slide/Modulo_04/Modulo_04_en.pdf",
+      "notes": "Slide/Modulo_04/Modulo_04_notes_en.pdf",
+      "source": "Sorgenti/Modulo_04_en.tex",
+      "lab": "Laboratorio/substitutions.py",
+      "parts": [
+        {
+          "name": "Bernoulli equations",
+          "index": 73,
+          "lessons": [
+            {
+              "id": "M4.01",
+              "name": "Two lakes with one quota",
+              "start": 2,
+              "end": 3
+            },
+            {
+              "id": "M4.02",
+              "name": "The Bernoulli substitution",
+              "start": 5,
+              "end": 6
+            },
+            {
+              "id": "M4.03",
+              "name": "A reciprocal term",
+              "start": 7,
+              "end": 8
+            },
+            {
+              "id": "M4.04",
+              "name": "An endpoint at zero",
+              "start": 9,
+              "end": 9
+            },
+            {
+              "id": "M4.05",
+              "name": "A fractional exponent",
+              "start": 10,
+              "end": 11
+            },
+            {
+              "id": "M4.06",
+              "name": "Restoring a missing solution",
+              "start": 12,
+              "end": 12
+            },
+            {
+              "id": "M4.07",
+              "name": "The Solow model",
+              "start": 13,
+              "end": 14
+            },
+            {
+              "id": "M4.08",
+              "name": "Capital gaps and initial data",
+              "start": 15,
+              "end": 16
+            },
+            {
+              "id": "M4.09",
+              "name": "An inverse square",
+              "start": 17,
+              "end": 18
+            },
+            {
+              "id": "M4.10",
+              "name": "A minimum in the field",
+              "start": 19,
+              "end": 19
+            },
+            {
+              "id": "M4.11",
+              "name": "Nonlinear fiscal feedback",
+              "start": 20,
+              "end": 21
+            },
+            {
+              "id": "M4.12",
+              "name": "Debt from two starting levels",
+              "start": 22,
+              "end": 22
+            },
+            {
+              "id": "M4.13",
+              "name": "Crowding and growth",
+              "start": 23,
+              "end": 24
+            },
+            {
+              "id": "M4.14",
+              "name": "Peak recruitment",
+              "start": 25,
+              "end": 26
+            }
+          ]
+        },
+        {
+          "name": "Riccati equations",
+          "index": 74,
+          "lessons": [
+            {
+              "id": "M4.15",
+              "name": "A known particular solution",
+              "start": 27,
+              "end": 28
+            },
+            {
+              "id": "M4.16",
+              "name": "Two constant branches",
+              "start": 29,
+              "end": 30
+            },
+            {
+              "id": "M4.17",
+              "name": "Limiting values",
+              "start": 31,
+              "end": 31
+            },
+            {
+              "id": "M4.18",
+              "name": "A repeated equilibrium",
+              "start": 32,
+              "end": 33
+            },
+            {
+              "id": "M4.19",
+              "name": "A moving reference curve",
+              "start": 34,
+              "end": 35
+            },
+            {
+              "id": "M4.20",
+              "name": "Checking the reconstructed curve",
+              "start": 36,
+              "end": 36
+            },
+            {
+              "id": "M4.21",
+              "name": "Simple equilibria",
+              "start": 37,
+              "end": 38
+            },
+            {
+              "id": "M4.22",
+              "name": "Time to divergence",
+              "start": 39,
+              "end": 39
+            },
+            {
+              "id": "M4.23",
+              "name": "Observations and error",
+              "start": 40,
+              "end": 41
+            },
+            {
+              "id": "M4.24",
+              "name": "The Kalman–Bucy gain",
+              "start": 42,
+              "end": 43
+            },
+            {
+              "id": "M4.25",
+              "name": "Steady uncertainty",
+              "start": 44,
+              "end": 44
+            },
+            {
+              "id": "M4.26",
+              "name": "Regular restocking",
+              "start": 45,
+              "end": 46
+            },
+            {
+              "id": "M4.27",
+              "name": "The fishing threshold",
+              "start": 47,
+              "end": 48
+            },
+            {
+              "id": "M4.28",
+              "name": "Recovery and depletion times",
+              "start": 49,
+              "end": 50
+            }
+          ]
+        },
+        {
+          "name": "Homogeneous equations and scale",
+          "index": 75,
+          "lessons": [
+            {
+              "id": "M4.29",
+              "name": "Rays of constant slope",
+              "start": 51,
+              "end": 52
+            },
+            {
+              "id": "M4.30",
+              "name": "One field, two methods",
+              "start": 53,
+              "end": 54
+            },
+            {
+              "id": "M4.31",
+              "name": "What a square loses",
+              "start": 55,
+              "end": 55
+            },
+            {
+              "id": "M4.32",
+              "name": "An invariant line and a pole",
+              "start": 56,
+              "end": 57
+            },
+            {
+              "id": "M4.33",
+              "name": "A forbidden diagonal",
+              "start": 58,
+              "end": 59
+            },
+            {
+              "id": "M4.34",
+              "name": "An implicit turning point",
+              "start": 60,
+              "end": 60
+            },
+            {
+              "id": "M4.35",
+              "name": "Rationalising a square root",
+              "start": 61,
+              "end": 62
+            },
+            {
+              "id": "M4.36",
+              "name": "A parametric solution",
+              "start": 63,
+              "end": 63
+            },
+            {
+              "id": "M4.37",
+              "name": "Two reciprocal ratios",
+              "start": 64,
+              "end": 65
+            },
+            {
+              "id": "M4.38",
+              "name": "Height and ratio",
+              "start": 66,
+              "end": 66
+            },
+            {
+              "id": "M4.39",
+              "name": "Comparing populations",
+              "start": 67,
+              "end": 68
+            },
+            {
+              "id": "M4.40",
+              "name": "Choosing a substitution",
+              "start": 69,
+              "end": 70
+            },
+            {
+              "id": "M4.41",
+              "name": "Comparing two fishing rules",
+              "start": 71,
+              "end": 72
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "page": 71,
+          "label": "Two fishing rules",
+          "alt": "Starting with 250 fish, the stock approaches 400 under a fixed quota and 280 under proportional fishing.",
+          "file": "sito/figure/sub71.svg"
+        },
+        {
+          "page": 22,
+          "label": "Debt and fiscal policy",
+          "alt": "Two paths starting at 2 and 8 approach a debt of 5 from opposite sides.",
+          "file": "sito/figure/sub22.svg"
+        },
+        {
+          "page": 44,
+          "label": "Error variance",
+          "alt": "The estimation error variance rises from zero towards one plus the square root of two.",
+          "file": "sito/figure/sub44.svg"
+        },
+        {
+          "page": 60,
+          "label": "An implicit curve",
+          "alt": "Two arcs meet at a vertical tangent on the line where x plus y is zero.",
+          "file": "sito/figure/sub60.svg"
+        }
+      ],
+      "intro": "Two lakes have the same carrying capacity. Each loses 80 fish a year to fishing. Why does one stock recover while the other collapses? Find the threshold, then change the fishing rule."
     }
   ],
   "readings": [
@@ -1388,6 +1769,51 @@ window.CORSO = {
       "edition": "Verhulst, English translation by D. H. Delphenich, pp. 6–7",
       "page": 99,
       "module": 3
+    },
+    {
+      "year": "Lamar",
+      "title": "Bernoulli differential equations",
+      "url": "https://tutorial.math.lamar.edu/classes/de/bernoulli.aspx",
+      "description": "Check when a power of the dependent variable turns the equation into a linear one.",
+      "edition": "Paul Dawkins, Lamar University, Differential Equations",
+      "page": 5,
+      "module": 4
+    },
+    {
+      "year": "1956",
+      "title": "A Contribution to the Theory of Economic Growth",
+      "url": "https://doi.org/10.2307/1884513",
+      "description": "Derive an equation for capital per worker from the growth of capital and labour.",
+      "edition": "Robert M. Solow, Quarterly Journal of Economics 70, 65–94",
+      "page": 13,
+      "module": 4
+    },
+    {
+      "year": "1959",
+      "title": "A Flexible Growth Function for Empirical Use",
+      "url": "https://doi.org/10.1093/jxb/10.2.290",
+      "description": "Compare two crowding exponents and locate the stock at which recruitment peaks.",
+      "edition": "F. J. Richards, Journal of Experimental Botany 10, 290–301",
+      "page": 23,
+      "module": 4
+    },
+    {
+      "year": "1961",
+      "title": "New Results in Linear Filtering and Prediction Theory",
+      "url": "https://eceweb1.rutgers.edu/~gajic/pdffiles/519KalmanFiltering/KalmanBucy1961.pdf",
+      "description": "Follow the estimation error as observations accumulate. The lecture treats the scalar case.",
+      "edition": "R. E. Kalman and R. S. Bucy, Journal of Basic Engineering 83, 95–108",
+      "page": 40,
+      "module": 4
+    },
+    {
+      "year": "Lamar",
+      "title": "Substitutions",
+      "url": "https://tutorial.math.lamar.edu/classes/de/substitutions.aspx",
+      "description": "Express the slope in terms of the ratio y/x and look for straight lines lost during separation.",
+      "edition": "Paul Dawkins, Lamar University, Differential Equations",
+      "page": 51,
+      "module": 4
     }
   ]
 };

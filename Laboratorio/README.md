@@ -2,15 +2,16 @@
 
 [Course](../README.md) · [Complex numbers](../Slide/Modulo_01/README.md) · [Differential equations](../Slide/Modulo_02/README.md)
 
-All three scripts use only Python 3 and its standard library. Run them from the project root.
+All four scripts use only Python 3 and its standard library. Run them from the project root.
 
 ```sh
 python3 Laboratorio/complex_numbers.py
 python3 Laboratorio/ode.py
 python3 Laboratorio/linear.py
+python3 Laboratorio/substitutions.py
 ```
 
-[Module 01](complex_numbers.py) contains six worked examples on complex numbers. [Module 02](ode.py) contains seven short experiments. [Module 03](linear.py) checks twelve population examples, nine equations, four economic models and the response to forcing.
+[Module 01](complex_numbers.py) contains six worked examples on complex numbers. [Module 02](ode.py) contains seven short experiments. [Module 03](linear.py) checks twelve population examples, nine equations, four economic models and the response to forcing. [Module 04](substitutions.py) checks fifteen solutions and compares two fishing rules.
 
 ### Complex numbers
 
@@ -58,3 +59,20 @@ Save these three files beside the script. The lab uses only the standard library
 - [Fitted counts and residuals](essex_fits.csv) contains both reconstructions. Each error is the estimated count minus the register count. Only the 18 rows with used_to_fit equal to zero enter the mean absolute errors.
 
 The lab computes the two fits independently, verifies all reported errors and checks the annual balance. The other ten population examples use illustrative parameters. Five-point finite differences evaluate the residuals of the nine worked equations away from singular endpoints. Rebuild the table and the vector drawings with `python3 strumenti/lineari.py` from the repository root.
+
+### Bernoulli, Riccati and homogeneous equations
+
+[Study guide](../Slide/Modulo_04/README.md) · [Python script](substitutions.py)
+
+Use Python 3.8 or later. All lake parameters are illustrative. No data files are required.
+
+| Slides | Investigation |
+| --- | --- |
+| 7–22 | Check B1–B5, including a solution that stays at zero before capital starts to grow. |
+| 23–25 | Change the crowding exponent. Measure the time for the stock to double from 200 to 400. |
+| 29–44 | Check R1–R5, including a time-dependent particular solution and an error variance. |
+| 45–50 | Compare restocking with a fixed catch. Stop the depletion model when the stock first reaches zero. |
+| 53–66 | Check H1–H5 by differentiating each parametrised curve and comparing its slope with the original field. |
+| 71–72 | Compare a catch of 80 fish per year with a catch rate of 0.32 per year, starting at 250 fish. |
+
+The five-point derivative uses interior points on each branch. The script divides the absolute slope error by one plus the magnitude of the prescribed slope. It also integrates the lake models independently with a fourth-order Runge–Kutta method. Change the initial stock in both models and check whether the initial catches still agree.

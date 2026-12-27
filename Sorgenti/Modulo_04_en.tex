@@ -1,0 +1,1765 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile three times with XeLaTeX. The first pass sets the references.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2} % English labels in the shared drawings
+\input{comune/sostituzioni.tex}
+
+% Ars Modellandi Mathematica. Layout adapted from Ars Computandi Quantica.
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% The fonts are distributed with the project.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\hfill{\ttfamily AMM\quad/\quad MODULE 04\quad/\quad\DueCifre{\insertframenumber}}\par\smallskip
+    \hrule\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+% The wordmark returns to the cover offline. No public course URL is assumed.
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{04}
+\providecommand{\ParteCorrente}{}
+
+\providecommand{\AutoriBrevi}{M. De Corato}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Typographic coordinate system. Origin at the upper left corner.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[anchor]{x}{y}{size}{color}{text}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% The AMM Laplacian is drawn in comune/marchio.tex.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\hyperlink{page1}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{835}{677}{18}{azzurro}{\hyperlink{contents}{Contents}\qquad\hyperlink{\IndiceParte}{\NomeParte}\qquad\hyperlink{page76}{Sources}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily M\NumeroModulo\quad p. \DueCifre{#1}}}
+\colorlet{pianoFisico}{azzurro}
+\definecolor{pianoTeorico}{HTML}{6CDEC4}
+\colorlet{pianoCodice}{ambra}
+\definecolor{corsoRosso}{HTML}{FF8682}
+\definecolor{corsoRossoScuro}{HTML}{FFA493}
+\definecolor{corsoGrigio}{HTML}{83919B}
+\colorlet{corsoGrigioChiaro}{testata}
+\colorlet{corsoTesto}{testo}
+\definecolor{corsoRosa}{HTML}{362024}
+\colorlet{corsoRosaTitolo}{corsoRosa}
+\colorlet{corsoAzzurroChiaro}{fondoA}
+\definecolor{corsoVerdeChiaro}{HTML}{11302D}
+\colorlet{corsoOcraChiaro}{fondoB}
+\colorlet{SemSecondario}{secondario}
+\colorlet{SemAccento}{azzurro}
+\colorlet{SemCarta}{sfondo}
+\colorlet{SemTesto}{testo}
+\colorlet{SemFiletto}{bordo}
+\colorlet{SemOro}{ambra}
+\colorlet{SemFondo}{testata}
+\newcommand{\DisegnoStatico}[1]{%
+ \colorlet{black}{chiaro}\colorlet{white}{sfondo}\colorlet{gray}{grigio}%
+ \color{testo}\fontsize{10.7}{13.1}\selectfont
+ #1}
+% Grid in page units. The blocks are measured before typesetting.
+\newsavebox{\CorpoACQ}
+\newsavebox{\SchemaACQ}
+\newsavebox{\NotaACQ}
+\newlength{\AltezzaACQ}
+\newlength{\AltoACQ}
+\newcommand{\StileCorpo}{%
+ \fontsize{10.6}{13.1}\selectfont\raggedright
+ \setlength{\abovedisplayskip}{2.8pt}\setlength{\belowdisplayskip}{2.8pt}%
+ \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}%
+ \setlength{\arraycolsep}{3pt}\setlength{\parskip}{2.4pt}\emergencystretch=1.2em}
+\newcommand{\Testata}[2]{%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}
+ \end{PaginaACQ}}
+\newcommand{\MargineInferiore}[1]{%
+ \ifstrempty{#1}{\setlength{\AltezzaACQ}{624\ACQu}}{%
+  \sbox{\NotaACQ}{\begin{minipage}{1148\ACQu}\fontsize{8.55}{10.3}\selectfont\raggedright\color{secondario}#1\end{minipage}}%
+  \setlength{\AltezzaACQ}{\dimexpr 601\ACQu-\ht\NotaACQ-\dp\NotaACQ\relax}%
+  \begin{PaginaACQ}
+  \node[anchor=south west] at (76,614) {\usebox{\NotaACQ}};
+  \draw[ambra,line width=4\ACQu] (53,615) -- ++(0pt,\dimexpr\ht\NotaACQ+\dp\NotaACQ\relax);
+  \end{PaginaACQ}}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\tikzset{gaxis/.style={corsoTesto!40!sfondo,->},
+  ginitial/.style={pianoFisico,line width=1.1pt,->},
+  gfinal/.style={corsoRosso,line width=1.1pt,->},
+  gaux/.style={corsoTesto!35!sfondo,dashed}}
+\newcommand{\norma}[1]{\left\|#1\right\|}
+\tikzset{rcaxis/.style={->,>=Latex,draw=gray!70!sfondo,line width=.65pt},rcvec/.style={->,>=Latex,line width=1.4pt},rclabel/.style={font=\small,align=center},rcsmall/.style={font=\footnotesize,align=center},rcbox/.style={draw=pianoFisico,fill=pianoFisico!5!sfondo,rounded corners=2pt,align=center,inner sep=5pt,font=\small},rcgate/.style={draw=pianoFisico,fill=white,minimum width=.72cm,minimum height=.62cm,font=\small},rcnote/.style={font=\small,align=center,text width=5.8cm}}
+
+% The limits of the boxes are computed from the size of the contents.
+\newcommand{\Esempio}[3]{%
+ \MargineInferiore{#3}%
+ \sbox{\CorpoACQ}{\begin{minipage}{660\ACQu}\StileCorpo #1\end{minipage}}%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#2}}%
+ \setlength{\AltoACQ}{\dimexpr\AltezzaACQ-168\ACQu\relax}%
+ \begin{PaginaACQ}
+ \node[anchor=west] at (51,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{max totalheight=\AltoACQ}{\usebox{\CorpoACQ}}};
+ \node[anchor=center] at (984,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{width=482\ACQu,max totalheight=\AltoACQ}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\Equazione}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{%
+ \adjustbox{max width=\linewidth}{\(\displaystyle #1\)}}\par\smallskip}
+\newcommand{\Apertura}[5]{%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#5}}%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{51}{196}{26}{azzurro}{\ttfamily #2}
+ \node[anchor=west,text=chiaro,font={\TitoliACQ\Corpo{53}}] at (51,317)
+  {\adjustbox{max width=626\ACQu,max totalheight=159\ACQu}{\shortstack[l]{#3}}};
+ \node[anchor=north west,text=testo,font={\sffamily\Corpo{26}},text width=609\ACQu,align=left,execute at begin node={\raggedright\hyphenpenalty=10000}] at (52,439)
+  {#4};
+ \node at (968,357) {\adjustbox{width=504\ACQu,max totalheight=454\ACQu}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\VoceIndice}[6]{%
+ \Scrivi{#1}{#2}{22}{azzurro}{\ttfamily\hyperlink{#3}{#4}}
+ \Scrivi{#1+55}{#2}{23.6}{chiaro}{\hyperlink{#3}{\adjustbox{max width=454\ACQu}{#5}}}
+ \Scrivi[east]{#1+560}{#2}{20.5}{secondario}{\ttfamily\hyperlink{#3}{#6}}
+ \Linea[griglia]{#1}{#2+34}{#1+560}{#2+34}{1.2}}
+\newcommand{\ParteIndice}[6]{%
+ \Scrivi{52}{#1}{28}{azzurro}{\ttfamily\hyperlink{parte#2}{#3}}
+ \Scrivi{145}{#1}{34}{chiaro}{\hyperlink{parte#2}{\RubricheACQ #4}}
+ \Scrivi{145}{#1+46}{24}{secondario}{#5}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{indiceparte#2}{Index\quad#6}}
+ \Linea[griglia]{52}{#1+84}{1228}{#1+84}{1.5}}
+
+
+\title{Bernoulli, Riccati and homogeneous equations}
+\subtitle{Substitutions for first-order equations}
+\author{Based on lectures by Marzio De Corato}
+\institute{Advanced Calculus and Stochastic Processes}
+\date{}
+\hypersetup{pdftitle={Ars Modellandi Mathematica. Module 04. Bernoulli, Riccati and homogeneous equations},
+  pdfsubject={Nonlinear growth, filtering and scale invariance. CC BY-NC-SA 4.0},
+  pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
+  pdflang={en-US},pdfstartview=Fit}
+\renewcommand{\NumeroModulo}{04}
+\newcommand{\IndiceParte}{page3}
+\newcommand{\NomeParte}{Case 01}
+\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Bernoulli_e_riccati/BernoulliandRiccatiV2/BernoulliandRiccati.pdf}
+\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO}
+\newcommand{\BernURL}{https://tutorial.math.lamar.edu/classes/de/bernoulli.aspx}
+\newcommand{\SubURL}{https://tutorial.math.lamar.edu/classes/de/substitutions.aspx}
+\newcommand{\SolowURL}{https://doi.org/10.2307/1884513}
+\newcommand{\GrowthURL}{https://doi.org/10.1093/jxb/10.2.290}
+\newcommand{\FilterURL}{https://eceweb1.rutgers.edu/~gajic/pdffiles/519KalmanFiltering/KalmanBucy1961.pdf}
+\newcommand{\CourseThree}{https://github.com/marzione00/Ars_Modellandi_Mathematica/blob/main/Slide/Modulo_03/Modulo_03_en.pdf}
+\newcommand{\TeachingNote}[3]{%
+ \note{\textbf{Notes}\par\smallskip
+ \textbullet\enspace #1\par\medskip
+ \textbullet\enspace #2\par
+ \vspace{1.35\baselineskip}
+ \textbf{Sources}\par\smallskip
+ \textbullet\enspace #3}}
+\newcommand{\SourceRow}[5]{%
+ \Scrivi{52}{#1}{21}{azzurro}{\ttfamily #2}
+ \Scrivi{163}{#1}{24}{chiaro}{\adjustbox{max width=806\ACQu}{#3}}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{page#4}{#5}}
+ \Linea[griglia]{52}{#1+26}{1228}{#1+26}{1.2}}
+\begin{document}
+% SLIDE [m04:001] Bernoulli, Riccati and homogeneous equations
+\pdfbookmark[0]{Bernoulli, Riccati and homogeneous equations}{module}
+\begin{frame}{Bernoulli, Riccati and homogeneous equations}
+\hypertarget{page1}{}
+\begin{PaginaACQ}
+  \Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \hyperlink{contents}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 04\quad/\quad DIFFERENTIAL EQUATIONS}
+  \Linea[griglia]{54}{105}{1226}{105}{2}
+  \Marchio{862}{181}{345}
+  \Scrivi{51}{274}{68}{chiaro}{\TitoliACQ Bernoulli, Riccati\\\TitoliACQ and homogeneous\\\TitoliACQ \textcolor{azzurro}{equations}}
+  \Scrivi{55}{459}{29}{testo}{Substitutions for first-order equations}
+  \Scrivi{55}{513}{23.33}{secondario}{Advanced Calculus and Stochastic Processes}
+  \Linea[griglia]{54}{613}{1226}{613}{2}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
+  \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\TeachingNote{Start with the two lakes. Record the initial rates and the two time estimates before introducing any substitution. Revisit the estimates on slides 49 and 50.}
+{The three parts retain the five examples in each family from the original lecture. All numerical populations and economic paths here are illustrative. The closing comparison changes the catch rule.}
+{\href{\SourceCourse}{M. De Corato, Bernoulli, Riccati and Homogeneous ODEs, 1 March 2026, pp. 1–65.} Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
+\end{frame}
+
+
+% SLIDE [m04:002] Two lakes with the same catch
+\renewcommand{\ParteCorrente}{TWO LAKES WITH ONE QUOTA}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[1]{Two lakes with the same catch}{ammfour2}
+\begin{frame}{Two lakes with the same catch}
+\hypertarget{page2}{}
+\Testata{2}{\insertframetitle}
+\Esempio{%
+Suppose two lakes have the same carrying capacity of 600 fish. In the absence of fishing, annual net recruitment at stock $N$ is
+\Equazione{G(N)=0.6N(1-N/600).}Each lake supplies 80 fish per year. One begins with 150 fish, the other with 250. Which stock increases?%
+}{\Grafico{2}}{%
+The lakes differ by only 100 fish, yet their initial rates have opposite signs. Compare recruitment with the catch.}
+\TeachingNote{Use years for time and fish for the stock. Treat catches as a continuous flow. These are illustrative rates, and the model ends if the stock reaches zero.}
+{First draw the recruitment curve without the quota. It reaches 90 fish per year at a stock of 300. Add the horizontal line at 80 and ask where it intersects the curve.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:003] How much does the starting stock matter?
+\renewcommand{\ParteCorrente}{TWO LAKES WITH ONE QUOTA}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{How much does the starting stock matter?}{ammfour3}
+\begin{frame}{How much does the starting stock matter?}
+\hypertarget{page3}{}
+\Testata{3}{\insertframetitle}
+\Esempio{%
+At 150 fish the lake adds 67.5 fish per year before fishing. At 250 it adds 87.5. Subtract the quota.
+\Equazione{N'=0.6N-0.001N^2-80.}How long will the first lake last? When will the second reach 350 fish?%
+}{\Grafico{3}}{%
+The initial rates are $-12.5$ and $+7.5$ fish per year. Both rates change as the stock changes.}
+\TeachingNote{Straight-line estimates give 12 years to exhaustion and about 13.33 years to reach 350. Keep these estimates for comparison with the exact answers on slides 49 and 50.}
+{Ask students to try $1/N$ as in Module 03. The fixed catch contributes $80/N^2$ to its derivative, leaving a quadratic term in the reciprocal.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:004] Contents of the module
+\renewcommand{\ParteCorrente}{CONTENTS}
+\renewcommand{\IndiceParte}{page2}
+\renewcommand{\NomeParte}{Opening}
+\pdfbookmark[1]{Contents of the module}{ammfour4}
+\begin{frame}{Contents of the module}
+\hypertarget{page4}{}\hypertarget{contents}{}
+\Testata{4}{\insertframetitle}
+\begin{PaginaACQ}
+\ParteIndice{222}{1}{I}{Bernoulli equations}{Powers of the unknown, real branches and population growth.}{05–26}
+\ParteIndice{372}{2}{II}{Riccati equations}{A known solution, estimation error and the two fishing thresholds.}{27–50}
+\ParteIndice{522}{3}{III}{Homogeneous equations and scale}{Slopes along rays, implicit curves and a comparison of fishing rules.}{51–72}
+\end{PaginaACQ}
+\TeachingNote{Select a part title to open its first slide. The links on the right open the corresponding topic indexes. The footer opens the reference guide.}
+{For each substitution, ask what happens to the initial value and which original solutions are lost. Check a reconstructed solution in the original equation.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 1–65.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6.}
+\end{frame}
+
+
+% SLIDE [m04:005] A power of the unknown
+\renewcommand{\ParteCorrente}{THE BERNOULLI SUBSTITUTION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[1]{A power of the unknown}{ammfour5}
+\begin{frame}{A power of the unknown}
+\hypertarget{page5}{}\hypertarget{parte1}{}
+\Testata{5}{\insertframetitle}
+\Esempio{%
+Consider the Bernoulli equation
+\Equazione{y'+p(x)y=q(x)y^n.}For $n=0$ the right side is a prescribed input. For $n=1$ the equation is homogeneous and linear. For other exponents, which power of $y$ has a derivative proportional to $y^{-n}y'$?%
+}{\Grafico{5}}{%
+On a positive branch, $v=y^{1-n}$ gives $v'=(1-n)y^{-n}y'$. We will check the admissible signs in each example.}
+\TeachingNote{Assume $p$ and $q$ continuous on the interval and $n$ constant. Interpret the case $n=0$ directly as $y'+py=q$. For $n=1$ move the right side to the left.}
+{A negative branch can be used when the real power and its inverse are defined there. Before dividing by any power of $y$, check the original equation at zero.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 5–6.} \href{\BernURL}{Paul Dawkins, Bernoulli Differential Equations, Lamar University.}}
+\end{frame}
+
+
+% SLIDE [m04:006] The linear equation for the new variable
+\renewcommand{\ParteCorrente}{THE BERNOULLI SUBSTITUTION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The linear equation for the new variable}{ammfour6}
+\begin{frame}{The linear equation for the new variable}
+\hypertarget{page6}{}
+\Testata{6}{\insertframetitle}
+\Esempio{%
+For $n\ne1$, multiply the equation by $(1-n)y^{-n}$ wherever this is defined.
+\Equazione{v'+(1-n)p(x)v=(1-n)q(x).}Use the integrating factor from Module 03. How do we recover the original initial value?%
+}{\Grafico{6}}{%
+Set $v(x_0)=y_0^{1-n}$ and invert the power on the branch that contains $y_0$.}
+\TeachingNote{With $P=(1-n)p$ and $Q=(1-n)q$, use $\mu=\exp(\int_{x_0}^x P(s)\,ds)$. Then $v=(v_0+\int_{x_0}^x\mu(s)Q(s)\,ds)/\mu(x)$.}
+{For $v=y^2$ two real branches have the same transformed value. For $v=y^{-2}$ a zero of $v$ indicates a possible divergence of $y$. Always check the inverse.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 5–6.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:007] A reciprocal term in the rate
+\renewcommand{\ParteCorrente}{A RECIPROCAL TERM}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A reciprocal term in the rate}{ammfour7}
+\begin{frame}{A reciprocal term in the rate}
+\hypertarget{page7}{}
+\Testata{7}{\insertframetitle}
+\Esempio{%
+On $x>0$ solve
+\Equazione{y'-\frac{3}{2x}y=\frac{2x}{y},\qquad y(1)=1.}The exponent is $-1$. Multiply by $2y$ and put $v=y^2$. What restriction comes from the original denominator?%
+}{\Grafico{7}}{%
+The equation for $v$ is $v'-3v/x=4x$. The original slope is undefined at $y=0$.}
+\TeachingNote{In the direction field, compare the two half-planes. Slopes are positive above the axis and negative below it. The initial data select the upper half.}
+{The leading factor is $2y$. Its product with $y'$ gives $(y^2)'$, and its product with $2x/y$ gives $4x$. The transformed initial value is one.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 7–9.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:008] An integrating factor of inverse cube
+\renewcommand{\ParteCorrente}{A RECIPROCAL TERM}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{An integrating factor of inverse cube}{ammfour8}
+\begin{frame}{An integrating factor of inverse cube}
+\hypertarget{page8}{}
+\Testata{8}{\insertframetitle}
+\Esempio{%
+Multiply $v'-3v/x=4x$ by $x^{-3}$.
+\Equazione{(x^{-3}v)'=4x^{-2}.}Integration gives $x^{-3}v=C-4/x$. The initial value $v(1)=1$ determines $C=5$.
+\Equazione{y^2=x^2(5x-4).}%
+}{\Grafico{8}}{%
+The transformed solution is negative for $0<x<4/5$. No real square root exists there.}
+\TeachingNote{Differentiate $x^{-3}v$ to recover the linear equation. With $x>0$, the sign of the recovered square is exactly the sign of $5x-4$.}
+{An initial value of $-1$ would give the same constant. Ask students to write both inverse branches before choosing the correct sign.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 7–9.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:009] Where does the upper branch end?
+\renewcommand{\ParteCorrente}{AN ENDPOINT AT ZERO}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Where does the upper branch end?}{ammfour9}
+\begin{frame}{Where does the upper branch end?}
+\hypertarget{page9}{}
+\Testata{9}{\insertframetitle}
+\Esempio{%
+The initial value selects
+\Equazione{y=x\sqrt{5x-4},\qquad x>4/5.}At the left endpoint the curve tends to zero. Can we include this point by continuity?%
+}{\Grafico{9}}{%
+The function has a finite limit, but the original slope contains $1/y$. The maximal interval is $(4/5,\infty)$.}
+\TeachingNote{The derivative is $\sqrt{5x-4}+5x/(2\sqrt{5x-4})$. It tends to positive infinity at the left endpoint. A continuous extension is insufficient for a classical solution.}
+{Keep this equation for slide 53. Its right side is also a function of $y/x$, so a second substitution leads to the same curve.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 7–9.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:010] A fractional exponent
+\renewcommand{\ParteCorrente}{A FRACTIONAL EXPONENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A fractional exponent}{ammfour10}
+\begin{frame}{A fractional exponent}
+\hypertarget{page10}{}
+\Testata{10}{\insertframetitle}
+\Esempio{%
+Consider $xy'+6y=3xy^{4/3}$ on $x>0$. Use the real cube root, so $y^{4/3}=(\sqrt[3]{y})^4$. For $y\ne0$, set $v=y^{-1/3}$.
+\Equazione{v'=-\tfrac13 y^{-4/3}y'.}What happens to the two terms on the right after solving for $y'$?%
+}{\Grafico{10}}{%
+The transformed equation is $v'-2v/x=-1$. Both positive and negative initial values are admissible.}
+\TeachingNote{Write $y'=3y^{4/3}-6y/x$ first. The coefficient $-1/3$ changes the input to $-1$ and the remaining term to $2v/x$.}
+{Real cube roots are essential for the negative branch. In the numerical lab a signed cube root or the absolute value raised to $4/3$ keeps the equation real.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 10–12.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:011] A zero of the transformed solution
+\renewcommand{\ParteCorrente}{A FRACTIONAL EXPONENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A zero of the transformed solution}{ammfour11}
+\begin{frame}{A zero of the transformed solution}
+\hypertarget{page11}{}
+\Testata{11}{\insertframetitle}
+\Esempio{%
+With integrating factor $x^{-2}$ we obtain
+\Equazione{(x^{-2}v)'=-x^{-2},\qquad v=x+Cx^2.}For $y(1)=8$ we have $v(1)=1/2$, so $C=-1/2$. Recover $y$ by taking the inverse cube.%
+}{\Grafico{11}}{%
+The denominator in $y=(x-x^2/2)^{-3}$ vanishes at 0 and 2. The initial point belongs to $(0,2)$.}
+\TeachingNote{The transformed curve is a parabola. It increases to its maximum at $x=1$ and then decreases. Its inverse cube has a minimum at the same point.}
+{At $x=2$ the coefficients of the differential equation are regular. The solution becomes unbounded there because the inverse map is singular.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 10–12.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:012] The missing zero solution
+\renewcommand{\ParteCorrente}{RESTORING A MISSING SOLUTION}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{The missing zero solution}{ammfour12}
+\begin{frame}{The missing zero solution}
+\hypertarget{page12}{}
+\Testata{12}{\insertframetitle}
+\Esempio{%
+Check $y=0$ directly in $xy'+6y=3xy^{4/3}$. It satisfies the equation. The transformed family
+\Equazione{y=(x+Cx^2)^{-3}}contains no such member. Can a nonzero solution meet it at a positive finite $x$?%
+}{\Grafico{12}}{%
+Local uniqueness at $y=0$ prevents a nonzero branch from joining the zero solution.}
+\TeachingNote{For $x>0$ the right side $3|y|^{4/3}-6y/x$ has a continuous derivative with respect to $y$, including at zero. This supplies the local uniqueness hypothesis.}
+{The negative branch for $C=-1/2$ lies to the right of the pole. It is a different solution on a different interval. No trajectory passes through infinity.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 10–12.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:013] Capital per worker
+\renewcommand{\ParteCorrente}{THE SOLOW MODEL}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Capital per worker}{ammfour13}
+\begin{frame}{Capital per worker}
+\hypertarget{page13}{}
+\Testata{13}{\insertframetitle}
+\Esempio{%
+Let $K$ denote capital and $L$ the workforce. Write $k=K/L$ and assume output per worker is $k^\alpha$, where $0<\alpha<1$. A fraction $s$ is invested.
+\Equazione{k'=sk^\alpha-\delta k.}Which term dominates at a small positive stock?%
+}{\Grafico{13}}{%
+As $k$ approaches zero from above, $sk^\alpha/k$ grows without bound. At large $k$ the linear loss dominates.}
+\TeachingNote{This simplified Solow model normalises productivity to one. The effective rate $\delta$ includes depreciation and, if the workforce grows, dilution of capital per worker.}
+{For $K'=sLk^\alpha-dK$ and $L'=gL$, the quotient rule gives $\delta=d+g$. Treat all parameters as constant. The units are normalised for the plots.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 13–17.} \href{\SolowURL}{R. M. Solow (1956), A Contribution to the Theory of Economic Growth.} Simplified classroom model.}
+\end{frame}
+
+
+% SLIDE [m04:014] An equilibrium in transformed units
+\renewcommand{\ParteCorrente}{THE SOLOW MODEL}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{An equilibrium in transformed units}{ammfour14}
+\begin{frame}{An equilibrium in transformed units}
+\hypertarget{page14}{}
+\Testata{14}{\insertframetitle}
+\Esempio{%
+For positive capital set $v=k^{1-\alpha}$. Then
+\Equazione{v'+(1-\alpha)\delta v=(1-\alpha)s.}The steady transformed value is $s/\delta$. What steady capital stock does it imply?%
+}{\Grafico{14}}{%
+With $s=0.6$, $\delta=0.2$ and $\alpha=1/2$, the transformed target is 3 and the capital target is 9.}
+\TeachingNote{Solving gives $v(t)=s/\delta+(v_0-s/\delta)e^{-(1-\alpha)\delta t}$. Both the new initial value and the target are positive, so their weighted mean is positive.}
+{The sign of $k'$ is the sign of $s-\delta k^{1-\alpha}$ for $k>0$. This recovers stability directly from the original equation.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 13–17.} \href{\SolowURL}{R. M. Solow (1956), A Contribution to the Theory of Economic Growth.} Simplified classroom model.}
+\end{frame}
+
+
+% SLIDE [m04:015] Which gap halves first?
+\renewcommand{\ParteCorrente}{CAPITAL GAPS AND INITIAL DATA}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Which gap halves first?}{ammfour15}
+\begin{frame}{Which gap halves first?}
+\hypertarget{page15}{}
+\Testata{15}{\insertframetitle}
+\Esempio{%
+With $k(0)=1$ the solution is
+\Equazione{\sqrt{k(t)}=3-2e^{-0.1t}.}The gap in square-root units halves after $10\ln2$ years. At that time, how far is $k$ from 9?%
+}{\Grafico{15}}{%
+At $t=10\ln2$ the stock is 4. Its original gap of 8 has fallen to 5. The capital gap has yet to halve.}
+\TeachingNote{To halve the capital gap require $k=5$. Solve $3-2e^{-0.1t}=\sqrt5$ to obtain $t=10\ln[2/(3-\sqrt5)]$, about 9.62 years.}
+{Plot both gaps divided by their own starting values. This makes the half-life comparison meaningful even though the levels have different units.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 13–17.} \href{\SolowURL}{R. M. Solow (1956), A Contribution to the Theory of Economic Growth.} Simplified classroom model.}
+\end{frame}
+
+
+% SLIDE [m04:016] Can growth start from zero?
+\renewcommand{\ParteCorrente}{CAPITAL GAPS AND INITIAL DATA}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Can growth start from zero?}{ammfour16}
+\begin{frame}{Can growth start from zero?}
+\hypertarget{page16}{}
+\Testata{16}{\insertframetitle}
+\Esempio{%
+Take $k'=0.6\sqrt{k}-0.2k$ and $k(0)=0$. Besides $k=0$, choose any waiting time $\tau\ge0$. Keep $k=0$ until $\tau$, then set
+\Equazione{k(t)=9(1-e^{-0.1(t-\tau)})^2.}Does the equation hold at the joining time?%
+}{\Grafico{16}}{%
+Both one-sided derivatives are zero. Every waiting time gives a solution through the same initial point.}
+\TeachingNote{The square-root term fails the local Lipschitz condition at zero. Check the right derivative from the formula, rather than dividing by $\sqrt{k}$ at the joining time.}
+{This nonuniqueness belongs to the idealised production law. An economic interpretation of starting from no capital requires further assumptions about investment.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 13–17.} \href{\SolowURL}{R. M. Solow (1956), A Contribution to the Theory of Economic Growth.} Simplified classroom model.}
+\end{frame}
+
+
+% SLIDE [m04:017] A cubic growth term
+\renewcommand{\ParteCorrente}{AN INVERSE SQUARE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A cubic growth term}{ammfour17}
+\begin{frame}{A cubic growth term}
+\hypertarget{page17}{}
+\Testata{17}{\insertframetitle}
+\Esempio{%
+Solve $y'+2y/x=x^2y^3$ for $x>0$ with $y(1)=1$. For a nonzero solution use $v=y^{-2}$.
+\Equazione{v'-\frac4xv=-2x^2.}Why does the power $-2$ reverse the sign of the forcing?%
+}{\Grafico{17}}{%
+Multiplication by $-2y^{-3}$ produces the derivative of $y^{-2}$ and changes $x^2y^3$ to $-2x^2$.}
+\TeachingNote{The transformed quantity stays positive on every finite nonzero real branch. The zero solution is valid in the original equation and needs separate treatment.}
+{Find the zero-slope curves from $y(x^2y^2-2/x)=0$. They give the horizontal segments in the field.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 18–20.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:018] Two possible signs
+\renewcommand{\ParteCorrente}{AN INVERSE SQUARE}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Two possible signs}{ammfour18}
+\begin{frame}{Two possible signs}
+\hypertarget{page18}{}
+\Testata{18}{\insertframetitle}
+\Esempio{%
+With integrating factor $x^{-4}$,
+\Equazione{(x^{-4}v)'=-2x^{-2},\qquad v=2x^3+Cx^4.}Since $v(1)=1$, we obtain $C=-1$. The inverse gives two signs.
+\Equazione{y=\pm\frac1{\sqrt{x^3(2-x)}}.}%
+}{\Grafico{18}}{%
+The positive branch satisfies $y(1)=1$. It exists for $0<x<2$ and becomes unbounded at both ends.}
+\TeachingNote{The transformed variable is a polynomial, defined beyond both endpoints. Only the interval on which it is strictly positive represents a real solution here.}
+{Compare slide 9. There a zero of the transformed variable produced a vanishing solution. With an inverse square it produces a pole in magnitude.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 18–20.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:019] Predicting a minimum from the field
+\renewcommand{\ParteCorrente}{A MINIMUM IN THE FIELD}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Predicting a minimum from the field}{ammfour19}
+\begin{frame}{Predicting a minimum from the field}
+\hypertarget{page19}{}
+\Testata{19}{\insertframetitle}
+\Esempio{%
+On the positive branch the slope is zero when $x^3y^2=2$. Use $y^2=1/[x^3(2-x)]$.
+\Equazione{\frac1{2-x}=2.}Does this point give a maximum or a minimum?%
+}{\Grafico{19}}{%
+The solution decreases to $4/\sqrt{27}$ at $x=3/2$, then increases without bound as $x$ approaches 2.}
+\TeachingNote{Equivalently, maximise the denominator squared $x^3(2-x)$. Its derivative is $2x^2(3-2x)$ and changes sign at $3/2$.}
+{The negative branch is a reflection in the horizontal axis. Its stationary point is a maximum. Uniqueness keeps both branches separate from zero.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 18–20.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:020] A fiscal response that grows with debt
+\renewcommand{\ParteCorrente}{NONLINEAR FISCAL FEEDBACK}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A fiscal response that grows with debt}{ammfour20}
+\begin{frame}{A fiscal response that grows with debt}
+\hypertarget{page20}{}
+\Testata{20}{\insertframetitle}
+\Esempio{%
+Let $D$ be a debt level in fixed units. Suppose interest adds $rD$ per year and the primary surplus is $aD^\gamma$ with $\gamma>1$.
+\Equazione{D'=rD-aD^\gamma,\qquad r,a>0.}Where do the two flows balance?%
+}{\Grafico{20}}{%
+The positive equilibrium is $D_*=(r/a)^{1/(\gamma-1)}$. Debt below it grows and debt above it falls.}
+\TeachingNote{Module 03 used debt divided by GDP. Here the state is a level, so the coefficient $a$ depends on the units of the debt measure. The fiscal rule is hypothetical.}
+{The origin is another equilibrium. For small positive $D$ the term $rD$ dominates, so the origin repels positive initial states.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 21–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:021] Checking the sign of the input
+\renewcommand{\ParteCorrente}{NONLINEAR FISCAL FEEDBACK}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Checking the sign of the input}{ammfour21}
+\begin{frame}{Checking the sign of the input}
+\hypertarget{page21}{}
+\Testata{21}{\insertframetitle}
+\Esempio{%
+Take $w=D^{1-\gamma}$ for $D>0$. Apply the chain rule before moving any terms.
+\Equazione{w'=(1-\gamma)(rw-a).}For $\gamma=2$ the variable is $1/D$. What sign should the surplus contribute to its derivative?%
+}{\Grafico{21}}{%
+The correct linear equation is $w'+(\gamma-1)rw=(\gamma-1)a$. A larger surplus increases the reciprocal of debt.}
+\TeachingNote{The two minus signs cancel. At $w=a/r$ the derivative must vanish. This gives a second check independently of the algebra.}
+{For $r=0.2$, $a=0.04$ and $\gamma=2$, $w'=0.04-0.2w$. At $D=2$ the derivative is $-0.06$, consistent with $D'=0.24$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 21–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:022] Debt converges from either side
+\renewcommand{\ParteCorrente}{DEBT FROM TWO STARTING LEVELS}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Debt converges from either side}{ammfour22}
+\begin{frame}{Debt converges from either side}
+\hypertarget{page22}{}
+\Testata{22}{\insertframetitle}
+\Esempio{%
+For $r=0.2$, $a=0.04$ and $\gamma=2$ the equilibrium is 5. With $D(0)=2$,
+\Equazione{\frac1{D(t)}=0.2+0.3e^{-0.2t}.}When does debt first reach 4? What changes if the initial level is 8?%
+}{\Grafico{22}}{%
+Setting $1/D=0.25$ gives $t=5\ln6\approx8.96$ years. From 8 the stock falls toward 5 and never reaches 4.}
+\TeachingNote{For $D(0)=8$, the coefficient of the exponential is $1/8-1/5=-0.075$. The transformed value increases toward $0.2$ from below.}
+{This is the logistic equation in another setting. Both positive trajectories remain on their respective sides of the equilibrium by uniqueness.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 21–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:023] A different law for crowding
+\renewcommand{\ParteCorrente}{CROWDING AND GROWTH}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{A different law for crowding}{ammfour23}
+\begin{frame}{A different law for crowding}
+\hypertarget{page23}{}
+\Testata{23}{\insertframetitle}
+\Esempio{%
+Suppose the per capita growth rate of a fish population is $r[1-(N/K)^\nu]$ with $\nu>0$.
+\Equazione{N'=rN-\frac r{K^\nu}N^{1+\nu}.}The logistic model uses $\nu=1$. How does $\nu=2$ change growth at half capacity?%
+}{\Grafico{23}}{%
+At $N=K/2$ the per capita rates are $r/2$ and $3r/4$. The same capacity allows different growth rates below it.}
+\TeachingNote{This is a Richards-type growth curve with one explicit choice of time scale. Hold the low-density per capita rate $r$ fixed for the comparison.}
+{For positive stocks below capacity the power $(N/K)^2$ is smaller than $N/K$. The comparison changes above capacity. The parameters are illustrative.}
+{\href{\GrowthURL}{F. J. Richards (1959), A Flexible Growth Function for Empirical Use.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6. Course parametrisation with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m04:024] Time to reach 400 fish
+\renewcommand{\ParteCorrente}{CROWDING AND GROWTH}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Time to reach 400 fish}{ammfour24}
+\begin{frame}{Time to reach 400 fish}
+\hypertarget{page24}{}
+\Testata{24}{\insertframetitle}
+\Esempio{%
+For $N>0$ put $v=(K/N)^\nu$. Then $v'=\nu r(1-v)$. Take $r=0.3$ per year, $K=600$ and $N(0)=200$.
+\Equazione{N(t)=600[1+(3^\nu-1)e^{-0.3\nu t}]^{-1/\nu}.}Which model reaches 400 first?%
+}{\Grafico{24}}{%
+For $\nu=2$ the time is $\ln(6.4)/0.6\approx3.09$ years. For $\nu=1$ it is $\ln4/0.3\approx4.62$ years.}
+\TeachingNote{The transformed initial values are 9 and 3. At 400 they become 2.25 and 1.5. The equilibrium value is one in both cases.}
+{Ask which two measurements would help discriminate between the curves. A count near the shared limiting stock contains little information about early growth.}
+{\href{\GrowthURL}{F. J. Richards (1959), A Flexible Growth Function for Empirical Use.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6. Course parametrisation with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m04:025] At which stock is recruitment greatest?
+\renewcommand{\ParteCorrente}{PEAK RECRUITMENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{At which stock is recruitment greatest?}{ammfour25}
+\begin{frame}{At which stock is recruitment greatest?}
+\hypertarget{page25}{}
+\Testata{25}{\insertframetitle}
+\Esempio{%
+For $G(N)=rN[1-(N/K)^\nu]$, differentiate with respect to stock.
+\Equazione{G'(N)=r[1-(1+\nu)(N/K)^\nu].}Find the peak for $K=600$ and $\nu=2$. Compare it with the logistic peak.%
+}{\Grafico{25}}{%
+Recruitment peaks at $K(1+\nu)^{-1/\nu}$. The two stocks are about 346 fish for $\nu=2$ and 300 for $\nu=1$.}
+\TeachingNote{For positive $N$, the derivative changes from positive to negative at the stated point. At $\nu=2$ peak annual recruitment is $0.3(600/\sqrt3)(2/3)\approx69.28$ fish.}
+{A quota inferred from a maximum depends on the assumed law. Restore the opening rate $0.6$ and logistic crowding for the next slide.}
+{\href{\GrowthURL}{F. J. Richards (1959), A Flexible Growth Function for Empirical Use.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6. Course parametrisation with illustrative rates.}
+\end{frame}
+
+
+% SLIDE [m04:026] Why the reciprocal stops working
+\renewcommand{\ParteCorrente}{PEAK RECRUITMENT}
+\renewcommand{\IndiceParte}{indiceparte1}
+\renewcommand{\NomeParte}{Part I}
+\pdfbookmark[2]{Why the reciprocal stops working}{ammfour26}
+\begin{frame}{Why the reciprocal stops working}
+\hypertarget{page26}{}
+\Testata{26}{\insertframetitle}
+\Esempio{%
+Return to the lake with $N'=0.6N-0.001N^2-80$. For $N>0$, let $z=1/N$.
+\Equazione{z'=-0.6z+0.001+80z^2.}Which term prevents the integrating factor method from applying directly?%
+}{\Grafico{26}}{%
+The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will give us a better choice of variable.}
+\TeachingNote{To work with smaller coefficients in the next part, measure the population in hundreds. Multiplying the state by a constant changes coefficients but preserves the time scale.}
+{Ask students to find a nonzero solution they already know. An intersection of the recruitment curve and the catch line is a constant solution.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:027] A known solution of a Riccati equation
+\renewcommand{\ParteCorrente}{A KNOWN PARTICULAR SOLUTION}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[1]{A known solution of a Riccati equation}{ammfour27}
+\begin{frame}{A known solution of a Riccati equation}
+\hypertarget{page27}{}\hypertarget{parte2}{}
+\Testata{27}{\insertframetitle}
+\Esempio{%
+Let $y'=a(x)y^2+b(x)y+c(x)$ and suppose a particular solution $y_p$ is known. Write $y=y_p+z$. Subtract the equation for $y_p$.
+\Equazione{z'=(2ay_p+b)z+az^2.}What happened to the constant term?%
+}{\Grafico{27}}{%
+The constant terms cancel because $y_p$ satisfies the equation. The remaining equation is Bernoulli with exponent 2.}
+\TeachingNote{Use continuous coefficients on an interval where $y_p$ exists. Expand the square and compare the terms independent of $z$ with $y_p'$.}
+{The main difficulty may be finding $y_p$. Constant equilibria are useful in autonomous equations. A fitted initial value need not itself give a particular solution.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 27–28.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:028] The reciprocal of the difference
+\renewcommand{\ParteCorrente}{A KNOWN PARTICULAR SOLUTION}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The reciprocal of the difference}{ammfour28}
+\begin{frame}{The reciprocal of the difference}
+\hypertarget{page28}{}
+\Testata{28}{\insertframetitle}
+\Esempio{%
+For $z\ne0$, set $u=1/z$. Dividing the equation for $z$ by $-z^2$ gives
+\Equazione{u'+(2ay_p+b)u=-a.}After solving this linear equation, recover $y=y_p+1/u$. Which initial value must be treated separately?%
+}{\Grafico{28}}{%
+When $y_0=y_p(x_0)$ the solution is $y_p$ itself. Otherwise set $u_0=1/[y_0-y_p(x_0)]$.}
+\TeachingNote{The right side is locally Lipschitz in $y$. Distinct solutions cannot intersect in the common interior of their intervals, so the reciprocal difference is valid there.}
+{At a zero of $u$ the reconstructed solution has unbounded magnitude as long as $y_p$ stays finite. Keep only the component containing the initial point.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 27–28.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:029] Two constant solutions in a variable field
+\renewcommand{\ParteCorrente}{TWO CONSTANT BRANCHES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Two constant solutions in a variable field}{ammfour29}
+\begin{frame}{Two constant solutions in a variable field}
+\hypertarget{page29}{}
+\Testata{29}{\insertframetitle}
+\Esempio{%
+For $x>0$ consider
+\Equazione{xy'=y^2+y-2=(y-1)(y+2).}Both $y=1$ and $y=-2$ solve the equation. Take $y(1)=0$. Can the solution cross either horizontal line?%
+}{\Grafico{29}}{%
+The initial point lies between the constant solutions. The field points downwards throughout that strip.}
+\TeachingNote{The factor $1/x$ is positive on the chosen interval, so it changes the speed along the curve without changing the sign of the slope.}
+{Choose $y_p=1$. The initial reciprocal difference is $u(1)=-1$. The lower constant solution corresponds to $u=-1/3$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 29–31.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:030] A linear equation for the difference
+\renewcommand{\ParteCorrente}{TWO CONSTANT BRANCHES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A linear equation for the difference}{ammfour30}
+\begin{frame}{A linear equation for the difference}
+\hypertarget{page30}{}
+\Testata{30}{\insertframetitle}
+\Esempio{%
+Substitute $y=1+1/u$ into $xy'=(y-1)(y+2)$.
+\Equazione{u'+\frac3x u=-\frac1x,\qquad (x^3u)'=-x^2.}Integrating gives $u=-1/3+C/x^3$. What value of $C$ enforces $y(1)=0$?%
+}{\Grafico{30}}{%
+The initial value gives $C=-2/3$. Thus $u$ stays negative for every $x>0$.}
+\TeachingNote{Check the sign of the constant by setting $x=1$ before inverting. Subtract $-1/3$ from $-1$ to get the integration constant.}
+{The transformed curve tends to $-1/3$ at large $x$. Interpreting that value requires adding the particular solution back after inversion.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 29–31.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:031] The original solution and its limits
+\renewcommand{\ParteCorrente}{LIMITING VALUES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The original solution and its limits}{ammfour31}
+\begin{frame}{The original solution and its limits}
+\hypertarget{page31}{}
+\Testata{31}{\insertframetitle}
+\Esempio{%
+Invert the negative function from the preceding slide.
+\Equazione{y=1-\frac{3x^3}{x^3+2}.}As $x$ approaches zero from the right, $y$ approaches 1. As $x$ grows, $y$ approaches $-2$.%
+}{\Grafico{31}}{%
+The curve stays strictly between the two constant solutions. The initial slope at $x=1$ is $-2$.}
+\TeachingNote{Direct differentiation gives $y'=-18x^2/(x^3+2)^2$. Substitution in the factored equation gives the same derivative.}
+{For the general family, $C=0$ recovers $y=-2$. The particular solution $y=1$ must still be included separately.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 29–31.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:032] A repeated equilibrium
+\renewcommand{\ParteCorrente}{A REPEATED EQUILIBRIUM}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A repeated equilibrium}{ammfour32}
+\begin{frame}{A repeated equilibrium}
+\hypertarget{page32}{}
+\Testata{32}{\insertframetitle}
+\Esempio{%
+Consider $y'=(y-1)^2$. The rate is nonnegative on both sides of 1. For $y\ne1$, set $u=1/(y-1)$.
+\Equazione{u'=-1,\qquad y=1+\frac1{u_0-t}.}Compare solutions starting at 0 and 2 at time zero.%
+}{\Grafico{32}}{%
+The lower solution approaches 1 from below. The upper solution moves away and diverges at $t=1$.}
+\TeachingNote{For $y_0=0$ one has $u_0=-1$. This gives $y=1-1/(1+t)$. For $y_0=2$ one has $u_0=1$, giving $y=1+1/(1-t)$.}
+{The constant solution is attractive from below and repelling from above. Its linearised coefficient is zero, so the sign of the quadratic term matters.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 32–33.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:033] Can a solution continue past a pole?
+\renewcommand{\ParteCorrente}{A REPEATED EQUILIBRIUM}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Can a solution continue past a pole?}{ammfour33}
+\begin{frame}{Can a solution continue past a pole?}
+\hypertarget{page33}{}
+\Testata{33}{\insertframetitle}
+\Esempio{%
+Take $y(0)=2$. The formula $y=1+1/(1-t)$ yields a finite value at $t=2$. Does it solve the same initial value problem all the way from 0 to 2?%
+}{\Grafico{33}}{%
+The maximal interval containing zero is $(-\infty,1)$. The branch for $t>1$ cannot continue the initial solution across the pole.}
+\TeachingNote{At $t=2$ the formula gives 0. That point lies on a different solution interval. A numerical integrator that jumps over the singularity may still print numbers.}
+{Plot $u=1-t$ first. The moment it vanishes is the event that ends the upper branch. This is often easier to detect than a large value of $y$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 32–33.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:034] Testing a proposed particular solution
+\renewcommand{\ParteCorrente}{A MOVING REFERENCE CURVE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Testing a proposed particular solution}{ammfour34}
+\begin{frame}{Testing a proposed particular solution}
+\hypertarget{page34}{}
+\Testata{34}{\insertframetitle}
+\Esempio{%
+On $x>0$ consider
+\Equazione{y'=y^2+\frac2x y+\frac2{x^2}.}Try $y_p=-1/x$. Its derivative is $1/x^2$. The right side at $y_p$ is $(1-2+2)/x^2$. Which coefficient remains in the equation for $u$?%
+}{\Grafico{34}}{%
+Here $2ay_p+b=-2/x+2/x=0$. The entire linear term vanishes.}
+\TeachingNote{The cancellation holds for every positive $x$. Write it before choosing any integrating factor. The coefficient $2/x$ in the original equation changes after the shift.}
+{A quick independent route is to differentiate $z=y+1/x$. The result is $z'=y'-1/x^2=(y+1/x)^2=z^2$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 34–36.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:035] A moving reference curve
+\renewcommand{\ParteCorrente}{A MOVING REFERENCE CURVE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A moving reference curve}{ammfour35}
+\begin{frame}{A moving reference curve}
+\hypertarget{page35}{}
+\Testata{35}{\insertframetitle}
+\Esempio{%
+Put $u=1/(y+1/x)$. Since $u'=-1$ we get
+\Equazione{u=C-x,\qquad y=-\frac1x+\frac1{C-x}.}Take $y(1)=0$. Where does this solution first become unbounded as $x$ increases?%
+}{\Grafico{35}}{%
+The initial data give $u(1)=1$ and $C=2$. The interval containing 1 is $(0,2)$.}
+\TeachingNote{The integrating factor for $u'=-1$ is one. A trial $u=x+Cx^2$ would have derivative $1+2Cx$, which cannot be identically $-1$.}
+{The left endpoint is a singular coefficient of the original equation. The right endpoint is a zero of $u$. These are distinct reasons for the loss of a solution.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 34–36.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:036] A direct substitution check
+\renewcommand{\ParteCorrente}{CHECKING THE RECONSTRUCTED CURVE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A direct substitution check}{ammfour36}
+\begin{frame}{A direct substitution check}
+\hypertarget{page36}{}
+\Testata{36}{\insertframetitle}
+\Esempio{%
+For $y=-1/x+1/(2-x)$, differentiate both terms.
+\Equazione{y'=\frac1{x^2}+\frac1{(2-x)^2}.}Complete the square on the right of the differential equation.
+\Equazione{y^2+\frac{2y}{x}+\frac2{x^2}=\left(y+\frac1x\right)^2+\frac1{x^2}.}%
+}{\Grafico{36}}{%
+Both expressions agree on $(0,2)$. The solution rises through $(1,0)$ with slope 2.}
+\TeachingNote{The two terms in the derivative are positive and symmetric about $x=1$. Their sum has its minimum there. This is a useful shape check for the plot.}
+{The solution $-1/x$ itself is absent from the family with finite $C$. Restoring it completes the list of local solutions on positive intervals.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 34–36.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:037] An equation with two simple equilibria
+\renewcommand{\ParteCorrente}{SIMPLE EQUILIBRIA}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{An equation with two simple equilibria}{ammfour37}
+\begin{frame}{An equation with two simple equilibria}
+\hypertarget{page37}{}
+\Testata{37}{\insertframetitle}
+\Esempio{%
+For $y'=y^2-1$ the constant solutions are $-1$ and $1$. Set $y_p=1$ and $y=1+1/u$.
+\Equazione{u'+2u=-1,\qquad u=-\tfrac12+Ce^{-2t}.}Which initial data cause $u$ to reach zero at positive time?%
+}{\Grafico{37}}{%
+For $y_0>1$ we have $C=1/(y_0-1)+1/2>1/2$. Then $u$ decreases through zero.}
+\TeachingNote{The derivative $2y$ of the rate is negative at $-1$ and positive at 1. Thus the lower equilibrium attracts nearby solutions, while the upper one repels them.}
+{For $y_0<1$, $u_0$ is negative. The linear solution remains between that value and $-1/2$, so it never reaches zero in forward time.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 37–39.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:038] A bounded trajectory through zero
+\renewcommand{\ParteCorrente}{SIMPLE EQUILIBRIA}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A bounded trajectory through zero}{ammfour38}
+\begin{frame}{A bounded trajectory through zero}
+\hypertarget{page38}{}
+\Testata{38}{\insertframetitle}
+\Esempio{%
+Take $y(0)=0$, so $C=-1/2$. Invert to obtain
+\Equazione{y=1-\frac{2}{1+e^{-2t}}=-\tanh t.}Which equilibrium does the solution approach in each time direction?%
+}{\Grafico{38}}{%
+The curve decreases from 1 to $-1$ as $t$ runs from $-\infty$ to $\infty$. At zero its slope is $-1$.}
+\TeachingNote{Differentiate $-\tanh t$ to obtain $-\operatorname{sech}^2 t$. The identity $\tanh^2 t-1=-\operatorname{sech}^2 t$ verifies the original equation.}
+{This curve joins two different equilibria asymptotically. No finite point belongs to either constant solution.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 37–39.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:039] Time to divergence
+\renewcommand{\ParteCorrente}{TIME TO DIVERGENCE}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Time to divergence}{ammfour39}
+\begin{frame}{Time to divergence}
+\hypertarget{page39}{}
+\Testata{39}{\insertframetitle}
+\Esempio{%
+Now set $y(0)=2$. The transformed initial value is $u(0)=1$.
+\Equazione{u(t)=-\tfrac12+\tfrac32e^{-2t}.}Does an initially modest rate guarantee that the solution remains finite for one unit of time?%
+}{\Grafico{39}}{%
+The first zero of $u$ occurs at $t=\tfrac12\ln3\approx0.549$. The original solution diverges before $t=1$.}
+\TeachingNote{For arbitrary $y_0>1$ the time is $\tfrac12\ln[(y_0+1)/(y_0-1)]$. It tends to infinity as the initial value approaches 1 from above.}
+{Compare this logarithmic divergence of the waiting time with the reciprocal dependence $1/(y_0-1)$ for the repeated equilibrium on slide 32.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 37–39.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, problem 63, p. 70.}
+\end{frame}
+
+
+% SLIDE [m04:040] Estimating a state from noisy observations
+\renewcommand{\ParteCorrente}{OBSERVATIONS AND ERROR}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Estimating a state from noisy observations}{ammfour40}
+\begin{frame}{Estimating a state from noisy observations}
+\hypertarget{page40}{}
+\Testata{40}{\insertframetitle}
+\Esempio{%
+Suppose a sensor observes a hidden signal. Write $\widehat X_t$ for its estimate from the observations up to time $t$.
+\Equazione{e_t=X_t-\widehat X_t,\qquad P(t)=\mathbb E[e_t^2].}Which quantity measures how uncertain the estimate is?%
+}{\Grafico{40}}{%
+For an unbiased estimate, $P$ is the error variance. Its square root has the units of the signal.}
+\TeachingNote{Separate one realised error, which may have either sign, from its ensemble mean square. This example focuses on the deterministic equation for the variance.}
+{A small variance need not imply a small error on every observation. The continuous-time model below assumes a correctly specified linear system and independent noise sources.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 40–46.} \href{\FilterURL}{R. E. Kalman and R. S. Bucy (1961), New Results in Linear Filtering and Prediction Theory.} Scalar specialisation.}
+\end{frame}
+
+
+% SLIDE [m04:041] A continuous observation model
+\renewcommand{\ParteCorrente}{OBSERVATIONS AND ERROR}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A continuous observation model}{ammfour41}
+\begin{frame}{A continuous observation model}
+\hypertarget{page41}{}
+\Testata{41}{\insertframetitle}
+\Esempio{%
+In a scalar linear model, let
+\Equazione{dX_t=aX_t\,dt+\sqrt q\,dW_t,}
+\Equazione{dY_t=cX_t\,dt+\sqrt R\,dV_t.}The independent noise increments have mean zero and variance $dt$ before scaling. We observe $Y$ and estimate $X$.%
+}{\Grafico{41}}{%
+Here $q$ is the process noise intensity and $R>0$ is the observation noise intensity. Both refer to increments per unit time.}
+\TeachingNote{Assume independent standard Wiener processes $W,V$ and an independent Gaussian initial state. The observation is an accumulated signal. A short increment carries both information and noise.}
+{The notation anticipates stochastic processes. We will use the variance balance of the linear filter and solve the ordinary differential equation that follows.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 40–46.} \href{\FilterURL}{R. E. Kalman and R. S. Bucy (1961), New Results in Linear Filtering and Prediction Theory.} Scalar specialisation.}
+\end{frame}
+
+
+% SLIDE [m04:042] How much weight should an observation receive?
+\renewcommand{\ParteCorrente}{THE KALMAN–BUCY GAIN}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{How much weight should an observation receive?}{ammfour42}
+\begin{frame}{How much weight should an observation receive?}
+\hypertarget{page42}{}
+\Testata{42}{\insertframetitle}
+\Esempio{%
+Correct the prediction using gain $L$ times the observation residual $dY_t-c\widehat X_t\,dt$. The error variance satisfies
+\Equazione{P'=2(a-Lc)P+q+L^2R.}Which value of $L$ minimises this rate at fixed $P$?%
+}{\Grafico{42}}{%
+The quadratic in $L$ has derivative $-2cP+2LR$. Its minimum occurs at $L=cP/R$.}
+\TeachingNote{Subtract the filter equation $d\widehat X_t=a\widehat X_t\,dt+L(dY_t-c\widehat X_t\,dt)$ from the state equation. The error drift is $(a-Lc)e_t$.}
+{Independence gives noise variance $(q+L^2R)dt$. Together with the cross term from the drift, this yields the displayed balance. In the graph $a=c=q=R=P=1$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 40–46.} \href{\FilterURL}{R. E. Kalman and R. S. Bucy (1961), New Results in Linear Filtering and Prediction Theory.} Scalar specialisation.}
+\end{frame}
+
+
+% SLIDE [m04:043] Which root can be a variance?
+\renewcommand{\ParteCorrente}{THE KALMAN–BUCY GAIN}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{Which root can be a variance?}{ammfour43}
+\begin{frame}{Which root can be a variance?}
+\hypertarget{page43}{}
+\Testata{43}{\insertframetitle}
+\Esempio{%
+Substitute $L=cP/R$ in the variance balance.
+\Equazione{P'=q+2aP-\frac{c^2}{R}P^2.}With $a=c=q=R=1$, the equation is $P'=1+2P-P^2$. Its roots are $P_\pm=1\pm\sqrt2$.%
+}{\Grafico{43}}{%
+Only $P_+=1+\sqrt2$ is nonnegative. It attracts every nonnegative initial variance.}
+\TeachingNote{The derivative of the rate at $P_+$ is $-2\sqrt2$. At zero the derivative of the variance itself is 1, so a valid initial variance cannot cross into negative values.}
+{The lower root remains algebraically useful for solving the ODE. It cannot describe an error variance. The same issue will arise for negative population roots.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 40–46.} \href{\FilterURL}{R. E. Kalman and R. S. Bucy (1961), New Results in Linear Filtering and Prediction Theory.} Scalar specialisation.}
+\end{frame}
+
+
+% SLIDE [m04:044] The approach to steady uncertainty
+\renewcommand{\ParteCorrente}{STEADY UNCERTAINTY}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The approach to steady uncertainty}{ammfour44}
+\begin{frame}{The approach to steady uncertainty}
+\hypertarget{page44}{}
+\Testata{44}{\insertframetitle}
+\Esempio{%
+Let $P(0)=0$ and use the particular solution $P_+$. For $u=1/(P-P_+)$,
+\Equazione{u'-2\sqrt2\,u=1,\qquad u_0=-1/P_+.}With $d=2\sqrt2$ the solution is $u=(u_0+1/d)e^{dt}-1/d$.%
+}{\Grafico{44}}{%
+The variance $P=P_++1/u$ increases toward $1+\sqrt2$. Even a perfectly known initial state acquires uncertainty.}
+\TeachingNote{The factor $e^{-dt}$ gives $(e^{-dt}u)'=e^{-dt}$. The coefficient $u_0+1/d$ is negative, so $u$ never vanishes in forward time.}
+{For the numerical plot, an equivalent bounded expression is $(1-e^{-dt})/[(\sqrt2-1)+(1+\sqrt2)e^{-dt}]$. It avoids a growing exponential at large times.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 40–46.} \href{\FilterURL}{R. E. Kalman and R. S. Bucy (1961), New Results in Linear Filtering and Prediction Theory.} Scalar specialisation.}
+\end{frame}
+
+
+% SLIDE [m04:045] A lake with regular restocking
+\renewcommand{\ParteCorrente}{REGULAR RESTOCKING}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A lake with regular restocking}{ammfour45}
+\begin{frame}{A lake with regular restocking}
+\hypertarget{page45}{}
+\Testata{45}{\insertframetitle}
+\Esempio{%
+Measure the stock $n=N/100$ in hundreds of fish. Keep the original growth rate and add 70 fish per year with no catch.
+\Equazione{n'=0.6n-0.1n^2+0.7=-0.1(n-7)(n+1).}Which equilibrium is admissible? Can it exceed the original capacity?%
+}{\Grafico{45}}{%
+The stock approaches 700 fish. At that level the lake loses 70 fish per year naturally and the inflow replaces them.}
+\TeachingNote{The original carrying capacity describes a closed population. An external supply can sustain a higher stock. The root $n=-1$ has no demographic interpretation.}
+{The stable positive root gives a particular solution for the reciprocal substitution. The next slide uses a ratio of distances to both roots.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:046] A ratio that decays exponentially
+\renewcommand{\ParteCorrente}{REGULAR RESTOCKING}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A ratio that decays exponentially}{ammfour46}
+\begin{frame}{A ratio that decays exponentially}
+\hypertarget{page46}{}
+\Testata{46}{\insertframetitle}
+\Esempio{%
+For $0\le n<7$ define $z=(7-n)/(n+1)$. Differentiation gives
+\Equazione{z'=-\frac{8n'}{(n+1)^2}=-0.8z.}If $n(0)=1$, then $z(0)=3$. How long does it take to reach 500 fish?%
+}{\Grafico{46}}{%
+At $n=5$ the ratio is $1/3$. Solving $3e^{-0.8t}=1/3$ gives $t=\ln9/0.8\approx2.75$ years.}
+\TeachingNote{The ratio can be written as $-1+8/(n+1)$, an affine change of the reciprocal difference from the negative root. Its inverse is $n=(7-z)/(1+z)$.}
+{Explain why a negative equilibrium can be used algebraically without treating negative fish counts as measurements.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:047] A fixed annual catch of 80 fish
+\renewcommand{\ParteCorrente}{THE FISHING THRESHOLD}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{A fixed annual catch of 80 fish}{ammfour47}
+\begin{frame}{A fixed annual catch of 80 fish}
+\hypertarget{page47}{}
+\Testata{47}{\insertframetitle}
+\Esempio{%
+Return to the opening lakes. With $n=N/100$ the rate is
+\Equazione{n'=0.6n-0.1n^2-0.8=0.1(n-2)(4-n).}Find the sign in each interval separated by 2 and 4. Which stocks can recover after a small loss?%
+}{\Grafico{47}}{%
+A stock of 200 fish is an unstable threshold. A stock of 400 fish is a stable equilibrium.}
+\TeachingNote{In a neighbourhood of 2 the derivative of the rate is $+0.2$. Near 4 it is $-0.2$. Compare with the linear models from Module 03.}
+{A stock above 400 falls toward 400. A stock below 200 falls toward zero. Stop harvesting when the stock reaches zero.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:048] The clock for recovery
+\renewcommand{\ParteCorrente}{THE FISHING THRESHOLD}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{The clock for recovery}{ammfour48}
+\begin{frame}{The clock for recovery}
+\hypertarget{page48}{}
+\Testata{48}{\insertframetitle}
+\Esempio{%
+For $2<n<4$, set $z=(n-2)/(4-n)$. Then
+\Equazione{z'=\frac{2n'}{(4-n)^2}=0.2z.}The stock starts at 250 fish, so $z_0=1/3$. Recover the population from $z$.%
+}{\Grafico{48}}{%
+The inverse is $n=(2+4z)/(1+z)$. Increasing $z$ moves the stock toward 400 fish.}
+\TeachingNote{This ratio is $-1+2/(4-n)$. It is a shifted and scaled reciprocal difference from the stable root.}
+{Use the units consistently. In the equation for $n$, a unit is one hundred fish. In the graph the vertical axis is the dimensionless ratio.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:049] When will the second lake reach 350 fish?
+\renewcommand{\ParteCorrente}{RECOVERY AND DEPLETION TIMES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{When will the second lake reach 350 fish?}{ammfour49}
+\begin{frame}{When will the second lake reach 350 fish?}
+\hypertarget{page49}{}
+\Testata{49}{\insertframetitle}
+\Esempio{%
+At 350 fish the ratio $(n-2)/(4-n)$ equals 3. It began at $1/3$.
+\Equazione{\tfrac13e^{0.2t}=3,\qquad t=5\ln9.}Compare this result with an estimate based on the opening rate of 7.5 fish per year.%
+}{\Grafico{49}}{%
+The exact time is 10.99 years. The initial rate predicts 13.33 years because it misses faster growth near 300 fish.}
+\TeachingNote{Net growth peaks at ten fish per year at a stock of 300. At 250 and 350 the rates are equal. Between these levels they exceed the initial rate.}
+{The logarithm of the ratio changes linearly with time. The two halves of the journey each take $5\ln3$ years.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:050] When must the first lake stop fishing?
+\renewcommand{\ParteCorrente}{RECOVERY AND DEPLETION TIMES}
+\renewcommand{\IndiceParte}{indiceparte2}
+\renewcommand{\NomeParte}{Part II}
+\pdfbookmark[2]{When must the first lake stop fishing?}{ammfour50}
+\begin{frame}{When must the first lake stop fishing?}
+\hypertarget{page50}{}
+\Testata{50}{\insertframetitle}
+\Esempio{%
+At 150 fish the same ratio starts at $-1/5$. It reaches $-1/2$ at zero fish.
+\Equazione{-\tfrac15e^{0.2t}=-\tfrac12.}How does the resulting time compare with the estimate from a constant loss of 12.5 fish per year?%
+}{\Grafico{50}}{%
+The stock reaches zero after $5\ln(5/2)\approx4.58$ years. The straight-line estimate was 12 years.}
+\TeachingNote{The ratio equation holds below 2 as well. A negative transformed coordinate represents a perfectly valid stock until the physical boundary is reached.}
+{The formula can be continued mathematically into negative populations. The plotted stock stops at its first zero. Ask how an effort-based rule would change this conclusion.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:051] The same slope along a ray
+\renewcommand{\ParteCorrente}{RAYS OF CONSTANT SLOPE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[1]{The same slope along a ray}{ammfour51}
+\begin{frame}{The same slope along a ray}
+\hypertarget{page51}{}\hypertarget{parte3}{}
+\Testata{51}{\insertframetitle}
+\Esempio{%
+Suppose a slope field has the form $y'=F(y/x)$ for $x>0$. At $(1,2)$ and $(3,6)$ the ratio is 2. Both points therefore have slope $F(2)$. What would make the whole ray $y=2x$ a solution?%
+}{\Grafico{51}}{%
+The slope along the ray must equal the slope of the ray itself. The condition is $F(2)=2$.}
+\TeachingNote{Homogeneous here refers to invariance of the slope under simultaneous rescaling of both coordinates. In a homogeneous linear equation the term refers to a vanishing input.}
+{A family of equal slopes need not form a trajectory. Use the picture to distinguish the slope of a segment from the line connecting its midpoint to the origin.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 48–49.} \href{\SubURL}{Paul Dawkins, Substitutions, Lamar University.}}
+\end{frame}
+
+
+% SLIDE [m04:052] The ratio as a new variable
+\renewcommand{\ParteCorrente}{RAYS OF CONSTANT SLOPE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{The ratio as a new variable}{ammfour52}
+\begin{frame}{The ratio as a new variable}
+\hypertarget{page52}{}
+\Testata{52}{\insertframetitle}
+\Esempio{%
+Write $v=y/x$ and $y=xv$. The product rule gives $y'=v+xv'$.
+\Equazione{xv'=F(v)-v.}For $x>0$ put $s=\ln x$. Then $dv/ds=F(v)-v$. What must we check before separating?%
+}{\Grafico{52}}{%
+Each root of $F(v)=v$ gives a straight-line solution. Dividing by $F(v)-v$ would remove it.}
+\TeachingNote{On an interval with negative $x$, use $\ln|x|$. In applications with dimensional units replace the logarithm by $\ln(|x|/x_0)$ for a positive reference scale.}
+{If $F(v)-v$ is nonzero, integrate $dv/[F(v)-v]=dx/x$. Then restore $v=y/x$, paying attention to any forbidden ratios.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 48–49.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:053] One field, two substitutions
+\renewcommand{\ParteCorrente}{ONE FIELD, TWO METHODS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{One field, two substitutions}{ammfour53}
+\begin{frame}{One field, two substitutions}
+\hypertarget{page53}{}
+\Testata{53}{\insertframetitle}
+\Esempio{%
+Revisit $2xyy'=4x^2+3y^2$ with $y(1)=1$. On $x>0$ and $y\ne0$, divide by $2xy$.
+\Equazione{y'=\frac{2}{y/x}+\frac32\frac yx.}How does the substitution $v=y/x$ change the equation?%
+}{\Grafico{53}}{%
+The ratio satisfies $xv'=(4+v^2)/(2v)$. It cannot vanish because the original slope is undefined at $y=0$.}
+\TeachingNote{This is the Bernoulli problem from slide 7. The earlier substitution kept $y^2$ as the unknown. The present one uses $y/x$.}
+{There are no real invariant rays. The condition $F(v)=v$ would require $v^2+4=0$. Do not introduce complex roots into a real slope field.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 49–51.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:054] Integrating the ratio equation
+\renewcommand{\ParteCorrente}{ONE FIELD, TWO METHODS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Integrating the ratio equation}{ammfour54}
+\begin{frame}{Integrating the ratio equation}
+\hypertarget{page54}{}
+\Testata{54}{\insertframetitle}
+\Esempio{%
+Separate and integrate on the positive branch.
+\Equazione{\frac{2v}{4+v^2}\,dv=\frac{dx}{x},\qquad \ln(4+v^2)=\ln x+C.}Exponentiate and use $v(1)=1$. Which constant multiplies $x$?%
+}{\Grafico{54}}{%
+We obtain $4+v^2=5x$. Multiplication by $x^2$ gives $y^2+4x^2=5x^3$.}
+\TeachingNote{The additive constant in the logarithmic equation becomes a positive multiplicative constant after exponentiation. The initial data determine it as 5.}
+{For $x<0$ one would obtain $4+v^2=A|x|$ with $A>0$. The displayed formula is for the initial interval containing 1.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 49–51.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:055] Comparing the two calculations
+\renewcommand{\ParteCorrente}{WHAT A SQUARE LOSES}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Comparing the two calculations}{ammfour55}
+\begin{frame}{Comparing the two calculations}
+\hypertarget{page55}{}
+\Testata{55}{\insertframetitle}
+\Esempio{%
+The Bernoulli calculation gave $y^2=x^2(5x-4)$. The ratio calculation gave $v^2+4=5x$.
+\Equazione{v^2=\frac{y^2}{x^2}.}How could a plot of transformed observations test this equation?%
+}{\Grafico{55}}{%
+Plot $4+(y/x)^2$ against $x$. Observations on this curve must lie on a straight line of slope 5 through the origin.}
+\TeachingNote{With a different initial point the slope would change. The straight-line test checks the shape of the proposed law before any nonlinear fitting.}
+{The square loses the sign of the trajectory. The transformed graph cannot tell the upper branch from the lower one. Include the observed sign when returning to $y$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 49–51.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:056] An invariant horizontal line
+\renewcommand{\ParteCorrente}{AN INVARIANT LINE AND A POLE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{An invariant horizontal line}{ammfour56}
+\begin{frame}{An invariant horizontal line}
+\hypertarget{page56}{}
+\Testata{56}{\insertframetitle}
+\Esempio{%
+Consider
+\Equazione{y'=\frac yx+\left(\frac yx\right)^2,\qquad x>0.}Setting $v=y/x$ gives $xv'=v^2$. The value $v=0$ is stationary. For other values integrate to get $-1/v=\ln x+C$.%
+}{\Grafico{56}}{%
+The nonzero family is $y=-x/(\ln x+C)$. The horizontal line $y=0$ is an additional solution.}
+\TeachingNote{The associated slope field has zero slope on $y=0$ and on $y=-x$. Only the horizontal line has the correct tangent to be a solution.}
+{The same problem can be solved as a Bernoulli equation with exponent 2. For $z=1/y$ the linear equation is $z'+z/x=-1/x^2$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 52–54.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:057] A pole at a predictable scale
+\renewcommand{\ParteCorrente}{AN INVARIANT LINE AND A POLE}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A pole at a predictable scale}{ammfour57}
+\begin{frame}{A pole at a predictable scale}
+\hypertarget{page57}{}
+\Testata{57}{\insertframetitle}
+\Esempio{%
+Choose $y(1)=1$. Then $v(1)=1$ and $C=-1$, so
+\Equazione{y=\frac{x}{1-\ln x}.}At what value of $x$ does the solution first diverge? Is this value a singular coefficient of the original equation?%
+}{\Grafico{57}}{%
+The pole occurs at $x=e$. The coefficients remain regular there. The interval containing 1 is $(0,e)$.}
+\TeachingNote{The reciprocal ratio $1/v$ decreases linearly in $\ln x$. It reaches zero when $\ln x=1$. The physical $x$ scale converts this unit interval into a factor of $e$.}
+{For general $v_0>0$ at $x_0>0$, the pole lies at $x_0\exp(1/v_0)$. A negative initial ratio instead puts the pole to the left of the initial point.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 52–54.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:058] A forbidden direction
+\renewcommand{\ParteCorrente}{A FORBIDDEN DIAGONAL}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A forbidden direction}{ammfour58}
+\begin{frame}{A forbidden direction}
+\hypertarget{page58}{}
+\Testata{58}{\insertframetitle}
+\Esempio{%
+For $y'=y/(x+y)$ the slope is undefined on $y=-x$. On $x>0$, write $y=xv$.
+\Equazione{xv'=\frac{v}{1+v}-v=-\frac{v^2}{1+v}.}Which ratio gives an invariant ray, and which one makes the equation meaningless?%
+}{\Grafico{58}}{%
+The ratio 0 gives the solution $y=0$. The ratio $-1$ is forbidden because the denominator vanishes.}
+\TeachingNote{The slope field changes abruptly on the two sides of the diagonal. Avoid drawing a segment on the diagonal itself.}
+{The ratio transformation excludes $x=0$. The original equation does allow points with $x=0$ and $y\ne0$. Check the original denominator when extending an implicit solution.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 55–57.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:059] An implicit curve through one point
+\renewcommand{\ParteCorrente}{A FORBIDDEN DIAGONAL}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{An implicit curve through one point}{ammfour59}
+\begin{frame}{An implicit curve through one point}
+\hypertarget{page59}{}
+\Testata{59}{\insertframetitle}
+\Esempio{%
+For $v\ne0,-1$ integrate $-(1+v)dv/v^2=dx/x$.
+\Equazione{\frac1v-\ln|v|=\ln x+C.}Substitute $v=y/x$. The logarithms in $x$ cancel, leaving $x/y-\ln|y|=C$. Use $y(1)=1$.%
+}{\Grafico{59}}{%
+The implicit curve is $x=y(1+\ln y)$ on the positive branch. At $(1,1)$ its slope is $1/2$.}
+\TeachingNote{Treat $x$ as a function of $y$ and differentiate. Here $dx/dy=2+\ln y$, so $dy/dx=1/(2+\ln y)=y/(x+y)$ wherever the inverse exists.}
+{For positive $x$ on this branch, $y>e^{-1}$. In the original equation it is possible to continue through $(0,e^{-1})$ because the denominator there is nonzero.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 55–57.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:060] Where does the inverse fail?
+\renewcommand{\ParteCorrente}{AN IMPLICIT TURNING POINT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Where does the inverse fail?}{ammfour60}
+\begin{frame}{Where does the inverse fail?}
+\hypertarget{page60}{}
+\Testata{60}{\insertframetitle}
+\Esempio{%
+Use the same constant on a negative branch, $x=y(1+\ln|y|)$.
+\Equazione{\frac{dx}{dy}=2+\ln|y|.}At what point does the tangent become vertical in the $(x,y)$ plane? Check the original denominator there.%
+}{\Grafico{60}}{%
+At $y=-e^{-2}$ we obtain $x=e^{-2}$. The curve meets the forbidden line $x+y=0$.}
+\TeachingNote{For $x$ between zero and $e^{-2}$ the implicit relation has two negative values of $y$. They describe different solution branches of the explicit equation.}
+{A vertical tangent in the parametrised curve does not define a finite derivative $dy/dx$. Keep the two open arcs separate when drawing solutions.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 55–57.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:061] A square root in the slope
+\renewcommand{\ParteCorrente}{RATIONALISING A SQUARE ROOT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A square root in the slope}{ammfour61}
+\begin{frame}{A square root in the slope}
+\hypertarget{page61}{}
+\Testata{61}{\insertframetitle}
+\Esempio{%
+On $x>0$ solve
+\Equazione{y'=\sqrt{1+(y/x)^2},\qquad y(1)=0.}The ratio satisfies $xv'=\sqrt{1+v^2}-v$. Can this expression vanish for any finite real $v$?%
+}{\Grafico{61}}{%
+Since $\sqrt{1+v^2}>|v|$, the ratio increases with $x$ and there are no invariant rays.}
+\TeachingNote{The slope $y'$ is at least one, whereas the derivative of the ratio is positive but need not exceed one. These are different quantities.}
+{For a large positive ratio the subtraction in $\sqrt{1+v^2}-v$ can lose precision. The conjugate expression on the next slide is useful both analytically and numerically.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 58–60.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:062] Rationalising before integration
+\renewcommand{\ParteCorrente}{RATIONALISING A SQUARE ROOT}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Rationalising before integration}{ammfour62}
+\begin{frame}{Rationalising before integration}
+\hypertarget{page62}{}
+\Testata{62}{\insertframetitle}
+\Esempio{%
+Multiply numerator and denominator by the conjugate.
+\Equazione{\frac1{\sqrt{1+v^2}-v}=\sqrt{1+v^2}+v.}Now integrate from $0$ to $v$. Define $H(v)$ as the area under this positive integrand, with sign for a reversed interval.%
+}{\Grafico{62}}{%
+The initial data give $H(v)=\ln x$. Positivity of the integrand makes $H$ strictly increasing.}
+\TeachingNote{Use $w=\sinh u$ in the square-root integral. Then $\sqrt{1+w^2}\,dw=\cosh^2u\,du$ and $\cosh^2u=(1+\cosh 2u)/2$.}
+{The elementary term integrates to $v^2/2$. The remaining integral gives $(v\sqrt{1+v^2}+\operatorname{arsinh}v)/2$.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 58–60.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:063] Plotting an implicit solution
+\renewcommand{\ParteCorrente}{A PARAMETRIC SOLUTION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Plotting an implicit solution}{ammfour63}
+\begin{frame}{Plotting an implicit solution}
+\hypertarget{page63}{}
+\Testata{63}{\insertframetitle}
+\Esempio{%
+The integral is
+\Equazione{H(v)=\tfrac12\left(v\sqrt{1+v^2}+\operatorname{arsinh}v+v^2\right).}Instead of solving $H(v)=\ln x$ at every point, vary $v$ and calculate
+\Equazione{x=e^{H(v)},\qquad y=ve^{H(v)}.}%
+}{\Grafico{63}}{%
+At $v=0$ we obtain $(1,0)$. The parametrisation gives the whole curve for $x>0$.}
+\TeachingNote{Since $dx/dv=xH'(v)>0$, each plotted point is reached once. The integral tends to positive infinity to the right and negative infinity to the left, the latter logarithmically.}
+{Divide $dy/dv$ by $dx/dv$ to obtain $v+1/H'(v)=\sqrt{1+v^2}$. This verifies the equation without an explicit inverse.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 58–60.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:064] A slope with two reciprocal ratios
+\renewcommand{\ParteCorrente}{TWO RECIPROCAL RATIOS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A slope with two reciprocal ratios}{ammfour64}
+\begin{frame}{A slope with two reciprocal ratios}
+\hypertarget{page64}{}
+\Testata{64}{\insertframetitle}
+\Esempio{%
+Consider the scale-invariant equation
+\Equazione{y'=\frac yx-\frac xy,\qquad x>0,\quad y\ne0.}The two terms are dimensionless if the coordinates have the same unit. Set $v=y/x$. What remains after subtracting $v$?%
+}{\Grafico{64}}{%
+We have $xv'=-1/v$. Along a positive branch the ratio decreases even where the height increases.}
+\TeachingNote{Two points on a ray see the same slope. The reciprocal term excludes the horizontal axis, so no solution may be continued through a zero of $y$.}
+{The field has horizontal segments along $y=x$ and $y=-x$. Neither diagonal is a solution. Compare the direction of a tangent with the slope of the ray.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 61–65.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:065] An endpoint from a logarithm
+\renewcommand{\ParteCorrente}{TWO RECIPROCAL RATIOS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{An endpoint from a logarithm}{ammfour65}
+\begin{frame}{An endpoint from a logarithm}
+\hypertarget{page65}{}
+\Testata{65}{\insertframetitle}
+\Esempio{%
+Separate $v\,dv=-dx/x$. For $y(1)=1$ we get
+\Equazione{v^2=1-2\ln x,\qquad y=x\sqrt{1-2\ln x}.}How far to the right can the solution extend? What happens at the endpoint?%
+}{\Grafico{65}}{%
+The interval is $(0,\sqrt e)$. The function tends to zero at the right boundary, where the original slope is undefined.}
+\TeachingNote{The radicand must be strictly positive. Taking equality would introduce $y=0$ into a term with denominator $y$.}
+{At the other end $x\sqrt{1-2\ln x}$ also tends to zero. The coefficient $1/x$ is undefined at zero. The two boundaries have different explanations.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 61–65.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:066] A maximum with a falling ratio
+\renewcommand{\ParteCorrente}{HEIGHT AND RATIO}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{A maximum with a falling ratio}{ammfour66}
+\begin{frame}{A maximum with a falling ratio}
+\hypertarget{page66}{}
+\Testata{66}{\insertframetitle}
+\Esempio{%
+For $x>0$ and $y>0$, the sign of $y'=v-1/v$ depends on whether $v$ is above or below 1. Along the solution,
+\Equazione{v=\sqrt{1-2\ln x}.}Where does the height change from increasing to decreasing?%
+}{\Grafico{66}}{%
+The height reaches its maximum at $(1,1)$. The ratio has been decreasing throughout the interval.}
+\TeachingNote{For $x<1$ we have $v>1$ and therefore $y'>0$. For $1<x<\sqrt e$ the ratio is between zero and one and the height falls.}
+{A quotient may decline while its numerator grows. This distinction also matters when comparing the sizes of two populations.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 61–65.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:067] Comparing two growing populations
+\renewcommand{\ParteCorrente}{COMPARING POPULATIONS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Comparing two growing populations}{ammfour67}
+\begin{frame}{Comparing two growing populations}
+\hypertarget{page67}{}
+\Testata{67}{\insertframetitle}
+\Esempio{%
+Suppose $X'=aX$ and $Y'=bY$ with $a,b>0$ and positive starting counts. Eliminate time by dividing the rates.
+\Equazione{\frac{dY}{dX}=\frac ba\frac YX.}How can both populations grow while the ratio $Y/X$ falls?%
+}{\Grafico{67}}{%
+The ratio satisfies $(Y/X)'=(b-a)Y/X$ in time. It falls when the first population grows faster.}
+\TeachingNote{Assume independent populations observed over the same period with constant per capita rates and no migration. These conditions are illustrative.}
+{The derivative $dY/dX$ is legitimate because $X'=aX>0$. Treat $X$ as the independent variable and distinguish it from clock time.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6 and \S2.1. The populations are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:068] Estimating relative growth
+\renewcommand{\ParteCorrente}{COMPARING POPULATIONS}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Estimating relative growth}{ammfour68}
+\begin{frame}{Estimating relative growth}
+\hypertarget{page68}{}
+\Testata{68}{\insertframetitle}
+\Esempio{%
+Integrating the relation between the two counts gives
+\Equazione{\ln(Y/Y_0)=\frac ba\ln(X/X_0).}If $X$ doubles while $Y$ grows by a factor of $\sqrt2$, what can we infer about $a$ and $b$?%
+}{\Grafico{68}}{%
+The slope on logarithmic axes is $b/a=1/2$. Without the elapsed time these two changes cannot determine the individual rates.}
+\TeachingNote{For example, the rates $(0.2,0.1)$ over $5\ln2$ years give these factors. Doubling both rates and halving the time leaves the same endpoints.}
+{For $X_0=100$ and $Y_0=80$, the second count grows to about 113 while the ratio falls from $0.8$ to about $0.566$. Both stocks increase.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6 and \S2.1. The populations are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:069] Changing the units of both axes
+\renewcommand{\ParteCorrente}{CHOOSING A SUBSTITUTION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Changing the units of both axes}{ammfour69}
+\begin{frame}{Changing the units of both axes}
+\hypertarget{page69}{}
+\Testata{69}{\insertframetitle}
+\Esempio{%
+For a solution of $y'=F(y/x)$ and a number $\lambda>0$, define
+\Equazione{Y(X)=\lambda y(X/\lambda).}The derivative is $y'(X/\lambda)$. What is the corresponding ratio $Y/X$?%
+}{\Grafico{69}}{%
+Both coordinates scale by the same factor. The transformed curve solves the same equation on the scaled interval.}
+\TeachingNote{Write $X=\lambda x$. Then $Y/X=y(x)/x$, and the chain rule gives $dY/dX=dy/dx$. The domain and any starting point must be scaled too.}
+{Changing the unit on only one axis changes the numerical ratio and generally changes the equation. The displayed symmetry requires a common scale factor.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 48–65.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:070] Choosing a substitution
+\renewcommand{\ParteCorrente}{CHOOSING A SUBSTITUTION}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Choosing a substitution}{ammfour70}
+\begin{frame}{Choosing a substitution}
+\hypertarget{page70}{}
+\Testata{70}{\insertframetitle}
+\Esempio{%
+Take the equation $y'=y/x+(y/x)^2$. It admits three descriptions. The exponent is 2, the constant solution is zero, and the slope depends on a ratio.
+\Equazione{z=1/y,\qquad v=y/x.}How are the two transformed variables related?%
+}{\Grafico{70}}{%
+For $y\ne0$ we have $xz=1/v$. Both calculations give $(xz)'=-1/x$ and both require a separate check of $y=0$.}
+\TeachingNote{The Bernoulli and Riccati methods coincide because the known Riccati solution is zero. The homogeneous substitution gives $xv'=v^2$.}
+{Students can choose the simplest transformed equation, then verify the answer by the alternative route. The three classifications can overlap.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 48–65.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
+\end{frame}
+
+
+% SLIDE [m04:071] Changing the fishing rule
+\renewcommand{\ParteCorrente}{COMPARING TWO FISHING RULES}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{Changing the fishing rule}{ammfour71}
+\begin{frame}{Changing the fishing rule}
+\hypertarget{page71}{}
+\Testata{71}{\insertframetitle}
+\Esempio{%
+Start again with 250 fish. Choose an annual catch proportional to the current stock, initially 80 fish per year. The rate is $80/250=0.32$ per year.
+\Equazione{N'=0.28N-0.001N^2.}Can the lake reach 350 fish under this rule?%
+}{\Grafico{71}}{%
+The new equilibrium is 280 fish. The stock starts with the same slope as under the fixed quota but never reaches 350.}
+\TeachingNote{The exact solution through 250 is $280/[1+0.12e^{-0.28t}]$. At the same opening count both rules remove 80 fish per year. Later the proportional rule takes more as the stock grows.}
+{Apply the same effort rate to a stock of 150. It initially removes only 48 fish per year, allowing a positive initial change of 19.5 fish per year.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:072] What should the next survey measure?
+\renewcommand{\ParteCorrente}{COMPARING TWO FISHING RULES}
+\renewcommand{\IndiceParte}{indiceparte3}
+\renewcommand{\NomeParte}{Part III}
+\pdfbookmark[2]{What should the next survey measure?}{ammfour72}
+\begin{frame}{What should the next survey measure?}
+\hypertarget{page72}{}
+\Testata{72}{\insertframetitle}
+\Esempio{%
+With an initial count of 250, both fishing rules predict a gain of 7.5 fish per year at the start. Five years later compare their predictions.
+\Equazione{N_{\rm quota}(5)\approx295,\qquad N_{\rm prop}(5)\approx272.}What additional record would help distinguish the two rules?%
+}{\Grafico{72}}{%
+Record the catch and the stock at the same time. A fixed quota predicts 80 fish per year. The proportional rule predicts about 87 at year five.}
+\TeachingNote{For the quota use $z=e^{0.2t}/3$ and $N=100(2+4z)/(1+z)$. For the proportional rule use $280/(1+0.12e^{-0.28t})$. The initial agreement does not persist.}
+{A fixed catch also creates the lower threshold of 200 fish. In a survey, record uncertainty in the count and check whether the estimated stock is close to that threshold.}
+{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+\end{frame}
+
+
+% SLIDE [m04:073] Part I. Bernoulli equations
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte1}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part I. Bernoulli equations}{ammfour73}
+\begin{frame}{Part I. Bernoulli equations}
+\hypertarget{page73}{}\hypertarget{indiceparte1}{}
+\Testata{73}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page2}{01}{Two lakes with one quota}{02}
+\VoceIndice{51}{262}{page5}{02}{The Bernoulli substitution}{05}
+\VoceIndice{51}{328}{page7}{03}{A reciprocal term}{07}
+\VoceIndice{51}{394}{page9}{04}{An endpoint at zero}{09}
+\VoceIndice{51}{460}{page10}{05}{A fractional exponent}{10}
+\VoceIndice{51}{526}{page12}{06}{Restoring a missing solution}{12}
+\VoceIndice{51}{592}{page13}{07}{The Solow model}{13}
+\VoceIndice{669}{196}{page15}{08}{Capital gaps and initial data}{15}
+\VoceIndice{669}{262}{page17}{09}{An inverse square}{17}
+\VoceIndice{669}{328}{page19}{10}{A minimum in the field}{19}
+\VoceIndice{669}{394}{page20}{11}{Nonlinear fiscal feedback}{20}
+\VoceIndice{669}{460}{page22}{12}{Debt from two starting levels}{22}
+\VoceIndice{669}{526}{page23}{13}{Crowding and growth}{23}
+\VoceIndice{669}{592}{page25}{14}{Peak recruitment}{25}
+\end{PaginaACQ}
+\TeachingNote{Compare the zero solution in the fractional-power example with the delayed solutions of the capital model. A change of variable may omit an entire family at zero.}
+{Each entry opens the first slide for that topic. The study guide includes a question and a worked answer. Slide numbers and note numbers match.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 4–25.}}
+\end{frame}
+
+
+% SLIDE [m04:074] Part II. Riccati equations
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte2}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part II. Riccati equations}{ammfour74}
+\begin{frame}{Part II. Riccati equations}
+\hypertarget{page74}{}\hypertarget{indiceparte2}{}
+\Testata{74}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page27}{15}{A known particular solution}{27}
+\VoceIndice{51}{262}{page29}{16}{Two constant branches}{29}
+\VoceIndice{51}{328}{page31}{17}{Limiting values}{31}
+\VoceIndice{51}{394}{page32}{18}{A repeated equilibrium}{32}
+\VoceIndice{51}{460}{page34}{19}{A moving reference curve}{34}
+\VoceIndice{51}{526}{page36}{20}{Checking the reconstructed curve}{36}
+\VoceIndice{51}{592}{page37}{21}{Simple equilibria}{37}
+\VoceIndice{669}{196}{page39}{22}{Time to divergence}{39}
+\VoceIndice{669}{262}{page40}{23}{Observations and error}{40}
+\VoceIndice{669}{328}{page42}{24}{The Kalman–Bucy gain}{42}
+\VoceIndice{669}{394}{page44}{25}{Steady uncertainty}{44}
+\VoceIndice{669}{460}{page45}{26}{Regular restocking}{45}
+\VoceIndice{669}{526}{page47}{27}{The fishing threshold}{47}
+\VoceIndice{669}{592}{page49}{28}{Recovery and depletion times}{49}
+\end{PaginaACQ}
+\TeachingNote{Distinguish a missing particular solution from an inadmissible equilibrium. In the filtering example the negative root cannot represent a variance.}
+{Each entry opens the first slide for that topic. The study guide includes a question and a worked answer. Slide numbers and note numbers match.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 26–46.}}
+\end{frame}
+
+
+% SLIDE [m04:075] Part III. Homogeneous equations and scale
+\renewcommand{\ParteCorrente}{TOPIC INDEX}
+\renewcommand{\IndiceParte}{parte3}
+\renewcommand{\NomeParte}{Start part}
+\pdfbookmark[1]{Part III. Homogeneous equations and scale}{ammfour75}
+\begin{frame}{Part III. Homogeneous equations and scale}
+\hypertarget{page75}{}\hypertarget{indiceparte3}{}
+\Testata{75}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{196}{page51}{29}{Rays of constant slope}{51}
+\VoceIndice{51}{262}{page53}{30}{One field, two methods}{53}
+\VoceIndice{51}{328}{page55}{31}{What a square loses}{55}
+\VoceIndice{51}{394}{page56}{32}{An invariant line and a pole}{56}
+\VoceIndice{51}{460}{page58}{33}{A forbidden diagonal}{58}
+\VoceIndice{51}{526}{page60}{34}{An implicit turning point}{60}
+\VoceIndice{51}{592}{page61}{35}{Rationalising a square root}{61}
+\VoceIndice{669}{196}{page63}{36}{A parametric solution}{63}
+\VoceIndice{669}{262}{page64}{37}{Two reciprocal ratios}{64}
+\VoceIndice{669}{328}{page66}{38}{Height and ratio}{66}
+\VoceIndice{669}{394}{page67}{39}{Comparing populations}{67}
+\VoceIndice{669}{460}{page69}{40}{Choosing a substitution}{69}
+\VoceIndice{669}{526}{page71}{41}{Comparing two fishing rules}{71}
+\end{PaginaACQ}
+\TeachingNote{For a homogeneous field, compare the tangent slope with the ratio of the coordinates. Return to the lakes to check which model permits recovery from a small stock.}
+{Each entry opens the first slide for that topic. The study guide includes a question and a worked answer. Slide numbers and note numbers match.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 47–65.}}
+\end{frame}
+
+
+% SLIDE [m04:076] Models and readings
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page77}
+\renewcommand{\NomeParte}{Methods}
+\pdfbookmark[1]{Models and readings}{ammfour76}
+\begin{frame}{Models and readings}
+\hypertarget{page76}{}
+\Testata{76}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{AMM 03}{\href{\CourseThree}{Linear differential equations, growth and fishing rules}}{2}{p. 02}
+\SourceRow{240}{Lamar}{\href{\BernURL}{Paul Dawkins, Bernoulli Differential Equations}}{5}{p. 05}
+\SourceRow{294}{1956}{\href{\SolowURL}{Robert M. Solow, A Contribution to the Theory of Economic Growth}}{13}{p. 13}
+\SourceRow{348}{1959}{\href{\GrowthURL}{F. J. Richards, A Flexible Growth Function for Empirical Use}}{23}{p. 23}
+\SourceRow{402}{1961}{\href{\FilterURL}{Kalman and Bucy, New Results in Linear Filtering and Prediction Theory}}{40}{p. 40}
+\SourceRow{456}{Lamar}{\href{\SubURL}{Paul Dawkins, Substitutions}}{51}{p. 51}
+\SourceRow{510}{Next}{\hyperlink{page77}{Textbook chapters and worked examples}}{77}{p. 77}
+\Scrivi{52}{575}{21}{secondario}{Select a title to open the reading or a page number to return to the lecture.}
+\Scrivi{52}{607}{20}{secondario}{The numerical examples use illustrative parameters. The readings give the underlying models and methods.}
+\end{PaginaACQ}
+\TeachingNote{The economic growth equation normalises productivity. The population example uses a Richards-type curve with a common low-density growth rate.}
+{The scalar variance equation is a special case of the continuous-time Kalman–Bucy model. It introduces a deterministic calculation before stochastic processes.}
+{\href{\GrowthURL}{Richards (1959).} \href{\FilterURL}{Kalman and Bucy (1961).} \href{\SolowURL}{Solow (1956).}}
+\end{frame}
+
+
+% SLIDE [m04:077] Mathematical methods
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page78}
+\renewcommand{\NomeParte}{Lecture}
+\pdfbookmark[1]{Mathematical methods}{ammfour77}
+\begin{frame}{Mathematical methods}
+\hypertarget{page77}{}
+\Testata{77}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{1.5}{Integrating factors and initial data}{6}{p. 06}
+\SourceRow{240}{1.6}{Bernoulli equations and admissible branches}{7}{p. 07}
+\SourceRow{294}{1.6}{Problem 63, a particular solution of the Riccati equation}{27}{p. 27}
+\SourceRow{348}{1.6}{Homogeneous equations and the ratio substitution}{52}{p. 52}
+\SourceRow{402}{1.6}{One equation solved by two different substitutions}{53}{p. 53}
+\SourceRow{456}{2.1}{Population growth and carrying capacity}{23}{p. 23}
+\SourceRow{510}{2.2}{Constant removal and population thresholds}{47}{p. 47}
+\Scrivi{52}{575}{21}{secondario}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th edition.}
+\Scrivi{52}{607}{20}{secondario}{The left column gives textbook sections. \hyperlink{page78}{Select here for the original lecture and its worked examples.}}
+\end{PaginaACQ}
+\TeachingNote{In the textbook, compare Examples 2 and 4 of section 1.6. Both lead to the same implicit curve through different variables.}
+{For Riccati equations, first check the proposed particular solution by differentiation. Use problem 63 to derive the linear equation for the reciprocal difference.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5–1.6 and \S2.1–2.2.}
+\end{frame}
+
+
+% SLIDE [m04:078] The original lecture
+\renewcommand{\ParteCorrente}{SOURCES}
+\renewcommand{\IndiceParte}{page76}
+\renewcommand{\NomeParte}{Readings}
+\pdfbookmark[1]{The original lecture}{ammfour78}
+\begin{frame}{The original lecture}
+\hypertarget{page78}{}
+\Testata{78}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{186}{5–12}{Bernoulli equations, a reciprocal and a fractional power}{5}{p. 05}
+\SourceRow{240}{13–20}{Capital accumulation and cubic growth}{13}{p. 13}
+\SourceRow{294}{21–25}{A nonlinear fiscal response}{20}{p. 20}
+\SourceRow{348}{27–39}{Riccati equations with constant and variable coefficients}{27}{p. 27}
+\SourceRow{402}{40–46}{Estimation error and the Kalman–Bucy filter}{40}{p. 40}
+\SourceRow{456}{48–57}{Scale invariance and implicit solutions}{51}{p. 51}
+\SourceRow{510}{58–65}{Rationalisation and reciprocal ratios}{61}{p. 61}
+\Scrivi{52}{575}{21}{secondario}{\href{\SourceCourse}{M. De Corato, Bernoulli, Riccati and Homogeneous ODEs, 1 March 2026. Open the original lecture.}}
+\Scrivi{52}{607}{20}{secondario}{Left column, pages in the original lecture. Right column, pages in this edition. \hyperlink{page2}{Return to the two lakes.}}
+\end{PaginaACQ}
+\TeachingNote{Each of the three parts contains the five original examples. The additional population models connect their substitutions to the questions from Module 03.}
+{The original lecture acknowledges Paul Dawkins, Edwards and coauthors, James Stewart and Alessandro Doldi. This edition also includes the primary readings on slide 76.}
+{\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 1–65.} \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica.}}
+\end{frame}
+
+\end{document}

@@ -502,5 +502,169 @@ window.VERIFICHE = {
   "M3.48": [
     "Which new observations would test a proposed migration mechanism?",
     "Measure births, deaths and net migration over the same period. Those observations distinguish flows that a single net change cannot separate. A later census would also test extrapolation."
+  ],
+  "M4.01": [
+    "Where does annual recruitment equal the catch of 80?",
+    "Solve 0.6N − 0.001N² = 80. The factors (N − 200)(N − 400) give two stocks. Between them recruitment exceeds the quota."
+  ],
+  "M4.02": [
+    "What exponent turns y′ + py = qy³ into a linear equation?",
+    "Use v = y⁻² on a nonzero branch. Its derivative is −2y⁻³y′, giving v′ − 2pv = −2q. Check y = 0 separately."
+  ],
+  "M4.03": [
+    "What initial values at x = 1 give the same transformed solution as y(1) = 1?",
+    "The transform is v = y². Both 1 and −1 give v(1) = 1. Their original solutions have opposite signs throughout the common interval."
+  ],
+  "M4.04": [
+    "Can the upper branch include x = 0.8?",
+    "The square root tends to zero there. The term 2x/y becomes undefined, so the endpoint is excluded."
+  ],
+  "M4.05": [
+    "What is the initial transformed value when y(1) = −8?",
+    "The real cube root of −8 is −2. Its reciprocal is −1/2, so the integration constant in v = x + Cx² is −3/2."
+  ],
+  "M4.06": [
+    "What did division by y raised to the power 4/3 discard?",
+    "It excluded y = 0. Substitution verifies this solution. Local uniqueness for positive x prevents any other solution from touching it."
+  ],
+  "M4.07": [
+    "How does doubling investment affect the steady stock when the exponent is one half?",
+    "The steady stock is the square of the ratio of investment coefficient to effective loss rate. Doubling the coefficient multiplies steady capital by four."
+  ],
+  "M4.08": [
+    "What is capital when the square-root gap has halved from its initial value of 2?",
+    "The square root has risen from 1 to 2 on its way to 3. Capital equals 4, leaving a gap of 5 from the target of 9."
+  ],
+  "M4.09": [
+    "Why do both signs of the inverse square root appear?",
+    "The transformed variable 1/y² cannot retain the sign. Both choices solve the equation on 0 < x < 2. Positive initial data select the positive branch."
+  ],
+  "M4.10": [
+    "Why does the positive branch turn at x = 3/2?",
+    "At a stationary point x³y² = 2. The solution gives x³y² = 1/(2 − x). Equating the two gives 3/2 and the slope changes from negative to positive."
+  ],
+  "M4.11": [
+    "With D′ = 0.2D − 0.04D², what is the slope of 1/D at D = 2?",
+    "The stock changes at 0.24 per year. The reciprocal changes at −0.24/4 = −0.06, also given by 0.04 − 0.2/2."
+  ],
+  "M4.12": [
+    "Does a debt level starting at 8 ever reach 4?",
+    "The level tends to 5 from above. Its reciprocal increases from 0.125 toward 0.2 and never reaches 0.25."
+  ],
+  "M4.13": [
+    "Which population reaches 400 first when both start at 200?",
+    "With capacity 600 and growth rate 0.3, the squared crowding term gives about 3.09 years. The logistic model takes about 4.62 years."
+  ],
+  "M4.14": [
+    "How does a fixed quota change the equation for the reciprocal stock?",
+    "Differentiating z = 1/N multiplies the catch term −h by −1/N². This gives hz², so the reciprocal equation remains nonlinear."
+  ],
+  "M4.15": [
+    "What happens when the initial value lies on the reference solution?",
+    "The reciprocal difference is undefined. Uniqueness gives the reference solution itself."
+  ],
+  "M4.16": [
+    "Which constant solution corresponds to u = −1/3 when y = 1 + 1/u?",
+    "It gives y = −2. The other constant solution y = 1 must be included separately."
+  ],
+  "M4.17": [
+    "How fast does the solution approach −2 as x grows?",
+    "Subtract −2 from 1 − 3x³/(x³ + 2). The gap is 6/(x³ + 2), which decays as 6/x³."
+  ],
+  "M4.18": [
+    "When does the solution starting at 3 diverge for y′ = (y − 1)²?",
+    "The reciprocal difference starts at 1/2 and declines at unit speed. It reaches zero at t = 1/2."
+  ],
+  "M4.19": [
+    "Why is the integrating factor one for the third Riccati example?",
+    "With the reference −1/x the coefficient is 2(−1/x) + 2/x = 0. Hence u′ = −1, so u = C − x."
+  ],
+  "M4.20": [
+    "What is the slope at x = 1 for the branch through (1,0)?",
+    "The derivative is 1/x² + 1/(2 − x)². At 1 it equals 2. Substituting y = 0 into the original rate gives the same value."
+  ],
+  "M4.21": [
+    "For y′ = y² − 1 and y(0) = 0, can the solution reach −1 at finite time?",
+    "The solution is −tanh t. It approaches −1 as time grows. Local uniqueness also prevents it from meeting the constant solution."
+  ],
+  "M4.22": [
+    "For y′ = y² − 1, how long does the solution starting at 2 last?",
+    "The transformed solution is −1/2 + 3 exp(−2t)/2. Its first zero gives t = ln(3)/2, about 0.549."
+  ],
+  "M4.23": [
+    "Why is the error variance nonnegative?",
+    "It is the expectation of the squared estimation error for an unbiased estimate. Squaring gives a nonnegative quantity on every path."
+  ],
+  "M4.24": [
+    "How does doubling observation noise intensity affect the gain at fixed variance?",
+    "With c and P fixed, L = cP/R halves. The long-term variance can also change when the filter runs with the new noise intensity."
+  ],
+  "M4.25": [
+    "Why does a variance starting at zero increase?",
+    "At P = 0 the variance derivative equals the process intensity q = 1. The filter cannot preserve exact knowledge of a state subject to new noise."
+  ],
+  "M4.26": [
+    "Why can a lake support 700 fish with a natural capacity of 600?",
+    "At 700, natural change is −70 fish per year. The annual inflow of 70 balances the loss at the new equilibrium."
+  ],
+  "M4.27": [
+    "What happens to 200 fish if the initial stock falls by one fish?",
+    "A stock of 199 lies below the unstable threshold. The fixed catch then exceeds natural recruitment, so the deterministic path declines further."
+  ],
+  "M4.28": [
+    "Why does the stock starting at 150 disappear before the straight-line estimate?",
+    "Recruitment falls as the stock falls, increasing the net loss. The exact depletion time is 5 ln(5/2), about 4.58 years."
+  ],
+  "M4.29": [
+    "When is the ray y = mx a solution of y′ = F(y/x)?",
+    "Substitution gives slope m on the left and F(m) on the right. Equality requires F(m) = m in the domain of F."
+  ],
+  "M4.30": [
+    "How can the Bernoulli solution be checked using a ratio?",
+    "Divide y² + 4x² = 5x³ by x². The result is (y/x)² + 4 = 5x, the same equation obtained by separating the ratio."
+  ],
+  "M4.31": [
+    "Can transformed observations of 4 + (y/x)² identify the sign of y?",
+    "The sign disappears in the square. A signed original observation or initial value is needed to choose the branch."
+  ],
+  "M4.32": [
+    "Where does the nonzero solution through (1,1) cease to exist on the right?",
+    "Its denominator is 1 − ln x. The first positive zero to the right of 1 is e. The original coefficients remain regular there."
+  ],
+  "M4.33": [
+    "Why is the line y = −x excluded from y′ = y/(x + y)?",
+    "The denominator vanishes. In ratio coordinates this is v = −1. It is not a stationary ratio."
+  ],
+  "M4.34": [
+    "Where does x = y(1 + ln(−y)) have a vertical tangent for negative y?",
+    "Set dx/dy = 2 + ln(−y) equal to zero. This gives y = −exp(−2) and x = exp(−2), on the forbidden diagonal."
+  ],
+  "M4.35": [
+    "Why does the positive square-root slope have no invariant ray?",
+    "The required equality √(1 + v²) = v would imply 1 = 0 after squaring. The ratio increases throughout its domain."
+  ],
+  "M4.36": [
+    "How does the parameter v recover the initial point?",
+    "At v = 0 the integral H vanishes. Then x = exp(0) = 1 and y = vx = 0. The slope there is 1."
+  ],
+  "M4.37": [
+    "What is the positive right endpoint for y(1) = 1?",
+    "The squared ratio 1 − 2 ln x vanishes at √e. The original slope contains x/y, so this endpoint cannot be included."
+  ],
+  "M4.38": [
+    "Can y increase while y/x decreases?",
+    "Yes. For 0 < x < 1 on this branch the ratio exceeds one and is falling, while y′ = v − 1/v is positive."
+  ],
+  "M4.39": [
+    "What does a doubling of X and a rise of Y by a factor √2 identify?",
+    "The ratio of logarithmic changes is 1/2. This determines b/a but does not fix a or b without elapsed time."
+  ],
+  "M4.40": [
+    "For y′ = y/x + (y/x)², how are the two transformed variables related?",
+    "If z = 1/y and v = y/x then xz = 1/v. Both methods give the same derivative −1/x for this expression."
+  ],
+  "M4.41": [
+    "Why take a second stock count when the initial catch is the same?",
+    "At 250 fish both rules have slope 7.5 fish per year. After five years the fixed quota gives about 295 fish and proportional harvesting gives about 272. A later count distinguishes the paths."
   ]
 };

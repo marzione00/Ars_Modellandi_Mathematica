@@ -1,8 +1,8 @@
 # Beamer sources
 
-[Course](../README.md) · [Complex numbers](Modulo_01_en.tex) · [Ordinary differential equations](Modulo_02_en.tex) · [Linear differential equations](Modulo_03_en.tex) · [Module 03 figures](comune/lineari.tex) · [Shared figures](comune/grafici.tex)
+[Course](../README.md) · [Complex numbers](Modulo_01_en.tex) · [Ordinary differential equations](Modulo_02_en.tex) · [Linear differential equations](Modulo_03_en.tex) · [Bernoulli, Riccati and homogeneous equations](Modulo_04_en.tex) · [Module 04 figures](comune/sostituzioni.tex) · [Module 03 figures](comune/lineari.tex) · [Shared figures](comune/grafici.tex)
 
-The three English documents contain the slide text, mathematical derivations and the matching teaching notes. Compile in the current directory with XeLaTeX. For example, run `latexmk Modulo_02_en.tex`. In Overleaf, upload the contents of this directory, choose the module as the main document and set the compiler to XeLaTeX. Keep the `comune` directory intact.
+The four English documents contain the slide text, mathematical derivations and the matching teaching notes. Compile in the current directory with XeLaTeX. For example, run `latexmk Modulo_02_en.tex`. In Overleaf, upload the contents of this directory, choose the module as the main document and set the compiler to XeLaTeX. Keep the `comune` directory intact.
 
 ## Rebuild the teaching notes and slides
 
@@ -13,12 +13,14 @@ bash build.sh
 python3 Laboratorio/complex_numbers.py
 python3 Laboratorio/ode.py
 python3 Laboratorio/linear.py
+python3 Laboratorio/substitutions.py
 python3 Slide/Modulo_01/verify.py
 python3 Slide/Modulo_02/verify.py
 python3 Slide/Modulo_03/verify.py
+python3 Slide/Modulo_04/verify.py
 ```
 
-Use `bash build.sh 03` to build Module 03 alone. The same command accepts 01 or 02. Without an argument it builds all three modules. It runs XeLaTeX three times for each lecture and once for its teaching notes. The temporary build directory is removed after the files are copied to the corresponding module folder under `Slide/`. It requires a TeX distribution with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox, ragged2e, booktabs, tabularx and colortbl. To work in a LaTeX editor, select XeLaTeX and compile the module from `Sorgenti/`. The optional PDF checks use PyMuPDF.
+Use `bash build.sh 03` to build Module 03 alone. The same command accepts 01, 02 or 04. Without an argument it builds all four modules. It runs XeLaTeX three times for each lecture and once for its teaching notes. The temporary build directory is removed after the files are copied to the corresponding module folder under `Slide/`. It requires a TeX distribution with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox, ragged2e, booktabs, tabularx and colortbl. To work in a LaTeX editor, select XeLaTeX and compile the module from `Sorgenti/`. The optional PDF checks use PyMuPDF.
 
 Chakra Petch, IBM Plex Sans and IBM Plex Mono are bundled with their licenses. The Laplacian course mark is defined in [comune/marchio.tex](comune/marchio.tex). The slides use the corresponding vector PDF. To rebuild the mark separately, run `xelatex marchio.tex` in `comune/` with the standalone class installed.
 
@@ -31,3 +33,7 @@ Escape diagrams use up to 80 steps. A sample that has not escaped is unresolved 
 ### Module 03
 
 The [editable lecture](Modulo_03_en.tex) includes the 108 teaching notes. Compile directly with the supplied [TikZ drawings](comune/lineari.tex). To change the graphs, edit `strumenti/lineari.py` in the repository or source archive and run it with Python 3. It replaces the figure file and `Laboratorio/essex_fits.csv`. The two earlier lectures retain their original drawing file.
+
+### Module 04
+
+The [lecture](Modulo_04_en.tex) contains all 78 teaching notes. Compile it with the supplied [TikZ figures](comune/sostituzioni.tex). To change a curve or a label, edit `strumenti/sostituzioni.py` and run `python3 strumenti/sostituzioni.py` from the project root. This regenerates all 70 drawings. Run `bash build.sh 04` to rebuild the PDFs.
