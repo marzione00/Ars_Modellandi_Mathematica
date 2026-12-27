@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>Ars Modellandi Mathematica</title>
+  <link rel="icon" href="sito/marchio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="sito/stile.css">
+  <script defer src="sito/catalogo.js"></script>
+  <script defer src="sito/verifiche.js"></script>
+  <script defer src="sito/corso.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#corso"><img width="42" height="42" src="sito/marchio.svg" alt="">Ars Modellandi Mathematica</a>
+  <nav aria-label="Course">
+    <a href="#corso">Course</a><a href="#moduli">Modules</a><a href="#esercizi">Lab</a><a href="#libri">Readings</a><a href="#sorgenti">Sources</a>
+  </nav>
+  <button type="button" class="search" id="cerca" aria-haspopup="dialog" aria-label="Search slides">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><span>Search</span><kbd>/</kbd>
+  </button>
+</div></header>
+<main id="contenuto" class="wrap" tabindex="-1">
+  <h1>Advanced Calculus and Stochastic Processes</h1>
+  <p>Based on lectures by Marzio De Corato · UNICATT</p>
+  <p><a href="Slide/Modulo_01/Modulo_01_en.pdf">01 · Complex numbers</a></p>
+  <p><a href="Slide/Modulo_02/Modulo_02_en.pdf">02 · Ordinary differential equations</a></p>
+  <noscript>Enable JavaScript for the topic index, questions and search.</noscript>
+</main>
+<footer><div class="wrap foot"><span>Based on lectures by Marzio De Corato · UNICATT</span><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica">GitHub</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></div></footer>
+<dialog id="finder" aria-labelledby="finder-title">
+  <div class="heading"><h2 id="finder-title">Search slides</h2><button id="close" type="button">Close</button></div>
+  <input id="query" type="search" aria-label="Search by title or page" placeholder="Try Newton, 60 or 2:60" autocomplete="off">
+  <p class="intro" role="status" id="count"></p>
+  <div id="results"></div>
+</dialog>
+</body></html>

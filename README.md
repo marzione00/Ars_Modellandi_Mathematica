@@ -1,9 +1,18 @@
 # Ars Modellandi Mathematica
 
-**Advanced Calculus and Stochastic Processes · UNICATT**  
+**Advanced Calculus and Stochastic Processes · UNICATT**
+
 Based on lectures by Marzio De Corato. All teaching material is in English.
 
 [Module 01](Slide/Modulo_01/README.md) · [Module 02](Slide/Modulo_02/README.md) · [Numerical lab](Laboratorio/README.md) · [LaTeX sources](Sorgenti/README.md)
+
+## Open the interactive course
+
+1. [Download the course ZIP](https://github.com/marzione00/Ars_Modellandi_Mathematica/archive/refs/heads/main.zip) and extract it.
+2. Open **index.html** in a browser. GitHub displays the HTML source when you browse the file in the repository.
+3. Choose a module and a topic. Each topic links to the lecture and teaching notes and includes a question with a worked solution.
+
+Press **/** or **Ctrl + K** to search both lectures. Enter a page such as `60` or restrict it to a module with `2:60`. Bookmark a lesson to resume it in the same browser.
 
 ## Course programme
 
@@ -30,7 +39,7 @@ The [historical reading guide](Slide/Modulo_02/Modulo_02_en.pdf#page=76) covers 
 
 ## Course files
 
-[Slides and graphic conventions](Slide/README.md) · [Build instructions](Sorgenti/README.md) · [Original lectures](archivio/README.md)
+[Slides and graphic conventions](Slide/README.md) · [Build instructions](Sorgenti/README.md) · [Original lectures](archivio/README.md) · [Site guide](sito/README.md) · [Source archive](Sorgenti.zip) · [Course checks](strumenti/controlla.py)
 
 ## Credits and licences
 
