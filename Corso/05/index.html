@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laplace transforms · Ars Modellandi Mathematica</title>
+<link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
+<script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
+<body><header><a class="brand" href="#modulo/5"><img src="sito/figures/amm.svg" alt="" width="42" height="42">ARS MODELLANDI MATHEMATICA</a><nav><a href="../../index.html#moduli">Course</a><a href="#route">Teaching route</a><a href="#topics">Topics</a><a href="#laboratory">Laboratory</a></nav></header>
+<main><div class="over">DIFFERENTIAL EQUATIONS &nbsp; / &nbsp; MODULE 05</div>
+<h1>Laplace <br><span>transforms</span></h1>
+<nav class="docs" aria-label="Download course PDFs">
+<a href="Slide/Modulo_05/Modulo_05_en.pdf">Lecture <small>153 slides</small></a>
+<a href="Slide/Modulo_05/Modulo_05_notes_en.pdf">Teaching notes <small>153 pages</small></a>
+<a href="Slide/Modulo_05/AMM_05_Practice.pdf">Exercises <small>40 problems</small></a>
+<a href="Slide/Modulo_05/AMM_05_Solutions.pdf">Solutions <small>40 answers</small></a></nav>
+<section id="study" tabindex="-1"><div class="feature"><article><div id="code" class="over"></div>
+<h2 id="question"></h2><details id="reveal"><summary>Worked answer</summary><p id="answer"></p></details>
+<nav class="small" id="links" aria-label="Resources for this topic"></nav></article>
+<figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
+<nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
+<noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>Where do the initial data enter?</h2>
+<p>A spring is released with a measured position and velocity. Separate the motion due to those two measurements from the motion due to the applied force. Use the same calculation to follow dye through two tanks and juveniles through two stages of life.</p>
+<div class="steps">
+<a href="#lezione/M6.49"><b>05.1</b><span>Definition, convergence and initial data</span><em>3–26</em></a>
+<a href="#lezione/M6.08"><b>05.2</b><span>Inversion and initial value problems</span><em>27–52</em></a>
+<a href="#lezione/M6.21"><b>05.3</b><span>Forced motion and coupled systems</span><em>53–82</em></a>
+<a href="#lezione/M6.30"><b>05.4</b><span>Delayed inputs and convolution</span><em>83–108</em></a>
+<a href="#lezione/M6.01"><b>05.5</b><span>A census of adult fish</span><em>109–130</em></a>
+<a href="#lezione/E5.01"><b>Class</b><span>Sixteen worked problems</span><em>131–146</em></a></div>
+<h3>At the board</h3><p>Locate the turning point in 1. Compare the oscillations in 2 and 13. Restore the initial velocity in 21. Use the two balances in 24 to interpret the sensor in 25, then change the census date in 36 and the holding loss in 39.</p>
+<nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
+<section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
+<div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
+<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>What does a finite record tell us?</h2>
+<p>Choose a measurement, predict its value, then move one control. The calculations run locally. All rates and counts are illustrative.</p>
+<nav class="small"><a href="#window">Convergence</a><a href="#spring">Spring</a><a href="#tanks">Tanks</a><a href="#rates">Two rates</a><a href="#survey">Fish census</a></nav>
+<h3 id="window">1. A truncated transform</h3>
+<p>Measure exp(2t) up to time T. Multiply the record by exp(−st) and integrate. What happens when s approaches 2 from above?</p>
+<div class="controls inputs"><label>Weight s <input type="range" id="weight" min="1.9" max="3" step="0.01" value="2.1"><output id="ws" for="weight"></output></label><label>End time T <input type="range" id="windowEnd" min="0" max="60" step="0.1" value="10"><output id="wt" for="windowEnd"></output></label></div>
+<table><thead><tr><th>Integral to T</th><th>Integral to ∞</th><th>Missing fraction</th></tr></thead><tbody><tr><td id="finite"></td><td id="limit"></td><td id="missing"></td></tr></tbody></table>
+<p id="tailnote" aria-live="polite"></p>
+<nav class="small"><a href="#lezione/M6.51">The boundary</a><a href="#lezione/E5.15">Exercise 15</a></nav>
+<h3 id="spring">2. Initial velocity and resonance</h3>
+<p>The spring satisfies x″ + 4x = cos 2t. Hold the initial position at 1. Change the release velocity and identify which term stays the same.</p>
+<div class="controls inputs"><label>Velocity at release <input type="range" id="velocity" min="-3" max="3" step="0.25" value="-1"><output id="v0" for="velocity"></output></label><label>Time in multiples of π <input type="range" id="clock" min="0" max="4" step="0.125" value="0.25"><output id="time" for="clock"></output></label></div>
+<table><thead><tr><th>Free motion</th><th>From rest</th><th>Position</th><th>Velocity</th></tr></thead><tbody><tr><td id="free"></td><td id="forced"></td><td id="position"></td><td id="speed"></td></tr></tbody></table>
+<p id="springnote" aria-live="polite"></p><nav class="small"><a href="#lezione/M6.56">Convolution</a><a href="#lezione/E5.21">Exercise 21</a></nav>
+<h3 id="tanks">3. Dye exchange at fixed water levels</h3>
+<p>Tank A holds 100 litres. Both pumps run at the same rate. Initially A contains 8 grams of dye and B contains 2. Compare the mass in each tank with its concentration.</p>
+<div class="controls inputs"><label>B volume (L) <select id="volume"><option>100</option><option>200</option></select></label><label>Each pump (L/min) <input type="range" id="pump" min="0" max="25" value="10"><output id="q" for="pump"></output></label><label>Time (min) <input type="range" id="minutes" min="0" max="60" step="0.1" value="5"><output for="minutes" id="mt"></output></label></div>
+<table><thead><tr><th>Tank</th><th>Mass (g)</th><th>Conc. (g/L)</th><th>Net rate (g/min)</th></tr></thead>
+<tbody><tr><td>A</td><td id="xa"></td><td id="ca"></td><td id="va"></td></tr><tr><td>B</td><td id="xb"></td><td id="cb"></td><td id="vb"></td></tr></tbody></table>
+<p id="tanknote" aria-live="polite"></p>
+<details><summary>Derive the two rates</summary><p>Set a = q/100 and b = q/Vᵦ. The total T stays at ten grams. Substituting y = T − x gives x′ = bT − (a + b)x. With the pumps on, the limiting mass in A is bT/(a + b). Every deviation from that mass decays at rate a + b.</p></details>
+<nav class="small"><a href="#lezione/M6.57">Mass balance</a><a href="#lezione/E5.25">Exercise 25</a></nav>
+<h3 id="rates">4. When two poles coincide</h3>
+<p>Two successive stages have rates 1 and 1 + δ. Invert 1/[(s + 1)(s + 1 + δ)] and compare the result with t exp(−t). Move δ all the way to zero.</p>
+<div class="controls inputs"><label>Rate gap δ <input type="range" id="gap" min="0" max="1" step="0.001" value="0.1"><output id="delta" for="gap"></output></label><label>Time <input type="range" id="elapsed" min="0" max="6" step="0.01" value="1"><output id="age" for="elapsed"></output></label></div>
+<table><thead><tr><th>Response</th><th>Equal rates</th><th>Peak time</th></tr></thead><tbody><tr><td id="actual"></td><td id="same"></td><td id="peak"></td></tr></tbody></table>
+<details><summary>Compute the limit</summary><p>Divide 1 − exp(−δt) by δ and multiply by exp(−t). The quotient tends to t as δ tends to zero. The calculation uses expm1 to preserve small differences. The peak time is ln(1 + δ)/δ, which tends to one.</p></details>
+<nav class="small"><a href="#lezione/M6.62">Repeated poles</a></nav>
+<h3 id="survey">5. A census and a release date</h3>
+<p>Compare a batch of 600 juveniles released today with a stream of 300 per year for two years. Try years three and four. The response per juvenile of age u is h(u) = exp(−0.2u) − exp(−0.6u).</p>
+<div class="controls inputs"><label>Census year T <input type="range" id="census" min="0" max="10" step=".01" value="4"><output id="year" for="census"></output></label></div>
+<table><thead><tr><th>Batch</th><th>Stream</th><th>Stream minus batch</th></tr></thead><tbody><tr><td id="batch"></td><td id="stream"></td><td id="diff"></td></tr></tbody></table>
+<p id="choice" aria-live="polite"></p>
+<h3>What if the hatchery waits?</h3>
+<p>Keep the census date above. Delay the entire batch by τ years. While the fish wait, the surviving fraction is exp(−mτ). This loss applies only to the delayed batch in the table below.</p>
+<div class="controls inputs"><label>Delay τ (years) <input type="range" id="delay" min="0" max="4" step=".01" value="1"><output id="tau" for="delay"></output></label><label>Loss rate m per year <input type="range" id="loss" min="0" max=".3" step=".005" value="0"><output id="rate" for="loss"></output></label></div>
+<table><thead><tr><th>Batch</th><th>Adults at T</th><th>Adult-years to T</th></tr></thead><tbody><tr><td>Today</td><td id="today"></td><td id="before"></td></tr><tr><td>Delayed</td><td id="later"></td><td id="after"></td></tr></tbody></table>
+<p id="bestnote" aria-live="polite"></p>
+<details><summary>Find the best date for a single census</summary><p>Write u = T − τ. Maximise exp(mu)h(u) over ages from zero to T. For m below 0.2, compare T with ln[(0.6 − m)/(0.2 − m)]/0.4. For m at least 0.2, release immediately. To maximise accumulated adult-years, release today for every nonnegative m.</p></details>
+<nav class="small"><a href="#lezione/E5.36">Exercise 36</a><a href="#lezione/E5.39">Exercise 39</a><a href="#lezione/M6.64">Adult-years</a></nav>
+<p>The Python program checks the counts by integrating both balance equations. The CSV lists the two schedules at the selected lecture dates, including both peaks and the crossover.</p>
+<nav class="small"><a href="Laboratorio/laplace.py" download>Python laboratory</a><a href="Laboratorio/releases.csv" download>Census data</a><a href="Laboratorio/results.txt">Sample output</a></nav></section>
+</main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 05</div>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Advanced_calculus_and_stochastic_processes">Original lectures</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://dlmf.nist.gov/1.14">NIST, integral transforms</a><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/convolution/">MIT, convolution</a></nav>
+</footer></body></html>

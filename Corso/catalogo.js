@@ -2586,5 +2586,744 @@ window.AMM_EDITION = [
    "Index VI",
    "Readings and historical sources"
   ]
+ },
+ {
+  "id": 5,
+  "title": "Laplace transforms",
+  "root": "Corso/05/",
+  "pdf": "Corso/05/Slide/Modulo_05/Modulo_05_en.pdf",
+  "topics": 80,
+  "exercises": "40",
+  "slides": [
+   "Laplace transforms",
+   "Contents",
+   [
+    "Where do the initial data go?",
+    "M6.49",
+    "The spring at release"
+   ],
+   [
+    "One solution in the time variable",
+    "M6.49",
+    "The spring at release"
+   ],
+   [
+    "Laplace and generating functions",
+    "M6.50",
+    "Laplace and the geometric sum"
+   ],
+   [
+    "From a sum to an integral",
+    "M6.50",
+    "Laplace and the geometric sum"
+   ],
+   [
+    "How much weight should a late observation carry?",
+    "M6.02",
+    "Weighting a time record"
+   ],
+   [
+    "The one-sided Laplace transform",
+    "M6.02",
+    "Weighting a time record"
+   ],
+   [
+    "How fast may the signal grow?",
+    "M6.03",
+    "Convergence and growth"
+   ],
+   [
+    "A sufficient condition for existence",
+    "M6.03",
+    "Convergence and growth"
+   ],
+   [
+    "Which side of the pole?",
+    "M6.51",
+    "Boundary and truncation error"
+   ],
+   [
+    "How long a record is enough?",
+    "M6.51",
+    "Boundary and truncation error"
+   ],
+   [
+    "A common domain for a sum",
+    "M6.04",
+    "Linearity and inversion"
+   ],
+   [
+    "What does the inverse recover?",
+    "M6.04",
+    "Linearity and inversion"
+   ],
+   [
+    "Why does a factorial appear?",
+    "M6.05",
+    "Powers and the gamma integral"
+   ],
+   [
+    "Two polynomial inputs",
+    "M6.05",
+    "Powers and the gamma integral"
+   ],
+   [
+    "A rotating complex exponential",
+    "M6.06",
+    "Sine and cosine"
+   ],
+   [
+    "Which numerator gives the sine?",
+    "M6.06",
+    "Sine and cosine"
+   ],
+   [
+    "Where do the poles move?",
+    "M6.07",
+    "Exponential weighting"
+   ],
+   [
+    "A repeated pole in the inverse",
+    "M6.07",
+    "Exponential weighting"
+   ],
+   [
+    "Where does the initial value enter?",
+    "M6.14",
+    "Initial conditions"
+   ],
+   [
+    "The second derivative",
+    "M6.14",
+    "Initial conditions"
+   ],
+   [
+    "Higher derivatives in time",
+    "M6.15",
+    "Two differentiation rules"
+   ],
+   [
+    "Differentiating with respect to the parameter",
+    "M6.15",
+    "Two differentiation rules"
+   ],
+   [
+    "Two signs at the lower endpoint",
+    "M6.52",
+    "Checking the initial signs"
+   ],
+   [
+    "Recovering the measurements at large s",
+    "M6.52",
+    "Checking the initial signs"
+   ],
+   [
+    "Separating two decay rates",
+    "M6.08",
+    "Two simple poles"
+   ],
+   [
+    "One growing term",
+    "M6.08",
+    "Two simple poles"
+   ],
+   [
+    "A constant and a transient",
+    "M6.09",
+    "A pole at the origin"
+   ],
+   [
+    "Recovering the initial gap",
+    "M6.09",
+    "A pole at the origin"
+   ],
+   [
+    "Why keep both powers of a factor?",
+    "M6.10",
+    "Repeated factors and division"
+   ],
+   [
+    "Division before inversion",
+    "M6.10",
+    "Repeated factors and division"
+   ],
+   [
+    "A real pole and an oscillation",
+    "M6.11",
+    "Quadratic factors"
+   ],
+   [
+    "Two quadratic factors",
+    "M6.11",
+    "Quadratic factors"
+   ],
+   [
+    "What is the centre of the quadratic?",
+    "M6.53",
+    "Completing a square"
+   ],
+   [
+    "Two terms in the inverse",
+    "M6.53",
+    "Completing a square"
+   ],
+   [
+    "A bounded response",
+    "M6.12",
+    "A constant or a ramp"
+   ],
+   [
+    "A ramp with a transient",
+    "M6.12",
+    "A constant or a ramp"
+   ],
+   [
+    "Removing a double factor",
+    "M6.13",
+    "Coefficients at a double pole"
+   ],
+   [
+    "A derivative recovers the missing term",
+    "M6.13",
+    "Coefficients at a double pole"
+   ],
+   [
+    "Finding the transform of the unknown",
+    "M6.16",
+    "A first initial value problem"
+   ],
+   [
+    "Substitution checks the inverse",
+    "M6.16",
+    "A first initial value problem"
+   ],
+   [
+    "Can an initial decline persist?",
+    "M6.17",
+    "A growing mode"
+   ],
+   [
+    "When does the motion turn?",
+    "M6.17",
+    "A growing mode"
+   ],
+   [
+    "When a growing mode disappears",
+    "M6.54",
+    "Removing a growing pole"
+   ],
+   [
+    "How accurately must we set the velocity?",
+    "M6.54",
+    "Removing a growing pole"
+   ],
+   [
+    "A solution released from rest",
+    "M6.18",
+    "Two decaying modes"
+   ],
+   [
+    "A sign check for every positive time",
+    "M6.18",
+    "Two decaying modes"
+   ],
+   [
+    "An oscillator starts at the origin",
+    "M6.19",
+    "Initial velocity"
+   ],
+   [
+    "Reading the orbit in the phase plane",
+    "M6.19",
+    "Initial velocity"
+   ],
+   [
+    "Where is the new equilibrium?",
+    "M6.20",
+    "A constant force"
+   ],
+   [
+    "Does the motion settle?",
+    "M6.20",
+    "A constant force"
+   ],
+   [
+    "A sine force away from resonance",
+    "M6.21",
+    "Two forcing frequencies"
+   ],
+   [
+    "Checking both frequencies",
+    "M6.21",
+    "Two forcing frequencies"
+   ],
+   [
+    "Halving the natural frequency",
+    "M6.22",
+    "A second forced oscillator"
+   ],
+   [
+    "What if the frequencies approach each other?",
+    "M6.22",
+    "A second forced oscillator"
+   ],
+   [
+    "A repeated quadratic",
+    "M6.23",
+    "Resonance at unit frequency"
+   ],
+   [
+    "A linearly growing envelope",
+    "M6.23",
+    "Resonance at unit frequency"
+   ],
+   [
+    "What changes when the frequency doubles?",
+    "M6.24",
+    "Resonance at frequency two"
+   ],
+   [
+    "An independent check in time",
+    "M6.24",
+    "Resonance at frequency two"
+   ],
+   [
+    "The spring in the transform variable",
+    "M6.55",
+    "Returning to the spring"
+   ],
+   [
+    "Do the two routes agree?",
+    "M6.55",
+    "Returning to the spring"
+   ],
+   [
+    "The impulse response in the product",
+    "M6.56",
+    "A third route to resonance"
+   ],
+   [
+    "Integrating the two contributions",
+    "M6.56",
+    "A third route to resonance"
+   ],
+   [
+    "Growth driven by a faster input",
+    "M6.25",
+    "Exponential inputs"
+   ],
+   [
+    "A fading input with a delayed peak",
+    "M6.25",
+    "Exponential inputs"
+   ],
+   [
+    "An input that never settles",
+    "M6.26",
+    "Tracking a ramp"
+   ],
+   [
+    "Does the tracking error grow without bound?",
+    "M6.26",
+    "Tracking a ramp"
+   ],
+   [
+    "Two displacements and one applied force",
+    "M6.27",
+    "A coupled system"
+   ],
+   [
+    "Eliminating the second coordinate",
+    "M6.27",
+    "A coupled system"
+   ],
+   [
+    "The first displacement",
+    "M6.28",
+    "Recovering both displacements"
+   ],
+   [
+    "The second displacement",
+    "M6.28",
+    "Recovering both displacements"
+   ],
+   [
+    "Which component carries the force?",
+    "M6.29",
+    "Modes and the resolvent"
+   ],
+   [
+    "The same calculation for a first-order system",
+    "M6.29",
+    "Modes and the resolvent"
+   ],
+   [
+    "Where is the initial dye mass?",
+    "M6.57",
+    "Two transformed balances"
+   ],
+   [
+    "What does the determinant measure?",
+    "M6.57",
+    "Two transformed balances"
+   ],
+   [
+    "Inverting both components",
+    "M6.58",
+    "Two sensors and two poles"
+   ],
+   [
+    "Which sensor sees each pole?",
+    "M6.58",
+    "Two sensors and two poles"
+   ],
+   [
+    "What changes with unequal volumes?",
+    "M6.59",
+    "Unequal volumes"
+   ],
+   [
+    "A measurement with zero final value",
+    "M6.59",
+    "Unequal volumes"
+   ],
+   [
+    "Can a pulse of dye reveal both rates?",
+    "M6.60",
+    "A pulse and an outlet"
+   ],
+   [
+    "Where does the zero pole go?",
+    "M6.60",
+    "A pulse and an outlet"
+   ],
+   [
+    "A switch at time a",
+    "M6.30",
+    "A delayed input"
+   ],
+   [
+    "Which clock does the input use?",
+    "M6.30",
+    "A delayed input"
+   ],
+   [
+    "Starting and stopping a flow",
+    "M6.31",
+    "A pulse of finite duration"
+   ],
+   [
+    "The response after the input stops",
+    "M6.31",
+    "A pulse of finite duration"
+   ],
+   [
+    "A short pulse of fixed area",
+    "M6.32",
+    "An impulse and a jump"
+   ],
+   [
+    "Which variable jumps?",
+    "M6.32",
+    "An impulse and a jump"
+   ],
+   [
+    "Delaying a velocity jump",
+    "M6.61",
+    "Stopping a motion with two kicks"
+   ],
+   [
+    "Can a second kick stop the motion?",
+    "M6.61",
+    "Stopping a motion with two kicks"
+   ],
+   [
+    "How old is each contribution?",
+    "M6.33",
+    "Adding responses over time"
+   ],
+   [
+    "Why does a product become a convolution?",
+    "M6.33",
+    "Adding responses over time"
+   ],
+   [
+    "Two different decay rates",
+    "M6.34",
+    "Two consecutive stages"
+   ],
+   [
+    "When the two rates coincide",
+    "M6.34",
+    "Two consecutive stages"
+   ],
+   [
+    "Two almost equal rates",
+    "M6.62",
+    "Nearly equal rates"
+   ],
+   [
+    "The peak survives the limiting process",
+    "M6.62",
+    "Nearly equal rates"
+   ],
+   [
+    "One period determines the transform",
+    "M6.35",
+    "Periodic releases"
+   ],
+   [
+    "A seasonal input",
+    "M6.35",
+    "Periodic releases"
+   ],
+   [
+    "A price responds to excess demand",
+    "M6.36",
+    "Price adjustment"
+   ],
+   [
+    "A price below the target",
+    "M6.36",
+    "Price adjustment"
+   ],
+   [
+    "How quickly does capital adjust?",
+    "M6.37",
+    "Capital adjustment"
+   ],
+   [
+    "Comparing adjustment speeds",
+    "M6.37",
+    "Capital adjustment"
+   ],
+   [
+    "Can a fading shock produce a rising response?",
+    "M6.38",
+    "A temporary inflation shock"
+   ],
+   [
+    "A peak and an accumulated effect",
+    "M6.38",
+    "A temporary inflation shock"
+   ],
+   [
+    "An index of participation",
+    "M6.39",
+    "Participation and trust"
+   ],
+   [
+    "Recovery of a trust index",
+    "M6.39",
+    "Participation and trust"
+   ],
+   [
+    "When does the final value exist?",
+    "M6.40",
+    "Testing a final value"
+   ],
+   [
+    "A finite limit that gives the wrong answer",
+    "M6.40",
+    "Testing a final value"
+   ],
+   [
+    "When should a hatchery release 600 fish?",
+    "M6.01",
+    "Two release schedules"
+   ],
+   [
+    "Which fish enter the census?",
+    "M6.01",
+    "Two release schedules"
+   ],
+   [
+    "The fate of one juvenile",
+    "M6.41",
+    "One cohort of juveniles"
+   ],
+   [
+    "The adult response to a single release",
+    "M6.41",
+    "One cohort of juveniles"
+   ],
+   [
+    "Adding cohorts of different ages",
+    "M6.42",
+    "A constant stream of arrivals"
+   ],
+   [
+    "Integrating the cohort response",
+    "M6.42",
+    "A constant stream of arrivals"
+   ],
+   [
+    "Switching off at year two",
+    "M6.43",
+    "Stopping the releases"
+   ],
+   [
+    "A moving interval of ages",
+    "M6.43",
+    "Stopping the releases"
+   ],
+   [
+    "The census at year three",
+    "M6.44",
+    "Two census dates"
+   ],
+   [
+    "The census at year four",
+    "M6.44",
+    "Two census dates"
+   ],
+   [
+    "When do the schedules give equal counts?",
+    "M6.45",
+    "The crossover and the peaks"
+   ],
+   [
+    "The two dates of maximum abundance",
+    "M6.45",
+    "The crossover and the peaks"
+   ],
+   [
+    "What does the area under the curve measure?",
+    "M6.46",
+    "Expected time as an adult"
+   ],
+   [
+    "A probability interpretation",
+    "M6.46",
+    "Expected time as an adult"
+   ],
+   [
+    "Approximating a continuous release by batches",
+    "M6.47",
+    "Checking the prediction"
+   ],
+   [
+    "What changes if releases last one year?",
+    "M6.47",
+    "Checking the prediction"
+   ],
+   [
+    "Can a delayed batch do better?",
+    "M6.48",
+    "Choosing a release date"
+   ],
+   [
+    "Which schedule meets the objective?",
+    "M6.48",
+    "Choosing a release date"
+   ],
+   [
+    "What if waiting has a cost?",
+    "M6.63",
+    "Survival during a delay"
+   ],
+   [
+    "Where is the best release date?",
+    "M6.63",
+    "Survival during a delay"
+   ],
+   [
+    "Adult-years before a deadline",
+    "M6.64",
+    "An observation or an integral"
+   ],
+   [
+    "Which record should the hatchery keep?",
+    "M6.64",
+    "An observation or an integral"
+   ],
+   [
+    "An initially falling motion",
+    "E5.01",
+    "An initially falling motion"
+   ],
+   [
+    "An off-resonant sine",
+    "E5.02",
+    "An off-resonant sine"
+   ],
+   [
+    "Two coupled masses",
+    "E5.03",
+    "Two coupled masses"
+   ],
+   [
+    "A nonzero initial value",
+    "E5.04",
+    "A nonzero initial value"
+   ],
+   [
+    "Constant force and a persistent oscillation",
+    "E5.06",
+    "Constant force and a persistent oscillation"
+   ],
+   [
+    "A peak after a fading input",
+    "E5.10",
+    "A peak after a fading input"
+   ],
+   [
+    "Resonance at frequency two",
+    "E5.13",
+    "Resonance at frequency two"
+   ],
+   [
+    "A convergence boundary",
+    "E5.15",
+    "A convergence boundary"
+   ],
+   [
+    "A double factor",
+    "E5.18",
+    "A double factor"
+   ],
+   [
+    "A shifted quadratic",
+    "E5.19",
+    "A shifted quadratic"
+   ],
+   [
+    "The same force from a different state",
+    "E5.21",
+    "The same force from a different state"
+   ],
+   [
+    "Two transformed balances",
+    "E5.24",
+    "Two transformed balances"
+   ],
+   [
+    "Which measurement identifies the pump?",
+    "E5.25",
+    "Which measurement identifies the pump?"
+   ],
+   [
+    "Two kicks",
+    "E5.29",
+    "Two kicks"
+   ],
+   [
+    "The census changes the decision",
+    "E5.36",
+    "The census changes the decision"
+   ],
+   [
+    "Losses before release",
+    "E5.39",
+    "Losses before release"
+   ],
+   "Index I",
+   "Index II",
+   "Index III",
+   "Index IV",
+   "Index V",
+   "Index VI",
+   "Readings and source examples"
+  ]
  }
 ];
