@@ -1,0 +1,675 @@
+% One set of Cartesian drawings for the lecture and both problem books.
+% One unit on the real axis has the same length as one imaginary unit.
+\newcommand{\AMMdiagram}[1]{\csname AMMfig#1\endcsname}
+\newcommand{\AMMplane}[2]{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,line cap=round,line join=round,
+ font=\fontsize{8.5}{10}\selectfont,
+ ar/.style={line width=1.1pt,-{Latex[length=2mm]}},
+ guide/.style={dashed,line width=.6pt,draw=dimline},
+ strong/.style={line width=1.02pt,draw=primary},
+ extra/.style={line width=.95pt,draw=secondary},
+ every node/.style={inner sep=.65pt,fill=paper,text=writing}]
+\path[use as bounding box] (-2.62,-2.36) rectangle (2.62,2.38);
+\draw[draw=thinrule,line width=.32pt,step=1cm] (-2,-2) grid (2,2);
+\draw[draw=dimline,line width=.66pt,->] (-2.22,0) -- (2.27,0);
+\draw[draw=dimline,line width=.66pt,->] (0,-2.18) -- (0,2.23);
+\node[anchor=north] at (2.35,-.07) {$\mathrm{Re}$};
+\node[anchor=east] at (-.10,2.22) {$\mathrm{Im}$};
+\ifnum#1=0\else
+\draw[dimline] (1,-.046)--(1,.046) (-.046,1)--(.046,1);
+\node[below,font=\scriptsize,text=dimline] at (1,-.055) {$#1$};
+\node[left,font=\scriptsize,text=dimline] at (-.055,1) {$#1$};
+\fi
+#2
+\end{tikzpicture}}
+\expandafter\def\csname AMMfig1\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(-1.5,1.5);
+\fill[primary] (-1.5,1.5) circle[radius=1.9pt];
+\node[anchor=center,text=writing] at (-1.8,1.82) {$z$};
+
+}}
+\expandafter\def\csname AMMfig2\endcsname{%
+\AMMplane{3}{%
+\fill[primary] (1.66667,-1) circle[radius=1.9pt];
+\node[anchor=center,text=writing] at (1.56,-1.4) {$5-3i$};
+\draw[guide] (1.66667,0)--(1.66667,-1);
+
+}}
+\expandafter\def\csname AMMfig3\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(1,0.5);
+\draw[ar,primary] (0,0)--(-0.5,1.5);
+\draw[guide] (1,0.5)--(0.5,2);
+\draw[guide] (-0.5,1.5)--(0.5,2);
+\draw[ar,secondary] (0,0)--(0.5,2);
+\node[anchor=center,text=writing] at (0.88,1.93) {$z_1$};
+
+}}
+\expandafter\def\csname AMMfig4\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(1.5,-1);
+\draw[ar,secondary] (0,0)--(0.5,0.5);
+\fill[primary] (1.5,-1) circle[radius=1.9pt];
+\fill[secondary] (0.5,0.5) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.65,-1.15) {$a$};
+\node[anchor=west,text=secondary] at (0.65,0.65) {$b$};
+\draw[ar,tertiary] (0.5,0.5)--(1.5,-1);
+\draw[ar,tertiary] (0,0)--(1,-1.5);
+\node[anchor=center,text=writing] at (1.3,-1.8) {$a-b$};
+
+}}
+\expandafter\def\csname AMMfig5\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(0.5,-1);
+\draw[ar,secondary] (0,0)--(1,0.5);
+\fill[primary] (0.5,-1) circle[radius=1.9pt];
+\fill[secondary] (1,0.5) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (0.65,-1.15) {$z$};
+\node[anchor=west,text=secondary] at (1.15,0.65) {$w$};
+\draw[ar,tertiary] (0,0)--(2,-1.5);
+\node[anchor=center,text=writing] at (2,-1.84) {$zw$};
+
+}}
+\expandafter\def\csname AMMfig6\endcsname{%
+\AMMplane{2}{%
+\draw[guide] (1,-1.5)--(1,1.5);
+\draw[ar,primary] (0,0)--(1,-1.5);
+\draw[ar,secondary] (0,0)--(1,1.5);
+\fill[primary] (1,-1.5) circle[radius=1.9pt];
+\fill[secondary] (1,1.5) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.15,-1.65) {$z$};
+\node[anchor=west,text=secondary] at (1.15,1.65) {$\bar z$};
+
+}}
+\expandafter\def\csname AMMfig7\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (0,0)--(1,-2);
+\draw[ar,secondary] (0,0)--(2,1);
+\fill[primary] (1,-2) circle[radius=1.9pt];
+\fill[secondary] (2,1) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.15,-2.15) {$b$};
+\node[anchor=west,text=secondary] at (2.15,1.15) {$a$};
+\draw[tertiary,line width=.8pt,->] (-63.435:0.69) arc[start angle=-63.435,end angle=26.565,radius=0.69cm];
+\node[anchor=center,text=writing] at (-1.2,-1.33) {$+\pi/2$};
+
+}}
+\expandafter\def\csname AMMfig8\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(-1,1.5);
+\draw[guide] (-1,0)--(-1,1.5);
+\draw[guide] (-1,1.5)--(0,1.5);
+\node[anchor=center,text=writing] at (-1.42,0.84) {$3$};
+\node[anchor=center,text=writing] at (-0.54,1.74) {$2$};
+\fill[primary] (-1,1.5) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig9\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(-1,-1);
+\draw[secondary,line width=.8pt,->] (0:0.72) arc[start angle=0,end angle=-135,radius=0.72cm];
+\node[anchor=center,text=writing] at (-1.42,-1.28) {$z$};
+\node[anchor=center,text=writing] at (-1.4,1.46) {$\mathrm{II}$};
+\node[anchor=center,text=writing] at (1.4,1.46) {$\mathrm{I}$};
+
+}}
+\expandafter\def\csname AMMfig10\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (0,0)--(1.73205,1);
+\draw[secondary,line width=.8pt,->] (0:0.78) arc[start angle=0,end angle=30,radius=0.78cm];
+\draw[guide] (1.73205,1)--(1.73205,0);
+\draw[guide] (0,0) circle[radius=2cm];
+\node[anchor=center,text=writing] at (1.13,0.3) {$\theta$};
+
+}}
+\expandafter\def\csname AMMfig11\endcsname{%
+\AMMplane{3}{%
+\draw[ar,dimline] (0,0)--(0.333333,0.57735);
+\draw[ar,secondary] (0,0)--(0.866025,-0.5);
+\draw[ar,primary] (0,0)--(1.73205,1);
+\draw[guide] (0,0) circle[radius=2cm];
+\node[anchor=center,text=writing] at (1.5,1.36) {$z_1z_2$};
+
+}}
+\expandafter\def\csname AMMfig12\endcsname{%
+\AMMplane{2}{%
+\draw[ar,dimline] (0,0)--(-2,0);
+\draw[ar,secondary] (0,0)--(0,1);
+\draw[guide] (0,0) circle[radius=1cm];
+\node[anchor=center,text=writing] at (-1.65,0.3) {$-4$};
+\node[anchor=center,text=writing] at (0.54,1.26) {$2i$};
+\node[anchor=center,text=writing] at (1.37,-1.55) {$z_1/z_2=z_2$};
+
+}}
+\expandafter\def\csname AMMfig13\endcsname{%
+\AMMplane{0}{%
+\draw[ar,primary] (0,0)--(1.55303,0.691452);
+\draw[ar,secondary] (0,0)--(-0.177698,1.69069);
+\fill[primary] (1.55303,0.691452) circle[radius=1.9pt];
+\fill[secondary] (-0.177698,1.69069) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.70303,0.841452) {$z$};
+\node[anchor=east,text=secondary] at (-0.327698,1.84069) {$z^4$};
+\draw[guide] (0,0) circle[radius=1.7cm];
+\draw[secondary,line width=.8pt,->] (0:0.69) arc[start angle=0,end angle=96,radius=0.69cm];
+
+}}
+\expandafter\def\csname AMMfig14\endcsname{%
+\AMMplane{0}{%
+\draw[ar,primary] (0,0)--(1,1);
+\draw[secondary,line width=.8pt,->] (0:0.65) arc[start angle=0,end angle=45,radius=0.65cm];
+\node[anchor=center,text=writing] at (1.34,1.28) {$1+i$};
+\node[anchor=center,text=writing] at (-1.31,-1.4) {$\theta=\pi/4$};
+
+}}
+\expandafter\def\csname AMMfig15\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (0,0)--(0,2);
+\draw[ar,secondary] (0,0)--(0,-2);
+\fill[primary] (0,2) circle[radius=1.9pt];
+\fill[secondary] (0,-2) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (0.15,2.15) {$2i$};
+\node[anchor=west,text=secondary] at (0.15,-2.15) {$-2i$};
+\draw[guide] (0,0) circle[radius=2cm];
+
+}}
+\expandafter\def\csname AMMfig16\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.7cm];
+\draw[strong] (1.7,0)--(-0.85,1.47224)--(-0.85,-1.47224)--cycle;
+\draw[ar,secondary] (0,0)--(1.7,0);
+\draw[ar,secondary] (0,0)--(-0.85,1.47224);
+\draw[ar,secondary] (0,0)--(-0.85,-1.47224);
+\fill[secondary] (1.7,0) circle[radius=2.2pt];
+\fill[primary] (-0.85,1.47224) circle[radius=2.2pt];
+\fill[primary] (-0.85,-1.47224) circle[radius=2.2pt];
+\node[anchor=center,text=writing] at (1.43,-1.98) {$r=1$};
+
+}}
+\expandafter\def\csname AMMfig17\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.7cm];
+\draw[strong] (1.20208,1.20208)--(-1.20208,1.20208)--(-1.20208,-1.20208)--(1.20208,-1.20208)--cycle;
+\draw[ar,secondary] (0,0)--(1.20208,1.20208);
+\draw[ar,secondary] (0,0)--(-1.20208,1.20208);
+\draw[ar,secondary] (0,0)--(-1.20208,-1.20208);
+\draw[ar,secondary] (0,0)--(1.20208,-1.20208);
+\fill[secondary] (1.20208,1.20208) circle[radius=2.2pt];
+\fill[primary] (-1.20208,1.20208) circle[radius=2.2pt];
+\fill[primary] (-1.20208,-1.20208) circle[radius=2.2pt];
+\fill[primary] (1.20208,-1.20208) circle[radius=2.2pt];
+\node[anchor=center,text=writing] at (1.43,-1.98) {$r=1$};
+
+}}
+\expandafter\def\csname AMMfig18\endcsname{%
+\AMMplane{1}{%
+\fill[primary] (1,2) circle[radius=1.9pt];
+\fill[secondary] (1,-2) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.15,2.15) {$1+2i$};
+\node[anchor=west,text=secondary] at (1.15,-2.15) {$1-2i$};
+\draw[guide] (1,-2)--(1,2);
+
+}}
+\expandafter\def\csname AMMfig19\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (0,0)--(-1,2);
+\draw[ar,secondary] (0,0)--(-1,-2);
+\fill[primary] (-1,2) circle[radius=1.9pt];
+\fill[secondary] (-1,-2) circle[radius=1.9pt];
+\node[anchor=east,text=primary] at (-1.15,2.15) {$z$};
+\node[anchor=east,text=secondary] at (-1.15,-2.15) {$\bar z$};
+
+}}
+\expandafter\def\csname AMMfig20\endcsname{%
+\AMMplane{2}{%
+\fill[primary] (-1,0.5) circle[radius=1.9pt];
+\fill[secondary] (1,-1) circle[radius=1.9pt];
+\node[anchor=east,text=primary] at (-1.15,0.65) {$a$};
+\node[anchor=west,text=secondary] at (1.15,-1.15) {$b$};
+\draw[strong] (-1,0.5)--(1,-1);
+\draw[guide] (-1,0.5)--(1,0.5);
+\draw[guide] (1,0.5)--(1,-1);
+
+}}
+\expandafter\def\csname AMMfig21\endcsname{%
+\AMMplane{2}{%
+\draw[strong] (0.5,0.5) circle[radius=1cm];
+\fill[secondary] (0.5,0.5) circle[radius=1.9pt];
+\draw[extra] (0.5,0.5)--(1.5,0.5);
+\node[anchor=center,text=writing] at (1,0.76) {$2$};
+
+}}
+\expandafter\def\csname AMMfig22\endcsname{%
+\AMMplane{2}{%
+\draw[strong] (0.5,-2)--(0.5,2);
+\draw[extra] (-2,-1)--(2,-1);
+\fill[primary] (0.5,-1) circle[radius=1.9pt];
+\node[anchor=center,text=writing] at (1.17,1.73) {$x=1$};
+\node[anchor=center,text=writing] at (-1.01,-1.28) {$y=-2$};
+
+}}
+\expandafter\def\csname AMMfig23\endcsname{%
+\AMMplane{2}{%
+\fill[primary,opacity=.19] (-.5,-2) rectangle (2,2);\draw[strong] (-0.5,-2)--(-0.5,2);
+\node[anchor=center,text=writing] at (1.14,1.46) {$x\ge-1$};
+
+}}
+\expandafter\def\csname AMMfig24\endcsname{%
+\AMMplane{2}{%
+\fill[primary,opacity=.19] (0,0) circle (1.5);\draw[strong] (0,0) circle[radius=1.5cm];
+\draw[extra] (0,0)--(1.06,1.06);
+\node[anchor=center,text=writing] at (0.8,0.47) {$3$};
+\fill[primary] (0,0) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig25\endcsname{%
+\AMMplane{1}{%
+\draw[strong] (0,-2)--(0,2);
+\fill[primary] (1,0) circle[radius=1.9pt];
+\fill[secondary] (-1,0) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.15,0.15) {$1$};
+\node[anchor=east,text=secondary] at (-1.15,0.15) {$-1$};
+\draw[guide] (1,0)--(0,1.4);
+\draw[guide] (-1,0)--(0,1.4);
+\fill[primary] (0,1.4) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig26\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(0,1.5);
+\draw[secondary,line width=.8pt,->] (0:0.7) arc[start angle=0,end angle=90,radius=0.7cm];
+\node[anchor=center,text=writing] at (0.37,1.65) {$3i$};
+
+}}
+\expandafter\def\csname AMMfig27\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.7cm];
+\draw[ar,primary] (0,0)--(-1.7,0);
+\draw[ar,secondary] (0,0)--(0,1.7);
+\fill[primary] (-1.7,0) circle[radius=1.9pt];
+\fill[secondary] (0,1.7) circle[radius=1.9pt];
+\node[anchor=east,text=primary] at (-1.85,0.15) {$-1$};
+\node[anchor=west,text=secondary] at (0.15,1.85) {$i$};
+
+}}
+\expandafter\def\csname AMMfig28\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.7cm];
+\draw[ar,primary] (0,0)--(1.59748,0.581434);
+\draw[ar,secondary] (0,0)--(0.97508,1.39256);
+\draw[ar,tertiary] (0,0)--(0.439992,1.64207);
+\draw[secondary,line width=.8pt,->] (0:0.81) arc[start angle=0,end angle=75,radius=0.81cm];
+\node[anchor=center,text=writing] at (-1.3,1.76) {$\theta+\phi$};
+
+}}
+\expandafter\def\csname AMMfig29\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (0,0)--(-1.73205,-1);
+\draw[secondary,line width=.8pt,->] (0:0.8) arc[start angle=0,end angle=-150,radius=0.8cm];
+\node[anchor=center,text=writing] at (-1.47,-1.43) {$-5\pi/6$};
+
+}}
+\expandafter\def\csname AMMfig30\endcsname{%
+\AMMplane{2}{%
+\draw[strong] (-0.375,2)--(1.625,-2);
+\draw[guide] (0,0)--(1,0.5);
+\fill[secondary] (0,0) circle[radius=1.9pt];
+\fill[secondary] (1,0.5) circle[radius=1.9pt];
+\fill[primary] (0.5,0.25) circle[radius=1.9pt];
+\node[anchor=center,text=writing] at (1.49,0.78) {$2+i$};
+
+}}
+\expandafter\def\csname AMMfig31\endcsname{%
+\AMMplane{1}{%
+\fill[primary] (-1,2) circle[radius=1.9pt];
+\fill[secondary] (0,1) circle[radius=1.9pt];
+\node[anchor=east,text=primary] at (-1.15,2.15) {$z$};
+\node[anchor=west,text=secondary] at (0.15,1.15) {$w$};
+\draw[ar,tertiary] (-1,2)--(0,1);
+
+}}
+\expandafter\def\csname AMMfig32\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(1,0.5);
+\draw[ar,secondary] (0,0)--(0.5,1.5);
+\fill[primary] (1,0.5) circle[radius=1.9pt];
+\fill[secondary] (0.5,1.5) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.15,0.65) {$z$};
+\node[anchor=west,text=secondary] at (0.65,1.65) {$w$};
+\draw[secondary,line width=.8pt,->] (26.565:0.68) arc[start angle=26.565,end angle=71.565,radius=0.68cm];
+
+}}
+\expandafter\def\csname AMMfig33\endcsname{%
+\AMMplane{1}{%
+\draw[strong] (0,0) ellipse [x radius=2cm,y radius=1.73205cm];\fill[primary] (-1,0) circle[radius=1.9pt];
+\fill[secondary] (1,0) circle[radius=1.9pt];
+\node[anchor=east,text=primary] at (-1.15,0.15) {$-1$};
+\node[anchor=west,text=secondary] at (1.15,0.15) {$1$};
+\draw[guide] (-1,0)--(0,1.732);
+\draw[guide] (1,0)--(0,1.732);
+
+}}
+\expandafter\def\csname AMMfig34\endcsname{%
+\AMMplane{2}{%
+\draw[strong] (-0.833333,0) circle[radius=0.6666666666666666cm];
+\fill[primary] (-0.833333,0) circle[radius=1.9pt];
+\fill[secondary] (-0.5,0) circle[radius=1.9pt];
+\fill[secondary] (0.5,0) circle[radius=1.9pt];
+\node[anchor=center,text=writing] at (-1.05,1.1) {$-5/3$};
+
+}}
+\expandafter\def\csname AMMfig35\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (0,0)--(2,1);
+\draw[ar,secondary] (0,0)--(-2,-1);
+\fill[primary] (2,1) circle[radius=1.9pt];
+\fill[secondary] (-2,-1) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (2.15,1.15) {$a$};
+\node[anchor=east,text=secondary] at (-2.15,-1.15) {$-a$};
+
+}}
+\expandafter\def\csname AMMfig36\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.75cm];
+\draw[strong] (1.51554,-0.875)--(1.07157e-16,1.75)--(-1.51554,-0.875)--cycle;
+\draw[ar,secondary] (0,0)--(1.51554,-0.875);
+\draw[ar,secondary] (0,0)--(1.07157e-16,1.75);
+\draw[ar,secondary] (0,0)--(-1.51554,-0.875);
+\fill[secondary] (1.51554,-0.875) circle[radius=2.2pt];
+\fill[primary] (1.07157e-16,1.75) circle[radius=2.2pt];
+\fill[primary] (-1.51554,-0.875) circle[radius=2.2pt];
+\node[anchor=center,text=writing] at (1.43,-1.98) {$r=2$};
+
+}}
+\expandafter\def\csname AMMfig37\endcsname{%
+\AMMplane{2}{%
+\draw[strong] (0,0) circle[radius=1.5cm];
+\draw[extra] (0.5,-2)--(0.5,2);
+\fill[secondary] (0.5,1.41421) circle[radius=1.9pt];
+\fill[secondary] (0.5,-1.41421) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig38\endcsname{%
+\AMMplane{1}{%
+\draw[strong] (0,0) circle[radius=2cm];
+\draw[extra] (0,0) circle[radius=0.5cm];
+\draw[ar,primary] (0,0)--(1.53209,1.28558);
+\draw[ar,secondary] (0,0)--(0.383022,-0.321394);
+
+}}
+\expandafter\def\csname AMMfig39\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (0,0)--(2,-1);
+\draw[ar,secondary] (0,0)--(1,2);
+\fill[primary] (2,-1) circle[radius=1.9pt];
+\fill[secondary] (1,2) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (2.15,-1.15) {$z$};
+\node[anchor=west,text=secondary] at (1.15,2.15) {$w$};
+\draw[secondary,line width=.8pt,->] (-26.565:0.7) arc[start angle=-26.565,end angle=63.435,radius=0.7cm];
+
+}}
+\expandafter\def\csname AMMfig40\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.75cm];
+\draw[strong] (1.75,0)--(1.07157e-16,1.75)--(-1.75,2.14313e-16)--(-3.2147e-16,-1.75)--cycle;
+\fill[secondary] (1.75,0) circle[radius=2.2pt];
+\fill[primary] (1.07157e-16,1.75) circle[radius=2.2pt];
+\fill[primary] (-1.75,2.14313e-16) circle[radius=2.2pt];
+\fill[primary] (-3.2147e-16,-1.75) circle[radius=2.2pt];
+\node[anchor=center,text=writing] at (1.43,-1.98) {$r=2$};
+
+}}
+\expandafter\def\csname AMMfig41\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.7cm];
+\draw[strong] (1.7,0)--(0.525329,1.6168)--(-1.37533,0.999235)--(-1.37533,-0.999235)--(0.525329,-1.6168)--cycle;
+\fill[secondary] (1.7,0) circle[radius=2.2pt];
+\fill[primary] (0.525329,1.6168) circle[radius=2.2pt];
+\fill[primary] (-1.37533,0.999235) circle[radius=2.2pt];
+\fill[primary] (-1.37533,-0.999235) circle[radius=2.2pt];
+\fill[primary] (0.525329,-1.6168) circle[radius=2.2pt];
+\node[anchor=center,text=writing] at (1.43,-1.98) {$r=1$};
+
+}}
+\expandafter\def\csname AMMfig42\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.7cm];
+\draw[strong] (1.7,0)--(-0.85,1.47224)--(-0.85,-1.47224)--cycle;
+\draw[ar,secondary] (0,0)--(1.7,0);
+\draw[ar,secondary] (0,0)--(-0.85,1.47224);
+\draw[ar,secondary] (0,0)--(-0.85,-1.47224);
+\fill[secondary] (1.7,0) circle[radius=2.2pt];
+\fill[primary] (-0.85,1.47224) circle[radius=2.2pt];
+\fill[primary] (-0.85,-1.47224) circle[radius=2.2pt];
+\node[anchor=center,text=writing] at (1.43,-1.98) {$r=1$};
+
+}}
+\expandafter\def\csname AMMfig43\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.7cm];
+\draw[strong] (1.7,0)--(0.85,1.47224)--(-0.85,1.47224)--(-1.7,2.0819e-16)--(-0.85,-1.47224)--(0.85,-1.47224)--cycle;
+\draw[ar,secondary] (0,0)--(1.7,0);
+\draw[ar,secondary] (0,0)--(0.85,1.47224);
+\draw[ar,secondary] (0,0)--(-0.85,1.47224);
+\draw[ar,secondary] (0,0)--(-1.7,2.0819e-16);
+\draw[ar,secondary] (0,0)--(-0.85,-1.47224);
+\draw[ar,secondary] (0,0)--(0.85,-1.47224);
+\fill[secondary] (1.7,0) circle[radius=2.2pt];
+\fill[primary] (0.85,1.47224) circle[radius=2.2pt];
+\fill[primary] (-0.85,1.47224) circle[radius=2.2pt];
+\fill[primary] (-1.7,2.0819e-16) circle[radius=2.2pt];
+\fill[primary] (-0.85,-1.47224) circle[radius=2.2pt];
+\fill[primary] (0.85,-1.47224) circle[radius=2.2pt];
+\node[anchor=center,text=writing] at (1.43,-1.98) {$r=1$};
+
+}}
+\expandafter\def\csname AMMfig44\endcsname{%
+\AMMplane{1}{%
+\draw[strong] (-2,-2)--(2,2);
+\draw[guide] (1,0)--(0,1);
+\fill[secondary] (1,0) circle[radius=1.9pt];
+\fill[secondary] (0,1) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig45\endcsname{%
+\AMMplane{2}{%
+\draw[strong] (0.5,0.5) circle[radius=1cm];
+\draw[extra] (-2,0.5)--(2,0.5);
+\fill[primary] (-0.5,0.5) circle[radius=1.9pt];
+\fill[primary] (1.5,0.5) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig46\endcsname{%
+\AMMplane{1}{%
+\fill[primary,opacity=.19] (-2,2)--(2,2)--(2,-2)--cycle;\draw[strong] (-2,2)--(2,-2);
+\fill[secondary] (1,0) circle[radius=1.9pt];
+\fill[secondary] (0,-1) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig47\endcsname{%
+\AMMplane{1}{%
+\draw[strong,fill=primary,fill opacity=.15](-1,0)--(2,1)--(1,-2)--cycle;\fill[primary] (-1,0) circle[radius=1.9pt];
+\fill[primary] (2,1) circle[radius=1.9pt];
+\fill[primary] (1,-2) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig48\endcsname{%
+\AMMplane{1}{%
+\draw[strong] (-2,-1)--(2,1);
+\fill[primary] (-2,-1) circle[radius=1.9pt];
+\fill[secondary] (0,0) circle[radius=1.9pt];
+\fill[primary] (2,1) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig49\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(1,0.5);
+\draw[ar,secondary] (0,0)--(0.067,1.116);
+\fill[primary] (1,0.5) circle[radius=1.9pt];
+\fill[secondary] (0.067,1.116) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.15,0.65) {$z$};
+\node[anchor=west,text=secondary] at (0.217,1.266) {$w$};
+\draw[secondary,line width=.8pt,->] (26.565:0.73) arc[start angle=26.565,end angle=86.565,radius=0.73cm];
+\draw[guide] (0,0) circle[radius=1.118cm];
+
+}}
+\expandafter\def\csname AMMfig50\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0.5,0.5)--(1.5,0);
+\draw[ar,secondary] (0.5,0.5)--(1,1.5);
+\fill[primary] (0.5,0.5) circle[radius=1.9pt];
+\node[anchor=center,text=writing] at (0.28,0.61) {$a$};
+\node[anchor=center,text=writing] at (1.57,0.26) {$z$};
+\node[anchor=center,text=writing] at (1.23,1.65) {$w$};
+\draw[guide] (0.5,0.5) circle[radius=1.118cm];
+
+}}
+\expandafter\def\csname AMMfig51\endcsname{%
+\AMMplane{1}{%
+\draw[strong] (-2,-2)--(2,2);
+\draw[extra] (-2,2)--(2,-2);
+
+}}
+\expandafter\def\csname AMMfig52\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (1,0)--(2.1,1.1);
+\draw[fill=paper,draw=primary,line width=.95pt] (1,0) circle[radius=2.3pt];
+\node[anchor=center,text=writing] at (1.38,1.56) {$\pi/4$};
+
+}}
+\expandafter\def\csname AMMfig53\endcsname{%
+\AMMplane{0}{%
+\draw[strong] (1.68,0) arc(0:180:1.68);\draw[fill=paper,draw=primary,line width=.95pt] (-1.68,0) circle[radius=2.3pt];
+\draw[fill=paper,draw=primary,line width=.95pt] (1.68,0) circle[radius=2.3pt];
+\node[anchor=center,text=writing] at (-1.68,-0.3) {$-1$};
+\node[anchor=center,text=writing] at (1.68,-0.3) {$1$};
+\fill[secondary] (0,1.68) circle[radius=1.9pt];
+\node[anchor=center,text=writing] at (0.27,1.76) {$i$};
+
+}}
+\expandafter\def\csname AMMfig54\endcsname{%
+\AMMplane{1}{%
+\draw[strong] (0,-2)--(0,2);
+\fill[secondary] (1,0) circle[radius=1.9pt];
+\fill[secondary] (-1,0) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig55\endcsname{%
+\AMMplane{1}{%
+\draw[guide] (0,0) circle[radius=1cm];
+\fill[primary] (0,1) circle[radius=1.9pt];
+\fill[secondary] (0,-1) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (0.15,1.15) {$i$};
+\node[anchor=west,text=secondary] at (0.15,-1.15) {$-i$};
+
+}}
+\expandafter\def\csname AMMfig56\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.7cm];
+\fill[primary] (1.47224,0.85) circle[radius=1.9pt];
+\fill[primary] (0.85,1.47224) circle[radius=1.9pt];
+\fill[primary] (1.04095e-16,1.7) circle[radius=1.9pt];
+\fill[secondary] (-0.85,1.47224) circle[radius=1.9pt];
+\fill[secondary] (-1.7,2.0819e-16) circle[radius=1.9pt];
+\draw[secondary,line width=.8pt,->] (30:0.81) arc[start angle=30,end angle=60,radius=0.81cm];
+\draw[secondary,line width=.8pt,->] (60:0.94) arc[start angle=60,end angle=120,radius=0.94cm];
+\draw[secondary,line width=.8pt,->] (90:1.1) arc[start angle=90,end angle=180,radius=1.1cm];
+
+}}
+\expandafter\def\csname AMMfig57\endcsname{%
+\AMMplane{1}{%
+\draw[strong] (0,0) circle[radius=1cm];
+\draw[extra] (-2,0)--(2,0);
+\draw[fill=paper,draw=primary,line width=.95pt] (0,0) circle[radius=2.3pt];
+
+}}
+\expandafter\def\csname AMMfig58\endcsname{%
+\AMMplane{2}{%
+\draw[strong] (-2,0)--(2,0);
+\draw[guide] (1,0.5)--(1,-0.5);
+\fill[secondary] (1,0.5) circle[radius=1.9pt];
+\fill[secondary] (1,-0.5) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig59\endcsname{%
+\AMMplane{2}{%
+\draw[strong] (0.5,0) circle[radius=1cm];
+\draw[ar,secondary] (0.5,0)--(1.5,1.73205);
+\fill[primary] (1,0.866025) circle[radius=1.9pt];
+\node[anchor=center,text=writing] at (1.8,1.06) {$z$};
+\fill[secondary] (0.5,0) circle[radius=1.9pt];
+
+}}
+\expandafter\def\csname AMMfig60\endcsname{%
+\AMMplane{2}{%
+\draw[ar,primary] (0,0)--(1,0.5);
+\draw[ar,secondary] (0,0)--(1,-0.5);
+\fill[primary] (1,0.5) circle[radius=1.9pt];
+\fill[secondary] (1,-0.5) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.15,0.65) {$z$};
+\node[anchor=west,text=secondary] at (1.15,-0.65) {$\bar z$};
+\draw[guide] (1,0.5)--(1,-0.5);
+
+}}
+\expandafter\def\csname AMMfig61\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.75cm];
+\draw[strong] (0.875,1.51554)--(-1.75,2.14313e-16)--(0.875,-1.51554)--cycle;
+\draw[ar,secondary] (0,0)--(0.875,1.51554);
+\draw[ar,secondary] (0,0)--(-1.75,2.14313e-16);
+\draw[ar,secondary] (0,0)--(0.875,-1.51554);
+\fill[secondary] (0.875,1.51554) circle[radius=2.2pt];
+\fill[primary] (-1.75,2.14313e-16) circle[radius=2.2pt];
+\fill[primary] (0.875,-1.51554) circle[radius=2.2pt];
+\node[anchor=center,text=writing] at (1.43,-1.98) {$r=2$};
+
+}}
+\expandafter\def\csname AMMfig62\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (0,0.1)--(-1,0.1);
+\draw[ar,secondary] (-1,-0.1)--(0,-0.1);
+\node[anchor=center,text=writing] at (-1.12,0.42) {$-1$};
+\node[anchor=center,text=writing] at (0.34,0.38) {$0$};
+
+}}
+\expandafter\def\csname AMMfig63\endcsname{%
+\AMMplane{1}{%
+\draw[ar,primary] (0,0.05)--(0.97,0.05);
+\draw[ar,secondary] (1.02,0.05)--(1.96,0.05);
+\fill[primary] (0,0) circle[radius=1.9pt];
+\fill[primary] (1,0) circle[radius=1.9pt];
+\fill[primary] (2,0) circle[radius=1.9pt];
+\node[anchor=center,text=writing] at (1.23,0.57) {$0,1,2,5,\dots$};
+
+}}
+\expandafter\def\csname AMMfig64\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.55cm];
+\draw[ar,primary] (0,0)--(1.55,0);
+\draw[ar,secondary] (0,0)--(-1.55,0);
+\fill[primary] (1.55,0) circle[radius=1.9pt];
+\fill[secondary] (-1.55,0) circle[radius=1.9pt];
+\node[anchor=west,text=primary] at (1.7,0.15) {$1$};
+\node[anchor=east,text=secondary] at (-1.7,0.15) {$-1$};
+\draw[secondary,line width=.8pt,->] (0:0.87) arc[start angle=0,end angle=180,radius=0.87cm];
+
+}}
+\expandafter\def\csname AMMfig65\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.6cm];
+\draw[ar,primary] (0,0)--(1.6,0);
+\draw[ar,secondary] (0,0)--(0,1.6);
+\draw[secondary,line width=.8pt,->] (0:0.75) arc[start angle=0,end angle=90,radius=0.75cm];
+\node[anchor=center,text=writing] at (1.72,0.35) {$1$};
+\node[anchor=center,text=writing] at (0.27,1.68) {$i$};
+
+}}
+\expandafter\def\csname AMMfig66\endcsname{%
+\AMMplane{0}{%
+\draw[guide] (0,0) circle[radius=1.67cm];
+\draw[ar,primary] (0,0)--(1.18087,1.18087);
+\draw[ar,secondary] (0,0)--(1.18087,-1.18087);
+\node[anchor=center,text=writing] at (1.31,1.59) {$a$};
+\node[anchor=center,text=writing] at (1.29,-1.58) {$b$};
+\draw[guide] (1.18,1.18)--(1.18,-1.18);
+
+}}

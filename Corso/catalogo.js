@@ -1,0 +1,1162 @@
+window.AMM_EDITION = [
+ {
+  "id": 1,
+  "title": "Complex numbers and iteration",
+  "root": "Corso/01/",
+  "pdf": "Corso/01/Slide/Modulo_01/Modulo_01_en.pdf",
+  "topics": 49,
+  "exercises": "64",
+  "slides": [
+   "Complex numbers and iteration",
+   [
+    "A quadratic with no real roots",
+    "M1.01",
+    "The opening problem"
+   ],
+   [
+    "The two complex roots",
+    "M1.01",
+    "The opening problem"
+   ],
+   "Contents of the module",
+   [
+    "I. Arithmetic and trigonometry",
+    "M1.02",
+    "Real and imaginary parts"
+   ],
+   [
+    "Adding the two roots",
+    "M1.03",
+    "Addition"
+   ],
+   [
+    "Multiplying two complex numbers",
+    "M1.04",
+    "Products and rotations"
+   ],
+   [
+    "Multiplication by i as a rotation",
+    "M1.04",
+    "Products and rotations"
+   ],
+   [
+    "Conjugation as a reflection",
+    "M1.05",
+    "Conjugation and modulus"
+   ],
+   [
+    "The modulus and the original quadratic",
+    "M1.05",
+    "Conjugation and modulus"
+   ],
+   [
+    "Subtracting two complex numbers",
+    "M1.06",
+    "Differences and division"
+   ],
+   [
+    "Division by a complex number",
+    "M1.06",
+    "Differences and division"
+   ],
+   [
+    "The reciprocal and the unit circle",
+    "M1.06",
+    "Differences and division"
+   ],
+   [
+    "Two square roots of 3+4i",
+    "M1.07",
+    "Square roots and coordinates"
+   ],
+   [
+    "A position sensor with rotated axes",
+    "M1.07",
+    "Square roots and coordinates"
+   ],
+   [
+    "Angles on the unit circle",
+    "M1.08",
+    "The unit circle"
+   ],
+   [
+    "Exact coordinates at special angles",
+    "M1.08",
+    "The unit circle"
+   ],
+   [
+    "Tangent and the reciprocal functions",
+    "M1.08",
+    "The unit circle"
+   ],
+   [
+    "Sine and cosine over one period",
+    "M1.09",
+    "Trigonometric graphs"
+   ],
+   [
+    "The poles and period of tangent",
+    "M1.09",
+    "Trigonometric graphs"
+   ],
+   [
+    "The angle addition formulas",
+    "M1.10",
+    "Angle formulas"
+   ],
+   [
+    "An exact value for tan(15 deg)",
+    "M1.10",
+    "Angle formulas"
+   ],
+   [
+    "Velocity on the unit circle",
+    "M1.11",
+    "Derivatives"
+   ],
+   [
+    "Derivatives of ratios and reciprocals",
+    "M1.11",
+    "Derivatives"
+   ],
+   [
+    "Polar coordinates",
+    "M1.12",
+    "Polar coordinates"
+   ],
+   [
+    "Choosing an argument",
+    "M1.12",
+    "Polar coordinates"
+   ],
+   [
+    "The exponential series",
+    "M1.13",
+    "Euler's formula"
+   ],
+   [
+    "Euler's formula",
+    "M1.13",
+    "Euler's formula"
+   ],
+   [
+    "Sine and cosine from two rotations",
+    "M1.14",
+    "Oscillations"
+   ],
+   [
+    "Amplitude and phase of an oscillation",
+    "M1.14",
+    "Oscillations"
+   ],
+   [
+    "II. Powers, roots and complex maps",
+    "M1.15",
+    "Products and quotients"
+   ],
+   [
+    "Division subtracts angles",
+    "M1.15",
+    "Products and quotients"
+   ],
+   [
+    "Integer powers and angle multiplication",
+    "M1.16",
+    "De Moivre's formula"
+   ],
+   [
+    "Double and triple angles",
+    "M1.16",
+    "De Moivre's formula"
+   ],
+   [
+    "Square roots in polar form",
+    "M1.17",
+    "Roots in polar form"
+   ],
+   [
+    "All nth roots of a nonzero number",
+    "M1.17",
+    "Roots in polar form"
+   ],
+   [
+    "Fourth roots of -8+8sqrt(3) i",
+    "M1.18",
+    "A fourth root problem"
+   ],
+   [
+    "The four vertices of the solution set",
+    "M1.18",
+    "A fourth root problem"
+   ],
+   [
+    "Checking all four roots",
+    "M1.18",
+    "A fourth root problem"
+   ],
+   [
+    "The coordinates of a complex function",
+    "M1.19",
+    "The square map"
+   ],
+   [
+    "A grid under the square map",
+    "M1.19",
+    "The square map"
+   ],
+   [
+    "A line mapped to a circle",
+    "M1.20",
+    "Inversion and exponentials"
+   ],
+   [
+    "The image of a strip under the exponential",
+    "M1.20",
+    "Inversion and exponentials"
+   ],
+   [
+    "A branch of the logarithm",
+    "M1.21",
+    "The logarithm"
+   ],
+   [
+    "The complex derivative",
+    "M1.22",
+    "Complex derivatives"
+   ],
+   [
+    "The Cauchy–Riemann equations",
+    "M1.22",
+    "Complex derivatives"
+   ],
+   [
+    "Local rotation and change of scale",
+    "M1.23",
+    "Local geometry"
+   ],
+   [
+    "Color as a record of phase",
+    "M1.24",
+    "Domain coloring"
+   ],
+   [
+    "A pole reverses the order of the colors",
+    "M1.24",
+    "Domain coloring"
+   ],
+   [
+    "Sampling a map along a line",
+    "M1.25",
+    "Sampling a map"
+   ],
+   [
+    "A sampled rotation",
+    "M1.26",
+    "Sampled rotations"
+   ],
+   [
+    "Recovering a rotation from data",
+    "M1.26",
+    "Sampled rotations"
+   ],
+   [
+    "III. Iteration and fractals",
+    "M1.27",
+    "Self-similarity"
+   ],
+   [
+    "Iterating a quadratic map",
+    "M1.28",
+    "Quadratic orbits"
+   ],
+   [
+    "An exact boundary for c=0",
+    "M1.28",
+    "Quadratic orbits"
+   ],
+   [
+    "A cycle of period two",
+    "M1.28",
+    "Quadratic orbits"
+   ],
+   [
+    "A sufficient condition for escape",
+    "M1.29",
+    "The escape criterion"
+   ],
+   [
+    "The Mandelbrot set",
+    "M1.30",
+    "The Mandelbrot set"
+   ],
+   [
+    "Sampling the parameter plane",
+    "M1.30",
+    "The Mandelbrot set"
+   ],
+   [
+    "Reading an escape-time plot",
+    "M1.30",
+    "The Mandelbrot set"
+   ],
+   [
+    "The first critical orbit",
+    "M1.31",
+    "Two critical orbits"
+   ],
+   [
+    "An attracting fixed point",
+    "M1.31",
+    "Two critical orbits"
+   ],
+   [
+    "Escape at the fifteenth step",
+    "M1.31",
+    "Two critical orbits"
+   ],
+   [
+    "The Julia set for a fixed parameter",
+    "M1.32",
+    "Filled Julia sets"
+   ],
+   [
+    "Connectedness for the first parameter",
+    "M1.32",
+    "Filled Julia sets"
+   ],
+   [
+    "A disconnected Julia set",
+    "M1.32",
+    "Filled Julia sets"
+   ],
+   [
+    "The Douady rabbit",
+    "M1.33",
+    "The Douady rabbit"
+   ],
+   [
+    "Two more parameter values",
+    "M1.33",
+    "The Douady rabbit"
+   ],
+   [
+    "Cubic iteration and symmetry",
+    "M1.34",
+    "Other recurrences"
+   ],
+   [
+    "Folding the plane before squaring",
+    "M1.34",
+    "Other recurrences"
+   ],
+   [
+    "Newton iteration in the complex plane",
+    "M1.35",
+    "Newton's method"
+   ],
+   [
+    "Three basins for z³-1",
+    "M1.35",
+    "Newton's method"
+   ],
+   [
+    "Four basins for z⁴-1",
+    "M1.35",
+    "Newton's method"
+   ],
+   [
+    "A random sequence of affine maps",
+    "M1.36",
+    "The Barnsley fern"
+   ],
+   [
+    "The Barnsley fern",
+    "M1.36",
+    "The Barnsley fern"
+   ],
+   [
+    "The Koch construction",
+    "M1.37",
+    "The Koch snowflake"
+   ],
+   [
+    "The area of the Koch snowflake",
+    "M1.37",
+    "The Koch snowflake"
+   ],
+   [
+    "Counting copies at different scales",
+    "M1.38",
+    "Scaling and branching"
+   ],
+   [
+    "A branching model in the plane",
+    "M1.38",
+    "Scaling and branching"
+   ],
+   [
+    "The range of a scaling law",
+    "M1.38",
+    "Scaling and branching"
+   ],
+   [
+    "Newton's method for the opening quadratic",
+    "M1.39",
+    "The original quadratic"
+   ],
+   [
+    "The two basins of the original quadratic",
+    "M1.39",
+    "The original quadratic"
+   ],
+   "Topics in Part I",
+   "Topics in Part II",
+   "Topics in Part III",
+   [
+    "Reflecting a point",
+    "M1.40",
+    "Conjugation and division"
+   ],
+   [
+    "Which rotation gives the quotient?",
+    "M1.40",
+    "Conjugation and division"
+   ],
+   [
+    "A length from two signed coordinates",
+    "M1.41",
+    "Distance and quadrant"
+   ],
+   [
+    "A tangent does not specify a quadrant",
+    "M1.41",
+    "Distance and quadrant"
+   ],
+   [
+    "Recovering a radius and an angle",
+    "M1.42",
+    "Polar form and a sixth power"
+   ],
+   [
+    "Six multiplications by the same number",
+    "M1.42",
+    "Polar form and a sixth power"
+   ],
+   [
+    "Three ways to cube to one",
+    "M1.43",
+    "Two cubic equations"
+   ],
+   [
+    "All three cube roots of minus eight",
+    "M1.43",
+    "Two cubic equations"
+   ],
+   [
+    "A square with no vertex on an axis",
+    "M1.44",
+    "Two sets of fourth roots"
+   ],
+   [
+    "What changes when the target is sixteen?",
+    "M1.44",
+    "Two sets of fourth roots"
+   ],
+   [
+    "A quadratic centred at one",
+    "M1.45",
+    "Quadratics and square roots"
+   ],
+   [
+    "A square root with two nonzero coordinates",
+    "M1.45",
+    "Quadratics and square roots"
+   ],
+   [
+    "A disk and its boundary",
+    "M1.46",
+    "A disk and an open arc"
+   ],
+   [
+    "Which half of the circle?",
+    "M1.46",
+    "A disk and an open arc"
+   ],
+   [
+    "The first return to zero",
+    "M1.47",
+    "Period two and escape"
+   ],
+   [
+    "At which step is escape certain?",
+    "M1.47",
+    "Period two and escape"
+   ],
+   [
+    "A pixel represents a parameter",
+    "M1.48",
+    "Two planes for one map"
+   ],
+   [
+    "A pixel represents a starting point",
+    "M1.48",
+    "Two planes for one map"
+   ],
+   [
+    "Combining two contributions",
+    "M1.49",
+    "Phase and interference"
+   ],
+   [
+    "A phase that changes a probability",
+    "M1.49",
+    "Phase and interference"
+   ],
+   "Topics in Part IV"
+  ]
+ },
+ {
+  "id": 2,
+  "title": "Initial values and first-order methods",
+  "root": "Corso/02/",
+  "pdf": "Corso/02/Slide/Modulo_02/Modulo_02_en.pdf",
+  "topics": 70,
+  "exercises": "40",
+  "slides": [
+   "Initial values and first-order methods",
+   "Contents",
+   [
+    "Which population will reach 450 first?",
+    "M2.40",
+    "Two models for one lake"
+   ],
+   [
+    "Two rate laws with the same initial slope",
+    "M2.40",
+    "Two models for one lake"
+   ],
+   [
+    "Newton and Leibniz on rates of change",
+    "M2.02",
+    "Newton and Leibniz"
+   ],
+   [
+    "Newton's temperature scale in 1701",
+    "M2.02",
+    "Newton and Leibniz"
+   ],
+   [
+    "The unknown is a function",
+    "M2.03",
+    "Order and initial data"
+   ],
+   [
+    "An oscillation from the first module",
+    "M2.03",
+    "Order and initial data"
+   ],
+   [
+    "Linear and nonlinear equations",
+    "M2.04",
+    "Linearity and autonomy"
+   ],
+   [
+    "Does the clock change the slope?",
+    "M2.04",
+    "Linearity and autonomy"
+   ],
+   [
+    "The Cauchy problem",
+    "M2.08",
+    "The Cauchy problem"
+   ],
+   [
+    "Constructing a direction field",
+    "M2.09",
+    "Direction fields"
+   ],
+   [
+    "Two rates of exponential growth",
+    "M2.09",
+    "Direction fields"
+   ],
+   [
+    "Two rates of exponential decay",
+    "M2.09",
+    "Direction fields"
+   ],
+   [
+    "A moving line of zero slope",
+    "M2.10",
+    "Zero slopes"
+   ],
+   [
+    "Local existence and uniqueness",
+    "M2.11",
+    "Existence and uniqueness"
+   ],
+   [
+    "Why two solutions cannot cross",
+    "M2.11",
+    "Existence and uniqueness"
+   ],
+   [
+    "Peano and a solution that can wait",
+    "M2.11",
+    "Existence and uniqueness"
+   ],
+   [
+    "Picard's successive approximations",
+    "M2.12",
+    "Picard iteration"
+   ],
+   [
+    "How accurate is the third approximation?",
+    "M2.12",
+    "Picard iteration"
+   ],
+   [
+    "Separation of variables",
+    "M2.14",
+    "Separation of variables"
+   ],
+   [
+    "Equilibria lost through division",
+    "M2.15",
+    "Equilibrium solutions"
+   ],
+   [
+    "The natural growth equation",
+    "M2.16",
+    "Natural growth"
+   ],
+   [
+    "Doubling time and half-life",
+    "M2.16",
+    "Natural growth"
+   ],
+   [
+    "A finite interval of existence",
+    "M2.17",
+    "Maximal intervals"
+   ],
+   [
+    "The initial point selects an interval",
+    "M2.17",
+    "Maximal intervals"
+   ],
+   [
+    "A separable equation with singular lines",
+    "M2.18",
+    "An implicit cubic"
+   ],
+   [
+    "An implicit family of curves",
+    "M2.18",
+    "An implicit cubic"
+   ],
+   [
+    "Selecting the upper branch",
+    "M2.19",
+    "Selecting a branch"
+   ],
+   [
+    "Where the upper solution ends",
+    "M2.19",
+    "Selecting a branch"
+   ],
+   [
+    "Two semicircles and two initial values",
+    "M2.20",
+    "Semicircles and extra factors"
+   ],
+   [
+    "A factor can add a spurious branch",
+    "M2.20",
+    "Semicircles and extra factors"
+   ],
+   [
+    "A cooling experiment",
+    "M2.01",
+    "The cooling experiment"
+   ],
+   [
+    "Two readings and two predictions",
+    "M2.01",
+    "The cooling experiment"
+   ],
+   [
+    "Newton's cooling model",
+    "M2.21",
+    "Estimating a cooling rate"
+   ],
+   [
+    "Estimating the cooling rate",
+    "M2.21",
+    "Estimating a cooling rate"
+   ],
+   [
+    "Time to reach the target",
+    "M2.21",
+    "Estimating a cooling rate"
+   ],
+   [
+    "Testing the cooling prediction",
+    "M2.39",
+    "An independent reading"
+   ],
+   [
+    "A mass balance for a mixing tank",
+    "M2.22",
+    "A mixing tank"
+   ],
+   [
+    "A concentration threshold",
+    "M2.22",
+    "A mixing tank"
+   ],
+   [
+    "Malthus and geometric growth",
+    "M2.26",
+    "Malthus and Verhulst"
+   ],
+   [
+    "Verhulst's correction to exponential growth",
+    "M2.26",
+    "Malthus and Verhulst"
+   ],
+   [
+    "Carrying capacity and equilibria",
+    "M2.28",
+    "Capacity and phase lines"
+   ],
+   [
+    "A phase line for logistic growth",
+    "M2.28",
+    "Capacity and phase lines"
+   ],
+   [
+    "Partial fractions for the logistic equation",
+    "M2.29",
+    "Logistic integration"
+   ],
+   [
+    "Integrating the two fractions",
+    "M2.29",
+    "Logistic integration"
+   ],
+   [
+    "Solving for the population",
+    "M2.29",
+    "Logistic integration"
+   ],
+   [
+    "Checking the explicit solution",
+    "M2.30",
+    "Checking the solution"
+   ],
+   [
+    "Four initial populations",
+    "M2.30",
+    "Checking the solution"
+   ],
+   [
+    "The fastest stage of growth",
+    "M2.31",
+    "Growth and target times"
+   ],
+   [
+    "Time to reach a specified fraction",
+    "M2.31",
+    "Growth and target times"
+   ],
+   [
+    "The lake in units of capacity",
+    "M2.41",
+    "The lake by separation"
+   ],
+   [
+    "The odds grow exponentially",
+    "M2.41",
+    "The lake by separation"
+   ],
+   [
+    "The first time the lake reaches 450 fish",
+    "M2.41",
+    "The lake by separation"
+   ],
+   [
+    "What makes an equation linear?",
+    "M3.02",
+    "Linear equations"
+   ],
+   [
+    "The order and the leading coefficient",
+    "M3.02",
+    "Linear equations"
+   ],
+   [
+    "Adding solutions",
+    "M3.03",
+    "Superposition and the product rule"
+   ],
+   [
+    "A factor that produces a derivative",
+    "M3.03",
+    "Superposition and the product rule"
+   ],
+   [
+    "The integrating factor",
+    "M3.04",
+    "The integrating factor"
+   ],
+   [
+    "How long does an input persist?",
+    "M3.04",
+    "The integrating factor"
+   ],
+   [
+    "An initial condition away from zero",
+    "M3.04",
+    "The integrating factor"
+   ],
+   [
+    "Can immigration sustain an island colony?",
+    "M3.05",
+    "An island colony"
+   ],
+   [
+    "When will the colony reach 200 birds?",
+    "M3.05",
+    "An island colony"
+   ],
+   [
+    "A marked cohort with increasing mortality",
+    "M3.06",
+    "Survival of marked birds"
+   ],
+   [
+    "Survival in successive five-year periods",
+    "M3.06",
+    "Survival of marked birds"
+   ],
+   [
+    "A growing spring population of voles",
+    "M3.07",
+    "Seasonal growth in a meadow"
+   ],
+   [
+    "Seasonal growth over a full year",
+    "M3.07",
+    "Seasonal growth in a meadow"
+   ],
+   [
+    "A constant solution in a changing field",
+    "M3.08",
+    "A changing direction field"
+   ],
+   [
+    "The solution through a given point",
+    "M3.08",
+    "A changing direction field"
+   ],
+   [
+    "Dividing by a variable coefficient",
+    "M3.09",
+    "A logarithmic solution"
+   ],
+   [
+    "Where does the solution turn?",
+    "M3.09",
+    "A logarithmic solution"
+   ],
+   [
+    "The same factor with a new input",
+    "M3.10",
+    "A singular coefficient"
+   ],
+   [
+    "Which curve can pass through zero?",
+    "M3.10",
+    "A singular coefficient"
+   ],
+   [
+    "When the room temperature changes",
+    "M3.11",
+    "A warming room"
+   ],
+   [
+    "A probe in a warming room",
+    "M3.11",
+    "A warming room"
+   ],
+   [
+    "The probe reaches its minimum",
+    "M3.11",
+    "A warming room"
+   ],
+   [
+    "A power of the unknown",
+    "M4.02",
+    "The Bernoulli substitution"
+   ],
+   [
+    "The linear equation for the new variable",
+    "M4.02",
+    "The Bernoulli substitution"
+   ],
+   [
+    "A reciprocal term in the rate",
+    "M4.03",
+    "A reciprocal term"
+   ],
+   [
+    "An integrating factor of inverse cube",
+    "M4.03",
+    "A reciprocal term"
+   ],
+   [
+    "Where does the upper branch end?",
+    "M4.04",
+    "An endpoint at zero"
+   ],
+   [
+    "A fractional exponent",
+    "M4.05",
+    "A fractional exponent"
+   ],
+   [
+    "A zero of the transformed solution",
+    "M4.05",
+    "A fractional exponent"
+   ],
+   [
+    "The missing zero solution",
+    "M4.06",
+    "The missing solution"
+   ],
+   [
+    "Capital per worker",
+    "M4.07",
+    "Capital per worker"
+   ],
+   [
+    "An equilibrium in transformed units",
+    "M4.07",
+    "Capital per worker"
+   ],
+   [
+    "Which gap halves first?",
+    "M4.08",
+    "Waiting to leave zero"
+   ],
+   [
+    "Can growth start from zero?",
+    "M4.08",
+    "Waiting to leave zero"
+   ],
+   [
+    "A cubic growth term",
+    "M4.09",
+    "An inverse square"
+   ],
+   [
+    "Two possible signs",
+    "M4.09",
+    "An inverse square"
+   ],
+   [
+    "Predicting a minimum from the field",
+    "M4.10",
+    "A minimum in the field"
+   ],
+   [
+    "The reciprocal of a population fraction",
+    "M2.42",
+    "The lake by substitution"
+   ],
+   [
+    "One linear equation for the same lake",
+    "M2.42",
+    "The lake by substitution"
+   ],
+   [
+    "What each substitution excludes",
+    "M2.42",
+    "The lake by substitution"
+   ],
+   [
+    "Curvature separates the two predictions",
+    "M2.42",
+    "The lake by substitution"
+   ],
+   [
+    "Which census would distinguish the laws?",
+    "M2.42",
+    "The lake by substitution"
+   ],
+   [
+    "A different law for crowding",
+    "M4.13",
+    "Alternative crowding laws"
+   ],
+   [
+    "Time to reach 400 fish",
+    "M4.13",
+    "Alternative crowding laws"
+   ],
+   [
+    "At which stock is recruitment greatest?",
+    "M4.14",
+    "Peak recruitment"
+   ],
+   [
+    "Essex in Verhulst's 1838 paper",
+    "M2.27",
+    "The Essex registers"
+   ],
+   [
+    "Reconstructing a curve from three counts",
+    "M2.32",
+    "Fitting three counts"
+   ],
+   [
+    "An intermediate year in the Essex table",
+    "M2.32",
+    "Fitting three counts"
+   ],
+   [
+    "Three observations can give an impossible capacity",
+    "M2.43",
+    "An inadmissible capacity"
+   ],
+   [
+    "What did the first three counts predict?",
+    "M2.43",
+    "An inadmissible capacity"
+   ],
+   [
+    "What do the other eighteen years show?",
+    "M2.43",
+    "An inadmissible capacity"
+   ],
+   [
+    "A fixed withdrawal from a growing stock",
+    "M2.33",
+    "A fixed withdrawal"
+   ],
+   [
+    "Two equilibria for the same withdrawal",
+    "M2.33",
+    "A fixed withdrawal"
+   ],
+   [
+    "At the withdrawal threshold",
+    "M2.34",
+    "The threshold"
+   ],
+   [
+    "Coalescing equilibria",
+    "M2.34",
+    "The threshold"
+   ],
+   [
+    "Why the reciprocal stops working",
+    "M2.44",
+    "From Bernoulli to Riccati"
+   ],
+   [
+    "What happens when the lake is empty?",
+    "M2.44",
+    "From Bernoulli to Riccati"
+   ],
+   [
+    "Two laws, one tangent",
+    "E2.01",
+    "Two laws, one tangent"
+   ],
+   [
+    "Constructing a slope field",
+    "E2.04",
+    "Constructing a slope field"
+   ],
+   [
+    "A moving zero of the slope",
+    "E2.05",
+    "A moving zero of the slope"
+   ],
+   [
+    "When can a solution wait?",
+    "E2.06",
+    "When can a solution wait?"
+   ],
+   [
+    "The solution lost by division",
+    "E2.09",
+    "The solution lost by division"
+   ],
+   [
+    "Which side of the pole?",
+    "E2.11",
+    "Which side of the pole?"
+   ],
+   [
+    "Cooling to a target",
+    "E2.14",
+    "Cooling to a target"
+   ],
+   [
+    "Salt in a tank",
+    "E2.16",
+    "Salt in a tank"
+   ],
+   [
+    "Starting at time one",
+    "E2.18",
+    "Starting at time one"
+   ],
+   [
+    "Immigration into a colony",
+    "E2.19",
+    "Immigration into a colony"
+   ],
+   [
+    "The leading coefficient vanishes",
+    "E2.23",
+    "The leading coefficient vanishes"
+   ],
+   [
+    "When a square root reaches zero",
+    "E2.27",
+    "When a square root reaches zero"
+   ],
+   [
+    "Inverting a fractional power",
+    "E2.28",
+    "Inverting a fractional power"
+   ],
+   [
+    "The lake by separation",
+    "E2.35",
+    "The lake by separation"
+   ],
+   [
+    "A census one year later",
+    "E2.37",
+    "A census one year later"
+   ],
+   [
+    "A negative capacity",
+    "E2.39",
+    "A negative capacity"
+   ],
+   "Index I",
+   "Index II",
+   "Index III",
+   "Index IV",
+   "Index V",
+   "Index VI",
+   "Readings and historical sources"
+  ]
+ }
+];

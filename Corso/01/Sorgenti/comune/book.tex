@@ -1,0 +1,118 @@
+% AMM. Shared page geometry and content for print and teacher editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,graphicx,adjustbox,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\displayfont{chakra-petch-700.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{writing}{HTML}{152733}
+\definecolor{primary}{HTML}{006C9C}
+\definecolor{secondary}{HTML}{A44A0C}
+\definecolor{tertiary}{HTML}{00776A}
+\definecolor{dimline}{HTML}{536677}
+\definecolor{thinrule}{HTML}{D6E3E9}
+\colorlet{paper}{white}
+\input{comune/complex_practice.tex}
+\newcommand{\ii}{i}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\newcommand{\Arg}{\operatorname{Arg}}
+\newcommand{\cis}{\operatorname{cis}}
+\newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
+\hypersetup{pdftitle={AMM 01. Complex numbers and iteration. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{empty}
+\newcommand{\rubric}[1]{{\ttfamily\small\color{primary}#1}}
+\newcommand{\ruleline}{\par{\color{thinrule}\hrule height .7pt}\par}
+\newcommand{\headrow}[1]{%
+\noindent\raisebox{-.32\height}{\colorbox{writing}{\includegraphics[height=18pt]{comune/marchio.pdf}}}\hspace{9pt}{\displayfont\large ARS MODELLANDI MATHEMATICA}\hfill\rubric{01\quad / \quad #1}\par\vspace{7pt}\ruleline\vspace{12pt}}
+\newcommand{\footrow}{\par\vfill\ruleline\vspace{8pt}
+{\footnotesize\color{dimline} M. De Corato\quad / \quad AMM\quad / \quad\kind\hfill\hyperlink{contents}{\textcolor{primary}{Contents}}\qquad\hyperlink{reference}{\textcolor{primary}{Reference}}\qquad{\ttfamily\thepage\ / 34}}\par\newpage}
+\newcommand{\SectionTitle}[1]{{\displayfont\fontsize{28}{32}\selectfont #1\par}\vspace{9pt}}
+\newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
+\newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
+\newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
+\newcommand{\studentgrid}{\AMMplane{0}{}}
+\newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
+\newcommand{\Problem}[8]{%
+\begin{minipage}[t][307pt][t]{\linewidth}
+\hypertarget{ex#1}{}%
+\makebox[40pt][l]{\displayfont\Large\color{primary}#1}\adjustbox{max width=.70\linewidth}{\displayfont\large #2}\hfill\rubric{#8}\par\vspace{7pt}
+\begin{minipage}[t]{\linewidth}\raggedright\fontsize{11.3}{14.6}\selectfont #3\end{minipage}\par\vspace{11pt}
+\begin{minipage}[c]{.615\linewidth}
+\raggedright\fontsize{10.8}{14.1}\selectfont
+\ifanswers
+\promptlabel{METHOD}#4\par\medskip
+\promptlabel{PITFALL}#5\par\medskip
+\promptlabel{CHECK}#6
+\else
+\rubric{WORKING}\par\vspace{7pt}
+\foreach \row in {1,...,7}{\vspace{19pt}\ruleline}
+\fi
+\end{minipage}\hfill
+\begin{minipage}[c]{.36\linewidth}\centering
+\resizebox{\linewidth}{!}{\ifanswers\AMMdiagram{#1}\else\studentgrid\fi}
+\end{minipage}\par\vfill
+\ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
+{\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
+\end{minipage}\par}
+\begin{document}
+\color{writing}\raggedright
+\hypertarget{contents}{}\pdfbookmark[0]{Complex numbers and iteration}{start}
+\headrow{COMPLEX NUMBERS}
+\SectionTitle{\kind}
+{\large Complex numbers and iteration\par}\vspace{15pt}
+\ifanswers
+Use the same page as the student edition. Ask for a prediction first. Draw the figure, work through the algebra and finish with the independent check. The slide number below each solution points to the relevant calculation.\par
+\else
+Write your reasoning beside each diagram. Choose a scale and mark it on both axes. If a proposed solution fails your check, identify the first step that changed the answer.\par
+\fi
+\vspace{18pt}\lead{Problem class}
+Start with \E{6}, \E{7}, \E{8}, \E{9} and \E{10}. Use \E{14} to connect powers to rotations. Compare \E{16} with \E{61}, then solve \E{17}, \E{18} and \E{24}. Finish with the two orbits in \E{62} and \E{63}. Select any number to open its page.\par
+\vspace{19pt}\lead{Find an exercise}
+\entry{1}{01–10}{Coordinates, conjugation, division and angles}
+\entry{11}{11–18}{Products, powers and roots}
+\entry{19}{19–26}{Distances, circles and half-planes}
+\entry{27}{27–32}{Euler's formula, angle addition and transformations}
+\entry{33}{33–40}{Conics, inversion and further roots}
+\entry{41}{41–50}{Regular polygons, area and rotation}
+\entry{51}{51–60}{Loci, arguments and rational maps}
+\entry{61}{61–64}{A cubic, two orbits and the effect of phase}
+\vspace{8pt}\lead{Further questions}
+Compare \E{24} and \E{53}. How much of a boundary survives an angle condition? In \E{64}, explain why two contributions of the same size can give a zero amplitude.\par
+\vfill{\small\color{dimline}Exercises 1–60 follow the numbering of M. De Corato's \emph{Complex Numbers} booklet. Exercises 61–64 extend the lecture. The diagrams were drawn in TikZ for this edition.}\par
+\footrow
+\hypertarget{reference}{}\pdfbookmark[0]{Reference}{ref}
+\headrow{REFERENCE}
+\SectionTitle{Five checks for a calculation}
+\lead{1\quad Write the two coordinates}
+For $z=x+iy$, the imaginary part is the real number $y$. Conjugation reflects the point in the real axis. The distance from $z$ to $w$ is $|z-w|$.
+\[
+ \bar z=x-iy,\qquad z\bar z=x^2+y^2,\qquad \frac zw=\frac{z\bar w}{|w|^2}\quad(w\ne0).
+\]
+\lead{2\quad Locate the quadrant}
+For $z\ne0$, let $r=|z|$ and $\theta=\Arg z\in(-\pi,\pi]$. Angles differing by a full turn give the same point. At zero the argument is undefined.
+\[
+ \cis(\theta)=\cos\theta+i\sin\theta=e^{i\theta},\qquad z=r\cis(\theta).
+\]
+\lead{3\quad Count the roots}
+For $n\ge1$ and $r>0$, start from the complete set of arguments $\theta+2k\pi$. The $n$ solutions of $w^n=z$ are
+\[
+ w_k=r^{1/n}\cis\!\left(\frac{\theta+2k\pi}{n}\right),\qquad k=0,\ldots,n-1.
+\]
+At $z=0$ there is one distinct root. Verify a candidate by raising it to the original power.\par\vspace{14pt}
+\lead{4\quad Test the boundary}
+For a locus, first exclude points where the expression has no meaning. Test one point on each side and one on the boundary. For a prescribed argument, the direction along the ray matters as much as its slope.\par\vspace{15pt}
+\lead{5\quad Specify the variable in an iteration}
+Set $z_{n+1}=z_n^2+c$. In the parameter plane, fix $z_0=0$ and vary $c$. In the dynamical plane, choose one parameter and vary $z_0$. An exact repeat proves periodic behaviour from that point onward. A finite list of small values alone cannot prove boundedness.\par
+\vfill\ruleline\vspace{9pt}
+{\small\color{dimline}Lecture references use the 106-page edition of Module 01. The first 85 pages retain their original numbers. For the workshop index, turn to slide 106.}\par
+\footrow
+\input{comune/problems.tex}
+\end{document}

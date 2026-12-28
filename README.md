@@ -4,17 +4,30 @@
 
 **Marzio De Corato**, Università Cattolica del Sacro Cuore (UNICATT)
 
-**[Open the study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/)** · [Programme](#programme) · [Laboratory](#laboratory) · [TeX sources](#tex-sources) · [References](#references)
+**[Open the study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/)** · [Programme](#differential-equations-and-mathematical-modelling) · [Laboratory](#laboratory) · [TeX sources](#tex-sources) · [References](#references)
 
 *The course is in English. The **Slides** and **Notes** links open two PDFs with identical page numbering.*
 
+## Differential Equations and Mathematical Modelling
+
+The revised course begins with complex arithmetic and uses initial value problems to compare models. Each study page includes questions, figures, a numerical laboratory and four matching documents.
+
+| Module | Study guide | Lecture | Problem class | Sources |
+| --- | --- | --- | --- | --- |
+| 01 | [Complex numbers and iteration](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/01/) | [Slides](Corso/01/Slide/Modulo_01/Modulo_01_en.pdf) · [Notes](Corso/01/Slide/Modulo_01/Modulo_01_notes_en.pdf) | [Exercises](Corso/01/Slide/Modulo_01/AMM_01_Practice.pdf) · [Solutions](Corso/01/Slide/Modulo_01/AMM_01_Solutions.pdf) | [Files](Corso/01/README.md) |
+| 02 | [Initial values and first-order methods](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/) | [Slides](Corso/02/Slide/Modulo_02/Modulo_02_en.pdf) · [Notes](Corso/02/Slide/Modulo_02/Modulo_02_notes_en.pdf) | [Exercises](Corso/02/Slide/Modulo_02/AMM_02_Practice.pdf) · [Solutions](Corso/02/Slide/Modulo_02/AMM_02_Solutions.pdf) | [Files](Corso/02/README.md) |
+
+Open each study guide for the interactive version. To study offline, keep the module directory intact and open its `index.html`. Rebuild a module from the repository root with `bash build.sh corso 01`, replacing `01` with its number.
+
+## Previous edition
+
 A thermometer reads 80 °C, then 50 °C two minutes later. When will it reach 35 °C? Two models fit both readings. One predicts three minutes, the other four. The choice depends on what we assume about the rate of cooling.
 
-The seven modules develop the mathematics behind predictions of this kind. A quadratic equation introduces complex numbers and rotations. Differential equations describe cooling, growth and harvesting. When a channel opens between two lakes, we need a system of equations to follow both populations. A Laplace transform lets us compare two schedules for releasing fish into a lake. A Markov chain follows an individual fish from lake to lake and gives the probability of arriving by a deadline. Each module returns to its opening problem after developing the necessary methods.
+The original seven modules develop the mathematics behind predictions of this kind. A quadratic equation introduces complex numbers and rotations. Differential equations describe cooling, growth and harvesting. When a channel opens between two lakes, we need a system of equations to follow both populations. A Laplace transform lets us compare two schedules for releasing fish into a lake. A Markov chain follows an individual fish from lake to lake and gives the probability of arriving by a deadline. Each module returns to its opening problem after developing the necessary methods.
 
 <p align="center"><img src="sito/anteprima.png" width="100%" alt="Four lecture slides showing the Douady rabbit, a direction field, the peak of an adult population and a predator–prey phase portrait"></p>
 
-## Programme
+### Programme
 
 Select a module title for the reading guide. Each topic links to a worked question, the relevant slides and the corresponding teaching notes.
 

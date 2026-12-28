@@ -1,0 +1,28 @@
+THE LAKE  /  YEARS AND FISH
+Time       Logistic   Matched exponential
+ 0.000      150.000      150.000
+ 0.250      179.834      180.935
+ 0.500      212.797      218.249
+ 1.000      285.220      317.550
+ 1.099      300.000      341.926
+ 2.000      426.741      672.253
+ 2.197      450.000      779.423
+ 3.000      522.029     1423.160
+First arrival at 450  2.197225 years for logistic growth, 1.464816 years for exponential growth
+
+THE PROBLEM CLASS
+Cooling at 4 minutes 35.0
+Mixing threshold 2.87823 min
+Island threshold 3.46574 years
+Cohort survival from five to ten 0.13534
+Voles at twelve months 393.31
+Probe minimum 6.01820 min
+Peak with squared crowding 346.41 fish
+
+ESSEX  /  REGISTER COUNTS
+Dates [1811, 1821, 1831] q 0.598957156  K 370383.514  r 0.051256521/year
+  Interpolation check in 1816  272052.89   error +1782.89
+  Largest held-out absolute error in 1815 signed error +2163.65
+Dates [1811, 1816, 1821] q 0.938843236  K -3290657.881  r 0.012621352/year
+  Reject negative capacity. Formal 1831 value 332290.20  error +15057.20
+All checks passed.

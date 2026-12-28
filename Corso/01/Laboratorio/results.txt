@@ -1,0 +1,23 @@
+Sensor reading (1+2j)
+Fourth roots [(1.7320508075688772+1j), (-1.0000000000000004+1.732050807568877j), (-1.7320508075688772-1.0000000000000002j), (1.0000000000000002-1.7320508075688772j)]
+Points on the circle 101
+Separation at 1/8 s 2.0
+Parameter (-0.2+0.6j) first escape None last modulus 0.47276
+Parameter (0.3+0.6j) first escape 15 last modulus 3.49763
+Parameter (-0.4+0.6j) first escape 26 last modulus 4.14224
+Parameter (0.285+0.01j) first escape 19 last modulus 2.00903
+Newton trajectory [(3-8j), (3-5j), (3-4.1j), (3-4.0012195j), (3-4.0000002j), (3-4j)]
+Newton trajectory [(3+8j), (3+5j), (3+4.1j), (3+4.0012195j), (3+4.0000002j), (3+4j)]
+
+Problem class
+61   Cube roots [(1+1.7320508j), (-2+0j), (1-1.7320508j)]
+     Largest residual 3.1e-15
+62   First six iterates including zero [0j, (-1+0j), 0j, (-1+0j), 0j, (-1+0j)]
+63   Escape for c = 1 ([0j, (1+0j), (2+0j), (5+0j)], 3)
+     Same parameter at two different budgets
+     14 steps undecided
+     15 steps escape at step 15
+64   Phase 0.00 pi, probabilities (1.000, 0.000)
+64   Phase 0.50 pi, probabilities (0.500, 0.500)
+64   Phase 1.00 pi, probabilities (0.000, 1.000)
+All checks passed.

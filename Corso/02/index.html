@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Initial values and first-order methods · Ars Modellandi Mathematica</title>
+<link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
+<script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
+<body><header><a class="brand" href="#modulo/2"><img src="sito/figures/amm.svg" alt="" width="42" height="42">ARS MODELLANDI MATHEMATICA</a><nav><a href="../../index.html#moduli">Course</a><a href="#route">Teaching route</a><a href="#topics">Topics</a><a href="#laboratory">Laboratory</a></nav></header>
+<main><div class="over">DIFFERENTIAL EQUATIONS &nbsp; / &nbsp; MODULE 02</div>
+<h1>Initial values and <br><span>first-order methods</span></h1>
+<nav class="docs" aria-label="Download course PDFs">
+<a href="Slide/Modulo_02/Modulo_02_en.pdf">Lecture <small>134 slides</small></a>
+<a href="Slide/Modulo_02/Modulo_02_notes_en.pdf">Teaching notes <small>134 pages</small></a>
+<a href="Slide/Modulo_02/AMM_02_Practice.pdf">Exercises <small>40 problems</small></a>
+<a href="Slide/Modulo_02/AMM_02_Solutions.pdf">Solutions <small>40 answers</small></a></nav>
+<section id="study" tabindex="-1"><div class="feature"><article><div id="code" class="over"></div>
+<h2 id="question"></h2><details id="reveal"><summary>Worked answer</summary><p id="answer"></p></details>
+<nav class="small" id="links" aria-label="Resources for this topic"></nav></article>
+<figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
+<nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
+<noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>Which population will reach 450 fish first?</h2>
+<p>Begin with 150 fish and an initial growth rate of 112.5 fish per year. Use the field to interpret the initial slope. Solve the lake problem by separation and then by a change of variable. Compare both forecasts with a new count.</p>
+<div class="steps">
+<a href="#lezione/M2.40"><b>02.1</b><span>Initial values and direction fields</span><em>3–20</em></a>
+<a href="#lezione/M2.14"><b>02.2</b><span>Separation and population growth</span><em>21–54</em></a>
+<a href="#lezione/M3.02"><b>02.3</b><span>Linear equations and integrating factors</span><em>55–76</em></a>
+<a href="#lezione/M4.02"><b>02.4</b><span>Bernoulli equations and the lake</span><em>77–99</em></a>
+<a href="#lezione/M2.27"><b>02.5</b><span>Historical data and harvesting</span><em>100–111</em></a>
+<a href="#lezione/E2.01"><b>Class</b><span>Sixteen worked problems</span><em>112–127</em></a></div>
+<h3>At the board</h3><p>Give the class the student sheets first. Use exercises 4 and 5 together to locate a minimum. Pair 35 and 37 to test the lake model. Close with the three Essex counts in 39.</p>
+<nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
+<section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
+<div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
+<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>The lake and the Essex registers</h2>
+<h3>1. Same initial slope, different forecasts</h3>
+<p>Fix the carrying capacity at 600 fish. Adjust the starting stock and the intrinsic rate r. The exponential model uses the initial per capita rate r(1 − N₀/600) for the entire experiment.</p>
+<div class="controls inputs"><label>Initial stock <input id="stock" type="range" min="0" max="600" step="10" value="150"><output id="initial" for="stock"></output></label>
+<label>Rate per year <input id="rate" type="range" min="0.25" max="1.50" step="0.05" value="1"><output id="intrinsic" for="rate"></output></label>
+<label>Years <input id="time" type="range" min="0" max="4" step="0.01" value="1"><output id="years" for="time"></output></label></div>
+<p id="slope"></p>
+<table aria-live="polite"><thead><tr><th>Model</th><th>Fish at selected time</th><th>Years to at least 450</th></tr></thead>
+<tbody><tr><td>Logistic</td><td id="population"></td><td id="arrival"></td></tr><tr><td>Exponential</td><td id="exponential"></td><td id="earlier"></td></tr></tbody></table>
+<p id="verdict" aria-live="polite"></p>
+<button id="reset">Restore the lake example</button>
+<details><summary>Derive both times</summary><p>For 0 &lt; N₀ &lt; 450 the odds N/(600 − N) must increase from N₀/(600 − N₀) to 3. This takes ln(3(600 − N₀)/N₀)/r years. Under exponential growth the time is ln(450/N₀) divided by the matched per capita rate.</p></details>
+<nav class="small"><a href="#lezione/M2.41">Separation</a><a href="#lezione/M2.42">Bernoulli substitution</a><a href="#lezione/E2.37">Exercise 37</a></nav>
+<h3>2. Which three observations determine the curve?</h3>
+<p>Take 1811 as the first year and choose the spacing between successive counts. For each of the 21 years, compare the fitted expression with the register. A positive carrying capacity is essential to the interpretation.</p>
+<div class="controls"><label>Spacing <select id="interval"><option value="10">10 years</option><option value="5">5 years</option></select></label><label>Year to inspect <select id="census"></select></label></div>
+<p id="fit"></p><p id="decision" aria-live="polite"></p>
+<table><thead><tr><th>Year</th><th>Register</th><th>Fitted value</th><th>Fit − register</th></tr></thead>
+<tbody><tr><td id="year"></td><td id="recorded"></td><td id="predicted"></td><td id="error"></td></tr></tbody></table>
+<p id="comparison" aria-live="polite"></p>
+<details><summary>Recover the capacity</summary><p>Write v₀, v₁, v₂ for the reciprocal counts. With spacing h, the ratio q = (v₂ − v₁)/(v₁ − v₀) equals exp(−rh). Solve for 1/K = (v₁ − qv₀)/(1 − q). Check its sign before assigning a biological meaning to the fitted curve.</p></details>
+<nav class="small"><a href="#lezione/M2.43">Residuals and capacity</a><a href="Laboratorio/essex.csv" download>Register data</a><a href="Laboratorio/first_order.py" download>Python laboratory</a><a href="Laboratorio/results.txt">Sample output</a></nav></section>
+</main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 02</div>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Advanced_calculus_and_stochastic_processes">Original lectures</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf">Tong, Chapter 1</a><a href="https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf">Verhulst, 1838</a></nav>
+</footer></body></html>

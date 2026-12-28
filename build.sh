@@ -3,6 +3,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 base="$PWD"
+if [[ ${1:-} == corso ]]; then
+  case "${2:-all}" in
+    01|02) exec bash "Corso/$2/build.sh" "$2" ;;
+    all) for unit in 01 02; do bash "Corso/$unit/build.sh" "$unit"; done; exit 0 ;;
+    *) echo "Use bash build.sh corso [01|02|all]" >&2; exit 2 ;;
+  esac
+fi
 case "${1:-all}" in
   01|02|03|04|05|06|07) modules=("$1") ;;
   all) modules=(01 02 03 04 05 06 07) ;;

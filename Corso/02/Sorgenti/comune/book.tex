@@ -1,0 +1,124 @@
+% AMM. Shared page geometry and content for print and teacher editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,graphicx,adjustbox,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,plotmarks,positioning}
+\usepackage[hidelinks]{hyperref}
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\displayfont{chakra-petch-700.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{writing}{HTML}{152733}
+\definecolor{primary}{HTML}{006C9C}
+\definecolor{secondary}{HTML}{A44A0C}
+\definecolor{tertiary}{HTML}{00776A}
+\definecolor{dimline}{HTML}{536677}
+\definecolor{thinrule}{HTML}{D6E3E9}
+\colorlet{paper}{white}
+
+\colorlet{sfondo}{white}\colorlet{testo}{writing}\colorlet{chiaro}{writing}
+\colorlet{secondario}{dimline}\colorlet{corsoTesto}{writing}\colorlet{corsoGrigio}{dimline}
+\colorlet{azzurro}{primary}\colorlet{ambra}{secondary}\colorlet{pianoTeorico}{tertiary}
+\colorlet{griglia}{thinrule}\colorlet{bordo}{primary!50!white}
+\colorlet{corsoRosso}{red!70!black}\colorlet{corsoRossoScuro}{red!70!black}
+\colorlet{pianoFisico}{primary}\colorlet{pianoCodice}{secondary}
+\colorlet{fondoA}{primary!6!white}\colorlet{fondoB}{secondary!6!white}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\input{comune/lake.tex}
+\newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
+\hypersetup{pdftitle={AMM 02. Initial values and first-order methods. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{empty}
+\newcommand{\rubric}[1]{{\ttfamily\small\color{primary}#1}}
+\newcommand{\ruleline}{\par{\color{thinrule}\hrule height .7pt}\par}
+\newcommand{\headrow}[1]{%
+\noindent\raisebox{-.32\height}{\colorbox{writing}{\includegraphics[height=18pt]{comune/marchio.pdf}}}\hspace{9pt}{\displayfont\large ARS MODELLANDI MATHEMATICA}\hfill\rubric{02\quad / \quad #1}\par\vspace{7pt}\ruleline\vspace{12pt}}
+\newcommand{\footrow}{\par\vfill\ruleline\vspace{8pt}
+{\footnotesize\color{dimline} M. De Corato\quad / \quad AMM\quad / \quad\kind\hfill\hyperlink{contents}{\textcolor{primary}{Contents}}\qquad\hyperlink{reference}{\textcolor{primary}{Reference}}\qquad{\ttfamily\thepage\ / 22}}\par\newpage}
+\newcommand{\SectionTitle}[1]{{\displayfont\fontsize{28}{32}\selectfont #1\par}\vspace{9pt}}
+\newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
+\newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
+\newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
+\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
+\draw[dimline,->] (0,0)--(5.77,0);
+\draw[dimline,->] (0,0)--(0,4.77);
+\end{tikzpicture}}
+\newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
+\newcommand{\Problem}[8]{%
+\begin{minipage}[t][307pt][t]{\linewidth}
+\hypertarget{ex#1}{}%
+\makebox[40pt][l]{\displayfont\Large\color{primary}#1}\adjustbox{max width=.70\linewidth}{\displayfont\large #2}\hfill\rubric{#8}\par\vspace{7pt}
+\begin{minipage}[t]{\linewidth}\raggedright\fontsize{11.1}{14.3}\selectfont #3\end{minipage}\par\vspace{11pt}
+\begin{minipage}[c]{.59\linewidth}
+\raggedright\fontsize{10.8}{14.1}\selectfont
+\ifanswers
+\promptlabel{METHOD}#4\par\medskip
+\promptlabel{PITFALL}#5\par\medskip
+\promptlabel{CHECK}#6
+\else
+\rubric{WORKING}\par\vspace{7pt}
+\foreach \row in {1,...,7}{\vspace{19pt}\ruleline}
+\fi
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\centering
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\end{minipage}\par\vfill
+\ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
+{\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
+\end{minipage}\par}
+\begin{document}
+\color{writing}\raggedright
+\hypertarget{contents}{}\pdfbookmark[0]{Initial values and first-order methods}{start}
+\headrow{FIRST-ORDER EQUATIONS}
+\SectionTitle{\kind}
+{\large Initial values and first-order methods\par}\vspace{14pt}
+\ifanswers Use the same page as the student edition. Ask for a prediction first. Then work through the algebra and finish with the check. The slide below each problem points to the relevant lecture example.
+\else
+For each problem, state the interval and the initial value. Label the axes when sketching a field or a trajectory. Use the last line to record a check that does not repeat the calculation.
+\fi\par
+\vspace{19pt}\lead{Problem class}
+Classify the two growth laws in \E{1}. Compare a field and a solution in \E{4}, \E{5} and \E{6}. Test the limits of separation in \E{9} and \E{11}. Model cooling and mixing in \E{14} and \E{16}.\par\medskip
+Use an integrating factor in \E{18}, \E{19} and \E{23}. Recover the right branch in \E{27} and the missing solution in \E{28}. Finish with \E{35}, \E{37} and \E{39}. Select a number to open its page.\par
+\vspace{18pt}\lead{Find a problem}
+\entry{1}{01–08}{Initial values, direction fields and uniqueness}
+\entry{9}{09–16}{Separation, intervals, cooling and mixing}
+\entry{17}{17–24}{Integrating factors and population balances}
+\entry{25}{25–32}{Moving temperatures, Bernoulli equations and fishing}
+\entry{33}{33–40}{The lake, historical counts and model selection}
+\vspace{12pt}\lead{One question to carry through the module}
+Two populations start with the same count and the same slope. Which observation would help you decide between their growth laws? Return to exercise \E{1} after solving \E{37}. Explain what you would need to know about measurement uncertainty.\par
+\vfill{\small\color{dimline}The lake and probe values are illustrative. Exercises 38 and 39 use the Essex registers from Verhulst's 1838 table. The laboratory includes the register counts and the historical formula column separately. See lecture page 134 for the reading guide.}\par
+\footrow
+\hypertarget{reference}{}\pdfbookmark[0]{Reference}{ref}
+\headrow{REFERENCE}
+\SectionTitle{Choosing a method}
+\lead{1\quad Read the field}
+For $y'=f(t,y)$, a segment at $(a,b)$ has slope $f(a,b)$. A curve of zero slopes can move with time. A constant $c$ is an equilibrium only if $f(t,c)=0$ throughout the interval. Continuity and a local Lipschitz bound in $y$ give local existence and uniqueness.\par\vspace{15pt}
+\lead{2\quad Check every factor before dividing}
+For $y'=a(t)b(y)$, first test the zeros of $b$. On any branch avoiding those zeros, separate and integrate with an initial value $y(t_0)=y_0$.
+\[
+ \int_{y_0}^{y(t)}\frac{ds}{b(s)}=\int_{t_0}^{t}a(s)\,ds.
+\]
+\lead{3\quad Match a product derivative}
+On an interval where the leading coefficient is nonzero, reduce the linear equation to $y'+py=g$. For continuous $p$ and $g$ use
+\[
+ \mu(t)=\exp\!\left(\int_{t_0}^t p(s)\,ds\right),\qquad
+ y(t)=\frac{y_0+\int_{t_0}^t\mu(s)g(s)\,ds}{\mu(t)}.
+\]
+\lead{4\quad Recover the original branch}
+For $y'+py=qy^n$ with $n\ne0,1$, take $v=y^{1-n}$ on a branch where the power and the inverse make sense. The resulting equation is
+\[
+ v'+(1-n)pv=(1-n)q.
+\]
+The original initial value selects the sign. Check whether zero solves the original equation and whether the inverse introduces an endpoint.\par\vspace{13pt}
+\lead{5\quad Test a prediction}
+Check a proposed function in the equation and at the initial point. To test a model against observations, set aside a count before estimating the parameters. Throughout this booklet a signed error means prediction minus observation.\par
+\vfill\ruleline\vspace{9pt}{\small\color{dimline}All logarithms are natural. Rates use the time unit specified in each problem. An interval of existence is a connected interval containing the prescribed initial time.}\par
+\footrow
+\input{comune/problems.tex}
+\end{document}

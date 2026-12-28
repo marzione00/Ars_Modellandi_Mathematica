@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complex numbers and iteration · Ars Modellandi Mathematica</title>
+<link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
+<script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
+<body><header><a class="brand" href="#modulo/1"><img src="sito/figures/amm.svg" alt="" width="42" height="42">ARS MODELLANDI MATHEMATICA</a><nav><a href="../../index.html#moduli">Course</a><a href="#route">Teaching route</a><a href="#topics">Topics</a><a href="#laboratory">Laboratory</a></nav></header>
+<main><div class="over">DIFFERENTIAL EQUATIONS &nbsp; / &nbsp; MODULE 01</div>
+<h1>Complex numbers <span>and iteration</span></h1>
+<nav class="docs" aria-label="Download course PDFs">
+<a href="Slide/Modulo_01/Modulo_01_en.pdf">Lecture <small>106 slides</small></a>
+<a href="Slide/Modulo_01/Modulo_01_notes_en.pdf">Teaching notes <small>106 pages</small></a>
+<a href="Slide/Modulo_01/AMM_01_Practice.pdf">Exercises <small>64 problems</small></a>
+<a href="Slide/Modulo_01/AMM_01_Solutions.pdf">Solutions <small>64 answers</small></a></nav>
+<section id="study" tabindex="-1"><div class="feature"><article><div id="code" class="over"></div>
+<h2 id="question"></h2><details id="reveal"><summary>Worked answer</summary><p id="answer"></p></details>
+<nav class="small" id="links" aria-label="Resources for this topic"></nav></article>
+<figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
+<nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
+<noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>From the first rotation to a quadratic orbit</h2>
+<p>Start with real coordinates and the rule for completing a square. Each row opens the first question for a unit. The original page numbers stay fixed when you skip an extension.</p>
+<div class="steps">
+<a href="#lezione/M1.01"><b>01.1</b><span>From a quadratic to the Argand plane</span><em>2–15</em></a>
+<a href="#lezione/M1.08"><b>01.2</b><span>Lengths, angles and trigonometry</span><em>16–26</em></a>
+<a href="#lezione/M1.13"><b>01.3</b><span>Euler’s formula, powers and roots</span><em>27–39</em></a>
+<a href="#lezione/M1.28"><b>01.4</b><span>Quadratic orbits, the Mandelbrot set and Julia sets</span><em>54–66</em></a>
+<a href="#lezione/M1.40"><b>Class</b><span>Ten pairs of worked examples</span><em>86–105</em></a></div>
+<h3>At the board</h3><p>Work through exercises 6–10, 14, 16–18 and 24. Return to the cubic in 61, then compare the two orbits in 62 and 63. Keep 64 for the transition to Module 09.</p>
+<nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
+<section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
+<div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Class">Problem class</button><button data-mode="Extension">Extensions</button></div>
+<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>When can we stop iterating?</h2>
+<p>Use zₙ₊₁ = zₙ² + c. Choose a parameter, a starting point and a step limit. A strict crossing of the escape radius proves divergence. With no crossing, the calculation alone may leave the result open.</p>
+<div class="controls"><label>Parameter <select id="param"><option>−1</option><option>1</option><option>−2</option><option>0</option><option>0.3 + 0.6i</option><option>−0.2 + 0.6i</option><option>−6</option></select></label>
+<label>Start <select id="start"><option>0</option><option>1</option><option>i</option><option>3</option></select></label>
+<label>Steps <input id="budget" type="range" min="1" max="40" value="8"><output id="steps"></output></label></div>
+<p id="verdict" aria-live="polite"></p>
+<details><summary>Inspect the iterates</summary><table><thead><tr><th>n</th><th>Real</th><th>Imaginary</th><th>Modulus</th></tr></thead><tbody id="trail"></tbody></table></details>
+<p>Try c = 0.3 + 0.6i from zero with 14 and 15 steps. Next choose c = −6 and start at 3. Why would a universal radius of two give the wrong answer for this starting point?</p>
+<details><summary>Check the two experiments</summary><p>The first orbit crosses at step 15. In the second experiment, 3² − 6 = 3, so 3 is fixed. For an arbitrary start the test uses the larger of 2 and |c|.</p></details>
+<nav class="small"><a href="Laboratorio/complex_numbers.py" download>Python laboratory</a><a href="Laboratorio/results.txt">Sample output</a><a href="#lezione/M1.29">Proof of escape</a></nav></section>
+</main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 01</div>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Advanced_calculus_and_stochastic_processes">Original lectures</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf">Lyubich, Lecture 1</a></nav>
+</footer></body></html>

@@ -1,0 +1,36 @@
+# First-order models · Laboratory
+
+Open the [laboratory](../index.html#laboratory) in a browser or run the following command from the root of the archive. Python 3.9 or later is sufficient. The program uses only the standard library.
+
+```sh
+python3 Laboratorio/first_order.py
+```
+
+Compare your output with [results.txt](results.txt). The program checks the initial-value solutions by two formulas, a finite-difference residual at 500 points, equilibrium and threshold cases, selected exercises and both fits to the registers.
+
+## 1 · Designing a survey
+
+Begin with 150 fish, capacity 600 and an intrinsic rate of one per year. Before changing the time, calculate the exponential rate that gives the same initial tangent. Then use the controls to find the first year at which the forecasts differ by more than 30 fish.
+
+1. Write both forecasts at one year. Predict which one would be compatible with a hypothetical interval of 283 to 293 fish.
+2. Record the first time at which each reaches 450 fish. Explain the factor of nine in the logistic calculation using odds.
+3. Set the initial stock to zero, then 600. Which step in a reciprocal or separated derivation becomes illegal? Check the constant solutions directly.
+4. Reset the experiment. Keep the two rates matched at the origin and double the observation time from 0.1 to 0.2 years. Why does the gap nearly quadruple?
+
+### Checks
+
+The initial per capita rate is 0.75 per year. At one year the forecasts are 317.55 and 285.22 fish. The logistic estimate falls inside the specified interval. At the threshold the times are 1.465 and 2.197 years, respectively. At small times the gap is approximately 14.0625 times the square of elapsed time. Slides 92–96 give the calculation.
+
+## 2 · Identifying capacity from three dates
+
+The [CSV file](essex.csv) contains the annual Essex table for 1811–1831, as transcribed for the [AMM course](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones). The source is the [1838 paper by Verhulst](https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf). The units are people. The column `registers` holds the historical counts and `formula_1838` holds historical calculated values. Fit only the counts.
+
+1. Fit 1811, 1821 and 1831. Inspect the error at 1816 and identify the largest absolute discrepancy among the 18 unused years.
+2. Switch to 1811, 1816 and 1821. Check the reciprocal capacity before reporting a forecast. Why is the expression at 1831 only a formal extrapolation?
+3. Explain why the first experiment tests interpolation and the second can also test extrapolation. Distinguish the role of 1816 in the two fits.
+
+### Checks
+
+The ten-year spacing gives a capacity of about 370,384. The calculation exceeds the 1816 register by about 1,783. The largest absolute discrepancy occurs in 1815. With five-year spacing the fitted capacity is about −3.29 million. All three fitted values are exact in each case. The second capacity violates the assumed positive-capacity model. The program requires `formal=True` to evaluate that expression.
+
+For a written submission use exercises 35–39. Report units, the dates used for fitting, a check against an unused observation and a limitation of each model.

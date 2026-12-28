@@ -1,0 +1,42 @@
+% The chosen AMM mark. Run XeLaTeX from Sorgenti/comune to rebuild marchio.pdf.
+\documentclass[tikz,border=0pt]{standalone}
+\definecolor{Night}{HTML}{090B0D}
+\definecolor{Panel}{HTML}{0F1418}
+\definecolor{Blue}{HTML}{35B4FF}
+\definecolor{Amber}{HTML}{F2B648}
+\definecolor{Snow}{HTML}{F4F9FC}
+\newcommand{\Dark}{\colorlet{Primary}{Snow}\colorlet{Accent}{Blue}\colorlet{Observation}{Amber}\colorlet{Field}{Panel}}
+% One construction unit equals four PDF points. The mark uses a 48 by 48 grid.
+\newcommand{\Sheet}[4]{%
+  \begin{tikzpicture}[x=4bp,y=4bp,line cap=round,line join=round,
+                     every node/.style={inner sep=0pt,outer sep=0pt}]
+  \path[use as bounding box] (0,0) rectangle (#1,#2);
+  \begin{pgfinterruptboundingbox}
+  \if\relax\detokenize{#3}\relax\else\fill[#3] (0,0) rectangle (#1,#2);\fi
+  #4
+  \end{pgfinterruptboundingbox}
+  \end{tikzpicture}}
+\newcommand{\Hexagon}{(90:21.5)--(150:21.5)--(210:21.5)--(270:21.5)--(330:21.5)--(30:21.5)--cycle}
+\newcommand{\Heatvariant}{%
+% The Laplacian: engraved nabla, a raised numeral and circular level curves.
+\begin{scope}[shift={(-3,-.24)}]
+ \path[fill=Accent,even odd rule] (-10.85,7.50)--(10.85,7.50)--(0,-13.6)--cycle
+   (-6.25,4.90)--(6.25,4.90)--(0,-7.34)--cycle;
+ \draw[Primary,line width=3.05bp] (0,1.09) circle[radius=2.87];
+ \fill[Observation] (0,1.09) circle[radius=1.28];
+\end{scope}
+% Superscript 2
+\draw[Observation,line width=6.75bp,line cap=round]
+  (9.14,9.62) .. controls (9.63,12.13) and (13.99,11.88) .. (13.99,9.67)
+  .. controls (13.99,8.25) and (12.78,7.55) .. (11.96,6.93)
+  -- (9.33,4.74)--(14.10,4.74);
+}
+\newcommand{\Insignia}[3]{%
+ \begin{scope}[shift={(#2,#3)}]
+  \path[draw=Accent,fill=Field,line width=7.6bp] \Hexagon;
+  \csname #1variant\endcsname
+ \end{scope}}
+\begin{document}
+\Dark\Sheet{48}{48}{}{\Insignia{Heat}{24}{24}}
+\end{document}
+
