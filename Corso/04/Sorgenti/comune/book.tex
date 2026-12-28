@@ -1,0 +1,126 @@
+% AMM. Shared page geometry and content for print and teacher editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,graphicx,adjustbox,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,plotmarks,positioning}
+\usepackage[hidelinks]{hyperref}
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\displayfont{chakra-petch-700.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{writing}{HTML}{152733}
+\definecolor{primary}{HTML}{006C9C}
+\definecolor{secondary}{HTML}{A44A0C}
+\definecolor{tertiary}{HTML}{00776A}
+\definecolor{dimline}{HTML}{536677}
+\definecolor{thinrule}{HTML}{D6E3E9}
+\colorlet{testata}{primary!8!white}\colorlet{corsoRosa}{secondary!6!white}\colorlet{grigio}{dimline}\colorlet{paper}{white}
+
+\colorlet{sfondo}{white}\colorlet{testo}{writing}\colorlet{chiaro}{writing}
+\colorlet{secondario}{dimline}\colorlet{corsoTesto}{writing}\colorlet{corsoGrigio}{dimline}
+\colorlet{azzurro}{primary}\colorlet{ambra}{secondary}\colorlet{pianoTeorico}{tertiary}
+\colorlet{griglia}{thinrule}\colorlet{bordo}{primary!50!white}
+\colorlet{corsoRosso}{red!70!black}\colorlet{corsoRossoScuro}{red!70!black}
+\colorlet{pianoFisico}{primary}\colorlet{pianoCodice}{secondary}
+\colorlet{corsoVerdeChiaro}{tertiary!9!white}
+\colorlet{fondoA}{primary!6!white}\colorlet{fondoB}{secondary!6!white}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\input{comune/balances.tex}
+\newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
+\hypersetup{pdftitle={AMM 04. Linear systems and the phase plane. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{empty}
+\newcommand{\rubric}[1]{{\ttfamily\small\color{primary}#1}}
+\newcommand{\ruleline}{\par{\color{thinrule}\hrule height .7pt}\par}
+\newcommand{\headrow}[1]{%
+\noindent\raisebox{-.32\height}{\colorbox{writing}{\includegraphics[height=18pt]{comune/marchio.pdf}}}\hspace{9pt}{\displayfont\large ARS MODELLANDI MATHEMATICA}\hfill\rubric{04\quad / \quad #1}\par\vspace{7pt}\ruleline\vspace{12pt}}
+\newcommand{\footrow}{\par\vfill\ruleline\vspace{8pt}
+{\footnotesize\color{dimline} M. De Corato\quad / \quad AMM\quad / \quad\kind\hfill\hyperlink{contents}{\textcolor{primary}{Contents}}\qquad\hyperlink{reference}{\textcolor{primary}{Reference}}\qquad{\ttfamily\thepage\ / 22}}\par\newpage}
+\newcommand{\SectionTitle}[1]{{\displayfont\fontsize{28}{32}\selectfont #1\par}\vspace{9pt}}
+\newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
+\newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
+\newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
+\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
+\draw[dimline,->] (0,0)--(5.77,0);
+\draw[dimline,->] (0,0)--(0,4.77);
+\end{tikzpicture}}
+\newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
+\newcommand{\Problem}[8]{%
+\begin{minipage}[t][307pt][t]{\linewidth}
+\hypertarget{ex#1}{}%
+\makebox[40pt][l]{\displayfont\Large\color{primary}#1}\adjustbox{max width=.70\linewidth}{\displayfont\large #2}\hfill\rubric{#8}\par\vspace{7pt}
+\begin{minipage}[t]{\linewidth}\raggedright\fontsize{11.1}{14.3}\selectfont #3\end{minipage}\par\vspace{11pt}
+\begin{minipage}[c]{.59\linewidth}
+\raggedright\fontsize{10.8}{14.1}\selectfont
+\ifanswers
+\promptlabel{METHOD}#4\par\medskip
+\promptlabel{PITFALL}#5\par\medskip
+\promptlabel{CHECK}#6
+\else
+\rubric{WORKING}\par\vspace{7pt}
+\foreach \row in {1,...,7}{\vspace{19pt}\ruleline}
+\fi
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\centering
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\end{minipage}\par\vfill
+\ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
+{\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
+\end{minipage}\par}
+\begin{document}
+\color{writing}\raggedright
+\hypertarget{contents}{}\pdfbookmark[0]{Linear systems and the phase plane}{start}
+\headrow{LINEAR SYSTEMS}
+\SectionTitle{\kind}
+{\large Linear systems and the phase plane\par}\vspace{14pt}
+\ifanswers Use the same page as the student edition. Each solution includes a calculation, a likely error and an independent check. The slide number identifies a related lecture example.
+\else
+State what each component measures. Give the units of any rate and mark the direction of travel on each sketch. Check your answer in the original coordinates.
+\fi\par
+\vspace{19pt}\lead{Problem class}
+Use the two balances in \E{1} and \E{2}. Construct the saddle in \E{5} and \E{6} and separate the forcing in \E{8}. Compare the growing error in \E{10} with one turn of the spiral in \E{12}. Classify both matrices in \E{14}.\par\medskip
+Find the oscillator state in \E{17} and interpret the record in \E{20}. Return to the tanks in \E{23} and \E{25}. Locate the threshold in \E{30} and the period average in \E{35}. Use \E{37} and \E{40} to decide what a census reveals. Select a number to open the corresponding page.\par
+\vspace{18pt}\lead{Find a problem}
+\entry{1}{01–08}{Balances, eigenvectors and initial values}
+\entry{9}{09–16}{Nodes, saddles, spirals and repeated roots}
+\entry{17}{17–24}{Oscillators, sampling and the tank experiment}
+\entry{25}{25–32}{Unequal tanks, habitats and population thresholds}
+\entry{33}{33–40}{Closed orbits, fishing and compartment balances}
+\vspace{12pt}\lead{A measurement to discuss}
+Two tanks hold ten grams of dye between them. The total stays fixed for every pump setting. Which single measurement would distinguish slow exchange from fast exchange?
+\vfill{\small\color{dimline}The examples use illustrative rates and counts. Use positive populations for logarithmic derivatives. A constant catch ceases when the corresponding lake is empty.}\par
+\footrow
+\hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
+\headrow{REFERENCE SHEET}
+\SectionTitle{Five checks}
+\lead{1\quad Follow a single transfer}
+In a column state, a transfer from $j$ to $i$ at rate $kx_j$ contributes $-k$ in row $j$ and $+k$ in row $i$ of column $j$. For any constant row vector $w^T$,
+\[
+ (w^Tx)'=w^TMx+w^Tb(t).
+\]
+If $w^TM=0$ and $w^Tb(t)=0$, then $w^Tx$ stays fixed.\par\vspace{12pt}
+\lead{2\quad Test a proposed mode}
+Check $Mv=\lambda v$ with $v\ne0$. Given a particular solution $p$ and an eigenvector basis, determine the coefficients at time zero.
+\[
+ x(t)=p(t)+\sum_j c_j e^{\lambda_jt}v_j,\qquad \sum_j c_j v_j=x(0)-p(0).
+\]
+For a repeated root with $M=\lambda I+N$ and $N^2=0$, use $e^{tM}=e^{\lambda t}(I+tN)$.\par\vspace{12pt}
+\lead{3\quad Classify a planar linear system}
+For $\tau=\operatorname{tr}M$ and $\Delta=\det M$ the characteristic equation is
+\[
+ \lambda^2-\tau\lambda+\Delta=0.
+\]
+A negative determinant gives a saddle. For positive determinant, the trace gives the sign of the real parts. A negative discriminant gives rotation. Check the direction at $(1,0)$. Treat repeated and zero roots separately.\par\vspace{12pt}
+\lead{4\quad Recover the scalar equation}
+For $x''+4x=f(t)$ set $v=x'$. The energy $E=v^2/2+2x^2$ satisfies $E'=vf(t)$. A unit velocity jump contributes $\sin(2t)/2$ to displacement after elapsed time $t$.\par\vspace{12pt}
+\lead{5\quad Locate a peak}
+A stationary point is a candidate. Check the sign of the derivative on both sides and compare with the initial endpoint. On a closed orbit, integrate a derivative over a full period before cancelling the endpoint terms.\par
+\vfill\ruleline\vspace{10pt}{\small\color{dimline}Use natural logarithms. A phase curve gives the states visited. A separate time calculation determines when they are visited.}\par
+\footrow
+\input{comune/problems.tex}
+\end{document}

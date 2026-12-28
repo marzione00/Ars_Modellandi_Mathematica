@@ -1837,5 +1837,754 @@ window.AMM_EDITION = [
    "Index VI",
    "Readings and historical sources"
   ]
+ },
+ {
+  "id": 4,
+  "title": "Linear systems and the phase plane",
+  "root": "Corso/04/",
+  "pdf": "Corso/04/Slide/Modulo_04/Modulo_04_en.pdf",
+  "topics": 81,
+  "exercises": "40",
+  "slides": [
+   "Linear systems and the phase plane",
+   "Contents",
+   [
+    "What crosses the pipe?",
+    "M5.49",
+    "Two tanks and two fluxes"
+   ],
+   [
+    "From a flow to a mass balance",
+    "M5.49",
+    "Two tanks and two fluxes"
+   ],
+   [
+    "Can migration sustain both catches?",
+    "M5.01",
+    "A channel between two lakes"
+   ],
+   [
+    "Which lake gains fish today?",
+    "M5.01",
+    "A channel between two lakes"
+   ],
+   [
+    "What must a survey record?",
+    "M5.02",
+    "Choosing a state"
+   ],
+   [
+    "Writing two balances",
+    "M5.02",
+    "Choosing a state"
+   ],
+   [
+    "A corridor between two reserves",
+    "M5.03",
+    "Two connected reserves"
+   ],
+   [
+    "Equal counts or balanced flows?",
+    "M5.03",
+    "Two connected reserves"
+   ],
+   [
+    "Following a cohort of hatchlings",
+    "M5.04",
+    "Life stages and losses"
+   ],
+   [
+    "A check on every census",
+    "M5.04",
+    "Life stages and losses"
+   ],
+   [
+    "One column for each origin",
+    "M5.05",
+    "Reading a matrix by columns"
+   ],
+   [
+    "A conservation test",
+    "M5.05",
+    "Reading a matrix by columns"
+   ],
+   [
+    "Time-dependent rates",
+    "M5.06",
+    "Inputs and interactions"
+   ],
+   [
+    "A test for linearity",
+    "M5.06",
+    "Inputs and interactions"
+   ],
+   [
+    "Combining two motions",
+    "M5.09",
+    "Superposition and independence"
+   ],
+   [
+    "Can we prescribe any initial pair?",
+    "M5.09",
+    "Superposition and independence"
+   ],
+   [
+    "Removing an external input",
+    "M5.10",
+    "A particular solution"
+   ],
+   [
+    "Checking a three-component input",
+    "M5.10",
+    "A particular solution"
+   ],
+   [
+    "Motion along a fixed line",
+    "M5.11",
+    "Exponential solutions"
+   ],
+   [
+    "Finding the permitted rates",
+    "M5.11",
+    "Exponential solutions"
+   ],
+   [
+    "Two rates with opposite signs",
+    "M5.12",
+    "A growing and a decaying mode"
+   ],
+   [
+    "Two invariant lines",
+    "M5.12",
+    "A growing and a decaying mode"
+   ],
+   [
+    "Which line contains the initial state?",
+    "M5.50",
+    "Fitting a saddle trajectory"
+   ],
+   [
+    "When does the second component turn positive?",
+    "M5.50",
+    "Fitting a saddle trajectory"
+   ],
+   [
+    "A sign in the third component",
+    "M5.13",
+    "Checking the third mode"
+   ],
+   [
+    "Completing the forced solution",
+    "M5.13",
+    "Checking the third mode"
+   ],
+   [
+    "The stationary distribution",
+    "M5.14",
+    "Resolving the reserve counts"
+   ],
+   [
+    "Decomposing the first census",
+    "M5.14",
+    "Resolving the reserve counts"
+   ],
+   [
+    "How long does a difference last?",
+    "M5.15",
+    "Timing the redistribution"
+   ],
+   [
+    "What can a survey identify?",
+    "M5.15",
+    "Timing the redistribution"
+   ],
+   [
+    "One matrix for all initial states",
+    "M5.16",
+    "The matrix exponential"
+   ],
+   [
+    "When an input arrives",
+    "M5.16",
+    "The matrix exponential"
+   ],
+   [
+    "A trajectory in the state plane",
+    "M5.17",
+    "Reading a phase portrait"
+   ],
+   [
+    "The slope of a trajectory",
+    "M5.17",
+    "Reading a phase portrait"
+   ],
+   [
+    "Where is the velocity vertical?",
+    "M5.18",
+    "Nullclines and equilibria"
+   ],
+   [
+    "Where does motion stop?",
+    "M5.18",
+    "Nullclines and equilibria"
+   ],
+   [
+    "A stable node",
+    "M5.19",
+    "Stable and unstable nodes"
+   ],
+   [
+    "An unstable node",
+    "M5.19",
+    "Stable and unstable nodes"
+   ],
+   [
+    "A saddle in its own coordinates",
+    "M5.20",
+    "The two directions of a saddle"
+   ],
+   [
+    "The same saddle in the original plane",
+    "M5.20",
+    "The two directions of a saddle"
+   ],
+   [
+    "A small error in the starting point",
+    "M5.21",
+    "Initial data near a saddle"
+   ],
+   [
+    "A temporary decline",
+    "M5.21",
+    "Initial data near a saddle"
+   ],
+   [
+    "A rotation written as a system",
+    "M5.22",
+    "Complex conjugate modes"
+   ],
+   [
+    "Why the roots come in pairs",
+    "M5.22",
+    "Complex conjugate modes"
+   ],
+   [
+    "Choosing a complex vector",
+    "M5.23",
+    "Two real solutions"
+   ],
+   [
+    "Recovering real initial data",
+    "M5.23",
+    "Two real solutions"
+   ],
+   [
+    "A spiral that loses amplitude",
+    "M5.24",
+    "Spirals and centres"
+   ],
+   [
+    "A centre and an expanding spiral",
+    "M5.24",
+    "Spirals and centres"
+   ],
+   [
+    "Two matrices with the same roots",
+    "M5.25",
+    "A repeated root"
+   ],
+   [
+    "Seeds become seedlings",
+    "M5.25",
+    "A repeated root"
+   ],
+   [
+    "Building the second solution",
+    "M5.26",
+    "The missing direction"
+   ],
+   [
+    "Why the exponential stops after two terms",
+    "M5.26",
+    "The missing direction"
+   ],
+   [
+    "Perturbing a loss rate",
+    "M5.27",
+    "Approaching equal rates"
+   ],
+   [
+    "Computing the small difference",
+    "M5.27",
+    "Approaching equal rates"
+   ],
+   [
+    "Two numbers for a planar system",
+    "M5.28",
+    "Trace and determinant"
+   ],
+   [
+    "The parabola of repeated roots",
+    "M5.28",
+    "Trace and determinant"
+   ],
+   [
+    "Varying the radial rate",
+    "M5.29",
+    "Moving across the diagram"
+   ],
+   [
+    "A zero eigenvalue in the reserves",
+    "M5.29",
+    "Moving across the diagram"
+   ],
+   [
+    "A centre drawn in different coordinates",
+    "M5.30",
+    "A chance to classify a system"
+   ],
+   [
+    "A conserved quadratic expression",
+    "M5.30",
+    "A chance to classify a system"
+   ],
+   [
+    "When both eigenvalues are negative",
+    "M5.31",
+    "Transient growth"
+   ],
+   [
+    "What do the eigenvalues miss?",
+    "M5.31",
+    "Transient growth"
+   ],
+   [
+    "A local model in two dimensions",
+    "M5.32",
+    "From slopes to a Jacobian"
+   ],
+   [
+    "When the linear test is silent",
+    "M5.32",
+    "From slopes to a Jacobian"
+   ],
+   [
+    "One displacement, two measurements",
+    "M5.07",
+    "From order two to dimension two"
+   ],
+   [
+    "Recovering the scalar equation",
+    "M5.07",
+    "From order two to dimension two"
+   ],
+   [
+    "Eliminating the juvenile count",
+    "M5.08",
+    "Recovering a second-order law"
+   ],
+   [
+    "The adult maximum",
+    "M5.08",
+    "Recovering a second-order law"
+   ],
+   [
+    "A clock in the phase plane",
+    "M5.51",
+    "A free oscillator"
+   ],
+   [
+    "Which quantity traces the orbit?",
+    "M5.51",
+    "A free oscillator"
+   ],
+   [
+    "How does a whole basis move?",
+    "M5.52",
+    "Basis solutions and drag"
+   ],
+   [
+    "A decaying spiral",
+    "M5.52",
+    "Basis solutions and drag"
+   ],
+   [
+    "The effect of a kick",
+    "M5.53",
+    "A kick and a continuous input"
+   ],
+   [
+    "Adding contributions from earlier times",
+    "M5.53",
+    "A kick and a continuous input"
+   ],
+   [
+    "The resonant force revisited",
+    "M5.54",
+    "Resonance and observation times"
+   ],
+   [
+    "Can a survey miss every oscillation?",
+    "M5.54",
+    "Resonance and observation times"
+   ],
+   [
+    "Does a tangent step keep the energy?",
+    "M5.55",
+    "A forward Euler step"
+   ],
+   [
+    "Compare after the same elapsed time",
+    "M5.55",
+    "A forward Euler step"
+   ],
+   [
+    "A seasonal input",
+    "M5.40",
+    "Seasonal arrivals"
+   ],
+   [
+    "Why the count peaks later",
+    "M5.40",
+    "Seasonal arrivals"
+   ],
+   [
+    "Return to the two tanks",
+    "M5.56",
+    "Total mass and contrast"
+   ],
+   [
+    "Recovering the two masses",
+    "M5.56",
+    "Total mass and contrast"
+   ],
+   [
+    "A stopwatch measures an exchange rate",
+    "M5.57",
+    "Estimating the pump rate"
+   ],
+   [
+    "Different volumes, equal flows",
+    "M5.57",
+    "Estimating the pump rate"
+   ],
+   [
+    "Two measurements recover two rates",
+    "M5.58",
+    "What a sensor can identify"
+   ],
+   [
+    "What if the sensor reports only the total?",
+    "M5.58",
+    "What a sensor can identify"
+   ],
+   [
+    "An outlet changes the total",
+    "M5.59",
+    "An external drain"
+   ],
+   [
+    "Long after the outlet opens",
+    "M5.59",
+    "An external drain"
+   ],
+   [
+    "An open chain of tanks",
+    "M5.33",
+    "Three tanks in series"
+   ],
+   [
+    "Only the final outlet loses salt",
+    "M5.33",
+    "Three tanks in series"
+   ],
+   [
+    "When does the second tank peak?",
+    "M5.34",
+    "Delayed peaks in an open chain"
+   ],
+   [
+    "The last tank peaks later",
+    "M5.34",
+    "Delayed peaks in an open chain"
+   ],
+   [
+    "Returning the outflow to the inlet",
+    "M5.35",
+    "Closing the circuit"
+   ],
+   [
+    "What survives after mixing?",
+    "M5.35",
+    "Closing the circuit"
+   ],
+   [
+    "Movement along a river",
+    "M5.36",
+    "Three connected habitats"
+   ],
+   [
+    "Two ways to disturb an equilibrium",
+    "M5.36",
+    "Three connected habitats"
+   ],
+   [
+    "A release at the middle site",
+    "M5.37",
+    "Where to release animals"
+   ],
+   [
+    "A release at one end",
+    "M5.37",
+    "Where to release animals"
+   ],
+   [
+    "From one cohort to a breeding population",
+    "M5.38",
+    "Adding reproduction"
+   ],
+   [
+    "A threshold for persistence",
+    "M5.38",
+    "Adding reproduction"
+   ],
+   [
+    "Three birth rates, one initial census",
+    "M5.39",
+    "Persistence and composition"
+   ],
+   [
+    "What persists at the threshold?",
+    "M5.39",
+    "Persistence and composition"
+   ],
+   [
+    "Returning to the connected lakes",
+    "M5.45",
+    "The lake equilibrium"
+   ],
+   [
+    "Two ways to perturb equal stocks",
+    "M5.45",
+    "The lake equilibrium"
+   ],
+   [
+    "A promising linear prediction",
+    "M5.46",
+    "A saddle at the lower threshold"
+   ],
+   [
+    "What the linear model predicts",
+    "M5.46",
+    "A saddle at the lower threshold"
+   ],
+   [
+    "The term lost in linearisation",
+    "M5.47",
+    "The cost of an uneven split"
+   ],
+   [
+    "Does a smaller gap imply recovery?",
+    "M5.47",
+    "The cost of an uneven split"
+   ],
+   [
+    "Does the smaller lake recover?",
+    "M5.48",
+    "Testing the prediction"
+   ],
+   [
+    "Can both catches continue?",
+    "M5.48",
+    "Testing the prediction"
+   ],
+   [
+    "When do the two populations turn?",
+    "M5.43",
+    "Predators and prey"
+   ],
+   [
+    "Which population peaks first?",
+    "M5.43",
+    "Predators and prey"
+   ],
+   [
+    "A first estimate of the lag",
+    "M5.44",
+    "Local rotation and a first integral"
+   ],
+   [
+    "Checking the nonlinear orbit",
+    "M5.44",
+    "Local rotation and a first integral"
+   ],
+   [
+    "Which fraction did the boats measure?",
+    "M5.60",
+    "Fishing and catch composition"
+   ],
+   [
+    "Fishing only the prey",
+    "M5.60",
+    "Fishing and catch composition"
+   ],
+   [
+    "Do the harvested trajectories close?",
+    "M5.61",
+    "An average over one period"
+   ],
+   [
+    "What does one complete turn tell us?",
+    "M5.61",
+    "An average over one period"
+   ],
+   [
+    "What does a shorter record measure?",
+    "M5.62",
+    "Short surveys and return times"
+   ],
+   [
+    "How long is one turn?",
+    "M5.62",
+    "Short surveys and return times"
+   ],
+   [
+    "An internal transfer or an exit?",
+    "M5.41",
+    "Closed compartments"
+   ],
+   [
+    "Why the equations are nonlinear",
+    "M5.41",
+    "Closed compartments"
+   ],
+   [
+    "When is there an interior peak?",
+    "M5.63",
+    "An interior maximum in SIR"
+   ],
+   [
+    "Reading the height from the phase curve",
+    "M5.63",
+    "An interior maximum in SIR"
+   ],
+   [
+    "A peak in a closed population",
+    "M5.64",
+    "Height and direction of time"
+   ],
+   [
+    "What if the threshold is already past?",
+    "M5.64",
+    "Height and direction of time"
+   ],
+   [
+    "Adding a stage to the chain",
+    "M5.42",
+    "An intermediate compartment"
+   ],
+   [
+    "What survives aggregation?",
+    "M5.42",
+    "An intermediate compartment"
+   ],
+   [
+    "Where does the extra stage enter?",
+    "M5.65",
+    "Hidden stages in SEIR"
+   ],
+   [
+    "Can two censuses hide opposite trends?",
+    "M5.65",
+    "Hidden stages in SEIR"
+   ],
+   [
+    "Two pumps and a dye",
+    "E4.01",
+    "Two pumps and a dye"
+   ],
+   [
+    "Opening the channel",
+    "E4.02",
+    "Opening the channel"
+   ],
+   [
+    "Two invariant lines",
+    "E4.05",
+    "Two invariant lines"
+   ],
+   [
+    "Crossing an axis",
+    "E4.06",
+    "Crossing an axis"
+   ],
+   [
+    "A constant input",
+    "E4.08",
+    "A constant input"
+   ],
+   [
+    "An error near the stable line",
+    "E4.10",
+    "An error near the stable line"
+   ],
+   [
+    "One turn of a spiral",
+    "E4.12",
+    "One turn of a spiral"
+   ],
+   [
+    "Trace and determinant",
+    "E4.14",
+    "Trace and determinant"
+   ],
+   [
+    "A quarter turn",
+    "E4.17",
+    "A quarter turn"
+   ],
+   [
+    "A hidden resonance",
+    "E4.20",
+    "A hidden resonance"
+   ],
+   [
+    "The one-gram criterion",
+    "E4.23",
+    "The one-gram criterion"
+   ],
+   [
+    "Equilibrium in unequal tanks",
+    "E4.25",
+    "Equilibrium in unequal tanks"
+   ],
+   [
+    "Persistence of a breeding cohort",
+    "E4.30",
+    "Persistence of a breeding cohort"
+   ],
+   [
+    "A full turn under fishing",
+    "E4.35",
+    "A full turn under fishing"
+   ],
+   [
+    "An interior SIR maximum",
+    "E4.37",
+    "An interior SIR maximum"
+   ],
+   [
+    "Two hidden splits",
+    "E4.40",
+    "Two hidden splits"
+   ],
+   "Index I",
+   "Index II",
+   "Index III",
+   "Index IV",
+   "Index V",
+   "Index VI",
+   "Readings and historical sources"
+  ]
  }
 ];

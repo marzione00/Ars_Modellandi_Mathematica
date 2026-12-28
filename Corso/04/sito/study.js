@@ -1,0 +1,126 @@
+'use strict';
+const byId=id=>document.getElementById(id);
+const route=t=>'#lezione/'+t.id;
+const docPath=(name,p)=>'Slide/Modulo_04/'+name+'.pdf#page='+p;
+const problem=(n,solutions=false)=>docPath(solutions?'AMM_04_Solutions':'AMM_04_Practice',3+Math.floor((n-1)/2));
+function link(text,href){const a=document.createElement('a');a.textContent=text;a.href=href;return a}
+const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e.textContent);
+let active=topics[0],mode='All';
+function list(){
+ const q=byId('search').value.toLowerCase().trim();
+ return topics.filter(t=>(
+   mode==='All'||mode===t.tag)
+   &&[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question,t.answer].join(' ').toLowerCase().includes(q));
+}
+function refresh(){
+ const items=list(), box=byId('catalogue');
+ box.replaceChildren();
+ byId('count').textContent=items.length+' of '+topics.length+' topics · Select a row to open the question.';
+ items.forEach(t=>{
+  const a=link('',route(t));a.className='row';
+  for(const [name,value] of [['b',t.id],['span',t.title],['small',t.tag],['em',t.range]]){
+   const el=document.createElement(name);el.textContent=value;a.append(el);
+  }
+  if(t===active)a.setAttribute('aria-current','page');
+  box.append(a);
+ });
+ let order=items.includes(active)&&items.length>1?items:topics, i=order.indexOf(active);
+ byId('next').href=route(order[(i+1)%order.length]);
+ byId('prev').href=route(order[(i+order.length-1)%order.length]);
+}
+function show(scroll){
+ const key=location.hash.replace('#lezione/','');
+ if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
+ active=topics.find(t=>t.id===key)||topics[0];
+ const t=active;
+ byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
+ byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('answer').textContent=t.answer;
+ byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
+ byId('caption').textContent=t.title+' · '+t.figure;
+ const nav=byId('links');
+ nav.replaceChildren(link('Slides '+t.range,docPath('Modulo_04_en',t.page)),link('Notes '+t.range,docPath('Modulo_04_notes_en',t.page)));
+ if(t.exercise)nav.append(link('Exercise '+t.exercise,problem(t.exercise)),link('Solution',problem(t.exercise,true)));
+ refresh();
+ if(scroll&&location.hash==='#modulo/4')window.scrollTo(0,0);
+ else if(scroll&&location.hash.startsWith('#lezione/'))byId('study').scrollIntoView();
+}
+byId('search').addEventListener('input',refresh);
+document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.mode;
+ for(const btn of document.querySelectorAll('button[data-mode]'))btn.setAttribute('aria-pressed',String(btn===b));
+ refresh();
+});
+for(const n of topics.filter(t=>t.group===6).map(t=>t.exercise))byId('problems').append(link('E'+n,problem(n)));
+window.addEventListener('hashchange',()=>show(true));
+show(location.hash.startsWith('#lezione/'));
+
+const val=id=>Number(byId(id).value);
+const say=(id,s)=>{byId(id).textContent=s};
+const fmt=(x,n=3)=>(Math.abs(x)<.5*Math.pow(10,-n)?0:x).toFixed(n);
+function tanks(){
+ const q=val('pump'), V=val('volume'), t=val('minutes'), a=q/100,b=q/V;
+ const eq=1000/(100+V),x=eq+(8-eq)*Math.exp(-(a+b)*t),y=10-x,v=b*y-a*x;
+ say('q',q);say('mt',fmt(t,1));
+ for(const [id,z] of Object.entries({xa:x,xb:y,ca:x/100,cb:y/V,va:v,vb:-v}))say(id,fmt(z,id[0]==='c'?5:4));
+ say('tanknote',q===0?'The pumps are off. Both masses stay at their initial values.':
+ 'The total stays at 10 g. Tank A approaches '+fmt(eq)+' g. Its deviation from equilibrium halves every '+fmt(Math.LN2/(a+b))+' minutes.');
+}
+function sensor(){
+ const index=val('index'),shift=val('shift'),body=byId('record');body.replaceChildren();say('n',index);
+ for(let j=index;j<index+5;j++){
+  const t=(j/2+shift/4)*Math.PI,x=t*Math.sin(2*t)/4,v=Math.sin(2*t)/4+t*Math.cos(2*t)/2;
+  const row=body.insertRow();
+  for(const z of [j,fmt(t/Math.PI,2),fmt(x),fmt(v),fmt(v*v/2+2*x*x)])row.insertCell().textContent=z;
+ }
+ say('observation',shift?'The absolute displacement now grows with time. The velocity alternates between 0.25 and −0.25.':'Each displacement is zero. At these times the entire energy is kinetic.');
+}
+function step(f,z,h){
+ const offset=(v,s)=>z.map((x,i)=>x+s*v[i]);
+ const a=f(z),b=f(offset(a,h/2)),c=f(offset(b,h/2)),d=f(offset(c,h));
+ return z.map((x,i)=>x+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+}
+function advance(f,z,limit,event){
+ const dt=.01;
+ for(let j=0;j<Math.ceil(limit/dt);j++){
+  const t=j*dt,h=Math.min(dt,limit-t),u=step(f,z,h);
+  if(event&&event(z)<0&&event(u)>=0){
+   let lo=0,hi=h;
+   for(let k=0;k<34;k++){
+    const m=(lo+hi)/2;
+    if(event(step(f,z,m))<0)lo=m;else hi=m;
+   }
+   return [t+hi,step(f,z,hi),true];
+  }
+  z=u;
+ }
+ return [limit,z,false];
+}
+function lakes(){
+ const m=val('move'),T=val('years'),net=x=>.001*(x-200)*(400-x);
+ const f=([x,y])=>[net(x)+m*(y-x),net(y)+m*(x-y)];
+ const [t,[x,y],done]=advance(f,[150,250],T,z=>-Math.min(...z));
+ say('date',fmt(T,1));say('stop',fmt(t));say('fishA',fmt(x,2));say('fishB',fmt(y,2));say('sumFish',fmt(x+y,2));
+ say('verdict',done?'The calculation stops at the first empty lake. Fishing cannot continue under this rule.':
+  t===0?'The initial total is 400 fish. Move the time slider to see the two local counts.':
+  x>150&&x+y<400?'Lake A has gained fish, yet the combined stock has fallen.':'The total has fallen by '+fmt(400-x-y,2)+' fish since the initial survey.');
+}
+function fisheries(){
+ const h=val('harvest'),T=val('length'),f=([x,y])=>[x*(1-h-y),y*(x-1),x,y];
+ say('duration',fmt(T,2));
+ for(const id of ['l','r']){
+  const [t,[x,y,u,v],done]=advance(f,[1.2,1,0,0],id==='l'?T:9,id==='l'?null:z=>z[1]-1);
+  if(id==='r'&&!done)throw Error('Missing upward return');
+  say(id+'t',fmt(t,4));say(id+'x',fmt(u/t,4));say(id+'y',fmt(v/t,4));
+  if(id==='l')say('means','The endpoint change in log predator density gives a mean prey density of '+fmt(1+Math.log(y)/t,4)+'. The period mean is 1.');
+ }
+}
+function peak(){
+ const s=val('sus'),c=.5,interior=s>c,i=interior ? .01+s-c-c*Math.log(s/c):.01,p=interior?c:s;
+ say('s0',fmt(s,2));say('where',interior?'Interior':'Start');say('sp',fmt(p,4));say('ip',fmt(i,4));say('rp',fmt(1-p-i,4));
+ say('explain',interior?'The susceptible fraction decreases through 0.5. At that crossing the infectious fraction stops rising.':s===c?'The initial slope is zero. The infectious fraction falls immediately afterwards.':'The susceptible fraction starts below 0.5 and cannot increase. The maximum is at the start.');
+}
+for(const [fn,inputs] of [[tanks,['volume','pump','minutes']],[sensor,['shift','index']],[lakes,['move','years']],[fisheries,['harvest','length']],[peak,['sus']]]){
+ for(const id of inputs)byId(id).addEventListener('input',fn);
+ fn();
+}

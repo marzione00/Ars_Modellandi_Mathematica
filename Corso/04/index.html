@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear systems and the phase plane · Ars Modellandi Mathematica</title>
+<link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
+<script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
+<body><header><a class="brand" href="#modulo/4"><img src="sito/figures/amm.svg" alt="" width="42" height="42">ARS MODELLANDI MATHEMATICA</a><nav><a href="../../index.html#moduli">Course</a><a href="#route">Teaching route</a><a href="#topics">Topics</a><a href="#laboratory">Laboratory</a></nav></header>
+<main><div class="over">DIFFERENTIAL EQUATIONS &nbsp; / &nbsp; MODULE 04</div>
+<h1>Linear systems <br><span>and the phase plane</span></h1>
+<nav class="docs" aria-label="Download course PDFs">
+<a href="Slide/Modulo_04/Modulo_04_en.pdf">Lecture <small>155 slides</small></a>
+<a href="Slide/Modulo_04/Modulo_04_notes_en.pdf">Teaching notes <small>155 pages</small></a>
+<a href="Slide/Modulo_04/AMM_04_Practice.pdf">Exercises <small>40 problems</small></a>
+<a href="Slide/Modulo_04/AMM_04_Solutions.pdf">Solutions <small>40 answers</small></a></nav>
+<section id="study" tabindex="-1"><div class="feature"><article><div id="code" class="over"></div>
+<h2 id="question"></h2><details id="reveal"><summary>Worked answer</summary><p id="answer"></p></details>
+<nav class="small" id="links" aria-label="Resources for this topic"></nav></article>
+<figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
+<nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
+<noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>What can two measurements tell us?</h2>
+<p>Two tanks keep the same water levels while dye flows between them. The pump rates determine how quickly the concentrations approach each other. In the linked lakes a different quantity matters. The gap between the stocks alters total recruitment.</p>
+<div class="steps">
+<a href="#lezione/M5.49"><b>04.1</b><span>Modes of a linear system</span><em>3–34</em></a>
+<a href="#lezione/M5.17"><b>04.2</b><span>Portraits before initial conditions</span><em>35–66</em></a>
+<a href="#lezione/M5.07"><b>04.3</b><span>An oscillator in two coordinates</span><em>67–82</em></a>
+<a href="#lezione/M5.56"><b>04.4</b><span>Tanks, habitats and linked populations</span><em>83–112</em></a>
+<a href="#lezione/M5.43"><b>04.5</b><span>Interacting populations and compartments</span><em>113–132</em></a>
+<a href="#lezione/E4.01"><b>Class</b><span>Sixteen worked problems</span><em>133–148</em></a></div>
+<h3>At the board</h3><p>Build the saddle in 5 and 6. Sketch the spiral in 12. Compare the position and velocity in 20. Recover the masses in 23 and 25, then locate the maximum in 37.</p>
+<nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
+<section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
+<div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
+<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Which measurement would you take?</h2>
+<p>Choose an experiment and change one quantity at a time. Each table updates as you move a control. The calculations run locally.</p>
+<nav class="small"><a href="#tanks">Tanks</a><a href="#samples">Sampling</a><a href="#lakes">Lakes</a><a href="#survey">Fishing</a><a href="#peak">SIR</a></nav>
+<h3 id="tanks">1. Dye exchange at fixed water levels</h3>
+<p>Tank A holds 100 litres. Both pumps run at the same rate. Initially A contains 8 grams of dye and B contains 2. Compare the mass in each tank with its concentration.</p>
+<div class="controls inputs"><label>B volume (L) <select id="volume"><option>100</option><option>200</option></select></label><label>Each pump (L/min) <input type="range" id="pump" min="0" max="25" value="10"><output id="q" for="pump"></output></label><label>Time (min) <input type="range" id="minutes" min="0" max="60" step="0.1" value="5"><output for="minutes" id="mt"></output></label></div>
+<table><thead><tr><th>Tank</th><th>Mass (g)</th><th>Conc. (g/L)</th><th>Net rate (g/min)</th></tr></thead>
+<tbody><tr><td>A</td><td id="xa"></td><td id="ca"></td><td id="va"></td></tr><tr><td>B</td><td id="xb"></td><td id="cb"></td><td id="vb"></td></tr></tbody></table>
+<p id="tanknote" aria-live="polite"></p>
+<details><summary>Derive the two rates</summary><p>Set a = q/100 and b = q/Vᵦ. The total T stays at ten grams. Substituting y = T − x gives x′ = bT − (a + b)x. With the pumps on, the limiting mass in A is bT/(a + b). Every deviation from that mass decays at rate a + b.</p></details>
+<nav class="small"><a href="#lezione/M5.56">Mass balance</a><a href="#lezione/E4.25">Exercise 25</a></nav>
+<h3 id="samples">2. A sensor that always reads zero</h3>
+<p>The resonant response from rest is x(t) = t sin(2t)/4. Record the position and velocity at intervals of π/2. Shift every reading by π/4 and compare with the original record.</p>
+<div class="controls inputs"><label>First sample <select id="shift"><option value="0">0</option><option value="1">π/4</option></select></label><label>Starting index <input id="index" type="range" min="0" max="16" value="0"><output id="n" for="index"></output></label></div>
+<table><thead><tr><th>Index</th><th>Time / π</th><th>Position</th><th>Velocity</th><th>Energy</th></tr></thead><tbody id="record"></tbody></table>
+<p id="observation" aria-live="polite"></p>
+<nav class="small"><a href="#lezione/M5.54">Derivation</a><a href="#lezione/E4.20">Exercise 20</a></nav>
+<h3 id="lakes">3. Does migration sustain the catch?</h3>
+<p>Start with 150 and 250 fish. Each lake supplies 80 fish per year. Open the channel and find a date when the smaller stock has risen but the combined stock has fallen.</p>
+<div class="controls inputs"><label>Transfer rate per year <select id="move"><option value="0">0</option><option value="0.2" selected>0.20</option><option value="0.4">0.40</option></select></label><label>Years <input id="years" type="range" min="0" max="25" step=".1" value="10"><output id="date" for="years"></output></label></div>
+<table><thead><tr><th>Time reached</th><th>Lake A</th><th>Lake B</th><th>Total</th></tr></thead><tbody><tr><td id="stop"></td><td id="fishA"></td><td id="fishB"></td><td id="sumFish"></td></tr></tbody></table>
+<p id="verdict" aria-live="polite"></p>
+<details><summary>Model and stopping rule</summary><p>The local net rate is f(N) = 0.001(N − 200)(400 − N). The channel adds m(B − A) to the first rate and subtracts the same amount from the second. A fourth order Runge–Kutta calculation stops when either lake first reaches zero. The fixed catch rule would need to change at that point.</p></details>
+<nav class="small"><a href="#lezione/M5.47">Mean and gap</a><a href="#lezione/M5.48">Testing the forecast</a></nav>
+<h3 id="survey">4. A survey and a complete orbit</h3>
+<p>For prey x and predators y use x′ = x(1 − h − y) and y′ = y(x − 1). Both surveys begin at (1.2, 1). Select a record length and compare the two means with a full period at the same harvest rate.</p>
+<div class="controls inputs"><label>Prey harvest h <select id="harvest"><option value="0">0</option><option value=".2" selected>0.2</option></select></label><label>Record length <input id="length" type="range" min=".25" max="10" step=".25" value="2"><output id="duration" for="length"></output></label></div>
+<table><thead><tr><th>Record</th><th>Duration</th><th>Mean prey</th><th>Mean predators</th></tr></thead><tbody><tr><td>Selected</td><td id="lt"></td><td id="lx"></td><td id="ly"></td></tr><tr><td>One turn</td><td id="rt"></td><td id="rx"></td><td id="ry"></td></tr></tbody></table>
+<p id="means" aria-live="polite"></p>
+<details><summary>Why the two records can disagree</summary><p>A full turn ends when y crosses one upwards again. The logarithmic endpoint changes vanish over that interval. Over a shorter record the mean prey density is 1 + ln(y(t)/y(0))/t. The program also integrates the two densities to check this prediction.</p></details>
+<nav class="small"><a href="#lezione/M5.60">Catch composition</a><a href="#lezione/E4.35">Exercise 35</a></nav>
+<h3 id="peak">5. Is the maximum still ahead?</h3>
+<p>The closed SIR example starts with an infectious fraction of 0.01. Keep the ratio γ/β at 0.5. Change the initial susceptible fraction and decide whether the forward maximum occurs at the initial endpoint.</p>
+<div class="controls inputs"><label>Initial susceptible fraction <input type="range" min="0" max="0.99" step="0.01" value="0.99" id="sus"><output id="s0" for="sus"></output></label></div>
+<table><thead><tr><th>Maximum</th><th>Susceptible</th><th>Infectious</th><th>Removed</th></tr></thead><tbody><tr><td id="where"></td><td id="sp"></td><td id="ip"></td><td id="rp"></td></tr></tbody></table>
+<p id="explain" aria-live="polite"></p>
+<p>The examples use illustrative parameters. The Python program reproduces the lecture calculations and checks the numerical approximations.</p>
+<nav class="small"><a href="#lezione/E4.37">Exercise 37</a><a href="Laboratorio/systems.py" download>Python laboratory</a><a href="Laboratorio/results.txt">Sample output</a></nav></section>
+</main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 04</div>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Advanced_calculus_and_stochastic_processes">Original lectures</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf">Tong, population dynamics</a><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/">MIT, phase portraits</a></nav>
+</footer></body></html>
