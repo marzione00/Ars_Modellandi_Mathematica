@@ -1,0 +1,126 @@
+% AMM. Shared page geometry and content for print and teacher editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,graphicx,adjustbox,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,plotmarks,positioning}
+\usepackage[hidelinks]{hyperref}
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\displayfont{chakra-petch-700.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{writing}{HTML}{152733}
+\definecolor{primary}{HTML}{006C9C}
+\definecolor{secondary}{HTML}{A44A0C}
+\definecolor{tertiary}{HTML}{00776A}
+\definecolor{dimline}{HTML}{536677}
+\definecolor{thinrule}{HTML}{D6E3E9}
+\colorlet{testata}{primary!8!white}\colorlet{corsoRosa}{secondary!6!white}\colorlet{grigio}{dimline}\colorlet{paper}{white}
+
+\colorlet{sfondo}{white}\colorlet{testo}{writing}\colorlet{chiaro}{writing}
+\colorlet{secondario}{dimline}\colorlet{corsoTesto}{writing}\colorlet{corsoGrigio}{dimline}
+\colorlet{azzurro}{primary}\colorlet{ambra}{secondary}\colorlet{pianoTeorico}{tertiary}
+\colorlet{griglia}{thinrule}\colorlet{bordo}{primary!50!white}
+\colorlet{corsoRosso}{red!70!black}\colorlet{corsoRossoScuro}{red!70!black}
+\colorlet{pianoFisico}{primary}\colorlet{pianoCodice}{secondary}
+\colorlet{corsoVerdeChiaro}{tertiary!9!white}
+\colorlet{fondoA}{primary!6!white}\colorlet{fondoB}{secondary!6!white}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\input{comune/inverse.tex}
+\newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
+\hypersetup{pdftitle={AMM 08. Forward and inverse problems. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{empty}
+\newcommand{\rubric}[1]{{\ttfamily\small\color{primary}#1}}
+\newcommand{\ruleline}{\par{\color{thinrule}\hrule height .7pt}\par}
+\newcommand{\headrow}[1]{%
+\noindent\raisebox{-.32\height}{\colorbox{writing}{\includegraphics[height=18pt]{comune/marchio.pdf}}}\hspace{9pt}{\displayfont\large ARS MODELLANDI MATHEMATICA}\hfill\rubric{08\quad / \quad #1}\par\vspace{7pt}\ruleline\vspace{12pt}}
+\newcommand{\footrow}{\par\vfill\ruleline\vspace{8pt}
+{\footnotesize\color{dimline} M. De Corato\quad / \quad AMM\quad / \quad\kind\hfill\hyperlink{contents}{\textcolor{primary}{Contents}}\qquad\hyperlink{reference}{\textcolor{primary}{Reference}}\qquad{\ttfamily\thepage\ / 22}}\par\newpage}
+\newcommand{\SectionTitle}[1]{{\displayfont\fontsize{28}{32}\selectfont #1\par}\vspace{9pt}}
+\newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
+\newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
+\newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
+\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
+\draw[dimline,->] (0,0)--(5.77,0);
+\draw[dimline,->] (0,0)--(0,4.77);
+\end{tikzpicture}}
+\newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
+\newcommand{\Problem}[8]{%
+\begin{minipage}[t][307pt][t]{\linewidth}
+\hypertarget{ex#1}{}%
+\makebox[40pt][l]{\displayfont\Large\color{primary}#1}\adjustbox{max width=.70\linewidth}{\displayfont\large #2}\hfill\rubric{#8}\par\vspace{7pt}
+\begin{minipage}[t]{\linewidth}\raggedright\fontsize{11.1}{14.3}\selectfont #3\end{minipage}\par\vspace{11pt}
+\begin{minipage}[c]{.59\linewidth}
+\raggedright\fontsize{10.8}{14.1}\selectfont
+\ifanswers
+\promptlabel{METHOD}#4\par\medskip
+\promptlabel{PITFALL}#5\par\medskip
+\promptlabel{CHECK}#6
+\else
+\rubric{WORKING}\par\vspace{7pt}
+\foreach \row in {1,...,7}{\vspace{19pt}\ruleline}
+\fi
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\centering
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\end{minipage}\par\vfill
+\ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
+{\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
+\end{minipage}\par}
+\begin{document}
+\color{writing}\raggedright
+\hypertarget{contents}{}\pdfbookmark[0]{Forward and inverse problems}{start}
+\headrow{INVERSE PROBLEMS}
+\SectionTitle{\kind}
+{\large Forward and inverse problems\par}\vspace{14pt}
+\ifanswers Use the same page as the student edition. Each solution includes a calculation, a likely error and an independent check. Before revealing an estimate, ask which measurements were used to produce it.
+\else
+Give rates with their time unit. State whether each population is an observation, a prediction or a reference value. For each comparison state the order of subtraction. Keep the unrounded odds until the last step.
+\fi\par
+\vspace{19pt}\lead{Problem class}
+Derive the log-odds identity in \E{3}. Work backwards in \E{5}, alter a count in \E{7} and check its effect in \E{8}. Compare the three slopes in \E{11}, recover a missing reading in \E{12} and discuss precision in \E{16}.\par\medskip
+Check the clock in \E{18} and scale the residuals in \E{20}. Estimate the rate of a fixed curve in \E{22}. Distinguish the three stocks in \E{25} and compare errors in \E{28}, \E{29} and \E{31}. Try a different habitat in \E{34}. End with the Essex test in \E{38}.\par
+\vspace{18pt}\lead{Find a problem}
+\entry{1}{01–08}{Log odds, a weekly prediction and sensitivity}
+\entry{9}{09–16}{Three censuses and a fitted line}
+\entry{17}{17–24}{The network and the unknown rate}
+\entry{25}{25–32}{Reference predictions and omitted observations}
+\entry{33}{33–40}{Capacity and the historical record}
+\vspace{12pt}\lead{Two time units}
+The weekly population starts at 20 with capacity 100. The annual lake starts at 150 fish with capacity 600. Keep these capacities unless a problem explicitly changes them.
+\vfill{\small\color{dimline}Select a number to open an exercise. The next page contains the model, the two records and the conventions used for the numerical comparisons.}\par
+\footrow
+\hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
+\headrow{REFERENCE SHEET}
+\SectionTitle{Five checks}
+\lead{1\quad Fix the clock and the observations}
+The weekly count is 50 after two weeks. Week four is reserved. The annual record is $(1,282),(2,432),(3,518)$. Both records are synthetic. Essex counts are historical. The constant-rate law and its solution are
+\[
+ N'=rN(1-N/K),\qquad N(t)=\frac{K}{1+(K/N_0-1)e^{-rt}}.
+\]
+\lead{2\quad Work in odds only for interior states}
+For $0<N<K$ write $O=N/(K-N)$ and $\ell=\ln O$. The inverse conversion is $N=KO/(1+O)$. The line and the rate between two dates are
+\[
+ \ell(t)=\ell(0)+rt,\qquad \widehat r=\frac{\ell(t_2)-\ell(t_1)}{t_2-t_1}.
+\]
+\lead{3\quad Identify the trial curve}
+Take $s=t/2-1$ and $h_j=\tanh(a_js+b_j)$. Use years for the annual rate. The network predicts a fraction, so multiply it by 600 to recover the stock.
+\[
+ g=c+\sum_{j=1}^3w_jh_j,\qquad g'=\tfrac12\sum_{j=1}^3 w_ja_j(1-h_j^2),\qquad R=g'-rg(1-g).
+\]
+\lead{4\quad Separate the training terms}
+Take $t_j=(j+1/2)/5$ for $j=0,\ldots,19$. With $m$ retained annual observations and $d_i=N_i/600$, the inverse objective is
+\[
+ J=\frac1{20}\sum_jR(t_j)^2+(g(0)-1/4)^2+\frac1m\sum_{i\ {\rm retained}}(g(i)-d_i)^2.
+\]
+\lead{5\quad Choose the comparison}
+The independent dates are $\tau_k=(k+1/2)/100$ for $k=0,\ldots,399$. A stock error compares heights at one date. A residual compares two slopes at the same predicted state. A forecast beyond year four tests the curve outside the equation interval.\par
+\vfill\ruleline\vspace{10pt}{\small\color{dimline}For a fixed curve use $B=\sum b_j^2$ and $C=\sum b_jg'(t_j)$ with $b_j=g(t_j)(1-g(t_j))$. For Essex take $v=1/N$, $a=1/K$ and $q=e^{-rh}$.}\par
+\footrow
+\input{comune/problems.tex}
+\end{document}

@@ -4333,5 +4333,509 @@ window.AMM_EDITION = [
    "Index VI",
    "Readings and source examples"
   ]
+ },
+ {
+  "id": 8,
+  "title": "Forward and inverse problems",
+  "root": "Corso/08/",
+  "pdf": "Corso/08/Slide/Modulo_08/Modulo_08_en.pdf",
+  "topics": 56,
+  "exercises": "40",
+  "slides": [
+   "Forward and inverse problems",
+   "Contents",
+   [
+    "Three counts from the lake",
+    "I8.01",
+    "The unknown quantity"
+   ],
+   [
+    "Two questions about the same law",
+    "I8.01",
+    "The unknown quantity"
+   ],
+   [
+    "A smaller population",
+    "I8.02",
+    "A weekly population"
+   ],
+   [
+    "Moving forward by two weeks",
+    "I8.02",
+    "A weekly population"
+   ],
+   [
+    "Occupied and remaining capacity",
+    "I8.03",
+    "Log odds"
+   ],
+   [
+    "Why log odds form a line",
+    "I8.03",
+    "Log odds"
+   ],
+   [
+    "Recovering the weekly rate",
+    "I8.04",
+    "One reserved count"
+   ],
+   [
+    "Opening the fourth census",
+    "I8.04",
+    "One reserved count"
+   ],
+   [
+    "A prediction inside the interval",
+    "I8.05",
+    "Two arbitrary dates"
+   ],
+   [
+    "Two observations at arbitrary dates",
+    "I8.05",
+    "Two arbitrary dates"
+   ],
+   [
+    "When one later count suffices",
+    "I8.06",
+    "Structural identifiability"
+   ],
+   [
+    "When no census can help",
+    "I8.06",
+    "Structural identifiability"
+   ],
+   [
+    "A count of 48 instead of 50",
+    "I8.07",
+    "A changed count"
+   ],
+   [
+    "A two-week error becomes a forecast error",
+    "I8.07",
+    "A changed count"
+   ],
+   [
+    "Changing the rate at a fixed date",
+    "I8.08",
+    "Local sensitivity"
+   ],
+   [
+    "Changing the count at a fixed capacity",
+    "I8.08",
+    "Local sensitivity"
+   ],
+   [
+    "Back to the annual lake",
+    "I8.09",
+    "The annual record"
+   ],
+   [
+    "Choose a census",
+    "I8.09",
+    "The annual record"
+   ],
+   [
+    "The first year",
+    "I8.10",
+    "Years one and two"
+   ],
+   [
+    "The second year",
+    "I8.10",
+    "Years one and two"
+   ],
+   [
+    "The third year",
+    "I8.11",
+    "Three slope estimates"
+   ],
+   [
+    "Can one line pass through them all?",
+    "I8.11",
+    "Three slope estimates"
+   ],
+   [
+    "A test without the initial reading",
+    "I8.12",
+    "The middle observation"
+   ],
+   [
+    "A prediction from the outer dates",
+    "I8.12",
+    "The middle observation"
+   ],
+   [
+    "One slope for all three readings",
+    "I8.13",
+    "One fitted line"
+   ],
+   [
+    "The least-squares line",
+    "I8.13",
+    "One fitted line"
+   ],
+   [
+    "Which reading carries most weight?",
+    "I8.14",
+    "Weights in the line"
+   ],
+   [
+    "Back in population units",
+    "I8.14",
+    "Weights in the line"
+   ],
+   [
+    "A one-fish perturbation",
+    "I8.15",
+    "One extra fish"
+   ],
+   [
+    "A check with neighbouring integers",
+    "I8.15",
+    "One extra fish"
+   ],
+   [
+    "If two measurements differ in precision",
+    "I8.16",
+    "Measurement precision"
+   ],
+   [
+    "Which information enters each method?",
+    "I8.16",
+    "Measurement precision"
+   ],
+   [
+    "The forward calculation",
+    "I8.17",
+    "Forward calibration"
+   ],
+   [
+    "Testing a known law",
+    "I8.17",
+    "Forward calibration"
+   ],
+   [
+    "An eleventh unknown",
+    "I8.18",
+    "A trainable rate"
+   ],
+   [
+    "The derivative inside the residual",
+    "I8.18",
+    "A trainable rate"
+   ],
+   [
+    "Three sources of information",
+    "I8.19",
+    "The joint loss"
+   ],
+   [
+    "Three terms in the objective",
+    "I8.19",
+    "The joint loss"
+   ],
+   [
+    "Scaling the entries",
+    "I8.20",
+    "Twenty-four entries"
+   ],
+   [
+    "An observation in the loss",
+    "I8.20",
+    "Twenty-four entries"
+   ],
+   [
+    "Freeze the curve",
+    "I8.21",
+    "A fixed curve"
+   ],
+   [
+    "The best rate for a fixed curve",
+    "I8.21",
+    "A fixed curve"
+   ],
+   [
+    "Two slope tests by hand",
+    "I8.22",
+    "Two local rates"
+   ],
+   [
+    "A flat objective",
+    "I8.22",
+    "Two local rates"
+   ],
+   [
+    "Keeping the coefficient positive",
+    "I8.23",
+    "Positive coefficients"
+   ],
+   [
+    "Five starts for the same record",
+    "I8.23",
+    "Positive coefficients"
+   ],
+   [
+    "Choosing a run",
+    "I8.24",
+    "The selected run"
+   ],
+   [
+    "The recovered annual rate",
+    "I8.24",
+    "The selected run"
+   ],
+   [
+    "Revealing the generating rate",
+    "I8.25",
+    "The generating law"
+   ],
+   [
+    "Which census moved furthest?",
+    "I8.25",
+    "The generating law"
+   ],
+   [
+    "Fitted heights and recorded heights",
+    "I8.26",
+    "The training record"
+   ],
+   [
+    "What the loss contains",
+    "I8.26",
+    "The training record"
+   ],
+   [
+    "Four hundred fresh dates",
+    "I8.27",
+    "Fresh dates"
+   ],
+   [
+    "Largest error on the check grid",
+    "I8.27",
+    "Fresh dates"
+   ],
+   [
+    "Does the fitted curve obey the law?",
+    "I8.28",
+    "A slope check"
+   ],
+   [
+    "Two ways to use one fitted rate",
+    "I8.28",
+    "A slope check"
+   ],
+   [
+    "Splitting the stock error",
+    "I8.29",
+    "Splitting the error"
+   ],
+   [
+    "The same distinction in weeks",
+    "I8.29",
+    "Splitting the error"
+   ],
+   [
+    "After the last census",
+    "I8.30",
+    "Forecast intervals"
+   ],
+   [
+    "After the last equation test",
+    "I8.30",
+    "Forecast intervals"
+   ],
+   [
+    "Withhold the first census",
+    "I8.31",
+    "Omitting a census"
+   ],
+   [
+    "Withhold the middle census",
+    "I8.31",
+    "Omitting a census"
+   ],
+   [
+    "Withhold the last census",
+    "I8.31",
+    "Omitting a census"
+   ],
+   [
+    "Starting weights and missing data",
+    "I8.32",
+    "Sources of variation"
+   ],
+   [
+    "What uncertainty remains?",
+    "I8.32",
+    "Sources of variation"
+   ],
+   [
+    "If the habitat size is uncertain",
+    "I8.33",
+    "Two weekly habitats"
+   ],
+   [
+    "A third reading separates two models",
+    "I8.33",
+    "Two weekly habitats"
+   ],
+   [
+    "A whole family through two counts",
+    "I8.34",
+    "A family of rates"
+   ],
+   [
+    "The direction of the trade-off",
+    "I8.34",
+    "A family of rates"
+   ],
+   [
+    "Three habitats for one lake",
+    "I8.35",
+    "A third annual reading"
+   ],
+   [
+    "What the next observation adds",
+    "I8.35",
+    "A third annual reading"
+   ],
+   [
+    "The Essex registers",
+    "I8.36",
+    "The Essex series"
+   ],
+   [
+    "Why use equally spaced dates?",
+    "I8.36",
+    "The Essex series"
+   ],
+   [
+    "Eliminating the unknown capacity",
+    "I8.37",
+    "A sign test"
+   ],
+   [
+    "The first three five-year readings",
+    "I8.37",
+    "A sign test"
+   ],
+   [
+    "Why the sign fails",
+    "I8.38",
+    "A wider interval"
+   ],
+   [
+    "A wider choice of dates",
+    "I8.38",
+    "A wider interval"
+   ],
+   [
+    "An unused historical date",
+    "I8.39",
+    "Unused register dates"
+   ],
+   [
+    "Which dates remain available?",
+    "I8.39",
+    "Unused register dates"
+   ],
+   [
+    "What would a new survey measure?",
+    "I8.40",
+    "The next measurement"
+   ],
+   [
+    "A fraction from repeated readings",
+    "I8.40",
+    "The next measurement"
+   ],
+   [
+    "The log-odds derivative",
+    "E8.03",
+    "The log-odds derivative"
+   ],
+   [
+    "Two later readings",
+    "E8.05",
+    "Two later readings"
+   ],
+   [
+    "Two missing individuals",
+    "E8.07",
+    "Two missing individuals"
+   ],
+   [
+    "The effect of one individual",
+    "E8.08",
+    "The effect of one individual"
+   ],
+   [
+    "Three slopes through one point",
+    "E8.11",
+    "Three slopes through one point"
+   ],
+   [
+    "A missing middle count",
+    "E8.12",
+    "A missing middle count"
+   ],
+   [
+    "Precision weights",
+    "E8.16",
+    "Precision weights"
+   ],
+   [
+    "A clock error",
+    "E8.18",
+    "A clock error"
+   ],
+   [
+    "One altered reading",
+    "E8.20",
+    "One altered reading"
+   ],
+   [
+    "Two slope readings",
+    "E8.22",
+    "Two slope readings"
+   ],
+   [
+    "Opening the reference",
+    "E8.25",
+    "Opening the reference"
+   ],
+   [
+    "Units of a residual",
+    "E8.28",
+    "Units of a residual"
+   ],
+   [
+    "Two sources of error",
+    "E8.29",
+    "Two sources of error"
+   ],
+   [
+    "A withheld observation",
+    "E8.31",
+    "A withheld observation"
+   ],
+   [
+    "An unknown habitat",
+    "E8.34",
+    "An unknown habitat"
+   ],
+   [
+    "A second sign test",
+    "E8.38",
+    "A second sign test"
+   ],
+   "Index I",
+   "Index II",
+   "Index III",
+   "Index IV",
+   "Index V",
+   "Index VI",
+   "Readings and source examples"
+  ]
  }
 ];
