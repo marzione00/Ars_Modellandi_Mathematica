@@ -1,0 +1,25 @@
+# Module 05 · Numerical laboratory
+
+Open the [five experiments](../index.html#laboratory) after extracting the archive. From the module directory run `python3 Laboratorio/laplace.py` to reproduce the [reference output](results.txt). Use `python3 Laboratorio/laplace.py --csv` to regenerate [releases.csv](releases.csv). The [program](laplace.py) uses the Python standard library. Leave assertions enabled.
+
+## 1. How long a record is enough?
+
+Take the signal exp(2t) and weight it at s = 2.1. At T = 10 the unobserved fraction is about 36.79 percent. Set T = 46.1 and compare it with one percent. Now move the weight to 2. The finite area still exists even though the improper integral diverges. See [exercise 15](../index.html#lezione/E5.15).
+
+## 2. Which motion depends on the initial data?
+
+Set the release velocity to −1 and measure the position at a quarter of π. Then set the velocity to zero. The change in position is 1/2. At time π, the forced displacement vanishes and its velocity is π/2. Check both readings by [convolution](../index.html#lezione/M6.56). The program integrates the product at six different times.
+
+## 3. What can one probe tell us?
+
+At five minutes the equal tanks hold 6.1036 and 3.8964 grams. Double the volume of B and compare the limiting concentrations. Recover the pump rate from the time at which the original mass difference falls to one gram. See [exercise 25](../index.html#lezione/E5.25).
+
+## 4. What happens when two poles meet?
+
+At t = 1 reduce the gap to zero. The quotient tends to the repeated-pole response, which peaks at 1/e. The browser evaluates the small difference with `expm1`. The numerical check integrates the two-stage response independently, including a rate gap of 10⁻¹². See [nearly equal rates](../index.html#lezione/M6.62).
+
+## 5. Which release schedule should we use?
+
+A single juvenile has adult response h(u) = exp(−0.2u) − exp(−0.6u). Compare 600 juveniles today with 300 per year over two years. The CSV records years, the expected numbers of adults under each schedule and the stream count minus the batch count. The two schedules cross after 3.506737 years. The program checks the balances by fourth-order Runge–Kutta integration, splitting the interval at the end of the stream. It also integrates the cohort response directly by midpoint sums.
+
+At year four compare a batch today with a batch delayed by one year. Without holding losses, the delay raises the census from 215.17 to 230.11 but reduces accumulated adult-years from 742.73 to 518.86. At a holding loss rate of 0.1 per year, the delayed census falls to 208.21. Check the maximum with [exercise 39](../index.html#lezione/E5.39). The program tests the proposed optimum against 4,001 release dates for each of four census dates and six loss rates.

@@ -1,0 +1,126 @@
+% AMM. Shared page geometry and content for print and teacher editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,graphicx,adjustbox,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,plotmarks,positioning}
+\usepackage[hidelinks]{hyperref}
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\displayfont{chakra-petch-700.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{writing}{HTML}{152733}
+\definecolor{primary}{HTML}{006C9C}
+\definecolor{secondary}{HTML}{A44A0C}
+\definecolor{tertiary}{HTML}{00776A}
+\definecolor{dimline}{HTML}{536677}
+\definecolor{thinrule}{HTML}{D6E3E9}
+\colorlet{testata}{primary!8!white}\colorlet{corsoRosa}{secondary!6!white}\colorlet{grigio}{dimline}\colorlet{paper}{white}
+
+\colorlet{sfondo}{white}\colorlet{testo}{writing}\colorlet{chiaro}{writing}
+\colorlet{secondario}{dimline}\colorlet{corsoTesto}{writing}\colorlet{corsoGrigio}{dimline}
+\colorlet{azzurro}{primary}\colorlet{ambra}{secondary}\colorlet{pianoTeorico}{tertiary}
+\colorlet{griglia}{thinrule}\colorlet{bordo}{primary!50!white}
+\colorlet{corsoRosso}{red!70!black}\colorlet{corsoRossoScuro}{red!70!black}
+\colorlet{pianoFisico}{primary}\colorlet{pianoCodice}{secondary}
+\colorlet{corsoVerdeChiaro}{tertiary!9!white}
+\colorlet{fondoA}{primary!6!white}\colorlet{fondoB}{secondary!6!white}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\input{comune/transforms.tex}
+\newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
+\hypersetup{pdftitle={AMM 05. Laplace transforms. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{empty}
+\newcommand{\rubric}[1]{{\ttfamily\small\color{primary}#1}}
+\newcommand{\ruleline}{\par{\color{thinrule}\hrule height .7pt}\par}
+\newcommand{\headrow}[1]{%
+\noindent\raisebox{-.32\height}{\colorbox{writing}{\includegraphics[height=18pt]{comune/marchio.pdf}}}\hspace{9pt}{\displayfont\large ARS MODELLANDI MATHEMATICA}\hfill\rubric{05\quad / \quad #1}\par\vspace{7pt}\ruleline\vspace{12pt}}
+\newcommand{\footrow}{\par\vfill\ruleline\vspace{8pt}
+{\footnotesize\color{dimline} M. De Corato\quad / \quad AMM\quad / \quad\kind\hfill\hyperlink{contents}{\textcolor{primary}{Contents}}\qquad\hyperlink{reference}{\textcolor{primary}{Reference}}\qquad{\ttfamily\thepage\ / 22}}\par\newpage}
+\newcommand{\SectionTitle}[1]{{\displayfont\fontsize{28}{32}\selectfont #1\par}\vspace{9pt}}
+\newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
+\newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
+\newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
+\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
+\draw[dimline,->] (0,0)--(5.77,0);
+\draw[dimline,->] (0,0)--(0,4.77);
+\end{tikzpicture}}
+\newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
+\newcommand{\Problem}[8]{%
+\begin{minipage}[t][307pt][t]{\linewidth}
+\hypertarget{ex#1}{}%
+\makebox[40pt][l]{\displayfont\Large\color{primary}#1}\adjustbox{max width=.70\linewidth}{\displayfont\large #2}\hfill\rubric{#8}\par\vspace{7pt}
+\begin{minipage}[t]{\linewidth}\raggedright\fontsize{11.1}{14.3}\selectfont #3\end{minipage}\par\vspace{11pt}
+\begin{minipage}[c]{.59\linewidth}
+\raggedright\fontsize{10.8}{14.1}\selectfont
+\ifanswers
+\promptlabel{METHOD}#4\par\medskip
+\promptlabel{PITFALL}#5\par\medskip
+\promptlabel{CHECK}#6
+\else
+\rubric{WORKING}\par\vspace{7pt}
+\foreach \row in {1,...,7}{\vspace{19pt}\ruleline}
+\fi
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\centering
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\end{minipage}\par\vfill
+\ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
+{\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
+\end{minipage}\par}
+\begin{document}
+\color{writing}\raggedright
+\hypertarget{contents}{}\pdfbookmark[0]{Laplace transforms}{start}
+\headrow{LAPLACE TRANSFORMS}
+\SectionTitle{\kind}
+{\large Laplace transforms\par}\vspace{14pt}
+\ifanswers Each exercise occupies the same page in both editions. Ask for the transform before showing the inversion. The last two lines identify a likely error and a way to check the result.
+\else
+Use the one-sided transform. Write the initial data beside the differential equation. Give a convergence condition for each integral you evaluate and check the result in the time variable.
+\fi\par
+\vspace{19pt}\lead{Problem class}
+Start with the free motion in \E{1}. Compare the forcing in \E{2}, \E{10} and \E{13}. Use \E{3} for a pair of masses and \E{4} to test the sign of the initial term.\par\medskip
+Check the long-time prediction in \E{6}. Test the integral in \E{15}, invert the fractions in \E{18} and \E{19}, then change the initial velocity in \E{21}. Follow the dye in \E{24} and \E{25}. Time the second kick in \E{29}. In \E{36} and \E{39}, compare release policies at a fixed census date.\par
+\vspace{18pt}\lead{Find a problem}
+\entry{1}{01–08}{Free motion, forcing and two coupled masses}
+\entry{9}{09–16}{Ramps, resonance and the defining integral}
+\entry{17}{17–24}{Inversion, initial data and coupled balances}
+\entry{25}{25–32}{Tank measurements, delayed inputs and investment}
+\entry{33}{33–40}{Final values, cohort survival and release dates}
+\vspace{12pt}\lead{A measurement to discuss}
+Two tanks hold ten grams of dye between them. The total stays fixed for every pump setting. Which single measurement would distinguish slow exchange from fast exchange?
+\vfill{\small\color{dimline}Select an exercise number to open its page. The rates and cohort sizes in the population examples are illustrative.}\par
+\footrow
+\hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
+\headrow{REFERENCE SHEET}
+\SectionTitle{Five checks}
+\lead{1\quad Check convergence before integrating by parts}
+For a piecewise continuous function of exponential order $a$ the defining integral converges absolutely for $\operatorname{Re}s>a$. With sufficient regularity and growth bounds on the derivatives,
+\[
+ X(s)=\int_0^\infty e^{-st}x(t)\,dt,\qquad
+ \mathcal L\{x''\}=s^2X(s)-sx(0)-x'(0).
+\]
+\lead{2\quad Match the numerator}
+Write the denominator as $(s+a)^2+b^2$ with $b>0$. Match both coefficients.
+\[
+ \frac{A(s+a)+Bb}{(s+a)^2+b^2}
+ \quad\longleftrightarrow\quad e^{-at}\big(A\cos bt+B\sin bt\big).
+\]
+For a double pole, $1/(s+a)^2$ gives $t e^{-at}$. Check the initial slope.\par\vspace{10pt}
+\lead{3\quad Start the clock at the input time}
+For a delay $d\ge0$, the transform of $H(t-d)f(t-d)$ is $e^{-ds}F(s)$. If $h$ is the impulse response of a causal linear time-invariant system, the response from rest is
+\[
+ (h*f)(t)=\int_0^t h(t-u)f(u)\,du.
+\]
+\lead{4\quad Inspect the poles before taking a limit}
+For a strictly proper rational $X$, cancel common factors. If every pole of $sX(s)$ has negative real part, then $\lim_{t\to\infty}x(t)=\lim_{s\to0}sX(s)$. Check for oscillations before using the formula.\par\vspace{12pt}
+\lead{5\quad Distinguish age from calendar time}
+A batch released at date $u$ has age $T-u$ at census time $T$. With $h$ now denoting the expected number of adults per released juvenile, $N$ juveniles and a holding loss rate $m$, the count is $Ne^{-mu}h(T-u)$ for $0\le u\le T$. Compare interior candidates with both endpoints.\par
+\vfill\ruleline\vspace{10pt}{\small\color{dimline}A census gives an expected count. Integrating the count over time gives adult-years.}\par
+\footrow
+\input{comune/problems.tex}
+\end{document}
