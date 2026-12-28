@@ -86,7 +86,6 @@ def main():
         if '--pdf' in sys.argv:
             subprocess.run([sys.executable, str((ROOT/module['pdf']).with_name('verify.py'))],
                            cwd=ROOT, check=True)
-    check_study_links(course, ids, counts)
     revised = data('../Corso/catalogo.js', 'window.AMM_EDITION = ')
     for module in revised:
         number = str(module['id']).zfill(2)
@@ -111,6 +110,7 @@ def main():
             subprocess.run([sys.executable, str(program)], check=True, cwd=unit, stdout=subprocess.DEVNULL)
         if '--pdf' in sys.argv:
             subprocess.run([sys.executable, str(slides/'verify.py')], check=True, cwd=unit)
+    check_study_links(course, ids, counts)
     print(f"{len(revised)} revised modules with {sum(len(m['slides']) for m in revised)} slides.")
     assert ids == set(questions)
     assert all(len(q) == 2 and all(q) for q in questions.values())
