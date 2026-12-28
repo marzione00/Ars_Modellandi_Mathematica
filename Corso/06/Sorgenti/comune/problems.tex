@@ -1,0 +1,100 @@
+\pdfbookmark[0]{Exercises 1 and 2}{pair1}\headrow{EXERCISES\quad 01–02}
+\def\explot{s02}\Problem{1}{A sign before a plot}{A lake obeys $N'=120-0.4N$ from 100 fish. A record gives 420 fish after four years. Can it be an exact census under this model?}{The equilibrium is 300. The right side is Lipschitz, so a trajectory starting below 300 cannot meet that constant solution in finite time. The record is incompatible with the model.}{A positive growth rate today need not persist for four years.}{At 420 the model gives a loss of 48 fish per year net. The exact stock at year four is only 259.62.}{4}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s03}\Problem{2}{Halving the shortfall}{For the same lake, how long does it take to reduce the shortfall from 200 to 100 fish? What is the stock one such interval later?}{The shortfall is $200e^{-0.4t}$. Halving takes $\ln2/0.4\approx1.733$ years. Two halvings leave a gap of 50 fish and hence a stock of 250.}{Apply the decay factor to the gap, not to the total.}{The exact stock at $2\ln2/0.4$ is $300-200/4=250$.}{5}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 3 and 4}{pair3}\headrow{EXERCISES\quad 03–04}
+\def\explot{s06}\Problem{3}{The first crossing}{From 100 fish, which Euler step reaches 300 in one update? Evaluate the true stock at that date.}{Solve $100+80h=300$ to get $h=2.5$ years. The true stock is $300-200/e\approx226.42$ fish.}{The direct jump to equilibrium is a property of the recurrence.}{The Euler factor is $1-0.4(2.5)=0$ while the exact factor is positive.}{8}{CLASS}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s07}\Problem{4}{Counting fish by area}{Compute the first annual gain by integrating $80e^{-0.4t}$. Compare it with the left rectangle and give the excess in fish.}{The area is $200(1-e^{-0.4})=65.9360$ fish. The unit rectangle has area 80, so its excess is 14.0640 fish.}{The plotted vertical coordinate is a rate.}{Subtracting the initial stock from $N(1)$ gives the same gain.}{9}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 5 and 6}{pair5}\headrow{EXERCISES\quad 05–06}
+\def\explot{s10}\Problem{5}{Rebuild the ledger}{Use annual Euler steps for $N'=120-0.4N$ from 100. List all four increments and the year-four estimate.}{The rates are $80,48,28.8,17.28$ fish per year. Their sum over four unit steps gives a gain of $174.08$ fish. Thus $Y_4=274.08$.}{Recompute losses after each increment.}{The closed form gives $300-200(0.6)^4=274.08$.}{12}{CLASS}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s12}\Problem{6}{Two estimates of an exponential}{For $y'=y$, $y(0)=1$, compare two and four Euler steps to time one. Which estimate is closer to $e$?}{The respective values are $1.5^2=2.25$ and $1.25^4=2.44140625$. The second is closer since both lie below $e$.}{The initial slope is one only at the first step.}{The convex exponential lies above its tangent. The positive update factor preserves the order.}{14}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 7 and 8}{pair7}\headrow{EXERCISES\quad 07–08}
+\def\explot{s13}\Problem{7}{The clock column}{For $y'=t+y/5$, $y(0)=-3$, compute the first two unit steps. What result follows if the second slope is evaluated at time zero?}{The first value is $-3.6$. The correct next slope is $1-0.72=0.28$, giving $-3.32$. The frozen clock gives $-4.32$.}{A new state alone does not specify the next rate.}{For $Z_n=Y_n+5t_n+25$ we get $Z_2=22(1.2)^2=31.68$.}{15}{CLASS}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s16}\Problem{8}{The common grid}{For the original lake compare the one-year and four-year calculations at year eight. Find each signed error, computed minus exact.}{The estimates are $300-200(0.6)^8=296.6408$ and $300-200(-0.6)^2=228$. The exact value is 291.8476. The errors are about $4.7932$ and $-63.8476$.}{The index is eight on one grid and two on the other.}{The coarse result is below 300 after two reflections. Its shortfall is 72 fish.}{18}{CLASS}
+\footrow
+\pdfbookmark[0]{Exercises 9 and 10}{pair9}\headrow{EXERCISES\quad 09–10}
+\def\explot{s18}\Problem{9}{Four predictions}{For $a=120$, $b=0.4$ and $Y_0=100$, compute $q$ and $Y_1$ at $h=1,4,5,6$.}{Use $q=1-0.4h$ and $Y_1=300-200q$. In order, the factors are $0.6,-0.6,-1,-1.4$. The stocks are $180,420,500,580$.}{A negative multiplier changes the sign of the gap, not necessarily the sign of the stock.}{The same four stocks follow directly from $100+80h$.}{20}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s20}\Problem{10}{A recurring number}{Why does 228 appear in both the annual and four-year computations? Find the two dates and explain the coincidence.}{After two steps the gap is $-200q^2$. Both factors have magnitude 0.6, giving $Y_2=228$. The two dates are years 2 and 8.}{A row number does not specify elapsed time.}{At year two the coarse calculation has not yet completed its first step.}{22}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 11 and 12}{pair11}\headrow{EXERCISES\quad 11–12}
+\def\explot{s22}\Problem{11}{A negative second step}{For $h=5$ and $h=6$ compute the first two iterates from 100. Which grid produces a two-cycle?}{The five-year calculation gives 500 and 100. The six-year calculation gives 580 and $-92$. Only $q=-1$ reproduces the initial state every second step here.}{Clipping negative values changes the recurrence.}{The second six-year deviation is $-200(1.4)^2=-392$.}{24}{CLASS}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s23}\Problem{12}{Choosing a time step}{For $N'=90-0.3N$, give the positive step ranges for decay and for monotone approach from below.}{Decay requires $|1-0.3h|<1$, hence $0<h<20/3$. Monotone approach including a one-step arrival requires $0<h\le10/3$.}{The two upper endpoints have different inclusion rules.}{At $h=20/3$ the factor is $-1$. At $10/3$ it is zero.}{25}{CLASS}
+\footrow
+\pdfbookmark[0]{Exercises 13 and 14}{pair13}\headrow{EXERCISES\quad 13–14}
+\def\explot{s26}\Problem{13}{An annual decay constant}{Convert a multiplier of $-0.6$ per four-year step into the annual decay rate of its envelope. Compare with the rate 0.4.}{Match $e^{-4\alpha}=0.6$. This gives $\alpha=-\ln(0.6)/4\approx0.1277$ per year, slower decay than the true flow.}{Use the magnitude to describe the envelope and keep the sign separately.}{After eight years the envelope retains $0.6^2=0.36$ of its start.}{28}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s27}\Problem{14}{Changing the clock}{For $N'=50-N$ from 20, use half-unit steps until time three. Compare with the exact stock.}{The recurrence halves the shortfall. Six updates give $50-30/64=49.53125$. The exact value is $50-30e^{-3}=48.50639$.}{Time three requires six half-steps.}{After the first two steps the stock should be 35 and then 42.5.}{29}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 15 and 16}{pair15}\headrow{EXERCISES\quad 15–16}
+\def\explot{s30}\Problem{15}{Positivity for every initial stock}{For the original lake with $h=4$, find the largest nonnegative starting stock that gives a nonnegative first update.}{The update is $Y_1=480-0.6Y_0$. Nonnegativity requires $Y_0\le800$. At 900 the next stock would be $-60$.}{Stability alone does not guarantee positive iterates.}{Starting from 800 gives an initial rate of $-200$ and exactly zero after four years.}{32}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s31}\Problem{16}{An implicit census}{From 100 fish use one four-year backward Euler step for the original lake. Compare with the exact and forward values.}{Solve $(1+1.6)Y_1=100+480$ to get $223.0769$. The exact result is 259.6207 and the forward estimate is 420.}{The backward rate uses the unknown final stock.}{The remaining shortfall is $200/2.6$ fish.}{33}{CLASS}
+\footrow
+\pdfbookmark[0]{Exercises 17 and 18}{pair17}\headrow{EXERCISES\quad 17–18}
+\def\explot{s34}\Problem{17}{Two definitions of local error}{Use $h=0.5$ for the original lake. Compute the first state defect, exact minus Euler, and the defect per year.}{The first estimate is 140. The exact stock is $300-200e^{-0.2}$. The state defect is $-3.74615$ fish, or $-7.49230$ fish per year.}{State the sign convention and whether a division by the step is included.}{Since $|N''|\le32$, the absolute state defect is at most $16h^2=4$.}{36}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s36}\Problem{18}{Tracing the second error}{For annual steps in the original lake, split $N(2)-Y_2$ into inherited error and a new defect.}{The inherited part is $0.6(N(1)-180)=-8.4384$. The local part is $N(2)-N(1)-80e^{-0.4}=-9.4274$. Their sum is about $-17.8658$.}{The local part starts from $N(1)$, not from 180.}{Direct subtraction gives $210.1342-228$.}{38}{CLASS}
+\footrow
+\pdfbookmark[0]{Exercises 19 and 20}{pair19}\headrow{EXERCISES\quad 19–20}
+\def\explot{s38}\Problem{19}{A bound with a constant slope field in space}{Suppose $f$ depends only on time, $|d_j|\le3h^2$ and the initial state is exact. Bound the global error for $nh\le2$.}{There is no amplification by the state. Summing the defects gives $|e_n|\le3nh^2\le6h$.}{The geometric sum formula with a denominator $L$ must be replaced at $L=0$.}{At $h=0.1$ at most twenty contributions of 0.03 are present.}{40}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s39}\Problem{20}{Recover the order}{At year four the lake errors for steps 1, 0.5 and 0.25 are 14.459304, 6.824872 and 3.318900. Estimate the two observed orders.}{Take base-two logarithms of successive coarse to fine ratios. They give 1.0831 and 1.0401. The figures support first-order convergence.}{The ratio itself approaches two. The order approaches one.}{Multiplying each error by the inverse step gives 14.46, 13.65 and 13.28.}{41}{CLASS}
+\footrow
+\pdfbookmark[0]{Exercises 21 and 22}{pair21}\headrow{EXERCISES\quad 21–22}
+\def\explot{s42}\Problem{21}{Two runs and a correction}{At a common date the annual and half-year estimates are 274.08 and 266.445568. Cancel a leading error proportional to $h$.}{Use $2Y_{h/2}-Y_h=258.811136$. In the combination the terms $2c(h/2)$ and $ch$ cancel. The remaining error has order $h^2$ under a smooth expansion.}{This extrapolation assumes a common expansion at the same time.}{The exact value 259.620696 differs from the corrected result by about 0.81.}{44}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s43}\Problem{22}{Predict and correct}{Use one annual Heun step on the original lake. Give the predicted stock, both rates and the accepted stock.}{The first rate is 80. The predicted state 180 gives a rate of 48. Their mean is 64, so the accepted stock is 164.}{Retain the original starting value for the correction.}{The deviation factor is $1-0.4+0.08=0.68$, giving $300-200(0.68)=164$.}{45}{CLASS}
+\footrow
+\pdfbookmark[0]{Exercises 23 and 24}{pair23}\headrow{EXERCISES\quad 23–24}
+\def\explot{s46}\Problem{23}{A boundary shared by two methods}{For $D'=-bD$ with $b>0$, find the positive steps for decay under Heun. Compare with Euler exactly at the boundary.}{For $x=bh$, Heun has factor $1-x+x^2/2\ge1/2$. It is below one for $0<x<2$. At $x=2$ Heun gives 1 and Euler gives $-1$.}{Being second order does not enlarge this real decay interval.}{At $x=1$ the factors are $1/2$ and zero.}{48}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s47}\Problem{24}{Closing the gate}{An empty pond receives 120 fish per year until year 1.5. Ignore losses. Compare annual left rectangles to a calculation with a step ending at the switch.}{Two annual rectangles give 240 fish. Splitting at 1.5 gives $120+60+0=180$. The excess is 60 fish.}{Counting a full second year extends the input beyond the closing time.}{The rectangle of width 1.5 and height 120 has area 180.}{49}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 25 and 26}{pair25}\headrow{EXERCISES\quad 25–26}
+\def\explot{s50}\Problem{25}{Two writes to memory}{Equal tanks exchange dye at 0.1 per minute from $(8,2)$ grams. Take a five-minute step simultaneously and then with the first mass overwritten early.}{The original net transfer is 3 grams, so the correct pair is $(5,5)$. Replacing 8 by 5 when updating tank B gives $2+0.5(5-2)=3.5$.}{Compute one transfer from the original pair.}{Only the simultaneous result retains all ten grams.}{52}{CLASS}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s52}\Problem{26}{The swap at ten minutes}{Repeat the equal-tank update with a ten-minute step from $(8,2)$. Is the transient mode decaying?}{Here $kh=1$, so $x_+=y$ and $y_+=x$. The mass difference changes sign with multiplier $-1$. The sum stays fixed and the transient does not decay.}{Positive masses alone do not establish convergence.}{Two updates reproduce $(8,2)$.}{54}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 27 and 28}{pair27}\headrow{EXERCISES\quad 27–28}
+\def\explot{s54}\Problem{27}{Unequal tanks}{With volumes 100 and 200 litres and exchange 10 litres per minute, compare the restrictions for transient decay and nonnegative masses for every starting pair.}{The transient multiplier is $1-0.15h$, giving $0<h<40/3$. The diagonal entries require $1-0.1h\ge0$ and $1-0.05h\ge0$, hence $0<h\le10$.}{The volume in a transfer rate belongs to the source tank.}{At $h=12$, $(10,0)$ becomes $(-2,12)$ despite decay of the transient.}{56}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s56}\Problem{28}{A complex exponent}{For $y'=(-1+2i)y$, find the positive steps giving decay. Describe the numerical amplitude at $h=0.4$.}{The squared multiplier is $(1-h)^2+4h^2=1-2h+5h^2$. Decay requires $0<h<0.4$. At the endpoint the amplitude is constant.}{Compare the modulus with one, not the real part alone.}{At the boundary the multiplier is $0.6+0.8i$, of unit modulus.}{58}{CLASS}
+\footrow
+\pdfbookmark[0]{Exercises 29 and 30}{pair29}\headrow{EXERCISES\quad 29–30}
+\def\explot{s58}\Problem{29}{Artificial spring energy}{For $x'=v$, $v'=-4x$ and $E=(v^2+4x^2)/2$, find the energy ratio after fifty forward steps of length 0.1.}{Substitution cancels the mixed products and gives $E_+=(1+4h^2)E$. After fifty steps the ratio is $1.04^{50}\approx7.1067$.}{The energy ratio is the square of the amplitude ratio.}{The continuous energy has derivative $v(-4x)+4xv=0$.}{60}{CLASS}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s60}\Problem{30}{An invariant of the alternative scheme}{Set $v_+=v-4hx$, $x_+=x+hv_+$. Verify invariance of $Q=v^2+4x^2-4hxv$ and give a range where it bounds both variables.}{Insert $x_+$ to get $Q_+=v_+^2+4x^2+4hxv_+$. Substituting $v_+$ gives $Q$. The form $(v-2hx)^2+4(1-h^2)x^2$ is positive definite for $0<h<1$.}{The invariant contains a mixed term.}{From $(1,0)$ at $h=0.2$ the new pair is $(0.84,-0.8)$ and $Q=4$.}{62}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 31 and 32}{pair31}\headrow{EXERCISES\quad 31–32}
+\def\explot{s62}\Problem{31}{A biological delay}{For $u'(t)=-0.6u(t-\tau)$ find the first positive delay with an imaginary root and the corresponding period.}{At $\lambda=i\omega$ the real part requires $\cos(\omega\tau)=0$ and the imaginary part gives $\omega=0.6\sin(\omega\tau)$. Thus $\tau=\pi/1.2\approx2.618$ years and $P=2\pi/0.6$.}{The biological delay stays fixed when the time grid changes.}{The period at the crossing is four times the delay.}{64}{CLASS}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s65}\Problem{32}{A real orbit and a spurious drift}{For $x'=x(1-y)$, $y'=y(x-1)$, start at $(1.2,1)$ and use $h=0.1$. Compare $H=x-\ln x+y-\ln y$ before and after the step.}{The next state is $(1.2,1.02)$. The change $0.02-\ln(1.02)\approx0.0001974$ is positive. Along the exact flow the two terms in $H'$ cancel.}{An outward drift is different from the presence of a cycle.}{The inequality $\ln(1+a)<a$ for $a>0$ confirms the sign.}{67}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 33 and 34}{pair33}\headrow{EXERCISES\quad 33–34}
+\def\explot{s67}\Problem{33}{Growth in half a week}{For $K=100$, $r=\ln2$ and $N_0=20$, compare one half-week Euler step with exact logistic growth.}{The estimate is $20+8\ln2\approx25.54518$. The exact value is $100/(1+4/\sqrt2)\approx26.12039$. The numerical error is about $-0.57521$.}{The time unit is a week.}{The initial stock is below half capacity, so the slope increases on this interval.}{69}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s68}\Problem{34}{A misleading convergence rate}{For the preceding population the week-four estimates at $h=0.5,0.25$ are 79.849432 and 79.964897. The exact stock is 80. Estimate the order and explain the result.}{The logarithm to base two of $0.150568/0.035103$ is about 2.10. The rates at 20 and 80 agree, cancelling the leading term for this endpoint.}{A single endpoint can conceal the leading error.}{At week two the errors are about 2.00835 and 0.98897. Their ratio is close to two.}{70}{CLASS}
+\footrow
+\pdfbookmark[0]{Exercises 35 and 36}{pair35}\headrow{EXERCISES\quad 35–36}
+\def\explot{s71}\Problem{35}{Back to fish}{Set $K=600$, $u(0)=1/4$ and $u'=u(1-u)$. Compare the year-four annual-step estimate with the exact stock in fish.}{Iterating $u_+=u+u(1-u)$ four times gives 0.9899774. The exact fraction is $1/(1+3e^{-4})=0.9479150$. The excess is about 25.24 fish.}{Keep the unit fraction and the population separate.}{The first numerical fraction must be 0.4375, corresponding to 262.5 fish.}{73}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s73}\Problem{36}{Crossing capacity}{For the unit-rate logistic equation, give an initial fraction in $(0,1)$ whose Euler update exceeds one at $h=1.5$. Is the upper equilibrium locally attracting?}{Choose 0.8. The next fraction is $0.8+1.5(0.8)(0.2)=1.04$. The derivative at one is $1-h=-0.5$, so nearby deviations shrink and alternate.}{Local attraction alone does not ensure interval preservation.}{The gap formula gives $(1-0.8)(1-1.5\cdot0.8)=-0.04$.}{75}{PRACTICE}
+\footrow
+\pdfbookmark[0]{Exercises 37 and 38}{pair37}\headrow{EXERCISES\quad 37–38}
+\def\explot{s75}\Problem{37}{Inside the first segment}{Let $p(t)=1/4+(3/16)t$ on the first unit Euler step for $u'=u(1-u)$. Compute $p'-p(1-p)$ at time 0.5.}{At the midpoint $p=11/32$ and $p'=3/16$. The residual is $3/16-(11/32)(21/32)=-39/1024$.}{Use the height of the proposed segment on the right side.}{The forward residual at zero is exactly zero, while at the midpoint it is about $-0.03809$.}{77}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s77}\Problem{38}{Five correct measurements}{For $u=1/(1+3e^{-t})$ put $g=u+0.032\sin(\pi t)$. Find the maximum absolute height discrepancy on $[0,4]$ in fish at capacity 600 and the residual at zero.}{The height discrepancy peaks at half-integers and equals $600(0.032)=19.2$ fish. At zero the heights agree, so the residual is $0.032\pi$ per year.}{A zero perturbation at a date can have nonzero derivative there.}{The trial slope at zero is $0.1875+0.032\pi$.}{79}{CLASS}
+\footrow
+\pdfbookmark[0]{Exercises 39 and 40}{pair39}\headrow{EXERCISES\quad 39–40}
+\def\explot{s79}\Problem{39}{A missed discrepancy}{Perturb the exact fraction by $w(t)=0.02\sin^2(\pi t)$. Why do integer dates miss the change in both the stock and the residual?}{Both $w$ and $w'=0.02\pi\sin(2\pi t)$ vanish at integers. The equation and the height agree there. At half-integers the fraction differs by 0.02.}{Testing the same dates twice adds no information here.}{For a capacity of 600 the hidden discrepancy is twelve fish.}{81}{PRACTICE}
+\vspace{11pt}\ruleline\vspace{11pt}
+\def\explot{s81}\Problem{40}{Two constant candidates}{For $u'=u(1-u)$ and $u(0)=1/4$, evaluate the sum of squared initial error and mean squared residual for $g=0$ and $g=1$.}{Each constant solves the equation. Only the initial terms remain, giving $1/16$ and $9/16$. Neither value is zero.}{Minimising the equation term alone admits both equilibria.}{The exact logistic solution scores zero on both terms.}{83}{PRACTICE}
+\footrow

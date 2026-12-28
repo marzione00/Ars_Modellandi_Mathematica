@@ -12,7 +12,7 @@ PUBLIC = (
     "Corso/catalogo.js", "Corso/??/index.html", "Corso/??/Slide/Modulo_*/*.pdf",
     "Corso/??/sito/*.css", "Corso/??/sito/*.js", "Corso/??/sito/figures/*.svg",
     "Corso/??/Sorgenti/comune/fonts/*.ttf", "Corso/??/Sorgenti/comune/fonts/*.txt",
-    "Corso/??/Laboratorio/*.py", "Corso/??/Laboratorio/*.csv", "Corso/??/Laboratorio/*.txt",
+    "Corso/??/Laboratorio/*.py", "Corso/??/Laboratorio/*.R", "Corso/??/Laboratorio/*.csv", "Corso/??/Laboratorio/*.txt",
     "sito/figure/*.svg", "sito/*.png",
 )
 

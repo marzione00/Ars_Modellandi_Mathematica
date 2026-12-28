@@ -1,0 +1,129 @@
+% AMM. Shared page geometry and content for print and teacher editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,graphicx,adjustbox,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,plotmarks,positioning}
+\usepackage[hidelinks]{hyperref}
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\displayfont{chakra-petch-700.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{writing}{HTML}{152733}
+\definecolor{primary}{HTML}{006C9C}
+\definecolor{secondary}{HTML}{A44A0C}
+\definecolor{tertiary}{HTML}{00776A}
+\definecolor{dimline}{HTML}{536677}
+\definecolor{thinrule}{HTML}{D6E3E9}
+\colorlet{testata}{primary!8!white}\colorlet{corsoRosa}{secondary!6!white}\colorlet{grigio}{dimline}\colorlet{paper}{white}
+
+\colorlet{sfondo}{white}\colorlet{testo}{writing}\colorlet{chiaro}{writing}
+\colorlet{secondario}{dimline}\colorlet{corsoTesto}{writing}\colorlet{corsoGrigio}{dimline}
+\colorlet{azzurro}{primary}\colorlet{ambra}{secondary}\colorlet{pianoTeorico}{tertiary}
+\colorlet{griglia}{thinrule}\colorlet{bordo}{primary!50!white}
+\colorlet{corsoRosso}{red!70!black}\colorlet{corsoRossoScuro}{red!70!black}
+\colorlet{pianoFisico}{primary}\colorlet{pianoCodice}{secondary}
+\colorlet{corsoVerdeChiaro}{tertiary!9!white}
+\colorlet{fondoA}{primary!6!white}\colorlet{fondoB}{secondary!6!white}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\input{comune/steps.tex}
+\newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
+\hypersetup{pdftitle={AMM 06. Euler’s method, error and stability. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{empty}
+\newcommand{\rubric}[1]{{\ttfamily\small\color{primary}#1}}
+\newcommand{\ruleline}{\par{\color{thinrule}\hrule height .7pt}\par}
+\newcommand{\headrow}[1]{%
+\noindent\raisebox{-.32\height}{\colorbox{writing}{\includegraphics[height=18pt]{comune/marchio.pdf}}}\hspace{9pt}{\displayfont\large ARS MODELLANDI MATHEMATICA}\hfill\rubric{06\quad / \quad #1}\par\vspace{7pt}\ruleline\vspace{12pt}}
+\newcommand{\footrow}{\par\vfill\ruleline\vspace{8pt}
+{\footnotesize\color{dimline} M. De Corato\quad / \quad AMM\quad / \quad\kind\hfill\hyperlink{contents}{\textcolor{primary}{Contents}}\qquad\hyperlink{reference}{\textcolor{primary}{Reference}}\qquad{\ttfamily\thepage\ / 22}}\par\newpage}
+\newcommand{\SectionTitle}[1]{{\displayfont\fontsize{28}{32}\selectfont #1\par}\vspace{9pt}}
+\newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
+\newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
+\newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
+\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
+\draw[dimline,->] (0,0)--(5.77,0);
+\draw[dimline,->] (0,0)--(0,4.77);
+\end{tikzpicture}}
+\newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
+\newcommand{\Problem}[8]{%
+\begin{minipage}[t][307pt][t]{\linewidth}
+\hypertarget{ex#1}{}%
+\makebox[40pt][l]{\displayfont\Large\color{primary}#1}\adjustbox{max width=.70\linewidth}{\displayfont\large #2}\hfill\rubric{#8}\par\vspace{7pt}
+\begin{minipage}[t]{\linewidth}\raggedright\fontsize{11.1}{14.3}\selectfont #3\end{minipage}\par\vspace{11pt}
+\begin{minipage}[c]{.59\linewidth}
+\raggedright\fontsize{10.8}{14.1}\selectfont
+\ifanswers
+\promptlabel{METHOD}#4\par\medskip
+\promptlabel{PITFALL}#5\par\medskip
+\promptlabel{CHECK}#6
+\else
+\rubric{WORKING}\par\vspace{7pt}
+\foreach \row in {1,...,7}{\vspace{19pt}\ruleline}
+\fi
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\centering
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\end{minipage}\par\vfill
+\ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
+{\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
+\end{minipage}\par}
+\begin{document}
+\color{writing}\raggedright
+\hypertarget{contents}{}\pdfbookmark[0]{Euler’s method, error and stability}{start}
+\headrow{EULER’S METHOD}
+\SectionTitle{\kind}
+{\large Euler’s method, error and stability\par}\vspace{14pt}
+\ifanswers Use the same page as the student edition. Each solution includes a calculation, a likely error and a separate check. Ask for the time unit and the reporting date before comparing two entries.
+\else
+Write the time and the state in separate columns. Keep full precision in the recurrence. State the sign of the error you report and label axes with units. The grid beside each problem is available for a sketch or table.
+\fi\par
+\vspace{19pt}\lead{Problem class}
+Begin with the first tangent in \E{3} and the ledger in \E{5}. Advance the clock in \E{7} and compare the grids in \E{8}. Predict the two-cycle in \E{11}, find the decay interval in \E{12} and try the implicit step in \E{16}.\par\medskip
+Trace the second error in \E{18}, estimate the order in \E{20} and correct the slope in \E{22}. Test the two tanks in \E{25}. Use \E{28} and \E{29} to relate a complex mode to spring energy. Finish with the biological delay in \E{31}, the special endpoint in \E{34} and the five observations in \E{38}.\par
+\vspace{18pt}\lead{Find a problem}
+\entry{1}{01–08}{The first tangent and common reporting dates}
+\entry{9}{09–16}{Decay, oscillation, positivity and backward Euler}
+\entry{17}{17–24}{Local defects, global order and a correction}
+\entry{25}{25–32}{Two tanks, a free spring and ecological cycles}
+\entry{33}{33–40}{Logistic growth, slope error and residuals}
+\vspace{12pt}\lead{The original lake}
+Throughout the first three parts the original lake has annual inflow 120, loss coefficient 0.4 per year and initial stock 100. Use these values when an exercise refers back to the lake.
+\vfill{\small\color{dimline}Select a number to open the corresponding exercise. Population counts are illustrative expectations.}\par
+\footrow
+\hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
+\headrow{REFERENCE SHEET}
+\SectionTitle{Five checks}
+\lead{1\quad Compare states at a common time}
+For $y'=f(t,y)$ and a time interval of length $T$ choose $h=T/n$. Forward Euler uses the current pair,
+\[
+ Y_{j+1}=Y_j+h f(t_j,Y_j),\qquad t_{j+1}=t_j+h.
+\]
+At a known jump in the rate, end the step there and restart with the new law.\par\vspace{10pt}
+\lead{2\quad Check a scalar balance}
+For $N'=a-bN$ with $a,b>0$ put $K=a/b$. The exact and approximate deviations satisfy
+\[
+ N(t+h)-K=e^{-bh}(N(t)-K),\qquad Y_{j+1}-K=(1-bh)(Y_j-K).
+\]
+Test the sign and the magnitude separately. For a complex mode use $|1+h\lambda|$.\par\vspace{10pt}
+\lead{3\quad Distinguish the two errors}
+The local state defect is $d_{j+1}=y(t_{j+1})-y(t_j)-h f(t_j,y(t_j))$. For the lake the signed error $e_j=N(t_j)-Y_j$ satisfies
+\[
+ e_{j+1}=(1-bh)e_j+d_{j+1}.
+\]
+For nonzero absolute errors at a common time estimate the order by $\log_2(E(h)/E(h/2))$.\par\vspace{10pt}
+\lead{4\quad Keep the update rule visible}
+Compute all components from the old state in a simultaneous forward step. In Heun’s method predict $P=Y_j+hk_1$ with $k_1=f(t_j,Y_j)$, then average the two rates.
+\[
+ Y_{j+1}=Y_j+\frac{h}{2}\big(k_1+f(t_j+h,P)\big).
+\]
+\lead{5\quad Test a trial curve at its own height}
+For $u'=u(1-u)$ and a differentiable trial $g$, evaluate $R_g=g'-g(1-g)$. Check $g(0)$ separately. Keep some dates outside the set used to construct the curve.\par
+\vfill\ruleline\vspace{10pt}{\small\color{dimline}The weekly population starts at 20 with capacity 100. The annual population starts at 150 with capacity 600.}\par
+\footrow
+\input{comune/problems.tex}
+\end{document}

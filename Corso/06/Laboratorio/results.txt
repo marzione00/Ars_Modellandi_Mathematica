@@ -1,0 +1,35 @@
+Exercises 01-16. Annual lake and the four clocks
+h = 1  q = 0.6   100 180 228 256.8 274.08 284.448 290.669 294.401 296.641 297.984 298.791 299.274 299.565
+h = 4  q = -0.6   100 420 228 343.2
+h = 5  q = -1.0   100 500 100
+h = 6  q = -1.4   100 580 -92
+Exercises 17-24. Year four, fixed terminal time
+Step       Euler      Abs error    Order    Heun       Extrapolated
+1.000000  274.080000   14.459304  1.08312  257.237248  258.811136
+0.500000  266.445568    6.824872  1.04010  259.117183  259.433624
+0.250000  262.939596    3.318900  1.01964  259.504454  259.575810
+0.125000  261.257703    1.637007  1.00972  259.592738  259.609704
+0.062500  260.433704    0.813007  1.00483  259.613838  259.617977
+0.031250  260.025840    0.405144  1.00241  259.618998  259.620020
+0.015625  259.822930    0.202234  1.00120  259.620274  259.620528
+Exercises 25-32. Transfers, spring and biological delay
+h = 0.1, energy ratios 7.1066833 and 0.9132139
+h = 0.05, energy ratios 2.7048138 and 0.9556294
+h = 0.025, energy ratios 1.6476929 and 0.9775194
+Delay 2, last stock 0.9984741, grid changes 0.0004569 and 0.0002271
+Delay 3, last stock 0.8895293, grid changes 0.0067605 and 0.0033680
+Exercises 33-40. Weekly stock at weeks two and four
+1.00000 45.940516 79.284135
+0.50000 47.991654 79.849432
+0.25000 49.011027 79.964897
+0.12500 49.510634 79.991487
+0.06250 49.756765 79.997902
+0.03125 49.878766 79.999479
+Unit annual rate. Errors in fish at year four and on 400 independent midpoints
+0.500 10.740565 11.525594
+0.250 5.122695 5.648697
+0.125 2.512512 2.773319
+Squared sine False, grid 20, mean squared residual 0.005009616
+Squared sine False, grid 400, mean squared residual 0.005021890
+Squared sine True, grid 20, mean squared residual 0.001968405
+Squared sine True, grid 400, mean squared residual 0.001967611
