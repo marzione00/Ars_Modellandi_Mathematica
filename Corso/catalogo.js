@@ -4837,5 +4837,509 @@ window.AMM_EDITION = [
    "Index VI",
    "Readings and source examples"
   ]
+ },
+ {
+  "id": 9,
+  "title": "Quantum computing from first principles",
+  "root": "Corso/09/",
+  "pdf": "Corso/09/Slide/Modulo_09/Modulo_09_en.pdf",
+  "topics": 56,
+  "exercises": "40",
+  "slides": [
+   "Quantum computing from first principles",
+   "Contents",
+   [
+    "A detector with two readings",
+    "Q9.01",
+    "One recorded bit"
+   ],
+   [
+    "Two sources behind a fair bit",
+    "Q9.01",
+    "One recorded bit"
+   ],
+   [
+    "The two basis columns",
+    "Q9.02",
+    "The basis columns"
+   ],
+   [
+    "A column in this basis",
+    "Q9.02",
+    "The basis columns"
+   ],
+   [
+    "A pure state of one qubit",
+    "Q9.03",
+    "A pure state"
+   ],
+   [
+    "Squaring a complex amplitude",
+    "Q9.03",
+    "A pure state"
+   ],
+   [
+    "The Born rule",
+    "Q9.04",
+    "The Born rule"
+   ],
+   [
+    "A quarter of the trials",
+    "Q9.04",
+    "The Born rule"
+   ],
+   [
+    "A pair that is too long",
+    "Q9.05",
+    "Normalisation"
+   ],
+   [
+    "Dividing by the length",
+    "Q9.05",
+    "Normalisation"
+   ],
+   [
+    "Two complex entries",
+    "Q9.06",
+    "A complex pair"
+   ],
+   [
+    "The angle between the entries",
+    "Q9.06",
+    "A complex pair"
+   ],
+   [
+    "Real amplitudes on a circle",
+    "Q9.07",
+    "The real circle"
+   ],
+   [
+    "Two signs for the same probability",
+    "Q9.07",
+    "The real circle"
+   ],
+   [
+    "A common phase",
+    "Q9.08",
+    "Global and relative phase"
+   ],
+   [
+    "A family of preparations",
+    "Q9.08",
+    "Global and relative phase"
+   ],
+   [
+    "The state after a measurement",
+    "Q9.09",
+    "A second measurement"
+   ],
+   [
+    "What happens on the next trial?",
+    "Q9.09",
+    "A second measurement"
+   ],
+   [
+    "Read the same qubit twice",
+    "Q9.10",
+    "Repeat or restart"
+   ],
+   [
+    "Prepare a fresh copy",
+    "Q9.10",
+    "Repeat or restart"
+   ],
+   [
+    "Swap the two basis states",
+    "Q9.11",
+    "Agreement"
+   ],
+   [
+    "How often do the readings agree?",
+    "Q9.11",
+    "Agreement"
+   ],
+   [
+    "Counting ones in fresh trials",
+    "Q9.12",
+    "Counting ones"
+   ],
+   [
+    "The expected count need not appear",
+    "Q9.12",
+    "Counting ones"
+   ],
+   [
+    "Why the count varies",
+    "Q9.13",
+    "Sampling uncertainty"
+   ],
+   [
+    "The uncertainty of a fraction",
+    "Q9.13",
+    "Sampling uncertainty"
+   ],
+   [
+    "One simulated record",
+    "Q9.14",
+    "A simulated record"
+   ],
+   [
+    "A longer record",
+    "Q9.14",
+    "A simulated record"
+   ],
+   [
+    "What can repeated readings estimate?",
+    "Q9.15",
+    "Dependence and precision"
+   ],
+   [
+    "Planning the sample size",
+    "Q9.15",
+    "Dependence and precision"
+   ],
+   [
+    "Two balanced states",
+    "Q9.16",
+    "The two signs"
+   ],
+   [
+    "What more data cannot reveal",
+    "Q9.16",
+    "The two signs"
+   ],
+   [
+    "Reading a wire",
+    "Q9.17",
+    "The circuit wire"
+   ],
+   [
+    "The columns of a gate",
+    "Q9.17",
+    "The circuit wire"
+   ],
+   [
+    "Preserving probabilities",
+    "Q9.18",
+    "Unitarity"
+   ],
+   [
+    "A failed gate test",
+    "Q9.18",
+    "Unitarity"
+   ],
+   [
+    "The bit flip",
+    "Q9.19",
+    "The bit flip"
+   ],
+   [
+    "A flip on a superposition",
+    "Q9.19",
+    "The bit flip"
+   ],
+   [
+    "The phase flip",
+    "Q9.20",
+    "The phase flip"
+   ],
+   [
+    "A sign that changes the state",
+    "Q9.20",
+    "The phase flip"
+   ],
+   [
+    "The Hadamard matrix",
+    "Q9.21",
+    "Sum and difference"
+   ],
+   [
+    "Adding and subtracting amplitudes",
+    "Q9.21",
+    "Sum and difference"
+   ],
+   [
+    "A length check for complex entries",
+    "Q9.22",
+    "The inverse of H"
+   ],
+   [
+    "Undoing a Hadamard",
+    "Q9.22",
+    "The inverse of H"
+   ],
+   [
+    "Two gates in time order",
+    "Q9.23",
+    "Gate order"
+   ],
+   [
+    "Reversing the boxes",
+    "Q9.23",
+    "Gate order"
+   ],
+   [
+    "A quarter turn on one entry",
+    "Q9.24",
+    "The inverse phase gate"
+   ],
+   [
+    "How to reverse a sequence",
+    "Q9.24",
+    "The inverse phase gate"
+   ],
+   [
+    "Two paths to the same output",
+    "Q9.25",
+    "Two paths"
+   ],
+   [
+    "Cancellation at output one",
+    "Q9.25",
+    "Two paths"
+   ],
+   [
+    "Inserting a phase flip",
+    "Q9.26",
+    "An inserted sign"
+   ],
+   [
+    "Which wire ends in one?",
+    "Q9.26",
+    "An inserted sign"
+   ],
+   [
+    "An identity for every input",
+    "Q9.27",
+    "Conjugating a gate"
+   ],
+   [
+    "Moving the phase flip",
+    "Q9.27",
+    "Conjugating a gate"
+   ],
+   [
+    "The two sources revisited",
+    "Q9.28",
+    "Two fair sources"
+   ],
+   [
+    "How convincing are ten zeros?",
+    "Q9.28",
+    "Two fair sources"
+   ],
+   [
+    "A meter between the gates",
+    "Q9.29",
+    "An intermediate meter"
+   ],
+   [
+    "Discarding the intermediate bit",
+    "Q9.29",
+    "An intermediate meter"
+   ],
+   [
+    "A phase flip after the meter",
+    "Q9.30",
+    "Three experiments"
+   ],
+   [
+    "Three different predictions",
+    "Q9.30",
+    "Three experiments"
+   ],
+   [
+    "An adjustable phase",
+    "Q9.31",
+    "An adjustable phase"
+   ],
+   [
+    "The last Hadamard",
+    "Q9.31",
+    "An adjustable phase"
+   ],
+   [
+    "The interference curve",
+    "Q9.31",
+    "An adjustable phase"
+   ],
+   [
+    "Two phases fit one reading",
+    "Q9.32",
+    "Phase ambiguity"
+   ],
+   [
+    "A second measurement setting",
+    "Q9.32",
+    "Phase ambiguity"
+   ],
+   [
+    "Three ways to read the same source",
+    "Q9.33",
+    "Three settings"
+   ],
+   [
+    "Where the phase enters",
+    "Q9.33",
+    "Three settings"
+   ],
+   [
+    "Returning to the complex pair",
+    "Q9.34",
+    "Reconstructing a state"
+   ],
+   [
+    "Reconstructing a column",
+    "Q9.34",
+    "Reconstructing a state"
+   ],
+   [
+    "A sphere for pure states",
+    "Q9.35",
+    "The Bloch sphere"
+   ],
+   [
+    "A mixture at the centre",
+    "Q9.35",
+    "The Bloch sphere"
+   ],
+   [
+    "Sampling can move a point outside",
+    "Q9.36",
+    "Finite observations"
+   ],
+   [
+    "How much can the phase change?",
+    "Q9.36",
+    "Finite observations"
+   ],
+   [
+    "Choosing an angle for a probability",
+    "Q9.37",
+    "A real rotation"
+   ],
+   [
+    "Two circuits with one output law",
+    "Q9.37",
+    "A real rotation"
+   ],
+   [
+    "The initial stock in the lake",
+    "Q9.38",
+    "Stock as a probability"
+   ],
+   [
+    "One angle for each census",
+    "Q9.38",
+    "Stock as a probability"
+   ],
+   [
+    "From bit counts to fish",
+    "Q9.39",
+    "Precision in fish"
+   ],
+   [
+    "A precision target",
+    "Q9.39",
+    "Precision in fish"
+   ],
+   [
+    "A moving angle",
+    "Q9.40",
+    "A time-dependent angle"
+   ],
+   [
+    "What the next circuit must predict",
+    "Q9.40",
+    "A time-dependent angle"
+   ],
+   [
+    "A conjugate product",
+    "E9.03",
+    "A conjugate product"
+   ],
+   [
+    "Normalising a pair",
+    "E9.05",
+    "Normalising a pair"
+   ],
+   [
+    "Four real columns",
+    "E9.07",
+    "Four real columns"
+   ],
+   [
+    "Removing a phase",
+    "E9.08",
+    "Removing a phase"
+   ],
+   [
+    "Agreement without independence",
+    "E9.11",
+    "Agreement without independence"
+   ],
+   [
+    "Exactly one success",
+    "E9.12",
+    "Exactly one success"
+   ],
+   [
+    "One preparation read repeatedly",
+    "E9.15",
+    "One preparation read repeatedly"
+   ],
+   [
+    "Two unit columns",
+    "E9.18",
+    "Two unit columns"
+   ],
+   [
+    "Relative or global?",
+    "E9.20",
+    "Relative or global?"
+   ],
+   [
+    "Unequal amplitudes",
+    "E9.21",
+    "Unequal amplitudes"
+   ],
+   [
+    "Order visible at the detector",
+    "E9.23",
+    "Order visible at the detector"
+   ],
+   [
+    "An inserted phase flip",
+    "E9.26",
+    "An inserted phase flip"
+   ],
+   [
+    "An ignored measurement",
+    "E9.29",
+    "An ignored measurement"
+   ],
+   [
+    "Resolving an ambiguous phase",
+    "E9.32",
+    "Resolving an ambiguous phase"
+   ],
+   [
+    "A state from three differences",
+    "E9.34",
+    "A state from three differences"
+   ],
+   [
+    "Matching the initial slope",
+    "E9.40",
+    "Matching the initial slope"
+   ],
+   "Index I",
+   "Index II",
+   "Index III",
+   "Index IV",
+   "Index V",
+   "Index VI",
+   "Readings and source examples"
+  ]
  }
 ];

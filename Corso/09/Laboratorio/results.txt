@@ -1,0 +1,26 @@
+Verified input and gate combinations 7775
+H     P(1) 0.500000
+HH    P(1) 0.000000
+HZ    P(1) 0.500000
+HZH   P(1) 1.000000
+ZHH   P(1) 0.000000
+HSH   P(1) 0.500000
+HSSH  P(1) 1.000000
+H, ignored measurement, H 0.500000
+P(1), X Y Z contrasts 0.750000 -0.000000 0.866025 -0.500000
+P(1), X Y Z contrasts 0.500000 -0.000000 -1.000000 -0.000000
+P(1), X Y Z contrasts 0.640000 -0.000000 0.960000 -0.280000
+Quarter probability 20 seed 19, ones 6 SD fraction 0.0968246 SD fish 58.09475
+Quarter probability 100 seed 19, ones 29 SD fraction 0.0433013 SD fish 25.98076
+Quarter probability 400 seed 19, ones 108 SD fraction 0.0216506 SD fish 12.99038
+Quarter probability 1600 seed 19, ones 417 SD fraction 0.0108253 SD fish 6.49519
+Quarter probability 10000 seed 19, ones 2470 SD fraction 0.0043301 SD fish 2.59808
+Exactly 25 in 100 0.091799692
+Preparations for SD at most 5 fish at p=.25 2700
+Stock 0 angle 0.000000000
+Stock 150 angle 1.047197551
+Stock 282 angle 1.510760268
+Stock 432 angle 2.026395000
+Stock 518 angle 2.384253660
+Stock 600 angle 3.141592654
+Phase table checked at 25 settings.
