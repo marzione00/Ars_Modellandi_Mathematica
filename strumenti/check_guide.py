@@ -44,7 +44,8 @@ def check():
     tasks = read('problems.js')
     assert len(tasks) == 3 and all(sum(x[0] for x in a['items']) == 10 for a in tasks)
     assert [x[0] for x in tasks[0]['items']] == [3,3,2,2]
-    assert 'src="sito/practicals.js"' in (ROOT/'index.html').read_text(encoding='utf-8')
+    portal = (ROOT/'index.html').read_text(encoding='utf-8')
+    assert portal.index('src="sito/practicals.js"') < portal.index('src="sito/comparisons.js"') < portal.index('src="sito/teaching.js"')
     if shutil.which('node'):
         subprocess.run(['node',str(ROOT/'strumenti/check_practicals.cjs')],check=True)
     else:

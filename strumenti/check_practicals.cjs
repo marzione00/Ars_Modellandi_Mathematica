@@ -80,3 +80,42 @@ assert.match(run(15,3,15).conclusion,/overlap/);
 assert.equal(row(15,[2.25,15],0),'455.86');
 assert.equal(row(15,[2.25,15],1),'444.92');
 console.log(labs.length+' experiments and '+settings+' settings checked.');
+
+
+// Keep the comparison data in the same order as the classroom meetings.
+require('../sito/comparisons.js');
+const compare=window.AMM_COMPARISONS;
+assert.equal(compare.cases.length,labs.length);
+for(const [j,g] of compare.cases.entries()){
+  const lab=labs[j],i=j+1;
+  assert.ok(compare.valid(lab,g.a)&&compare.valid(lab,g.b),lab.title);
+  assert.equal(g.a.filter((v,k)=>v!==g.b[k]).length,1);
+  assert.ok(g.question&&g.answer);
+  const r=compare.calculate(i,g.a,g.b),swapped=compare.calculate(i,g.b,g.a);
+  assert.ok(r.guided&&swapped.guided);
+  assert.deepEqual(swapped.rows,r.rows.map(([name,a,b])=>[name,b,a]));
+  // The ninth worksheet deliberately samples a zero of the free response.
+  if(i===9){
+    assert.ok(r.rows.every(([,a,b])=>a===b));
+    assert.deepEqual(r.rows.at(-1),['Total displacement','−0.58905','−0.58905']);
+    assert.notEqual(row(9,[0,5],3),row(9,[1,5],3));
+  }else assert.ok(r.rows.some(([,a,b])=>a!==b),lab.title);
+  assert.equal(compare.csv(r).split('\r\n').length,r.rows.length+r.settings.length+2);
+  assert.ok(compare.report(r,{prediction:'Π-test',reflection:'checked'}).includes('Π-test'));
+  const solo=compare.calculate(i,null,g.a);
+  assert.equal(solo.guided,false);
+  assert.ok(compare.csv(solo).startsWith('Experiment,Section,Quantity,Value\r\n'));
+  assert.ok(!compare.valid(lab,[Infinity]));
+  assert.ok(!compare.valid(lab,null));
+}
+const pair=i=>compare.calculate(i,compare.cases[i-1].a,compare.cases[i-1].b);
+assert.deepEqual(pair(2).rows[3],['Step 3','2.0000',null]);
+assert.deepEqual(pair(10).rows.at(-1),['First balance at year 4','57.50',null]);
+assert.deepEqual(pair(12).rows[1],['Largest sampled error in fish','12.00000','6.00000']);
+assert.deepEqual(pair(12).rows.at(-1),['True peak error in fish','12.00000','12.00000']);
+assert.deepEqual(pair(14).rows[2],['Combined probability of one','1.00000','0.75000']);
+assert.equal(pair(13).rows[0][1],pair(13).rows[0][2]);
+assert.notEqual(pair(13).rows[2][1],pair(13).rows[2][2]);
+assert.match(pair(15).a.conclusion,/disjoint/);
+assert.match(pair(15).b.conclusion,/overlap/);
+console.log('All 15 guided comparisons and single-run exports checked.');

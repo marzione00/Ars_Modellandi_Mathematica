@@ -74,6 +74,14 @@ window.showCourse = function(route) {
       '<section id="worked" hidden></section>'+
       '<div class="travel"><button type="button" class="btn ghost" id="save-work">Save my work · TXT</button>'+before+after+'</div>';
   }
+  function saveText(name,content,type='text/plain'){
+    const url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=name;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
   function bindWorksheet(i){
     const w=workbookData[i-1],s=meetings[i-1],state=getDraft(i);
     const form=main.querySelector('#self-check'),reason=form.querySelector('#reason');
@@ -115,12 +123,7 @@ window.showCourse = function(route) {
       w.tasks.forEach(([q],j)=>lines.push(q,state.notes[j]));
       lines.push(w.check,...w.options.map(([label],j)=>'ABC'[j]+'   '+label));
       if(state.choice!==null)lines.push('My choice   '+'ABC'[state.choice]);
-      const url=URL.createObjectURL(new Blob([lines.join('\n\n')+'\n'],{type:'text/plain;charset=utf-8'}));
-      const a=document.createElement('a');
-      a.href=url;
-      a.download='AMM_Worksheet_'+pad(i)+'.txt';
-      a.click();
-      setTimeout(()=>URL.revokeObjectURL(url),2000);
+      saveText('AMM_Worksheet_'+pad(i)+'.txt',lines.join('\n\n')+'\n');
     };
     feedback();
   }
@@ -128,7 +131,7 @@ window.showCourse = function(route) {
   const labLink=i=>link('#lab/'+i,'Experiment '+pad(i)+' · '+practicals[i-1].title);
   const relatedCases=['','','','lake','lake','','oscillator','oscillator','','oscillator','','lake','network','inverse','interference','lake'];
   function labIndex(){
-    return hero('15 meetings · 10 modules','Class experiments','Start with the setting on your worksheet. Predict what will happen, change one quantity and compare the results. Each experiment links back to the corresponding lecture and problem.')+
+    return hero('15 meetings · 10 modules','Class experiments','Load the suggested pair or keep your own settings as A. Change one quantity for B, write a prediction and compare the results. Download the data or a report with your notes.')+
       links(link('#calendar','Meeting plans'),link('#workbook','Student workbook'),link('#esercizi','Module laboratories'))+
       practicals.map((lab,j)=>{
         const m=meetings[j];
@@ -137,6 +140,7 @@ window.showCourse = function(route) {
   }
   function labPage(i){
     const lab=practicals[i-1],s=meetings[i-1],n=s.m;
+    const pair=window.AMM_COMPARISONS.cases[i-1];
     const topic=mod(n).slides[lab.page-1];
     const controls=lab.controls.map(([name,min,max,step,start],j)=>
       `<div class="dial"><label for="dial${j}">${name}</label><output id="value${j}" for="dial${j}">${start}</output>
@@ -150,53 +154,136 @@ window.showCourse = function(route) {
       ${links(link(homeURL(n)+'#laboratory','Module laboratory'),other?link('#'+other,labNames[other]):'',i===15?link('#starts','Compare five starts'):'')}</div></div>`;
     return hero('Experiment '+pad(i)+' / 15 · Module '+pad(n),lab.title,lab.question)+
       links(link('#lab','All experiments'),taskLink(i),link('#session/'+i,'Meeting plan'))+
-      `<section class="practical" aria-label="Experiment controls"><div class="sliders">${controls}</div>
+      `<section class="practical" aria-label="Experiment controls">
+        <div class="guided-pair">
+          <div><h2>Compare two runs</h2><p>${pair.question}</p></div>
+          <button type="button" class="btn ghost" id="guided" aria-pressed="false">Load A and B</button>
+        </div>
+        <p id="base-settings" role="status" hidden></p>
+        <div class="sliders">${controls}</div>
         <div class="lab-presets"><button type="button" class="preset" data-case="-1">Initial settings</button>${presets}</div>
-        <div class="actions"><button type="button" class="btn" id="calculate" aria-expanded="false" aria-controls="observations">Show results</button><span id="lab-mode">Make a prediction first.</span></div>
-        <div id="observations" hidden><div id="evidence"></div><p id="interpretation" role="status"></p>
-        ${reveal('Why this happens','<p>'+lab.reason+'</p>')}</div>
+        <div class="compare-actions">
+          <button type="button" id="keep-a">Keep as A</button>
+          <button type="button" id="swap-ab" hidden>Swap A and B</button>
+          <button type="button" id="drop-a" hidden>Remove A</button>
+          <span id="lab-mode"></span>
+        </div>
+        <div class="lab-writing">
+          <label for="lab-prediction">My prediction <small>Optional</small></label>
+          <textarea id="lab-prediction" rows="2" aria-describedby="lab-privacy"></textarea>
+          <p id="lab-privacy">Your settings and notes stay in this tab. Download a report before closing it.</p>
+        </div>
+        <div class="actions"><button type="button" class="btn" id="calculate" aria-expanded="false" aria-controls="observations">Show results</button></div>
+        <div id="observations" hidden>
+          <div id="evidence"></div><p id="interpretation" role="status"></p>
+          <details id="paired-reading" class="answer" hidden><summary>Check the comparison</summary><p>${pair.answer}</p></details>
+          ${reveal('Why this happens','<p>'+lab.reason+'</p>')}
+          <div class="lab-writing">
+            <label for="lab-reflection">What did the calculation show?</label>
+            <textarea id="lab-reflection" rows="3" aria-describedby="lab-privacy"></textarea>
+          </div>
+          <div class="actions"><button type="button" class="btn ghost" id="export-data">Data · CSV</button>
+            <button type="button" class="btn ghost" id="export-report">My report · TXT</button></div>
+        </div>
       </section>`+
       '<div id="lab-reference" hidden>'+lesson+'</div>'+
       '<div class="travel">'+(i>1?link('#lab/'+(i-1),'← Previous experiment'):link('#esercizi','← Laboratory'))+
       link('#workbook/'+i,'Worksheet '+pad(i))+(i<15?link('#lab/'+(i+1),'Next experiment →','btn ghost'):link('#assessment','Final problems →','btn ghost'))+'</div>';
   }
   function bindLab(i){
-    const lab=practicals[i-1],panel=main.querySelector('#observations');
+    const comparison=window.AMM_COMPARISONS;
+    const lab=practicals[i-1],guided=comparison.cases[i-1],state=comparison.load(i);
+    const el=id=>main.querySelector('#'+id);
+    const panel=el('observations'),button=el('calculate');
     const inputs=[...main.querySelectorAll('.dial input')];
     const buttons=[...main.querySelectorAll('[data-case]')];
-    const button=main.querySelector('#calculate');
     const initial=lab.controls.map(c=>c[4]);
     const settings=key=>key<0?initial:lab.presets[key].slice(1);
-    function show(){
-      const values=inputs.map(e=>Number(e.value));
-      inputs.forEach((e,j)=>{main.querySelector('#value'+j).value=e.value;});
-      for(const b of buttons){
-        b.setAttribute('aria-pressed',String(settings(+b.dataset.case).every((v,k)=>v===values[k])));
+    function save(){
+      if(!comparison.save(i,state)){
+        el('lab-privacy').textContent='Tab storage is unavailable. Download your report before reloading or leaving this page.';
       }
-      if(panel.hidden)return;
-      const r=lab.run(...values);
-      main.querySelector('#evidence').innerHTML=table(r.headers,r.rows,'Calculated values');
-      main.querySelector('#interpretation').textContent=r.conclusion;
     }
-    inputs.forEach(e=>e.oninput=show);
-    buttons.forEach(b=>b.onclick=()=>{
-      settings(+b.dataset.case).forEach((value,k)=>{inputs[k].value=value;});
+    function show(){
+      const {current,base}=state;
+      const same=base&&comparison.equal(base,current);
+      const guidedPair=comparison.isGuided(i,base,current);
+      inputs.forEach((e,j)=>{
+        e.value=current[j];
+        el('value'+j).value=base?'B  '+e.value:e.value;
+      });
+      for(const b of buttons){
+        b.setAttribute('aria-pressed',String(comparison.equal(settings(+b.dataset.case),current)));
+      }
+      el('keep-a').hidden=!!base;
+      el('swap-ab').hidden=el('drop-a').hidden=el('base-settings').hidden=!base;
+      el('swap-ab').disabled=!!same;
+      el('base-settings').textContent=base?'A   /   '+lab.controls.map(([name],j)=>name+'   '+base[j]).join('    ·    '):'';
+      el('guided').setAttribute('aria-pressed',String(guidedPair));
+      el('lab-mode').textContent=same?'A is fixed. Change a control to try B.':base?
+        'The controls change B. A stays fixed.':panel.hidden?'Make a prediction first.':'Keep these settings as A to compare another run.';
+      if(panel.hidden)return;
+      const r=comparison.calculate(i,base,current);
+      const unavailable=base&&r.rows.some(row=>row.includes(null));
+      const formatRow=([name,a,b])=>[name,a??'—',b??'—'];
+      el('evidence').innerHTML=base?
+        table(['Input','A','B'],r.settings,'Settings')+
+        table(['Quantity','A','B'],r.rows.map(formatRow),'Calculated values')+
+        (unavailable?'<p class="missing-result">A dash means the calculation ended earlier or the quantity is undefined.</p>':''):
+        table(r.b.headers,r.b.rows,'Calculated values');
+      el('interpretation').textContent=base?'A   /   '+r.a.conclusion+'\nB   /   '+r.b.conclusion:r.b.conclusion;
+      el('paired-reading').hidden=!guidedPair;
+      if(!guidedPair)el('paired-reading').open=false;
+    }
+    function change(next){
+      state.current=next.slice();
+      save();
       show();
-    });
-    button.onclick=()=>{
-      panel.hidden=!panel.hidden;
-      main.querySelector('#lab-reference').hidden=panel.hidden;
-      button.setAttribute('aria-expanded',String(!panel.hidden));
-      button.textContent=panel.hidden?'Show results':'Hide results';
-      main.querySelector('#lab-mode').textContent=panel.hidden?'Make a prediction first.':'Results update as you change the settings.';
-      if(panel.hidden){
-        main.querySelector('#evidence').replaceChildren();
-        main.querySelector('#interpretation').textContent='';
-        panel.querySelector('details').open=false;
+    }
+    function toggle(open){
+      panel.hidden=el('lab-reference').hidden=!open;
+      button.setAttribute('aria-expanded',String(open));
+      button.textContent=open?'Hide results':'Show results';
+      if(!open){
+        el('evidence').replaceChildren();
+        el('interpretation').textContent='';
+        panel.querySelectorAll('details').forEach(d=>d.open=false);
       }
       show();
+    }
+    inputs.forEach(e=>e.oninput=()=>change(inputs.map(input=>Number(input.value))));
+    buttons.forEach(b=>b.onclick=()=>change(settings(+b.dataset.case)));
+    el('keep-a').onclick=()=>{
+      state.base=state.current.slice();
+      save();show();inputs[0].focus({preventScroll:true});
     };
-    show();
+    el('guided').onclick=()=>{
+      state.base=guided.a.slice();
+      state.current=guided.b.slice();
+      save();toggle(false);
+    };
+    el('swap-ab').onclick=()=>{
+      [state.base,state.current]=[state.current,state.base];
+      save();show();
+    };
+    el('drop-a').onclick=()=>{
+      state.base=null;
+      save();show();el('keep-a').focus({preventScroll:true});
+    };
+    for(const field of ['prediction','reflection']){
+      const area=el('lab-'+field);
+      area.value=state[field];
+      area.oninput=()=>{state[field]=area.value;save();};
+    }
+    button.onclick=()=>toggle(panel.hidden);
+    function download(csv){
+      const record=comparison.calculate(i,state.base,state.current);
+      const content=csv?comparison.csv(record):comparison.report(record,state);
+      saveText('AMM_Experiment_'+pad(i)+(csv?'.csv':'.txt'),content,csv?'text/csv':'text/plain');
+    }
+    el('export-data').onclick=()=>download(true);
+    el('export-report').onclick=()=>download(false);
+    toggle(false);
   }
   function calendar(){
     return hero('February & March · 38 hours','15 meetings','Five lectures with problem classes, followed by five instructor-led demonstrations. Choose a meeting for the board plan, slides, exercises and a final check.')+

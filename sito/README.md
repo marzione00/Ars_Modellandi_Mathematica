@@ -12,7 +12,7 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#workbook` | Student worksheets and printable set |
 | `#workbook/1` through `#workbook/15` | Two calculations, a check with feedback and a local text export |
 | `#lab` | Class experiments in calendar order |
-| `#lab/1` through `#lab/15` | One live calculation, lecture example and worksheet per meeting |
+| `#lab/1` through `#lab/15` | A guided comparison with live controls, a lecture example and a worksheet |
 | `#calendar` | All 15 meetings in 38 hours |
 | `#session/1` through `#session/15` | Meeting plans with direct page and exercise links |
 | `#moduli`, `#problems`, `#further`, `#esercizi` | Lectures, problem classes, further developments and laboratories |
@@ -25,6 +25,14 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 The [meeting guide](../Corso/Guide/README.md) documents the shared web and print sources. Open [teaching.js](teaching.js) to edit the course pages and [teaching.css](teaching.css) to adjust the responsive layout. Module study pages use their own fragments inside `Corso/NN/index.html`. The current [catalogue](../Corso/catalogo.js) supplies titles and slide pointers to the search dialog. Try **10:66** for extrapolation.
 
 The [class experiments](practicals.js) use one-based meeting numbers in the URL. Each entry supplies the controls, presets, calculation, interpretation and lecture page. [teaching.js](teaching.js) looks up the corresponding module and diagram in the catalogue. Test the numerical cases with `node strumenti/check_practicals.cjs` from the repository root. The guide checker runs them automatically when Node.js is installed.
+
+## Comparing experiments
+
+[comparisons.js](comparisons.js) defines one controlled pair per meeting and joins the two results by quantity and measurement. Each guided pair changes a single input. If one orbit escapes sooner or a parameter cannot be estimated, the missing cell shows a dash on screen and stays empty in the CSV. Values use the precision shown in the experiment. The calculations use unrounded inputs.
+
+The CSV contains only model inputs and calculated values. The text report also includes the two written notes. Tab storage retains the most recent settings and notes for each meeting. Results stay hidden when the page reopens. If the browser blocks storage, the page keeps the drafts in memory until a reload.
+
+Run `node strumenti/check_practicals.cjs` for the numerical checks. The optional [browser checks](../strumenti/check_comparisons.py) use Playwright with Chromium. From the repository root, run `python3 strumenti/check_comparisons.py` or supply the prepared site directory as an argument. Set `CHROMIUM` to a local Chromium executable if needed.
 
 ## Previous edition
 
