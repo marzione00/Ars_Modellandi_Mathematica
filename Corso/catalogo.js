@@ -3325,5 +3325,509 @@ window.AMM_EDITION = [
    "Index VI",
    "Readings and source examples"
   ]
+ },
+ {
+  "id": 6,
+  "title": "Euler’s method, error and stability",
+  "root": "Corso/06/",
+  "pdf": "Corso/06/Slide/Modulo_06/Modulo_06_en.pdf",
+  "topics": 56,
+  "exercises": "40",
+  "slides": [
+   "Euler’s method, error and stability",
+   "Contents",
+   [
+    "One lake, two predictions",
+    "N6.01",
+    "The opening census"
+   ],
+   [
+    "The stock that balances the flows",
+    "N6.01",
+    "The opening census"
+   ],
+   [
+    "Subtracting the equilibrium",
+    "N6.02",
+    "An exact reference"
+   ],
+   [
+    "A reference value for year four",
+    "N6.02",
+    "An exact reference"
+   ],
+   [
+    "The tangent at the initial census",
+    "N6.03",
+    "The first tangent"
+   ],
+   [
+    "How far should the tangent extend?",
+    "N6.03",
+    "The first tangent"
+   ],
+   [
+    "Change over a short interval",
+    "N6.04",
+    "An integral over one step"
+   ],
+   [
+    "A rectangle gives the Euler rule",
+    "N6.04",
+    "An integral over one step"
+   ],
+   [
+    "The next slope is 48",
+    "N6.05",
+    "Recomputing the slope"
+   ],
+   [
+    "Four steps on the board",
+    "N6.05",
+    "Recomputing the slope"
+   ],
+   [
+    "Euler’s construction for growth",
+    "M2.13",
+    "Euler and exponential growth"
+   ],
+   [
+    "An exponential from a product",
+    "M2.13",
+    "Euler and exponential growth"
+   ],
+   [
+    "When the rate depends on time",
+    "N6.07",
+    "A moving clock"
+   ],
+   [
+    "Checking an affine equation",
+    "N6.07",
+    "A moving clock"
+   ],
+   [
+    "One long step or four short steps?",
+    "N6.08",
+    "Common reporting dates"
+   ],
+   [
+    "Reading both clocks",
+    "N6.08",
+    "Common reporting dates"
+   ],
+   [
+    "A multiplier for the deviation",
+    "N6.09",
+    "A choice of four steps"
+   ],
+   [
+    "Choose the next census",
+    "N6.09",
+    "A choice of four steps"
+   ],
+   [
+    "One year at a time",
+    "N6.10",
+    "One year and four years"
+   ],
+   [
+    "Four years at a time",
+    "N6.10",
+    "One year and four years"
+   ],
+   [
+    "A two-cycle after five years per step",
+    "N6.11",
+    "Five years and six years"
+   ],
+   [
+    "A negative census at year twelve",
+    "N6.11",
+    "Five years and six years"
+   ],
+   [
+    "The decay interval",
+    "N6.12",
+    "Stability and accuracy"
+   ],
+   [
+    "Landing early",
+    "N6.12",
+    "Stability and accuracy"
+   ],
+   [
+    "The same separation per step",
+    "N6.13",
+    "Contraction per year"
+   ],
+   [
+    "Contraction per year",
+    "N6.13",
+    "Contraction per year"
+   ],
+   [
+    "A second lake from Lecture 11",
+    "N6.14",
+    "Units and time scales"
+   ],
+   [
+    "Changing the unit of time",
+    "N6.14",
+    "Units and time scales"
+   ],
+   [
+    "How far does the state travel?",
+    "N6.15",
+    "A positive update"
+   ],
+   [
+    "A test with a larger initial stock",
+    "N6.15",
+    "A positive update"
+   ],
+   [
+    "Using the rate at the next state",
+    "N6.16",
+    "Backward Euler"
+   ],
+   [
+    "Two approximations to one decay",
+    "N6.16",
+    "Backward Euler"
+   ],
+   [
+    "One step from an exact state",
+    "N6.17",
+    "Units of local error"
+   ],
+   [
+    "The defect in fish and in fish per year",
+    "N6.17",
+    "Units of local error"
+   ],
+   [
+    "The error carried from yesterday",
+    "N6.18",
+    "An error budget"
+   ],
+   [
+    "A budget for the second annual error",
+    "N6.18",
+    "An error budget"
+   ],
+   [
+    "Controlling the growth of errors",
+    "N6.19",
+    "A global bound"
+   ],
+   [
+    "Why the global order is one",
+    "N6.19",
+    "A global bound"
+   ],
+   [
+    "Measuring the order at year four",
+    "N6.20",
+    "Observed order"
+   ],
+   [
+    "The leading error for the lake",
+    "N6.20",
+    "Observed order"
+   ],
+   [
+    "Two grids without an exact solution",
+    "N6.21",
+    "Extrapolating an endpoint"
+   ],
+   [
+    "Cancelling the leading term",
+    "N6.21",
+    "Extrapolating an endpoint"
+   ],
+   [
+    "A second slope before accepting the step",
+    "N6.22",
+    "Heun’s correction"
+   ],
+   [
+    "The correction for a linear balance",
+    "N6.22",
+    "Heun’s correction"
+   ],
+   [
+    "Eight rate evaluations",
+    "N6.23",
+    "Equal computational cost"
+   ],
+   [
+    "Does a correction allow a longer step?",
+    "N6.23",
+    "Equal computational cost"
+   ],
+   [
+    "A release that ends mid-step",
+    "N6.24",
+    "A known switch"
+   ],
+   [
+    "Putting the switch on the grid",
+    "N6.24",
+    "A known switch"
+   ],
+   [
+    "Two tanks in one step",
+    "N6.25",
+    "Simultaneous transfers"
+   ],
+   [
+    "An update that loses dye",
+    "N6.25",
+    "Simultaneous transfers"
+   ],
+   [
+    "Two sensors, two multipliers",
+    "N6.26",
+    "A conserved total"
+   ],
+   [
+    "Which steps preserve the masses?",
+    "N6.26",
+    "A conserved total"
+   ],
+   [
+    "Two volumes, one flow rate",
+    "N6.27",
+    "Different volumes"
+   ],
+   [
+    "A stable update with a negative entry",
+    "N6.27",
+    "Different volumes"
+   ],
+   [
+    "A complex mode",
+    "N6.28",
+    "A disk in the complex plane"
+   ],
+   [
+    "A rotating mode with damping",
+    "N6.28",
+    "A disk in the complex plane"
+   ],
+   [
+    "The free spring gains energy",
+    "N6.29",
+    "Energy of a free spring"
+   ],
+   [
+    "Energy after many steps",
+    "N6.29",
+    "Energy of a free spring"
+   ],
+   [
+    "Updating velocity first",
+    "N6.30",
+    "Symplectic Euler"
+   ],
+   [
+    "A nearby quadratic is constant",
+    "N6.30",
+    "Symplectic Euler"
+   ],
+   [
+    "A delay in the growth law",
+    "N6.31",
+    "Delayed feedback"
+   ],
+   [
+    "The first imaginary crossing",
+    "N6.31",
+    "Delayed feedback"
+   ],
+   [
+    "Holding the delay fixed",
+    "N6.31",
+    "Delayed feedback"
+   ],
+   [
+    "A cycle in continuous time",
+    "N6.32",
+    "A predator and its prey"
+   ],
+   [
+    "An outward drift on a real orbit",
+    "N6.32",
+    "A predator and its prey"
+   ],
+   [
+    "A logistic population measured weekly",
+    "N6.33",
+    "A weekly population"
+   ],
+   [
+    "The first half-week",
+    "N6.33",
+    "A weekly population"
+   ],
+   [
+    "An endpoint that hides the error",
+    "N6.34",
+    "Cancellation at week four"
+   ],
+   [
+    "Why the leading term disappears",
+    "N6.34",
+    "Cancellation at week four"
+   ],
+   [
+    "A new scale for the next experiment",
+    "N6.35",
+    "Scaling a census"
+   ],
+   [
+    "An error in fish",
+    "N6.35",
+    "Scaling a census"
+   ],
+   [
+    "Preserving the capacity",
+    "N6.36",
+    "Staying below capacity"
+   ],
+   [
+    "The multiplier at capacity",
+    "N6.36",
+    "Staying below capacity"
+   ],
+   [
+    "The error in a predicted rate",
+    "N6.37",
+    "Two kinds of slope error"
+   ],
+   [
+    "The slope of a polygon",
+    "N6.37",
+    "Two kinds of slope error"
+   ],
+   [
+    "Five correct observations",
+    "N6.38",
+    "Five matching counts"
+   ],
+   [
+    "The slope at the first census",
+    "N6.38",
+    "Five matching counts"
+   ],
+   [
+    "Testing between the observations",
+    "N6.39",
+    "A test grid with blind spots"
+   ],
+   [
+    "A grid that misses the perturbation",
+    "N6.39",
+    "A test grid with blind spots"
+   ],
+   [
+    "From a residual to an error bound",
+    "N6.40",
+    "The initial condition in a loss"
+   ],
+   [
+    "Two tests for a trial curve",
+    "N6.40",
+    "The initial condition in a loss"
+   ],
+   [
+    "The first crossing",
+    "E6.03",
+    "The first crossing"
+   ],
+   [
+    "Rebuild the ledger",
+    "E6.05",
+    "Rebuild the ledger"
+   ],
+   [
+    "The clock column",
+    "E6.07",
+    "The clock column"
+   ],
+   [
+    "The common grid",
+    "E6.08",
+    "The common grid"
+   ],
+   [
+    "A negative second step",
+    "E6.11",
+    "A negative second step"
+   ],
+   [
+    "Choosing a time step",
+    "E6.12",
+    "Choosing a time step"
+   ],
+   [
+    "An implicit census",
+    "E6.16",
+    "An implicit census"
+   ],
+   [
+    "Tracing the second error",
+    "E6.18",
+    "Tracing the second error"
+   ],
+   [
+    "Recover the order",
+    "E6.20",
+    "Recover the order"
+   ],
+   [
+    "Predict and correct",
+    "E6.22",
+    "Predict and correct"
+   ],
+   [
+    "Two writes to memory",
+    "E6.25",
+    "Two writes to memory"
+   ],
+   [
+    "A complex exponent",
+    "E6.28",
+    "A complex exponent"
+   ],
+   [
+    "Artificial spring energy",
+    "E6.29",
+    "Artificial spring energy"
+   ],
+   [
+    "A biological delay",
+    "E6.31",
+    "A biological delay"
+   ],
+   [
+    "A misleading convergence rate",
+    "E6.34",
+    "A misleading convergence rate"
+   ],
+   [
+    "Five correct measurements",
+    "E6.38",
+    "Five correct measurements"
+   ],
+   "Index I",
+   "Index II",
+   "Index III",
+   "Index IV",
+   "Index V",
+   "Index VI",
+   "Readings and source examples"
+  ]
  }
 ];
