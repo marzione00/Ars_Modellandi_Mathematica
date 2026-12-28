@@ -20,7 +20,8 @@ for path in sorted((root/'Corso').rglob('*')):
 for pattern in ('*.js','*.css','marchio.svg'):
     files.extend((root/'sito').glob(pattern))
 for name in ['index.html','sito/teaching.css','sito/teaching.js','sito/corso.js',
-             'strumenti/check_guide.py','strumenti/check_practicals.cjs','strumenti/pacchetto.py','strumenti/prepara_sito.py']:
+             'strumenti/check_guide.py','strumenti/check_practicals.cjs',
+             'strumenti/check_comparisons.py','strumenti/pacchetto.py','strumenti/prepara_sito.py']:
     files.append(root/name)
 files = sorted(set(files))
 with ZipFile(root/'Sorgenti.zip', 'w', compression=ZIP_DEFLATED, compresslevel=9) as obj:

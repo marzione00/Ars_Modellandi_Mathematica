@@ -39,7 +39,13 @@ The online checks give feedback for each choice. The written calculations are fo
 
 ## Class experiments
 
-[Open all fifteen experiments](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab). Each meeting and worksheet has its own investigation. Choose a setting, make a prediction, then select **Show results**. The calculated values change with the controls. The diagram below them comes from the linked lecture and illustrates the original example.
+[Open all fifteen experiments](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab). Each meeting has a comparison you can reproduce in the browser.
+
+1. Select **Load A and B** for the suggested pair. For your own comparison, set the controls and choose **Keep as A**. The controls then change B only.
+2. Write a prediction and select **Show results**. Compare the columns. **Swap A and B** lets you hold the second run fixed. **Remove A** keeps the current B settings for a single run.
+3. Record what you learned. **Data · CSV** exports settings and displayed values. **My report · TXT** includes your prediction and interpretation. Download a copy before closing the tab.
+
+On [meeting 09](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab/9), two different initial displacements give the same reading at a particular instant. Try a nearby time. The lecture diagram illustrates the original example and stays fixed as you adjust the controls.
 
 - [Meeting 05](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab/5) varies a fishing quota on either side of the recovery threshold.
 - [Meeting 06](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab/6) shifts a sensor to detect a growing oscillation.
