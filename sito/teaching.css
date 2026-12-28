@@ -94,3 +94,22 @@ main>.links{margin:0 0 1.75rem}
  .scroll::-webkit-scrollbar{height:6px}
  .scroll::-webkit-scrollbar-thumb{background:#527286}
 }
+
+/* Student workbook */
+.working{display:block;width:100%;margin-top:1rem;resize:vertical;min-height:6rem;padding:.8rem 1rem;border:1px solid #415361;background:var(--paper);color:var(--fg);font:1rem/1.6 Plex,sans-serif;border-radius:4px}
+#draft-status{margin:0 0 1.4rem}
+#self-check{display:block}
+#self-check fieldset{margin:0 0 1.15rem;padding:0;border:0;min-width:0}
+#self-check legend{padding:0 0 .45rem;font-weight:600;max-width:100%}
+.choice{display:grid;grid-template-columns:1.1rem 1rem 1fr;align-items:baseline;gap:.7rem;cursor:pointer;padding:.85rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:4px;margin-top:.6rem}
+.choice:hover,.choice:has(:checked){border-color:var(--blue)}
+.choice input{margin:0;accent-color:var(--blue)}
+.choice b{color:var(--blue);font:500 1rem var(--mono)}
+#reason:not(:empty){margin-top:1rem;padding:0 0 0 1rem;border-left:2px solid currentColor}
+#reason.right{color:var(--mint)}
+#reason.retry{color:var(--gold)}
+@media(max-width:540px){
+  .choice{padding:.75rem;gap:.5rem}
+  .launch .actions{gap:.65rem}
+  .launch .actions .btn{font-size:.875rem;padding:.7rem .75rem}
+}

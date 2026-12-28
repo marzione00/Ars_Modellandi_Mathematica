@@ -29,6 +29,14 @@ The 38-hour route pairs five lectures with five problem classes, then moves to f
 
 [Readings](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#libri) · [Guide sources and numerical checks](Corso/Guide/README.md) · [Download sources](Sorgenti.zip) · [Previous edition and concordance](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#archive)
 
+## Student workbook
+
+[Work online](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#workbook) · [Print the 15 worksheets](Corso/Guide/Student_workbook.pdf) · [Worked solutions](Corso/Guide/Workbook_key.pdf)
+
+Page numbers follow the meetings. Each page has two calculations and a question that asks you to justify a choice. On [worksheet 13](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#workbook/13), predict a missing census before looking at the record. On [worksheet 15](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#workbook/15), decide whether either law is compatible with a new count.
+
+The online checks give feedback for each choice. The written calculations are for self-review. Download your text before closing the tab.
+
 ## Ten modules
 
 The revised course begins with complex arithmetic and uses initial value problems to compare models. Each study page includes questions, figures, a numerical laboratory and four matching documents.

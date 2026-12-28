@@ -27,9 +27,108 @@ window.showCourse = function(route) {
   const pdfGuide=link(guide+'Teaching_guide.pdf','Teaching guide · PDF');
   const entry = (m,i) => `<a class="meeting" href="#session/${i}"><span class="num">${pad(i)}</span><strong>${m.title}</strong><span>${kind(i)} · M${pad(m.m)}</span><span>${m.date}</span><small>${time(i)}</small>${arrow}</a>`;
   const related = () => links(link('#calendar','All meetings'),link('#economics','Economics'), link('#assessment','Assessment'),link('#libri','Readings'),link('#sorgenti','Sources'),link('#archive','Archive'));
+  // Numbering is shared by the meeting plan, the worksheet and the PDF page.
+  const workbookData=window.AMM_WORKBOOK;
+  const workbookPDF=guide+'Student_workbook.pdf';
+  const workbookKey=guide+'Workbook_key.pdf';
+  const worksheetPath=i=>'#workbook/'+i;
+  const taskLink=i=>link(worksheetPath(i),'Student worksheet '+pad(i));
+  const drafts=window.ammDrafts ||= new Map();
+  function getDraft(i){
+    if(drafts.has(i))return drafts.get(i);
+    const draft={notes:['',''],choice:null,checked:false};
+    try {
+      const value=JSON.parse(sessionStorage.getItem('amm.worksheet.v1.'+i));
+      if(Array.isArray(value?.notes)&&value.notes.length===2&&value.notes.every(x=>typeof x==='string')){
+        draft.notes=value.notes;
+        if([0,1,2].includes(value.choice)){
+          draft.choice=value.choice;
+          draft.checked=value.checked===true;
+        }
+      }
+    } catch { /* The in-memory copy also works when storage is disabled. */ }
+    drafts.set(i,draft);
+    return draft;
+  }
+  function workbook(){
+    const rows=workbookData.map((w,j)=>{
+      const state=getDraft(j+1),s=meetings[j];
+      const status=state.checked?(state.choice===w.correct?'Checked':'Try again'):
+        state.choice!==null||state.notes.some(t=>t.trim())?'In progress':'Open';
+      return `<a class="meeting" href="${worksheetPath(j+1)}"><span class="num">${pad(j+1)}</span><strong>${w.title}</strong><span>Module ${pad(s.m)}</span><span>${s.date}</span><small>${status}</small>${arrow}</a>`;
+    });
+    return hero('15 meetings · 30 problems','Student workbook','Each worksheet has two calculations and a question about the result. Work on paper or type in this tab. Choose an answer to see why it works or where to look again.')+
+      links(link(workbookPDF,'Student workbook · PDF'),link('#calendar','Meeting plans'),link('#workbook/1','Start with the square →'))+
+      rows.join('')+reveal('After attempting the worksheets',links(link(workbookKey,'Worked solutions · PDF'),link('#assessment','Final problems')));
+  }
+  function worksheet(i){
+    const w=workbookData[i-1],s=meetings[i-1];
+    const fields=w.tasks.map(([q],j)=>chapter('Calculation '+(j+1),
+      `<label for="work-${j}">${q}</label><textarea rows="4" id="work-${j}" class="working" spellcheck="false" aria-describedby="draft-status"></textarea>`)).join('');
+    const choices=w.options.map(([name],j)=>`<label class="choice"><input required type="radio" name="choice" value="${j}"><b>${'ABC'[j]}</b><span>${name}</span></label>`).join('');
+    const check=`<form id="self-check"><fieldset><legend>${w.check}</legend>${choices}</fieldset><button type="submit" class="btn">Check answer</button><p role="status" id="reason"></p></form>`;
+    const before=i===1?link('#workbook','← All worksheets'):link(worksheetPath(i-1),'← Previous');
+    const after=i===15?link('#assessment','Final problems →','btn'):link(worksheetPath(i+1),'Next worksheet →','btn');
+    return hero('Worksheet '+pad(i)+' / 15 · Module '+pad(s.m)+' · '+s.date,w.title,w.given)+
+      links(link('#workbook','All worksheets'),link(pageURL(workbookPDF,i),'Worksheet '+pad(i)+' · PDF'),link('#session/'+i,'Meeting plan'))+
+      '<p class="note" id="draft-status">Your working stays in this tab. Save a copy before closing it.</p>'+
+      fields+chapter('Check your reasoning',check,'One answer')+
+      '<section id="worked" hidden></section>'+
+      '<div class="travel"><button type="button" class="btn ghost" id="save-work">Save my work · TXT</button>'+before+after+'</div>';
+  }
+  function bindWorksheet(i){
+    const w=workbookData[i-1],s=meetings[i-1],state=getDraft(i);
+    const form=main.querySelector('#self-check'),reason=form.querySelector('#reason');
+    const worked=main.querySelector('#worked');
+    function storeDraft(){
+      try {sessionStorage.setItem('amm.worksheet.v1.'+i,JSON.stringify(state));}
+      catch {main.querySelector('#draft-status').textContent='Storage is off. Save a copy before leaving or reloading this page.';}
+    }
+    function feedback(){
+      worked.hidden=!state.checked;
+      if(!state.checked){
+        worked.innerHTML='';
+        reason.textContent='';
+        return;
+      }
+      const ok=state.choice===w.correct;
+      reason.className=ok?'right':'retry';
+      reason.textContent=(ok?'Correct. ':'Try again. ')+w.options[state.choice][1];
+      worked.innerHTML=chapter('Compare your work',w.tasks.map(([,a],j)=>reveal('Calculation '+(j+1),'<p>'+a+'</p>')).join('')+
+        links(slide(s.m,w.page,'Review slide '+w.page),experiment(s.m),link(pageURL(workbookKey,Math.ceil(i/3)),'Solutions · PDF')));
+    }
+    main.querySelectorAll('.working').forEach((field,j)=>{
+      field.value=state.notes[j];
+      field.oninput=()=>{state.notes[j]=field.value;storeDraft();};
+    });
+    for(const input of form.elements.choice){
+      input.checked=Number(input.value)===state.choice;
+      input.onchange=()=>{state.choice=Number(input.value);state.checked=false;storeDraft();feedback();};
+    }
+    form.onsubmit=e=>{
+      e.preventDefault();
+      state.choice=Number(form.elements.choice.value);
+      state.checked=true;
+      storeDraft();
+      feedback();
+    };
+    main.querySelector('#save-work').onclick=()=>{
+      const lines=['Ars Modellandi Mathematica · Worksheet '+pad(i),w.title,w.given];
+      w.tasks.forEach(([q],j)=>lines.push(q,state.notes[j]));
+      lines.push(w.check,...w.options.map(([label],j)=>'ABC'[j]+'   '+label));
+      if(state.choice!==null)lines.push('My choice   '+'ABC'[state.choice]);
+      const url=URL.createObjectURL(new Blob([lines.join('\n\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+      const a=document.createElement('a');
+      a.href=url;
+      a.download='AMM_Worksheet_'+pad(i)+'.txt';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+    };
+    feedback();
+  }
   function calendar(){
     return hero('February & March · 38 hours','15 meetings','Five lectures with problem classes, followed by five instructor-led demonstrations. Choose a meeting for the board plan, slides, exercises and a final check.')+
-      links(pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
+      links(link('#workbook','Student workbook'),link(workbookPDF,'Student PDF'),pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
       meetings.map((s,i)=>([0,6,10].includes(i)?'<div class="section"><h2>'+({0:'Complex numbers and scalar equations',6:'Systems and transforms',10:'Numerical methods, PINNs and circuits'})[i]+'</h2></div>':'')+entry(s,i+1)).join('');
   }
   function session(i){
@@ -43,9 +142,9 @@ window.showCourse = function(route) {
     }).join('');
     const next=i<15?link('#session/'+(i+1),'Next meeting →','btn'):link('#assessment','Final problems →','btn');
     const before=i>1?link('#session/'+(i-1),'← Previous meeting'):link('#corso','← Course');
-    const extra=i===14?links(slide(1,104,'M01 · Phase'),slide(1,105,'M01 · Interference')):i===13?links(link('#inverse','Make a blind prediction →'),slide(2,105,'M02 · Essex')):'';
+    const extra=i===14?links(slide(1,104,'M01 · Phase'),slide(1,105,'M01 · Interference')):i===13?links(slide(2,105,'M02 · Essex')):'';
     return hero('Meeting '+pad(i)+' / 15 · '+s.date+' · '+time(i)+' · '+kind(i),s.title,s.question)+
-      links(link('#calendar','15 meetings'),link(homeURL(n),'Module '+pad(n)),experiment(n),link(pageURL(guide+'Teaching_guide.pdf',i+1),'Print this plan'))+extra+
+      links(taskLink(i),link('#calendar','15 meetings'),link(homeURL(n),'Module '+pad(n)),experiment(n),link(pageURL(guide+'Teaching_guide.pdf',i+1),'Print this plan'))+extra+
       (i>10?'<p class="note">Write a prediction before the demonstration. The practice booklet is available for independent work.</p>':'')+
       '<div class="section"><h2>At the board</h2></div>'+plan+
       chapter('One last question','<p>'+s.check+'</p>'+reveal('Check your reasoning','<p>'+s.answer+'</p>'),'Check')+
@@ -76,7 +175,7 @@ window.showCourse = function(route) {
     return `<div class="hero launch"><div><div class="kicker">UNICATT · 15 meetings · 38 hours</div>
       <h1>Differential Equations <span>and Mathematical Modelling</span></h1>
       <p class="lead">A lake holds 150 fish. Two growth laws agree at every scheduled census. Will they give the same answer when a decision falls between dates?</p>
-      <div class="actions">${link('#calendar','15 meetings →','btn')}${link('#session/1','Start here','btn ghost')}</div>
+      <div class="actions">${link('#calendar','15 meetings →','btn')}${link('#workbook','Student workbook','btn ghost')}</div>
       <p class="credit">Marzio De Corato · Università Cattolica del Sacro Cuore</p></div>${graph()}</div>`+
       modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
   }
@@ -86,7 +185,7 @@ window.showCourse = function(route) {
       const n=m.id;
       let body='';
       if(route==='moduli') body=links(link(homeURL(n),'Study guide'),link(m.pdf,'Lecture · '+m.slides.length+' slides'),link(notes(n),'Notes'));
-      if(route==='problems') body=links(link(booklet(n),m.exercises+' exercises'),link(homeURL(n)+'#topics','Topic index'))+reveal('After attempting the problems',links(link(booklet(n,true),'Worked solutions')));
+      if(route==='problems') body=links(...meetings.flatMap((s,i)=>s.m===n?[taskLink(i+1)]:[]),link(booklet(n),m.exercises+' exercises'),link(homeURL(n)+'#topics','Topic index'))+reveal('After attempting the problems',links(link(booklet(n,true),'Worked solutions')));
       if(route==='further'){
         const more=[...new Set(meetings.filter(s=>s.m===n).flatMap(s=>s.more))];
         body=links(...more.map(p=>study(n,p,p+' · '+(Array.isArray(m.slides[p-1])?m.slides[p-1][0]:m.slides[p-1]))));
@@ -248,10 +347,12 @@ window.showCourse = function(route) {
       chapter('Reproduce the comparisons','<pre>python3 Corso/Guide/compare.py --check</pre><p>Uses the standard library, the two laboratory scripts and their saved coefficients. Omit --check to regenerate the tables. The printable guides use the same meeting plans and questions as the site.</p>'+links(link(repo+'Corso/Guide','Guide sources'),link(guide+'compare.py','Python'),link(guide+'lake.tex','TikZ')))+
       edition.map(m=>chapter(m.title,links(link(repo+m.root+'Sorgenti','TeX'),link(repo+m.root+'Laboratorio','Lab'),link(homeURL(m.id),'Study guide')),'Module '+pad(m.id))).join('');
   }
-  const pages={corso:home,calendar,assessment,oscillator,economics,interference,lake,network,inverse,starts,archive:archiveView,libri:bibliographyView,sorgenti:sourceView};
+  const pages={corso:home,calendar,workbook,assessment,oscillator,economics,interference,lake,network,inverse,starts,archive:archiveView,libri:bibliographyView,sorgenti:sourceView};
   const match=route.match(/^session\/([1-9]|1[0-5])$/);
-  let page=Object.hasOwn(pages,route)?pages[route]:Object.hasOwn(modeNames,route)?directoryView:match?()=>session(+match[1]):home;
+  const student=route.match(/^workbook\/([1-9]|1[0-5])$/);
+  const page=Object.hasOwn(pages,route)?pages[route]:Object.hasOwn(modeNames,route)?directoryView:match?()=>session(+match[1]):student?()=>worksheet(+student[1]):home;
   main.innerHTML=page();
+  if(student)bindWorksheet(+student[1]);
   for(const area of main.querySelectorAll('.scroll')){
     if(area.scrollWidth>area.clientWidth) area.setAttribute('data-wide','');
   }

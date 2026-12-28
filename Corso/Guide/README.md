@@ -4,6 +4,14 @@
 
 The schedule follows the 38-hour course calendar. Meetings 01–10 alternate lectures with problem classes. Meetings 11–15 are instructor demonstrations. Students can use all ten practice books independently. Page selections are independent of topic tags. The two optional ten-point cases extend the ten-point price exercise. The solutions are public, so use fresh data for a closed assessment.
 
+## Student workbook
+
+[Interactive worksheets](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#workbook) · [Student PDF](Student_workbook.pdf) · [Solutions](Workbook_key.pdf)
+
+Each worksheet number equals its calendar meeting and its student PDF page. Three worked solutions share each page of the separate key. The browser checks the multiple-choice answer and offers the two worked calculations for comparison after an attempt. Written responses are never sent to a server. They stay in session storage for this tab, or in memory if storage is unavailable. Save my work exports the current worksheet and the student's own responses as plain text.
+
+Edit [workbook.js](workbook.js) to change a task, option or explanation. Each option pairs the displayed answer with its feedback. The correct index starts at zero. Regenerate both PDFs and run `python3 strumenti/check_guide.py --pdf` after an edit.
+
 ## Editing the route
 
 - [meetings.js](meetings.js) supplies both the website and the printable guide. Each block contains minutes, the board instruction, slide pages and exercise numbers. Keep the assigned array in JSON syntax.

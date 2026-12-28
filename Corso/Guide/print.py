@@ -1,4 +1,4 @@
-"""Build the three English handouts from the web data. See README.md."""
+"""Build the English handouts from the web data. See README.md."""
 from io import BytesIO
 import json
 import os
@@ -184,3 +184,61 @@ for answers in (False,True):
                 y+=20
         finish(y)
     save('Marking_guide' if answers else 'Problems')
+
+
+# The same meeting number opens the worksheet online and on paper.
+worksheets = read('workbook.js')
+assert [row['meeting'] for row in worksheets] == list(range(1,16))
+new('Differential Equations and Mathematical Modelling | Student workbook')
+for a,s in zip(worksheets,plans):
+    i=a['meeting']
+    y=heading(f'STUDENT WORKBOOK    /    MEETING {i:02} OF 15',a['title'],i,'#workbook/'+str(i))
+    text(L,y+3,f'MODULE {s["m"]:02}    /    {s["date"].upper()}    /    {kind(i).upper()}',9,'M',blue)
+    y=para(y+14,a['given'],11.6,15.3)+15
+    for j,(question,_) in enumerate(a['tasks'],1):
+        line(y)
+        text(L,y+21,f'{j:02}',12,'M',blue)
+        y=para(y+9,question,11.4,15.6,L+37,width-37,'B')+4
+        c.setStrokeColor(rule)
+        c.setLineWidth(.38)
+        for k in range(6):
+            y+=21
+            c.line(L+37,H-y,R,H-y)
+        y+=17
+    text(L,y+6,'CHECK    /    CHOOSE ONE ANSWER AND JUSTIFY IT',9,'M',amber)
+    y=para(y+13,a['check'],11.4,15.2,font='B')+7
+    for j,(option,_) in enumerate(a['options']):
+        text(L+4,y+11,chr(65+j),10,'M',blue)
+        y=para(y,option,10.8,14.4,L+26,width-26)+4
+    for _ in range(2):
+        y+=19
+        line(y)
+    assert y<751,(i,y)
+    text(L,771,'ALL WORKSHEETS',9,'M',blue,'#workbook')
+    text(L+182,771,'MEETING PLAN',9,'M',blue,'#session/'+str(i))
+    text(R-111,771,'CHECK YOUR WORK',9,'M',blue,'#workbook/'+str(i))
+    finish(771)
+save('Student_workbook')
+
+new('Differential Equations and Mathematical Modelling | Workbook solutions')
+for group in range(5):
+    rows = worksheets[3*group:3*group+3]
+    y=heading('WORKBOOK    /    SOLUTIONS','Meetings %02d–%02d'%(3*group+1,3*group+3),group+1,'#workbook')
+    for a in rows:
+        i=a['meeting']
+        s=plans[i-1]
+        line(y)
+        text(L,y+19,f'{i:02}',11,'M',blue,'#workbook/'+str(i))
+        x=text(L+33,y+19,a['title'],13,'H',ink)
+        assert x<R-95, (i,x)
+        text(R-92,y+18,'MEETING PLAN',8.5,'M',blue,'#session/'+str(i))
+        y+=27
+        for j,(_,solution) in enumerate(a['tasks'],1):
+            text(L+3,y+10,f'{j:02}',9,'M',muted)
+            y=para(y,solution,10.8,14.2,L+33,width-33)+5
+        j=a['correct']
+        y=para(y+1,a['check'],10.8,14.2,L+33,width-33,'B')+4
+        text(L+4,y+10,chr(65+j),10,'M',amber)
+        y=para(y,a['options'][j][1],10.8,14.2,L+33,width-33,'P',muted)+18
+    finish(y)
+save('Workbook_key')
