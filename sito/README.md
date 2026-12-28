@@ -9,6 +9,8 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | Fragment | Page |
 | --- | --- |
 | `#corso` | Course home |
+| `#workbook` | Student worksheets and printable set |
+| `#workbook/1` through `#workbook/15` | Two calculations, a check with feedback and a local text export |
 | `#calendar` | All 15 meetings in 38 hours |
 | `#session/1` through `#session/15` | Meeting plans with direct page and exercise links |
 | `#moduli`, `#problems`, `#further`, `#esercizi` | Lectures, problem classes, further developments and laboratories |

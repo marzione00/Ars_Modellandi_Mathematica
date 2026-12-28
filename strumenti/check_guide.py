@@ -41,8 +41,34 @@ def check():
     tasks = read('problems.js')
     assert len(tasks) == 3 and all(sum(x[0] for x in a['items']) == 10 for a in tasks)
     assert [x[0] for x in tasks[0]['items']] == [3,3,2,2]
-    for name in ['Teaching_guide','Problems','Marking_guide']:
+    worksheets = read('workbook.js')
+    assert [w['meeting'] for w in worksheets] == list(range(1,16))
+    for w,meeting in zip(worksheets,meetings):
+        assert w['given'] and w['title'] and w['check']
+        assert 1 <= w['page'] <= len(modules[meeting['m']-1]['slides'])
+        assert len(w['tasks']) == 2 and len(w['options']) == 3
+        assert all(len(pair) == 2 and all(pair) for pair in w['tasks']+w['options'])
+        assert len(set(q for q,r in w['options'])) == 3 and w['correct'] in range(3)
+    # The hidden count must stay out of every prompt on worksheet 13.
+    blind=worksheets[12]
+    assert all('432' not in value for value in [blind['given'],blind['check'],
+               *(q for q,_ in blind['tasks']+blind['options'])])
+    assert '432' in blind['tasks'][1][1]
+    assert 'src="Corso/Guide/workbook.js"' in (ROOT/'index.html').read_text(encoding='utf-8')
+    for name in ['Student_workbook','Workbook_key','Teaching_guide','Problems','Marking_guide']:
         assert (GUIDE / (name+'.pdf')).read_bytes().startswith(b'%PDF')
+    if '--pdf' in sys.argv:
+        import fitz
+        with fitz.open(GUIDE/'Student_workbook.pdf') as student, fitz.open(GUIDE/'Workbook_key.pdf') as key:
+            assert len(student)==15 and len(key)==5
+            for i,w in enumerate(worksheets):
+                page=student[i]
+                txt=' '.join(page.get_text().split())
+                assert w['title'] in txt and w['title'] in ' '.join(key[i//3].get_text().split())
+                assert not page.get_images() and not key[i//3].get_images()
+                assert all(a[:36] not in txt for _,a in w['tasks'])
+                assert any(a['uri'].endswith(f'#workbook/{i+1}') for a in page.get_links())
+            assert '432' not in student[12].get_text()
     assert ET.parse(GUIDE/'lake.svg').getroot().tag.endswith('svg')
     assert '<image ' not in (GUIDE/'lake.svg').read_text(encoding='utf-8')
     subprocess.run([sys.executable,str(GUIDE/'compare.py'),'--check'],check=True)
