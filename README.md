@@ -35,7 +35,17 @@ The 38-hour route pairs five lectures with five problem classes, then moves to f
 
 Page numbers follow the meetings. Each page has two calculations and a question that asks you to justify a choice. On [worksheet 13](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#workbook/13), predict a missing census before looking at the record. On [worksheet 15](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#workbook/15), decide whether either law is compatible with a new count.
 
-The online checks give feedback for each choice. The written calculations are for self-review. Download your text before closing the tab.
+The online checks give feedback for each choice. Use the worked solutions to review your calculations.
+
+### Keep your work between meetings
+
+Open [My work](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#notebook) to find your worksheets and experiments. Select **Started** to return to a draft or **Try again** to find questions to revisit. Each question links back to the relevant lecture slide.
+
+1. Before closing the tab, choose **Save progress · JSON**. Keep the file in a private folder. It holds your calculations, choices, experiment settings, predictions and interpretations.
+2. In your next session, choose **Open progress** and select that file. Compare any different drafts. A file entry can replace an existing draft only if you select it.
+3. Choose **Import selected**. Reopen an experiment and select **Show results** to run it with your saved settings. Save a new file after making changes.
+
+The site keeps drafts in the current tab and never uploads your work. **My notes · TXT** gives you a readable copy of your entries. Only the JSON file can restore a session.
 
 ## Class experiments
 

@@ -10,6 +10,8 @@ The schedule follows the 38-hour course calendar. Meetings 01–10 alternate lec
 
 Each worksheet number equals its calendar meeting and its student PDF page. Three worked solutions share each page of the separate key. The browser checks the multiple-choice answer and offers the two worked calculations for comparison after an attempt. Written responses are never sent to a server. They stay in session storage for this tab, or in memory if storage is unavailable. Save my work exports the current worksheet and the student's own responses as plain text.
 
+[My work](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#notebook) collects all 15 worksheets and the corresponding experiments. Ask students to save a JSON progress file before closing the tab. When the class resumes, they can open the file, compare drafts and select which entries to import. A checked choice records the outcome of that question alone. Students can revisit the relevant slide before trying again.
+
 Edit [workbook.js](workbook.js) to change a task, option or explanation. Each option pairs the displayed answer with its feedback. The correct index starts at zero. Regenerate both PDFs and run `python3 strumenti/check_guide.py --pdf` after an edit.
 
 ## Editing the route

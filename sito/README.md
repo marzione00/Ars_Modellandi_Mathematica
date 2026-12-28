@@ -9,6 +9,7 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | Fragment | Page |
 | --- | --- |
 | `#corso` | Course home |
+| `#notebook` | Personal worksheets, experiment settings, revision links and progress files |
 | `#workbook` | Student worksheets and printable set |
 | `#workbook/1` through `#workbook/15` | Two calculations, a check with feedback and a local text export |
 | `#lab` | Class experiments in calendar order |
@@ -25,6 +26,14 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 The [meeting guide](../Corso/Guide/README.md) documents the shared web and print sources. Open [teaching.js](teaching.js) to edit the course pages and [teaching.css](teaching.css) to adjust the responsive layout. Module study pages use their own fragments inside `Corso/NN/index.html`. The current [catalogue](../Corso/catalogo.js) supplies titles and slide pointers to the search dialog. Try **10:66** for extrapolation.
 
 The [class experiments](practicals.js) use one-based meeting numbers in the URL. Each entry supplies the controls, presets, calculation, interpretation and lecture page. [teaching.js](teaching.js) looks up the corresponding module and diagram in the catalogue. Test the numerical cases with `node strumenti/check_practicals.cjs` from the repository root. The guide checker runs them automatically when Node.js is installed.
+
+## Student progress files
+
+[notebook.js](notebook.js) reads the existing per-tab worksheet and experiment drafts. The **Started** filter counts meetings with at least one entry. **Try again** uses only checked multiple-choice answers. Open calculations receive no automatic mark.
+
+The JSON file uses format `amm-coursework` and version `1`. Each item identifies one meeting and either a worksheet or an experiment. The reader validates the complete file before offering a preview. It ignores identical entries and leaves replacements unchecked. An import never clears meetings absent from the file. The text export includes prompts and personal notes. Neither export adds the solutions or computed results.
+
+Use `node strumenti/check_notebook.cjs` to test the format. Run `python3 strumenti/check_notebook.py` with Playwright and Chromium for the offline browser tests. The script accepts the prepared site directory as an optional argument and honours the `CHROMIUM` environment variable.
 
 ## Comparing experiments
 
