@@ -1,0 +1,263 @@
+/* The classroom route is independent of the topic catalogue's Core/Extension filter. */
+window.showCourse = function(route) {
+  const meetings = window.AMM_MEETINGS, results = window.AMM_RESULTS;
+  const guide = 'Corso/Guide/', repo = 'https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/';
+  const mod = n => edition[n-1], homeURL = n => mod(n).root+'index.html';
+  const notes = n => mod(n).pdf.replace('_en.', '_notes_en.');
+  const booklet = (n,solution=false) => mod(n).root+'Slide/Modulo_'+pad(n)+'/AMM_'+pad(n)+(solution?'_Solutions.pdf':'_Practice.pdf');
+  const sheet = (n,ex,s=false) => pageURL(booklet(n,s),3+Math.floor((ex-1)/2));
+  const slide = (n,p,label='Slide '+p) => link(pageURL(mod(n).pdf,p),label);
+  const study = (n,p,label) => {
+    const info=mod(n).slides[p-1];
+    return Array.isArray(info)?link(homeURL(n)+'#lezione/'+info[1],label||info[2]):slide(n,p,label||info);
+  };
+  const links = (...items) => '<div class="links">'+items.join('')+'</div>';
+  const chapter = (title,body,k='') => `<section class="chapter"><div>${k?'<div class="kicker">'+k+'</div>':''}<h3>${title}</h3></div><div>${body}</div></section>`;
+  const reveal = (title,body) => `<details class="answer"><summary>${title}</summary>${body}</details>`;
+  const time = i => [1,3,5,7,9,11,13].includes(i)?'13:30–15:30':'11:30–14:30';
+  const kind = i => i>10?'Demonstration':i%2?'Lecture':'Problem class';
+  const modeNames = {'moduli':'Lecture','problems':'Problem class','further':'Further developments','esercizi':'Computational laboratory'};
+  const modes = () => '<nav class="modes" aria-label="Study modes">'+Object.entries(modeNames).map(([id,k])=>link('#'+id,k)).join('')+'</nav>';
+  const sessionLinks = n => meetings.map((s,i)=>s.m===n?link('#session/'+(i+1),kind(i+1)+' '+pad(i+1)):'').join('');
+  const labIds = ['','','lake','oscillator','oscillator','oscillator','lake','network','inverse','interference','starts'];
+  const labNames = {lake:'Crossing dates',network:'Between tests',inverse:'A hidden census',interference:'Two paths',starts:'Five starts',oscillator:'The same oscillator'};
+  const experiment = n => labIds[n]?link('#'+labIds[n],labNames[labIds[n]]):study(1,61,'Critical orbits');
+  const sign = '<p class="note">Time in years. Stock N in fish, fraction u = N/600. Signed error = prediction − reference. Module 06, slides 35–37, derives the recurrence with the reverse sign. Negate e before comparing it with lake.csv. The separate weekly example uses capacity 100 and starts at 20.</p>';
+  const table = (labels,rows,caption) => `<div class="scroll" tabindex="0" role="region" aria-label="${caption}"><table><caption>${caption}</caption><thead><tr>${labels.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+  const pdfGuide=link(guide+'Teaching_guide.pdf','Teaching guide · PDF');
+  const entry = (m,i) => `<a class="meeting" href="#session/${i}"><span class="num">${pad(i)}</span><strong>${m.title}</strong><span>${kind(i)} · M${pad(m.m)}</span><span>${m.date}</span><small>${time(i)}</small>${arrow}</a>`;
+  const related = () => links(link('#calendar','All meetings'),link('#economics','Economics'), link('#assessment','Assessment'),link('#libri','Readings'),link('#sorgenti','Sources'),link('#archive','Archive'));
+  function calendar(){
+    return hero('February & March · 38 hours','15 meetings','Five lectures with problem classes, followed by five instructor-led demonstrations. Choose a meeting for the board plan, slides, exercises and a final check.')+
+      links(pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
+      meetings.map((s,i)=>([0,6,10].includes(i)?'<div class="section"><h2>'+({0:'Complex numbers and scalar equations',6:'Systems and transforms',10:'Numerical methods, PINNs and circuits'})[i]+'</h2></div>':'')+entry(s,i+1)).join('');
+  }
+  function session(i){
+    const s=meetings[i-1], n=s.m;
+    let elapsed=0;
+    const plan=s.blocks.map(([mins,task,pages,ex])=>{
+      const start=elapsed;
+      elapsed+=mins;
+      return chapter(mins+' min','<p>'+task+'</p>'+links(...pages.map(p=>slide(n,p)),link(pageURL(notes(n),pages[0]),'Notes '+pages[0]),study(n,pages[0],'Study question'))+
+        (ex.length?links(...ex.map(x=>link(sheet(n,x),'Exercise '+x)))+reveal('Compare solutions',links(...ex.map(x=>link(sheet(n,x,true),'Solution '+x)))):''),start+'–'+elapsed+' min');
+    }).join('');
+    const next=i<15?link('#session/'+(i+1),'Next meeting →','btn'):link('#assessment','Final problems →','btn');
+    const before=i>1?link('#session/'+(i-1),'← Previous meeting'):link('#corso','← Course');
+    const extra=i===14?links(slide(1,104,'M01 · Phase'),slide(1,105,'M01 · Interference')):i===13?links(link('#inverse','Make a blind prediction →'),slide(2,105,'M02 · Essex')):'';
+    return hero('Meeting '+pad(i)+' / 15 · '+s.date+' · '+time(i)+' · '+kind(i),s.title,s.question)+
+      links(link('#calendar','15 meetings'),link(homeURL(n),'Module '+pad(n)),experiment(n),link(pageURL(guide+'Teaching_guide.pdf',i+1),'Print this plan'))+extra+
+      (i>10?'<p class="note">Write a prediction before the demonstration. The practice booklet is available for independent work.</p>':'')+
+      '<div class="section"><h2>At the board</h2></div>'+plan+
+      chapter('One last question','<p>'+s.check+'</p>'+reveal('Check your reasoning','<p>'+s.answer+'</p>'),'Check')+
+      chapter('Further reading','<p>'+s.bridge+'</p>'+links(...s.more.map(p=>slide(n,p)),link(homeURL(n)+'#laboratory','Module lab'),link('#economics','Economics')))+
+      '<div class="travel">'+before+link('#calendar','Calendar')+next+'</div>';
+  }
+  function graph(){
+    return `<figure class="wave water"><div class="stat"><span class="kicker">The lake</span><a href="#lake">Explore →</a></div>
+      <h2>450 fish by year 2.25?</h2>
+      <div class="plot-lake"><img width="388" height="198" src="${guide}lake.svg" alt="The two increasing stock curves agree at years 0, 2 and 4 and cross 450 at different times."><span class="cursor" aria-hidden="true"></span></div>
+      <figcaption><div class="meter"><label for="year">Year <output id="year-value" for="year"></output></label><input id="year" type="range" min="0" max="4" step="0.05" value="2"></div>
+      <div class="readout"><span class="blue">Constant <b id="constant"></b></span><span class="gold">Seasonal <b id="seasonal"></b></span></div></figcaption></figure>`;
+  }
+  function bindGraph(){
+    const slider=main.querySelector('#year');
+    const update=()=>{
+      const t=+slider.value;
+      main.querySelector('.cursor').style.left=((34+83*t)*100/388)+'%';
+      main.querySelector('#year-value').textContent=t.toFixed(2);
+      for(const [id,a] of [['constant',t],['seasonal',t+0.8/Math.PI*Math.sin(Math.PI*t/2)]]){
+        main.querySelector('#'+id).textContent=(600/(1+3*Math.exp(-a))).toFixed(2);
+      }
+    };
+    slider.oninput=update;
+    update();
+  }
+  function home(){
+    return `<div class="hero launch"><div><div class="kicker">UNICATT · 15 meetings · 38 hours</div>
+      <h1>Differential Equations <span>and Mathematical Modelling</span></h1>
+      <p class="lead">A lake holds 150 fish. Two growth laws agree at every scheduled census. Will they give the same answer when a decision falls between dates?</p>
+      <div class="actions">${link('#calendar','15 meetings →','btn')}${link('#session/1','Start here','btn ghost')}</div>
+      <p class="credit">Marzio De Corato · Università Cattolica del Sacro Cuore</p></div>${graph()}</div>`+
+      modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
+  }
+  function directoryView(){
+    const intro={moduli:'Open a module or follow its meeting plan. Teaching notes use the same page numbers as the slides.',problems:'Try the exercises before opening the solutions. The five problem classes select exercises in teaching order. The later booklets accompany demonstrations.',further:'Work beyond the classroom sequence. Each link opens a question with a diagram and a worked answer. A meeting can also draw on these pages.',esercizi:'Begin with a prediction. Run the interactive cases here or open a module for Python code, reference output and data.'};
+    const cards=edition.map(m=>{
+      const n=m.id;
+      let body='';
+      if(route==='moduli') body=links(link(homeURL(n),'Study guide'),link(m.pdf,'Lecture · '+m.slides.length+' slides'),link(notes(n),'Notes'));
+      if(route==='problems') body=links(link(booklet(n),m.exercises+' exercises'),link(homeURL(n)+'#topics','Topic index'))+reveal('After attempting the problems',links(link(booklet(n,true),'Worked solutions')));
+      if(route==='further'){
+        const more=[...new Set(meetings.filter(s=>s.m===n).flatMap(s=>s.more))];
+        body=links(...more.map(p=>study(n,p,p+' · '+(Array.isArray(m.slides[p-1])?m.slides[p-1][0]:m.slides[p-1]))));
+      }
+      if(route==='esercizi') body=links(link(homeURL(n)+'#laboratory','Module lab'),experiment(n),link(repo+m.root+'Laboratorio','Python & data'));
+      return chapter(m.title,body+links(sessionLinks(n)),'Module '+pad(n));
+    }).join('');
+    return hero('Ten modules',modeNames[route],intro[route])+modes()+(route==='esercizi'?links(...Object.entries(labNames).map(([id,name])=>link('#'+id,name)))+sign:'')+cards;
+  }
+  function lake(){
+    return hero('Modules 02, 06, 07 & 10','Will the lake reach 450 in time?','A lake starts with 150 fish and has capacity 600. There is no catch. Predict the stock at year 2.25 before moving the slider.')+
+      '<div class="hero labpair"><div><h2>Three identical censuses</h2><p>Both models give N(t) = 600 / [1 + 3 exp(−A(t))]. For constant growth A(t) = t. For seasonal growth A(t) = t + (0.8/π) sin(πt/2). At years 0, 2 and 4 the sine vanishes.</p><p>The seasonal rate is 1 + 0.4 cos(πt/2) per year. Both stocks increase. Solve A(t) = ln 9 for the first passage through 450.</p></div>'+graph()+'</div>'+
+      chapter('One more visit','<p>Choose year 1 or 3. Counting error is bounded by 15 fish in either direction. Will the two ranges overlap?</p>'+
+        reveal('Compare predictions',table(['Law','Year 1','Year 2.25','Year 3','Year at 450'],['Constant','Seasonal'].map((name,k)=>[name,...[1,2.25,3].map(t=>(600/(1+3*Math.exp(-t-k*.8/Math.PI*Math.sin(Math.PI*t/2)))).toFixed(2)),(k?results.lake[1].seasonal:results.lake[1].exact).toFixed(4)]),'Stocks in fish and first passage')+
+        '<p>The first crossing precedes the second by about 45 days. Only the constant law meets the deadline. The year 1 gap of 38.14 fish exceeds 30. The year 3 gap of 18.96 allows overlap. With equal census costs, choose year 1.</p>'))+
+      chapter('Is one good crossing enough?','<p>Use a quarter-year Euler step under constant growth. Interpolate linearly between successive stocks. Predict whether the error doubles when the target changes from 300 to 450.</p>'+
+        reveal('Calculate the delays',table(['Target','Exact year','Euler year','Delay in days'],results.lake.map(x=>[x.n,x.exact.toFixed(5),x.euler.toFixed(5),'+'+x.days.toFixed(2)]),'Euler minus exact · 365 days per year')+
+        '<p>The first-order contribution to the time error is proportional to ln[f(N)/f(150)] for f(N) = N(1 − N/600). It cancels at 450 because the endpoint slopes coincide. A single target can hide the leading error. Repeat at 300 and halve the step.</p>'))+sign+references([2,6,7,10]);
+  }
+  function network(){
+    return hero('Module 07 · PINNs','What happens between tests?','The annual fraction u(t) satisfies u′ = u(1 − u) with u(0) = 1/4. The twenty checks are at t = (j + 0.5)/5 for j from 0 to 19.')+
+      chapter('Start with an exact solution','<p>Put s = t/2 − 1. Find a bias b such that u(t) = 0.5 + 0.5 tanh(s + b) solves the initial value problem.</p>'+
+        reveal('Recover the bias','<p>Set b = 1 − ln(3)/2. Substitution gives 1/[1 + 3 exp(−t)]. Differentiation gives u(1 − u). This proves that a single unit can represent the solution. A training run still has to find suitable weights.</p>'+links(slide(7,61),slide(7,62))))+
+      chapter('Move one test date','<p>Let v(t) = u(t) + 0.02 sin²(10πt). Predict the stock error at year 0.05. Compare it with the check at 0.10.</p>'+
+        '<div class="meter"><label for="probe">Year <output id="probe-t"></output></label><input id="probe" type="range" min="0" max="4" step="0.005" value="0.1"></div><div class="actions"><button type="button" class="btn ghost" data-t="0.05">Year 0.05</button><button type="button" class="btn ghost" data-t="0.1">Year 0.10</button></div><p id="probe-out" aria-live="polite"></p>'+
+        reveal('Explain the missed oscillation','<p>At every training date both the perturbation and its derivative vanish. The initial condition holds too. At 0.05 the fraction is high by 0.02, or 12 fish. Test on a separate grid. This constructed curve illustrates a limitation of sampled checks. It is not a recorded fit.</p>'))+sign+references([7]);
+  }
+  function bindProbe(){
+    const t=main.querySelector('#probe');
+    t.oninput=()=>{
+      const x=+t.value,u=1/(1+3*Math.exp(-x)),d=.02*Math.sin(10*Math.PI*x)**2;
+      const residual=.2*Math.PI*Math.sin(20*Math.PI*x)-d*(1-2*u-d);
+      main.querySelector('#probe-t').textContent=x.toFixed(3);
+      main.querySelector('#probe-out').textContent='Stock error '+(600*d).toFixed(2)+' fish. Residual v′ − v(1 − v) = '+(Math.abs(residual)<1e-8?0:residual).toFixed(5)+' per year.';
+    };
+    main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{t.value=b.dataset.t;t.oninput();});
+    t.oninput();
+  }
+  function inverse(){
+    return hero('Module 08 · Inverse problem','A withheld census','Capacity is 600 fish. Year 0 starts with exactly 150. Estimate a constant annual growth rate using only two further observations.')+
+      chapter('Choose a year to hide','<label for="omit">Withhold </label><select id="omit"><option value="1">Year 1</option><option value="2" selected>Year 2</option><option value="3">Year 3</option></select><p id="known"></p>'+
+        '<form id="guess"><label for="prediction">Your estimate in fish</label><input id="prediction" type="number" step="any" min="0" max="600" required><button class="btn">Reveal census</button></form><div id="comparison" aria-live="polite"></div>')+
+      '<div id="full-data" hidden></div>'+sign+links(link('#session/13','Meeting 13'),link('#esercizi','All labs'));
+  }
+  function bindInverse(){
+    const data=results.inverse, labels=['Log odds','Counts','Inverse PINN'];
+    const omit=main.querySelector('#omit'), guess=main.querySelector('#guess'), answer=main.querySelector('#comparison'), more=main.querySelector('#full-data');
+    omit.onchange=()=>{
+      guess.reset(); answer.innerHTML=''; more.hidden=true;more.innerHTML='';
+      main.querySelector('#known').textContent=data.counts.map((n,i)=>i+1===+omit.value?'Year '+(i+1)+' hidden':'Year '+(i+1)+' · '+n+' fish').join('   /   ');
+    };
+    omit.onchange();
+    guess.onsubmit=e=>{
+      e.preventDefault();
+      const t=+omit.value,n=data.counts[t-1],run=data.records[t],joint=data.records[0];
+      const err=+main.querySelector('#prediction').value-n;
+      answer.innerHTML='<p><b>Year '+t+' recorded '+n+' fish.</b> Your error was '+err.toFixed(2)+' fish. '+(t===3?'This is a forecast beyond the remaining censuses.':'The remaining observations bracket this date.')+'</p>'+
+        table(['Method','Rate / year','Forecast','Error'],labels.map((label,j)=>[label,run.rates[j].toFixed(6),run.predictions[j][t-1].toFixed(2),(run.predictions[j][t-1]-n).toFixed(2)]),'Withhold year '+t+' · forecast and signed error in fish')+
+        (t===2?'<p>Slide 26 obtains 421.79 by joining just two outer log odds. Here the log fit also fixes the intercept at −ln 3, giving 421.87.</p>':'');
+      more.hidden=false;
+      more.innerHTML=chapter('Fit or prediction?',table(['Method','Full rate / year','Fit RMSE','Held-out RMSE'],labels.map((label,j)=>[label,joint.rates[j].toFixed(6),data.fit[j].toFixed(2),data.held[j].toFixed(2)]),'Root mean square errors in fish')+
+        '<p>The first error uses a single fit to all three counts. For the second, omit each count in turn and score only the omitted prediction. The inverse network has the smallest training-count error and the largest held-out error in these three trials. Another lake may give a different order.</p>'+
+        reveal('How the comparison works','<p>Fit the slope of ln[N/(600 − N)] with intercept −ln 3. Then minimise squared count errors directly over rates from 0.1 to 2 per year using the exact logistic law. The PINN penalises equation, initial and observation errors. Select the least training loss of five starts for each fit. All 15 omission runs reached their budget of 1,500 evaluations.</p><p>A repeated census on the same day helps assess counting noise. A new date can test for systematic departures from the law.</p>')+
+        links(slide(8,26),slide(8,40),slide(8,50),slide(8,64),slide(2,105,'Essex data')))+references([8]);
+    };
+  }
+  function starts(){
+    return hero('Modules 07, 09 & 10','Which start would you keep?','Select by training loss before inspecting the independent dates. Would the same choice minimise forecast error two years beyond training?')+
+      chapter('Five initialisations','<div class="choices"><label>Growth law <select id="law"><option value="constant">Constant</option><option value="seasonal">Seasonal</option></select></label><label>Model <select id="model"><option value="circuit">Circuit</option><option value="pinn">PINN</option></select></label></div><div id="run-table" aria-live="polite"></div>')+
+      chapter('What the experiment tests','<p>Each model uses its own five saved starts. The 400 midpoint checks lie inside years 0–4. Year 6 lies outside. Compare absolute peak errors within the interval with signed forecast errors outside it. A run that exhausts its evaluation budget need not have converged.</p>'+
+        reveal('Compare the seasonal medians','<p>The median peak error across five starts is '+results.starts.seasonal.pinn.median.toFixed(5)+' fish for the PINN and '+results.starts.seasonal.circuit.median.toFixed(5)+' for the circuit. These values describe these starts, architectures and budgets. The circuits use classically simulated expectations. The comparison establishes no quantum speed advantage.</p>')+
+        links(slide(10,51),slide(10,66),slide(10,67),link('#interference','Phase and measurement')))+sign+references([7,10]);
+  }
+  function bindStarts(){
+    const law=main.querySelector('#law'),kind=main.querySelector('#model');
+    law.onchange=kind.onchange=()=>{
+      const group=results.starts[law.value][kind.value],r=group.rows;
+      main.querySelector('#run-table').innerHTML=table(['Seed','Loss','Peak |error|','Evaluations'],r.map((v,i)=>[v.seed+(i?'':' · selected'),v.loss.toExponential(3),v.peak.toFixed(6),v.evaluations+(v.status===0?' · limit':'')]),'Training loss order · peak over 400 dates in fish')+
+        '<p>Median peak error '+group.median.toFixed(6)+' fish. Keep seed '+r[0].seed+' fixed before opening the forecasts.</p>'+
+        reveal('Test at year 6',table(['Seed','Year 6 error'],r.map(v=>[v.seed,v.error.toFixed(4)]),'Predicted minus exact stock in fish')+
+        '<p>The smallest absolute year 6 error here belongs to seed '+r.reduce((a,b)=>Math.abs(a.error)<Math.abs(b.error)?a:b).seed+'. Choosing a seed after looking at year 6 would make this date part of model selection.</p>');
+    };
+    law.onchange();
+  }
+  function references(ids){
+    return links(...ids.map(n=>link(homeURL(n)+'#laboratory','Lab '+pad(n))),...ids.filter(n=>[8,10].includes(n)).map(n=>link(mod(n).root+'Laboratorio/runs.csv','Runs '+pad(n)+' · CSV')),link(guide+'compare.py','Comparison code'),link('#sorgenti','Reproduce results'));
+  }
+  function assessment(){
+    return hero('Quantitative finance · Written work','Final problems','Use the price case as a ten-point test or combine all three cases for 30 points. Give units and justify the choice of method. All data are illustrative.')+
+      links(link(guide+'Problems.pdf','Student paper · PDF'),link(guide+'Marking_guide.pdf','Worked solutions & marks · PDF'))+
+      window.AMM_TASKS.map((a,i)=>'<div class="section"><h2>'+String.fromCharCode(65+i)+' · '+a.title+'</h2></div><p class="lead">'+a.brief+'</p>'+
+        a.items.map(([points,q,solution,rubric],j)=>chapter('Question '+(j+1),'<p>'+q+'</p>'+reveal('Solution and marking criteria','<p>'+solution+'</p><p class="note">'+rubric+'</p>'),points+' points')).join('')).join('');
+  }
+  function economics(){
+    const cases=[
+      [51,'Quarterly sampling','A deviation rotates by π/2 each quarter. Could a faster cycle produce exactly the same sampled positions?','Yes. Adding 2π to the angle per quarter gives the same complex multiplier i. An extra reading halfway through a quarter distinguishes these two proposed rotations.'],
+      [85,'Capital per worker','For k′ = s√k − δk, s = 0.3 and δ = 0.1, find the positive steady state. What does division by √k remove?','For k positive, y = √k gives y′ = 0.15 − 0.05y. The steady values are y = 3 and k = 9. The original equation also permits the constant solution k = 0.'],
+      [101,'Inventory adjustment','A deviation x satisfies x″ + 2x′ + 4x = 0. Does the inventory return monotonically to target?','The roots are −1 ± i√3. Every nonzero solution oscillates with envelope proportional to exp(−t). A positive initial gap alone does not determine the date of the first crossing.'],
+      [83,'Transfers between accounts','Two balances start at 80 and 20. Each transfers 10% of its balance per year continuously to the other. What does their sum hide?','The total stays at 100. Their difference is 60 exp(−0.2t). The first balance is 50 + 30 exp(−0.2t). Observing only the total cannot recover the rate.'],
+      [99,'Price response','A price starts at 6 and satisfies p′ = 2(10 − p). Which pole governs the adjustment?','The transform is P(s) = 10/s − 4/(s + 2). The pole at zero gives the long-run level. The pole at −2 determines the approach with half-life ln(2)/2 years.'],
+      [37,'A simulated price cycle','The same price appears to alternate between 6 and 14. Test whether the time step caused this cycle.','An annual forward step multiplies p − 10 by −1. A quarterly step multiplies it by 1/2. After four quarters the price is 9.75. The continuous solution never crosses 10.'],
+      [45,'An unobserved deviation','Add 0.1 sin²(4πt) to the exact price. Can quarterly tests of the value and residual detect the change?','At each quarter the addition and its derivative vanish. At t = 1/8 the price is high by 0.1. Test at interleaved dates before accepting the approximation.'],
+      [13,'Identifying demand','If excess demand is b(10 − p) and p′ is c times excess demand, can a longer history distinguish (b,c) = (2,1) from (1,2)?','Both give the product 2. At price 6 their excess demands are 8 and 4. A single independent measurement there distinguishes them.'],
+      [27,'An estimated event probability','A simulated binary readout encodes the probability of a loss. At probability 1/4, what is the standard error of the frequency after 1,200 independent preparations?','The standard error is √[0.25 × 0.75/1200] = 0.0125, or 1.25 percentage points. It quantifies sampling variation conditional on the encoding.'],
+      [66,'A threshold decision','A circuit encodes two candidate loss probabilities 0.24 and 0.26. At 400 independent shots and a decision boundary of 0.25, is a gap of 0.01 large on the sampling scale?','At 0.25 the standard error is about 0.0217, larger than 0.01. More shots reduce sampling noise. They do not validate the mapping from market conditions to a probability.']
+    ];
+    return hero('Applications · Quantitative finance','Economic models','Use the same checks on an inventory, an account balance and a price. The examples use synthetic data. Time is in years unless a quarter is specified.')+
+      links(link('#assessment','Written price problem'),link('#oscillator','Resonance'),link('#calendar','Meeting plans'))+
+      cases.map(([p,title,q,a],i)=>chapter(title,'<p>'+q+'</p>'+reveal('Work through the calculation','<p>'+a+'</p>')+links(slide(i+1,p,'Related method · slide '+p),sessionLinks(i+1)),'Module '+pad(i+1))).join('');
+  }
+  function oscillator(){
+    return hero('Modules 03–06','One oscillator, four calculations','Start from rest with x″ + 4x = cos(2t). Keep each answer for the next calculation.')+
+      [[3,93,'Response','Why does an ordinary sinusoidal trial fail?','Both sin(2t) and cos(2t) are free modes. Differentiating x = t sin(2t)/4 twice gives x″ + 4x = cos(2t). Both initial data vanish.'],
+       [4,78,'Measurement','Sample every π/2 units of time. What would a position sensor report?','Every sampled position is zero. At t = nπ/2 the velocity is (−1)ⁿ nπ/4. The phase plane reveals the growing speed.'],
+       [5,59,'Transform','Where does the extra factor of t appear in X(s)?','The forcing gives s/(s² + 4). Dividing by the oscillator polynomial gives s/(s² + 4)². The poles at ±2i are double.'],
+       [6,59,'Energy','Remove the forcing and start from displacement 1 with zero velocity. What happens to E = (v² + 4x²)/2 after one forward Euler step?','Use x₊ = x + hv and v₊ = v − 4hx. The cross terms cancel, leaving E₊ = (1 + 4h²)E. The free continuous system conserves energy. This growth comes from the step.']
+      ].map(([n,p,title,q,a])=>chapter(title,'<p>'+q+'</p>'+reveal('Check','<p>'+a+'</p>')+links(slide(n,p),sessionLinks(n)),'Module '+pad(n))).join('');
+  }
+  function interference(){
+    return hero('Module 01 → Module 09','Between two Hadamards','Prepare zero. After the first H the two amplitudes are equal. Insert a relative phase φ before the last H. Predict the probability of one.')+
+      chapter('Change the phase','<div class="meter"><label for="phase">Angle <output id="phi"></output></label><input id="phase" type="range" min="0" max="360" step="15" value="0"></div><label><input type="checkbox" id="measure"> Measure between gates and ignore the outcome</label><p id="prob" aria-live="polite"></p>'+
+        reveal('Add the amplitudes','<p>The final amplitude of one is (1 − exp(iφ))/2. Its squared modulus is sin²(φ/2). At 0° the paths cancel. At 180° they reinforce. An intermediate measurement destroys the relative phase information and leaves a mixture. Both branches then give probability 1/2.</p>')+links(slide(1,104,'M01 · 104'),slide(1,105,'M01 · 105'),slide(9,51),slide(9,54),link('#session/14','Meeting 14'),link('#starts','Circuit comparison')));
+  }
+  function bindPhase(){
+    const phase=main.querySelector('#phase'),measure=main.querySelector('#measure');
+    measure.onchange=phase.oninput=()=>{
+      main.querySelector('#phi').textContent=phase.value+'°';
+      main.querySelector('#prob').textContent='Probability of one = '+(measure.checked ? 0.5 : Math.sin(+phase.value*Math.PI/360)**2).toFixed(4);
+    };
+    phase.oninput();
+  }
+  function bibliographyView(){
+    const sources=[
+      ['Mikhail Lyubich, Six Lectures on Real and Complex Dynamics, lecture 1. Distinguish the parameter plane from the dynamical plane.',58],
+      ['Verhulst on population growth and David Tong, Mathematical Biology, chapter 1. Compare the first two slopes in the lake problem.',95],
+      ['Euler on linear equations and MIT OpenCourseWare, 18.03SC, unit II. Check which forcing terms require a resonant trial.',93],
+      ['MIT OpenCourseWare on phase portraits and David Tong on interacting populations. Compare a linear mode with a local linearisation.',41],
+      ['NIST Digital Library of Mathematical Functions and MIT OpenCourseWare, unit III. Trace the initial data through the derivative rule.',21],
+      ['Euler, Institutionum calculi integralis, volume I. Driscoll and Braun on Euler steps and absolute stability. Distinguish convergence from decay at fixed step.',37],
+      ['Lagaris, Likas and Fotiadis on trial functions. Raissi, Perdikaris and Karniadakis on physics-informed neural networks. Compare exact and penalised initial conditions.',43],
+      ['Simpson and coauthors on identifiability in sigmoid growth. Raissi and coauthors on inverse problems. Identify the data used to choose the rate.',13],
+      ['De Corato and Bruschi, Ars Computandi Quantica, modules 02–03. Watrous on single systems and circuits. Compare amplitudes before and after the second gate.',51],
+      ['Schuld and coauthors on analytic gradients. Kyriienko, Paine and Elfving on differentiable quantum circuits. Separate gate derivatives from the time derivative.',39]
+    ];
+    return hero('Reading guide · Current edition','Readings for ten modules','Each entry links a calculation to its teaching notes. The final reference pages in modules 02–10 contain the original source links.')+
+      links(link('#archive','Edition concordance'),link('#archive-readings','Earlier readings'))+
+      sources.map(([text,p],i)=>chapter(mod(i+1).title,'<p>'+text+'</p>'+links(slide(i+1,p),link(pageURL(notes(i+1),p),'Notes '+p),i?slide(i+1,mod(i+1).slides.length,'Source links'):link('https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf','Lectures · PDF')),'Module '+pad(i+1))).join('')+
+      chapter('Source lecture numbers','<p>References to lectures 11–15 identify the original material by Marzio De Corato. Lecture 11 covers Euler, 12 neural networks, 13 inverse problems, 14 qubits and 15 the logistic circuit. These correspond to current modules 06–10.</p>');
+  }
+  function archiveView(){
+    return hero('Previous edition','Advanced Calculus and Stochastic Processes','The seven earlier modules retain their original addresses and lesson numbers. Use the concordance to locate material in the current course.')+
+      links(link('#archive-readings','Readings'),link('#archive-labs','Numerical lab'),link('#archive-sources','Sources'),link('#moduli','Current modules'))+
+      table(['Earlier module','Current material'],[[1],[2,6],[2,3],[2,3],[4],[5],[]].map((list,i)=>[link('#modulo/'+(i+1),pad(i+1)+' · '+modules[i].name),list.map(n=>link(homeURL(n),'Module '+pad(n))).join(' · ')||'Archive only']),'Edition concordance')+markLink()+directory();
+  }
+  function sourceView(){
+    return hero('XeLaTeX · Beamer · TikZ','Course sources','Extract the archive before running a command from its root. The ten current modules each include their own teaching notes, problem books and laboratory.')+
+      links(link('Sorgenti.zip','Download sources'),link(repo+'Corso','Browse GitHub'),link('#archive-sources','Previous edition'))+
+      chapter('Build one module','<pre>bash build.sh corso 06</pre><p>Replace 06 with a two-digit module number or use all. The original command without corso builds the earlier edition.</p>')+
+      chapter('Reproduce the comparisons','<pre>python3 Corso/Guide/compare.py --check</pre><p>Uses the standard library, the two laboratory scripts and their saved coefficients. Omit --check to regenerate the tables. The printable guides use the same meeting plans and questions as the site.</p>'+links(link(repo+'Corso/Guide','Guide sources'),link(guide+'compare.py','Python'),link(guide+'lake.tex','TikZ')))+
+      edition.map(m=>chapter(m.title,links(link(repo+m.root+'Sorgenti','TeX'),link(repo+m.root+'Laboratorio','Lab'),link(homeURL(m.id),'Study guide')),'Module '+pad(m.id))).join('');
+  }
+  const pages={corso:home,calendar,assessment,oscillator,economics,interference,lake,network,inverse,starts,archive:archiveView,libri:bibliographyView,sorgenti:sourceView};
+  const match=route.match(/^session\/([1-9]|1[0-5])$/);
+  let page=Object.hasOwn(pages,route)?pages[route]:Object.hasOwn(modeNames,route)?directoryView:match?()=>session(+match[1]):home;
+  main.innerHTML=page();
+  for(const area of main.querySelectorAll('.scroll')){
+    if(area.scrollWidth>area.clientWidth) area.setAttribute('data-wide','');
+  }
+  if(main.querySelector('#year'))bindGraph();
+  if(route==='inverse')bindInverse();
+  if(route==='network')bindProbe();
+  if(route==='starts')bindStarts();
+  if(route==='interference')bindPhase();
+};

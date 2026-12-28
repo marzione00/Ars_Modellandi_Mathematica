@@ -11,6 +11,18 @@ for directory in ['Sorgenti', 'Laboratorio']:
         if path.is_file() and (path.name in {'latexmkrc', 'marchio.pdf'} or
                 path.suffix in {'.py', '.md', '.tex', '.ttf', '.txt', '.csv', '.R'}):
             files.append(path)
+# The revised course has independent builds, laboratory data and web sources.
+for path in sorted((root/'Corso').rglob('*')):
+    if path.is_file() and (path.name in {'latexmkrc','marchio.pdf','lake.svg'} or
+            path.suffix in {'.py','.sh','.md','.tex','.ttf','.txt','.csv','.R',
+                            '.cjs','.js','.json','.html','.css'}):
+        files.append(path)
+for pattern in ('*.js','*.css','marchio.svg'):
+    files.extend((root/'sito').glob(pattern))
+for name in ['index.html','sito/teaching.css','sito/teaching.js','sito/corso.js',
+             'strumenti/check_guide.py','strumenti/pacchetto.py','strumenti/prepara_sito.py']:
+    files.append(root/name)
+files = sorted(set(files))
 with ZipFile(root/'Sorgenti.zip', 'w', compression=ZIP_DEFLATED, compresslevel=9) as obj:
     for path in files:
         obj.write(path, path.relative_to(root))

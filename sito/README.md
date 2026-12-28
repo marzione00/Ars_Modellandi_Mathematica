@@ -4,12 +4,28 @@
 
 Extract the repository and open `index.html`. The lectures, fonts, figures and search work offline. The historical sources open in a browser with an internet connection. Bookmarks use the browser’s local storage when available.
 
-## Routes
+## Current course
 
 | Fragment | Page |
 | --- | --- |
 | `#corso` | Course home |
-| `#moduli` | Module directory |
+| `#calendar` | All 15 meetings in 38 hours |
+| `#session/1` through `#session/15` | Meeting plans with direct page and exercise links |
+| `#moduli`, `#problems`, `#further`, `#esercizi` | Lectures, problem classes, further developments and laboratories |
+| `#lake`, `#network`, `#inverse`, `#starts` | Crossing times, residual tests, omitted observations and model starts |
+| `#oscillator`, `#interference` | Resonance and relative phase |
+| `#economics`, `#assessment` | Ten applications, written problems and marking criteria |
+| `#libri`, `#sorgenti` | Readings and build instructions |
+| `#archive` | Previous edition and concordance |
+
+The [meeting guide](../Corso/Guide/README.md) documents the shared web and print sources. Open [teaching.js](teaching.js) to edit the course pages and [teaching.css](teaching.css) to adjust the responsive layout. Module study pages use their own fragments inside `Corso/NN/index.html`. The current [catalogue](../Corso/catalogo.js) supplies titles and slide pointers to the search dialog. Try **10:66** for extrapolation.
+
+## Previous edition
+
+The following fragments remain valid on the root page. Search marks these results as **Earlier**.
+
+| Fragment | Page |
+| --- | --- |
 | `#modulo/1` | Complex numbers |
 | `#modulo/2` | Ordinary differential equations |
 | `#modulo/3` | Linear differential equations |
@@ -24,13 +40,13 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#lezione/M4.41` | Comparing two fishing rules |
 | `#lezione/M3.47` | Comparing two population models for Essex |
 | `#lezione/M2.32` | Reconstructing the Essex population curve |
-| `#esercizi` | Laboratory and CSV data |
-| `#libri` | Bibliography and historical readings |
-| `#sorgenti` | Sources and compilation instructions |
+| `#archive-labs` | Laboratory and CSV data |
+| `#archive-readings` | Bibliography and historical readings |
+| `#archive-sources` | Sources and compilation instructions |
 
 Use **/** or **Ctrl + K** to search. **60** returns a result from each module. **2:60** isolates the second module. **3:101** opens the errors for the Essex comparison. **4:71** opens the two fishing rules. **5:97** opens the connected lakes after migration begins. **6:91** opens the crossing calculation. **7:83** opens the arrival law. Select a page title to open its PDF, or choose **Study** to see a question and its solution.
 
-## Interactive figures
+## Interactive figures in the archive
 
 The horizontal slider sets the angle or the time. The two markers give the values of the functions at that point. The axes and curves come from [TikZ](grafica/esperimenti.tex). The browser evaluates the same functions locally.
 
@@ -47,7 +63,7 @@ The horizontal slider sets the angle or the time. The two markers give the value
 | [M7.45](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.45) | Growth and extinction | Increase the number of founders. What happens to the chance of losing every lineage? |
 | [M7.53](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.53) | PageRank | Link C to D. Compare the score of D after one step with its limiting score. |
 
-## Editing the course
+## Editing the archive
 
 - [catalogo.js](catalogo.js) contains the module paths, slide titles, parts, page ranges, diagrams and readings. Keep the assigned object in JSON syntax. Slide numbers start at 1.
 - [verifiche.js](verifiche.js) pairs a question with a worked answer for each lesson ID. Preserve existing IDs so that saved bookmarks keep working.

@@ -1,14 +1,35 @@
 <p align="center"><img src="sito/testata.svg" width="100%" alt="Ars Modellandi Mathematica · Lectiones"></p>
 
-# Advanced Calculus and Stochastic Processes
+# Differential Equations and Mathematical Modelling
 
 **Marzio De Corato**, Università Cattolica del Sacro Cuore (UNICATT)
 
-**[Open the study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/)** · [Programme](#differential-equations-and-mathematical-modelling) · [Laboratory](#laboratory) · [TeX sources](#tex-sources) · [References](#references)
+**[Course website](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/)** · [15 meetings](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#calendar) · [Lecture](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#moduli) · [Problem class](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#problems) · [Further developments](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#further) · [Computational laboratory](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#esercizi)
 
-*The course is in English. The **Slides** and **Notes** links open two PDFs with identical page numbering.*
+A lake starts with 150 fish. Two growth laws agree at years 0, 2 and 4. Will the population reach 450 by year 2.25? [Choose a census date](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lake) and check what the observations can tell you.
 
-## Differential Equations and Mathematical Modelling
+## Fifteen meetings
+
+The 38-hour route pairs five lectures with five problem classes, then moves to five demonstrations. Each meeting links the opening question, board calculations, exercise pages, a final check and further reading. The English slides and teaching notes share page numbers.
+
+| Meetings | Classroom work |
+| --- | --- |
+| [01–02](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/1) | Complex numbers and iteration |
+| [03–04](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/3) | Initial conditions, growth laws and first-order methods |
+| [05–06](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/5) | Riccati equations, homogeneous equations and forced motion |
+| [07–08](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/7) | Linear systems, compartments and the phase plane |
+| [09–10](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/9) | Laplace transforms and the [resonant oscillator](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#oscillator) |
+| [11](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/11) | Euler steps and crossing times |
+| [12](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/12) | PINNs and [errors between collocation dates](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#network) |
+| [13](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/13) | Inverse problems with [one census hidden](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#inverse) |
+| [14](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/14) | Qubits, measurement and [relative phase](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#interference) |
+| [15](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/15) | A logistic circuit, [five starts](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#starts) and a census decision |
+
+[Printable teaching guide](Corso/Guide/Teaching_guide.pdf) · [Economic applications](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#economics) · [Final problems](Corso/Guide/Problems.pdf) · [Worked solutions and marks](Corso/Guide/Marking_guide.pdf)
+
+[Readings](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#libri) · [Guide sources and numerical checks](Corso/Guide/README.md) · [Download sources](Sorgenti.zip) · [Previous edition and concordance](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#archive)
+
+## Ten modules
 
 The revised course begins with complex arithmetic and uses initial value problems to compare models. Each study page includes questions, figures, a numerical laboratory and four matching documents.
 
@@ -27,7 +48,7 @@ The revised course begins with complex arithmetic and uses initial value problem
 
 Open each study guide for the interactive version. To study offline, keep the module directory intact and open its `index.html`. Rebuild a module from the repository root with `bash build.sh corso 01`, replacing `01` with its number.
 
-## Previous edition
+## Previous edition · Advanced Calculus and Stochastic Processes
 
 A thermometer reads 80 °C, then 50 °C two minutes later. When will it reach 35 °C? Two models fit both readings. One predicts three minutes, the other four. The choice depends on what we assume about the rate of cooling.
 
@@ -54,7 +75,7 @@ Select a module title for the reading guide. Each topic links to a worked questi
 | 07 | [Graphs, random walks and Markov chains](Slide/Modulo_07/README.md) | [Slides](Slide/Modulo_07/Modulo_07_en.pdf) · [Notes](Slide/Modulo_07/Modulo_07_notes_en.pdf) | First passage, extinction, network diffusion, PageRank and uncertainty in a census | 62 | 136 |
 | | **Total** | | | **325** | **693** |
 
-## Laboratory
+## Previous laboratory
 
 Each investigation starts with a prediction. Move the slider on the study page, then explore related calculations in Python. The [laboratory guide](Laboratorio/README.md) lists the calculations and the data sources. The Python programs use the standard library. Module 07 also has an implementation in base R.
 
@@ -82,9 +103,9 @@ Each investigation starts with a prediction. Move the slider on the study page, 
 
 [Open the course online](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/) or [download the complete repository](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/archive/refs/heads/main.zip), extract the archive and open `index.html`. Slides, notes, diagrams and exercises work offline. External readings require an internet connection.
 
-Press **/** or **Ctrl + K** to search by title or page. Enter `60` for page 60 in each module or `5:97` for the connected lakes. Enter `6:91` to compare the release schedules. Enter `7:83` to open the arrival calculation. **Bookmark lesson** saves your place in the current browser.
+Press **/** or **Ctrl + K** to search by title or page. Enter `10:66` for predictions beyond year four. Results marked **Earlier** use the original seven-module numbering. The archive retains the earlier lesson bookmarks.
 
-## TeX sources
+## Previous TeX sources
 
 [Download the source archive](Sorgenti.zip) or browse the [Beamer documents and TikZ drawings](Sorgenti/README.md). To compile the seventh lecture with XeLaTeX, run the following commands from the extracted archive.
 

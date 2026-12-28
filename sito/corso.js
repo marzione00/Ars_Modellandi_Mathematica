@@ -46,13 +46,10 @@ function foot(prev,next){
   return `<div class="footnav">${link(prev[0],'<small>← Previous</small>'+prev[1])}${link(next[0],'<small>Next →</small>'+next[1])}</div>`;
 }
 const edition=window.AMM_EDITION;
-function revised(type='study'){
-  const name={lab:'Revised laboratories',source:'Revised sources',study:'Differential equations and mathematical modelling'}[type];
-  return '<div class="section"><h2>'+name+'</h2></div>'+edition.map(m=>
-    link(type==='source'?'https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/'+m.root+'Sorgenti':m.root+'index.html'+(type==='lab'?'#laboratory':''),
-    '<span class="num">'+pad(m.id)+'</span><strong>'+m.title+'</strong><span class="stamp live">'+m.slides.length+
-    ' slides</span><span class="count">'+m.exercises+' exercises</span>'+arrow,'row')).join('')+
-    '<div class="section"><h2>Previous edition</h2></div>';
+function revised(){
+  return '<div class="section"><h2>Ten modules</h2></div>'+edition.map(m=>
+    link(m.root+'index.html','<span class="num">'+pad(m.id)+'</span><strong>'+m.title+'</strong><span class="stamp live">'+m.slides.length+
+    ' slides</span><span class="count">'+m.exercises+' exercises</span>'+arrow,'row')).join('');
 }
 function directory(){
   return modules.map(m=>link('#modulo/'+m.id,
@@ -60,26 +57,13 @@ function directory(){
     <span class="stamp live">${m.titles.length} slides</span>
     <span class="count">${lessonCount(m)} topics</span>${arrow}`,'row')).join('');
 }
-function home(onlyModules){
-  if(onlyModules){
-    main.innerHTML=hero('Course programme','Modules','Each topic opens a question with a worked solution, the lecture pages and the corresponding teaching notes.')+revised()+markLink()+directory();
-    return;
-  }
-  main.innerHTML=`<section class="hero"><div>
-    <div class="kicker">Università Cattolica del Sacro Cuore</div>
-    <h1>Advanced Calculus<br>and <span>Stochastic<br>Processes</span></h1>
-    <p class="lead">How long will a probe take to cool? Can two lakes sustain the same catch? Which channel should close for repairs? Study these decisions with differential equations, graphs and Markov chains.</p>
-    <div class="actions">${link(edition[0].root+'index.html','Start Module 01 →','btn')}${link(edition[0].pdf,'Open slides','btn ghost')}${link(edition.at(-1).root+'index.html','Module '+pad(edition.at(-1).id)+' · '+edition.at(-1).title+' →')}</div>${markLink()}</div>
-    ${experimentPanel(experiments.find(e=>e.id==='M6.44'),true)}</section>
-    ${revised()}${directory()}`;
-}
 function moduleView(m){
   const images=plots(m), num=pad(m.id), idx=modules.indexOf(m);
   const sectionURL=i=>'#modulo/'+m.id+'/'+i;
   const entry=m=>['#modulo/'+m.id,m.name];
   const model=experiments.find(d=>d.id.startsWith('M'+m.id+'.'));
   const partName=i=>'Part '+['I','II','III','IV','V','VI'][i];
-  main.innerHTML=`${trail(link('#moduli','Modules'),'<b>'+num+'</b>')}
+  main.innerHTML=`${trail(link('#archive','Modules'),'<b>'+num+'</b>')}
     <div class="intro">
     <div class="kicker">Module ${num} · ${m.titles.length} slides</div>
     <h1>${m.name}</h1><p class="lead">${m.intro}</p>
@@ -91,14 +75,14 @@ function moduleView(m){
       <div class="resources">${gallery(images)}<div>
       ${item(pageURL(m.pdf,4),'04','PDF contents')}
       ${m.parts.map((p,j)=>item(pageURL(m.pdf,p.index),p.index,partName(j)+' index')).join('')}
-      <div class="links"><a download href="${m.lab}">Python lab</a>${m.id===7?markovDownloads:''}${link('#libri','Readings')}</div></div></div>
+      <div class="links"><a download href="${m.lab}">Python lab</a>${m.id===7?markovDownloads:''}${link('#archive-readings','Readings')}</div></div></div>
     </details></div>
     <div class="section"><h2>Contents</h2><span class="count">${lessonCount(m)} topics</span></div>
     <div class="tabs">${m.parts.map((p,j)=>`<a href="${sectionURL(j)}" title="${p.name}">${partName(j)}</a>`).join('')}</div>
     ${m.parts.map((p,j)=>`<section id="part-${j}" class="chapter" tabindex="-1">
       <h3><small>${partName(j)}</small>${p.name}</h3>
       <div>${p.lessons.map(l=>item(lessonURL(l),l.id,l.name,(l.end===l.start?'p. ':'pp. ')+pages(l))).join('')}</div></section>`).join('')}
-    ${foot(idx?entry(modules[idx-1]):['#moduli','Modules'],modules[idx+1]?entry(modules[idx+1]):['#esercizi','Numerical lab'])}`;
+    ${foot(idx?entry(modules[idx-1]):['#archive','Modules'],modules[idx+1]?entry(modules[idx+1]):['#archive-labs','Numerical lab'])}`;
   chooseFigures(images);
 }
 function readingRow(r){
@@ -134,9 +118,9 @@ function lessonView(l){
     </div><aside><section>
       <h2>Readings</h2><p class="cite">${sources}</p>
       ${refs.map(r=>`<p class="cite">${link(r.url,r.title)}<span>${r.edition} · ${r.year}</span></p>`).join('')}
-      <div class="links">${link('#libri','Bibliography →')}<a download href="${m.lab}">Python lab</a></div>
+      <div class="links">${link('#archive-readings','Bibliography →')}<a download href="${m.lab}">Python lab</a></div>
     ${m.id===7?markovLinks(l.id):''}</section></aside></div>
-    ${foot(i?entry(lessons[i-1]):['#moduli','Modules'],lessons[i+1]?entry(lessons[i+1]):['#esercizi','Numerical lab'])}</article>`;
+    ${foot(i?entry(lessons[i-1]):['#archive','Modules'],lessons[i+1]?entry(lessons[i+1]):['#archive-labs','Numerical lab'])}</article>`;
   const btn=main.querySelector('#bookmark');
   function label(){
     btn.textContent=bookmark===l.id?'Remove bookmark':'Bookmark lesson';
@@ -183,7 +167,7 @@ function bibliography(){
   ${readings.filter(r=>r.module===7).map(readingRow).join('')}`;
 }
 function labs(){
-  main.innerHTML=hero('Python 3 · R','Numerical lab','The Python scripts use the standard library. Module 07 also includes a companion script for base R.')+revised('lab')+
+  main.innerHTML=hero('Python 3 · R','Numerical lab','The Python scripts use the standard library. Module 07 also includes a companion script for base R.') +
   modules.map((m,i)=>`<section class="chapter"><div><div class="kicker">Module ${pad(m.id)}</div><h3>${m.name}</h3>
   <div class="links">${link('#modulo/'+m.id,'Study guide')}${link('#lezione/'+experiments[i].id,'Interactive example')}</div></div><div><p>${m.id===7?'Compare two movement rates, simulate nineteen examples and calculate the chance of extinction. Save channels.csv beside both scripts. Example 5 uses a synthetic record of four symbols.':m.id===6?'Check ten decompositions, thirteen initial value problems and five transform pairs. Compare the release schedules using midpoint sums and direct integration. The CSV contains model predictions.':m.id===5?'Check the eigenvectors, compare open and closed tanks and follow the two lakes until the first stock reaches zero. The lab includes numerical convergence checks.':m.id===4?'Check fifteen solutions by substitution, then compare two fishing rules using a fourth-order Runge–Kutta method. All parameters are in the script.':m.id===3?'Check twelve population studies, nine differential equations, loan payments, inventory cycles and resonance. Save all three CSV files beside the script.':i?'Seven examples cover cooling, the Euler method, an implicit cubic, adjustment, Essex population growth, withdrawal and amplitude. Save the Essex CSV next to the script.':'Six examples cover sensor coordinates, fourth roots, the image of a grid, sampled rotations, escape and Newton iteration.'}</p>
   <div class="links"><a href="${m.lab}" download>Download Python</a>${m.id===7?markovDownloads:''}${m.id===6?'<a href="Laboratorio/releases.csv"  download>Release schedules CSV</a>':''}${(m.id===2||m.id===3)?'<a href="Laboratorio/essex.csv" download>Essex CSV</a>':''}${m.id===3?'<a href="Laboratorio/italy_2024.csv" download>Italy CSV</a><a href="Laboratorio/essex_fits.csv" download>Fitted counts CSV</a>':''}</div>
@@ -191,7 +175,7 @@ function labs(){
   `<section class="chapter"><h3>Essex, 1811–1831</h3><div>Fit the logistic curve using 1811, 1821 and 1831. Compare the reconstructed count for 1816 with both columns of the original table.<div class="links">${link('#lezione/M2.32','Study the fit')}${link('#lezione/M3.47','Compare the fits')}${link(readings.find(r=>r.page===49).url,'Verhulst’s table, pp. 6–7')}</div></div></section>`;
 }
 function sources(){
-  main.innerHTML=hero('XeLaTeX · Beamer · TikZ','Source files','The English Beamer documents include lecture slides and teaching notes. The shared directory contains the fonts, drawings and course mark.')+revised('source')+
+  main.innerHTML=hero('XeLaTeX · Beamer · TikZ','Source files','The English Beamer documents include lecture slides and teaching notes. The shared directory contains the fonts, drawings and course mark.') +
   `<div class="links"><a class="btn" href="Sorgenti.zip" download>Download sources</a>${link('https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/Sorgenti','Browse on GitHub')}</div>`+
   modules.map(m=>`<section class="chapter"><div><div class="kicker">Module ${pad(m.id)}</div><h3>${m.name}</h3></div><div><a download href="${m.source}">${m.source.split('/').pop()}</a><pre>bash build.sh ${pad(m.id)}</pre></div></section>`).join('')+
   `<section class="chapter"><h3>Compilation</h3><div>Extract the source archive. In its root directory, run <code>bash build.sh</code> to produce all seven sets of slides and notes. To compile an individual lecture from the Sorgenti directory, use <code>latexmk Modulo_01_en.tex</code>, <code>latexmk Modulo_02_en.tex</code>, <code>latexmk Modulo_03_en.tex</code>, <code>latexmk Modulo_04_en.tex</code>, <code>latexmk Modulo_05_en.tex</code>, <code>latexmk Modulo_06_en.tex</code> or <code>latexmk Modulo_07_en.tex</code>.<div class="links"><a download href="Sorgenti/comune/grafici.tex">TikZ for Modules 01 and 02</a><a download href="Sorgenti/comune/lineari.tex">TikZ for Module 03</a><a download href="Sorgenti/comune/sostituzioni.tex">TikZ for Module 04</a><a download href="Sorgenti/comune/sistemi.tex">TikZ for Module 05</a><a download href="Sorgenti/comune/laplace.tex">TikZ for Module 06</a><a download href="Sorgenti/comune/reti.tex">TikZ for Module 07</a><a download href="Sorgenti/comune/marchio.tex">Course mark</a></div></div></section>`;
@@ -204,16 +188,20 @@ function render(){
   const l=lessons.find(l=>route==='lezione/'+l.id);
   if(m) moduleView(m);
   else if(l) lessonView(l);
-  else if(route==='esercizi') labs();
-  else if(route==='sorgenti') sources();
-  else if(route==='libri') bibliography();
-  else home(route==='moduli');
+  else if(route==='archive-labs') labs();
+  else if(route==='archive-sources') sources();
+  else if(route==='archive-readings') bibliography();
+  else window.showCourse(route);
+  if(m || l || route.startsWith('archive-')){
+    main.insertAdjacentHTML('afterbegin','<div class="legacy">Previous edition · '+link('#archive','Archive')+' · '+link('#moduli','Current course')+'</div>');
+  }
+  const active=route.startsWith('session/')?'calendar':route;
   bindExperiment(main);
   for(const a of document.querySelectorAll('nav a')){
-    if(a.hash==='#'+(m||l?'moduli':route)) a.setAttribute('aria-current','page');
+    if(a.hash==='#'+(m||l?'archive':active)) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
-  document.title=(route==='corso'?'Advanced Calculus and Stochastic Processes':main.querySelector('h1').textContent)+' · Ars Modellandi Mathematica · Lectiones';
+  document.title=(route==='corso'?'Differential Equations and Mathematical Modelling':main.querySelector('h1').textContent)+' · Ars Modellandi Mathematica · Lectiones';
   if(finder.open) return;
   const target=m && chapter[2]!==undefined && main.querySelector('#part-'+chapter[2]);
   (target||main).focus({preventScroll:true});
@@ -264,7 +252,7 @@ input.addEventListener('keydown',e=>{
 });
 finder.addEventListener('click',e=>{if(e.target.closest('a'))finder.close();});
 document.addEventListener('keydown',e=>{
-  if(!finder.open&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))){
+  if(!e.target.matches('input,textarea,select')&&!finder.open&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))){
     e.preventDefault();openSearch();
   }
 });

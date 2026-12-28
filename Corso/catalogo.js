@@ -3467,7 +3467,7 @@ window.AMM_EDITION = [
     "Contraction per year"
    ],
    [
-    "A second lake from Lecture 11",
+    "A second lake (source lecture 11)",
     "N6.14",
     "Units and time scales"
    ],
@@ -3991,7 +3991,7 @@ window.AMM_EDITION = [
     "Two clocks"
    ],
    [
-    "The weekly network from Lecture 12",
+    "The weekly network (source lecture 12)",
     "N7.16",
     "The weekly network"
    ],
