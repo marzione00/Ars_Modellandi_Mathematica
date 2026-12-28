@@ -1,0 +1,128 @@
+% AMM. Shared page geometry and content for print and teacher editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,graphicx,adjustbox,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,plotmarks,positioning}
+\usepackage[hidelinks]{hyperref}
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\displayfont{chakra-petch-700.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{writing}{HTML}{152733}
+\definecolor{primary}{HTML}{006C9C}
+\definecolor{secondary}{HTML}{A44A0C}
+\definecolor{tertiary}{HTML}{00776A}
+\definecolor{dimline}{HTML}{536677}
+\definecolor{thinrule}{HTML}{D6E3E9}
+\colorlet{testata}{primary!8!white}\colorlet{corsoRosa}{secondary!6!white}\colorlet{grigio}{dimline}\colorlet{paper}{white}
+
+\colorlet{sfondo}{white}\colorlet{testo}{writing}\colorlet{chiaro}{writing}
+\colorlet{secondario}{dimline}\colorlet{corsoTesto}{writing}\colorlet{corsoGrigio}{dimline}
+\colorlet{azzurro}{primary}\colorlet{ambra}{secondary}\colorlet{pianoTeorico}{tertiary}
+\colorlet{griglia}{thinrule}\colorlet{bordo}{primary!50!white}
+\colorlet{corsoRosso}{red!70!black}\colorlet{corsoRossoScuro}{red!70!black}
+\colorlet{pianoFisico}{primary}\colorlet{pianoCodice}{secondary}
+\colorlet{corsoVerdeChiaro}{tertiary!9!white}
+\colorlet{fondoA}{primary!6!white}\colorlet{fondoB}{secondary!6!white}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\input{comune/networks.tex}
+\newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
+\hypersetup{pdftitle={AMM 07. Physics-informed neural networks. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{empty}
+\newcommand{\rubric}[1]{{\ttfamily\small\color{primary}#1}}
+\newcommand{\ruleline}{\par{\color{thinrule}\hrule height .7pt}\par}
+\newcommand{\headrow}[1]{%
+\noindent\raisebox{-.32\height}{\colorbox{writing}{\includegraphics[height=18pt]{comune/marchio.pdf}}}\hspace{9pt}{\displayfont\large ARS MODELLANDI MATHEMATICA}\hfill\rubric{07\quad / \quad #1}\par\vspace{7pt}\ruleline\vspace{12pt}}
+\newcommand{\footrow}{\par\vfill\ruleline\vspace{8pt}
+{\footnotesize\color{dimline} M. De Corato\quad / \quad AMM\quad / \quad\kind\hfill\hyperlink{contents}{\textcolor{primary}{Contents}}\qquad\hyperlink{reference}{\textcolor{primary}{Reference}}\qquad{\ttfamily\thepage\ / 22}}\par\newpage}
+\newcommand{\SectionTitle}[1]{{\displayfont\fontsize{28}{32}\selectfont #1\par}\vspace{9pt}}
+\newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
+\newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
+\newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
+\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
+\draw[dimline,->] (0,0)--(5.77,0);
+\draw[dimline,->] (0,0)--(0,4.77);
+\end{tikzpicture}}
+\newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
+\newcommand{\Problem}[8]{%
+\begin{minipage}[t][307pt][t]{\linewidth}
+\hypertarget{ex#1}{}%
+\makebox[40pt][l]{\displayfont\Large\color{primary}#1}\adjustbox{max width=.70\linewidth}{\displayfont\large #2}\hfill\rubric{#8}\par\vspace{7pt}
+\begin{minipage}[t]{\linewidth}\raggedright\fontsize{11.1}{14.3}\selectfont #3\end{minipage}\par\vspace{11pt}
+\begin{minipage}[c]{.59\linewidth}
+\raggedright\fontsize{10.8}{14.1}\selectfont
+\ifanswers
+\promptlabel{METHOD}#4\par\medskip
+\promptlabel{PITFALL}#5\par\medskip
+\promptlabel{CHECK}#6
+\else
+\rubric{WORKING}\par\vspace{7pt}
+\foreach \row in {1,...,7}{\vspace{19pt}\ruleline}
+\fi
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\centering
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\end{minipage}\par\vfill
+\ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
+{\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
+\end{minipage}\par}
+\begin{document}
+\color{writing}\raggedright
+\hypertarget{contents}{}\pdfbookmark[0]{Physics-informed neural networks}{start}
+\headrow{NEURAL NETWORKS}
+\SectionTitle{\kind}
+{\large Physics-informed neural networks\par}\vspace{14pt}
+\ifanswers Use the same page as the student edition. Each solution includes a calculation, a likely error and a separate check. Ask which observations are available to the model before discussing its predictions.
+\else
+Write the time unit beside each calculation. Distinguish a fraction from a population count. Label both axes if you sketch a trajectory. Keep the signs of the slope discrepancies until the last step.
+\fi\par
+\vspace{19pt}\lead{Problem class}
+Calculate a regression score in \E{3} and test a tangent in \E{5}. Move the centre in \E{7} and check the range in \E{8}. Differentiate the network in \E{11}, check the increment in \E{12} and change the output in \E{16}.\par\medskip
+Separate the two sets of dates in \E{18}. Compare three constants in \E{20} and find an unseen error in \E{22}. Scale the equation vector in \E{25}, read a stopping code in \E{28} and recover a bias in \E{29}. Close with Euler refinement in \E{31}, a seasonal census in \E{34} and the change to months in \E{38}.\par
+\vspace{18pt}\lead{Find a problem}
+\entry{1}{01–08}{Observations, tangents and hidden units}
+\entry{9}{09–16}{Network outputs and their derivatives}
+\entry{17}{17–24}{Equation residuals, initial values and error bounds}
+\entry{25}{25–32}{Training and independent checks}
+\entry{33}{33–40}{Seasonal growth, units and model choice}
+\vspace{12pt}\lead{Two populations}
+The annual lake starts at 150 fish with capacity 600 and unit annual growth coefficient unless specified. The weekly population starts at 20 with capacity 100 and weekly coefficient $\ln2$. All counts are synthetic.
+\vfill{\small\color{dimline}Select a number to open the corresponding exercise. The next page lists the model and the coefficients used for hand calculations.}\par
+\footrow
+\hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
+\headrow{REFERENCE SHEET}
+\SectionTitle{Five checks}
+\lead{1\quad Choose a time unit and a capacity}
+Write $u=N/K$. For the annual experiment, $u'=r(t)u(1-u)$ and $u(0)=1/4$. The reference and the two rate laws are
+\[
+ u(t)=\frac{1}{1+3e^{-A(t)}},\qquad A(t)=\int_0^t r(x)\,dx,\qquad
+ r(t)=1\quad\text{or}\quad 1+0.4\cos(\pi t/2).
+\]
+\lead{2\quad Set up the hand network}
+Take $s=t/2-1$, $a=(1,2,-1)$, $b=(0,0,0)$, $w=(0.3,-0.1,-0.2)$ and $c=0.5$. The time derivative of $s$ is one half.
+\[
+ h_j=\tanh(a_js+b_j),\qquad g=c+\sum_{j=1}^3w_jh_j,\qquad
+ g'=\tfrac12\sum_{j=1}^3w_ja_j(1-h_j^2).
+\]
+\lead{3\quad Compare two slopes at one height}
+Evaluate the trial network at time $t$ before using the prescribed law. Numerical times are in years. For the twenty training dates $t_j=(j+1/2)/5$ with $j=0,\ldots,19$ use
+\[
+ R=g'-r(t)g(1-g),\qquad J=\frac1{20}\sum_{j=0}^{19}R(t_j)^2+(g(0)-1/4)^2.
+\]
+\lead{4\quad Check predictions independently}
+The 400 independent dates are $\tau_k=(k+1/2)/100$ for $k=0,\ldots,399$. Write $d_k=600[g(\tau_k)-u(\tau_k)]$. Both measures below have units of fish.
+\[
+ E_{\max}=\max_k |d_k|,\qquad E_{\rm rms}=\sqrt{\frac1{400}\sum_{k=0}^{399}d_k^2}.
+\]
+\lead{5\quad Specify the interval}
+For the constant unit rate and fractions in $[0,1]$, a uniform bound $|R|\le\varepsilon$ throughout the interval gives $|g(t)-u(t)|\le e^t|g(0)-u(0)|+\varepsilon(e^t-1)$. A sampled maximum alone does not establish this hypothesis.\par
+\vfill\ruleline\vspace{10pt}{\small\color{dimline}For the weekly population use $p(t)=1/(1+4\,2^{-t})$ and $N=100p$. The competing line is $p_L(t)=0.2+0.15t$.}\par
+\footrow
+\input{comune/problems.tex}
+\end{document}

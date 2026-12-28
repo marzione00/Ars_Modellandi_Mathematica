@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics-informed neural networks · Ars Modellandi Mathematica</title>
+<link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
+<script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
+<body><header><a class="brand" href="#modulo/7"><img src="sito/figures/amm.svg" alt="" width="42" height="42">ARS MODELLANDI MATHEMATICA</a><nav><a href="../../index.html#moduli">Course</a><a href="#route">Teaching route</a><a href="#topics">Topics</a><a href="#laboratory">Laboratory</a></nav></header>
+<main><div class="over">DIFFERENTIAL EQUATIONS &nbsp; / &nbsp; MODULE 07</div>
+<h1>Physics-informed<br><span>neural networks</span></h1>
+<nav class="docs" aria-label="Download course PDFs">
+<a href="Slide/Modulo_07/Modulo_07_en.pdf">Lecture <small>106 slides</small></a>
+<a href="Slide/Modulo_07/Modulo_07_notes_en.pdf">Teaching notes <small>106 pages</small></a>
+<a href="Slide/Modulo_07/AMM_07_Practice.pdf">Exercises <small>40 problems</small></a>
+<a href="Slide/Modulo_07/AMM_07_Solutions.pdf">Solutions <small>40 answers</small></a></nav>
+<section id="study" tabindex="-1"><div class="feature"><article><div id="code" class="over"></div>
+<h2 id="question"></h2><details id="reveal"><summary>Worked answer</summary><p id="answer"></p></details>
+<nav class="small" id="links" aria-label="Resources for this topic"></nav></article>
+<figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
+<nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
+<noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>Can five counts determine a curve?</h2>
+<p>Two trajectories pass through the same five annual counts. A half-year later their forecasts can differ by 19.2 fish. Test their slopes, build a small network by hand and check what the seasonal fit predicts beyond the final census.</p>
+<div class="steps">
+<a href="#lezione/N7.01"><b>07.1</b><span>What the counts tell us</span><em>3–18</em></a>
+<a href="#lezione/N7.09"><b>07.2</b><span>The derivative of a network</span><em>19–34</em></a>
+<a href="#lezione/N7.17"><b>07.3</b><span>Testing a differential equation</span><em>35–50</em></a>
+<a href="#lezione/N7.25"><b>07.4</b><span>Fitting a logistic curve</span><em>51–67</em></a>
+<a href="#lezione/N7.33"><b>07.5</b><span>A seasonal population</span><em>68–83</em></a>
+<a href="#lezione/E7.03"><b>Class</b><span>Sixteen worked problems</span><em>84–99</em></a></div>
+<h3>At the board</h3><p>Start with the three readings in exercise 3. Change one weight in 11 and trace the slope. Use 18 and 22 to test a curve at unseen times. Finish with a choice of census dates in 34 and a change of time units in 38.</p>
+<nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
+<section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
+<div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
+<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Which checks can the curve pass?</h2>
+<p>Keep the initial stock at 150 and the capacity at 600. Work through the seven experiments with time in years. The sliders recalculate the values on this page. The full fits use the coefficients saved in the course archive.</p>
+<nav class="small"><a href="#census">Census</a><a href="#network">Network</a><a href="#penalty">Initial value</a><a href="#alias">Hidden error</a><a href="#descent">Descent</a><a href="#fits">Five starts</a><a href="#forecast">Forecast</a></nav>
+<h3 id="census">1 · Between annual counts</h3>
+<p>The trial fraction adds 0.032 sin(πt) to the exact solution. Compare the errors at an integer date and half a year later.</p>
+<div class="controls inputs"><label>Year <output for="year" id="yearVal"></output><input id="year" type="range" min="0" max="4" step="0.05" value="0.5"></label></div>
+<table><thead><tr><th>Curve</th><th>Fish</th><th>Fish per year</th></tr></thead><tbody id="counts"></tbody></table>
+<p id="gap" aria-live="polite"></p>
+<h3 id="network">2 · A network by hand</h3>
+<p>Each row gives a hidden unit, its weighted contribution to the predicted fraction and its weighted time derivative. Start at year two and vary the first weight. The remaining scales are 2 and −1, with weights −0.1 and −0.2. The output bias is 0.5.</p>
+<div class="controls inputs">
+<label>Year <output for="clock" id="clockVal"></output><input id="clock" type="range" min="0" max="4" step="0.1" value="2"></label>
+<label>Scale a₁ <output for="scale" id="scaleVal"></output><input id="scale" type="range" min="-3" max="3" step="0.1" value="1"></label>
+<label>Bias b₁ <output for="shift" id="shiftVal"></output><input id="shift" type="range" min="-2" max="2" step="0.05" value="0"></label>
+<label>Weight w₁ <output for="weight" id="weightVal"></output><input id="weight" type="range" min="-0.8" max="0.8" step="0.01" value="0.3"></label></div>
+<table><thead><tr><th>Unit</th><th>Activation</th><th>Fraction</th><th>Slope</th></tr></thead><tbody id="channels"></tbody></table>
+<p id="hand" aria-live="polite"></p><button id="original">Restore the hand network</button>
+<h3 id="penalty">3 · The first observation</h3>
+<p>Compare the current network with the two equilibria. The constrained version adjusts the output bias to start at 150. All rows use the same twenty dates. Change the time unit and check the effect of restoring the annual weight.</p>
+<div class="controls"><label>Clock <select id="units"><option value="1">Years</option><option value="12">Months</option></select></label><label><input id="restore" type="checkbox"> Preserve the annual objective</label></div>
+<table><thead><tr><th>Curve</th><th>Equation</th><th>Initial</th><th>Total</th></tr></thead><tbody id="terms"></tbody></table>
+<p id="factor"></p>
+<h3 id="alias">4 · An error between two tests</h3>
+<p>Add 0.02 sin²(10πt) to the exact fraction. At year 0.1 the first equation test sees zero residual. Examine the preceding tenth of a year in increments of 0.005.</p>
+<div class="controls inputs"><label>Year <output for="probe" id="probeVal"></output><input type="range" id="probe" min="0" max="0.2" step="0.005" value="0.045"></label></div>
+<p id="seen" aria-live="polite"></p>
+<nav class="small"><button data-time="0.1">First training date</button><button data-time="0.05">Hidden maximum</button><button data-time="0.045">Independent date</button><a href="#lezione/E7.22">Exercise 22</a></nav>
+<h3 id="descent">5 · Train a single bias</h3>
+<p>For g = 0.5 + 0.5 tanh(t/2 − 1 + b) the equation holds for every b. Move b to reduce the initial mismatch. Each step subtracts the current gradient multiplied by the learning rate.</p>
+<div class="controls"><label>Learning rate <select id="eta"><option>0.25</option><option selected>1</option><option>4</option></select></label><button id="advance">Take one step</button><button id="reset">Start at b = 1</button></div>
+<table><thead><tr><th>Step</th><th>Bias</th><th>Stock</th><th>Loss</th><th>Gradient</th></tr></thead><tbody id="trace"></tbody></table>
+<p id="minimum" aria-live="polite"></p>
+<h3 id="fits">6 · Compare five starts</h3>
+<p>Each experiment retains five fits, ordered by training loss. The data below come from the archived coefficients. The seasonal law uses r(t) = 1 + 0.4 cos(πt/2). The exact initial condition uses the constant rate and eliminates the output bias.</p>
+<div class="controls"><label>Experiment <select id="case"><option value="constant">Constant rate</option><option value="seasonal" selected>Seasonal rate</option><option value="anchored">Exact initial value</option></select></label></div>
+<table><thead><tr><th>Seed</th><th>Training loss</th><th>Calls</th><th>Stop</th></tr></thead><tbody id="ranking"></tbody></table>
+<p id="status"></p><div class="controls"><label>Inspect seed <select id="seed"></select></label><label>Euler step in years <select id="step"><option>1</option><option>0.5</option><option selected>0.25</option><option>0.125</option></select></label></div>
+<p id="audit" aria-live="polite"></p>
+<details><summary>Inspect the ten coefficients</summary><table><thead><tr><th>Unit</th><th>Scale</th><th>Bias</th><th>Weight</th></tr></thead><tbody id="weights"></tbody></table><p id="intercept"></p></details>
+<h3 id="forecast">7 · Beyond year four</h3>
+<p>Use the selected run without further fitting. Follow the signed stock error into years five and six. The reference assumes that the same prescribed growth law continues.</p>
+<div class="controls inputs"><label>Year <output for="horizon" id="horizonVal"></output><input type="range" id="horizon" min="0" max="8" value="5" step="0.005"></label></div>
+<p id="outcome" aria-live="polite"></p>
+<table><thead><tr><th>Year</th><th>Reference</th><th>Prediction</th><th>Error</th></tr></thead><tbody id="future"></tbody></table>
+<h3>Reproduce the experiments</h3><p>Save the Python file and CSV in the same folder and run <code>python3 pinn.py</code>. To repeat the fits, install NumPy and SciPy and run <code>python3 pinn.py --fit new.csv</code> with a new filename. The reference population is used only for validation.</p>
+<nav class="small"><a href="Laboratorio/pinn.py" download>Python</a><a href="Laboratorio/runs.csv" download>Fitted coefficients (CSV)</a><a href="Laboratorio/results.txt">Reference results</a><a href="#lezione/N7.40">The next question</a></nav>
+</section>
+</main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 07</div>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://arxiv.org/abs/physics/9705023">Neural trial functions</a><a href="https://doi.org/10.1016/j.jcp.2018.10.045">PINNs</a><a href="https://jmlr.org/papers/v18/17-468.html">Automatic differentiation</a></nav>
+</footer></body></html>

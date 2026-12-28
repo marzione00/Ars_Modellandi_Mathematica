@@ -3829,5 +3829,509 @@ window.AMM_EDITION = [
    "Index VI",
    "Readings and source examples"
   ]
+ },
+ {
+  "id": 7,
+  "title": "Physics-informed neural networks",
+  "root": "Corso/07/",
+  "pdf": "Corso/07/Slide/Modulo_07/Modulo_07_en.pdf",
+  "topics": 56,
+  "exercises": "40",
+  "slides": [
+   "Physics-informed neural networks",
+   "Contents",
+   [
+    "Five censuses of the same lake",
+    "N7.01",
+    "Five censuses"
+   ],
+   [
+    "The rate as a second measurement",
+    "N7.01",
+    "Five censuses"
+   ],
+   [
+    "Three observations in four weeks",
+    "N7.02",
+    "The weekly record"
+   ],
+   [
+    "An alternative through all three points",
+    "N7.02",
+    "The weekly record"
+   ],
+   [
+    "What a regression score measures",
+    "N7.03",
+    "Regression loss"
+   ],
+   [
+    "One more census",
+    "N7.03",
+    "Regression loss"
+   ],
+   [
+    "A tangent through a measured point",
+    "N7.04",
+    "The required tangent"
+   ],
+   [
+    "The signed slope discrepancy",
+    "N7.04",
+    "The required tangent"
+   ],
+   [
+    "Return to the annual lake",
+    "N7.05",
+    "Annual interpolation"
+   ],
+   [
+    "Five correct heights, five wrong slopes",
+    "N7.05",
+    "Annual interpolation"
+   ],
+   [
+    "A smooth building block",
+    "N7.06",
+    "Two activations"
+   ],
+   [
+    "The logistic sigmoid",
+    "N7.06",
+    "Two activations"
+   ],
+   [
+    "Centring the time axis",
+    "N7.07",
+    "Centre and width"
+   ],
+   [
+    "Changing the width",
+    "N7.07",
+    "Centre and width"
+   ],
+   [
+    "A weight and a vertical shift",
+    "N7.08",
+    "Output range"
+   ],
+   [
+    "When a fraction leaves its range",
+    "N7.08",
+    "Output range"
+   ],
+   [
+    "Three units in parallel",
+    "N7.09",
+    "Three hidden units"
+   ],
+   [
+    "A network to calculate by hand",
+    "N7.09",
+    "Three hidden units"
+   ],
+   [
+    "The height at year two",
+    "N7.10",
+    "A forward pass"
+   ],
+   [
+    "Moving the input back one year",
+    "N7.10",
+    "A forward pass"
+   ],
+   [
+    "One application of the chain rule",
+    "N7.11",
+    "The time derivative"
+   ],
+   [
+    "Adding the three slopes",
+    "N7.11",
+    "The time derivative"
+   ],
+   [
+    "A numerical derivative check",
+    "N7.12",
+    "A numerical check"
+   ],
+   [
+    "Choosing the increment",
+    "N7.12",
+    "A numerical check"
+   ],
+   [
+    "Carrying a value and a derivative",
+    "N7.13",
+    "Automatic differentiation"
+   ],
+   [
+    "Two directions of differentiation",
+    "N7.13",
+    "Automatic differentiation"
+   ],
+   [
+    "Moving one weight",
+    "N7.14",
+    "Weight sensitivity"
+   ],
+   [
+    "Moving one bias",
+    "N7.14",
+    "Weight sensitivity"
+   ],
+   [
+    "Two clocks inside the same equation",
+    "N7.15",
+    "Two clocks"
+   ],
+   [
+    "What the wrong clock predicts",
+    "N7.15",
+    "Two clocks"
+   ],
+   [
+    "The weekly network from Lecture 12",
+    "N7.16",
+    "The weekly network"
+   ],
+   [
+    "A second chain rule for the output",
+    "N7.16",
+    "The weekly network"
+   ],
+   [
+    "A slope test at the predicted height",
+    "N7.17",
+    "The equation residual"
+   ],
+   [
+    "A straight line under the same test",
+    "N7.17",
+    "The equation residual"
+   ],
+   [
+    "Where the equation is tested",
+    "N7.18",
+    "Two sets of dates"
+   ],
+   [
+    "Which dates remain unseen?",
+    "N7.18",
+    "Two sets of dates"
+   ],
+   [
+    "From slopes to a loss",
+    "N7.19",
+    "The two loss terms"
+   ],
+   [
+    "Including the first count",
+    "N7.19",
+    "The two loss terms"
+   ],
+   [
+    "Two solutions with no growth",
+    "N7.20",
+    "An initial observation"
+   ],
+   [
+    "Which curve belongs to this lake?",
+    "N7.20",
+    "An initial observation"
+   ],
+   [
+    "Imposing the first count exactly",
+    "N7.21",
+    "An exact constraint"
+   ],
+   [
+    "Eliminating the output bias",
+    "N7.21",
+    "An exact constraint"
+   ],
+   [
+    "An error hidden at twenty dates",
+    "N7.22",
+    "An unseen oscillation"
+   ],
+   [
+    "A check inside the first interval",
+    "N7.22",
+    "An unseen oscillation"
+   ],
+   [
+    "Three quantities to report",
+    "N7.23",
+    "Two kinds of error"
+   ],
+   [
+    "How the two errors are related",
+    "N7.23",
+    "Two kinds of error"
+   ],
+   [
+    "An interval estimate",
+    "N7.24",
+    "An interval estimate"
+   ],
+   [
+    "What a uniform bound would buy",
+    "N7.24",
+    "An interval estimate"
+   ],
+   [
+    "Neural trial functions",
+    "N7.25",
+    "Neural trial functions"
+   ],
+   [
+    "What the optimiser receives",
+    "N7.25",
+    "Neural trial functions"
+   ],
+   [
+    "From time slopes to a gradient",
+    "N7.26",
+    "A parameter Jacobian"
+   ],
+   [
+    "A parameter derivative from Module 01",
+    "N7.26",
+    "A parameter Jacobian"
+   ],
+   [
+    "Training one bias by hand",
+    "N7.27",
+    "One gradient step"
+   ],
+   [
+    "One step of gradient descent",
+    "N7.27",
+    "One gradient step"
+   ],
+   [
+    "Five initial networks",
+    "N7.28",
+    "Five starts"
+   ],
+   [
+    "Stopping a numerical fit",
+    "N7.28",
+    "Five starts"
+   ],
+   [
+    "Which start should we keep?",
+    "N7.29",
+    "The selected fit"
+   ],
+   [
+    "Reading the fitted coefficients",
+    "N7.29",
+    "The selected fit"
+   ],
+   [
+    "Why one unit suffices",
+    "N7.30",
+    "An exact representation"
+   ],
+   [
+    "Different weights, identical curves",
+    "N7.30",
+    "An exact representation"
+   ],
+   [
+    "Opening the independent grid",
+    "N7.31",
+    "Checking the forecast"
+   ],
+   [
+    "A comparison with Euler",
+    "N7.31",
+    "Checking the forecast"
+   ],
+   [
+    "An independent derivative check",
+    "N7.31",
+    "Checking the forecast"
+   ],
+   [
+    "The constrained run",
+    "N7.32",
+    "Other initial conditions"
+   ],
+   [
+    "A prediction beyond week three",
+    "N7.32",
+    "Other initial conditions"
+   ],
+   [
+    "Growth with a seasonal rate",
+    "N7.33",
+    "A seasonal coefficient"
+   ],
+   [
+    "How much growth has accumulated?",
+    "N7.33",
+    "A seasonal coefficient"
+   ],
+   [
+    "Solving by the odds",
+    "N7.34",
+    "Cumulative growth"
+   ],
+   [
+    "Two dates that hide the season",
+    "N7.34",
+    "Cumulative growth"
+   ],
+   [
+    "Training with the seasonal coefficient",
+    "N7.35",
+    "Seasonal fitting"
+   ],
+   [
+    "When every start reaches the limit",
+    "N7.35",
+    "Seasonal fitting"
+   ],
+   [
+    "Where the largest error occurs",
+    "N7.36",
+    "Independent errors"
+   ],
+   [
+    "A second Euler comparison",
+    "N7.36",
+    "Independent errors"
+   ],
+   [
+    "After the fitted interval",
+    "N7.37",
+    "Extrapolation"
+   ],
+   [
+    "A capacity check at long times",
+    "N7.37",
+    "Extrapolation"
+   ],
+   [
+    "Changing years to months",
+    "N7.38",
+    "Changing units"
+   ],
+   [
+    "Keeping the same objective",
+    "N7.38",
+    "Changing units"
+   ],
+   [
+    "A record another class can check",
+    "N7.39",
+    "A reproducible record"
+   ],
+   [
+    "If a census is noisy",
+    "N7.39",
+    "A reproducible record"
+   ],
+   [
+    "What the first count can identify",
+    "N7.40",
+    "An unknown rate"
+   ],
+   [
+    "Which quantity will we learn next?",
+    "N7.40",
+    "An unknown rate"
+   ],
+   [
+    "One more observation",
+    "E7.03",
+    "One more observation"
+   ],
+   [
+    "The wrong tangent",
+    "E7.05",
+    "The wrong tangent"
+   ],
+   [
+    "Moving the centre",
+    "E7.07",
+    "Moving the centre"
+   ],
+   [
+    "Respecting capacity",
+    "E7.08",
+    "Respecting capacity"
+   ],
+   [
+    "A changed weight",
+    "E7.11",
+    "A changed weight"
+   ],
+   [
+    "Halving the increment",
+    "E7.12",
+    "Halving the increment"
+   ],
+   [
+    "A sigmoid output",
+    "E7.16",
+    "A sigmoid output"
+   ],
+   [
+    "Disjoint dates",
+    "E7.18",
+    "Disjoint dates"
+   ],
+   [
+    "An empty lake",
+    "E7.20",
+    "An empty lake"
+   ],
+   [
+    "Twelve hidden fish",
+    "E7.22",
+    "Twelve hidden fish"
+   ],
+   [
+    "Scaling a column",
+    "E7.25",
+    "Scaling a column"
+   ],
+   [
+    "A stopping decision",
+    "E7.28",
+    "A stopping decision"
+   ],
+   [
+    "An effective bias",
+    "E7.29",
+    "An effective bias"
+   ],
+   [
+    "Comparing numerical grids",
+    "E7.31",
+    "Comparing numerical grids"
+   ],
+   [
+    "A useful census",
+    "E7.34",
+    "A useful census"
+   ],
+   [
+    "A change of time unit",
+    "E7.38",
+    "A change of time unit"
+   ],
+   "Index I",
+   "Index II",
+   "Index III",
+   "Index IV",
+   "Index V",
+   "Index VI",
+   "Readings and source examples"
+  ]
  }
 ];

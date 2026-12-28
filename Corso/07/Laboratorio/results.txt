@@ -1,0 +1,34 @@
+Weekly experiment, initial loss 0.02963575
+Weekly straight line, two residuals 0.03909645 -0.02328680, loss 0.001035404
+
+constant
+seed 37  loss 7.63871964e-33  nfev 57  status 1
+seed 11  loss 1.42036681e-26  nfev 114  status 1
+seed 47  loss 2.68521864e-25  nfev 187  status 1
+seed 59  loss 6.14072781e-25  nfev 164  status 1
+seed 23  loss 1.62316469e-22  nfev 500  status 0
+selected 37  max fish 1.3322676e-13  rms fish 6.5118626e-14  rms residual 5.3212766e-17
+Euler h 1  max fish 25.115624
+Euler h 0.5  max fish 11.525594
+Euler h 0.25  max fish 5.648697
+Euler h 0.125  max fish 2.773319
+
+seasonal
+seed 59  loss 2.81787383e-08  nfev 500  status 0
+seed 23  loss 2.81811806e-08  nfev 500  status 0
+seed 11  loss 2.82481073e-08  nfev 500  status 0
+seed 47  loss 7.28283362e-08  nfev 500  status 0
+seed 37  loss 7.29060871e-08  nfev 500  status 0
+selected 59  max fish 0.042510851  rms fish 0.018834212  rms residual 0.00018145596
+Euler h 1  max fish 30.622158
+Euler h 0.5  max fish 15.937694
+Euler h 0.25  max fish 8.217483
+Euler h 0.125  max fish 4.183981
+
+anchored
+seed 59  loss 7.010385e-33  nfev 59  status 1
+seed 37  loss 1.11535418e-32  nfev 89  status 1
+seed 11  loss 2.70659435e-26  nfev 122  status 1
+seed 23  loss 2.13682413e-24  nfev 258  status 1
+seed 47  loss 8.07323113e-18  nfev 500  status 0
+selected 59  max fish 2.6645353e-13  rms fish 1.0655539e-13  rms residual 1.0373704e-16
