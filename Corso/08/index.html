@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward and inverse problems · Ars Modellandi Mathematica</title>
+<link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
+<script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
+<body><header><a class="brand" href="#modulo/8"><img src="sito/figures/amm.svg" alt="" width="42" height="42">ARS MODELLANDI MATHEMATICA</a><nav><a href="../../index.html#moduli">Course</a><a href="#route">Teaching route</a><a href="#topics">Topics</a><a href="#laboratory">Laboratory</a></nav></header>
+<main><div class="over">DIFFERENTIAL EQUATIONS &nbsp; / &nbsp; MODULE 08</div>
+<h1>Forward and<br><span>inverse problems</span></h1>
+<nav class="docs" aria-label="Download course PDFs">
+<a href="Slide/Modulo_08/Modulo_08_en.pdf">Lecture <small>106 slides</small></a>
+<a href="Slide/Modulo_08/Modulo_08_notes_en.pdf">Teaching notes <small>106 pages</small></a>
+<a href="Slide/Modulo_08/AMM_08_Practice.pdf">Exercises <small>40 problems</small></a>
+<a href="Slide/Modulo_08/AMM_08_Solutions.pdf">Solutions <small>40 answers</small></a></nav>
+<section id="study" tabindex="-1"><div class="feature"><article><div id="code" class="over"></div>
+<h2 id="question"></h2><details id="reveal"><summary>Worked answer</summary><p id="answer"></p></details>
+<nav class="small" id="links" aria-label="Resources for this topic"></nav></article>
+<figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
+<nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
+<noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>Which rate explains three counts?</h2>
+<p>A lake starts with 150 fish and has room for 600. Three annual counts give three different estimates of its growth rate. Choose a reading, compare the fitted rates and try predicting the count you left out.</p>
+<div class="steps">
+<a href="#lezione/I8.01"><b>08.1</b><span>Learning a weekly rate</span><em>3–18</em></a>
+<a href="#lezione/I8.09"><b>08.2</b><span>Three annual censuses</span><em>19–34</em></a>
+<a href="#lezione/I8.17"><b>08.3</b><span>The joint inverse problem</span><em>35–50</em></a>
+<a href="#lezione/I8.25"><b>08.4</b><span>Testing the estimate</span><em>51–67</em></a>
+<a href="#lezione/I8.33"><b>08.5</b><span>When capacity is uncertain</span><em>68–83</em></a>
+<a href="#lezione/E8.03"><b>Class</b><span>Sixteen worked problems</span><em>84–99</em></a></div>
+<h3>At the board</h3><p>Recover a weekly rate in 5. Reconstruct the middle census in 12. Estimate the best coefficient for a fixed curve in 22. Split the prediction error in 29 and withhold the second census in 31. Use the Essex registers in 38 to check a fitted capacity.</p>
+<nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
+<section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
+<div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
+<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Which count changes the estimate?</h2>
+<p>The first three experiments calculate new estimates as you change the inputs. Experiments four and five inspect 25 stored network fits. The last two change the assumed capacity and the historical fitting dates. The weekly and annual populations are synthetic.</p>
+<nav class="small"><a href="#weeks">Weekly rate</a><a href="#line">Log odds</a><a href="#projection">Fixed curve</a><a href="#joint">Network fits</a><a href="#audit">Forecast</a><a href="#habitat">Capacity</a><a href="#essex">Essex</a></nav>
+<h3 id="weeks">1 · Keep week four in reserve</h3>
+<p>Start with 20 individuals in a habitat of capacity 100. How much does a two-individual change in the second count affect the forecast?</p>
+<div class="controls inputs"><label>Count at week two <output id="weekVal" for="week"></output><input id="week" type="range" min="21" max="99" value="50"></label></div>
+<p id="weekly" aria-live="polite"></p>
+<details><summary>Open the reserved census</summary><p id="reserved"></p></details>
+<h3 id="line">2 · Estimate the annual rate three ways</h3>
+<p>Keep the initial stock of 150 and capacity of 600 fixed. Move one observation, then compare the slopes from each pair with the common line through the initial log odds.</p>
+<div class="controls inputs">
+<label>Year one <output id="y1Val" for="y1"></output><input id="y1" type="range" min="245" max="320" value="282"></label>
+<label>Year two <output id="y2Val" for="y2"></output><input id="y2" type="range" min="390" max="460" value="432"></label>
+<label>Year three <output id="y3Val" for="y3"></output><input id="y3" type="range" min="490" max="560" value="518"></label></div>
+<table><thead><tr><th>Year</th><th>Odds</th><th>Rate</th><th>Line, fish</th><th>Error</th></tr></thead><tbody id="lines"></tbody></table>
+<p id="slope" aria-live="polite"></p><button id="defaults">Restore 282, 432 and 518</button>
+<p class="muted">The last column is the fitted stock minus the recorded count. The stored networks below always use the original record or a subset of it.</p>
+<h3 id="projection">3 · The coefficient of a fixed curve</h3>
+<p>Hold two fractional heights at 0.2 and 0.5. Their growth factors are 0.16 and 0.25. Adjust the two slopes and compare a candidate coefficient with the least-squares choice on the interval from 0.1 to 2 per year.</p>
+<div class="controls inputs"><label>First slope <output id="v1Val" for="v1"></output><input id="v1" type="range" min="0" max="0.5" step="0.01" value="0.12"></label>
+<label>Second slope <output id="v2Val" for="v2"></output><input id="v2" type="range" min="0" max="0.75" step="0.01" value="0.25"></label>
+<label>Candidate rate <output id="tryRateVal" for="tryRate"></output><input id="tryRate" type="range" min="0.1" max="2" step="0.01" value="0.7"></label></div>
+<p id="fixed" aria-live="polite"></p><a href="#lezione/E8.22">Work through the projection</a>
+<h3 id="joint">4 · Fit the rate and the curve together</h3>
+<p>Choose a data set. Each inverse fit starts at 0.7 per year. The rate in the forward calculation is prescribed. Every case retains the initial observation and twenty equation tests. The table orders the five starts by training loss.</p>
+<div class="controls"><label>Record <select id="case"><option value="joint">All three counts</option><option value="omit1">Withhold year one</option><option value="omit2">Withhold year two</option><option value="omit3">Withhold year three</option><option value="forward">Forward calculation</option></select></label></div>
+<table><thead><tr><th>Seed</th><th>Loss</th><th>Rate</th><th>Calls</th><th>Stop</th></tr></thead><tbody id="ranking"></tbody></table>
+<p id="budget"></p><label>Inspect seed <select id="seed"></select></label>
+<table><thead><tr><th>Year</th><th>Role</th><th>Count</th><th>Fitted</th><th>Error</th></tr></thead><tbody id="fitted"></tbody></table>
+<p id="omission" aria-live="polite"></p>
+<details><summary>Recompute the rate and loss terms</summary><p id="projectionCheck"></p><p id="parts"></p></details>
+<h3 id="audit">5 · Open the reference and test the forecast</h3>
+<p>Choose the run above before revealing the generating law. Change the date to compare the neural forecast with the exact solution at its fitted rate and the synthetic reference.</p>
+<details id="truth"><summary>Reveal the generating coefficient</summary>
+<p id="metrics"></p><div class="controls inputs"><label>Year <output id="dateVal" for="date"></output><input id="date" type="range" min="0" max="8" step="0.005" value="2"></label></div>
+<nav class="small"><button data-year="1.985">Year 1.985</button><button data-year="3.5">Year 3.5</button><button data-year="6">Year six</button></nav>
+<table><thead><tr><th>Model</th><th>Stock in fish</th></tr></thead><tbody id="split"></tbody></table>
+<p id="decomp" aria-live="polite"></p><p>Exercise 29 uses rounded stocks. Here the subtraction precedes rounding, so the last decimal may differ.</p></details>
+<h3 id="habitat">6 · Change the assumed habitat</h3>
+<p>Keep 150 at the start and 432 at year two. Each proposed capacity requires its own compatible rate. Compare the resulting year-three forecast with the unused count of 518.</p>
+<div class="controls inputs"><label>Carrying capacity <output id="capVal" for="cap"></output><input id="cap" type="range" min="433" max="1200" value="600"></label></div>
+<nav class="small"><button data-cap="500">500 fish</button><button data-cap="600">600 fish</button><button data-cap="900">900 fish</button></nav><p id="capacityResult" aria-live="polite"></p>
+<h3 id="essex">7 · Which dates give an admissible capacity?</h3>
+<p>Choose a spacing in the annual register series starting in 1811. The calculation uses three equally spaced observations. A positive growth coefficient and an implied capacity above the observed stocks are required for an increasing logistic population.</p>
+<div class="controls"><label>Spacing in years <select id="spacing"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label></div>
+<p id="historyResult" aria-live="polite"></p>
+<details><summary>Inspect all 21 register entries</summary><table><thead><tr><th>Year</th><th>Role</th><th>Register</th><th>Model</th><th>Error</th></tr></thead><tbody id="old"></tbody></table></details>
+<p class="muted">A dash suppresses stock predictions for inadmissible models. Positive capacity fits are checked only against the register column. Errors are prediction minus register.</p>
+<h3>Repeat the numerical experiment</h3>
+<p>Place the Python file and both CSV files together. Run <code>python3 inverse.py</code> to check the stored fits with standard Python. To train all 25 fits again with NumPy and SciPy, choose a new output file and run <code>python3 inverse.py --fit new.csv</code>.</p>
+<nav class="small"><a href="Laboratorio/inverse.py" download>Python</a><a href="Laboratorio/runs.csv" download>Coefficients</a><a href="Laboratorio/essex.csv" download>Essex data</a><a href="Laboratorio/results.txt">Reference results</a><a href="#lezione/I8.40">The next measurement</a></nav></section>
+</main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 08</div>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://pubmed.ncbi.nlm.nih.gov/34973274/">Parameter identifiability</a><a href="https://arxiv.org/abs/1711.10566">Inverse problems</a><a href="https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf">Essex registers</a></nav>
+</footer></body></html>
