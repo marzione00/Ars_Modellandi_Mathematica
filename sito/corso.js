@@ -195,7 +195,7 @@ function render(){
   if(m || l || route.startsWith('archive-')){
     main.insertAdjacentHTML('afterbegin','<div class="legacy">Previous edition · '+link('#archive','Archive')+' · '+link('#moduli','Current course')+'</div>');
   }
-  const active=route.startsWith('session/')?'calendar':route;
+  const active=route.startsWith('session/')?'calendar':(route==='lab'||route.startsWith('lab/'))?'esercizi':route;
   bindExperiment(main);
   for(const a of document.querySelectorAll('nav a')){
     if(a.hash==='#'+(m||l?'archive':active)) a.setAttribute('aria-current','page');

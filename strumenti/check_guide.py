@@ -1,6 +1,7 @@
 """Verify the current classroom route without installing a browser or TeX."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -23,7 +24,9 @@ def check():
     for i, session in enumerate(meetings,1):
         m = modules[session['m']-1]
         assert all(session[k] for k in ('title','question','check','answer','bridge'))
-        assert '#session/'+str(i)+'"' in (ROOT / m['root'] / 'index.html').read_text(encoding='utf-8')
+        module_html = (ROOT / m['root'] / 'index.html').read_text(encoding='utf-8')
+        for area in ('session','workbook','lab'):
+            assert f'../../index.html#{area}/{i}"' in module_html, (m['id'],area,i)
         duration = sum(b[0] for b in session['blocks'])
         assert duration == (120 if i in (1,3,5,7,9,11,13) else 180)
         minutes += duration
@@ -41,6 +44,11 @@ def check():
     tasks = read('problems.js')
     assert len(tasks) == 3 and all(sum(x[0] for x in a['items']) == 10 for a in tasks)
     assert [x[0] for x in tasks[0]['items']] == [3,3,2,2]
+    assert 'src="sito/practicals.js"' in (ROOT/'index.html').read_text(encoding='utf-8')
+    if shutil.which('node'):
+        subprocess.run(['node',str(ROOT/'strumenti/check_practicals.cjs')],check=True)
+    else:
+        print('Node.js unavailable. Skipped interactive model tests.')
     worksheets = read('workbook.js')
     assert [w['meeting'] for w in worksheets] == list(range(1,16))
     for w,meeting in zip(worksheets,meetings):

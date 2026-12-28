@@ -11,6 +11,8 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#corso` | Course home |
 | `#workbook` | Student worksheets and printable set |
 | `#workbook/1` through `#workbook/15` | Two calculations, a check with feedback and a local text export |
+| `#lab` | Class experiments in calendar order |
+| `#lab/1` through `#lab/15` | One live calculation, lecture example and worksheet per meeting |
 | `#calendar` | All 15 meetings in 38 hours |
 | `#session/1` through `#session/15` | Meeting plans with direct page and exercise links |
 | `#moduli`, `#problems`, `#further`, `#esercizi` | Lectures, problem classes, further developments and laboratories |
@@ -21,6 +23,8 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#archive` | Previous edition and concordance |
 
 The [meeting guide](../Corso/Guide/README.md) documents the shared web and print sources. Open [teaching.js](teaching.js) to edit the course pages and [teaching.css](teaching.css) to adjust the responsive layout. Module study pages use their own fragments inside `Corso/NN/index.html`. The current [catalogue](../Corso/catalogo.js) supplies titles and slide pointers to the search dialog. Try **10:66** for extrapolation.
+
+The [class experiments](practicals.js) use one-based meeting numbers in the URL. Each entry supplies the controls, presets, calculation, interpretation and lecture page. [teaching.js](teaching.js) looks up the corresponding module and diagram in the catalogue. Test the numerical cases with `node strumenti/check_practicals.cjs` from the repository root. The guide checker runs them automatically when Node.js is installed.
 
 ## Previous edition
 

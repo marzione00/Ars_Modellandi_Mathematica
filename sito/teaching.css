@@ -113,3 +113,30 @@ main>.links{margin:0 0 1.75rem}
   .launch .actions{gap:.65rem}
   .launch .actions .btn{font-size:.875rem;padding:.7rem .75rem}
 }
+
+/* Experiments follow the meeting numbers in the calendar and workbook. */
+.practical{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.55rem 0 1.8rem}
+.sliders,.reference{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 3rem}
+.dial{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.45rem 1rem}
+.dial output{font:500 1.1rem var(--mono);color:var(--mint)}
+.dial input{accent-color:var(--blue);cursor:pointer;grid-column:1/-1;width:100%;margin:0;min-height:26px}
+.lab-presets{margin-top:1.05rem;display:flex;flex-wrap:wrap;gap:.55rem}
+.preset{border:1px solid #415361;padding:.45rem .8rem;border-radius:4px;font-size:.95rem}
+.preset[aria-pressed=true]{border-color:var(--blue);background:#10232f;color:var(--blue)}
+#lab-mode,.reference figcaption{font-size:.92rem;color:var(--muted)}
+#observations{max-width:50rem;margin-top:1rem}
+#observations .scroll{max-height:24rem}
+#evidence th[scope="row"]{white-space:normal}
+#evidence .scroll thead th{position:sticky;top:0;background:var(--bg)}
+#interpretation{font-size:1.1rem;max-width:74ch}
+.reference{grid-template-columns:minmax(0,20rem) minmax(0,1fr);margin:2rem 0;align-items:center}
+.reference figure{margin:0}
+.reference img{display:block;width:100%;max-height:15rem;object-fit:contain;background:var(--paper)}
+.reference figcaption{margin-top:.7rem}
+@media(max-width:700px){
+ .sliders,.reference{grid-template-columns:1fr}
+ .practical .actions{gap:.65rem}
+ .reference figure{max-width:21rem}
+ .preset{font-size:.86rem}
+ .practical .scroll td,.practical .scroll th{white-space:normal;overflow-wrap:normal}
+}
