@@ -1,0 +1,133 @@
+% AMM. Shared page geometry and content for print and teacher editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,graphicx,adjustbox,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,plotmarks,positioning}
+\usepackage[hidelinks]{hyperref}
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\displayfont{chakra-petch-700.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{writing}{HTML}{152733}
+\definecolor{primary}{HTML}{006C9C}
+\definecolor{secondary}{HTML}{A44A0C}
+\definecolor{tertiary}{HTML}{00776A}
+\definecolor{dimline}{HTML}{536677}
+\definecolor{thinrule}{HTML}{D6E3E9}
+\colorlet{testata}{primary!8!white}\colorlet{corsoRosa}{secondary!6!white}\colorlet{grigio}{dimline}\colorlet{paper}{white}
+
+\colorlet{sfondo}{white}\colorlet{testo}{writing}\colorlet{chiaro}{writing}
+\colorlet{secondario}{dimline}\colorlet{corsoTesto}{writing}\colorlet{corsoGrigio}{dimline}
+\colorlet{azzurro}{primary}\colorlet{ambra}{secondary}\colorlet{pianoTeorico}{tertiary}
+\colorlet{griglia}{thinrule}\colorlet{bordo}{primary!50!white}
+\colorlet{corsoRosso}{red!70!black}\colorlet{corsoRossoScuro}{red!70!black}
+\colorlet{pianoFisico}{primary}\colorlet{pianoCodice}{secondary}
+\colorlet{corsoVerdeChiaro}{tertiary!9!white}
+\colorlet{fondoA}{primary!6!white}\colorlet{fondoB}{secondary!6!white}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\input{comune/qubit.tex}
+\newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
+\hypersetup{pdftitle={AMM 09. Quantum computing from first principles. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{empty}
+\newcommand{\rubric}[1]{{\ttfamily\small\color{primary}#1}}
+\newcommand{\ruleline}{\par{\color{thinrule}\hrule height .7pt}\par}
+\newcommand{\headrow}[1]{%
+\noindent\raisebox{-.32\height}{\colorbox{writing}{\includegraphics[height=18pt]{comune/marchio.pdf}}}\hspace{9pt}{\displayfont\large ARS MODELLANDI MATHEMATICA}\hfill\rubric{09\quad / \quad #1}\par\vspace{7pt}\ruleline\vspace{12pt}}
+\newcommand{\footrow}{\par\vfill\ruleline\vspace{8pt}
+{\footnotesize\color{dimline} M. De Corato\quad / \quad AMM\quad / \quad\kind\hfill\hyperlink{contents}{\textcolor{primary}{Contents}}\qquad\hyperlink{reference}{\textcolor{primary}{Reference}}\qquad{\ttfamily\thepage\ / 22}}\par\newpage}
+\newcommand{\SectionTitle}[1]{{\displayfont\fontsize{28}{32}\selectfont #1\par}\vspace{9pt}}
+\newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
+\newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
+\newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
+\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
+\draw[dimline,->] (0,0)--(5.77,0);
+\draw[dimline,->] (0,0)--(0,4.77);
+\end{tikzpicture}}
+\newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
+\newcommand{\Problem}[8]{%
+\begin{minipage}[t][307pt][t]{\linewidth}
+\hypertarget{ex#1}{}%
+\makebox[40pt][l]{\displayfont\Large\color{primary}#1}\adjustbox{max width=.70\linewidth}{\displayfont\large #2}\hfill\rubric{#8}\par\vspace{7pt}
+\begin{minipage}[t]{\linewidth}\raggedright\fontsize{11.1}{14.3}\selectfont #3\end{minipage}\par\vspace{11pt}
+\begin{minipage}[c]{.59\linewidth}
+\raggedright\fontsize{10.8}{14.1}\selectfont
+\ifanswers
+\promptlabel{METHOD}#4\par\medskip
+\promptlabel{PITFALL}#5\par\medskip
+\promptlabel{CHECK}#6
+\else
+\rubric{WORKING}\par\vspace{7pt}
+\foreach \row in {1,...,7}{\vspace{19pt}\ruleline}
+\fi
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\centering
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\end{minipage}\par\vfill
+\ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
+{\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
+\end{minipage}\par}
+\newcommand{\kk}[1]{\lvert #1\rangle}
+\newcommand{\vvv}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\mq}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\providecommand{\Var}{\operatorname{Var}}
+\begin{document}
+\color{writing}\raggedright
+\hypertarget{contents}{}\pdfbookmark[0]{Quantum computing from first principles}{start}
+\headrow{QUANTUM COMPUTING}
+\SectionTitle{\kind}
+{\large Quantum computing from first principles\par}\vspace{14pt}
+\ifanswers Use the same page as the student edition. Each solution includes a calculation, a likely error and a check. Ask for the output probabilities before revealing the circuit result.
+\else
+Use exact amplitudes until the final measurement. Label each probability with its measurement setting. Draw the circuit from left to right and place the first gate next to the input column in the matrix product.
+\fi\par
+\vspace{19pt}\lead{Problem class}
+Calculate a conjugate product in \E{3}. Normalise a column in \E{5}, classify sign choices in \E{7} and fix a common phase in \E{8}. Compare the three measurement protocols in \E{11}, count the possible records in \E{12} and study dependence in \E{15}.\par\medskip
+Find a matrix that fails the gate test in \E{18}. Track signs and sums in \E{20} and \E{21}. Reverse the order in \E{23} and the input in \E{26}. Insert a meter in \E{29}. Recover a phase in \E{32} and a column in \E{34}. End with the lake in \E{40}.\par
+\vspace{18pt}\lead{Find a problem}
+\entry{1}{01–08}{State vectors, normalisation and phase}
+\entry{9}{09–16}{Repeated measurements and independent preparations}
+\entry{17}{17–24}{Gate matrices and time order}
+\entry{25}{25–32}{Interference, mixtures and intermediate detection}
+\entry{33}{33–40}{Three measurement settings, rotations and stock estimates}
+\vspace{12pt}\lead{Conventions}
+All gates are ideal and act on one qubit. Measurements are projective in the computational basis. A fresh trial repeats the stated preparation independently. Use radians unless degrees are explicitly requested.
+\vfill{\small\color{dimline}Select a number to open an exercise. The next page collects the notation and the equations used in the five parts.}\par
+\footrow
+\hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
+\headrow{REFERENCE SHEET}
+\SectionTitle{Five checks}
+\lead{1\quad Choose the basis and normalise}
+In the ordered basis $\kk0,\kk1$ let $v=(a,b)^{\mathsf T}\ne0$ and $L=\sqrt{|a|^2+|b|^2}$. Then
+\[
+ \kk\psi=\alpha\kk0+\beta\kk1,\qquad \alpha=a/L,\quad\beta=b/L,\qquad p_0=|\alpha|^2,\quad p_1=|\beta|^2.
+\]
+\lead{2\quad Name the sampling protocol}
+For $M$ independent preparations with $p=p_1$ and $K$ ones, the count is binomial. An immediate second measurement of the same system repeats its first result when no operation intervenes.
+\[
+ \mathbb E[K]=Mp,\qquad \Var(K)=Mp(1-p),\qquad \operatorname{SD}(K/M)=\sqrt{p(1-p)/M}.
+\]
+\lead{3\quad Apply the earliest gate first}
+A wire with $X$ followed by $H$ acts by $HX$. The column vector sits to the right of this product.
+\[
+ X=\mq0110,\quad Z=\mq100{-1},\quad H=\frac1{\sqrt2}\mq111{-1},\quad S=\mq100i,\quad P(\phi)=\mq100{e^{i\phi}}.
+\]
+\lead{4\quad Identify the measurement}
+For $HP(\phi)H$ on zero, $p_1=(1-\cos\phi)/2$. For a general input define the contrasts as the probability of zero minus the probability of one after $H$, after $HS^\dagger$ and directly, respectively.
+\[
+ x+iy=2\bar\alpha\beta,\qquad z=|\alpha|^2-|\beta|^2,\qquad x^2+y^2+z^2=1\quad\text{for a pure state}.
+\]
+\lead{5\quad Translate the probability to a stock}
+A rotation about $y$ applied to ket zero gives a real column. With capacity 600,
+\[
+ R_y(\theta)\kk0=\vvv{\cos(\theta/2)}{\sin(\theta/2)},\qquad N=600\sin^2(\theta/2),\qquad p'=\tfrac12\sin\theta\,\theta'.
+\]
+\vfill\ruleline\vspace{8pt}{\small\color{dimline}The numerical laboratory writes the gates in time order. D denotes the inverse quarter turn $S^\dagger$.}\par
+\footrow
+\input{comune/problems.tex}
+\end{document}

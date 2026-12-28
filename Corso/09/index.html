@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum computing from first principles · Ars Modellandi Mathematica</title>
+<link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
+<script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
+<body><header><a class="brand" href="#modulo/9"><img src="sito/figures/amm.svg" alt="" width="42" height="42">ARS MODELLANDI MATHEMATICA</a><nav><a href="../../index.html#moduli">Course</a><a href="#route">Teaching route</a><a href="#topics">Topics</a><a href="#laboratory">Laboratory</a></nav></header>
+<main><div class="over">QUANTUM COMPUTING &nbsp; / &nbsp; MODULE 09</div>
+<h1>Quantum computing<br><span>from first principles</span></h1>
+<nav class="docs" aria-label="Download course PDFs">
+<a href="Slide/Modulo_09/Modulo_09_en.pdf">Lecture <small>106 slides</small></a>
+<a href="Slide/Modulo_09/Modulo_09_notes_en.pdf">Teaching notes <small>106 pages</small></a>
+<a href="Slide/Modulo_09/AMM_09_Practice.pdf">Exercises <small>40 problems</small></a>
+<a href="Slide/Modulo_09/AMM_09_Solutions.pdf">Solutions <small>40 answers</small></a></nav>
+<section id="study" tabindex="-1"><div class="feature"><article><div id="code" class="over"></div>
+<h2 id="question"></h2><details id="reveal"><summary>Worked answer</summary><p id="answer"></p></details>
+<nav class="small" id="links" aria-label="Resources for this topic"></nav></article>
+<figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
+<nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
+<noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>What does a second Hadamard reveal?</h2>
+<p>Two sources can give the same proportion of zeros and ones. Put a gate before the detector and measure again. Follow the amplitudes to predict which source will keep giving a fair bit.</p>
+<div class="steps">
+<a href="#lezione/Q9.01"><b>09.1</b><span>A bit and a state vector</span><em>3–18</em></a>
+<a href="#lezione/Q9.09"><b>09.2</b><span>What a measurement changes</span><em>19–34</em></a>
+<a href="#lezione/Q9.17"><b>09.3</b><span>Gates and their order</span><em>35–50</em></a>
+<a href="#lezione/Q9.25"><b>09.4</b><span>Interference in a circuit</span><em>51–67</em></a>
+<a href="#lezione/Q9.33"><b>09.5</b><span>From phase to population</span><em>68–83</em></a>
+<a href="#lezione/E9.03"><b>Class</b><span>Sixteen worked problems</span><em>84–99</em></a></div>
+<h3>At the board</h3><p>Normalise a complex pair in 5. Compare the three measurement protocols in 11. Test gate order in 23 and reverse the input in 26. Restore a missing phase in 32 and find the initial growth rate in 40.</p>
+<nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
+<section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
+<div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="Circuit">Circuit</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
+<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Which gate changes the final bit?</h2>
+<p>All seven experiments run locally. The first six use the same ideal measurement rule. The last turns a probability into a stock estimate. All counts are simulated. No hardware connection is needed.</p>
+<nav class="small"><a href="#normalise">State</a><a href="#protocol">Two readings</a><a href="#sampling">Samples</a><a href="#gates">Gate order</a><a href="#phase">Interference</a><a href="#reconstruct">Three settings</a><a href="#stock">Lake</a></nav>
+<h3 id="normalise">1 · Build a unit column</h3>
+<p>Choose real and imaginary parts for the upper and lower entries. The calculation divides both by the length of the proposed vector.</p>
+<div class="controls inputs">
+<label>Real upper <output id="arVal" for="ar"></output><input id="ar" type="range" min="-4" max="4" value="1"></label>
+<label>Imaginary upper <output id="aiVal" for="ai"></output><input id="ai" type="range" min="-4" max="4" value="1"></label>
+<label>Real lower <output id="brVal" for="br"></output><input id="br" type="range" min="-4" max="4" value="1"></label>
+<label>Imaginary lower <output id="biVal" for="bi"></output><input id="bi" type="range" min="-4" max="4" value="-1"></label></div>
+<nav class="small"><button data-pair="1,1,1,-1">Conjugate pair</button><button data-pair="3,0,0,4">3 and 4i</button><button data-pair="0,0,0,0">Zero column</button></nav>
+<p id="unit" aria-live="polite"></p>
+<h3 id="protocol">2 · Decide what happens between readings</h3>
+<p>Read one bit. Then repeat immediately, prepare an independent copy or exchange the two basis states. Each row gives the joint probability of the indicated record.</p>
+<div class="controls inputs"><label>Initial probability of one <output id="pVal" for="p"></output><input id="p" type="range" min="0" max="1" step=".01" value=".25"></label></div>
+<table><thead><tr><th>Record</th><th>Repeat</th><th>Fresh</th><th>Swap</th></tr></thead><tbody id="pairs"></tbody></table>
+<h3 id="sampling">3 · Count a batch of simulated bits</h3>
+<p>Use the probability above. Increasing the number of trials keeps the first part of the same record. Change the seed for a new sequence.</p>
+<div class="controls"><label>Trials <select id="trials"><option>20</option><option selected>100</option><option>400</option><option>1600</option><option>10000</option></select></label><label>Seed <select id="seed"><option selected>19</option><option>47</option><option>8317</option><option>104729</option></select></label><button id="quarter">Restore p = 0.25</button></div>
+<p id="sample" aria-live="polite"></p><p id="bits" class="muted"></p>
+<h3 id="gates">4 · Follow a circuit one gate at a time</h3>
+<p>Choose a basis input. Append gates in time order and inspect the amplitudes after each step. D is the inverse of S. Each row predicts a measurement at that stage without inserting a meter.</p>
+<div class="controls"><label>Input <select id="initial"><option>0</option><option>1</option></select></label><button data-word="HH">HH</button><button data-word="HZH">HZH</button><button data-word="XHH">XHH</button><button data-word="HXH">HXH</button><button data-word="HSDH">HSDH</button></div>
+<nav class="small" aria-label="Append or remove gates"><button data-gate="H">+ H</button><button data-gate="X">+ X</button><button data-gate="Z">+ Z</button><button data-gate="S">+ S</button><button data-gate="D">+ D</button><button id="undo">Undo</button><button id="clear">Clear</button></nav>
+<p id="sequence" aria-live="polite"></p><table><thead><tr><th>Step</th><th>Upper</th><th>Lower</th><th>P(1)</th></tr></thead><tbody id="trace"></tbody></table>
+<h3 id="phase">5 · Insert a phase or an intermediate meter</h3>
+<p>Begin at zero. Apply H, a phase shift and H again. Compare the coherent run with an intervening measurement whose bit is discarded. The third row adds an inverse quarter turn to the coherent run before its final H.</p>
+<div class="controls inputs"><label>Phase in degrees <output id="phiVal" for="phi"></output><input id="phi" type="range" min="0" max="360" value="60"></label></div>
+<nav class="small"><button data-angle="0">Identity</button><button data-angle="180">Phase flip</button><button data-angle="60">60°</button><button data-angle="300">300°</button></nav>
+<table><thead><tr><th>Setting</th><th>P(0)</th><th>P(1)</th></tr></thead><tbody id="interference"></tbody></table>
+<p id="angleAnswer"></p>
+<h3 id="reconstruct">6 · Recover a state from three settings</h3>
+<p>Use the column in experiment 1 or choose a defined source. Each setting uses fresh preparations. Contrast means P(0) minus P(1).</p>
+<div class="controls"><label>Source <select id="state"><option value="own">Experiment 1</option><option value="plus">Plus state</option><option value="mix">Fair mixture</option><option value="given">3 and 4i</option></select></label></div>
+<table><thead><tr><th>Setting</th><th>P(1)</th><th>Contrast</th></tr></thead><tbody id="contrasts"></tbody></table><p id="recovery" aria-live="polite"></p>
+<h3 id="stock">7 · From an angle to a lake population</h3>
+<p>The carrying capacity is 600 fish. Find the principal rotation angle for a stock, then change the number of independent preparations. Compare the sampling standard deviation with an error target of five fish.</p>
+<div class="controls inputs"><label>Stock in fish <output id="fishVal" for="fish"></output><input id="fish" type="range" min="0" max="600" value="150"></label></div>
+<nav class="small"><button data-fish="150">Initial 150</button><button data-fish="282">Year 1</button><button data-fish="432">Year 2</button><button data-fish="518">Year 3</button><button data-fish="300">Half capacity</button></nav>
+<div class="controls"><label>Trials <select id="fishN"><option>100</option><option>400</option><option>2700</option><option>3600</option><option>10000</option></select></label></div><p id="lake" aria-live="polite"></p>
+<nav class="small"><a href="Laboratorio/qubit.py" download>Python</a><a href="Laboratorio/phase.csv" download>Phase table</a><a href="Laboratorio/results.txt">Reference results</a><a href="#lezione/Q9.40">The initial slope</a></nav></section>
+</main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 09</div>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information">Single systems</a><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits">Quantum circuits</a><a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">Y rotations</a></nav>
+</footer></body></html>
