@@ -1,0 +1,90 @@
+
+weekly
+pinn start 0 loss 3.22534986e-12 nfev 2580 status 1
+selected 0 peak date 1.075 signed stock error 0.000124995924 RMS stock 7.4109837e-05 RMS equation 1.607082e-06
+0  stock 20.00000000  reference 20.00000000  slope 0.110900836  residual -2.713052e-06
+1  stock 33.33345607  reference 33.33333333  slope 0.154033260  residual 2.6957738e-07
+2  stock 49.99999977  reference 50.00000000  slope 0.173286362  residual -4.3314077e-07
+3  stock 66.66676587  reference 66.66666667  slope 0.154029957  residual -2.5200768e-06
+4  stock 79.99756028  reference 80.00000000  slope 0.110846137  residual -6.7557536e-05
+circuit start 0 loss 8.5839393e-10 nfev 91 status 1
+selected 0 peak date 2.300 signed stock error -0.00204795842 RMS stock 0.0012929669 RMS equation 2.7731907e-05
+0  stock 20.00000117  reference 20.00000000  slope 0.110938855  residual 3.5301663e-05
+1  stock 33.33200605  reference 33.33333333  slope 0.154068027  residual 3.8386994e-05
+2  stock 49.99847145  reference 50.00000000  slope 0.173255456  residual -3.1339049e-05
+3  stock 66.66606893  reference 66.66666667  slope 0.154009709  residual -2.4378375e-05
+4  stock 79.96166354  reference 80.00000000  slope 0.110163995  residual -0.00089888889
+
+constant
+pinn start 37 loss 7.63871964e-33 nfev 57 status 1
+pinn start 11 loss 1.42036681e-26 nfev 114 status 1
+pinn start 47 loss 2.68521864e-25 nfev 187 status 1
+pinn start 59 loss 6.14072781e-25 nfev 164 status 1
+pinn start 23 loss 1.62316469e-22 nfev 500 status 0
+selected 37 peak date 0.465 signed stock error -1.33226763e-13 RMS stock 6.5118626e-14 RMS equation 5.3212766e-17
+0  stock 150.00000000  reference 150.00000000  slope 0.187500000  residual -2.7755576e-17
+1  stock 285.22013185  reference 285.22013185  slope 0.249393210  residual 0
+2  stock 426.74075654  reference 426.74075654  slope 0.205379946  residual 0
+3  stock 522.02910394  reference 522.02910394  slope 0.113064103  residual 2.7755576e-17
+4  stock 568.74899630  reference 568.74899630  slope 0.049372158  residual 3.469447e-17
+5  stock 588.11199759  reference 588.11199759  slope 0.019420769  residual -1.110223e-16
+6  stock 595.57117992  reference 595.57117992  slope 0.007326882  residual -2.9316827e-16
+circuit start 59 loss 1.05143351e-12 nfev 500 status 0
+circuit start 37 loss 6.67530558e-11 nfev 500 status 0
+circuit start 23 loss 2.20238103e-10 nfev 500 status 0
+circuit start 11 loss 2.85696797e-10 nfev 500 status 0
+circuit start 47 loss 4.36792567e-08 nfev 500 status 0
+selected 59 peak date 1.635 signed stock error -0.000415589929 RMS stock 0.00024625496 RMS equation 1.9757194e-06
+0  stock 150.00000210  reference 150.00000000  slope 0.187485114  residual -1.4887514e-05
+1  stock 285.21989625  reference 285.22013185  slope 0.249394307  residual 1.1165149e-06
+2  stock 426.74056909  reference 426.74075654  slope 0.205381301  residual 1.2224566e-06
+3  stock 522.02899281  reference 522.02910394  slope 0.113065689  residual 1.4491782e-06
+4  stock 568.74873028  reference 568.74899630  slope 0.049358730  residual -1.3825757e-05
+5  stock 587.47673083  reference 588.11199759  slope 0.015455984  residual -0.0049804865
+6  stock 585.62856897  reference 595.57117992  slope -0.026613796  residual -0.049992465
+Ry 1 at year 2  plus 0.08009028  minus 0.91990972  contribution 0.424984913
+Ry 2 at year 2  plus 0.22803447  minus 0.97777903  contribution -0.236366999
+Ry 3 at year 2  plus 0.07371759  minus 0.91353724  contribution 0.262475491
+Ry 4 at year 2  plus 0.07950956  minus 0.92049044  contribution -0.245712105
+Euler 1  peak year 3.995  signed error 25.11562392  RMS 16.31189559
+Euler 0.5  peak year 1.275  signed error -11.52559439  RMS 8.10013141
+Euler 0.25  peak year 1.235  signed error -5.64869662  RMS 3.99839183
+Euler 0.125  peak year 1.125  signed error -2.77331853  RMS 1.98311100
+
+seasonal
+pinn start 59 loss 2.81787383e-08 nfev 500 status 0
+pinn start 23 loss 2.81811806e-08 nfev 500 status 0
+pinn start 11 loss 2.82481073e-08 nfev 500 status 0
+pinn start 47 loss 7.28283362e-08 nfev 500 status 0
+pinn start 37 loss 7.29060871e-08 nfev 500 status 0
+selected 59 peak date 1.175 signed stock error 0.0425108506 RMS stock 0.018834212 RMS equation 0.00018145596
+0  stock 150.00000808  reference 150.00000000  slope 0.263320289  residual 0.00082027915
+1  stock 323.38706905  reference 323.35797066  slope 0.248722817  residual 0.00024213686
+2  stock 426.73330973  reference 426.74075654  slope 0.123399918  residual 0.0001688048
+3  stock 503.06334365  reference 503.06996306  slope 0.135464399  residual 5.2926275e-06
+4  stock 568.75433148  reference 568.74899630  slope 0.069397332  residual 0.00028746206
+5  stock 591.76969414  reference 590.74331512  slope 0.017651056  residual 0.0041220406
+6  stock 597.44707564  reference 595.57117992  slope 0.004294247  residual 0.0017521847
+circuit start 37 loss 1.9534869e-07 nfev 500 status 0
+circuit start 11 loss 1.96188308e-07 nfev 500 status 0
+circuit start 59 loss 1.99863036e-07 nfev 500 status 0
+circuit start 47 loss 2.00968402e-07 nfev 500 status 0
+circuit start 23 loss 2.01156565e-07 nfev 500 status 0
+selected 37 peak date 0.935 signed stock error -0.135686958 RMS stock 0.065256994 RMS equation 0.00054041985
+0  stock 149.99987090  reference 150.00000000  slope 0.259044155  residual -0.0034556948
+1  stock 323.22768882  reference 323.35797066  slope 0.248750707  residual 0.00024938889
+2  stock 426.63747526  reference 426.74075654  slope 0.122866096  residual -0.0004054873
+3  stock 503.06932152  reference 503.06996306  slope 0.135040281  residual -0.00041208197
+4  stock 568.72692832  reference 568.74899630  slope 0.068176979  residual -0.00099016872
+5  stock 590.37460520  reference 590.74331512  slope 0.021808783  residual 0.0060238148
+6  stock 598.53077498  reference 595.57117992  slope -0.019717265  residual -0.021182893
+Ry 1 at year 2  plus 0.07492153  minus 0.92507847  contribution 0.186032150
+Ry 2 at year 2  plus 0.14400858  minus 0.72157003  contribution -0.038178190
+Ry 3 at year 2  plus 0.70334424  minus 0.76440991  contribution 0.044183620
+Ry 4 at year 2  plus 0.05237080  minus 0.94762920  contribution -0.069171485
+Euler 1  peak year 2.005  signed error 30.62215779  RMS 17.97370510
+Euler 0.5  peak year 2.005  signed error 15.93769350  RMS 9.77110459
+Euler 0.25  peak year 2.005  signed error 8.21748256  RMS 5.14390957
+Euler 0.125  peak year 2.005  signed error 4.18398108  RMS 2.64216989
+Settings per annual residual pass 181
+Half capacity, 1000 shots, SD in fish 9.486833

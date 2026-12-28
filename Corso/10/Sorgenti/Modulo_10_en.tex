@@ -1,0 +1,1438 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% Compile three times with XeLaTeX. The first pass sets the references.
+\documentclass[10pt,aspectratio=169,usepdftitle=false]{beamer}
+
+\usepackage{booktabs,tabularx,ragged2e,adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.pathreplacing,fit,intersections,matrix,patterns,positioning,shapes.geometric,shapes.misc}
+\newcommand{\Lingua}[2]{#2} % English labels in the shared drawings
+\input{comune/grafici.tex}
+
+% Ars Modellandi Mathematica. Layout adapted from Ars Computandi Quantica.
+\usefonttheme{professionalfonts}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\RequirePackage{array,colortbl}
+\usetikzlibrary{arrows.meta,plotmarks}
+
+% The fonts are distributed with the project.
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=ibm-plex-sans-600.ttf,BoldItalicFeatures={FakeSlant=0.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\TitoliACQ{chakra-petch-700.ttf}[Path=comune/fonts/]
+\newfontfamily\RubricheACQ{chakra-petch-600.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\definecolor{sfondo}{HTML}{090B0D}
+\definecolor{testo}{HTML}{E4EBF0}
+\definecolor{chiaro}{HTML}{F4F9FC}
+\definecolor{secondario}{HTML}{BBC5CB}
+\definecolor{grigio}{HTML}{98A4AB}
+\definecolor{cella}{HTML}{0F1418}
+\definecolor{testata}{HTML}{141C22}
+\definecolor{griglia}{HTML}{22343F}
+\definecolor{bordo}{HTML}{315A75}
+\definecolor{azzurro}{HTML}{35B4FF}
+\definecolor{ambra}{HTML}{F2B648}
+\definecolor{fondoA}{HTML}{12222D}
+\definecolor{fondoB}{HTML}{241C0F}
+
+\setbeamercolor{normal text}{fg=testo,bg=sfondo}
+\setbeamercolor{background canvas}{bg=sfondo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{frametitle}{}
+\setbeamercolor{note page}{fg=black,bg=white}
+\setbeamertemplate{note page}{\vspace{7mm}\noindent%
+  \begin{minipage}{.98\linewidth}\color{black}\sffamily\small\raggedright
+    \textbf{\insertframetitle}\hfill{\ttfamily AMM\quad/\quad MODULE 10\quad/\quad\DueCifre{\insertframenumber}}\par\smallskip
+    \hrule\medskip\insertnote
+  \end{minipage}}
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+% The wordmark returns to the cover offline. No public course URL is assumed.
+\newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
+\providecommand{\NumeroModulo}{10}
+\providecommand{\ParteCorrente}{}
+
+\providecommand{\AutoriBrevi}{M. De Corato}
+\newcommand{\DueCifre}[1]{\ifnum#1<10 0\fi#1}
+% Typographic coordinate system. Origin at the upper left corner.
+\newdimen\ACQu
+\ACQu=\dimexpr\paperwidth/1280\relax
+\newcommand{\Corpo}[1]{\fontsize{#1\ACQu}{\dimexpr#1\ACQu*122/100\relax}\selectfont}
+\newenvironment{PaginaACQ}{%
+  \begin{tikzpicture}[remember picture,shift={(current page.north west)},
+    x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
+  \begin{pgfinterruptboundingbox}
+}{\end{pgfinterruptboundingbox}\end{tikzpicture}}
+% \Scrivi[anchor]{x}{y}{size}{color}{text}
+\newcommand{\Scrivi}[6][west]{%
+  \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
+\newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
+\newcommand{\Rubrica}[3]{\Scrivi{#1}{#2}{30.67}{chiaro}{\RubricheACQ #3}}
+\newcommand{\Formula}[5][chiaro]{%
+  \Scrivi[center]{#2}{#3}{#4}{#1}{\(\displaystyle #5\)}}
+\newcommand{\Linea}[6][griglia]{\draw[#1,line width=#6\ACQu] (#2,#3)--(#4,#5);}
+\newcommand{\Punto}[4]{\fill[#4] (#1,#2) circle[radius=#3\ACQu];}
+\newcommand{\Freccia}[4]{%
+  \draw[#4,line width=4\ACQu,-{Triangle[length=2.25mm,width=2.375mm]}] (#1,#3)--(#2,#3);}
+\newcommand{\Conclusione}[1]{%
+  \fill[ambra] (51,560) rectangle (56,612);
+  \Scrivi{76}{586}{25.33}{testo}{\bfseries #1}}
+% The AMM Laplacian is drawn in comune/marchio.tex.
+\newcommand{\Marchio}[3]{%
+  \node[anchor=north west] at (#1,#2) {\includegraphics[width=#3\ACQu]{comune/marchio.pdf}};}
+\newcommand{\IntestazioneACQ}[1]{%
+  \Marchio{46}{16}{44}
+  \Scrivi{101}{38}{22}{chiaro}{\RubricheACQ\hyperlink{page1}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1230}{38}{18}{azzurro}{\ttfamily MODULE \NumeroModulo\quad/\quad\ParteCorrente}
+  \Linea{50}{76}{1230}{76}{2}
+  \Linea{50}{642}{1230}{642}{2}
+  \Scrivi{51}{677}{17.5}{azzurro}{\ttfamily\DueCifre{\insertframenumber}\,/\,\inserttotalframenumber}
+  \Linea[bordo]{186}{666}{186}{692}{1.5}
+  \Scrivi{211}{677}{17.33}{secondario}{\href{\LicenzaACQ}{\AutoriBrevi\quad/\quad CC BY-NC-SA 4.0}}
+  \Scrivi[center]{835}{677}{18}{azzurro}{\hyperlink{contents}{Contents}\qquad\hyperlink{\IndiceParte}{\NomeParte}\qquad\hyperlink{page106}{Sources}}
+  \Scrivi[east]{1230}{677}{16}{grigio}{\ttfamily M\NumeroModulo\quad p. \DueCifre{#1}}}
+\colorlet{pianoFisico}{azzurro}
+\definecolor{pianoTeorico}{HTML}{6CDEC4}
+\colorlet{pianoCodice}{ambra}
+\definecolor{corsoRosso}{HTML}{FF8682}
+\definecolor{corsoRossoScuro}{HTML}{FFA493}
+\definecolor{corsoGrigio}{HTML}{83919B}
+\colorlet{corsoGrigioChiaro}{testata}
+\colorlet{corsoTesto}{testo}
+\definecolor{corsoRosa}{HTML}{362024}
+\colorlet{corsoRosaTitolo}{corsoRosa}
+\colorlet{corsoAzzurroChiaro}{fondoA}
+\definecolor{corsoVerdeChiaro}{HTML}{11302D}
+\colorlet{corsoOcraChiaro}{fondoB}
+\colorlet{SemSecondario}{secondario}
+\colorlet{SemAccento}{azzurro}
+\colorlet{SemCarta}{sfondo}
+\colorlet{SemTesto}{testo}
+\colorlet{SemFiletto}{bordo}
+\colorlet{SemOro}{ambra}
+\colorlet{SemFondo}{testata}
+\newcommand{\DisegnoStatico}[1]{%
+ \colorlet{black}{chiaro}\colorlet{white}{sfondo}\colorlet{gray}{grigio}%
+ \color{testo}\fontsize{10.7}{13.1}\selectfont
+ #1}
+% Grid in page units. The blocks are measured before typesetting.
+\newsavebox{\CorpoACQ}
+\newsavebox{\SchemaACQ}
+\newsavebox{\NotaACQ}
+\newlength{\AltezzaACQ}
+\newlength{\AltoACQ}
+\newcommand{\StileCorpo}{%
+ \fontsize{10.6}{13.1}\selectfont\raggedright
+ \setlength{\abovedisplayskip}{2.8pt}\setlength{\belowdisplayskip}{2.8pt}%
+ \setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}%
+ \setlength{\arraycolsep}{3pt}\setlength{\parskip}{2.4pt}\emergencystretch=1.2em}
+\newcommand{\Testata}[2]{%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{50}{122}{46}{chiaro}{\adjustbox{max width=1178\ACQu}{\TitoliACQ #2}}
+ \end{PaginaACQ}}
+\newcommand{\MargineInferiore}[1]{%
+ \ifstrempty{#1}{\setlength{\AltezzaACQ}{624\ACQu}}{%
+  \sbox{\NotaACQ}{\begin{minipage}{1148\ACQu}\fontsize{8.55}{10.3}\selectfont\raggedright\color{secondario}#1\end{minipage}}%
+  \setlength{\AltezzaACQ}{\dimexpr 601\ACQu-\ht\NotaACQ-\dp\NotaACQ\relax}%
+  \begin{PaginaACQ}
+  \node[anchor=south west] at (76,614) {\usebox{\NotaACQ}};
+  \draw[ambra,line width=4\ACQu] (53,615) -- ++(0pt,\dimexpr\ht\NotaACQ+\dp\NotaACQ\relax);
+  \end{PaginaACQ}}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\tikzset{gaxis/.style={corsoTesto!40!sfondo,->},
+  ginitial/.style={pianoFisico,line width=1.1pt,->},
+  gfinal/.style={corsoRosso,line width=1.1pt,->},
+  gaux/.style={corsoTesto!35!sfondo,dashed}}
+\newcommand{\norma}[1]{\left\|#1\right\|}
+\tikzset{rcaxis/.style={->,>=Latex,draw=gray!70!sfondo,line width=.65pt},rcvec/.style={->,>=Latex,line width=1.4pt},rclabel/.style={font=\small,align=center},rcsmall/.style={font=\footnotesize,align=center},rcbox/.style={draw=pianoFisico,fill=pianoFisico!5!sfondo,rounded corners=2pt,align=center,inner sep=5pt,font=\small},rcgate/.style={draw=pianoFisico,fill=white,minimum width=.72cm,minimum height=.62cm,font=\small},rcnote/.style={font=\small,align=center,text width=5.8cm}}
+
+% The limits of the boxes are computed from the size of the contents.
+\newcommand{\Esempio}[3]{%
+ \MargineInferiore{#3}%
+ \sbox{\CorpoACQ}{\begin{minipage}{660\ACQu}\StileCorpo #1\end{minipage}}%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#2}}%
+ \setlength{\AltoACQ}{\dimexpr\AltezzaACQ-168\ACQu\relax}%
+ \begin{PaginaACQ}
+ \node[anchor=west] at (51,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{max totalheight=\AltoACQ}{\usebox{\CorpoACQ}}};
+ \node[anchor=center] at (984,\dimexpr-164\ACQu/2-\AltezzaACQ/2\relax)
+   {\adjustbox{width=482\ACQu,max totalheight=\AltoACQ}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\Equazione}[1]{%
+ \par\smallskip\noindent\makebox[\linewidth][c]{%
+ \adjustbox{max width=\linewidth}{\(\displaystyle #1\)}}\par\smallskip}
+\newcommand{\Apertura}[5]{%
+ \sbox{\SchemaACQ}{\DisegnoStatico{#5}}%
+ \begin{PaginaACQ}
+ \IntestazioneACQ{#1}
+ \Scrivi{51}{196}{26}{azzurro}{\ttfamily #2}
+ \node[anchor=west,text=chiaro,font={\TitoliACQ\Corpo{53}}] at (51,317)
+  {\adjustbox{max width=626\ACQu,max totalheight=159\ACQu}{\shortstack[l]{#3}}};
+ \node[anchor=north west,text=testo,font={\sffamily\Corpo{26}},text width=609\ACQu,align=left,execute at begin node={\raggedright\hyphenpenalty=10000}] at (52,439)
+  {#4};
+ \node at (968,357) {\adjustbox{width=504\ACQu,max totalheight=454\ACQu}{\usebox{\SchemaACQ}}};
+ \end{PaginaACQ}}
+\newcommand{\VoceIndice}[6]{%
+ \Scrivi{#1}{#2}{22}{azzurro}{\ttfamily\hyperlink{#3}{#4}}
+ \Scrivi{#1+55}{#2}{23.6}{chiaro}{\hyperlink{#3}{\adjustbox{max width=454\ACQu}{#5}}}
+ \Scrivi[east]{#1+560}{#2}{20.5}{secondario}{\ttfamily\hyperlink{#3}{#6}}
+ \Linea[griglia]{#1}{#2+34}{#1+560}{#2+34}{1.2}}
+\newcommand{\ParteIndice}[6]{%
+ \Scrivi{52}{#1}{28}{azzurro}{\ttfamily\hyperlink{parte#2}{#3}}
+ \Scrivi{145}{#1}{34}{chiaro}{\hyperlink{parte#2}{\RubricheACQ #4}}
+ \Scrivi{145}{#1+46}{24}{secondario}{#5}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{indiceparte#2}{Index\quad#6}}
+ \Linea[griglia]{52}{#1+84}{1228}{#1+84}{1.5}}
+
+
+\title{A circuit for the logistic curve}
+\subtitle{Can one qubit predict a population?}
+\author{Based on lectures by Marzio De Corato}
+\institute{Differential Equations and Mathematical Modelling}
+\date{}
+\hypersetup{pdftitle={Ars Modellandi Mathematica. Module 10. A circuit for the logistic curve},
+  pdfsubject={Fitting a growth law with differentiable rotations. CC BY-NC-SA 4.0},
+  pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
+  pdflang={en-US},pdfstartview=Fit}
+\renewcommand{\NumeroModulo}{10}
+\newcommand{\IndiceParte}{page3}
+\newcommand{\NomeParte}{Case 01}
+\newcommand{\kk}[1]{\lvert #1\rangle}
+\newcommand{\vvv}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\mq}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\providecommand{\Var}{\operatorname{Var}}
+\newcommand{\SourceCourse}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones}
+\newcommand{\Prev}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/09/index.html}
+\newcommand{\Yurl}{https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate}
+\newcommand{\Zurl}{https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RZGate}
+\newcommand{\Shifturl}{https://arxiv.org/abs/1811.11184}
+\newcommand{\DQCurl}{https://arxiv.org/abs/2011.10395}
+\newcommand{\Sciurl}{https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html}
+\newcommand{\Laburl}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/Corso/10/Laboratorio}
+\newcommand{\PINNurl}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/07/index.html}
+\newcommand{\TeachingNote}[3]{%
+ \note{\textbf{Notes}\par\smallskip
+ \textbullet\enspace #1\par\medskip
+ \textbullet\enspace #2\par
+ \vspace{1.35\baselineskip}
+ \textbf{Sources}\par\smallskip
+ \textbullet\enspace #3}}
+\newcommand{\SourceRow}[5]{%
+ \Scrivi{52}{#1}{21}{azzurro}{\ttfamily #2}
+ \Scrivi{163}{#1}{24}{chiaro}{\adjustbox{max width=806\ACQu}{#3}}
+ \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{page#4}{#5}}
+ \Linea[griglia]{52}{#1+26}{1228}{#1+26}{1.2}}
+\let\LectureNote\TeachingNote
+\newcommand{\BoardNote}[4]{\note{\textbf{At the board}\par\smallskip #1\par\medskip
+\textbf{Common error}\par\smallskip #2\par\medskip
+\textbf{Independent check}\par\smallskip #3\par\bigskip
+\textbf{Reading}\quad #4\par}}
+\input{comune/circuit.tex}
+\begin{document}
+\renewcommand{\ParteCorrente}{INTRODUCTION}
+% SLIDE [cover]
+\pdfbookmark[0]{A circuit for the logistic curve}{cover}
+\begin{frame}{A circuit for the logistic curve}
+\hypertarget{page1}{}
+\begin{PaginaACQ}
+  \Scrivi{54}{62}{26}{chiaro}{\RubricheACQ \hyperlink{contents}{ARS MODELLANDI MATHEMATICA}}
+  \Scrivi[east]{1225}{62}{18.67}{azzurro}{\ttfamily MODULE 10\quad/\quad QUANTUM COMPUTING}
+  \Linea[griglia]{54}{105}{1226}{105}{2}
+  \Marchio{862}{181}{345}
+  \Scrivi{51}{277}{61}{chiaro}{\TitoliACQ A circuit for the\\\TitoliACQ \textcolor{azzurro}{logistic curve}}
+  \Scrivi{55}{459}{29}{testo}{Can one qubit predict a population?}
+  \Scrivi{55}{513}{23.33}{secondario}{Differential Equations and Mathematical Modelling}
+  \Linea[griglia]{54}{613}{1226}{613}{2}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
+  \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
+\end{PaginaACQ}
+\LectureNote{Start with an angle law that passes through three known counts. Check the slope before introducing a second gate axis. A single correct value will be an inadequate test throughout this lecture.}
+{Each date is a new input to a one-qubit simulation. The weekly example follows Lecture 15. The annual experiment returns to the lake in Modules 06 to 09.}
+{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, and AMM logistic experiment. Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
+\end{frame}
+% SLIDE [contents]
+\pdfbookmark[1]{Contents}{directory}
+\begin{frame}{Contents of the module}
+\hypertarget{page2}{}\hypertarget{contents}{}
+\renewcommand{\NomeParte}{Lake}\renewcommand{\IndiceParte}{page3}
+\Testata{2}{\insertframetitle}
+\begin{PaginaACQ}
+\Scrivi{52}{181}{24}{azzurro}{\ttfamily\hyperlink{page3}{I}}
+\Scrivi{145}{181}{29}{chiaro}{\hyperlink{page3}{\RubricheACQ A rotation for a population}}
+\Scrivi{145}{181+32}{21}{secondario}{Fit three weekly counts with one angle and test the slope between the endpoints.}
+\Scrivi[east]{1228}{181}{20}{azzurro}{\ttfamily\hyperlink{page100}{Index\quad 03–18}}
+\Linea[griglia]{52}{181+55}{1228}{181+55}{1.5}
+\Scrivi{52}{257}{24}{azzurro}{\ttfamily\hyperlink{page19}{II}}
+\Scrivi{145}{257}{29}{chiaro}{\hyperlink{page19}{\RubricheACQ Building the circuit}}
+\Scrivi{145}{257+32}{21}{secondario}{Combine rotations about two axes and check the same output in two representations.}
+\Scrivi[east]{1228}{257}{20}{azzurro}{\ttfamily\hyperlink{page101}{Index\quad 19–34}}
+\Linea[griglia]{52}{257+55}{1228}{257+55}{1.5}
+\Scrivi{52}{333}{24}{azzurro}{\ttfamily\hyperlink{page35}{III}}
+\Scrivi{145}{333}{29}{chiaro}{\hyperlink{page35}{\RubricheACQ Differentiating a readout}}
+\Scrivi{145}{333+32}{21}{secondario}{Calculate a time derivative by shifting angles and by propagating a tangent vector.}
+\Scrivi[east]{1228}{333}{20}{azzurro}{\ttfamily\hyperlink{page102}{Index\quad 35–50}}
+\Linea[griglia]{52}{333+55}{1228}{333+55}{1.5}
+\Scrivi{52}{409}{24}{azzurro}{\ttfamily\hyperlink{page51}{IV}}
+\Scrivi{145}{409}{29}{chiaro}{\hyperlink{page51}{\RubricheACQ Four curves for the lake}}
+\Scrivi{145}{409+32}{21}{secondario}{Compare exact growth, Euler interpolation, the PINN and the seven-gate circuit.}
+\Scrivi[east]{1228}{409}{20}{azzurro}{\ttfamily\hyperlink{page103}{Index\quad 51–67}}
+\Linea[griglia]{52}{409+55}{1228}{409+55}{1.5}
+\Scrivi{52}{485}{24}{azzurro}{\ttfamily\hyperlink{page68}{V}}
+\Scrivi{145}{485}{29}{chiaro}{\hyperlink{page68}{\RubricheACQ A changing rate and finite shots}}
+\Scrivi{145}{485+32}{21}{secondario}{Refit both models under a seasonal law and quantify the uncertainty of a readout.}
+\Scrivi[east]{1228}{485}{20}{azzurro}{\ttfamily\hyperlink{page104}{Index\quad 68–83}}
+\Linea[griglia]{52}{485+55}{1228}{485+55}{1.5}
+\Scrivi{52}{561}{24}{azzurro}{\ttfamily\hyperlink{page84}{VI}}
+\Scrivi{145}{561}{29}{chiaro}{\hyperlink{page84}{\RubricheACQ Problem class}}
+\Scrivi{145}{561+32}{21}{secondario}{Sixteen calculations with an independent check for each.}
+\Scrivi[east]{1228}{561}{20}{azzurro}{\ttfamily\hyperlink{page105}{Index\quad 84–99}}
+\Linea[griglia]{52}{561+55}{1228}{561+55}{1.5}
+\end{PaginaACQ}
+\LectureNote{Slide 20 opens three choices of phase and a comparison. Ask for the output and its local sensitivity at each setting before following the links.}
+{For a shorter lecture use slides 3–10, 15–24, 27–30, 37–42, 51–56, 61–67 and 72–83. The weekly fit on slides 47–50 can also be taught on its own.}
+{AMM course plan, pp. 14, 22–24, 28 and 32. Lecture 15, pp. 3–23. The two examples differ in clock, capacity, number of gates and training interval.}
+\end{frame}
+
+% C10.01 The population readout
+\renewcommand{\ParteCorrente}{THE POPULATION READOUT}
+\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
+
+% SLIDE [s01] A probability for a population
+\pdfbookmark[1]{A probability for a population}{topic3}
+\begin{frame}{A probability for a population}
+\hypertarget{page3}{}\Testata{3}{\insertframetitle}
+\Esempio{A lake starts with 150 fish and has room for 600. Let $p=N/600$ be the occupied fraction. A single qubit can represent its initial value through\Equazione{P(1)=150/600=1/4.}}{\Grafico{s01}}{Which circuit would also give the correct rate of growth tomorrow?}
+\LectureNote{Begin where Module 09 ended. Ask for the two distinct numbers that specify the initial value and its slope under unit annual growth.}{Exercise 1. Sketch the complex amplitude as the hypotenuse of a right triangle.}{\href{\Prev}{AMM 09, slides 76–83.} M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–6. \href{\Yurl}{IBM Quantum, y rotation and half angle.}}
+\end{frame}
+
+% SLIDE [s02] What a circuit call predicts
+\pdfbookmark[2]{What a circuit call predicts}{topic4}
+\begin{frame}{What a circuit call predicts}
+\hypertarget{page4}{}\Testata{4}{\insertframetitle}
+\Esempio{For each time $t$ prepare $\kk0$, apply gates whose angles depend on $t$ and calculate the probability of one.\Equazione{p_\theta(t)=|\beta_\theta(t)|^2,\quad N_\theta(t)=600p_\theta(t).}}{\Grafico{s02}}{The input specifies a date in the model. A new preparation can be queried at any date, in any order.}
+\LectureNote{Draw two separate calls for years three and one, in that order. No qubit needs to survive for the duration of a census interval.}{Exercise 1. The unused fraction is $450/600=0.75$.}{\href{\Prev}{AMM 09, slides 76–83.} M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–6. \href{\Yurl}{IBM Quantum, y rotation and half angle.}}
+\end{frame}
+
+% C10.02 The principal angle
+\renewcommand{\ParteCorrente}{THE PRINCIPAL ANGLE}
+\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
+
+% SLIDE [s03] The half angle
+\pdfbookmark[2]{The half angle}{topic5}
+\begin{frame}{The half angle}
+\hypertarget{page5}{}\Testata{5}{\insertframetitle}
+\Esempio{A rotation about the $y$ axis acts on the initial column by\Equazione{R_y(a)\kk0=\vvv{\cos(a/2)}{\sin(a/2)}.}At $a=\pi/3$ the lower amplitude is $1/2$. Its squared modulus is $1/4$.}{\Grafico{s03}}{Multiplying the amplitude itself by 600 would give 300 fish, twice the intended stock.}
+\LectureNote{Use the two squares in the drawing as areas. The sign of a real amplitude changes its direction but leaves the corresponding area unchanged.}{Exercise 2. Find the half angle before using a symmetry.}{\href{\Prev}{AMM 09, slides 76–83.} M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–6. \href{\Yurl}{IBM Quantum, y rotation and half angle.}}
+\end{frame}
+
+% SLIDE [s04] Recovering an angle
+\pdfbookmark[2]{Recovering an angle}{topic6}
+\begin{frame}{Recovering an angle}
+\hypertarget{page6}{}\Testata{6}{\insertframetitle}
+\Esempio{For a prescribed fraction $0\leq p\leq1$ one convenient choice is\Equazione{a(p)=2\arcsin\sqrt p,\qquad 0\leq a\leq\pi.}This interval makes the inverse single valued.}{\Grafico{s04}}{For a fraction of $1/4$, both $\pi/3$ and $-\pi/3$ work if the angle is unrestricted.}
+\LectureNote{Ask students to give a second positive angle producing the same probability. Then specify the principal interval before comparing answers.}{Exercise 2. Both half angles have sine $\sqrt3/2$.}{\href{\Prev}{AMM 09, slides 76–83.} M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–6. \href{\Yurl}{IBM Quantum, y rotation and half angle.}}
+\end{frame}
+
+% C10.03 Weekly growth
+\renewcommand{\ParteCorrente}{WEEKLY GROWTH}
+\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
+
+% SLIDE [s05] The weekly example
+\pdfbookmark[2]{The weekly example}{topic7}
+\begin{frame}{The weekly example}
+\hypertarget{page7}{}\Testata{7}{\insertframetitle}
+\Esempio{In Lecture 15 a habitat holds 100 individuals. It starts at 20 and the weekly coefficient is $\ln2$. The population fraction satisfies\Equazione{p'=(\ln2)p(1-p),\quad p(0)=1/5.}}{\Grafico{s05}}{We use weeks and capacity 100 for the three-gate example. The lake comparison uses years and capacity 600.}
+\LectureNote{Keep the two clocks on separate lines throughout. The weekly reference follows by doubling the odds every week.}{Exercise 3. Make a separate column for odds before converting to counts.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–7. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 2.1, p. 77.}
+\end{frame}
+
+% SLIDE [s06] Three exact counts
+\pdfbookmark[2]{Three exact counts}{topic8}
+\begin{frame}{Three exact counts}
+\hypertarget{page8}{}\Testata{8}{\insertframetitle}
+\Esempio{The weekly odds begin at $1/4$ and double each week. The fractions at weeks zero, two and four are $0.2$, $0.5$ and $0.8$.\Equazione{p_*(t)=\frac{1}{1+4\,2^{-t}}.}}{\Grafico{s06}}{Can a single angle that changes at constant speed reproduce all three counts?}
+\LectureNote{The star denotes the analytic reference. We use its values to construct a counterexample before starting the forward optimisation.}{Exercise 3. The two stocks add to 100 by symmetry about week two.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–7. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 2.1, p. 77.}
+\end{frame}
+
+% C10.04 An interpolating angle
+\renewcommand{\ParteCorrente}{AN INTERPOLATING ANGLE}
+\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
+
+% SLIDE [s07] Joining the endpoint angles
+\pdfbookmark[2]{Joining the endpoint angles}{topic9}
+\begin{frame}{Joining the endpoint angles}
+\hypertarget{page9}{}\Testata{9}{\insertframetitle}
+\Esempio{Let $a_0=2\arcsin\sqrt{0.2}$ and $a_4=2\arcsin\sqrt{0.8}$. They sum to $\pi$. Join them by a line.\Equazione{a(t)=a_0+mt,\quad m=(a_4-a_0)/4.}At week two the angle is $\pi/2$.}{\Grafico{s07}}{The line has slope $m\approx0.321751$ radians per week and predicts exactly 50 individuals at week two.}
+\LectureNote{The calculation used the week-four value to construct the line. It cannot count as a prediction of week four from earlier information.}{Exercise 4. Write the units of the angle slope and the stock slope.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–7. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 2.1, p. 77.}
+\end{frame}
+
+% SLIDE [s08] An exact count with the wrong slope
+\pdfbookmark[2]{An exact count with the wrong slope}{topic10}
+\begin{frame}{An exact count with the wrong slope}
+\hypertarget{page10}{}\Testata{10}{\insertframetitle}
+\Esempio{At week two the angle line gives\Equazione{p'=\tfrac12\sin(a)m\approx0.160875.}The equation requires $(\ln2)/4\approx0.173287$. The residual is about $-0.012412$ per week.}{\Grafico{s08}}{The population crosses 50 at the right time but is growing about 1.24 individuals per week too slowly.}
+\LectureNote{Ask for the units of the subtraction before multiplying by 100. A slope comparison can expose an error invisible in the three counts.}{Exercise 4. Both models predict exactly 50 at the comparison date.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–7. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 2.1, p. 77.}
+\end{frame}
+
+% C10.05 Encoding and solving
+\renewcommand{\ParteCorrente}{ENCODING AND SOLVING}
+\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
+
+% SLIDE [s09] Which angle follows the equation?
+\pdfbookmark[2]{Which angle follows the equation?}{topic11}
+\begin{frame}{Which angle follows the equation?}
+\hypertarget{page11}{}\Testata{11}{\insertframetitle}
+\Esempio{If $p=\sin^2(a/2)$, then $p(1-p)=\sin^2(a)/4$. For an interior principal angle, the logistic equation gives\Equazione{\tfrac12\sin a\,a'=r\sin^2a/4,\quad a'=\tfrac r2\sin a.}}{\Grafico{s09}}{A constant angular speed cannot follow the entire nonconstant logistic trajectory for a fixed positive rate.}
+\LectureNote{Division by the sine needs an interior angle. A state at either pole calls for a separate boundary argument.}{Exercise 5. Express both sides using the full angle.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–7. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 2.1, p. 77.}
+\end{frame}
+
+% SLIDE [s10] Keeping the solution out of the input
+\pdfbookmark[2]{Keeping the solution out of the input}{topic12}
+\begin{frame}{Keeping the solution out of the input}
+\hypertarget{page12}{}\Testata{12}{\insertframetitle}
+\Esempio{Choosing $a(t)=2\arcsin\sqrt{p_*(t)}$ reproduces the reference at every date. That construction needs the answer at every date. Instead we will fit angles of the form\Equazione{a(t)=u\,x(t)+v.}}{\Grafico{s10}}{The coefficients will be chosen from the equation and the initial value alone.}
+\LectureNote{Contrast encoding a known curve with solving for a curve. Give the class the initial condition, rate and clock, then cover the expression for the reference.}{Exercise 5. At this angle $p'=(\sqrt3/4)^2=3/16$.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 3–7. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 2.1, p. 77.}
+\end{frame}
+
+% C10.06 The middle phase
+\renewcommand{\ParteCorrente}{THE MIDDLE PHASE}
+\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
+
+% SLIDE [s11] A gate for the relative phase
+\pdfbookmark[2]{A gate for the relative phase}{topic13}
+\begin{frame}{A gate for the relative phase}
+\hypertarget{page13}{}\Testata{13}{\insertframetitle}
+\Esempio{Write the rotation about the $z$ axis as\Equazione{R_z(b)=\mq{e^{-ib/2}}00{e^{ib/2}}.}Each factor has unit modulus. The ratio of lower to upper amplitude gains a factor $e^{ib}$ when the ratio exists.}{\Grafico{s11}}{Immediately after this gate the computational probabilities have their previous values.}
+\LectureNote{Compare with the phase gate in Module 09. The matrices differ by a common phase and therefore give identical measurement statistics in this circuit.}{Exercise 6. Divide the two diagonal phase factors.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% SLIDE [s12] The state before the last rotation
+\pdfbookmark[2]{The state before the last rotation}{topic14}
+\begin{frame}{The state before the last rotation}
+\hypertarget{page14}{}\Testata{14}{\insertframetitle}
+\Esempio{Apply $R_y(a)$ and then $R_z(b)$ to $\kk0$. Write $C_a=\cos(a/2)$ and $S_a=\sin(a/2)$. The resulting column is\Equazione{\vvv{C_a e^{-ib/2}}{S_a e^{ib/2}}.}}{\Grafico{s12}}{The two entries retain their magnitudes. A later rotation will mix their phases.}
+\LectureNote{Ask which factor multiplies the upper entry. A mistaken sign can survive the probability check at this stage.}{Exercise 6. Both magnitudes remain $1/\sqrt2$ by normalisation.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% C10.07 Two complex contributions
+\renewcommand{\ParteCorrente}{TWO COMPLEX CONTRIBUTIONS}
+\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
+
+% SLIDE [s13] Two contributions to amplitude one
+\pdfbookmark[2]{Two contributions to amplitude one}{topic15}
+\begin{frame}{Two contributions to amplitude one}
+\hypertarget{page15}{}\Testata{15}{\insertframetitle}
+\Esempio{A final $R_y(c)$ has lower row $(S_c,C_c)$. Its product with the incoming column gives\Equazione{A_1=S_c C_a e^{-ib/2}+C_c S_a e^{ib/2}.}Both terms contribute to the same unmeasured output amplitude.}{\Grafico{s13}}{There is no intermediate detector between these rotations.}
+\LectureNote{Use a dot product of the lower row with the column. This explicitly locates the plus sign in the amplitude sum.}{Exercise 7. Expand the product with the conjugate.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% SLIDE [s14] The interference term
+\pdfbookmark[2]{The interference term}{topic16}
+\begin{frame}{The interference term}
+\hypertarget{page16}{}\Testata{16}{\insertframetitle}
+\Esempio{For real $u=S_c C_a$ and $v=C_c S_a$, the squared modulus is\Equazione{|A_1|^2=u^2+v^2+2uv\cos b.}The last term comes from multiplying each contribution by the conjugate of the other.}{\Grafico{s14}}{A phase can now change the population prediction, even though it preserved both intermediate probabilities.}
+\LectureNote{Expand the two cross products as exponentials with opposite angles. Their sum is twice the cosine.}{Exercise 7. Here $A=\cos(b/2)=1/2$.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% C10.08 Combining rotations
+\renewcommand{\ParteCorrente}{COMBINING ROTATIONS}
+\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
+
+% SLIDE [s15] A formula in three angles
+\pdfbookmark[2]{A formula in three angles}{topic17}
+\begin{frame}{A formula in three angles}
+\hypertarget{page17}{}\Testata{17}{\insertframetitle}
+\Esempio{Using $2S_a C_a=\sin a$ and $C_a^2-S_a^2=\cos a$ gives\Equazione{p=\frac{1-\cos a\cos c+\sin a\sin c\cos b}{2}.}Only the last term depends on $b$.}{\Grafico{s15}}{If either outer sine vanishes, varying the middle phase has no effect on the readout.}
+\LectureNote{Compare $a=0$ and $a=\pi$. Both start the middle gate at a pole but they occupy opposite basis states.}{Exercise 8. Combine the angles before computing any trigonometric value.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% SLIDE [s16] When two rotations combine
+\pdfbookmark[2]{When two rotations combine}{topic18}
+\begin{frame}{When two rotations combine}
+\hypertarget{page18}{}\Testata{18}{\insertframetitle}
+\Esempio{If $b=0$, the middle gate is the identity. The addition formula gives\Equazione{p=\frac{1-\cos(a+c)}{2}=\sin^2\!\frac{a+c}{2}.}Two successive rotations about $y$ are one rotation through their sum.}{\Grafico{s16}}{Adding more adjacent rotations about the same axis still leaves one affine angle when each input angle is affine.}
+\LectureNote{The matrix identity follows directly by multiplication. The readout identity checks it for the particular input ket zero.}{Exercise 8. The sum of the two slopes is zero.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% C10.09 A balanced circuit
+\renewcommand{\ParteCorrente}{A BALANCED CIRCUIT}
+\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
+
+% SLIDE [s17] A phase that reverses the output
+\pdfbookmark[1]{A phase that reverses the output}{topic19}
+\begin{frame}{A phase that reverses the output}
+\hypertarget{page19}{}\Testata{19}{\insertframetitle}
+\Esempio{Fix the two outer angles at $a=c=\pi/2$. The first rotation gives equal magnitudes. After the last rotation\Equazione{p=\tfrac12(1+\cos b).}The sign of the cosine term follows from the lower row of $R_y(c)$.}{\Grafico{s17}}{The phase experiment in Module 09 ended with a Hadamard, whose lower row takes a difference.}
+\LectureNote{Write the two lower rows side by side. Students often import the minus sign from the two-Hadamard experiment.}{Exercise 9. Check the zero-phase output before choosing the sign.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% SLIDE [s18] Choose the middle gate
+\pdfbookmark[2]{Choose the middle gate}{topic20}
+\begin{frame}{Choose the middle gate}
+\hypertarget{page20}{}\Testata{20}{\insertframetitle}
+\Esempio{The input is $\kk0$. Keep both outer rotations at $\pi/2$. Before calculating, predict which setting gives a certain one.\Equazione{\hyperlink{page21}{\textcolor{azzurro}{b=0}}\quad\hyperlink{page22}{\textcolor{azzurro}{b=\pi/2}}\quad\hyperlink{page23}{\textcolor{azzurro}{b=\pi}}\quad\hyperlink{page24}{\textcolor{azzurro}{\text{Compare}}}}}{\Grafico{s18}}{Which setting has the greatest sensitivity to a small change of phase?}
+\LectureNote{Divide the board into three columns. Compute the probability and its local slope for each setting. Return here for the comparison.}{Exercise 9. The two phases have opposite sines and the same cosine.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% C10.10 The quarter turn
+\renewcommand{\ParteCorrente}{THE QUARTER TURN}
+\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
+
+% SLIDE [s19] No phase between the rotations
+\pdfbookmark[2]{No phase between the rotations}{topic21}
+\begin{frame}{No phase between the rotations}
+\hypertarget{page21}{}\Testata{21}{\insertframetitle}
+\Esempio{At $b=0$ the two outer angles add to $\pi$. The lower amplitude is $1/2+1/2=1$.\Equazione{p(0)=1,\qquad \partial_b p(0)=0.}}{\Grafico{s19}}{The probability is at a maximum. \hyperlink{page20}{\textcolor{azzurro}{Choose another phase.}}}
+\LectureNote{The derivative vanishes even though the readout is certain. Ask whether a change of phase will be easy to detect close to this maximum.}{Exercise 10. Differentiate before substituting the initial phase.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% SLIDE [s20] A quarter turn
+\pdfbookmark[2]{A quarter turn}{topic22}
+\begin{frame}{A quarter turn}
+\hypertarget{page22}{}\Testata{22}{\insertframetitle}
+\Esempio{At $b=\pi/2$ the two contributions have a relative angle of $\pi/2$. Their cross term vanishes.\Equazione{p(\pi/2)=1/2,\qquad \partial_b p(\pi/2)=-1/2.}}{\Grafico{s20}}{Here a small increase in phase lowers the probability to first order. \hyperlink{page20}{\textcolor{azzurro}{Return.}}}
+\LectureNote{Distinguish a vanishing cross term at one phase from a probability that is independent of phase.}{Exercise 10. Both calculations put the new probability slightly above or equal to $0.48$.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% C10.11 Interference and sensitivity
+\renewcommand{\ParteCorrente}{INTERFERENCE AND SENSITIVITY}
+\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
+
+% SLIDE [s21] A half turn
+\pdfbookmark[2]{A half turn}{topic23}
+\begin{frame}{A half turn}
+\hypertarget{page23}{}\Testata{23}{\insertframetitle}
+\Esempio{At $b=\pi$ the two contributions are $-i/2$ and $i/2$. They cancel at the lower output.\Equazione{p(\pi)=0,\qquad\partial_b p(\pi)=0.}}{\Grafico{s21}}{A direct measurement of the intermediate state would still be fair. \hyperlink{page20}{\textcolor{azzurro}{Return.}}}
+\LectureNote{Both the zero-phase circuit and the half-turn circuit have the same probabilities just before the final rotation. Identify the relative sign that separates them.}{Exercise 11. Use the evenness of cosine.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% SLIDE [s22] Sensitivity and certainty
+\pdfbookmark[2]{Sensitivity and certainty}{topic24}
+\begin{frame}{Sensitivity and certainty}
+\hypertarget{page24}{}\Testata{24}{\insertframetitle}
+\Esempio{For these outer angles the partial derivative is $-\sin b/2$. Its magnitude is largest where both outcomes have equal probability.\Equazione{p(\pi/2+\varepsilon)\approx\tfrac12-\varepsilon/2.}}{\Grafico{s22}}{The angle increment is measured in radians. \hyperlink{page20}{\textcolor{azzurro}{Return to the choices.}}}
+\LectureNote{For a change of 0.02 radians compare the linear prediction with the full cosine expression. Neither endpoint has a first-order response.}{Exercise 11. Changing the sign of the increment leaves the expression unchanged.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. \href{\Yurl}{IBM Quantum, y rotation.} \href{\Zurl}{IBM Quantum, z rotation.} Edwards, Penney and Calvis, section 3.3, pp. 166–169.}
+\end{frame}
+
+% C10.12 Two input clocks
+\renewcommand{\ParteCorrente}{TWO INPUT CLOCKS}
+\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
+
+% SLIDE [s23] A clock for the weekly circuit
+\pdfbookmark[2]{A clock for the weekly circuit}{topic25}
+\begin{frame}{A clock for the weekly circuit}
+\hypertarget{page25}{}\Testata{25}{\insertframetitle}
+\Esempio{Use $x=t/4$ with time in weeks. Let each angle be affine in $x$.\Equazione{a=u_ax+v_a,\quad b=u_bx+v_b,\quad c=u_cx+v_c.}Six coefficients specify a probability curve for all dates.}{\Grafico{s23}}{For $u_a=2$ and $v_a=0.1$, the angle at week two is $1.1$ radians.}
+\LectureNote{Emphasise that the middle phase varies with time here. The annual experiment will instead hold each phase fixed when differentiating in time.}{Exercise 12. Solve for $t$ in terms of $s$ first.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% SLIDE [s24] A clock for the lake
+\pdfbookmark[2]{A clock for the lake}{topic26}
+\begin{frame}{A clock for the lake}
+\hypertarget{page26}{}\Testata{26}{\insertframetitle}
+\Esempio{For the annual problem introduce the centred input $s=t/2-1$. It maps years zero through four to the interval $[-1,1]$.\Equazione{s(0)=-1,\quad s(2)=0,\quad s(4)=1.}}{\Grafico{s24}}{A slope with respect to $s$ is multiplied by $1/2$ to obtain a slope per year.}
+\LectureNote{Write $s=2x-1$ for equal numerical inputs. The change of scale is independent of the change in physical time unit.}{Exercise 12. At $t=2$ both forms give $1.1$ radians.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% C10.13 Seven rotations
+\renewcommand{\ParteCorrente}{SEVEN ROTATIONS}
+\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
+
+% SLIDE [s25] Four rotations that depend on time
+\pdfbookmark[2]{Four rotations that depend on time}{topic27}
+\begin{frame}{Four rotations that depend on time}
+\hypertarget{page27}{}\Testata{27}{\insertframetitle}
+\Esempio{Starting at zero, alternate four $y$ rotations with three $z$ rotations. The $j$th $y$ angle is\Equazione{\theta_j(t)=a_j s(t)+b_j.}The three phases $\phi_1,\phi_2,\phi_3$ are trainable constants.}{\Grafico{s25}}{The circuit always ends with a rotation that mixes amplitudes before the readout.}
+\LectureNote{Read the seven gates in time order. The final box identifies the measurement basis. It is not an eighth trainable gate.}{Exercise 13. Count slopes and offsets in separate columns.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% SLIDE [s26] Eleven real parameters
+\pdfbookmark[2]{Eleven real parameters}{topic28}
+\begin{frame}{Eleven real parameters}
+\hypertarget{page28}{}\Testata{28}{\insertframetitle}
+\Esempio{Each of four input angles contributes a slope and an offset. Each intervening phase contributes one more number.\Equazione{4\cdot2+3=11.}The storage order follows the wire, starting with $a_1,b_1,\phi_1$.}{\Grafico{s26}}{At year two all four input angles equal their offsets. Their time derivatives still depend on the slopes.}
+\LectureNote{Ask where the final phase would appear in the array. There is no phase after the fourth rotation.}{Exercise 13. The modification adds one slope for each of the three phases.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% C10.14 Redundant gates
+\renewcommand{\ParteCorrente}{REDUNDANT GATES}
+\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
+
+% SLIDE [s27] Removing all three phases
+\pdfbookmark[2]{Removing all three phases}{topic29}
+\begin{frame}{Removing all three phases}
+\hypertarget{page29}{}\Testata{29}{\insertframetitle}
+\Esempio{Set each $\phi_j$ to zero while keeping the other coefficients fixed. The resulting angle is\Equazione{\Theta(s)=\Big(\sum_j a_j\Big)s+\sum_j b_j.}Only two sums influence the entire curve.}{\Grafico{s27}}{Different parameter lists can give the same prediction at every date.}
+\LectureNote{Increase one slope by a small number and decrease another by the same amount. This gives an explicit family of equivalent parameter lists.}{Exercise 14. Remove the identity gates before counting effective coefficients.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% SLIDE [s28] Why the final gate matters
+\pdfbookmark[2]{Why the final gate matters}{topic30}
+\begin{frame}{Why the final gate matters}
+\hypertarget{page30}{}\Testata{30}{\insertframetitle}
+\Esempio{Suppose a further $R_z(\phi_4)$ is applied immediately before a computational measurement. The lower amplitude becomes $e^{i\phi_4/2}\beta$, so\Equazione{|e^{i\phi_4/2}\beta|^2=|\beta|^2.}}{\Grafico{s28}}{The derivative of the readout with respect to this extra phase would vanish for every input.}
+\LectureNote{This is an exact redundancy for the chosen observable. A different measurement basis could reveal the phase.}{Exercise 14. The unit-rate residual is $0-(1/4)(3/4)=-3/16$ per year.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% C10.15 The Bloch readout
+\renewcommand{\ParteCorrente}{THE BLOCH READOUT}
+\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
+
+% SLIDE [s29] From amplitudes to three coordinates
+\pdfbookmark[2]{From amplitudes to three coordinates}{topic31}
+\begin{frame}{From amplitudes to three coordinates}
+\hypertarget{page31}{}\Testata{31}{\insertframetitle}
+\Esempio{For a unit column $(\alpha,\beta)^{\mathsf T}$ write\Equazione{x+iy=2\bar\alpha\beta,\qquad z=|\alpha|^2-|\beta|^2.}Then $x^2+y^2+z^2=1$ and the probability of one is $(1-z)/2$.}{\Grafico{s29}}{The annual model uses $s$ for the input and $(x,y,z)$ for the Bloch vector.}
+\LectureNote{Link the three coordinates to the contrasts measured in Module 09. The simulator can calculate them exactly without collecting detector records.}{Exercise 15. Recover the one-probability before converting to stock.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% SLIDE [s30] Two real rotation rules
+\pdfbookmark[2]{Two real rotation rules}{topic32}
+\begin{frame}{Two real rotation rules}
+\hypertarget{page32}{}\Testata{32}{\insertframetitle}
+\Esempio{Write $C=\cos\theta$ and $S=\sin\theta$. A $y$ rotation updates\Equazione{(x,z)\mapsto(Cx+Sz,-Sx+Cz).}A $z$ rotation with its own angle updates $(x,y)$ to $(Cx-Sy,Sx+Cy)$.}{\Grafico{s30}}{The Bloch coordinates rotate through the full angle. The amplitude matrices use the half angle.}
+\LectureNote{Check both signs by rotating the north pole through a positive quarter turn about the y axis. It should land on the positive x axis.}{Exercise 15. An increase of 0.01 in $z$ reduces the prediction by three fish.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% C10.16 Two simulations
+\renewcommand{\ParteCorrente}{TWO SIMULATIONS}
+\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
+
+% SLIDE [s31] A trace through the wire
+\pdfbookmark[2]{A trace through the wire}{topic33}
+\begin{frame}{A trace through the wire}
+\hypertarget{page33}{}\Testata{33}{\insertframetitle}
+\Esempio{At the input $\kk0$ the Bloch vector is $(0,0,1)$. Choose $a=b=c=\pi/2$ for the three gates.\Equazione{(0,0,1)\to(1,0,0)\to(0,1,0)\to(0,1,0).}The final $z$ is zero.}{\Grafico{s31}}{This gives $p=1/2$, in agreement with the amplitude calculation on slide 22.}
+\LectureNote{Stop after each arrow and name the coordinate left unchanged by that rotation. The last vector lies along the final rotation axis.}{Exercise 16. Check the fixed coordinate after each gate.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% SLIDE [s32] Two ways to check the stock
+\pdfbookmark[2]{Two ways to check the stock}{topic34}
+\begin{frame}{Two ways to check the stock}
+\hypertarget{page34}{}\Testata{34}{\insertframetitle}
+\Esempio{One implementation propagates the complex column. A second propagates the real Bloch vector. They must satisfy\Equazione{600|\beta|^2=300(1-z).}Both calculations start from the same ket and use the same seven angles.}{\Grafico{s32}}{Agreement checks the implementation of the circuit. Accuracy against the growth law requires a separate test.}
+\LectureNote{A common error in both implementations could survive this comparison. Add an analytic special case and a separate slope test.}{Exercise 16. The amplitude formula gives $(1+\cos(\pi/2))/2=1/2$.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 8–13. AMM course plan, p. 22. \href{\Prev}{AMM 09, contrasts and Bloch coordinates.} The seven-gate construction uses the annual laboratory coefficients.}
+\end{frame}
+
+% C10.17 The time derivative
+\renewcommand{\ParteCorrente}{THE TIME DERIVATIVE}
+\renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
+
+% SLIDE [s33] Three angles move together
+\pdfbookmark[1]{Three angles move together}{topic35}
+\begin{frame}{Three angles move together}
+\hypertarget{page35}{}\Testata{35}{\insertframetitle}
+\Esempio{For the weekly circuit, $x=t/4$ and each angle has its own slope. The chain rule gives\Equazione{p'(t)=\tfrac14(u_a\partial_a p+u_b\partial_b p+u_c\partial_c p).}}{\Grafico{s33}}{The partial derivative of a gate holds the other angles fixed. The time derivative changes all three together.}
+\LectureNote{Return to the line for each angle on slide 25. Mark the parameter that controls the speed of that angle in physical time.}{Exercise 17. Evaluate the partials before weighting them.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 14–16. \href{\Shifturl}{Schuld et al., Evaluating analytic gradients on quantum hardware, Phys. Rev. A 99, 032331 (2019).}}
+\end{frame}
+
+% SLIDE [s34] Differentiating the middle phase
+\pdfbookmark[2]{Differentiating the middle phase}{topic36}
+\begin{frame}{Differentiating the middle phase}
+\hypertarget{page36}{}\Testata{36}{\insertframetitle}
+\Esempio{Only the interference term depends on $b$. Differentiation gives\Equazione{\partial_b p=-\tfrac12\sin a\sin c\sin b.}At $a=b=c=\pi/2$ this partial is $-1/2$. The other two partials vanish there.}{\Grafico{s34}}{If $u_b=0.8$, the time slope at this setting is $-0.1$ per week.}
+\LectureNote{The numbers describe a local example. They do not refer to an optimum. Check the units by separating probability per radian from radians per week.}{Exercise 17. At this point both outer contributions are zero by their cosine factors.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 14–16. \href{\Shifturl}{Schuld et al., Evaluating analytic gradients on quantum hardware, Phys. Rev. A 99, 032331 (2019).}}
+\end{frame}
+
+% C10.18 A shifted gate
+\renewcommand{\ParteCorrente}{A SHIFTED GATE}
+\renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
+
+% SLIDE [s35] One angle at a time
+\pdfbookmark[2]{One angle at a time}{topic37}
+\begin{frame}{One angle at a time}
+\hypertarget{page37}{}\Testata{37}{\insertframetitle}
+\Esempio{With all other angles held fixed, the dependence on one occurrence of an elementary rotation has the form\Equazione{f(q)=A+B\cos q+C\sin q.}The constants include the other gates and the chosen input.}{\Grafico{s35}}{In Bloch coordinates the entries of a single rotation are constants, sines and cosines.}
+\LectureNote{The final readout is affine in the last coordinate. Explain why using a shared parameter in several gates requires care with the single-occurrence argument.}{Exercise 18. Write the sine and cosine at both shifted angles.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 14–16. \href{\Shifturl}{Schuld et al., Evaluating analytic gradients on quantum hardware, Phys. Rev. A 99, 032331 (2019).}}
+\end{frame}
+
+% SLIDE [s36] The parameter-shift identity
+\pdfbookmark[2]{The parameter-shift identity}{topic38}
+\begin{frame}{The parameter-shift identity}
+\hypertarget{page38}{}\Testata{38}{\insertframetitle}
+\Esempio{Evaluate the trigonometric expression a quarter turn on either side of $q$ and take half the difference.\Equazione{f'(q)=\frac{f(q+\pi/2)-f(q-\pi/2)}{2}.}The constant cancels and the remaining terms give $-B\sin q+C\cos q$.}{\Grafico{s36}}{The displacement is fixed by the rotation generator. There is no small step to choose in this identity.}
+\LectureNote{Compare the formula with a central difference. Dividing by the distance between the two shifted points would give the wrong scale.}{Exercise 18. Direct differentiation gives $-0.3\sin0+0.2\cos0=0.2$.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 14–16. \href{\Shifturl}{Schuld et al., Evaluating analytic gradients on quantum hardware, Phys. Rev. A 99, 032331 (2019).}}
+\end{frame}
+
+% C10.19 From angle to time
+\renewcommand{\ParteCorrente}{FROM ANGLE TO TIME}
+\renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
+
+% SLIDE [s37] A derivative from two probabilities
+\pdfbookmark[2]{A derivative from two probabilities}{topic39}
+\begin{frame}{A derivative from two probabilities}
+\hypertarget{page39}{}\Testata{39}{\insertframetitle}
+\Esempio{For $f(q)=\sin^2(q/2)$ at $q=\pi/3$, the shifted angles are $5\pi/6$ and $-\pi/6$.\Equazione{f_+=\frac{2+\sqrt3}4,\qquad f_-=\frac{2-\sqrt3}4.}Their half-difference is $\sqrt3/4$.}{\Grafico{s37}}{Direct differentiation gives $\sin(\pi/3)/2$ as a check.}
+\LectureNote{The negative shift is a valid angle. Restricting the inverse to a principal interval did not restrict the circuit itself.}{Exercise 19. Keep the clock multiplier outside the difference.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 14–16. \href{\Shifturl}{Schuld et al., Evaluating analytic gradients on quantum hardware, Phys. Rev. A 99, 032331 (2019).}}
+\end{frame}
+
+% SLIDE [s38] From radians to weeks
+\pdfbookmark[2]{From radians to weeks}{topic40}
+\begin{frame}{From radians to weeks}
+\hypertarget{page40}{}\Testata{40}{\insertframetitle}
+\Esempio{Suppose $q(t)=2t/4$ with time in weeks. At a date when $q=\pi/3$, multiply the angle derivative by $q'=1/2$.\Equazione{\frac{df}{dt}=\frac{\sqrt3}{4}\cdot\frac12=\frac{\sqrt3}{8}.}}{\Grafico{s38}}{The two shifted calculations change a gate angle at the same date.}
+\LectureNote{With several angle functions, shifting time would move every gate. A single angle shift isolates one partial derivative.}{Exercise 19. The chain rule gives $\sin(\pi/3)/4=\sqrt3/8$.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 14–16. \href{\Shifturl}{Schuld et al., Evaluating analytic gradients on quantum hardware, Phys. Rev. A 99, 032331 (2019).}}
+\end{frame}
+
+% C10.20 Four moving angles
+\renewcommand{\ParteCorrente}{FOUR MOVING ANGLES}
+\renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
+
+% SLIDE [s39] Four contributions per year
+\pdfbookmark[2]{Four contributions per year}{topic41}
+\begin{frame}{Four contributions per year}
+\hypertarget{page41}{}\Testata{41}{\insertframetitle}
+\Esempio{For the lake, $\theta_j'=a_j/2$ and $\phi_j'=0$. Add four shifted contributions.\Equazione{p'(t)=\sum_{j=1}^4\frac{a_j}{4}\big(p_{j,+}-p_{j,-}\big).}}{\Grafico{s39}}{One factor of two comes from the clock, the other from the shift rule.}
+\LectureNote{Ask which derivatives remain when one slope is zero. A trainable phase can still influence the values of the other partial derivatives.}{Exercise 20. Label plus and minus before evaluating either difference.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 14–16. \href{\Shifturl}{Schuld et al., Evaluating analytic gradients on quantum hardware, Phys. Rev. A 99, 032331 (2019).}}
+\end{frame}
+
+% SLIDE [s40] Propagating a tangent vector
+\pdfbookmark[2]{Propagating a tangent vector}{topic42}
+\begin{frame}{Propagating a tangent vector}
+\hypertarget{page42}{}\Testata{42}{\insertframetitle}
+\Esempio{Let $v=(x,y,z)$ and let $w=dv/dt$. For a rotation $R$ with angle $q(t)$, propagate both vectors.\Equazione{v_{\rm new}=Rv,\quad w_{\rm new}=Rw+q'\,\partial_qR\,v.}At the output $p'=-w_z/2$.}{\Grafico{s40}}{One forward pass on a classical simulator carries the state and its time derivative together.}
+\LectureNote{The derivative vector begins at zero because the prepared state is fixed. Track the date derivative through the same gate sequence as the state.}{Exercise 20. Direct substitution in $a(p_+-p_-)/4$ gives $0.42$.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22 and 32. The complex column uses half angles and the independent tangent calculation uses full angles.}
+\end{frame}
+
+% C10.21 The propagated tangent
+\renewcommand{\ParteCorrente}{THE PROPAGATED TANGENT}
+\renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
+
+% SLIDE [s41] A moving rotation about y
+\pdfbookmark[2]{A moving rotation about y}{topic43}
+\begin{frame}{A moving rotation about y}
+\hypertarget{page43}{}\Testata{43}{\insertframetitle}
+\Esempio{After calculating $x_{\rm new}$ and $z_{\rm new}$, update the two corresponding derivatives.\Equazione{\begin{aligned}\dot x_{\rm new}&=C\dot x+S\dot z+q'z_{\rm new},\\\dot z_{\rm new}&=-S\dot x+C\dot z-q'x_{\rm new}.\end{aligned}}}{\Grafico{s41}}{The extra terms use the updated coordinates. The rotated derivatives use the incoming ones.}
+\LectureNote{Derive both expressions before implementing the simultaneous assignment. Updating a derivative in place can accidentally reuse it on the next line.}{Exercise 21. Differentiate the norm constraint.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22 and 32. The complex column uses half angles and the independent tangent calculation uses full angles.}
+\end{frame}
+
+% SLIDE [s42] A geometric check
+\pdfbookmark[2]{A geometric check}{topic44}
+\begin{frame}{A geometric check}
+\hypertarget{page44}{}\Testata{44}{\insertframetitle}
+\Esempio{The pure state stays on the unit sphere. Differentiating $v\cdot v=1$ gives\Equazione{x\dot x+y\dot y+z\dot z=0.}At the north pole a rotation with speed $q'$ about $y$ starts with velocity $(q',0,0)$.}{\Grafico{s42}}{A radial component in the derivative signals an inconsistency in the update.}
+\LectureNote{Zero radial component alone does not ensure the right speed. A velocity vector multiplied by two is still tangent.}{Exercise 21. The derivative of the squared norm would be $0.02$ for the proposed vector.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22 and 32. The complex column uses half angles and the independent tangent calculation uses full angles.}
+\end{frame}
+
+% C10.22 Three numerical checks
+\renewcommand{\ParteCorrente}{THREE NUMERICAL CHECKS}
+\renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
+
+% SLIDE [s43] An independent slope check
+\pdfbookmark[2]{An independent slope check}{topic45}
+\begin{frame}{An independent slope check}
+\hypertarget{page45}{}\Testata{45}{\insertframetitle}
+\Esempio{Take a small time displacement $\delta=10^{-5}$ and compare the propagated slope with\Equazione{D_\delta p=\frac{p(t+\delta)-p(t-\delta)}{2\delta}.}The laboratory checks the difference at 400 dates.}{\Grafico{s43}}{This approximation uses displacements of time. Its denominator contains the full separation of the dates.}
+\LectureNote{Make the distinction from the exact gate-angle shift on slide 38 explicit. A central difference can lose accuracy if the displacement becomes too small.}{Exercise 22. Choose a second point with a nonzero slope.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22 and 32. The complex column uses half angles and the independent tangent calculation uses full angles.}
+\end{frame}
+
+% SLIDE [s44] Three tests of one implementation
+\pdfbookmark[2]{Three tests of one implementation}{topic46}
+\begin{frame}{Three tests of one implementation}
+\hypertarget{page46}{}\Testata{46}{\insertframetitle}
+\Esempio{The annual runs pass three checks. Complex amplitudes and the Bloch readout agree to $10^{-12}$. The shifted slope agrees with the tangent calculation to $10^{-12}$. The central difference agrees to $10^{-7}$.}{\Grafico{s44}}{These are absolute tolerances for the fraction or its numerical time derivative.}
+\LectureNote{The code runs the checks for all five circuit starts under both laws. A small implementation discrepancy and a small physical residual are different quantities.}{Exercise 22. At $t=\pi/6$ the slope is $3/2$.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22 and 32. The complex column uses half angles and the independent tangent calculation uses full angles.}
+\end{frame}
+
+% C10.23 Weekly training
+\renewcommand{\ParteCorrente}{WEEKLY TRAINING}
+\renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
+
+% SLIDE [s45] The weekly loss
+\pdfbookmark[2]{The weekly loss}{topic47}
+\begin{frame}{The weekly loss}
+\hypertarget{page47}{}\Testata{47}{\insertframetitle}
+\Esempio{At weeks $t_j=j/4$, $j=0,\ldots,12$, evaluate $R=p'-(\ln2)p(1-p)$. Use the initial fraction as a separate condition.\Equazione{J=\frac1{13}\sum_{j=0}^{12}R(t_j)^2+(p(0)-0.2)^2.}}{\Grafico{s45}}{The equation is tested through week three. No later population count enters this loss.}
+\LectureNote{The equation at time zero and the prescribed initial value supply different information. Both terms belong in the loss.}{Exercise 23. Include both endpoints of the weekly grid.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 17–20 and the original numerical companion for Lectures 12–15. \href{\Sciurl}{SciPy, nonlinear least squares.}}
+\end{frame}
+
+% SLIDE [s46] A classical fit of six coefficients
+\pdfbookmark[2]{A classical fit of six coefficients}{topic48}
+\begin{frame}{A classical fit of six coefficients}
+\hypertarget{page48}{}\Testata{48}{\insertframetitle}
+\Esempio{Start the three input slopes at $(1.5,0.8,1.1)$ and the offsets at $(0.3,0.8,0.4)$. Bound each coefficient between $-6$ and $6$. The initial loss is about $0.0182773$.}{\Grafico{s46}}{The classical optimiser changes the six numbers. Each trial curve comes from an ideal circuit calculation.}
+\LectureNote{The weekly script uses bounded nonlinear least squares with a budget of 5,000 reported function evaluations. The annual experiment uses a different budget.}{Exercise 23. Fourteen entries form the complete residual vector.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 17–20 and the original numerical companion for Lectures 12–15. \href{\Sciurl}{SciPy, nonlinear least squares.}}
+\end{frame}
+
+% C10.24 An extrapolated week
+\renewcommand{\ParteCorrente}{AN EXTRAPOLATED WEEK}
+\renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
+
+% SLIDE [s47] The fitted weekly circuit
+\pdfbookmark[2]{The fitted weekly circuit}{topic49}
+\begin{frame}{The fitted weekly circuit}
+\hypertarget{page49}{}\Testata{49}{\insertframetitle}
+\Esempio{After 91 reported evaluations the weekly loss is $8.58\times10^{-10}$. At week two the fitted probability is $0.49998471$, or about $49.99847$ individuals.}{\Grafico{s47}}{The displayed coefficients are rounded. The stored calculation uses their full precision.}
+\LectureNote{The source uses three slopes followed by three offsets. Substituting rounded coefficients into the residual can affect its last digits.}{Exercise 24. Keep fraction and population units separate.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 17–20 and the original numerical companion for Lectures 12–15. \href{\Sciurl}{SciPy, nonlinear least squares.}}
+\end{frame}
+
+% SLIDE [s48] A week beyond the fit
+\pdfbookmark[2]{A week beyond the fit}{topic50}
+\begin{frame}{A week beyond the fit}
+\hypertarget{page50}{}\Testata{50}{\insertframetitle}
+\Esempio{The weekly reference at week four is 80. The two-unit neural model predicts $79.99756$ and the three-gate circuit predicts $79.96166$. Their signed errors are about $-0.00244$ and $-0.03834$ individuals.}{\Grafico{s48}}{The last equation check was at week three. Week four tests extrapolation.}
+\LectureNote{On 121 points from weeks zero through three the largest circuit error is only 0.00205 individuals. This grid includes training dates and is used as a diagnostic.}{Exercise 24. Both predictions are below the reference and differ by $0.035896$ individuals.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 17–20 and the original numerical companion for Lectures 12–15. \href{\Sciurl}{SciPy, nonlinear least squares.}}
+\end{frame}
+
+% C10.25 The annual objective
+\renewcommand{\ParteCorrente}{THE ANNUAL OBJECTIVE}
+\renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
+
+% SLIDE [s49] A common annual objective
+\pdfbookmark[1]{A common annual objective}{topic51}
+\begin{frame}{A common annual objective}
+\hypertarget{page51}{}\Testata{51}{\insertframetitle}
+\Esempio{Return to the lake with $p(0)=1/4$. Set $R(t)=p'(t)-r(t)p(t)(1-p(t))$. At twenty midpoints $t_j=(j+1/2)/5$ use\Equazione{J=\tfrac1{20}\sum_{j=0}^{19}R(t_j)^2+(p(0)-1/4)^2.}}{\Grafico{s49}}{First take $r(t)=1$ per year. Both fitted models receive exactly these constraints.}
+\LectureNote{The reference and the three later fish counts play no role in this forward problem. Time is entered numerically in years. Changing units would alter the relative scale of the terms.}{Exercise 25. Write one vector entry before summing its square.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 19, 22 and 28. \href{\Sciurl}{SciPy, bounded least squares, complex-step Jacobian, cost and status.}}
+\end{frame}
+
+% SLIDE [s50] The vector passed to the solver
+\pdfbookmark[2]{The vector passed to the solver}{topic52}
+\begin{frame}{The vector passed to the solver}
+\hypertarget{page52}{}\Testata{52}{\insertframetitle}
+\Esempio{Stack twenty equation errors divided by $\sqrt{20}$ and one unscaled initial discrepancy.\Equazione{F=(R_0/\sqrt{20},\ldots,R_{19}/\sqrt{20},p(0)-1/4).}Its squared Euclidean norm equals $J$.}{\Grafico{s50}}{With the standard quadratic loss the solver reports half this squared norm as its cost.}
+\LectureNote{If the equation residuals all equal a constant, their collective contribution is its square. This checks the denominator without using the optimiser.}{Exercise 25. The squared norm of twenty copies of $0.04/\sqrt{20}$ is $0.0016$.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 19, 22 and 28. \href{\Sciurl}{SciPy, bounded least squares, complex-step Jacobian, cost and status.}}
+\end{frame}
+
+% C10.26 Choosing a start
+\renewcommand{\ParteCorrente}{CHOOSING A START}
+\renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
+
+% SLIDE [s51] Five starting points
+\pdfbookmark[2]{Five starting points}{topic53}
+\begin{frame}{Five starting points}
+\hypertarget{page53}{}\Testata{53}{\insertframetitle}
+\Esempio{For each law and each fitted model use seeds 11, 23, 37, 47 and 59. Draw the circuit coefficients with standard deviation $0.6$. The network uses nine draws and a final bias of $0.5$.}{\Grafico{s51}}{Every annual coefficient lies between $-8$ and $8$. The evaluation budget is 500 per start.}
+\LectureNote{The neural model has ten real parameters and the circuit eleven. Equal evaluation budgets do not imply equal work per evaluation.}{Exercise 26. Clear the denominators with a common multiplier.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 19, 22 and 28. \href{\Sciurl}{SciPy, bounded least squares, complex-step Jacobian, cost and status.}}
+\end{frame}
+
+% SLIDE [s52] Selecting the run
+\pdfbookmark[2]{Selecting the run}{topic54}
+\begin{frame}{Selecting the run}
+\hypertarget{page54}{}\Testata{54}{\insertframetitle}
+\Esempio{Rank the five results for each model by $J$. Only after this choice compare the selected curve with the analytic trajectory at\Equazione{\tau_k=(k+1/2)/100,\quad k=0,\ldots,399.}}{\Grafico{s52}}{The test times exclude the training grid, the initial value and all integer years.}
+\LectureNote{Write the first training date as 0.100 and its nearest test neighbours as 0.095 and 0.105. The two partitions have different midpoint sets.}{Exercise 26. The first training time $0.1$ lies between $0.095$ and $0.105$.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 19, 22 and 28. \href{\Sciurl}{SciPy, bounded least squares, complex-step Jacobian, cost and status.}}
+\end{frame}
+
+% C10.27 An error in fish
+\renewcommand{\ParteCorrente}{AN ERROR IN FISH}
+\renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
+
+% SLIDE [s53] Four representations of the lake
+\pdfbookmark[2]{Four representations of the lake}{topic55}
+\begin{frame}{Four representations of the lake}
+\hypertarget{page55}{}\Testata{55}{\insertframetitle}
+\Esempio{The exact solution at unit rate is\Equazione{N_*(t)=\frac{600}{1+3e^{-t}}.}Overlay it with Euler interpolation, the three-unit PINN and the seven-gate circuit on the same interval.}{\Grafico{s53}}{The two fitted curves nearly cover the reference. The plot uses Euler with a one-year step to make its discrepancy visible.}
+\LectureNote{Use the legend to point out all four traces. A curve hidden beneath another should be compared by subtracting their values at matching times.}{Exercise 27. Preserve the signs until the statistic specifies otherwise.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 23. \href{\PINNurl}{AMM 07, three hidden units.} AMM 06, the piecewise linear extension of Euler values.}
+\end{frame}
+
+% SLIDE [s54] Subtract before comparing
+\pdfbookmark[2]{Subtract before comparing}{topic56}
+\begin{frame}{Subtract before comparing}
+\hypertarget{page56}{}\Testata{56}{\insertframetitle}
+\Esempio{For method $m$ define the signed error in fish as $e_m(t)=600[p_m(t)-p_*(t)]$. Report both\Equazione{E_\infty=\max_k|e_m(\tau_k)|,\quad E_2=\sqrt{\tfrac1{400}\sum_k e_m(\tau_k)^2}.}}{\Grafico{s54}}{The largest absolute grid error need not equal the largest error over the continuous interval.}
+\LectureNote{A positive error means a prediction above the reference. The root mean square treats both signs as discrepancies. Neither statistic measures run time.}{Exercise 27. The root mean square cannot exceed the largest magnitude.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 23. \href{\PINNurl}{AMM 07, three hidden units.} AMM 06, the piecewise linear extension of Euler values.}
+\end{frame}
+
+% C10.28 Euler between nodes
+\renewcommand{\ParteCorrente}{EULER BETWEEN NODES}
+\renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
+
+% SLIDE [s55] Between Euler nodes
+\pdfbookmark[2]{Between Euler nodes}{topic57}
+\begin{frame}{Between Euler nodes}
+\hypertarget{page57}{}\Testata{57}{\insertframetitle}
+\Esempio{With $h=1$ the Euler update gives $p_1=0.4375$ and $p_2=0.68359375$. At year $1.5$ use the midpoint of the two heights.\Equazione{p_E(1.5)=0.560546875.}The reference fraction is about $0.599021$.}{\Grafico{s55}}{The difference is about $-23.08$ fish. The evaluation date here illustrates interpolation outside the 400-point test.}
+\LectureNote{Use the left endpoint rate for the step. The interpolation between two already computed values requires no extra differential equation solve.}{Exercise 28. Find the interpolation weight before converting to fish.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 23. \href{\PINNurl}{AMM 07, three hidden units.} AMM 06, the piecewise linear extension of Euler values.}
+\end{frame}
+
+% SLIDE [s56] Halving the Euler step
+\pdfbookmark[2]{Halving the Euler step}{topic58}
+\begin{frame}{Halving the Euler step}
+\hypertarget{page58}{}\Testata{58}{\insertframetitle}
+\Esempio{On the common grid, reducing $h$ from $0.25$ to $0.125$ lowers the maximum stock error from $5.648697$ to $2.773319$ fish.\Equazione{5.648697/2.773319\approx2.04.}}{\Grafico{s56}}{The observed ratio is consistent with first-order convergence in this range.}
+\LectureNote{The location of the largest error can move when the step changes. An order estimate based on two grids needs a further refinement check.}{Exercise 28. The midpoint stock is halfway between $262.5$ and $410.15625$.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 23. \href{\PINNurl}{AMM 07, three hidden units.} AMM 06, the piecewise linear extension of Euler values.}
+\end{frame}
+
+% C10.29 The exact tanh identity
+\renewcommand{\ParteCorrente}{THE EXACT TANH IDENTITY}
+\renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
+
+% SLIDE [s57] Why the neural error is so small
+\pdfbookmark[2]{Why the neural error is so small}{topic59}
+\begin{frame}{Why the neural error is so small}
+\hypertarget{page59}{}\Testata{59}{\insertframetitle}
+\Esempio{The constant-rate reference has the identity\Equazione{\frac1{1+3e^{-t}}=\tfrac12+\tfrac12\tanh\!\left(\frac{t-\ln3}{2}\right).}One hidden unit of the three-unit network can represent this function exactly.}{\Grafico{s57}}{A favourable match between the chosen family and the reference helps explain the numerical result.}
+\LectureNote{Derive the identity by writing tanh as a quotient of exponentials. This is a property of the model class and does not guarantee that any training run will find it.}{Exercise 29. Locate the half-capacity time first.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 23. \href{\PINNurl}{AMM 07, three hidden units.} AMM 06, the piecewise linear extension of Euler values.}
+\end{frame}
+
+% SLIDE [s58] One active hidden unit
+\pdfbookmark[2]{One active hidden unit}{topic60}
+\begin{frame}{One active hidden unit}
+\hypertarget{page60}{}\Testata{60}{\insertframetitle}
+\Esempio{With $s=t/2-1$ the argument of that unit is $s+1-(\ln3)/2$. Choose its slope as one, its bias as $0.450694$ to six decimals and its output weight as $1/2$.}{\Grafico{s58}}{Use an output bias of $1/2$ and zero weights for the other units in this explicit construction.}
+\LectureNote{The fitted network can distribute constants among its units. These coefficients exhibit one exact representation if the bias is left unrounded. They need not equal the optimiser output.}{Exercise 29. At $t=\ln3$ the argument vanishes and the fraction is one half.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 23. \href{\PINNurl}{AMM 07, three hidden units.} AMM 06, the piecewise linear extension of Euler values.}
+\end{frame}
+
+% C10.30 The circuit discrepancy
+\renewcommand{\ParteCorrente}{THE CIRCUIT DISCREPANCY}
+\renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
+
+% SLIDE [s59] A circuit error measured in fish
+\pdfbookmark[2]{A circuit error measured in fish}{topic61}
+\begin{frame}{A circuit error measured in fish}
+\hypertarget{page61}{}\Testata{61}{\insertframetitle}
+\Esempio{At the selected start 59 the largest absolute circuit error occurs at year $1.635$. The fitted stock is low by about $0.00041559$ fish. The root mean square error is $0.00024625$ fish.}{\Grafico{s59}}{The graph multiplies the signed error by 1,000. These differences concern continuous model predictions.}
+\LectureNote{Use the unscaled number for comparison with the other methods. A small fraction of a fish describes the difference of two expected stocks.}{Exercise 30. Write the definition of each discrepancy on its own line.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22–23 and 28. Results at the evaluation limit describe finite runs.}
+\end{frame}
+
+% SLIDE [s60] A residual is a slope discrepancy
+\pdfbookmark[2]{A residual is a slope discrepancy}{topic62}
+\begin{frame}{A residual is a slope discrepancy}
+\hypertarget{page62}{}\Testata{62}{\insertframetitle}
+\Esempio{At year two the circuit predicts $426.74057$ fish. Its fraction has slope $0.20538130$ per year. Subtract the logistic slope at the fitted height.\Equazione{R(2)\approx1.22\times10^{-6}\ \text{per year}.}}{\Grafico{s60}}{At the same time the stock error is about $-0.00018744$ fish. The two quantities even have opposite signs.}
+\LectureNote{Compute the differential term at the model output. Inserting the reference height instead would answer a different question.}{Exercise 30. The two quantities have different units and opposite signs.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22–23 and 28. Results at the evaluation limit describe finite runs.}
+\end{frame}
+
+% C10.31 Stopping and selection
+\renewcommand{\ParteCorrente}{STOPPING AND SELECTION}
+\renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
+
+% SLIDE [s61] Which start produced the curve?
+\pdfbookmark[2]{Which start produced the curve?}{topic63}
+\begin{frame}{Which start produced the curve?}
+\hypertarget{page63}{}\Testata{63}{\insertframetitle}
+\Esempio{The five circuit runs have different final losses. At unit rate start 59 reaches $J\approx1.05\times10^{-12}$. Start 47 ends near $4.37\times10^{-8}$.}{\Grafico{s61}}{The ranking uses only the twenty equation tests and the initial condition.}
+\LectureNote{The largest stock error of start 47 is about 0.05071 fish on the independent grid. The stock comparison is performed after selecting the run.}{Exercise 31. Group terms of the same sign before combining the groups.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22–23 and 28. Results at the evaluation limit describe finite runs.}
+\end{frame}
+
+% SLIDE [s62] What the stopping code tells us
+\pdfbookmark[2]{What the stopping code tells us}{topic64}
+\begin{frame}{What the stopping code tells us}
+\hypertarget{page64}{}\Testata{64}{\insertframetitle}
+\Esempio{All five constant-rate circuit runs used 500 reported evaluations. The selected PINN run, start 37, stopped after 57. Its maximum stock error was below $10^{-10}$ fish.}{\Grafico{s62}}{A run stopped by its evaluation budget need not be at a minimum. Its result belongs to this specified experiment.}
+\LectureNote{The solver counts function evaluations according to its own convention. Each evaluation can involve many dates and auxiliary calculations for the Jacobian.}{Exercise 31. The first and third terms sum to $0.687460$ and the other pair to $-0.482079$.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22–23 and 28. Results at the evaluation limit describe finite runs.}
+\end{frame}
+
+% SLIDE [s63] Tracing the selected slope
+\pdfbookmark[2]{Tracing the selected slope}{topic65}
+\begin{frame}{Tracing the selected slope}
+\hypertarget{page65}{}\Testata{65}{\insertframetitle}
+\Esempio{At year two the four shifted contributions for start 59 are approximately\Equazione{0.424985-0.236367+0.262475-0.245712.}They sum to $0.205381$ per year.}{\Grafico{s63}}{The contributions partly cancel. Retain the unrounded numbers when computing a small residual.}
+\LectureNote{Point to the third gate slope in the stored coefficient list, then locate the two shifted probabilities used for its contribution. The total agrees with the tangent method.}{Exercise 31. The first and third terms sum to $0.687460$ and the other pair to $-0.482079$.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, pp. 22–23 and 28. Results at the evaluation limit describe finite runs.}
+\end{frame}
+
+% C10.32 Beyond year four
+\renewcommand{\ParteCorrente}{BEYOND YEAR FOUR}
+\renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
+
+% SLIDE [s64] Two more years
+\pdfbookmark[2]{Two more years}{topic66}
+\begin{frame}{Two more years}
+\hypertarget{page66}{}\Testata{66}{\insertframetitle}
+\Esempio{Keep the coefficients fixed and extend the same circuit to year six. Its stock falls from $587.48$ at year five to $585.63$ at year six. The reference rises from $588.11$ to $595.57$.}{\Grafico{s64}}{The year-six error is about $-9.94$ fish. This date lies two years beyond the design interval.}
+\LectureNote{Use the same centred clock outside the interval. Clamping the input to one would conceal the extrapolation behaviour. The comparison here uses only the selected constant-rate circuit.}{Exercise 32. Test the qualitative trend before using the reference.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} Additional diagnostic. Keep the chosen constant-rate circuit, extend the same input beyond year four and evaluate its output without refitting.}
+\end{frame}
+
+% SLIDE [s65] A probability can turn down
+\pdfbookmark[2]{A probability can turn down}{topic67}
+\begin{frame}{A probability can turn down}
+\hypertarget{page67}{}\Testata{67}{\insertframetitle}
+\Esempio{At year six the fitted probability is still between zero and one, but its slope is about $-0.02661$ per year. For $r>0$ the logistic slope at an interior height must be positive.}{\Grafico{s65}}{A range constraint on the output does not enforce monotone growth.}
+\LectureNote{Ask students to check the sign before computing the error. A qualitative test can flag a bad forecast without knowing the future reference.}{Exercise 32. The output remains below 600 in both years.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} Additional diagnostic. Keep the chosen constant-rate circuit, extend the same input beyond year four and evaluate its output without refitting.}
+\end{frame}
+
+% C10.33 A periodic rate
+\renewcommand{\ParteCorrente}{A PERIODIC RATE}
+\renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
+
+% SLIDE [s66] A changing growth coefficient
+\pdfbookmark[1]{A changing growth coefficient}{topic68}
+\begin{frame}{A changing growth coefficient}
+\hypertarget{page68}{}\Testata{68}{\insertframetitle}
+\Esempio{Keep the initial stock and capacity. Replace the annual rate by\Equazione{r(t)=1+0.4\cos(\pi t/2).}Its period is four years and its values range from $0.6$ to $1.4$ per year.}{\Grafico{s66}}{The population still grows at every interior height. A falling rate and a falling stock have different meanings.}
+\LectureNote{Use year two to separate the concepts. The rate reaches its minimum there, while the accumulated population continues to increase.}{Exercise 33. Use the angular frequency to fix the integration factor.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 24. The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08.}
+\end{frame}
+
+% SLIDE [s67] Integrate the log odds
+\pdfbookmark[2]{Integrate the log odds}{topic69}
+\begin{frame}{Integrate the log odds}
+\hypertarget{page69}{}\Testata{69}{\insertframetitle}
+\Esempio{For $0<p<1$ define $\ell=\ln[p/(1-p)]$. The equation gives $\ell'=r(t)$. Integrating from zero gives\Equazione{\ell(t)=-\ln3+t+\frac{0.8}{\pi}\sin(\pi t/2).}}{\Grafico{s67}}{Differentiating the sine term recovers the oscillating part of the rate.}
+\LectureNote{Return to the inverse calculation in Module 08. The log odds are a straight line only for a constant coefficient.}{Exercise 33. Differentiation recovers the stated rate.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 24. The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08.}
+\end{frame}
+
+% C10.34 An extra census
+\renewcommand{\ParteCorrente}{AN EXTRA CENSUS}
+\renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
+
+% SLIDE [s68] A second analytic reference
+\pdfbookmark[2]{A second analytic reference}{topic70}
+\begin{frame}{A second analytic reference}
+\hypertarget{page70}{}\Testata{70}{\insertframetitle}
+\Esempio{Let $A(t)=t+(0.8/\pi)\sin(\pi t/2)$. Inverting the log odds gives\Equazione{p_*(t)=\frac{1}{1+3e^{-A(t)}}.}At years zero, two and four the sine term vanishes.}{\Grafico{s68}}{The two laws predict the same stock at those three dates despite different instantaneous growth rates.}
+\LectureNote{The integrated rate, rather than its value at a single date, determines the stock at the end of an interval.}{Exercise 34. Compare the two predicted values at each date.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 24. The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08.}
+\end{frame}
+
+% SLIDE [s69] Where an extra census helps
+\pdfbookmark[2]{Where an extra census helps}{topic71}
+\begin{frame}{Where an extra census helps}
+\hypertarget{page71}{}\Testata{71}{\insertframetitle}
+\Esempio{At year one the constant and seasonal laws predict $285.22$ and $323.36$ fish. At year three they give $522.03$ and $503.07$ fish.}{\Grafico{s69}}{A survey at year two alone misses the difference. Year one separates the predictions by about 38.14 fish.}
+\LectureNote{Ask for the sign of the sine before doing the arithmetic. The seasonal stock leads the constant reference in the first half of the period.}{Exercise 34. Multiplying the fractional gap by 600 returns about 38.14 fish.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 24. The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08.}
+\end{frame}
+
+% C10.35 The seasonal comparison
+\renewcommand{\ParteCorrente}{THE SEASONAL COMPARISON}
+\renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
+
+% SLIDE [s70] Two fitted errors at the same dates
+\pdfbookmark[2]{Two fitted errors at the same dates}{topic72}
+\begin{frame}{Two fitted errors at the same dates}
+\hypertarget{page72}{}\Testata{72}{\insertframetitle}
+\Esempio{Refit both models from the same five starts. The seasonal PINN has a maximum absolute error of $0.042511$ fish. The circuit reaches $0.135687$ fish. With $h=0.25$ the Euler maximum is $8.217483$ fish.}{\Grafico{s70}}{The selected PINN and circuit use starts 59 and 37. Both use the full budget of 500 evaluations.}
+\LectureNote{Use the same twenty training times and the new rate in the residual. The graph omits the much larger Euler error. Mark the maxima on the two different dates. The circuit has its largest magnitude near year 0.935 and the PINN near 1.175.}{Exercise 35. Keep the numerical method and step fixed.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 24. The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08.}
+\end{frame}
+
+% SLIDE [s71] What changed in the comparison?
+\pdfbookmark[2]{What changed in the comparison?}{topic73}
+\begin{frame}{What changed in the comparison?}
+\hypertarget{page73}{}\Testata{73}{\insertframetitle}
+\Esempio{The seasonal rate moves the reference outside the single affine tanh construction. All three maximum errors increase. The ordering by grid error stays the same for the selected runs.}{\Grafico{s71}}{The two problems share a solution at three dates, yet the errors depend on the full trajectories.}
+\LectureNote{Compare the two columns using fixed Euler step 0.25. The table gives approximation errors for finite runs, with no ranking of computational cost.}{Exercise 35. The seasonal maximum is about $1.455$ times the original.}{M. De Corato, AMM logistic experiment. \href{\Laburl}{Module 10 numerical record and checks.} AMM course plan, p. 24. The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08.}
+\end{frame}
+
+% C10.36 An error equation
+\renewcommand{\ParteCorrente}{AN ERROR EQUATION}
+\renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
+
+% SLIDE [s72] From residual to stock error
+\pdfbookmark[2]{From residual to stock error}{topic74}
+\begin{frame}{From residual to stock error}
+\hypertarget{page74}{}\Testata{74}{\insertframetitle}
+\Esempio{Let $e=p_\theta-p_*$ be a fraction error. Subtract the true equation from the trial equation and factor the difference of the quadratic terms.\Equazione{e'=r(t)(1-p_\theta-p_*)e+R(t).}}{\Grafico{s72}}{Even an exact initial value leaves the residual as a source of later error.}
+\LectureNote{Connect this to the integrating factor in Module 02. The coefficient of the error changes sign when the two heights sum to one.}{Exercise 36. Use the continuous estimate before converting to stock.}{AMM 02, integrating factors. \href{\PINNurl}{AMM 07, residual and stock error.} The inequality assumes continuous residual control throughout the interval.}
+\end{frame}
+
+% SLIDE [s73] What a finite grid can certify
+\pdfbookmark[2]{What a finite grid can certify}{topic75}
+\begin{frame}{What a finite grid can certify}
+\hypertarget{page75}{}\Testata{75}{\insertframetitle}
+\Esempio{When both fractions lie in $[0,1]$ and $|r|\leq L$, a continuous residual bound $|R(t)|\leq\varepsilon$ gives, for $L>0$,\Equazione{|e(t)|\leq e^{Lt}|e(0)|+\frac{\varepsilon}{L}(e^{Lt}-1).}}{\Grafico{s73}}{A maximum from twenty sampled residuals alone cannot supply the required continuous bound.}
+\LectureNote{Integrate the previous linear error equation with its integrating factor. Bound the propagator from time $s$ to time $t$ by $e^{L(t-s)}$. Do not substitute a sample RMS for a uniform bound.}{Exercise 36. At time zero the same formula gives zero.}{AMM 02, integrating factors. \href{\PINNurl}{AMM 07, residual and stock error.} The inequality assumes continuous residual control throughout the interval.}
+\end{frame}
+
+% C10.37 Bias and sampling
+\renewcommand{\ParteCorrente}{BIAS AND SAMPLING}
+\renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
+
+% SLIDE [s74] From a probability to shots
+\pdfbookmark[2]{From a probability to shots}{topic76}
+\begin{frame}{From a probability to shots}
+\hypertarget{page76}{}\Testata{76}{\insertframetitle}
+\Esempio{For $M$ independent preparations let $K$ count the ones. The estimate $600K/M$ has sampling standard deviation\Equazione{600\sqrt{p(1-p)/M}\leq300/\sqrt M.}}{\Grafico{s74}}{At half capacity, 1,000 shots give about 9.49 fish. With 90,000 shots the standard deviation is one fish.}
+\LectureNote{These are fluctuations around the circuit expectation. The fitted curve can itself differ from the true population, even if its probability is evaluated exactly.}{Exercise 37. Start from the largest Bernoulli variance.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 21–22. AMM course plan, p. 32. \href{\Shifturl}{Schuld et al., single-parameter gate shifts.} The setting count concerns separate shifted evaluations.}
+\end{frame}
+
+% SLIDE [s75] A bias and a variance
+\pdfbookmark[2]{A bias and a variance}{topic77}
+\begin{frame}{A bias and a variance}
+\hypertarget{page77}{}\Testata{77}{\insertframetitle}
+\Esempio{At a fixed date let $B=600(p_\theta-p_*)$. Under ideal independent sampling the expected squared error of the stock estimate is\Equazione{B^2+\frac{600^2p_\theta(1-p_\theta)}{M}.}}{\Grafico{s75}}{More independent shots reduce the second term. The approximation bias remains at a fixed circuit setting.}
+\LectureNote{Insert the exact circuit expectation between the random estimate and the reference. The mixed term has mean zero because the frequency is unbiased for the circuit probability.}{Exercise 37. Multiplying a shot budget by four halves the standard deviation.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 21–22. AMM course plan, p. 32. \href{\Shifturl}{Schuld et al., single-parameter gate shifts.} The setting count concerns separate shifted evaluations.}
+\end{frame}
+
+% C10.38 Uncertainty in a derivative
+\renewcommand{\ParteCorrente}{UNCERTAINTY IN A DERIVATIVE}
+\renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
+
+% SLIDE [s76] Noise in a shifted derivative
+\pdfbookmark[2]{Noise in a shifted derivative}{topic78}
+\begin{frame}{Noise in a shifted derivative}
+\hypertarget{page78}{}\Testata{78}{\insertframetitle}
+\Esempio{Estimate $D=(p_+-p_-)/2$ from two independent groups of $M$ shots each. Independence gives\Equazione{\Var(\widehat D)=\frac{p_+(1-p_+)+p_-(1-p_-)}{4M}\leq\frac1{8M}.}}{\Grafico{s76}}{The factor $1/2$ in the derivative becomes $1/4$ in the variance.}
+\LectureNote{Independence is a substantive assumption. If the two sample means share randomness the covariance must be included with its sign.}{Exercise 38. Add the two independent variances before taking the square root.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 21–22. AMM course plan, p. 32. \href{\Shifturl}{Schuld et al., single-parameter gate shifts.} The setting count concerns separate shifted evaluations.}
+\end{frame}
+
+% SLIDE [s77] Four weighted estimates
+\pdfbookmark[2]{Four weighted estimates}{topic79}
+\begin{frame}{Four weighted estimates}
+\hypertarget{page79}{}\Testata{79}{\insertframetitle}
+\Esempio{Use independent batches for the four gate derivatives at one date. With $p'=\sum_j(a_j/2)D_j$,\Equazione{\Var(\widehat{p'})\leq\frac{\sum_j a_j^2}{32M}.}Large angle slopes amplify the uncertainty in a time derivative.}{\Grafico{s77}}{The bound assumes the same number of shots at each of eight shifted settings.}
+\LectureNote{The fitted slopes are treated as fixed. This calculation omits any variation from having learned them from noisy data.}{Exercise 38. The variance is below $1/8000$.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 21–22. AMM course plan, p. 32. \href{\Shifturl}{Schuld et al., single-parameter gate shifts.} The setting count concerns separate shifted evaluations.}
+\end{frame}
+
+% C10.39 Counting settings
+\renewcommand{\ParteCorrente}{COUNTING SETTINGS}
+\renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
+
+% SLIDE [s78] Counting circuit settings
+\pdfbookmark[2]{Counting circuit settings}{topic80}
+\begin{frame}{Counting circuit settings}
+\hypertarget{page80}{}\Testata{80}{\insertframetitle}
+\Esempio{One time derivative uses two shifts for each of four moving angles. Add one unshifted probability. With twenty dates and a separate initial value, a direct residual pass requires\Equazione{20(2\cdot4+1)+1=181\ \text{settings}.}}{\Grafico{s78}}{At 1,000 shots per setting that is 181,000 preparations for one pass, before parameter updates.}
+\LectureNote{The count applies to a hypothetical sampling implementation of the shift rule. The classical tangent calculation in this module takes no hardware shots.}{Exercise 39. Separate settings from shots per setting.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, pp. 21–22. AMM course plan, p. 32. \href{\Shifturl}{Schuld et al., single-parameter gate shifts.} The setting count concerns separate shifted evaluations.}
+\end{frame}
+
+% SLIDE [s79] What would a cost comparison need?
+\pdfbookmark[2]{What would a cost comparison need?}{topic81}
+\begin{frame}{What would a cost comparison need?}
+\hypertarget{page81}{}\Testata{81}{\insertframetitle}
+\Esempio{Fix an error target, a time interval and a measurement protocol. Then record model construction, training, prediction and the uncertainty of the result. Solver evaluations and circuit shots count different operations.}{\Grafico{s79}}{Our experiment measures numerical accuracy on a classical simulator. It cannot establish a quantum speed advantage.}
+\LectureNote{Ask how many times the fitted function will be reused. A one-time training cost and a cost per additional prediction answer different questions.}{Exercise 39. The shifted settings alone account for 160,000 preparations.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, p. 23. \href{\DQCurl}{Kyriienko, Paine and Elfving, Phys. Rev. A 103, 052416 (2021).} The AMM experiment uses an ideal one-qubit simulator and measures approximation error.}
+\end{frame}
+
+% C10.40 Choosing a measurement
+\renewcommand{\ParteCorrente}{CHOOSING A MEASUREMENT}
+\renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
+
+% SLIDE [s80] Four ways to represent growth
+\pdfbookmark[2]{Four ways to represent growth}{topic82}
+\begin{frame}{Four ways to represent growth}
+\hypertarget{page82}{}\Testata{82}{\insertframetitle}
+\Esempio{Euler updates a stock from one node to the next. The PINN and the circuit fit a function over the interval. The logistic reference comes from integrating the log odds.}{\Grafico{s80}}{The equation, the initial stock and the evaluation dates make a common comparison possible.}
+\LectureNote{Return to the three exact weekly counts from slide 8. Ask the class to distinguish matching observations, matching a slope and forecasting beyond a fitted interval.}{Exercise 40. Draw each uncertainty interval before revealing the reading.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, p. 23. \href{\DQCurl}{Kyriienko, Paine and Elfving, Phys. Rev. A 103, 052416 (2021).} The AMM experiment uses an ideal one-qubit simulator and measures approximation error.}
+\end{frame}
+
+% SLIDE [s81] A final test for the lake
+\pdfbookmark[2]{A final test for the lake}{topic83}
+\begin{frame}{A final test for the lake}
+\hypertarget{page83}{}\Testata{83}{\insertframetitle}
+\Esempio{Two models agree on the initial stock and on the counts at years two and four. One has a constant rate and the other a seasonal rate. Which new observation would help, and how accurately would it need to be measured?}{\Grafico{s81}}{At year one the predictions differ by about 38 fish. Compare that gap with the uncertainty of the proposed observation.}
+\LectureNote{Let groups propose a date and a precision requirement before opening the worked problem. A real census needs a field error model. The shot calculation concerns only a circuit estimate.}{Exercise 40. The distances to 315 are 29.78 and 8.36 fish.}{M. De Corato, \emph{A Parameterized Circuit for Logistic Growth}, Lecture 15, p. 23. \href{\DQCurl}{Kyriienko, Paine and Elfving, Phys. Rev. A 103, 052416 (2021).} The AMM experiment uses an ideal one-qubit simulator and measures approximation error.}
+\end{frame}
+
+% E10.02 Two rotations for one count
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e2] Two rotations for one count
+\pdfbookmark[1]{Two rotations for one count}{topic84}
+\begin{frame}{Two rotations for one count}
+\hypertarget{page84}{}\Testata{84}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 2.}} At capacity 600 choose an angle in $[0,\pi]$ for a stock of 450. Give a second angle in $[0,2\pi]$ with the same probability.\par\smallskip The target is $3/4$. The principal angle is $2\pi/3$. Reflection about $\pi$ gives $4\pi/3$.}{\Grafico{s04}}{Both half angles have sine $\sqrt3/2$.}
+\BoardNote{Find the half angle before using a symmetry.}{The state columns can differ even when their measured stocks agree.}{Both half angles have sine $\sqrt3/2$.}{Exercise 2, lecture slide 6.}
+\end{frame}
+
+% E10.04 Three counts and a slope
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e4] Three counts and a slope
+\pdfbookmark[2]{Three counts and a slope}{topic85}
+\begin{frame}{Three counts and a slope}
+\hypertarget{page85}{}\Testata{85}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 4.}} The angle line through week-zero and week-four targets has slope $0.321751$ radians per week. At week two its angle is $\pi/2$. Compare its population slope with the logistic requirement.\par\smallskip The line gives $100(0.321751)/2=16.08755$ individuals per week. The law gives $25\ln2\approx17.32868$. The difference is about $-1.24113$.}{\Grafico{s08}}{Both models predict exactly 50 at the comparison date.}
+\BoardNote{Write the units of the angle slope and the stock slope.}{Use the fraction derivative before multiplying by 100.}{Both models predict exactly 50 at the comparison date.}{Exercise 4, lecture slide 10.}
+\end{frame}
+
+% E10.05 An equation for the angle
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e5] An equation for the angle
+\pdfbookmark[2]{An equation for the angle}{topic86}
+\begin{frame}{An equation for the angle}
+\hypertarget{page86}{}\Testata{86}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 5.}} Take $p=\sin^2(a/2)$ and $p'=rp(1-p)$ with $0<a<\pi$. Derive $a'$ and evaluate it at $a=\pi/3$, $r=1$.\par\smallskip Equate $\sin(a)a'/2$ and $r\sin^2(a)/4$. Divide to obtain $a'=r\sin(a)/2$. The value is $\sqrt3/4$.}{\Grafico{s09}}{At this angle $p'=(\sqrt3/4)^2=3/16$.}
+\BoardNote{Express both sides using the full angle.}{At a pole the cancelled factor vanishes.}{At this angle $p'=(\sqrt3/4)^2=3/16$.}{Exercise 5, lecture slide 11.}
+\end{frame}
+
+% E10.07 Adding before squaring
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e7] Adding before squaring
+\pdfbookmark[2]{Adding before squaring}{topic87}
+\begin{frame}{Adding before squaring}
+\hypertarget{page87}{}\Testata{87}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 7.}} Let $A=u e^{-ib/2}+v e^{ib/2}$ with $u=v=1/2$. Evaluate $|A|^2$ at $b=2\pi/3$.\par\smallskip The separate squares add to $1/2$. The cross term is $(1/2)\cos(2\pi/3)=-1/4$. The result is $1/4$.}{\Grafico{s14}}{Here $A=\cos(b/2)=1/2$.}
+\BoardNote{Expand the product with the conjugate.}{Squaring the contributions separately would remove the dependence on $b$.}{Here $A=\cos(b/2)=1/2$.}{Exercise 7, lecture slide 16.}
+\end{frame}
+
+% E10.09 Balanced outer gates
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e9] Balanced outer gates
+\pdfbookmark[2]{Balanced outer gates}{topic88}
+\begin{frame}{Balanced outer gates}
+\hypertarget{page88}{}\Testata{88}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 9.}} Set $a=c=\pi/2$. Find two middle phases between zero and $2\pi$ producing a final one-probability of $3/4$.\par\smallskip The equation $(1+\cos b)/2=3/4$ gives $\cos b=1/2$. The phases are $\pi/3$ and $5\pi/3$.}{\Grafico{s17}}{The two phases have opposite sines and the same cosine.}
+\BoardNote{Check the zero-phase output before choosing the sign.}{The cosine term is positive in this rotation convention.}{The two phases have opposite sines and the same cosine.}{Exercise 9, lecture slide 19.}
+\end{frame}
+
+% E10.12 Changing the clock
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e12] Changing the clock
+\pdfbookmark[2]{Changing the clock}{topic89}
+\begin{frame}{Changing the clock}
+\hypertarget{page89}{}\Testata{89}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} Write $2(t/4)+0.1$ in the form $as+b$ for $s=t/2-1$. Compare both derivatives with respect to the same numerical $t$.\par\smallskip Since $t/2=s+1$, the new angle is $s+1.1$. Both numerical derivatives are $1/2$.}{\Grafico{s24}}{At $t=2$ both forms give $1.1$ radians.}
+\BoardNote{Solve for $t$ in terms of $s$ first.}{The slope with respect to a scaled input can change while the physical slope stays fixed.}{At $t=2$ both forms give $1.1$ radians.}{Exercise 12, lecture slide 26.}
+\end{frame}
+
+% E10.14 Removing all phases
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e14] Removing all phases
+\pdfbookmark[2]{Removing all phases}{topic90}
+\begin{frame}{Removing all phases}
+\hypertarget{page90}{}\Testata{90}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 14.}} Four y angles have slopes $(1,2,-1,-2)$ and offsets summing to $\pi/3$. Set all intervening phases to zero. Find the annual stock curve.\par\smallskip The combined slope vanishes. The total angle is fixed at $\pi/3$, so the stock is $600/4=150$ fish at every date.}{\Grafico{s27}}{The unit-rate residual is $0-(1/4)(3/4)=-3/16$ per year.}
+\BoardNote{Remove the identity gates before counting effective coefficients.}{A bounded curve that satisfies the initial condition can still violate the equation.}{The unit-rate residual is $0-(1/4)(3/4)=-3/16$ per year.}{Exercise 14, lecture slide 29.}
+\end{frame}
+
+% E10.18 Why a half-difference?
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e18] Why a half-difference?
+\pdfbookmark[2]{Why a half-difference?}{topic91}
+\begin{frame}{Why a half-difference?}
+\hypertarget{page91}{}\Testata{91}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} For $f(q)=0.5+0.3\cos q+0.2\sin q$, recover $f'(0)$ from two shifted evaluations.\par\smallskip At $\pi/2$ the value is $0.7$. At $-\pi/2$ it is $0.3$. The half-difference is $0.2$.}{\Grafico{s36}}{Direct differentiation gives $-0.3\sin0+0.2\cos0=0.2$.}
+\BoardNote{Write the sine and cosine at both shifted angles.}{Dividing by $\pi$ gives a secant slope instead of the shift identity.}{Direct differentiation gives $-0.3\sin0+0.2\cos0=0.2$.}{Exercise 18, lecture slide 38.}
+\end{frame}
+
+% E10.19 Shifting a rotation
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e19] Shifting a rotation
+\pdfbookmark[2]{Shifting a rotation}{topic92}
+\begin{frame}{Shifting a rotation}
+\hypertarget{page92}{}\Testata{92}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 19.}} For $f(q)=\sin^2(q/2)$ take $q=\pi/3$ and $q'=1/2$ per week. Use the shift rule to compute the time derivative.\par\smallskip The shifted values are $(2\pm\sqrt3)/4$. Their half-difference is $\sqrt3/4$. The time derivative is $\sqrt3/8$ per week.}{\Grafico{s37}}{The chain rule gives $\sin(\pi/3)/4=\sqrt3/8$.}
+\BoardNote{Keep the clock multiplier outside the difference.}{The gate derivative and time derivative use different units.}{The chain rule gives $\sin(\pi/3)/4=\sqrt3/8$.}{Exercise 19, lecture slide 39.}
+\end{frame}
+
+% E10.21 Tangency at a pole
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e21] Tangency at a pole
+\pdfbookmark[2]{Tangency at a pole}{topic93}
+\begin{frame}{Tangency at a pole}
+\hypertarget{page93}{}\Testata{93}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 21.}} At $v=(0,0,1)$ could $w=(1,2,0.01)$ be the time derivative of a unit Bloch vector? What would a y rotation at unit speed give?\par\smallskip The dot product is $0.01$, so the proposed velocity has a radial component. A y rotation at unit speed gives $(1,0,0)$.}{\Grafico{s42}}{The derivative of the squared norm would be $0.02$ for the proposed vector.}
+\BoardNote{Differentiate the norm constraint.}{A tangent velocity must be orthogonal to the state, regardless of its speed.}{The derivative of the squared norm would be $0.02$ for the proposed vector.}{Exercise 21, lecture slide 44.}
+\end{frame}
+
+% E10.24 The reserved week
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e24] The reserved week
+\pdfbookmark[2]{The reserved week}{topic94}
+\begin{frame}{The reserved week}
+\hypertarget{page94}{}\Testata{94}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 24.}} At week four the fitted circuit gives $0.79961664$ and the PINN gives $0.79997560$. Find the signed stock errors relative to 80 at capacity 100.\par\smallskip Subtract $0.8$ before multiplying by 100. The errors are $-0.038336$ and $-0.002440$ individuals respectively.}{\Grafico{s48}}{Both predictions are below the reference and differ by $0.035896$ individuals.}
+\BoardNote{Keep fraction and population units separate.}{Week four lies outside the weekly training interval.}{Both predictions are below the reference and differ by $0.035896$ individuals.}{Exercise 24, lecture slide 50.}
+\end{frame}
+
+% E10.26 Two disjoint grids
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e26] Two disjoint grids
+\pdfbookmark[2]{Two disjoint grids}{topic95}
+\begin{frame}{Two disjoint grids}
+\hypertarget{page95}{}\Testata{95}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 26.}} Show that the twenty annual training midpoints never coincide with the four hundred test midpoints.\par\smallskip Multiply all times by 200. Training dates become $40j+20$ and evaluation dates become $2k+1$. The first numbers are even and the second are odd.}{\Grafico{s52}}{The first training time $0.1$ lies between $0.095$ and $0.105$.}
+\BoardNote{Clear the denominators with a common multiplier.}{A finer grid need not contain the old midpoints.}{The first training time $0.1$ lies between $0.095$ and $0.105$.}{Exercise 26, lecture slide 54.}
+\end{frame}
+
+% E10.29 One sufficient unit
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e29] One sufficient unit
+\pdfbookmark[2]{One sufficient unit}{topic96}
+\begin{frame}{One sufficient unit}
+\hypertarget{page96}{}\Testata{96}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 29.}} Using $s=t/2-1$, represent $1/(1+3e^{-t})$ by $c+w\tanh(as+b)$. Give the four coefficients.\par\smallskip Write the trajectory as $[1+\tanh((t-\ln3)/2)]/2$. Choose $c=w=1/2$, $a=1$ and $b=1-(\ln3)/2$.}{\Grafico{s58}}{At $t=\ln3$ the argument vanishes and the fraction is one half.}
+\BoardNote{Locate the half-capacity time first.}{The unit bias depends on the centring of time.}{At $t=\ln3$ the argument vanishes and the fraction is one half.}{Exercise 29, lecture slide 60.}
+\end{frame}
+
+% E10.32 Forecasting beyond training
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e32] Forecasting beyond training
+\pdfbookmark[2]{Forecasting beyond training}{topic97}
+\begin{frame}{Forecasting beyond training}
+\hypertarget{page97}{}\Testata{97}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 32.}} At years five and six a model gives stocks $587.48$ and $585.63$. The reference at six is $595.57$. Test the sign of growth and compute the final error.\par\smallskip The predicted change is $-1.85$ fish. A positive logistic rate requires an increase at interior fractions. The year-six error is $-9.94$ fish.}{\Grafico{s64}}{The output remains below 600 in both years.}
+\BoardNote{Test the qualitative trend before using the reference.}{The range constraint alone cannot prevent a decline.}{The output remains below 600 in both years.}{Exercise 32, lecture slide 66.}
+\end{frame}
+
+% E10.36 A residual bound
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e36] A residual bound
+\pdfbookmark[2]{A residual bound}{topic98}
+\begin{frame}{A residual bound}
+\hypertarget{page98}{}\Testata{98}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 36.}} Assume $e(0)=0$, $L=1$ and a continuous residual bound of $10^{-4}$. Bound the stock error at year four for capacity 600.\par\smallskip The fraction bound is $10^{-4}(e^4-1)$. Multiplying by 600 gives about $3.216$ fish.}{\Grafico{s73}}{At time zero the same formula gives zero.}
+\BoardNote{Use the continuous estimate before converting to stock.}{A residual sampled only at twenty dates cannot justify this uniform premise.}{At time zero the same formula gives zero.}{Exercise 36, lecture slide 75.}
+\end{frame}
+
+% E10.39 Counting preparations
+\renewcommand{\ParteCorrente}{PROBLEM CLASS}
+\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
+
+% SLIDE [e39] Counting preparations
+\pdfbookmark[2]{Counting preparations}{topic99}
+\begin{frame}{Counting preparations}
+\hypertarget{page99}{}\Testata{99}{\insertframetitle}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 39.}} Use four moving angles, twenty times, one separate initial value and 1,000 shots at every setting. Find the number of preparations for one direct residual evaluation.\par\smallskip Each date uses eight shifts and one direct readout. The total is $(20\cdot9+1)1000=181000$ preparations.}{\Grafico{s78}}{The shifted settings alone account for 160,000 preparations.}
+\BoardNote{Separate settings from shots per setting.}{An optimiser update can require several evaluations of the residual vector.}{The shifted settings alone account for 160,000 preparations.}{Exercise 39, lecture slide 80.}
+\end{frame}
+
+% SLIDE [index1]
+\renewcommand{\ParteCorrente}{TOPIC INDEX}\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page3}
+\pdfbookmark[1]{Index I}{idx1}
+\begin{frame}{A rotation for a population}
+\hypertarget{page100}{}\Testata{100}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{185}{page3}{01}{The population readout}{03}
+\VoceIndice{51}{258}{page5}{02}{The principal angle}{05}
+\VoceIndice{51}{331}{page7}{03}{Weekly growth}{07}
+\VoceIndice{51}{404}{page9}{04}{An interpolating angle}{09}
+\VoceIndice{666}{185}{page11}{05}{Encoding and solving}{11}
+\VoceIndice{666}{258}{page13}{06}{The middle phase}{13}
+\VoceIndice{666}{331}{page15}{07}{Two complex contributions}{15}
+\VoceIndice{666}{404}{page17}{08}{Combining rotations}{17}
+\end{PaginaACQ}
+\LectureNote{How can the count be exact when the slope is wrong?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 10, Part I, pages 3–18.}
+\end{frame}
+
+% SLIDE [index2]
+\renewcommand{\ParteCorrente}{TOPIC INDEX}\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page19}
+\pdfbookmark[1]{Index II}{idx2}
+\begin{frame}{Building the circuit}
+\hypertarget{page101}{}\Testata{101}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{185}{page19}{01}{A balanced circuit}{19}
+\VoceIndice{51}{258}{page21}{02}{The quarter turn}{21}
+\VoceIndice{51}{331}{page23}{03}{Interference and sensitivity}{23}
+\VoceIndice{51}{404}{page25}{04}{Two input clocks}{25}
+\VoceIndice{666}{185}{page27}{05}{Seven rotations}{27}
+\VoceIndice{666}{258}{page29}{06}{Redundant gates}{29}
+\VoceIndice{666}{331}{page31}{07}{The Bloch readout}{31}
+\VoceIndice{666}{404}{page33}{08}{Two simulations}{33}
+\end{PaginaACQ}
+\LectureNote{Which phase can change the final probability?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 10, Part II, pages 19–34.}
+\end{frame}
+
+% SLIDE [index3]
+\renewcommand{\ParteCorrente}{TOPIC INDEX}\renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page35}
+\pdfbookmark[1]{Index III}{idx3}
+\begin{frame}{Differentiating a readout}
+\hypertarget{page102}{}\Testata{102}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{185}{page35}{01}{The time derivative}{35}
+\VoceIndice{51}{258}{page37}{02}{A shifted gate}{37}
+\VoceIndice{51}{331}{page39}{03}{From angle to time}{39}
+\VoceIndice{51}{404}{page41}{04}{Four moving angles}{41}
+\VoceIndice{666}{185}{page43}{05}{The propagated tangent}{43}
+\VoceIndice{666}{258}{page45}{06}{Three numerical checks}{45}
+\VoceIndice{666}{331}{page47}{07}{Weekly training}{47}
+\VoceIndice{666}{404}{page49}{08}{An extrapolated week}{49}
+\end{PaginaACQ}
+\LectureNote{How can two shifted probabilities yield an exact partial derivative?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 10, Part III, pages 35–50.}
+\end{frame}
+
+% SLIDE [index4]
+\renewcommand{\ParteCorrente}{TOPIC INDEX}\renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page51}
+\pdfbookmark[1]{Index IV}{idx4}
+\begin{frame}{Four curves for the lake}
+\hypertarget{page103}{}\Testata{103}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{185}{page51}{01}{The annual objective}{51}
+\VoceIndice{51}{258}{page53}{02}{Choosing a start}{53}
+\VoceIndice{51}{331}{page55}{03}{An error in fish}{55}
+\VoceIndice{51}{404}{page57}{04}{Euler between nodes}{57}
+\VoceIndice{666}{185}{page59}{05}{The exact tanh identity}{59}
+\VoceIndice{666}{258}{page61}{06}{The circuit discrepancy}{61}
+\VoceIndice{666}{331}{page63}{07}{Stopping and selection}{63}
+\VoceIndice{666}{404}{page66}{08}{Beyond year four}{66}
+\end{PaginaACQ}
+\LectureNote{Which numerical method already contains the reference curve?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 10, Part IV, pages 51–67.}
+\end{frame}
+
+% SLIDE [index5]
+\renewcommand{\ParteCorrente}{TOPIC INDEX}\renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page68}
+\pdfbookmark[1]{Index V}{idx5}
+\begin{frame}{A changing rate and finite shots}
+\hypertarget{page104}{}\Testata{104}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{185}{page68}{01}{A periodic rate}{68}
+\VoceIndice{51}{258}{page70}{02}{An extra census}{70}
+\VoceIndice{51}{331}{page72}{03}{The seasonal comparison}{72}
+\VoceIndice{51}{404}{page74}{04}{An error equation}{74}
+\VoceIndice{666}{185}{page76}{05}{Bias and sampling}{76}
+\VoceIndice{666}{258}{page78}{06}{Uncertainty in a derivative}{78}
+\VoceIndice{666}{331}{page80}{07}{Counting settings}{80}
+\VoceIndice{666}{404}{page82}{08}{Choosing a measurement}{82}
+\end{PaginaACQ}
+\LectureNote{How would the conclusion change at a finite shot budget?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 10, Part V, pages 68–83.}
+\end{frame}
+
+% SLIDE [index6]
+\renewcommand{\ParteCorrente}{TOPIC INDEX}\renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page84}
+\pdfbookmark[1]{Index VI}{idx6}
+\begin{frame}{Problem class}
+\hypertarget{page105}{}\Testata{105}{\insertframetitle}
+\begin{PaginaACQ}
+\VoceIndice{51}{185}{page84}{01}{Two rotations for one count}{84}
+\VoceIndice{51}{242}{page85}{02}{Three counts and a slope}{85}
+\VoceIndice{51}{299}{page86}{03}{An equation for the angle}{86}
+\VoceIndice{51}{356}{page87}{04}{Adding before squaring}{87}
+\VoceIndice{51}{413}{page88}{05}{Balanced outer gates}{88}
+\VoceIndice{51}{470}{page89}{06}{Changing the clock}{89}
+\VoceIndice{51}{527}{page90}{07}{Removing all phases}{90}
+\VoceIndice{51}{584}{page91}{08}{Why a half-difference?}{91}
+\VoceIndice{666}{185}{page92}{09}{Shifting a rotation}{92}
+\VoceIndice{666}{242}{page93}{10}{Tangency at a pole}{93}
+\VoceIndice{666}{299}{page94}{11}{The reserved week}{94}
+\VoceIndice{666}{356}{page95}{12}{Two disjoint grids}{95}
+\VoceIndice{666}{413}{page96}{13}{One sufficient unit}{96}
+\VoceIndice{666}{470}{page97}{14}{Forecasting beyond training}{97}
+\VoceIndice{666}{527}{page98}{15}{A residual bound}{98}
+\VoceIndice{666}{584}{page99}{16}{Counting preparations}{99}
+\end{PaginaACQ}
+\LectureNote{Which test distinguishes agreement at a date from a correct trajectory?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 10, Part VI, pages 84–99.}
+\end{frame}
+\renewcommand{\ParteCorrente}{READING GUIDE}\renewcommand{\NomeParte}{Lake}\renewcommand{\IndiceParte}{page3}
+\pdfbookmark[1]{Readings and source examples}{readings}
+\begin{frame}{Readings and source examples}
+\hypertarget{page106}{}\Testata{106}{\insertframetitle}
+\begin{PaginaACQ}
+\SourceRow{184}{AMM 09}{\href{\Prev}{De Corato, quantum computing from first principles}}{3}{Slide 03}
+\SourceRow{238}{Gates}{\href{\Yurl}{IBM Quantum, y rotation and half angle}}{5}{Slide 05}
+\SourceRow{292}{Phase}{\href{\Zurl}{IBM Quantum, z rotation and relative phase}}{13}{Slide 13}
+\SourceRow{346}{Shift}{\href{\Shifturl}{Schuld et al., analytic gradients on quantum hardware}}{38}{Slide 38}
+\SourceRow{400}{Solver}{\href{\DQCurl}{Kyriienko, Paine and Elfving, differentiable circuits}}{41}{Slide 41}
+\SourceRow{454}{Fit}{\href{\Sciurl}{SciPy, bounded nonlinear least squares}}{48}{Slide 48}
+\SourceRow{508}{AMM 07}{\href{\PINNurl}{De Corato, physics-informed neural networks}}{59}{Slide 59}
+\SourceRow{562}{Lab}{\href{\Laburl}{Module 10, coefficients, experiments and checks}}{72}{Slide 72}
+\Scrivi{52}{609}{19.5}{secondario}{Select a title for the source or a page number for the example. Further references appear in the teaching notes.}
+\end{PaginaACQ}
+\LectureNote{Lecture 15 and the AMM course plan use different examples. The first uses three moving angles and weekly observations. The second uses four moving angles and three fixed phases on an annual clock.}
+{For the classroom demonstration start from the three-gate identity. The annual circuit is an adaptation for this course. The numerical results are from the supplied experiments reproduced with the accompanying code.}
+{M. De Corato, Lecture 15, pp. 24–25. The two research articles develop the shift rule and the differentiable-circuit approach. The exercise numbers refer to the present booklet.}
+\end{frame}
+\end{document}

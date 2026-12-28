@@ -1,0 +1,133 @@
+% AMM. Shared page geometry and content for print and teacher editions.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,graphicx,adjustbox,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,plotmarks,positioning}
+\usepackage[hidelinks]{hyperref}
+\setsansfont{ibm-plex-sans-400.ttf}[Path=comune/fonts/,BoldFont=ibm-plex-sans-600.ttf,ItalicFont=ibm-plex-sans-400.ttf,ItalicFeatures={FakeSlant=.18}]
+\setmonofont{ibm-plex-mono-500.ttf}[Path=comune/fonts/]
+\newfontfamily\displayfont{chakra-petch-700.ttf}[Path=comune/fonts/]
+\setmathfont{Latin Modern Math}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{writing}{HTML}{152733}
+\definecolor{primary}{HTML}{006C9C}
+\definecolor{secondary}{HTML}{A44A0C}
+\definecolor{tertiary}{HTML}{00776A}
+\definecolor{dimline}{HTML}{536677}
+\definecolor{thinrule}{HTML}{D6E3E9}
+\colorlet{testata}{primary!8!white}\colorlet{corsoRosa}{secondary!6!white}\colorlet{grigio}{dimline}\colorlet{paper}{white}
+
+\colorlet{sfondo}{white}\colorlet{testo}{writing}\colorlet{chiaro}{writing}
+\colorlet{secondario}{dimline}\colorlet{corsoTesto}{writing}\colorlet{corsoGrigio}{dimline}
+\colorlet{azzurro}{primary}\colorlet{ambra}{secondary}\colorlet{pianoTeorico}{tertiary}
+\colorlet{griglia}{thinrule}\colorlet{bordo}{primary!50!white}
+\colorlet{corsoRosso}{red!70!black}\colorlet{corsoRossoScuro}{red!70!black}
+\colorlet{pianoFisico}{primary}\colorlet{pianoCodice}{secondary}
+\colorlet{corsoVerdeChiaro}{tertiary!9!white}
+\colorlet{fondoA}{primary!6!white}\colorlet{fondoB}{secondary!6!white}
+\newcommand{\Lingua}[2]{#2}
+\input{comune/grafici.tex}
+\input{comune/circuit.tex}
+\newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
+\hypersetup{pdftitle={AMM 10. A circuit for the logistic curve. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{empty}
+\newcommand{\rubric}[1]{{\ttfamily\small\color{primary}#1}}
+\newcommand{\ruleline}{\par{\color{thinrule}\hrule height .7pt}\par}
+\newcommand{\headrow}[1]{%
+\noindent\raisebox{-.32\height}{\colorbox{writing}{\includegraphics[height=18pt]{comune/marchio.pdf}}}\hspace{9pt}{\displayfont\large ARS MODELLANDI MATHEMATICA}\hfill\rubric{10\quad / \quad #1}\par\vspace{7pt}\ruleline\vspace{12pt}}
+\newcommand{\footrow}{\par\vfill\ruleline\vspace{8pt}
+{\footnotesize\color{dimline} M. De Corato\quad / \quad AMM\quad / \quad\kind\hfill\hyperlink{contents}{\textcolor{primary}{Contents}}\qquad\hyperlink{reference}{\textcolor{primary}{Reference}}\qquad{\ttfamily\thepage\ / 22}}\par\newpage}
+\newcommand{\SectionTitle}[1]{{\displayfont\fontsize{28}{32}\selectfont #1\par}\vspace{9pt}}
+\newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
+\newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
+\newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
+\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
+\draw[dimline,->] (0,0)--(5.77,0);
+\draw[dimline,->] (0,0)--(0,4.77);
+\end{tikzpicture}}
+\newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
+\newcommand{\Problem}[8]{%
+\begin{minipage}[t][307pt][t]{\linewidth}
+\hypertarget{ex#1}{}%
+\makebox[40pt][l]{\displayfont\Large\color{primary}#1}\adjustbox{max width=.70\linewidth}{\displayfont\large #2}\hfill\rubric{#8}\par\vspace{7pt}
+\begin{minipage}[t]{\linewidth}\raggedright\fontsize{11.1}{14.3}\selectfont #3\end{minipage}\par\vspace{11pt}
+\begin{minipage}[c]{.59\linewidth}
+\raggedright\fontsize{10.8}{14.1}\selectfont
+\ifanswers
+\promptlabel{METHOD}#4\par\medskip
+\promptlabel{PITFALL}#5\par\medskip
+\promptlabel{CHECK}#6
+\else
+\rubric{WORKING}\par\vspace{7pt}
+\foreach \row in {1,...,7}{\vspace{19pt}\ruleline}
+\fi
+\end{minipage}\hfill
+\begin{minipage}[c]{.39\linewidth}\centering
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\end{minipage}\par\vfill
+\ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
+{\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
+\end{minipage}\par}
+\newcommand{\kk}[1]{\lvert #1\rangle}
+\newcommand{\vvv}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\mq}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\providecommand{\Var}{\operatorname{Var}}
+\begin{document}
+\color{writing}\raggedright
+\hypertarget{contents}{}\pdfbookmark[0]{A circuit for the logistic curve}{start}
+\headrow{QUANTUM COMPUTING}
+\SectionTitle{\kind}
+{\large A circuit for the logistic curve\par}\vspace{14pt}
+\ifanswers Each solution gives a calculation, a likely error and a check. The pages match the student edition. Ask the class to predict the sign and units of an answer before revealing its value.
+\else
+Write down the time unit and the carrying capacity before you begin. Give a signed difference whenever you compare a prediction with the reference. Keep full precision until the last step.
+\fi\par
+\vspace{19pt}\lead{Problem class}
+Choose two angles in \E{2}. Test the weekly slope in \E{4}, derive the angle equation in \E{5} and add amplitudes in \E{7}. Recover a phase in \E{9}, change coordinates in \E{12} and remove the phase gates in \E{14}.\par\medskip
+Differentiate in \E{18} and \E{19}. Test a tangent in \E{21} and the fourth week in \E{24}. Separate two grids in \E{26}, build a one-unit solution in \E{29} and check the forecast in \E{32}. Finish with a bound in \E{36} and count preparations in \E{39}.\par
+\vspace{18pt}\lead{Find a problem}
+\entry{1}{01–08}{One rotation, weekly growth and two paths}
+\entry{9}{09–16}{Phases, time coordinates and Bloch vectors}
+\entry{17}{17–24}{Shift rules, tangents and a reserved week}
+\entry{25}{25–32}{Loss, interpolation and extrapolation}
+\entry{33}{33–40}{Seasonal growth, residual bounds and sampling}
+\vspace{12pt}\lead{Conventions}
+The weekly population starts at 20 with capacity 100. The lake starts at 150 fish with capacity 600. Angles are in radians. A shot means a fresh preparation and a measurement in the computational basis.
+\vfill{\small\color{dimline}Select a number to open an exercise. The next page collects the notation and equations for both time scales.}\par
+\footrow
+\hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
+\headrow{REFERENCE SHEET}
+\SectionTitle{Five checks}
+\lead{1\quad Choose the clock}
+For a stock $N=Kp$ and a rate $r(t)$ per unit time, write $A(t)=\int_0^t r(u)\,du$. The weekly rate is $\ln 2$. The lake has rate 1 or $1+0.4\cos(\pi t/2)$ per year.
+\[
+ p'=r(t)p(1-p),\qquad p(t)=\left[1+\frac{1-p(0)}{p(0)}e^{-A(t)}\right]^{-1}.
+\]
+\lead{2\quad Read the probability}
+Start in ket zero. Apply rotations about $y,z,y$ through $a,b,c$, in that order. The final Bloch coordinate is $z$. With only the first gate, the probability of one is $\sin^2(a/2)$.
+\[
+ p=\frac{1-z}{2}=\frac{1-\cos a\cos c+\sin a\sin c\cos b}{2}.
+\]
+\lead{3\quad Differentiate one gate at a time}
+Write $p_i^\pm$ for the readout after shifting only angle $q_i$ by $\pm\pi/2$. For the annual circuit $q_i=a_i(t/2-1)+b_i$ at the four moving gates.
+\[
+ p'(t)=\frac12\sum_i q_i'(t)(p_i^+-p_i^-)=\frac14\sum_i a_i(p_i^+-p_i^-).
+\]
+\lead{4\quad Separate the errors}
+For a trial fraction $u$ let $R=u'-r(t)u(1-u)$. The fitting loss uses $m$ dates. The signed stock error uses the reference at an independent date.
+\[
+ J=(u(0)-p(0))^2+\frac1m\sum_{j=1}^m R(t_j)^2,\qquad e_N(t)=K\,[u(t)-p(t)].
+\]
+\lead{5\quad Count independent preparations}
+With $M$ independent shots at each setting, the sample proportion estimates $p$. One unshifted circuit and eight shifts give a residual at a single date.
+\[
+ \operatorname{SD}(K\hat p)=K\sqrt{\frac{p(1-p)}{M}},\qquad \text{preparations for one loss}=(9m+1)M.
+\]
+\vfill\ruleline\vspace{8pt}{\small\color{dimline}The fitted curves use ideal probabilities. Only the sampling exercises introduce a finite number of shots.}\par
+\footrow
+\input{comune/problems.tex}
+\end{document}
