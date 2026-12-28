@@ -19,9 +19,7 @@ window.showCourse = function(route) {
   const modeNames = {'moduli':'Lecture','problems':'Problem class','further':'Further developments','esercizi':'Computational laboratory'};
   const modes = () => '<nav class="modes" aria-label="Study modes">'+Object.entries(modeNames).map(([id,k])=>link('#'+id,k)).join('')+'</nav>';
   const sessionLinks = n => meetings.map((s,i)=>s.m===n?link('#session/'+(i+1),kind(i+1)+' '+pad(i+1)):'').join('');
-  const labIds = ['','','lake','oscillator','oscillator','oscillator','lake','network','inverse','interference','starts'];
   const labNames = {lake:'Crossing dates',network:'Between tests',inverse:'A hidden census',interference:'Two paths',starts:'Five starts',oscillator:'The same oscillator'};
-  const experiment = n => labIds[n]?link('#'+labIds[n],labNames[labIds[n]]):study(1,61,'Critical orbits');
   const sign = '<p class="note">Time in years. Stock N in fish, fraction u = N/600. Signed error = prediction − reference. Module 06, slides 35–37, derives the recurrence with the reverse sign. Negate e before comparing it with lake.csv. The separate weekly example uses capacity 100 and starts at 20.</p>';
   const table = (labels,rows,caption) => `<div class="scroll" tabindex="0" role="region" aria-label="${caption}"><table><caption>${caption}</caption><thead><tr>${labels.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
   const pdfGuide=link(guide+'Teaching_guide.pdf','Teaching guide · PDF');
@@ -95,7 +93,7 @@ window.showCourse = function(route) {
       reason.className=ok?'right':'retry';
       reason.textContent=(ok?'Correct. ':'Try again. ')+w.options[state.choice][1];
       worked.innerHTML=chapter('Compare your work',w.tasks.map(([,a],j)=>reveal('Calculation '+(j+1),'<p>'+a+'</p>')).join('')+
-        links(slide(s.m,w.page,'Review slide '+w.page),experiment(s.m),link(pageURL(workbookKey,Math.ceil(i/3)),'Solutions · PDF')));
+        links(slide(s.m,w.page,'Review slide '+w.page),labLink(i),link(pageURL(workbookKey,Math.ceil(i/3)),'Solutions · PDF')));
     }
     main.querySelectorAll('.working').forEach((field,j)=>{
       field.value=state.notes[j];
@@ -126,9 +124,83 @@ window.showCourse = function(route) {
     };
     feedback();
   }
+  const practicals=window.AMM_PRACTICALS;
+  const labLink=i=>link('#lab/'+i,'Experiment '+pad(i)+' · '+practicals[i-1].title);
+  const relatedCases=['','','','lake','lake','','oscillator','oscillator','','oscillator','','lake','network','inverse','interference','lake'];
+  function labIndex(){
+    return hero('15 meetings · 10 modules','Class experiments','Start with the setting on your worksheet. Predict what will happen, change one quantity and compare the results. Each experiment links back to the corresponding lecture and problem.')+
+      links(link('#calendar','Meeting plans'),link('#workbook','Student workbook'),link('#esercizi','Module laboratories'))+
+      practicals.map((lab,j)=>{
+        const m=meetings[j];
+        return `<a class="meeting" href="#lab/${j+1}"><span class="num">${pad(j+1)}</span><strong>${lab.title}</strong><span>Module ${pad(m.m)}</span><span>${m.date}</span><small>Lab ${pad(j+1)}</small>${arrow}</a>`;
+      }).join('');
+  }
+  function labPage(i){
+    const lab=practicals[i-1],s=meetings[i-1],n=s.m;
+    const topic=mod(n).slides[lab.page-1];
+    const controls=lab.controls.map(([name,min,max,step,start],j)=>
+      `<div class="dial"><label for="dial${j}">${name}</label><output id="value${j}" for="dial${j}">${start}</output>
+      <input id="dial${j}" type="range" min="${min}" max="${max}" step="${step}" value="${start}"></div>`).join('');
+    const presets=lab.presets.map(([name],j)=>`<button type="button" class="preset" data-case="${j}">${name}</button>`).join('');
+    const other=relatedCases[i];
+    const lesson=`<div class="reference"><figure><a href="${homeURL(n)}#lezione/${topic[1]}">
+      <img src="${mod(n).root}sito/figures/${topic[1]}.svg" alt="Lecture diagram for ${topic[2]}"></a>
+      <figcaption>Lecture example · ${topic[2]}</figcaption></figure>
+      <div><h3>From the lecture</h3>${links(study(n,lab.page,'Study the example'),slide(n,lab.page),link(pageURL(notes(n),lab.page),'Notes '+lab.page))}
+      ${links(link(homeURL(n)+'#laboratory','Module laboratory'),other?link('#'+other,labNames[other]):'',i===15?link('#starts','Compare five starts'):'')}</div></div>`;
+    return hero('Experiment '+pad(i)+' / 15 · Module '+pad(n),lab.title,lab.question)+
+      links(link('#lab','All experiments'),taskLink(i),link('#session/'+i,'Meeting plan'))+
+      `<section class="practical" aria-label="Experiment controls"><div class="sliders">${controls}</div>
+        <div class="lab-presets"><button type="button" class="preset" data-case="-1">Initial settings</button>${presets}</div>
+        <div class="actions"><button type="button" class="btn" id="calculate" aria-expanded="false" aria-controls="observations">Show results</button><span id="lab-mode">Make a prediction first.</span></div>
+        <div id="observations" hidden><div id="evidence"></div><p id="interpretation" role="status"></p>
+        ${reveal('Why this happens','<p>'+lab.reason+'</p>')}</div>
+      </section>`+
+      '<div id="lab-reference" hidden>'+lesson+'</div>'+
+      '<div class="travel">'+(i>1?link('#lab/'+(i-1),'← Previous experiment'):link('#esercizi','← Laboratory'))+
+      link('#workbook/'+i,'Worksheet '+pad(i))+(i<15?link('#lab/'+(i+1),'Next experiment →','btn ghost'):link('#assessment','Final problems →','btn ghost'))+'</div>';
+  }
+  function bindLab(i){
+    const lab=practicals[i-1],panel=main.querySelector('#observations');
+    const inputs=[...main.querySelectorAll('.dial input')];
+    const buttons=[...main.querySelectorAll('[data-case]')];
+    const button=main.querySelector('#calculate');
+    const initial=lab.controls.map(c=>c[4]);
+    const settings=key=>key<0?initial:lab.presets[key].slice(1);
+    function show(){
+      const values=inputs.map(e=>Number(e.value));
+      inputs.forEach((e,j)=>{main.querySelector('#value'+j).value=e.value;});
+      for(const b of buttons){
+        b.setAttribute('aria-pressed',String(settings(+b.dataset.case).every((v,k)=>v===values[k])));
+      }
+      if(panel.hidden)return;
+      const r=lab.run(...values);
+      main.querySelector('#evidence').innerHTML=table(r.headers,r.rows,'Calculated values');
+      main.querySelector('#interpretation').textContent=r.conclusion;
+    }
+    inputs.forEach(e=>e.oninput=show);
+    buttons.forEach(b=>b.onclick=()=>{
+      settings(+b.dataset.case).forEach((value,k)=>{inputs[k].value=value;});
+      show();
+    });
+    button.onclick=()=>{
+      panel.hidden=!panel.hidden;
+      main.querySelector('#lab-reference').hidden=panel.hidden;
+      button.setAttribute('aria-expanded',String(!panel.hidden));
+      button.textContent=panel.hidden?'Show results':'Hide results';
+      main.querySelector('#lab-mode').textContent=panel.hidden?'Make a prediction first.':'Results update as you change the settings.';
+      if(panel.hidden){
+        main.querySelector('#evidence').replaceChildren();
+        main.querySelector('#interpretation').textContent='';
+        panel.querySelector('details').open=false;
+      }
+      show();
+    };
+    show();
+  }
   function calendar(){
     return hero('February & March · 38 hours','15 meetings','Five lectures with problem classes, followed by five instructor-led demonstrations. Choose a meeting for the board plan, slides, exercises and a final check.')+
-      links(link('#workbook','Student workbook'),link(workbookPDF,'Student PDF'),pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
+      links(link('#workbook','Student workbook'),link('#lab','Class experiments'),link(workbookPDF,'Student PDF'),pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
       meetings.map((s,i)=>([0,6,10].includes(i)?'<div class="section"><h2>'+({0:'Complex numbers and scalar equations',6:'Systems and transforms',10:'Numerical methods, PINNs and circuits'})[i]+'</h2></div>':'')+entry(s,i+1)).join('');
   }
   function session(i){
@@ -144,7 +216,7 @@ window.showCourse = function(route) {
     const before=i>1?link('#session/'+(i-1),'← Previous meeting'):link('#corso','← Course');
     const extra=i===14?links(slide(1,104,'M01 · Phase'),slide(1,105,'M01 · Interference')):i===13?links(slide(2,105,'M02 · Essex')):'';
     return hero('Meeting '+pad(i)+' / 15 · '+s.date+' · '+time(i)+' · '+kind(i),s.title,s.question)+
-      links(taskLink(i),link('#calendar','15 meetings'),link(homeURL(n),'Module '+pad(n)),experiment(n),link(pageURL(guide+'Teaching_guide.pdf',i+1),'Print this plan'))+extra+
+      links(taskLink(i),link('#calendar','15 meetings'),link(homeURL(n),'Module '+pad(n)),labLink(i),link(pageURL(guide+'Teaching_guide.pdf',i+1),'Print this plan'))+extra+
       (i>10?'<p class="note">Write a prediction before the demonstration. The practice booklet is available for independent work.</p>':'')+
       '<div class="section"><h2>At the board</h2></div>'+plan+
       chapter('One last question','<p>'+s.check+'</p>'+reveal('Check your reasoning','<p>'+s.answer+'</p>'),'Check')+
@@ -177,7 +249,7 @@ window.showCourse = function(route) {
       <p class="lead">A lake holds 150 fish. Two growth laws agree at every scheduled census. Will they give the same answer when a decision falls between dates?</p>
       <div class="actions">${link('#calendar','15 meetings →','btn')}${link('#workbook','Student workbook','btn ghost')}</div>
       <p class="credit">Marzio De Corato · Università Cattolica del Sacro Cuore</p></div>${graph()}</div>`+
-      modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
+      modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#lab','15 experiments'),link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
   }
   function directoryView(){
     const intro={moduli:'Open a module or follow its meeting plan. Teaching notes use the same page numbers as the slides.',problems:'Try the exercises before opening the solutions. The five problem classes select exercises in teaching order. The later booklets accompany demonstrations.',further:'Work beyond the classroom sequence. Each link opens a question with a diagram and a worked answer. A meeting can also draw on these pages.',esercizi:'Begin with a prediction. Run the interactive cases here or open a module for Python code, reference output and data.'};
@@ -190,10 +262,10 @@ window.showCourse = function(route) {
         const more=[...new Set(meetings.filter(s=>s.m===n).flatMap(s=>s.more))];
         body=links(...more.map(p=>study(n,p,p+' · '+(Array.isArray(m.slides[p-1])?m.slides[p-1][0]:m.slides[p-1]))));
       }
-      if(route==='esercizi') body=links(link(homeURL(n)+'#laboratory','Module lab'),experiment(n),link(repo+m.root+'Laboratorio','Python & data'));
+      if(route==='esercizi') body=links(...meetings.flatMap((s,i)=>s.m===n?[labLink(i+1)]:[]))+links(link(homeURL(n)+'#laboratory','Module lab'),link(repo+m.root+'Laboratorio','Python & data'));
       return chapter(m.title,body+links(sessionLinks(n)),'Module '+pad(n));
     }).join('');
-    return hero('Ten modules',modeNames[route],intro[route])+modes()+(route==='esercizi'?links(...Object.entries(labNames).map(([id,name])=>link('#'+id,name)))+sign:'')+cards;
+    return hero('Ten modules',modeNames[route],intro[route])+modes()+(route==='esercizi'?links(link('#lab','15 class experiments →','btn'),...Object.entries(labNames).map(([id,name])=>link('#'+id,name)))+sign:'')+cards;
   }
   function lake(){
     return hero('Modules 02, 06, 07 & 10','Will the lake reach 450 in time?','A lake starts with 150 fish and has capacity 600. There is no catch. Predict the stock at year 2.25 before moving the slider.')+
@@ -347,12 +419,19 @@ window.showCourse = function(route) {
       chapter('Reproduce the comparisons','<pre>python3 Corso/Guide/compare.py --check</pre><p>Uses the standard library, the two laboratory scripts and their saved coefficients. Omit --check to regenerate the tables. The printable guides use the same meeting plans and questions as the site.</p>'+links(link(repo+'Corso/Guide','Guide sources'),link(guide+'compare.py','Python'),link(guide+'lake.tex','TikZ')))+
       edition.map(m=>chapter(m.title,links(link(repo+m.root+'Sorgenti','TeX'),link(repo+m.root+'Laboratorio','Lab'),link(homeURL(m.id),'Study guide')),'Module '+pad(m.id))).join('');
   }
-  const pages={corso:home,calendar,workbook,assessment,oscillator,economics,interference,lake,network,inverse,starts,archive:archiveView,libri:bibliographyView,sorgenti:sourceView};
+  const pages={corso:home,lab:labIndex,calendar,workbook,assessment,oscillator,economics,interference,lake,network,inverse,starts,archive:archiveView,libri:bibliographyView,sorgenti:sourceView};
   const match=route.match(/^session\/([1-9]|1[0-5])$/);
   const student=route.match(/^workbook\/([1-9]|1[0-5])$/);
-  const page=Object.hasOwn(pages,route)?pages[route]:Object.hasOwn(modeNames,route)?directoryView:match?()=>session(+match[1]):student?()=>worksheet(+student[1]):home;
+  const practical=route.match(/^lab\/([1-9]|1[0-5])$/);
+  let page=home;
+  if(Object.hasOwn(pages,route))page=pages[route];
+  else if(Object.hasOwn(modeNames,route))page=directoryView;
+  else if(match)page=()=>session(+match[1]);
+  else if(student)page=()=>worksheet(+student[1]);
+  else if(practical)page=()=>labPage(+practical[1]);
   main.innerHTML=page();
   if(student)bindWorksheet(+student[1]);
+  if(practical)bindLab(+practical[1]);
   for(const area of main.querySelectorAll('.scroll')){
     if(area.scrollWidth>area.clientWidth) area.setAttribute('data-wide','');
   }

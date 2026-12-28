@@ -37,6 +37,16 @@ Page numbers follow the meetings. Each page has two calculations and a question 
 
 The online checks give feedback for each choice. The written calculations are for self-review. Download your text before closing the tab.
 
+## Class experiments
+
+[Open all fifteen experiments](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab). Each meeting and worksheet has its own investigation. Choose a setting, make a prediction, then select **Show results**. The calculated values change with the controls. The diagram below them comes from the linked lecture and illustrates the original example.
+
+- [Meeting 05](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab/5) varies a fishing quota on either side of the recovery threshold.
+- [Meeting 06](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab/6) shifts a sensor to detect a growing oscillation.
+- [Meeting 12](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab/12) compares midpoint grids that miss or reveal a hidden error.
+- [Meeting 13](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab/13) compares two ways of fitting the missing census before revealing the observation.
+- [Meeting 15](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab/15) tests whether the counting precision can distinguish two growth laws.
+
 ## Ten modules
 
 The revised course begins with complex arithmetic and uses initial value problems to compare models. Each study page includes questions, figures, a numerical laboratory and four matching documents.
