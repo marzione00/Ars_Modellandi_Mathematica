@@ -31,23 +31,8 @@ window.showCourse = function(route) {
   const workbookKey=guide+'Workbook_key.pdf';
   const worksheetPath=i=>'#workbook/'+i;
   const taskLink=i=>link(worksheetPath(i),'Student worksheet '+pad(i));
-  const drafts=window.ammDrafts ||= new Map();
-  function getDraft(i){
-    if(drafts.has(i))return drafts.get(i);
-    const draft={notes:['',''],choice:null,checked:false};
-    try {
-      const value=JSON.parse(sessionStorage.getItem('amm.worksheet.v1.'+i));
-      if(Array.isArray(value?.notes)&&value.notes.length===2&&value.notes.every(x=>typeof x==='string')){
-        draft.notes=value.notes;
-        if([0,1,2].includes(value.choice)){
-          draft.choice=value.choice;
-          draft.checked=value.checked===true;
-        }
-      }
-    } catch { /* The in-memory copy also works when storage is disabled. */ }
-    drafts.set(i,draft);
-    return draft;
-  }
+  const book=window.AMM_NOTEBOOK, getDraft=book.worksheet;
+  const myWork=link('#notebook','My work');
   function workbook(){
     const rows=workbookData.map((w,j)=>{
       const state=getDraft(j+1),s=meetings[j];
@@ -56,7 +41,7 @@ window.showCourse = function(route) {
       return `<a class="meeting" href="${worksheetPath(j+1)}"><span class="num">${pad(j+1)}</span><strong>${w.title}</strong><span>Module ${pad(s.m)}</span><span>${s.date}</span><small>${status}</small>${arrow}</a>`;
     });
     return hero('15 meetings · 30 problems','Student workbook','Each worksheet has two calculations and a question about the result. Work on paper or type in this tab. Choose an answer to see why it works or where to look again.')+
-      links(link(workbookPDF,'Student workbook · PDF'),link('#calendar','Meeting plans'),link('#workbook/1','Start with the square →'))+
+      links(myWork,link(workbookPDF,'Student workbook · PDF'),link('#calendar','Meeting plans'),link('#workbook/1','Start with the square →'))+
       rows.join('')+reveal('After attempting the worksheets',links(link(workbookKey,'Worked solutions · PDF'),link('#assessment','Final problems')));
   }
   function worksheet(i){
@@ -68,8 +53,8 @@ window.showCourse = function(route) {
     const before=i===1?link('#workbook','← All worksheets'):link(worksheetPath(i-1),'← Previous');
     const after=i===15?link('#assessment','Final problems →','btn'):link(worksheetPath(i+1),'Next worksheet →','btn');
     return hero('Worksheet '+pad(i)+' / 15 · Module '+pad(s.m)+' · '+s.date,w.title,w.given)+
-      links(link('#workbook','All worksheets'),link(pageURL(workbookPDF,i),'Worksheet '+pad(i)+' · PDF'),link('#session/'+i,'Meeting plan'))+
-      '<p class="note" id="draft-status">Your working stays in this tab. Save a copy before closing it.</p>'+
+      links(myWork,link('#workbook','All worksheets'),link(pageURL(workbookPDF,i),'Worksheet '+pad(i)+' · PDF'),link('#session/'+i,'Meeting plan'))+
+      '<p class="note" id="draft-status">Before closing this tab, save progress in My work to reopen your calculations later.</p>'+
       fields+chapter('Check your reasoning',check,'One answer')+
       '<section id="worked" hidden></section>'+
       '<div class="travel"><button type="button" class="btn ghost" id="save-work">Save my work · TXT</button>'+before+after+'</div>';
@@ -87,8 +72,9 @@ window.showCourse = function(route) {
     const form=main.querySelector('#self-check'),reason=form.querySelector('#reason');
     const worked=main.querySelector('#worked');
     function storeDraft(){
-      try {sessionStorage.setItem('amm.worksheet.v1.'+i,JSON.stringify(state));}
-      catch {main.querySelector('#draft-status').textContent='Storage is off. Save a copy before leaving or reloading this page.';}
+      if(!book.saveWorksheet(i,state)){
+        main.querySelector('#draft-status').textContent='Tab storage is unavailable. Save progress in My work before leaving or reloading this page.';
+      }
     }
     function feedback(){
       worked.hidden=!state.checked;
@@ -132,7 +118,7 @@ window.showCourse = function(route) {
   const relatedCases=['','','','lake','lake','','oscillator','oscillator','','oscillator','','lake','network','inverse','interference','lake'];
   function labIndex(){
     return hero('15 meetings · 10 modules','Class experiments','Load the suggested pair or keep your own settings as A. Change one quantity for B, write a prediction and compare the results. Download the data or a report with your notes.')+
-      links(link('#calendar','Meeting plans'),link('#workbook','Student workbook'),link('#esercizi','Module laboratories'))+
+      links(myWork,link('#calendar','Meeting plans'),link('#workbook','Student workbook'),link('#esercizi','Module laboratories'))+
       practicals.map((lab,j)=>{
         const m=meetings[j];
         return `<a class="meeting" href="#lab/${j+1}"><span class="num">${pad(j+1)}</span><strong>${lab.title}</strong><span>Module ${pad(m.m)}</span><span>${m.date}</span><small>Lab ${pad(j+1)}</small>${arrow}</a>`;
@@ -153,7 +139,7 @@ window.showCourse = function(route) {
       <div><h3>From the lecture</h3>${links(study(n,lab.page,'Study the example'),slide(n,lab.page),link(pageURL(notes(n),lab.page),'Notes '+lab.page))}
       ${links(link(homeURL(n)+'#laboratory','Module laboratory'),other?link('#'+other,labNames[other]):'',i===15?link('#starts','Compare five starts'):'')}</div></div>`;
     return hero('Experiment '+pad(i)+' / 15 · Module '+pad(n),lab.title,lab.question)+
-      links(link('#lab','All experiments'),taskLink(i),link('#session/'+i,'Meeting plan'))+
+      links(myWork,link('#lab','All experiments'),taskLink(i),link('#session/'+i,'Meeting plan'))+
       `<section class="practical" aria-label="Experiment controls">
         <div class="guided-pair">
           <div><h2>Compare two runs</h2><p>${pair.question}</p></div>
@@ -171,7 +157,7 @@ window.showCourse = function(route) {
         <div class="lab-writing">
           <label for="lab-prediction">My prediction <small>Optional</small></label>
           <textarea id="lab-prediction" rows="2" aria-describedby="lab-privacy"></textarea>
-          <p id="lab-privacy">Your settings and notes stay in this tab. Download a report before closing it.</p>
+          <p id="lab-privacy">Before closing this tab, save progress in My work to keep your settings and notes.</p>
         </div>
         <div class="actions"><button type="button" class="btn" id="calculate" aria-expanded="false" aria-controls="observations">Show results</button></div>
         <div id="observations" hidden>
@@ -201,7 +187,7 @@ window.showCourse = function(route) {
     const settings=key=>key<0?initial:lab.presets[key].slice(1);
     function save(){
       if(!comparison.save(i,state)){
-        el('lab-privacy').textContent='Tab storage is unavailable. Download your report before reloading or leaving this page.';
+        el('lab-privacy').textContent='Tab storage is unavailable. Save progress in My work before reloading or leaving this page.';
       }
     }
     function show(){
@@ -287,7 +273,7 @@ window.showCourse = function(route) {
   }
   function calendar(){
     return hero('February & March · 38 hours','15 meetings','Five lectures with problem classes, followed by five instructor-led demonstrations. Choose a meeting for the board plan, slides, exercises and a final check.')+
-      links(link('#workbook','Student workbook'),link('#lab','Class experiments'),link(workbookPDF,'Student PDF'),pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
+      links(myWork,link('#workbook','Student workbook'),link('#lab','Class experiments'),link(workbookPDF,'Student PDF'),pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
       meetings.map((s,i)=>([0,6,10].includes(i)?'<div class="section"><h2>'+({0:'Complex numbers and scalar equations',6:'Systems and transforms',10:'Numerical methods, PINNs and circuits'})[i]+'</h2></div>':'')+entry(s,i+1)).join('');
   }
   function session(i){
@@ -303,7 +289,7 @@ window.showCourse = function(route) {
     const before=i>1?link('#session/'+(i-1),'← Previous meeting'):link('#corso','← Course');
     const extra=i===14?links(slide(1,104,'M01 · Phase'),slide(1,105,'M01 · Interference')):i===13?links(slide(2,105,'M02 · Essex')):'';
     return hero('Meeting '+pad(i)+' / 15 · '+s.date+' · '+time(i)+' · '+kind(i),s.title,s.question)+
-      links(taskLink(i),link('#calendar','15 meetings'),link(homeURL(n),'Module '+pad(n)),labLink(i),link(pageURL(guide+'Teaching_guide.pdf',i+1),'Print this plan'))+extra+
+      links(myWork,taskLink(i),link('#calendar','15 meetings'),link(homeURL(n),'Module '+pad(n)),labLink(i),link(pageURL(guide+'Teaching_guide.pdf',i+1),'Print this plan'))+extra+
       (i>10?'<p class="note">Write a prediction before the demonstration. The practice booklet is available for independent work.</p>':'')+
       '<div class="section"><h2>At the board</h2></div>'+plan+
       chapter('One last question','<p>'+s.check+'</p>'+reveal('Check your reasoning','<p>'+s.answer+'</p>'),'Check')+
@@ -334,7 +320,7 @@ window.showCourse = function(route) {
     return `<div class="hero launch"><div><div class="kicker">UNICATT · 15 meetings · 38 hours</div>
       <h1>Differential Equations <span>and Mathematical Modelling</span></h1>
       <p class="lead">A lake holds 150 fish. Two growth laws agree at every scheduled census. Will they give the same answer when a decision falls between dates?</p>
-      <div class="actions">${link('#calendar','15 meetings →','btn')}${link('#workbook','Student workbook','btn ghost')}</div>
+      <div class="actions">${link('#calendar','15 meetings →','btn')}${link('#workbook','Student workbook','btn ghost')}${myWork}</div>
       <p class="credit">Marzio De Corato · Università Cattolica del Sacro Cuore</p></div>${graph()}</div>`+
       modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#lab','15 experiments'),link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
   }
@@ -506,7 +492,7 @@ window.showCourse = function(route) {
       chapter('Reproduce the comparisons','<pre>python3 Corso/Guide/compare.py --check</pre><p>Uses the standard library, the two laboratory scripts and their saved coefficients. Omit --check to regenerate the tables. The printable guides use the same meeting plans and questions as the site.</p>'+links(link(repo+'Corso/Guide','Guide sources'),link(guide+'compare.py','Python'),link(guide+'lake.tex','TikZ')))+
       edition.map(m=>chapter(m.title,links(link(repo+m.root+'Sorgenti','TeX'),link(repo+m.root+'Laboratorio','Lab'),link(homeURL(m.id),'Study guide')),'Module '+pad(m.id))).join('');
   }
-  const pages={corso:home,lab:labIndex,calendar,workbook,assessment,oscillator,economics,interference,lake,network,inverse,starts,archive:archiveView,libri:bibliographyView,sorgenti:sourceView};
+  const pages={corso:home,notebook:()=>book.page(slide),lab:labIndex,calendar,workbook,assessment,oscillator,economics,interference,lake,network,inverse,starts,archive:archiveView,libri:bibliographyView,sorgenti:sourceView};
   const match=route.match(/^session\/([1-9]|1[0-5])$/);
   const student=route.match(/^workbook\/([1-9]|1[0-5])$/);
   const practical=route.match(/^lab\/([1-9]|1[0-5])$/);
@@ -517,6 +503,7 @@ window.showCourse = function(route) {
   else if(student)page=()=>worksheet(+student[1]);
   else if(practical)page=()=>labPage(+practical[1]);
   main.innerHTML=page();
+  if(route==='notebook')book.bind(main,saveText,slide);
   if(student)bindWorksheet(+student[1]);
   if(practical)bindLab(+practical[1]);
   for(const area of main.querySelectorAll('.scroll')){

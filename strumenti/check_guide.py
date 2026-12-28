@@ -45,9 +45,11 @@ def check():
     assert len(tasks) == 3 and all(sum(x[0] for x in a['items']) == 10 for a in tasks)
     assert [x[0] for x in tasks[0]['items']] == [3,3,2,2]
     portal = (ROOT/'index.html').read_text(encoding='utf-8')
-    assert portal.index('src="sito/practicals.js"') < portal.index('src="sito/comparisons.js"') < portal.index('src="sito/teaching.js"')
+    assert portal.index('src="sito/practicals.js"') < portal.index('src="sito/comparisons.js"') < portal.index('src="sito/notebook.js"') < portal.index('src="sito/teaching.js"')
+    assert 'href="#notebook"' in portal
     if shutil.which('node'):
         subprocess.run(['node',str(ROOT/'strumenti/check_practicals.cjs')],check=True)
+        subprocess.run(['node',str(ROOT/'strumenti/check_notebook.cjs')],check=True)
     else:
         print('Node.js unavailable. Skipped interactive model tests.')
     worksheets = read('workbook.js')

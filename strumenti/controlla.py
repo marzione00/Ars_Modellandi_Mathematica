@@ -20,7 +20,7 @@ SITE = 'https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/'
 
 def check_study_links(course, ids, counts):
     routes = {'corso', 'moduli', 'sorgenti', 'esercizi', 'libri'}
-    routes.update({'lab','workbook','calendar','assessment','further','problems','economics','archive','archive-readings',
+    routes.update({'lab','notebook','workbook','calendar','assessment','further','problems','economics','archive','archive-readings',
                    'archive-sources','archive-labs','lake','starts','network','inverse','oscillator','interference'})
     routes.update(f'lab/{i}' for i in range(1,16))
     routes.update(f'workbook/{i}' for i in range(1,16))
