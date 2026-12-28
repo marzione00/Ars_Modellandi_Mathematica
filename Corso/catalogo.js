@@ -5341,5 +5341,509 @@ window.AMM_EDITION = [
    "Index VI",
    "Readings and source examples"
   ]
+ },
+ {
+  "id": 10,
+  "title": "A circuit for the logistic curve",
+  "root": "Corso/10/",
+  "pdf": "Corso/10/Slide/Modulo_10/Modulo_10_en.pdf",
+  "topics": 56,
+  "exercises": "40",
+  "slides": [
+   "A circuit for the logistic curve",
+   "Contents",
+   [
+    "A probability for a population",
+    "C10.01",
+    "The population readout"
+   ],
+   [
+    "What a circuit call predicts",
+    "C10.01",
+    "The population readout"
+   ],
+   [
+    "The half angle",
+    "C10.02",
+    "The principal angle"
+   ],
+   [
+    "Recovering an angle",
+    "C10.02",
+    "The principal angle"
+   ],
+   [
+    "The weekly example",
+    "C10.03",
+    "Weekly growth"
+   ],
+   [
+    "Three exact counts",
+    "C10.03",
+    "Weekly growth"
+   ],
+   [
+    "Joining the endpoint angles",
+    "C10.04",
+    "An interpolating angle"
+   ],
+   [
+    "An exact count with the wrong slope",
+    "C10.04",
+    "An interpolating angle"
+   ],
+   [
+    "Which angle follows the equation?",
+    "C10.05",
+    "Encoding and solving"
+   ],
+   [
+    "Keeping the solution out of the input",
+    "C10.05",
+    "Encoding and solving"
+   ],
+   [
+    "A gate for the relative phase",
+    "C10.06",
+    "The middle phase"
+   ],
+   [
+    "The state before the last rotation",
+    "C10.06",
+    "The middle phase"
+   ],
+   [
+    "Two contributions to amplitude one",
+    "C10.07",
+    "Two complex contributions"
+   ],
+   [
+    "The interference term",
+    "C10.07",
+    "Two complex contributions"
+   ],
+   [
+    "A formula in three angles",
+    "C10.08",
+    "Combining rotations"
+   ],
+   [
+    "When two rotations combine",
+    "C10.08",
+    "Combining rotations"
+   ],
+   [
+    "A phase that reverses the output",
+    "C10.09",
+    "A balanced circuit"
+   ],
+   [
+    "Choose the middle gate",
+    "C10.09",
+    "A balanced circuit"
+   ],
+   [
+    "No phase between the rotations",
+    "C10.10",
+    "The quarter turn"
+   ],
+   [
+    "A quarter turn",
+    "C10.10",
+    "The quarter turn"
+   ],
+   [
+    "A half turn",
+    "C10.11",
+    "Interference and sensitivity"
+   ],
+   [
+    "Sensitivity and certainty",
+    "C10.11",
+    "Interference and sensitivity"
+   ],
+   [
+    "A clock for the weekly circuit",
+    "C10.12",
+    "Two input clocks"
+   ],
+   [
+    "A clock for the lake",
+    "C10.12",
+    "Two input clocks"
+   ],
+   [
+    "Four rotations that depend on time",
+    "C10.13",
+    "Seven rotations"
+   ],
+   [
+    "Eleven real parameters",
+    "C10.13",
+    "Seven rotations"
+   ],
+   [
+    "Removing all three phases",
+    "C10.14",
+    "Redundant gates"
+   ],
+   [
+    "Why the final gate matters",
+    "C10.14",
+    "Redundant gates"
+   ],
+   [
+    "From amplitudes to three coordinates",
+    "C10.15",
+    "The Bloch readout"
+   ],
+   [
+    "Two real rotation rules",
+    "C10.15",
+    "The Bloch readout"
+   ],
+   [
+    "A trace through the wire",
+    "C10.16",
+    "Two simulations"
+   ],
+   [
+    "Two ways to check the stock",
+    "C10.16",
+    "Two simulations"
+   ],
+   [
+    "Three angles move together",
+    "C10.17",
+    "The time derivative"
+   ],
+   [
+    "Differentiating the middle phase",
+    "C10.17",
+    "The time derivative"
+   ],
+   [
+    "One angle at a time",
+    "C10.18",
+    "A shifted gate"
+   ],
+   [
+    "The parameter-shift identity",
+    "C10.18",
+    "A shifted gate"
+   ],
+   [
+    "A derivative from two probabilities",
+    "C10.19",
+    "From angle to time"
+   ],
+   [
+    "From radians to weeks",
+    "C10.19",
+    "From angle to time"
+   ],
+   [
+    "Four contributions per year",
+    "C10.20",
+    "Four moving angles"
+   ],
+   [
+    "Propagating a tangent vector",
+    "C10.20",
+    "Four moving angles"
+   ],
+   [
+    "A moving rotation about y",
+    "C10.21",
+    "The propagated tangent"
+   ],
+   [
+    "A geometric check",
+    "C10.21",
+    "The propagated tangent"
+   ],
+   [
+    "An independent slope check",
+    "C10.22",
+    "Three numerical checks"
+   ],
+   [
+    "Three tests of one implementation",
+    "C10.22",
+    "Three numerical checks"
+   ],
+   [
+    "The weekly loss",
+    "C10.23",
+    "Weekly training"
+   ],
+   [
+    "A classical fit of six coefficients",
+    "C10.23",
+    "Weekly training"
+   ],
+   [
+    "The fitted weekly circuit",
+    "C10.24",
+    "An extrapolated week"
+   ],
+   [
+    "A week beyond the fit",
+    "C10.24",
+    "An extrapolated week"
+   ],
+   [
+    "A common annual objective",
+    "C10.25",
+    "The annual objective"
+   ],
+   [
+    "The vector passed to the solver",
+    "C10.25",
+    "The annual objective"
+   ],
+   [
+    "Five starting points",
+    "C10.26",
+    "Choosing a start"
+   ],
+   [
+    "Selecting the run",
+    "C10.26",
+    "Choosing a start"
+   ],
+   [
+    "Four representations of the lake",
+    "C10.27",
+    "An error in fish"
+   ],
+   [
+    "Subtract before comparing",
+    "C10.27",
+    "An error in fish"
+   ],
+   [
+    "Between Euler nodes",
+    "C10.28",
+    "Euler between nodes"
+   ],
+   [
+    "Halving the Euler step",
+    "C10.28",
+    "Euler between nodes"
+   ],
+   [
+    "Why the neural error is so small",
+    "C10.29",
+    "The exact tanh identity"
+   ],
+   [
+    "One active hidden unit",
+    "C10.29",
+    "The exact tanh identity"
+   ],
+   [
+    "A circuit error measured in fish",
+    "C10.30",
+    "The circuit discrepancy"
+   ],
+   [
+    "A residual is a slope discrepancy",
+    "C10.30",
+    "The circuit discrepancy"
+   ],
+   [
+    "Which start produced the curve?",
+    "C10.31",
+    "Stopping and selection"
+   ],
+   [
+    "What the stopping code tells us",
+    "C10.31",
+    "Stopping and selection"
+   ],
+   [
+    "Tracing the selected slope",
+    "C10.31",
+    "Stopping and selection"
+   ],
+   [
+    "Two more years",
+    "C10.32",
+    "Beyond year four"
+   ],
+   [
+    "A probability can turn down",
+    "C10.32",
+    "Beyond year four"
+   ],
+   [
+    "A changing growth coefficient",
+    "C10.33",
+    "A periodic rate"
+   ],
+   [
+    "Integrate the log odds",
+    "C10.33",
+    "A periodic rate"
+   ],
+   [
+    "A second analytic reference",
+    "C10.34",
+    "An extra census"
+   ],
+   [
+    "Where an extra census helps",
+    "C10.34",
+    "An extra census"
+   ],
+   [
+    "Two fitted errors at the same dates",
+    "C10.35",
+    "The seasonal comparison"
+   ],
+   [
+    "What changed in the comparison?",
+    "C10.35",
+    "The seasonal comparison"
+   ],
+   [
+    "From residual to stock error",
+    "C10.36",
+    "An error equation"
+   ],
+   [
+    "What a finite grid can certify",
+    "C10.36",
+    "An error equation"
+   ],
+   [
+    "From a probability to shots",
+    "C10.37",
+    "Bias and sampling"
+   ],
+   [
+    "A bias and a variance",
+    "C10.37",
+    "Bias and sampling"
+   ],
+   [
+    "Noise in a shifted derivative",
+    "C10.38",
+    "Uncertainty in a derivative"
+   ],
+   [
+    "Four weighted estimates",
+    "C10.38",
+    "Uncertainty in a derivative"
+   ],
+   [
+    "Counting circuit settings",
+    "C10.39",
+    "Counting settings"
+   ],
+   [
+    "What would a cost comparison need?",
+    "C10.39",
+    "Counting settings"
+   ],
+   [
+    "Four ways to represent growth",
+    "C10.40",
+    "Choosing a measurement"
+   ],
+   [
+    "A final test for the lake",
+    "C10.40",
+    "Choosing a measurement"
+   ],
+   [
+    "Two rotations for one count",
+    "E10.02",
+    "Two rotations for one count"
+   ],
+   [
+    "Three counts and a slope",
+    "E10.04",
+    "Three counts and a slope"
+   ],
+   [
+    "An equation for the angle",
+    "E10.05",
+    "An equation for the angle"
+   ],
+   [
+    "Adding before squaring",
+    "E10.07",
+    "Adding before squaring"
+   ],
+   [
+    "Balanced outer gates",
+    "E10.09",
+    "Balanced outer gates"
+   ],
+   [
+    "Changing the clock",
+    "E10.12",
+    "Changing the clock"
+   ],
+   [
+    "Removing all phases",
+    "E10.14",
+    "Removing all phases"
+   ],
+   [
+    "Why a half-difference?",
+    "E10.18",
+    "Why a half-difference?"
+   ],
+   [
+    "Shifting a rotation",
+    "E10.19",
+    "Shifting a rotation"
+   ],
+   [
+    "Tangency at a pole",
+    "E10.21",
+    "Tangency at a pole"
+   ],
+   [
+    "The reserved week",
+    "E10.24",
+    "The reserved week"
+   ],
+   [
+    "Two disjoint grids",
+    "E10.26",
+    "Two disjoint grids"
+   ],
+   [
+    "One sufficient unit",
+    "E10.29",
+    "One sufficient unit"
+   ],
+   [
+    "Forecasting beyond training",
+    "E10.32",
+    "Forecasting beyond training"
+   ],
+   [
+    "A residual bound",
+    "E10.36",
+    "A residual bound"
+   ],
+   [
+    "Counting preparations",
+    "E10.39",
+    "Counting preparations"
+   ],
+   "Index I",
+   "Index II",
+   "Index III",
+   "Index IV",
+   "Index V",
+   "Index VI",
+   "Readings and source examples"
+  ]
  }
 ];
