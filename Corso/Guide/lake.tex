@@ -1,0 +1,34 @@
+\documentclass[tikz,border=2bp]{standalone}
+\usepackage{fontspec}
+\setsansfont[Path=../10/Sorgenti/comune/fonts/,Extension=.ttf,UprightFont=*-400,BoldFont=*-600]{ibm-plex-sans}
+\definecolor{blue}{HTML}{43BCFF}
+\definecolor{gold}{HTML}{FFBF4A}
+\definecolor{axis}{HTML}{A9BAC5}
+\definecolor{dark}{HTML}{0E151A}
+\definecolor{grid}{HTML}{334652}
+\definecolor{mint}{HTML}{72DEC8}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\sffamily\fontsize{10}{12}\selectfont,text=axis]
+\path[use as bounding box] (0,0) rectangle (384,194);
+\begin{scope}[shift={(32,27)},x=83bp,y=0.25bp]
+\foreach \y in {0,150,300,450,600}{
+ \draw[grid] (0,\y)--(4,\y);
+ \node[anchor=east,xshift=-2pt] at (0,\y) {\y};
+}
+\foreach \x in {0,1,2,3,4}{
+ \draw[grid] (\x,0)--(\x,-14);
+ \node[anchor=north,yshift=-3pt] at (\x,0) {\x};
+}
+\draw[axis] (0,600)--(0,0)--(4,0);
+\draw[mint,dash pattern=on 1.2bp off 2.4bp] (0,450)--(4,450);
+\draw[blue,line width=1.9bp] plot[domain=0:4,samples=121] (\x,{600/(1+3*exp(-\x))});
+\draw[gold,line width=1.8bp,dash pattern=on 5bp off 3bp] plot[domain=0:4,samples=121] (\x,{600/(1+3*exp(-\x-0.8/pi*sin(90*\x)))});
+\foreach \x in {0,2,4}{
+ \draw[white,fill=dark,line width=1.5bp] (\x,{600/(1+3*exp(-\x))}) circle[radius=3.3bp];
+}
+\node[anchor=west,text=mint,fill=dark,inner sep=2pt] at (0.08,450) {Target};
+\node[anchor=west] at (-0.04,645) {Fish};
+\node[anchor=east] at (3.77,-50) {Years};
+\end{scope}
+\end{tikzpicture}
+\end{document}

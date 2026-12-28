@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0d">
-  <title>Advanced Calculus and Stochastic Processes · Ars Modellandi Mathematica · Lectiones</title>
-  <meta name="description" content="Advanced Calculus and Stochastic Processes at UNICATT. English slides, teaching notes, interactive models and numerical labs.">
+  <title>Differential Equations and Mathematical Modelling · Ars Modellandi Mathematica · Lectiones</title>
+  <meta name="description" content="Differential Equations and Mathematical Modelling at UNICATT. English slides, teaching notes, interactive models and numerical labs.">
   <link rel="icon" href="sito/marchio.svg" type="image/svg+xml">
   <link rel="stylesheet" href="sito/stile.css">
   <script defer src="sito/catalogo.js"></script>
@@ -13,6 +13,11 @@
   <script defer src="sito/esperimenti.js"></script>
   <script defer src="sito/markov.js"></script>
   <script defer src="Corso/catalogo.js"></script>
+  <link rel="stylesheet" href="sito/teaching.css">
+  <script defer src="Corso/Guide/meetings.js"></script>
+  <script defer src="Corso/Guide/results.js"></script>
+  <script defer src="Corso/Guide/problems.js"></script>
+  <script defer src="sito/teaching.js"></script>
   <script defer src="sito/corso.js"></script>
 </head>
 <body>
@@ -20,16 +25,16 @@
 <header><div class="wrap bar">
   <a class="brand" href="#corso"><img width="48" height="48" src="sito/marchio.svg" alt=""><span>Ars Modellandi Mathematica<small>Lectiones</small></span></a>
   <nav aria-label="Course">
-    <a href="#corso">Course</a><a href="#moduli">Modules</a><a href="#esercizi">Lab</a><a href="#libri">Readings</a><a href="#sorgenti">Sources</a>
+    <a href="#calendar">15 meetings</a><a href="#moduli">Modules</a><a href="#esercizi">Lab</a><a href="#libri">Readings</a><a href="#assessment">Assessment</a>
   </nav>
   <button type="button" class="search" id="cerca" aria-haspopup="dialog" aria-label="Search slides">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><span>Search</span><kbd>/</kbd>
   </button>
 </div></header>
 <main id="contenuto" class="wrap" tabindex="-1">
-  <h1>Advanced Calculus and Stochastic Processes</h1>
+  <h1>Differential Equations and Mathematical Modelling</h1>
   <p>Based on lectures by Marzio De Corato · UNICATT</p>
-  <h2>Differential Equations and Mathematical Modelling</h2>
+  <p><a href="Corso/Guide/Teaching_guide.pdf">15 meetings · Teaching guide</a> · <a href="Corso/Guide/Problems.pdf">Final problems</a></p>
   <p><a href="Corso/01/index.html">01 · Complex numbers and iteration</a></p>
   <p><a href="Corso/02/index.html">02 · Initial values and first-order methods</a></p>
   <p><a href="Corso/03/index.html">03 · Riccati equations and oscillations</a></p>
@@ -50,7 +55,7 @@
   <p><a href="Slide/Modulo_07/Modulo_07_en.pdf">07 · Graphs, random walks and Markov chains</a></p>
   <noscript>Enable JavaScript for the topic index, questions and search.</noscript>
 </main>
-<footer><div class="wrap foot"><div>Ars Modellandi Mathematica · Lectiones<br>Marzio De Corato · UNICATT</div><div><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">GitHub</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></div></div></footer>
+<footer><div class="wrap foot"><div>Ars Modellandi Mathematica · Lectiones<br>Marzio De Corato · UNICATT</div><div><a href="#economics">Economics</a> · <a href="#sorgenti">Sources</a> · <a href="#archive">Archive</a><br><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">GitHub</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></div></div></footer>
 <dialog id="finder" aria-labelledby="finder-title">
   <div class="heading"><h2 id="finder-title">Search slides</h2><button id="close" type="button">Close</button></div>
   <input id="query" type="search" aria-label="Search by title or page" placeholder="Try Newton, 60 or 2:60" autocomplete="off">

@@ -20,6 +20,9 @@ SITE = 'https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/'
 
 def check_study_links(course, ids, counts):
     routes = {'corso', 'moduli', 'sorgenti', 'esercizi', 'libri'}
+    routes.update({'calendar','assessment','further','problems','economics','archive','archive-readings',
+                   'archive-sources','archive-labs','lake','starts','network','inverse','oscillator','interference'})
+    routes.update(f'session/{i}' for i in range(1,16))
     routes.update('lezione/' + key for key in ids)
     for module in course['modules']:
         number = module['id']
@@ -110,6 +113,7 @@ def main():
             subprocess.run([sys.executable, str(program)], check=True, cwd=unit, stdout=subprocess.DEVNULL)
         if '--pdf' in sys.argv:
             subprocess.run([sys.executable, str(slides/'verify.py')], check=True, cwd=unit)
+    subprocess.run([sys.executable,str(ROOT/'strumenti/check_guide.py')],check=True)
     check_study_links(course, ids, counts)
     print(f"{len(revised)} revised modules with {sum(len(m['slides']) for m in revised)} slides.")
     assert ids == set(questions)

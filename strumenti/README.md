@@ -6,7 +6,11 @@ Run the commands below from the repository root.
 
 | Task | Command | Result |
 | --- | --- | --- |
-| Compile a module | `bash build.sh 07` | Slides and teaching notes in [Modulo_07](../Slide/Modulo_07/) |
+| Compile a current module | `bash build.sh corso 07` | Module 07 PINN slides, notes and problem books |
+| Refresh the numerical comparisons | `python3 Corso/Guide/compare.py` | [Laboratory results](../Corso/Guide/results.js) |
+| Refresh teaching and assessment PDFs | `python3 Corso/Guide/print.py` | [Meeting guide and written problems](../Corso/Guide/README.md) |
+| Check the 38-hour calendar | `python3 strumenti/check_guide.py` | Module sequence, slide pages, exercises, timings and model comparisons |
+| Compile an earlier module | `bash build.sh 07` | Slides and teaching notes in [Modulo_07](../Slide/Modulo_07/) |
 | Regenerate the network diagrams | `python3 strumenti/reti.py` | [Module 07 TikZ](../Sorgenti/comune/reti.tex) |
 | Refresh the source distribution | `python3 strumenti/pacchetto.py` | [Sorgenti.zip](../Sorgenti.zip), including the numerical lab |
 | Render the web graphics | `bash strumenti/grafica.sh` | Banner, preview of four slides and nine sets of plot axes |

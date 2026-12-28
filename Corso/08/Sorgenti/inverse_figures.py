@@ -210,7 +210,7 @@ for k,fun,mag,caption,t0 in [(54,lambda t:H(t)-u(t),1.6,'Fitted stock minus refe
  series(c,[(t,fun(t))for t in lab.TEST],A,False).guide(0,0,4,0).point(t0,fun(t0),B).done(name(k))
 tab(56,'Year two in fish','Network|428.099','Law at fitted rate|426.975','Generating law|426.741','Observation|432')
 graph(57,(0,4),(-1.5,1.5),xx,[-1.5,0,1.5],'Years','Curve (blue) and rate effects, fish',lambda t:H(t)-F(t,r),lambda t:F(t,r)-u(t),guide=0)
-tab(58,'Lecture 13, week four','Rate from odds|0.6931471806','Joint estimate|0.6931471816','Reference|80','Neural forecast|79.99737434')
+tab(58,'Source lecture 13, week four','Rate from odds|0.6931471806','Joint estimate|0.6931471816','Reference|80','Neural forecast|79.99737434')
 graph(59,(3,4),(-1.5,.25),[3,3.25,3.5,3.75,4],[-1.5,-1,-.5,0],'Years','Stock error after year three, fish',lambda t:H(t)-u(t),guide=0)
 graph(60,(4,9),(560,605),range(4,10),[560,580,600],'Years','Network (blue) and reference, fish',H,u,guide=600)
 for i in (1,2,3):
