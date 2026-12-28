@@ -1158,5 +1158,684 @@ window.AMM_EDITION = [
    "Index VI",
    "Readings and historical sources"
   ]
+ },
+ {
+  "id": 3,
+  "title": "Riccati equations and oscillations",
+  "root": "Corso/03/",
+  "pdf": "Corso/03/Slide/Modulo_03/Modulo_03_en.pdf",
+  "topics": 76,
+  "exercises": "40",
+  "slides": [
+   "Riccati equations and oscillations",
+   "Contents",
+   [
+    "Two lakes with the same catch",
+    "M4.01",
+    "Two lakes with one quota"
+   ],
+   [
+    "How much does the starting stock matter?",
+    "M4.01",
+    "Two lakes with one quota"
+   ],
+   [
+    "Which lake are we modelling?",
+    "M3.49",
+    "Two scales for the lake"
+   ],
+   [
+    "How much of potential growth is removed?",
+    "M3.49",
+    "Two scales for the lake"
+   ],
+   [
+    "A known solution of a Riccati equation",
+    "M4.15",
+    "A known particular solution"
+   ],
+   [
+    "The reciprocal of the difference",
+    "M4.15",
+    "A known particular solution"
+   ],
+   [
+    "Two constant solutions in a variable field",
+    "M4.16",
+    "Two constant branches"
+   ],
+   [
+    "A linear equation for the difference",
+    "M4.16",
+    "Two constant branches"
+   ],
+   [
+    "The original solution and its limits",
+    "M4.17",
+    "Limiting values"
+   ],
+   [
+    "A repeated equilibrium",
+    "M4.18",
+    "A repeated equilibrium"
+   ],
+   [
+    "Can a solution continue past a pole?",
+    "M4.18",
+    "A repeated equilibrium"
+   ],
+   [
+    "Testing a proposed particular solution",
+    "M4.19",
+    "A moving reference curve"
+   ],
+   [
+    "A moving reference curve",
+    "M4.19",
+    "A moving reference curve"
+   ],
+   [
+    "A direct substitution check",
+    "M4.20",
+    "Checking the reconstructed curve"
+   ],
+   [
+    "An equation with two simple equilibria",
+    "M4.21",
+    "Simple equilibria"
+   ],
+   [
+    "A bounded trajectory through zero",
+    "M4.21",
+    "Simple equilibria"
+   ],
+   [
+    "Time to divergence",
+    "M4.22",
+    "Time to divergence"
+   ],
+   [
+    "A lake with regular restocking",
+    "M4.26",
+    "Regular restocking"
+   ],
+   [
+    "A ratio that decays exponentially",
+    "M4.26",
+    "Regular restocking"
+   ],
+   [
+    "A fixed annual catch of 80 fish",
+    "M4.27",
+    "The fishing threshold"
+   ],
+   [
+    "The clock for recovery",
+    "M4.27",
+    "The fishing threshold"
+   ],
+   [
+    "When will the second lake reach 350 fish?",
+    "M4.28",
+    "Recovery and depletion times"
+   ],
+   [
+    "When must the first lake stop fishing?",
+    "M4.28",
+    "Recovery and depletion times"
+   ],
+   [
+    "A double root at the catch limit",
+    "M3.50",
+    "A quota near its limit"
+   ],
+   [
+    "How long does a slow decline last?",
+    "M3.50",
+    "A quota near its limit"
+   ],
+   [
+    "Changing the fishing rule",
+    "M4.41",
+    "Comparing two fishing rules"
+   ],
+   [
+    "What should the next survey measure?",
+    "M4.41",
+    "Comparing two fishing rules"
+   ],
+   [
+    "The same slope along a ray",
+    "M4.29",
+    "Rays of constant slope"
+   ],
+   [
+    "The ratio as a new variable",
+    "M4.29",
+    "Rays of constant slope"
+   ],
+   [
+    "One field, two substitutions",
+    "M4.30",
+    "One field, two methods"
+   ],
+   [
+    "Integrating the ratio equation",
+    "M4.30",
+    "One field, two methods"
+   ],
+   [
+    "Comparing the two calculations",
+    "M4.31",
+    "What a square loses"
+   ],
+   [
+    "An invariant horizontal line",
+    "M4.32",
+    "An invariant line and a pole"
+   ],
+   [
+    "A pole at a predictable scale",
+    "M4.32",
+    "An invariant line and a pole"
+   ],
+   [
+    "The same pole in two coordinates",
+    "M3.51",
+    "A pole on the logarithmic scale"
+   ],
+   [
+    "The pole can lie behind the initial point",
+    "M3.51",
+    "A pole on the logarithmic scale"
+   ],
+   [
+    "A forbidden direction",
+    "M4.33",
+    "A forbidden diagonal"
+   ],
+   [
+    "An implicit curve through one point",
+    "M4.33",
+    "A forbidden diagonal"
+   ],
+   [
+    "Where does the inverse fail?",
+    "M4.34",
+    "An implicit turning point"
+   ],
+   [
+    "A square root in the slope",
+    "M4.35",
+    "Rationalising a square root"
+   ],
+   [
+    "Rationalising before integration",
+    "M4.35",
+    "Rationalising a square root"
+   ],
+   [
+    "Plotting an implicit solution",
+    "M4.36",
+    "A parametric solution"
+   ],
+   [
+    "A slope with two reciprocal ratios",
+    "M4.37",
+    "Two reciprocal ratios"
+   ],
+   [
+    "An endpoint from a logarithm",
+    "M4.37",
+    "Two reciprocal ratios"
+   ],
+   [
+    "A maximum with a falling ratio",
+    "M4.38",
+    "Height and ratio"
+   ],
+   [
+    "Comparing two growing populations",
+    "M4.39",
+    "Comparing populations"
+   ],
+   [
+    "Estimating relative growth",
+    "M4.39",
+    "Comparing populations"
+   ],
+   [
+    "Changing the units of both axes",
+    "M4.40",
+    "Choosing a substitution"
+   ],
+   [
+    "Choosing a substitution",
+    "M4.40",
+    "Choosing a substitution"
+   ],
+   [
+    "Why do we need two initial values?",
+    "M3.18",
+    "Euler’s exponential trial"
+   ],
+   [
+    "Euler and the exponential trial",
+    "M3.18",
+    "Euler’s exponential trial"
+   ],
+   [
+    "Two real roots give two modes",
+    "M3.19",
+    "Initial data and the Wronskian"
+   ],
+   [
+    "Fitting position and velocity",
+    "M3.19",
+    "Initial data and the Wronskian"
+   ],
+   [
+    "Fitting two decaying modes",
+    "M3.19",
+    "Initial data and the Wronskian"
+   ],
+   [
+    "A cohort of 600 hatchlings",
+    "M3.20",
+    "Juveniles and adults"
+   ],
+   [
+    "When does the adult population peak?",
+    "M3.20",
+    "Juveniles and adults"
+   ],
+   [
+    "Seeds and seedlings with equal loss rates",
+    "M3.21",
+    "Seeds and seedlings"
+   ],
+   [
+    "Why the solution contains a factor of time",
+    "M3.21",
+    "Seeds and seedlings"
+   ],
+   [
+    "What happens when the roots merge?",
+    "M3.22",
+    "Repeated roots"
+   ],
+   [
+    "Checking the repeated root",
+    "M3.22",
+    "Repeated roots"
+   ],
+   [
+    "Complex roots and real motion",
+    "M3.23",
+    "Complex roots and phase portraits"
+   ],
+   [
+    "A phase portrait records the velocity",
+    "M3.23",
+    "Complex roots and phase portraits"
+   ],
+   [
+    "One growing and one decaying mode",
+    "M3.24",
+    "A saddle"
+   ],
+   [
+    "The stable line of a saddle",
+    "M3.24",
+    "A saddle"
+   ],
+   [
+    "Oscillations with growing amplitude",
+    "M3.25",
+    "An outward spiral"
+   ],
+   [
+    "An outward spiral",
+    "M3.25",
+    "An outward spiral"
+   ],
+   [
+    "Two constants for one repeated root",
+    "M3.26",
+    "A repeated negative root"
+   ],
+   [
+    "Approaching the origin along one direction",
+    "M3.26",
+    "A repeated negative root"
+   ],
+   [
+    "Reading stability from the roots",
+    "M3.27",
+    "Stability from the roots"
+   ],
+   [
+    "The sine coefficient measures velocity",
+    "M3.52",
+    "Initial velocity and phase"
+   ],
+   [
+    "Which ellipse contains the motion?",
+    "M3.52",
+    "Initial velocity and phase"
+   ],
+   [
+    "Two rates that are nearly equal",
+    "M3.53",
+    "A repeated root in a cohort"
+   ],
+   [
+    "When are seedlings most numerous?",
+    "M3.53",
+    "A repeated root in a cohort"
+   ],
+   [
+    "What changes when a force acts?",
+    "M3.32",
+    "Particular solutions"
+   ],
+   [
+    "Choosing a trial function",
+    "M3.33",
+    "Undetermined coefficients"
+   ],
+   [
+    "When the trial is already a solution",
+    "M3.33",
+    "Undetermined coefficients"
+   ],
+   [
+    "A quadratic input",
+    "M3.34",
+    "A quadratic input"
+   ],
+   [
+    "Matching the three powers",
+    "M3.34",
+    "A quadratic input"
+   ],
+   [
+    "The quadratic response from rest",
+    "M3.35",
+    "A forced saddle"
+   ],
+   [
+    "Which phase portrait belongs to the model?",
+    "M3.35",
+    "A forced saddle"
+   ],
+   [
+    "An oscillator driven by an exponential",
+    "M3.36",
+    "An exponential input"
+   ],
+   [
+    "An exponential response from rest",
+    "M3.36",
+    "An exponential input"
+   ],
+   [
+    "Energy supplied by an input",
+    "M3.36",
+    "An exponential input"
+   ],
+   [
+    "When one factor of time is insufficient",
+    "M3.54",
+    "A repeated forcing exponent"
+   ],
+   [
+    "A check that distinguishes three trials",
+    "M3.54",
+    "A repeated forcing exponent"
+   ],
+   [
+    "A sinusoidal input and a positive root",
+    "M3.37",
+    "A sinusoidal input"
+   ],
+   [
+    "A bounded particular solution",
+    "M3.37",
+    "A sinusoidal input"
+   ],
+   [
+    "Why does the response grow?",
+    "M3.38",
+    "Suppressing an unstable mode"
+   ],
+   [
+    "Removing the growing mode",
+    "M3.38",
+    "Suppressing an unstable mode"
+   ],
+   [
+    "Driving below the natural frequency",
+    "M3.39",
+    "Pure resonance"
+   ],
+   [
+    "Driving at the natural frequency",
+    "M3.39",
+    "Pure resonance"
+   ],
+   [
+    "Where does the extra energy come from?",
+    "M3.55",
+    "Work over one period"
+   ],
+   [
+    "Work delivered during one full cycle",
+    "M3.55",
+    "Work over one period"
+   ],
+   [
+    "Approaching resonance by a limit",
+    "M3.40",
+    "Beats and damping"
+   ],
+   [
+    "Beats at two nearby frequencies",
+    "M3.40",
+    "Beats and damping"
+   ],
+   [
+    "Damping limits the periodic response",
+    "M3.40",
+    "Beats and damping"
+   ],
+   [
+    "Can six time units reveal resonance?",
+    "M3.56",
+    "Frequency and observation time"
+   ],
+   [
+    "A longer observation separates the laws",
+    "M3.56",
+    "Frequency and observation time"
+   ],
+   [
+    "An inventory returns to its target",
+    "M3.28",
+    "Inventory and damping"
+   ],
+   [
+    "Three levels of damping",
+    "M3.28",
+    "Inventory and damping"
+   ],
+   [
+    "The oscillation from a given initial stock",
+    "M3.29",
+    "The inventory envelope"
+   ],
+   [
+    "The envelope of a damped cycle",
+    "M3.29",
+    "The inventory envelope"
+   ],
+   [
+    "When is the first shortage largest?",
+    "M3.30",
+    "Inventory turning points"
+   ],
+   [
+    "The inventory cycle in the phase plane",
+    "M3.30",
+    "Inventory turning points"
+   ],
+   [
+    "Why the spiral contracts",
+    "M3.31",
+    "Estimating the damping ratio"
+   ],
+   [
+    "Estimating damping from two peaks",
+    "M3.31",
+    "Estimating the damping ratio"
+   ],
+   [
+    "Damping changes the frequency of the peak",
+    "M3.57",
+    "Which frequency maximises displacement?"
+   ],
+   [
+    "Three frequencies for one system",
+    "M3.57",
+    "Which frequency maximises displacement?"
+   ],
+   [
+    "A periodic input with one loss rate",
+    "M3.41",
+    "Migrating birds at a wetland"
+   ],
+   [
+    "Seasonal arrivals at a wetland",
+    "M3.41",
+    "Migrating birds at a wetland"
+   ],
+   [
+    "The flock peaks 1.54 months later",
+    "M3.41",
+    "Migrating birds at a wetland"
+   ],
+   [
+    "When is the room warmest?",
+    "M3.42",
+    "The daily temperature cycle"
+   ],
+   [
+    "Changing the thermal response time",
+    "M3.42",
+    "The daily temperature cycle"
+   ],
+   [
+    "Transient and daily cycle",
+    "M3.42",
+    "The daily temperature cycle"
+   ],
+   [
+    "The initial state as a point in the plane",
+    "M3.58",
+    "From a trajectory to a state"
+   ],
+   [
+    "What changes under a periodic force?",
+    "M3.58",
+    "From a trajectory to a state"
+   ],
+   [
+    "Two surveys and one quota",
+    "E3.01",
+    "Two surveys and one quota"
+   ],
+   [
+    "Subtracting a known trajectory",
+    "E3.03",
+    "Subtracting a known trajectory"
+   ],
+   [
+    "An equilibrium with a double zero",
+    "E3.05",
+    "An equilibrium with a double zero"
+   ],
+   [
+    "A moving particular solution",
+    "E3.06",
+    "A moving particular solution"
+   ],
+   [
+    "Time to recovery",
+    "E3.09",
+    "Time to recovery"
+   ],
+   [
+    "Time to depletion",
+    "E3.10",
+    "Time to depletion"
+   ],
+   [
+    "Testing an invariant ray",
+    "E3.13",
+    "Testing an invariant ray"
+   ],
+   [
+    "A pole at a predictable scale",
+    "E3.15",
+    "A pole at a predictable scale"
+   ],
+   [
+    "The pole to the left",
+    "E3.16",
+    "The pole to the left"
+   ],
+   [
+    "Two decaying modes",
+    "E3.22",
+    "Two decaying modes"
+   ],
+   [
+    "Seeds and seedlings",
+    "E3.24",
+    "Seeds and seedlings"
+   ],
+   [
+    "A complex pair",
+    "E3.25",
+    "A complex pair"
+   ],
+   [
+    "An exponential drive",
+    "E3.31",
+    "An exponential drive"
+   ],
+   [
+    "Twice in the kernel",
+    "E3.32",
+    "Twice in the kernel"
+   ],
+   [
+    "Resonance from rest",
+    "E3.34",
+    "Resonance from rest"
+   ],
+   [
+    "A misleading snapshot",
+    "E3.36",
+    "A misleading snapshot"
+   ],
+   "Index I",
+   "Index II",
+   "Index III",
+   "Index IV",
+   "Index V",
+   "Index VI",
+   "Readings and historical sources"
+  ]
  }
 ];

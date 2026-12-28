@@ -1,0 +1,103 @@
+'use strict';
+const byId=id=>document.getElementById(id);
+const route=t=>'#lezione/'+t.id;
+const docPath=(name,p)=>'Slide/Modulo_03/'+name+'.pdf#page='+p;
+const problem=(n,solutions=false)=>docPath(solutions?'AMM_03_Solutions':'AMM_03_Practice',3+Math.floor((n-1)/2));
+function link(text,href){const a=document.createElement('a');a.textContent=text;a.href=href;return a}
+const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e.textContent);
+let active=topics[0],mode='All';
+function list(){
+ const q=byId('search').value.toLowerCase().trim();
+ return topics.filter(t=>(
+   mode==='All'||mode===t.tag)
+   &&[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question,t.answer].join(' ').toLowerCase().includes(q));
+}
+function refresh(){
+ const items=list(), box=byId('catalogue');
+ box.replaceChildren();
+ byId('count').textContent=items.length+' of '+topics.length+' topics · Select a row to open the question.';
+ items.forEach(t=>{
+  const a=link('',route(t));a.className='row';
+  for(const [name,value] of [['b',t.id],['span',t.title],['small',t.tag],['em',t.range]]){
+   const el=document.createElement(name);el.textContent=value;a.append(el);
+  }
+  if(t===active)a.setAttribute('aria-current','page');
+  box.append(a);
+ });
+ let order=items.includes(active)&&items.length>1?items:topics, i=order.indexOf(active);
+ byId('next').href=route(order[(i+1)%order.length]);
+ byId('prev').href=route(order[(i+order.length-1)%order.length]);
+}
+function show(scroll){
+ const key=location.hash.replace('#lezione/','');
+ if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
+ active=topics.find(t=>t.id===key)||topics[0];
+ const t=active;
+ byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
+ byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('answer').textContent=t.answer;
+ byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
+ byId('caption').textContent=t.title+' · '+t.figure;
+ const nav=byId('links');
+ nav.replaceChildren(link('Slides '+t.range,docPath('Modulo_03_en',t.page)),link('Notes '+t.range,docPath('Modulo_03_notes_en',t.page)));
+ if(t.exercise)nav.append(link('Exercise '+t.exercise,problem(t.exercise)),link('Solution',problem(t.exercise,true)));
+ refresh();
+ if(scroll&&location.hash==='#modulo/3')window.scrollTo(0,0);
+ else if(scroll&&location.hash.startsWith('#lezione/'))byId('study').scrollIntoView();
+}
+byId('search').addEventListener('input',refresh);
+document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.mode;
+ for(const btn of document.querySelectorAll('button[data-mode]'))btn.setAttribute('aria-pressed',String(btn===b));
+ refresh();
+});
+for(const n of topics.filter(t=>t.group===6).map(t=>t.exercise))byId('problems').append(link('E'+n,problem(n)));
+window.addEventListener('hashchange',()=>show(true));
+show(location.hash.startsWith('#lezione/'));
+
+const write=(k,val)=>{byId(k).textContent=val};
+const format=(v,d=2)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+function lake(){
+ const n=+byId('stock').value,t=+byId('years').value;
+ const stop=n>=200?Infinity:5*Math.log((400-n)/(2*(200-n)));
+ const a=n-200,b=(400-n)*Math.exp(-.2*t);
+ const y=t>=stop?0:(400*a+200*b)/(a+b);
+ write('initial',n);write('elapsed',format(t,1));write('n0',n);write('t0',format(t,1));write('remaining',format(y));
+ write('slope',n===0?'The lake is empty. Fishing stops immediately.':'Initial net growth is '+format(.001*(n-200)*(400-n))+' fish per year.');
+ let msg=n<200?'The stock reaches zero after '+format(stop,3)+' years.':n===200?'Exactly 200 fish is an unstable equilibrium. Try 199 and 201.':n===400?'The stock is at the stable equilibrium.':'The stock approaches 400 fish from '+(n>400?'above.':'below.');
+ if(n===250)msg+=' It reaches 350 after '+format(5*Math.log(9),3)+' years.';
+ if(n>0&&t>=stop)msg+=' Fishing has already stopped.';
+ write('verdict',msg);
+}
+const sinc=z=>z===0?1:Math.sin(z)/z;
+function driven(t,nu){
+ const a=(nu+2)/2,b=(nu-2)/2,slow=t*sinc(b*t);
+ const x=Math.sin(a*t)*slow/(nu+2);
+ const v=(a*Math.cos(a*t)*slow+Math.sin(a*t)*Math.cos(b*t))/(nu+2);
+ return [x,v,.5*v*v+2*x*x];
+}
+const show3=x=>format(Math.abs(x)<.0005?0:x,3);
+function oscillator(){
+ const nu=+byId('nu').value,n=+byId('periods').value,t=n*Math.PI;
+ write('frequency',format(nu));write('cycles',format(n));write('dr',format(nu));write('clock','Time t = '+format(n)+'π ≈ '+show3(t)+'.');
+ const one=driven(t,nu),two=driven(t,2);
+ for(const [j,k] of ['x','v','e'].entries()){write(k+'1',show3(one[j]));write(k+'2',show3(two[j]))}
+ const dx=Math.abs(one[0]-two[0]),dv=Math.abs(one[1]-two[1]);
+ let msg=nu===2?'Both drives are resonant. The exact limiting formula applies to both rows.':n===0?'Both oscillators start from rest at the origin.':dx<1e-8&&dv>1e-5?'Positions coincide. Velocities differ by '+show3(dv)+'.':'The position gap is '+show3(dx)+' and the velocity gap is '+show3(dv)+'.';
+ if(nu!==2)msg+=' The modulation first returns to zero after '+show3(2/Math.abs(nu-2))+' natural periods.';
+ write('comparison',msg);
+}
+function response(){
+ const g=+byId('gamma').value,p=Math.sqrt(Math.max(0,4-2*g*g));
+ write('damping',format(g));write('free',g<2?show3(Math.sqrt(4-g*g)):'No cycles');
+ write('peak',show3(p));write('gain',show3(1/Math.hypot(4-p*p,2*g*p)));
+ write('decision',g>=2?'The free motion has no oscillatory mode. The largest steady displacement occurs under a constant load.':g>=Math.SQRT2?'Free motion can still oscillate. The largest steady displacement already occurs at zero frequency.':'The peak of the frequency sweep lies below the free damped frequency.');
+}
+for(const k of ['stock','years'])byId(k).oninput=lake;
+for(const k of ['nu','periods'])byId(k).oninput=oscillator;
+for(const b of document.querySelectorAll('button[data-n]'))b.onclick=()=>{byId('stock').value=b.dataset.n;lake()};
+for(const [id,nu,cycles] of [['beat',1.8,10],['early',1.98,1.9],['tune',2,10]]){
+ byId(id).onclick=()=>{byId('nu').value=nu;byId('periods').value=cycles;oscillator()};
+}
+byId('gamma').oninput=response;
+lake();oscillator();response();

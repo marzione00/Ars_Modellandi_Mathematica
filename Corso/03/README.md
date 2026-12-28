@@ -1,0 +1,43 @@
+# Ars Modellandi Mathematica · Module 03
+
+## Riccati equations and oscillations
+
+Two lakes supply 80 fish per year. One begins with 150 fish, the other with 250. How long can each sustain the catch? The same growth law gives a different answer on either side of an unstable equilibrium.
+
+Open [index.html](index.html) to study the lecture or run the three experiments. If you have the complete archive, extract it first. Only the external readings require a network connection.
+
+| Material | How to use it |
+| --- | --- |
+| [Lecture](Slide/Modulo_03/Modulo_03_en.pdf) | 141 slides. Slide 2 opens the six parts. Slides 135–140 provide detailed indexes. |
+| [Teaching notes](Slide/Modulo_03/Modulo_03_notes_en.pdf) | Use the same page number as the lecture. The notes give arguments, teaching prompts, checks and sources. |
+| [Student sheets](Slide/Modulo_03/AMM_03_Practice.pdf) | 40 problems with workspace and blank grids. Print the sheets separately for class. |
+| [Worked solutions](Slide/Modulo_03/AMM_03_Solutions.pdf) | Matching pages with a method, a common error, an independent check and a figure. |
+| [Topic directory](Slide/Modulo_03/README.md) | 60 lecture topics and 16 board problems with exercise and page links. |
+| [Laboratory](Laboratorio/README.md) | Compare two stocks, measure velocity at resonance and find the peak of the frequency response. |
+| [Source and build guide](Sorgenti/README.md) | Editable Beamer, TikZ and print sources with bundled fonts and checks. |
+| [Study page guide](sito/README.md) | Local navigation, SVG export and browser tests. |
+
+## Teaching sequence
+
+| Part | Slides | Question for the class | Board exercises |
+| --- | --- | --- | --- |
+| 03.1 | [3–29](Slide/Modulo_03/Modulo_03_en.pdf#page=3) | What happens if a reciprocal substitution removes the initial state? | 1, 3, 5, 6, 9, 10 |
+| 03.2 | [30–51](Slide/Modulo_03/Modulo_03_en.pdf#page=30) | Which transformations preserve a direction field along rays? | 13, 15, 16 |
+| 03.3 | [52–75](Slide/Modulo_03/Modulo_03_en.pdf#page=52) | How can the number of adults rise while the cohort shrinks? | 22, 24, 25 |
+| 03.4 | [76–100](Slide/Modulo_03/Modulo_03_en.pdf#page=76) | What can we infer if two oscillators cross the origin together? | 31, 32, 34, 36 |
+| 03.5 | [101–118](Slide/Modulo_03/Modulo_03_en.pdf#page=101) | Does the spacing of free peaks identify the strongest driving frequency? | Revisit 36 and use the damping experiment. |
+| Problem class | [119–134](Slide/Modulo_03/Modulo_03_en.pdf#page=119) | Which independent check would reveal the error in each calculation? | Sixteen worked answers |
+
+For a shorter lecture, use slides 3–10 and 22–29 on the two lakes. Use 30–34 to distinguish a scale substitution from the linear homogeneous equation. Continue with 52–64 and 76–78. Compare a sinusoidal drive on 88–89 with resonance on 92–100. Ask for the two velocities before showing the second experiment. End with slides 109–110.
+
+For a population modelling seminar, compare the parameters on slides 5–6 with those in Module 02. The carrying capacity stays at 600 fish. Here the intrinsic rate is 0.6 per year and the quota is 80 fish per year. Compare restocking and harvesting on 20–29. On 48–49 ask whether a constant ratio implies constant population sizes. Use the juveniles and seedlings on 57–60 and 74–75 to derive the time of peak abundance. Finish with the seasonal delay in the wetland on 111–113.
+
+The examples use illustrative rates. Stop the constant catch at depletion. The model describes a continuous stock, so fractional values are expected. The historical account of Euler concerns exponential solutions of linear differential equations. The numerical method belongs to Module 06.
+
+## Edition and sources
+
+This edition follows the revised course sequence. It draws on Marzio De Corato’s [original course](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes) and the [AMM lecture series](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones). It combines selected material from the earlier modules 03 and 04. The [ACQ layout](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones) is credited to Marzio De Corato and Danilo Bruschi. Course material carries the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) notice. The font licences are included in [the font directory](Sorgenti/comune/fonts).
+
+The original lectures on [Riccati equations](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Bernoulli_e_riccati/BernoulliandRiccatiV2/BernoulliandRiccati.pdf) and [linear differential equations](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Equazioni_differenziali_lineari/Rev2/Presentation_updated_v9.pdf) supply the main examples. The notes cite Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, fifth edition, at the relevant pages. Further reading includes the [Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Riccati_equation), [Dawkins on substitutions](https://tutorial.math.lamar.edu/classes/de/substitutions.aspx), [Euler’s E62](https://scholarlycommons.pacific.edu/euler-works/62/) and [MIT OpenCourseWare on pure resonance](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-ii-second-order-constant-coefficient-linear-equations/pure-resonance/).
+
+The source lecture numbers remain in the study codes. All links to handouts refer to this edition.

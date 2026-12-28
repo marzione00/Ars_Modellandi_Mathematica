@@ -5,9 +5,9 @@ cd "$(dirname "$0")"
 base="$PWD"
 if [[ ${1:-} == corso ]]; then
   case "${2:-all}" in
-    01|02) exec bash "Corso/$2/build.sh" "$2" ;;
-    all) for unit in 01 02; do bash "Corso/$unit/build.sh" "$unit"; done; exit 0 ;;
-    *) echo "Use bash build.sh corso [01|02|all]" >&2; exit 2 ;;
+    01|02|03) exec bash "Corso/$2/build.sh" "$2" ;;
+    all) for unit in 01 02 03; do bash "Corso/$unit/build.sh" "$unit"; done; exit 0 ;;
+    *) echo "Use bash build.sh corso [01|02|03|all]" >&2; exit 2 ;;
   esac
 fi
 case "${1:-all}" in
