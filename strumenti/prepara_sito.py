@@ -9,6 +9,10 @@ PUBLIC = (
     "Slide/Modulo_*/Modulo_*.pdf", "Laboratorio/*.py", "Laboratorio/*.R", "Laboratorio/*.csv",
     "Sorgenti/Modulo_*_en.tex", "Sorgenti/comune/*.tex", "Sorgenti/comune/fonts/*.ttf",
     "Sorgenti/comune/fonts/*.txt", "sito/*.svg", "sito/*.css", "sito/*.js",
+    "Corso/catalogo.js", "Corso/??/index.html", "Corso/??/Slide/Modulo_*/*.pdf",
+    "Corso/??/sito/*.css", "Corso/??/sito/*.js", "Corso/??/sito/figures/*.svg",
+    "Corso/??/Sorgenti/comune/fonts/*.ttf", "Corso/??/Sorgenti/comune/fonts/*.txt",
+    "Corso/??/Laboratorio/*.py", "Corso/??/Laboratorio/*.csv", "Corso/??/Laboratorio/*.txt",
     "sito/figure/*.svg", "sito/*.png",
 )
 

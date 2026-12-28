@@ -87,6 +87,31 @@ def main():
             subprocess.run([sys.executable, str((ROOT/module['pdf']).with_name('verify.py'))],
                            cwd=ROOT, check=True)
     check_study_links(course, ids, counts)
+    revised = data('../Corso/catalogo.js', 'window.AMM_EDITION = ')
+    for module in revised:
+        number = str(module['id']).zfill(2)
+        unit = ROOT / 'Corso' / number
+        assert module['root'] == f'Corso/{number}/'
+        assert (unit/'index.html').is_file() and (unit/'build.sh').is_file()
+        slides = unit / 'Slide' / f'Modulo_{number}'
+        topics = json.loads((unit/'sito/topics.json').read_text(encoding='utf-8'))
+        assert len(topics) == module['topics'] == len(set(t['id'] for t in topics))
+        for t in topics:
+            assert 1 <= t['page'] <= t['figure'] <= len(module['slides'])
+            assert (unit/'sito/figures'/(t['id']+'.svg')).is_file()
+        for edition in ('en', 'notes_en'):
+            file = slides/f'Modulo_{number}_{edition}.pdf'
+            assert file.is_file()
+            counts[file.relative_to(ROOT).as_posix()] = len(module['slides'])
+        for edition in ('Practice', 'Solutions'):
+            file = slides/f'AMM_{number}_{edition}.pdf'
+            assert file.is_file()
+            counts[file.relative_to(ROOT).as_posix()] = 2 + (int(module['exercises']) + 1)//2
+        for program in (unit/'Laboratorio').glob('*.py'):
+            subprocess.run([sys.executable, str(program)], check=True, cwd=unit, stdout=subprocess.DEVNULL)
+        if '--pdf' in sys.argv:
+            subprocess.run([sys.executable, str(slides/'verify.py')], check=True, cwd=unit)
+    print(f"{len(revised)} revised modules with {sum(len(m['slides']) for m in revised)} slides.")
     assert ids == set(questions)
     assert all(len(q) == 2 and all(q) for q in questions.values())
     for r in course['readings']:
@@ -114,7 +139,7 @@ def main():
         for name in archive.namelist():
             assert archive.read(name) == (ROOT/name).read_bytes(), name
         assert all(m['source'] in archive.namelist() for m in course['modules'])
-    print(f"{len(ids)} lessons with solutions, {sum(counts.values())//2} slides, "
+    print(f"{len(ids)} lessons with solutions, {sum(len(m['titles']) for m in course['modules'])} slides, "
           f"{len(course['readings'])} reading links. Local resources and lab calculations verified.")
 
 
