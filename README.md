@@ -47,6 +47,22 @@ Open [My work](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones
 
 The site keeps drafts in the current tab and never uploads your work. **My notes · TXT** gives you a readable copy of your entries. Only the JSON file can restore a session.
 
+## Written practice
+
+[Final problems](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#assessment) contains three cases. Start with one ten-point case or work through the full paper.
+
+| Case | What you will decide |
+| --- | --- |
+| [A · A price that oscillates](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#assessment/A/1) | Can a numerical method create a cycle that the price equation excludes? What can one rounded price tell you about the two parameters? |
+| [B · A census before the deadline](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#assessment/B/1) | Do the observations settle the decision about 450 fish? Choose the next census and quantify the error in a crossing date. |
+| [C · From a residual to a readout](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#assessment/C/1) | Can a fitted curve pass every sampled test and still be wrong? Use interference, a shifted angle and an independent forecast to check the model. |
+
+Write your answer on paper or in the browser. Open the worked solution and mark each step **Shown** or **Revisit**. Each step is worth one point. The case score appears once you have reviewed its ten steps. The score reflects your own assessment. The browser does not grade written mathematics.
+
+Each question has a second exercise with different data and a link to the relevant lecture. Write your correction in the separate space to keep your original answer. Editing the original clears only that question’s self-check. **My work** includes your drafts, revisions and choices in the same progress file as your worksheets and experiments.
+
+[Student paper](Corso/Guide/Problems.pdf) · [Marking guide](Corso/Guide/Marking_guide.pdf). The blue question numbers open the corresponding online exercises.
+
 ## Class experiments
 
 [Open all fifteen experiments](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab). Each meeting has a comparison you can reproduce in the browser.

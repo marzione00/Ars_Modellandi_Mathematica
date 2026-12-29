@@ -44,12 +44,26 @@ def check():
     tasks = read('problems.js')
     assert len(tasks) == 3 and all(sum(x[0] for x in a['items']) == 10 for a in tasks)
     assert [x[0] for x in tasks[0]['items']] == [3,3,2,2]
+    review = read('review.js')
+    assert list(review) == [f'{case}{j}' for case in 'ABC' for j in range(1,5)]
+    for i, task in enumerate(tasks):
+        for j, (points, prompt, answer, rubric) in enumerate(task['items'],1):
+            entry = review['ABC'[i]+str(j)]
+            assert len(set(entry['criteria'])) == len(entry['criteria']) == points
+            assert all(entry['criteria']) and all((entry['title'],entry['prompt'],entry['answer']))
+            assert 1 <= entry['meeting'] <= len(meetings)
+            module = modules[meetings[entry['meeting']-1]['m']-1]
+            assert 1 <= entry['page'] <= len(module['slides'])
     portal = (ROOT/'index.html').read_text(encoding='utf-8')
-    assert portal.index('src="sito/practicals.js"') < portal.index('src="sito/comparisons.js"') < portal.index('src="sito/notebook.js"') < portal.index('src="sito/teaching.js"')
+    ordered = ['Corso/Guide/problems.js','Corso/Guide/review.js','sito/practicals.js',
+               'sito/comparisons.js','sito/assessment.js','sito/notebook.js','sito/teaching.js']
+    positions = [portal.index(f'src="{name}"') for name in ordered]
+    assert positions == sorted(positions)
     assert 'href="#notebook"' in portal
     if shutil.which('node'):
         subprocess.run(['node',str(ROOT/'strumenti/check_practicals.cjs')],check=True)
         subprocess.run(['node',str(ROOT/'strumenti/check_notebook.cjs')],check=True)
+        subprocess.run(['node',str(ROOT/'strumenti/check_assessment.cjs')],check=True)
     else:
         print('Node.js unavailable. Skipped interactive model tests.')
     worksheets = read('workbook.js')
@@ -70,6 +84,16 @@ def check():
         assert (GUIDE / (name+'.pdf')).read_bytes().startswith(b'%PDF')
     if '--pdf' in sys.argv:
         import fitz
+        for name in ('Problems','Marking_guide'):
+            with fitz.open(GUIDE/(name+'.pdf')) as paper:
+                assert len(paper)==3
+                for i,page in enumerate(paper):
+                    text=' '.join(page.get_text().split())
+                    assert tasks[i]['title'] in text and not page.get_images()
+                    links={a['uri'].split('#')[-1] for a in page.get_links()}
+                    assert links=={'assessment',*(f"assessment/{chr(65+i)}/{q}" for q in range(1,5))}
+                    if name=='Problems':
+                        assert all(a[:36] not in text for _,_,a,_ in tasks[i]['items'])
         with fitz.open(GUIDE/'Student_workbook.pdf') as student, fitz.open(GUIDE/'Workbook_key.pdf') as key:
             assert len(student)==15 and len(key)==5
             for i,w in enumerate(worksheets):
