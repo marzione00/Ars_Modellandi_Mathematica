@@ -2,7 +2,7 @@
 'use strict';
 window.AMM_NOTEBOOK = (()=>{
   const sheets=window.AMM_WORKBOOK, labs=window.AMM_PRACTICALS, pairs=window.AMM_COMPARISONS;
-  const format='amm-coursework', version=1;
+  const format='amm-coursework', paper=window.AMM_PAPER;
   const drafts=new Map(), key=i=>'amm.worksheet.v1.'+i;
   const fields=(v,keys)=>v!==null && typeof v==='object' && !Array.isArray(v)
     && Object.keys(v).length===keys.length && keys.every(k=>Object.hasOwn(v,k));
@@ -46,14 +46,26 @@ window.AMM_NOTEBOOK = (()=>{
   const local=(i,kind)=>record(i,kind,kind==='worksheet'?worksheet(i):pairs.load(i));
   function snapshot(){
     const items=sheets.flatMap((_,j)=>[local(j+1,'worksheet'),local(j+1,'experiment')]).filter(Boolean);
-    return {format,version,items};
+    // Keep a meeting-only file readable by the original notebook.
+    const answers=paper.records();
+    return {format,version:answers.length?2:1,items:items.concat(answers)};
   }
   function preview(text){
     const data=JSON.parse(text);
-    if(!fields(data,['format','version','items']) || data.format!==format || data.version!==version ||
-       !Array.isArray(data.items) || data.items.length>2*sheets.length)throw Error('Unknown file');
+    if(!fields(data,['format','version','items']) || data.format!==format || ![1,2].includes(data.version) ||
+       !Array.isArray(data.items) || data.items.length>2*sheets.length+12)throw Error('Unknown file');
+    const written=data.items.some(r=>r?.kind==='answer');
+    if(written!==(data.version===2))throw Error('Unexpected version');
     const seen=new Set();
     return data.items.map(item=>{
+      if(item?.kind==='answer'){
+        const {id,value}=item;
+        if(!fields(item,['kind','id','value']) || !paper.valid(id,value) || seen.has(id))throw Error('Invalid answer');
+        seen.add(id);
+        const incoming=paper.record(id,value), existing=paper.record(id);
+        if(!incoming)throw Error('Empty answer');
+        return {incoming,existing,identical:JSON.stringify(existing)===JSON.stringify(incoming)};
+      }
       if(!fields(item,['meeting','kind','value']))throw Error('Missing fields');
       const {meeting:i,kind,value}=item, id=i+'-'+kind;
       if(!Number.isInteger(i) || i<1 || i>sheets.length || seen.has(id) ||
@@ -68,16 +80,17 @@ window.AMM_NOTEBOOK = (()=>{
   }
   function restore(items){
     let stored=true;
-    for(const {meeting:i,kind,value} of items){
-      const ok=kind==='worksheet'?saveWorksheet(i,value):pairs.save(i,value);
+    for(const {meeting:i,id,kind,value} of items){
+      const ok=kind==='answer'?paper.save(id,value):kind==='worksheet'?saveWorksheet(i,value):pairs.save(i,value);
       if(!ok)stored=false;
     }
     return stored;
   }
 
   // Reports contain the student's own entries. Recalculate results on the experiment page.
-  const label=({meeting:i,kind})=>(kind==='worksheet'?'Worksheet ':'Experiment ')+String(i).padStart(2,'0');
+  const label=({meeting:i,id,kind})=>kind==='answer'?'Question '+id:(kind==='worksheet'?'Worksheet ':'Experiment ')+String(i).padStart(2,'0');
   function describe(item){
+    if(item.kind==='answer')return paper.describe(item);
     const {meeting:i,kind,value:v}=item;
     if(kind==='worksheet'){
       const w=sheets[i-1];
@@ -112,9 +125,9 @@ window.AMM_NOTEBOOK = (()=>{
         ${retry?`<div class="work-retry">${slide(m.m,w.page,'Review slide '+w.page+' of module '+pad(m.m))} before you ${link('#workbook/'+i,'try the question again')}.</div>`:''}
       </li>`;
     });
-    const data=snapshot().items, n=data.filter(r=>r.kind==='worksheet').length;
-    return hero('Student workbook · Class experiments','My work',
-      'Save a progress file before closing this tab. Open it here to resume your calculations and experiments on any device.')+
+    const data=snapshot().items, count=kind=>data.filter(r=>r.kind===kind).length;
+    return hero('Workbook · Experiments · Final problems','My work',
+      'Save a progress file before closing this tab. Open it here to resume your calculations, experiments and written answers on any device.')+
       `<div class="actions work-files">
         <button class="btn" id="save-progress" ${data.length?'':'disabled'}>Save progress · JSON</button>
         <button class="btn ghost" id="open-progress">Open progress</button>
@@ -130,7 +143,8 @@ window.AMM_NOTEBOOK = (()=>{
         <div class="actions"><button class="btn" id="apply-progress">Import selected</button>
           <button class="btn ghost" id="cancel-progress">Cancel</button></div>
       </section>
-      <div class="work-summary"><h2>15 meetings</h2><p>Worksheets started <b>${n} / 15</b> &nbsp; Experiments started <b>${data.length-n} / 15</b></p></div>
+      ${paper.notebook()}
+      <div class="work-summary"><h2>15 meetings</h2><p>Worksheets started <b>${count('worksheet')} / 15</b> &nbsp; Experiments started <b>${count('experiment')} / 15</b></p></div>
       <p class="note work-hint">“Checked” applies to the multiple-choice question. Review your calculations against the worked solutions.</p>
       ${started?`<div class="tabs work-tabs" role="group" aria-label="Show meetings">
         <button data-filter="all" aria-pressed="true">All 15</button>

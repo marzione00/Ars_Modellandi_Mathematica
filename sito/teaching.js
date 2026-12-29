@@ -278,6 +278,7 @@ window.showCourse = function(route) {
   }
   function session(i){
     const s=meetings[i-1], n=s.m;
+    const writtenLinks=paper.meetingLinks(i);
     let elapsed=0;
     const plan=s.blocks.map(([mins,task,pages,ex])=>{
       const start=elapsed;
@@ -293,6 +294,7 @@ window.showCourse = function(route) {
       (i>10?'<p class="note">Write a prediction before the demonstration. The practice booklet is available for independent work.</p>':'')+
       '<div class="section"><h2>At the board</h2></div>'+plan+
       chapter('One last question','<p>'+s.check+'</p>'+reveal('Check your reasoning','<p>'+s.answer+'</p>'),'Check')+
+      (writtenLinks.length?chapter('Written practice',links(...writtenLinks),'Final problems'):'')+
       chapter('Further reading','<p>'+s.bridge+'</p>'+links(...s.more.map(p=>slide(n,p)),link(homeURL(n)+'#laboratory','Module lab'),link('#economics','Economics')))+
       '<div class="travel">'+before+link('#calendar','Calendar')+next+'</div>';
   }
@@ -418,12 +420,8 @@ window.showCourse = function(route) {
   function references(ids){
     return links(...ids.map(n=>link(homeURL(n)+'#laboratory','Lab '+pad(n))),...ids.filter(n=>[8,10].includes(n)).map(n=>link(mod(n).root+'Laboratorio/runs.csv','Runs '+pad(n)+' · CSV')),link(guide+'compare.py','Comparison code'),link('#sorgenti','Reproduce results'));
   }
-  function assessment(){
-    return hero('Quantitative finance · Written work','Final problems','Use the price case as a ten-point test or combine all three cases for 30 points. Give units and justify the choice of method. All data are illustrative.')+
-      links(link(guide+'Problems.pdf','Student paper · PDF'),link(guide+'Marking_guide.pdf','Worked solutions & marks · PDF'))+
-      window.AMM_TASKS.map((a,i)=>'<div class="section"><h2>'+String.fromCharCode(65+i)+' · '+a.title+'</h2></div><p class="lead">'+a.brief+'</p>'+
-        a.items.map(([points,q,solution,rubric],j)=>chapter('Question '+(j+1),'<p>'+q+'</p>'+reveal('Solution and marking criteria','<p>'+solution+'</p><p class="note">'+rubric+'</p>'),points+' points')).join('')).join('');
-  }
+  const paper=window.AMM_PAPER;
+  function assessment(){return paper.overview(guide,links);}
   function economics(){
     const cases=[
       [51,'Quarterly sampling','A deviation rotates by π/2 each quarter. Could a faster cycle produce exactly the same sampled positions?','Yes. Adding 2π to the angle per quarter gives the same complex multiplier i. An extra reading halfway through a quarter distinguishes these two proposed rotations.'],
@@ -438,7 +436,7 @@ window.showCourse = function(route) {
       [66,'A threshold decision','A circuit encodes two candidate loss probabilities 0.24 and 0.26. At 400 independent shots and a decision boundary of 0.25, is a gap of 0.01 large on the sampling scale?','At 0.25 the standard error is about 0.0217, larger than 0.01. More shots reduce sampling noise. They do not validate the mapping from market conditions to a probability.']
     ];
     return hero('Applications · Quantitative finance','Economic models','Use the same checks on an inventory, an account balance and a price. The examples use synthetic data. Time is in years unless a quarter is specified.')+
-      links(link('#assessment','Written price problem'),link('#oscillator','Resonance'),link('#calendar','Meeting plans'))+
+      links(link('#assessment/A/1','Written price problem'),link('#oscillator','Resonance'),link('#calendar','Meeting plans'))+
       cases.map(([p,title,q,a],i)=>chapter(title,'<p>'+q+'</p>'+reveal('Work through the calculation','<p>'+a+'</p>')+links(slide(i+1,p,'Related method · slide '+p),sessionLinks(i+1)),'Module '+pad(i+1))).join('');
   }
   function oscillator(){
@@ -496,13 +494,17 @@ window.showCourse = function(route) {
   const match=route.match(/^session\/([1-9]|1[0-5])$/);
   const student=route.match(/^workbook\/([1-9]|1[0-5])$/);
   const practical=route.match(/^lab\/([1-9]|1[0-5])$/);
+  const written=route.match(/^assessment\/([ABC])\/([1-4])$/);
+  const questionId=written&&written[1]+written[2];
   let page=home;
   if(Object.hasOwn(pages,route))page=pages[route];
   else if(Object.hasOwn(modeNames,route))page=directoryView;
   else if(match)page=()=>session(+match[1]);
   else if(student)page=()=>worksheet(+student[1]);
   else if(practical)page=()=>labPage(+practical[1]);
+  else if(written)page=()=>paper.question(questionId,{chapter,links,slide,guide});
   main.innerHTML=page();
+  if(written)paper.bind(questionId,main,saveText);
   if(route==='notebook')book.bind(main,saveText,slide);
   if(student)bindWorksheet(+student[1]);
   if(practical)bindLab(+practical[1]);

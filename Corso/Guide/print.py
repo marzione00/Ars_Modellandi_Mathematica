@@ -165,11 +165,13 @@ for answers in (False,True):
     label='Marking guide' if answers else 'Problems'
     new('Quantitative finance | '+label)
     for i,a in enumerate(read('problems.js'),1):
-        y=heading(f'{label.upper()}   /   CASE {chr(64+i)}   /   10 POINTS',a['title'],i,'#assessment' if answers else '#calendar')
+        y=heading(f'{label.upper()}   /   CASE {chr(64+i)}   /   10 POINTS',a['title'],i,'#assessment')
         y=para(y,a['brief'],11.5,15.5)+16
         for j,(points,q,solution,rubric) in enumerate(a['items'],1):
             line(y)
-            text(L,y+19,f'{j:02}',11,'M',blue)
+            path=f'#assessment/{chr(64+i)}/{j}'
+            text(L,y+19,f'{j:02}',11,'M',blue,path)
+            text(L,y+48,'Online',8,'M',blue,path)
             text(L,y+34,f'{points} pts',8.5,'M',amber)
             y=para(y+9,q,11,14,L+49,width-49,'B')+7
             if answers:

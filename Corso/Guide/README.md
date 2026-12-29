@@ -14,6 +14,14 @@ Each worksheet number equals its calendar meeting and its student PDF page. Thre
 
 Edit [workbook.js](workbook.js) to change a task, option or explanation. Each option pairs the displayed answer with its feedback. The correct index starts at zero. Regenerate both PDFs and run `python3 strumenti/check_guide.py --pdf` after an edit.
 
+## Written practice
+
+[Final problems](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#assessment) uses the printed questions and solutions. Students can assess work done on paper or in the browser. Each of the 30 marks has a separate check. An unchecked step is still pending. The total for each case appears after all ten checks, and the full result after all thirty.
+
+The [review questions](review.js) give each item a title, one criterion per point, a meeting and slide, and a second problem with a short solution. Keep the labels A1 through C4 in paper order. For example, [A2](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#assessment/A/2) changes the step to nine months. Ask students to explain why the price crosses the target at every step yet still converges. Corrections can be written separately from the original argument.
+
+Both PDFs link directly to the exercises. After editing a prompt or its marks, rebuild the handouts and run `python3 strumenti/check_guide.py --pdf` to verify the correspondence.
+
 ## Editing the route
 
 - [meetings.js](meetings.js) supplies both the website and the printable guide. Each block contains minutes, the board instruction, slide pages and exercise numbers. Keep the assigned array in JSON syntax.
