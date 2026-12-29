@@ -8,6 +8,8 @@ require('../sito/comparisons.js');
 require('../Corso/Guide/problems.js');
 require('../Corso/Guide/review.js');
 require('../sito/assessment.js');
+require('../Corso/Guide/revision.js');
+require('../sito/revision.js');
 require('../sito/notebook.js');
 const book=window.AMM_NOTEBOOK, pairs=window.AMM_COMPARISONS;
 const store=new Map();

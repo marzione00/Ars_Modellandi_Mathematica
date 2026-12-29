@@ -22,6 +22,8 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | `#economics`, `#assessment` | Ten applications, written problems and marking criteria |
 | `#libri`, `#sorgenti` | Readings and build instructions |
 | `#assessment/A/1` through `#assessment/C/4` | Individual questions, worked solutions, self-checks and further practice |
+| `#revision` | All topics, personal review list and printable calculations |
+| `#revision/W01` to `#revision/W15` and `#revision/A1` to `#revision/C4` | Two numerical questions linked to each original worksheet or written problem |
 | `#archive` | Previous edition and concordance |
 
 The [meeting guide](../Corso/Guide/README.md) documents the shared web and print sources. Open [teaching.js](teaching.js) to edit the course pages and [teaching.css](teaching.css) to adjust the responsive layout. Module study pages use their own fragments inside `Corso/NN/index.html`. The current [catalogue](../Corso/catalogo.js) supplies titles and slide pointers to the search dialog. Try **10:66** for extrapolation.
@@ -32,9 +34,15 @@ The [class experiments](practicals.js) use one-based meeting numbers in the URL.
 
 [notebook.js](notebook.js) reads the existing per-tab worksheet and experiment drafts. The **Started** filter counts meetings with at least one entry. **Try again** uses only checked multiple-choice answers. Open calculations receive no automatic mark.
 
-The JSON format is `amm-coursework`. Meeting-only files use version `1`, with entries indexed by meeting and kind. Version `2` adds written answers indexed by question ID whenever at least one exists. Both versions open in the current notebook. Each answer holds the working, a revision and a list of self-checks. Each check is unset, shown or marked for review. The reader validates the complete file before offering a preview. It ignores identical entries and leaves replacements unchecked. An import never clears meetings absent from the file. The text export includes prompts and personal notes. Neither export adds the solutions or computed results.
+The JSON format is `amm-coursework`. Meeting-only files use version `1`, with entries indexed by meeting and kind. Version `2` adds written answers indexed by question ID. Files that contain revision attempts use version `3`. All three versions open in the current notebook. A written response and a revision attempt may share the same question ID. Their entry kinds keep them separate during preview and import. Each answer holds the working, a revision and a list of self-checks. Each check is unset, shown or marked for review. The reader validates the complete file before offering a preview. It ignores identical entries and leaves replacements unchecked. An import never clears meetings absent from the file. The text export includes prompts and personal notes. Neither export adds the solutions or computed results.
 
 Use `node strumenti/check_notebook.cjs` to test the format. Run `python3 strumenti/check_notebook.py` with Playwright and Chromium for the offline browser tests. The script accepts the prepared site directory as an optional argument and honours the `CHROMIUM` environment variable.
+
+## Revision
+
+[revision.js](revision.js) uses the [same questions](../Corso/Guide/revision.js) as the two revision PDFs. It compares each number with the full result using an absolute tolerance of 0.005. Decimal commas, decimal points, negative numbers and simple ratios are accepted. Editing an entry clears only that check.
+
+The review list collects missed worksheet checks, written questions with at least one step marked **Revisit**, and missed numerical checks. After both numerical checks pass, any original flag remains until the student changes the original response. Revision scores are separate from the written totals. Run `node strumenti/check_revision.cjs` for the numerical and storage checks and `python3 strumenti/check_revision.py` with Playwright for the browser checks.
 
 ## Written practice
 

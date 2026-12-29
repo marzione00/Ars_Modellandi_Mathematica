@@ -54,9 +54,16 @@ def check():
             assert 1 <= entry['meeting'] <= len(meetings)
             module = modules[meetings[entry['meeting']-1]['m']-1]
             assert 1 <= entry['page'] <= len(module['slides'])
+    revision = read('revision.js')
+    assert list(revision) == [f'W{i:02}' for i in range(1,16)]+list(review)
+    for code,entry in revision.items():
+        assert entry['title'] and entry['setup'] and len(entry['parts'])==2
+        for part in entry['parts']:
+            assert all(part[k] for k in ('question','quantity','hint','solution'))
+            assert isinstance(part['value'],(int,float))
     portal = (ROOT/'index.html').read_text(encoding='utf-8')
-    ordered = ['Corso/Guide/problems.js','Corso/Guide/review.js','sito/practicals.js',
-               'sito/comparisons.js','sito/assessment.js','sito/notebook.js','sito/teaching.js']
+    ordered = ['Corso/Guide/problems.js','Corso/Guide/review.js','Corso/Guide/revision.js','sito/practicals.js',
+               'sito/comparisons.js','sito/assessment.js','sito/revision.js','sito/notebook.js','sito/teaching.js']
     positions = [portal.index(f'src="{name}"') for name in ordered]
     assert positions == sorted(positions)
     assert 'href="#notebook"' in portal
@@ -64,6 +71,7 @@ def check():
         subprocess.run(['node',str(ROOT/'strumenti/check_practicals.cjs')],check=True)
         subprocess.run(['node',str(ROOT/'strumenti/check_notebook.cjs')],check=True)
         subprocess.run(['node',str(ROOT/'strumenti/check_assessment.cjs')],check=True)
+        subprocess.run(['node',str(ROOT/'strumenti/check_revision.cjs')],check=True)
     else:
         print('Node.js unavailable. Skipped interactive model tests.')
     worksheets = read('workbook.js')
@@ -80,10 +88,29 @@ def check():
                *(q for q,_ in blind['tasks']+blind['options'])])
     assert '432' in blind['tasks'][1][1]
     assert 'src="Corso/Guide/workbook.js"' in (ROOT/'index.html').read_text(encoding='utf-8')
-    for name in ['Student_workbook','Workbook_key','Teaching_guide','Problems','Marking_guide']:
+    for name in ['Student_workbook','Workbook_key','Teaching_guide','Problems','Marking_guide','Revision','Revision_key']:
         assert (GUIDE / (name+'.pdf')).read_bytes().startswith(b'%PDF')
     if '--pdf' in sys.argv:
         import fitz
+        sources = {f'W{i:02}':w for i,w in enumerate(worksheets,1)}
+        sources.update(review)
+        for name in ('Revision','Revision_key'):
+            with fitz.open(GUIDE/(name+'.pdf')) as paper:
+                assert len(paper)==9
+                for i,page in enumerate(paper):
+                    text=' '.join(page.get_text().split())
+                    links={a['uri'] for a in page.get_links()}
+                    assert not page.get_images() and '\ufffd' not in text
+                    for code in list(revision)[3*i:3*i+3]:
+                        entry=revision[code]
+                        source=sources[code]
+                        module=modules[meetings[source['meeting']-1]['m']-1]
+                        target=module['pdf']+'#page='+str(source['page'])
+                        assert any(h.endswith(target) for h in links)
+                        assert any(h.endswith('#revision/'+code) for h in links)
+                        assert entry['title'] in text
+                        for part in entry['parts']:
+                            assert (part['solution'][:32] in text)==(name=='Revision_key'),(name,code,part)
         for name in ('Problems','Marking_guide'):
             with fitz.open(GUIDE/(name+'.pdf')) as paper:
                 assert len(paper)==3

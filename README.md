@@ -63,6 +63,16 @@ Each question has a second exercise with different data and a link to the releva
 
 [Student paper](Corso/Guide/Problems.pdf) · [Marking guide](Corso/Guide/Marking_guide.pdf). The blue question numbers open the corresponding online exercises.
 
+## Revision
+
+[Revision](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#revision) offers 54 short calculations. Each worksheet and each written question has a pair of exercises with new data. Open **To revisit** to find missed checks and steps you marked for review. Choose **All** to practise any topic.
+
+For example, [W05](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#revision/W05) asks for the smaller equilibrium of a harvested population. Then the quota changes. Use the sign of the new growth rate to explain why an initial stock below the critical level continues to decline.
+
+Enter a decimal or a fraction. The worked calculation becomes available after a numerical attempt. When both results are correct, follow the link back to the original question. Your answers and self-assessment there stay as you left them. Save your calculations in **My work**.
+
+[Practice sheets · PDF](Corso/Guide/Revision.pdf) · [Worked calculations · PDF](Corso/Guide/Revision_key.pdf). Corresponding topics share a page number. Each heading links to the relevant slide and to the online exercise.
+
 ## Class experiments
 
 [Open all fifteen experiments](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lab). Each meeting has a comparison you can reproduce in the browser.

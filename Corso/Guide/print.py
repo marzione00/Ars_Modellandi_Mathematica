@@ -244,3 +244,56 @@ for group in range(5):
         y=para(y,a['options'][j][1],10.8,14.2,L+33,width-33,'P',muted)+18
     finish(y)
 save('Workbook_key')
+
+
+# The same three topics occupy each facing pair of practice and solution pages.
+practice=list(read('revision.js').items())
+sources={f'W{w["meeting"]:02}':w for w in worksheets}
+sources.update(read('review.js'))
+modules=read('../catalogo.js')
+groups=['Maps, iteration and growth','Equilibria and resonance','Modes, peaks and forcing',
+        'Rates, steps and residuals','Inference, phase and observations','A price adjustment model',
+        'Parameters and observations','Errors in time, counts and slopes','Circuits and forecasts']
+assert len(practice)==3*len(groups)
+for answers in (False,True):
+    label='Worked solutions' if answers else 'Practice sheets'
+    new('Revision | '+label)
+    for group,title in enumerate(groups):
+        block=practice[3*group:3*group+3]
+        y=heading('REVISION   /   '+label.upper(),title,group+1,'#revision')
+        instruction=('Keep full precision in the calculation. The results below are rounded to two decimal places where needed.'
+                     if answers else 'Show your steps and give units. Round only the final result to two decimal places. Select a blue link to practise online.')
+        y=para(y,instruction,10.5,14,color=muted)
+        assert y<150
+        for position,(code,task) in enumerate(block):
+            top=153+position*208
+            line(top)
+            path='#revision/'+code
+            text(L,top+20,code,10,'M',blue,path)
+            x=text(L+39,top+21,task['title'],13,'H')
+            assert x<R-146,(code,x)
+            source=sources[code]
+            module=plans[source['meeting']-1]['m']
+            page=source['page']
+            text(R-138,top+20,f'M{module:02} · SLIDE {page}',8.5,'M',blue,
+                 modules[module-1]['pdf']+'#page='+str(page))
+            text(R-57,top+20,'OPEN ONLINE',8.5,'M',blue,path)
+            y=para(top+30,task['setup'],10.8,14,L+39,width-39)+7
+            for j,part in enumerate(task['parts'],1):
+                text(L+7,y+11,str(j),9,'M',amber)
+                if answers:
+                    value=f"{part['value']:.2f}".rstrip('0').rstrip('.').replace('-','−')
+                    sign=' = ' if part['value']==round(part['value'],2) else ' ≈ '
+                    y=para(y,part['quantity']+sign+value,10.8,14,L+39,width-39,'B',blue)
+                    y=para(y+2,part['solution'],10.4,13.6,L+39,width-39)+8
+                else:
+                    y=para(y,part['question'],10.7,14,L+39,width-39,'B')
+                    for _ in range(2):
+                        y+=16.5
+                        c.setLineWidth(.38)
+                        c.setStrokeColor(rule)
+                        c.line(L+39,H-y,R,H-y)
+                    y+=8
+            assert y<=top+206,(code,y-top)
+        finish(y)
+    save('Revision_key' if answers else 'Revision')

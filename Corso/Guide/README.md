@@ -22,6 +22,14 @@ The [review questions](review.js) give each item a title, one criterion per poin
 
 Both PDFs link directly to the exercises. After editing a prompt or its marks, rebuild the handouts and run `python3 strumenti/check_guide.py --pdf` to verify the correspondence.
 
+## Revision
+
+[Practice sheets](Revision.pdf) · [Worked calculations](Revision_key.pdf) · [Revision online](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#revision)
+
+The first five pages follow the 15 meetings, three worksheets to a page. The remaining four cover the 12 written questions. Both handouts use the same order. For a short exercise after the class on census dates, use [B2](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#revision/B2) on page 7. Ask for the distance between two intervals and then the number of integer readings in their overlap. An interval from 398 to 402 has length four and contains five integers.
+
+The [revision data](revision.js) supply both handouts and the two checks per topic. Retain the identifiers W01–W15 and A1–C4 when editing. The lecture references come from the corresponding worksheet or written review. After editing, regenerate the handouts and run `python3 strumenti/check_guide.py --pdf`.
+
 ## Editing the route
 
 - [meetings.js](meetings.js) supplies both the website and the printable guide. Each block contains minutes, the board instruction, slide pages and exercise numbers. Keep the assigned array in JSON syntax.
