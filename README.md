@@ -4,7 +4,7 @@
 
 **Marzio De Corato**, Università Cattolica del Sacro Cuore (UNICATT)
 
-**[Course website](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/)** · [15 meetings](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#calendar) · [Lecture](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#moduli) · [Problem class](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#problems) · [Further developments](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#further) · [Computational laboratory](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#esercizi)
+**[Course website](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/)** · [15 meetings](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#calendar) · [Course map](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#map) · [Lecture](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#moduli) · [Problem class](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#problems) · [Further developments](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#further) · [Computational laboratory](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#esercizi)
 
 A lake starts with 150 fish. Two growth laws agree at years 0, 2 and 4. Will the population reach 450 by year 2.25? [Choose a census date](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lake) and check what the observations can tell you.
 
@@ -28,6 +28,22 @@ The 38-hour route pairs five lectures with five problem classes, then moves to f
 [Printable teaching guide](Corso/Guide/Teaching_guide.pdf) · [Economic applications](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#economics) · [Final problems](Corso/Guide/Problems.pdf) · [Worked solutions and marks](Corso/Guide/Marking_guide.pdf)
 
 [Readings](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#libri) · [Guide sources and numerical checks](Corso/Guide/README.md) · [Download sources](Sorgenti.zip) · [Previous edition and concordance](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#archive)
+
+## Course map
+
+Use the [map](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#map) to follow a question across modules. Each path has four steps and a fresh problem. The [seven printable sheets](Corso/Guide/Course_map.pdf) leave room for the calculation. Open **Compare your reasoning** on the corresponding page of the website to check it.
+
+| Question | Modules | Main calculation |
+| --- | --- | --- |
+| [A quota for two lakes](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#path/harvest) | 02, 03, 04 | How much does an uneven split reduce the combined catch today? |
+| [When to release a cohort](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#path/cohort) | 03, 04, 05 | Choose the release date that maximises the adult count in year five. |
+| [A spring between readings](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#path/spring) | 01, 03, 04, 05 | Select a measurement that can detect resonance. |
+| [A hidden transfer rate](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#path/transfer) | 04, 05, 06, 08 | Estimate a pump rate from one tank and predict the next reading. |
+| [A price overshoots](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#path/price) | 05, 06, 07, 08 | Decide whether a change of time step can remove the oscillation. |
+| [The next census](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#path/census) | 02, 06, 07, 10 | Choose a date when the two predictions remain distinguishable despite counting error. |
+| [From phase to fish](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#path/phase) | 01, 09, 10 | Convert the output of a mixture of circuit runs into a population. |
+
+The [module index](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#map/modules) lists 1,219 slides, 636 study topics and 424 exercises. Press **/** to search. Try `resonance`, `2:60` for a slide, `ex 3:12` for an exercise, `lab 13` for an experiment or `revision W05` for a pair of calculations.
 
 ## Student workbook
 
@@ -194,7 +210,7 @@ Run `python3 strumenti/controlla.py` to check the catalogue, local links, archiv
 - C. Henry Edwards, David E. Penney and David T. Calvis, *Differential Equations and Boundary Value Problems*, 5th ed., Chapters 1–7. See the [section guide for linear systems](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf#page=103) and the [guide to Laplace transforms](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_06/Modulo_06_en.pdf#page=103).
 - Didier Sornette, *Critical Phenomena in Natural Sciences*, 2nd ed., Chapter 10, pp. 256–259.
 - Mikhail Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1, Theorems 1.2 and 1.4.
-- David Aldous and James Fill, [Reversible Markov Chains and Random Walks on Graphs](https://stat-www.berkeley.edu/pub/users/aldous/RWG/Book_Ralph/Ch2.S1.html), §2.1. See the [reading guide for networks and stochastic processes](Slide/Modulo_07/Modulo_07_en.pdf#page=133).
+- David Aldous and James Fill, [Reversible Markov Chains and Random Walks on Graphs](https://stat-www.berkeley.edu/pub/users/aldous/RWG/Book_Ralph/Ch2.S1.html), `2.1. See the [reading guide for networks and stochastic processes](Slide/Modulo_07/Modulo_07_en.pdf#page=133).
 
 The [reading guide](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#libri) pairs historical texts and research papers with the relevant calculations. The [historical notes](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf#page=76) trace the development of differential equations from Newton and Leibniz to Peano and Picard.
 

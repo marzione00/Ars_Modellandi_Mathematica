@@ -81,11 +81,13 @@ def finish(y):
     c.showPage()
 
 
-def save(name):
+def save(name,figures=None):
     c.save()
     doc=fitz.open(stream=buf.getvalue(),filetype='pdf')
     for page in doc:
         page.show_pdf_page(fitz.Rect(L,24,L+25,51),logo,0)
+        if figures:
+            insert_diagram(page, figures[page.number])
         assert page.get_links() and not page.get_images()
     doc.save(HERE / (name+'.pdf'),garbage=4,deflate=True)
     print(name,len(doc),'pages')
@@ -297,3 +299,70 @@ for answers in (False,True):
             assert y<=top+206,(code,y-top)
         finish(y)
     save('Revision_key' if answers else 'Revision')
+
+
+def insert_diagram(page, source):
+    """Reuse the paths of the original TikZ preview with ink colours for paper."""
+    svg=source.read_text(encoding='utf-8')
+    for dark,light in [('090b0d','ffffff'),('0f1418','edf5f9'),('22343f','c5d8e0'),
+                       ('35b4ff','006b9d'),('6cdec4','007864'),('f2b648','9a460d'),
+                       ('bbc5cb','435e70'),('98a4ab','435e70'),('83919b','435e70'),
+                       ('e4ebf0','122d40'),('f4f9fc','122d40')]:
+        svg=svg.replace('#'+dark,'#'+light)
+    with fitz.open(stream=svg.encode(),filetype='svg') as vector:
+        data=vector.convert_to_pdf()
+    with fitz.open(stream=data,filetype='pdf') as drawing:
+        # Some SVG readers ignore the Beamer footer clip. Use the common plot area.
+        page.show_pdf_page(fitz.Rect(R-184,73,R,214),drawing,0,clip=fitz.Rect(0,0,184,141))
+
+
+paths=read('paths.js')
+topics=[{m['slides'][row[0]-1][1]:row for row in idx['topics']}
+        for m,idx in zip(modules,read('course_index.js'))]
+figures=[]
+new('Differential Equations and Mathematical Modelling | Course map')
+for i,path in enumerate(paths,1):
+    route='#path/'+path['id']
+    n,p,_,_=path['steps'][path['figure']]
+    m=modules[n-1]
+    figpage=topics[n-1][m['slides'][p-1][1]][1]
+    figures.append(HERE.parents[1]/m['root']/'sito/figures'/(m['slides'][p-1][1]+'.svg'))
+    assert pm.stringWidth(path["title"],"H",23)<width-195,path["title"]
+    y=heading(f'COURSE MAP   /   PATH {i:02} OF {len(paths):02}',path['title'],i,route)
+    y=para(y,path['question'],12.5,16,maxw=width-200,font='B')
+    assert y<186,(path['id'],y)
+    text(L,208,f'OPEN FIGURE   /   MODULE {n:02}   ·   SLIDE {figpage}',8.5,'M',blue,m['pdf']+'#page='+str(figpage))
+    for j,(n,p,k,action) in enumerate(path['steps']):
+        m=modules[n-1]
+        _,tid,title=m['slides'][p-1]
+        ex=topics[n-1][tid][2]
+        top=228+88*j
+        line(top)
+        text(L,top+19,f'{j+1:02}',10,'M',amber)
+        x=text(L+33,top+19,title,12.5,'B')
+        assert x<R-120
+        text(R-111,top+19,f'M{n:02}   /   MEETING {k:02}',8.7,'M',blue,f'#session/{k}')
+        y=para(top+26,action,10.8,14,L+33,width-33)
+        assert y<=top+58,(path['id'],action)
+        x=L+33
+        for label,target in [('Study question',m['root']+'index.html#lezione/'+tid),
+                             (f'Slide {p}',m['pdf']+f'#page={p}'),
+                             (f'Notes {p}',m['pdf'].replace('_en.','_notes_en.')+f'#page={p}')]:
+            x=text(x,top+72,label,9,'M',blue,target)+25
+        if ex:
+            target=m['root']+f'Slide/Modulo_{n:02}/AMM_{n:02}_Practice.pdf#page={3+(ex-1)//2}'
+            text(x,top+72,f'Exercise {ex}',9,'M',blue,target)
+    box(580,106)
+    text(L+13,601,'TRY IT YOURSELF',9,'M',amber)
+    y=para(610,path['task'],11,14.6,L+13,width-26)
+    assert y<=678,(path['id'],y)
+    for pos in (708,730,752):
+        line(pos)
+    x=text(L,774,'Compare your reasoning',9,'B',blue,route)+25
+    where,label=path['related']
+    x=text(x,774,label,9,'B',blue,'#'+where)+25
+    if path['practice']:
+        x=text(x,774,'Revision '+path['practice'],9,'B',blue,'#revision/'+path['practice'])
+    assert x<=R
+    finish(774)
+save('Course_map',figures)

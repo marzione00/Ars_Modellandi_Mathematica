@@ -61,9 +61,25 @@ def check():
         for part in entry['parts']:
             assert all(part[k] for k in ('question','quantity','hint','solution'))
             assert isinstance(part['value'],(int,float))
+    subprocess.run([sys.executable,str(ROOT/'strumenti/course_index.py'),'--check'],check=True)
+    paths = read('paths.js')
+    assert len(set(p['id'] for p in paths)) == len(paths) == 7
+    seen = set()
+    for path in paths:
+        assert len(path['steps'])==4 and path['figure'] in range(4)
+        assert all(path[k] for k in ('title','question','task','answer','keywords','related'))
+        assert not path['practice'] or path['practice'] in revision
+        for n,p,i,action in path['steps']:
+            assert 1<=i<=15 and meetings[i-1]['m']==n and action
+            m = modules[n-1]
+            assert 1<=p<=len(m['slides']) and isinstance(m['slides'][p-1],list)
+            seen.add(i)
+    assert seen==set(range(1,16)), seen
     portal = (ROOT/'index.html').read_text(encoding='utf-8')
     ordered = ['Corso/Guide/problems.js','Corso/Guide/review.js','Corso/Guide/revision.js','sito/practicals.js',
-               'sito/comparisons.js','sito/assessment.js','sito/revision.js','sito/notebook.js','sito/teaching.js']
+               'sito/comparisons.js','sito/assessment.js','sito/revision.js','sito/notebook.js',
+               'Corso/Guide/course_index.js','Corso/Guide/paths.js','sito/course-map.js','sito/finder.js',
+               'sito/teaching.js','sito/corso.js']
     positions = [portal.index(f'src="{name}"') for name in ordered]
     assert positions == sorted(positions)
     assert 'href="#notebook"' in portal
@@ -72,6 +88,7 @@ def check():
         subprocess.run(['node',str(ROOT/'strumenti/check_notebook.cjs')],check=True)
         subprocess.run(['node',str(ROOT/'strumenti/check_assessment.cjs')],check=True)
         subprocess.run(['node',str(ROOT/'strumenti/check_revision.cjs')],check=True)
+        subprocess.run(['node',str(ROOT/'strumenti/check_map.cjs')],check=True)
     else:
         print('Node.js unavailable. Skipped interactive model tests.')
     worksheets = read('workbook.js')
@@ -88,10 +105,27 @@ def check():
                *(q for q,_ in blind['tasks']+blind['options'])])
     assert '432' in blind['tasks'][1][1]
     assert 'src="Corso/Guide/workbook.js"' in (ROOT/'index.html').read_text(encoding='utf-8')
-    for name in ['Student_workbook','Workbook_key','Teaching_guide','Problems','Marking_guide','Revision','Revision_key']:
+    for name in ['Course_map','Student_workbook','Workbook_key','Teaching_guide','Problems','Marking_guide','Revision','Revision_key']:
         assert (GUIDE / (name+'.pdf')).read_bytes().startswith(b'%PDF')
     if '--pdf' in sys.argv:
         import fitz
+        with fitz.open(GUIDE/'Course_map.pdf') as paper:
+            assert len(paper)==len(paper.get_toc())==len(paths)
+            for path,page in zip(paths,paper):
+                text=' '.join(page.get_text().split())
+                assert not page.get_images() and '\ufffd' not in text
+                assert all(path[k] in text for k in ('title','question','task')),path['id']
+                assert path['answer'][:35] not in text
+                links={a['uri'] for a in page.get_links()}
+                targets=['#path/'+path['id'], '#'+path['related'][0]]
+                for n,p,i,action in path['steps']:
+                    m=modules[n-1]
+                    assert action in text
+                    targets.extend([f'#session/{i}',m['pdf']+f'#page={p}',
+                                    m['pdf'].replace('_en.','_notes_en.')+f'#page={p}',
+                                    m['root']+'index.html#lezione/'+m['slides'][p-1][1]])
+                for target in targets:
+                    assert any(h.endswith(target) for h in links), (path['id'],target)
         sources = {f'W{i:02}':w for i,w in enumerate(worksheets,1)}
         sources.update(review)
         for name in ('Revision','Revision_key'):

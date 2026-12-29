@@ -25,6 +25,10 @@
   <script defer src="sito/assessment.js"></script>
   <script defer src="sito/revision.js"></script>
   <script defer src="sito/notebook.js"></script>
+  <script defer src="Corso/Guide/course_index.js"></script>
+  <script defer src="Corso/Guide/paths.js"></script>
+  <script defer src="sito/course-map.js"></script>
+  <script defer src="sito/finder.js"></script>
   <script defer src="sito/teaching.js"></script>
   <script defer src="sito/corso.js"></script>
 </head>
@@ -35,14 +39,14 @@
   <nav aria-label="Course">
     <a href="#calendar">15 meetings</a><a href="#moduli">Modules</a><a href="#esercizi">Lab</a><a href="#libri">Readings</a><a href="#assessment">Assessment</a>
   </nav>
-  <button type="button" class="search" id="cerca" aria-haspopup="dialog" aria-label="Search slides">
+  <button type="button" class="search" id="cerca" aria-haspopup="dialog" aria-label="Search the course">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><span>Search</span><kbd>/</kbd>
   </button>
 </div></header>
 <main id="contenuto" class="wrap" tabindex="-1">
   <h1>Differential Equations and Mathematical Modelling</h1>
   <p>Based on lectures by Marzio De Corato · UNICATT</p>
-  <p><a href="Corso/Guide/Student_workbook.pdf">Student workbook</a> · <a href="Corso/Guide/Teaching_guide.pdf">15 meetings · Teaching guide</a> · <a href="Corso/Guide/Problems.pdf">Final problems</a></p>
+  <p><a href="Corso/Guide/Course_map.pdf">Course map</a> · <a href="Corso/Guide/Student_workbook.pdf">Student workbook</a> · <a href="Corso/Guide/Teaching_guide.pdf">15 meetings · Teaching guide</a> · <a href="Corso/Guide/Problems.pdf">Final problems</a></p>
   <p><a href="Corso/01/index.html">01 · Complex numbers and iteration</a></p>
   <p><a href="Corso/02/index.html">02 · Initial values and first-order methods</a></p>
   <p><a href="Corso/03/index.html">03 · Riccati equations and oscillations</a></p>
@@ -63,10 +67,21 @@
   <p><a href="Slide/Modulo_07/Modulo_07_en.pdf">07 · Graphs, random walks and Markov chains</a></p>
   <noscript>Enable JavaScript for the topic index, questions and search.</noscript>
 </main>
-<footer><div class="wrap foot"><div>Ars Modellandi Mathematica · Lectiones<br>Marzio De Corato · UNICATT</div><div><a href="#notebook">My work</a> · <a href="#workbook">Workbook</a> · <a href="#economics">Economics</a> · <a href="#sorgenti">Sources</a> · <a href="#archive">Archive</a><br><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">GitHub</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></div></div></footer>
+<footer><div class="wrap foot"><div>Ars Modellandi Mathematica · Lectiones<br>Marzio De Corato · UNICATT</div><div><a href="#map">Course map</a> · <a href="#notebook">My work</a> · <a href="#workbook">Workbook</a> · <a href="#economics">Economics</a> · <a href="#sorgenti">Sources</a> · <a href="#archive">Archive</a><br><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">GitHub</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></div></div></footer>
 <dialog id="finder" aria-labelledby="finder-title">
-  <div class="heading"><h2 id="finder-title">Search slides</h2><button id="close" type="button">Close</button></div>
-  <input id="query" type="search" aria-label="Search by title or page" placeholder="Try Newton, 60 or 2:60" autocomplete="off">
+  <div class="heading"><h2 id="finder-title">Search the course</h2><button id="close" type="button">Close</button></div>
+  <input id="query" type="search" aria-label="Search by title, question or number" placeholder="Try resonance, lab 13 or 2:60" autocomplete="off">
+  <div class="find-controls">
+    <select id="scope" aria-label="Material">
+      <option value="all">All materials</option><option value="path">Paths</option>
+      <option value="meeting">Meetings</option><option value="topic">Study topics</option>
+      <option value="slide">Slides</option><option value="exercise">Exercises</option>
+      <option value="practice">Online practice</option><option value="earlier">Earlier slides</option>
+    </select>
+    <select id="unit" aria-label="Module"><option value="0">All modules</option></select>
+    <button type="button" id="reset-search">Reset</button>
+  </div>
+  <p class="find-example">Slide <b>2:60</b> · Exercise <b>ex 3:12</b> · Worksheet <b>W05</b> · Question <b>A2</b></p>
   <p class="hint" role="status" id="count"></p>
   <div id="results"></div>
 </dialog>
