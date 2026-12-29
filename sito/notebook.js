@@ -2,7 +2,7 @@
 'use strict';
 window.AMM_NOTEBOOK = (()=>{
   const sheets=window.AMM_WORKBOOK, labs=window.AMM_PRACTICALS, pairs=window.AMM_COMPARISONS;
-  const format='amm-coursework', paper=window.AMM_PAPER;
+  const format='amm-coursework', paper=window.AMM_PAPER, revision=window.AMM_REVISION;
   const drafts=new Map(), key=i=>'amm.worksheet.v1.'+i;
   const fields=(v,keys)=>v!==null && typeof v==='object' && !Array.isArray(v)
     && Object.keys(v).length===keys.length && keys.every(k=>Object.hasOwn(v,k));
@@ -47,23 +47,27 @@ window.AMM_NOTEBOOK = (()=>{
   function snapshot(){
     const items=sheets.flatMap((_,j)=>[local(j+1,'worksheet'),local(j+1,'experiment')]).filter(Boolean);
     // Keep a meeting-only file readable by the original notebook.
-    const answers=paper.records();
-    return {format,version:answers.length?2:1,items:items.concat(answers)};
+    const answers=paper.records(), practice=revision.records();
+    return {format,version:practice.length?3:answers.length?2:1,items:items.concat(answers,practice)};
   }
   function preview(text){
     const data=JSON.parse(text);
-    if(!fields(data,['format','version','items']) || data.format!==format || ![1,2].includes(data.version) ||
-       !Array.isArray(data.items) || data.items.length>2*sheets.length+12)throw Error('Unknown file');
+    if(!fields(data,['format','version','items']) || data.format!==format || ![1,2,3].includes(data.version) ||
+       !Array.isArray(data.items) || data.items.length>2*sheets.length+12+Object.keys(window.AMM_REVISION_TASKS).length)throw Error('Unknown file');
     const written=data.items.some(r=>r?.kind==='answer');
-    if(written!==(data.version===2))throw Error('Unexpected version');
+    const practice=data.items.some(r=>r?.kind==='revision');
+    if(data.version!==(practice?3:written?2:1))throw Error('Unexpected version');
     const seen=new Set();
     return data.items.map(item=>{
-      if(item?.kind==='answer'){
-        const {id,value}=item;
-        if(!fields(item,['kind','id','value']) || !paper.valid(id,value) || seen.has(id))throw Error('Invalid answer');
-        seen.add(id);
-        const incoming=paper.record(id,value), existing=paper.record(id);
-        if(!incoming)throw Error('Empty answer');
+      if(item?.kind==='answer'||item?.kind==='revision'){
+        const {id,value,kind}=item;
+        const service=kind==='answer'?paper:revision;
+        if(!fields(item,['kind','id','value']) || !service.valid(id,value))throw Error('Invalid entry');
+        const key=kind+'-'+id;
+        if(seen.has(key))throw Error('Duplicate entry');
+        seen.add(key);
+        const incoming=service.record(id,value), existing=service.record(id);
+        if(!incoming)throw Error('Empty entry');
         return {incoming,existing,identical:JSON.stringify(existing)===JSON.stringify(incoming)};
       }
       if(!fields(item,['meeting','kind','value']))throw Error('Missing fields');
@@ -81,16 +85,18 @@ window.AMM_NOTEBOOK = (()=>{
   function restore(items){
     let stored=true;
     for(const {meeting:i,id,kind,value} of items){
-      const ok=kind==='answer'?paper.save(id,value):kind==='worksheet'?saveWorksheet(i,value):pairs.save(i,value);
+      const ok=kind==='revision'?revision.save(id,value):kind==='answer'?paper.save(id,value):
+        kind==='worksheet'?saveWorksheet(i,value):pairs.save(i,value);
       if(!ok)stored=false;
     }
     return stored;
   }
 
   // Reports contain the student's own entries. Recalculate results on the experiment page.
-  const label=({meeting:i,id,kind})=>kind==='answer'?'Question '+id:(kind==='worksheet'?'Worksheet ':'Experiment ')+String(i).padStart(2,'0');
+  const label=({meeting:i,id,kind})=>kind==='revision'?'Revision '+id:kind==='answer'?'Question '+id:(kind==='worksheet'?'Worksheet ':'Experiment ')+String(i).padStart(2,'0');
   function describe(item){
     if(item.kind==='answer')return paper.describe(item);
+    if(item.kind==='revision')return revision.describe(item);
     const {meeting:i,kind,value:v}=item;
     if(kind==='worksheet'){
       const w=sheets[i-1];
@@ -144,6 +150,7 @@ window.AMM_NOTEBOOK = (()=>{
           <button class="btn ghost" id="cancel-progress">Cancel</button></div>
       </section>
       ${paper.notebook()}
+      ${revision.notebook()}
       <div class="work-summary"><h2>15 meetings</h2><p>Worksheets started <b>${count('worksheet')} / 15</b> &nbsp; Experiments started <b>${count('experiment')} / 15</b></p></div>
       <p class="note work-hint">“Checked” applies to the multiple-choice question. Review your calculations against the worked solutions.</p>
       ${started?`<div class="tabs work-tabs" role="group" aria-label="Show meetings">

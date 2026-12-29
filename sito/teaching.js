@@ -32,6 +32,7 @@ window.showCourse = function(route) {
   const worksheetPath=i=>'#workbook/'+i;
   const taskLink=i=>link(worksheetPath(i),'Student worksheet '+pad(i));
   const book=window.AMM_NOTEBOOK, getDraft=book.worksheet;
+  const revision=window.AMM_REVISION;
   const myWork=link('#notebook','My work');
   function workbook(){
     const rows=workbookData.map((w,j)=>{
@@ -41,7 +42,7 @@ window.showCourse = function(route) {
       return `<a class="meeting" href="${worksheetPath(j+1)}"><span class="num">${pad(j+1)}</span><strong>${w.title}</strong><span>Module ${pad(s.m)}</span><span>${s.date}</span><small>${status}</small>${arrow}</a>`;
     });
     return hero('15 meetings · 30 problems','Student workbook','Each worksheet has two calculations and a question about the result. Work on paper or type in this tab. Choose an answer to see why it works or where to look again.')+
-      links(myWork,link(workbookPDF,'Student workbook · PDF'),link('#calendar','Meeting plans'),link('#workbook/1','Start with the square →'))+
+      links(myWork,link('#revision','Revision'),link(workbookPDF,'Student workbook · PDF'),link('#calendar','Meeting plans'),link('#workbook/1','Start with the square →'))+
       rows.join('')+reveal('After attempting the worksheets',links(link(workbookKey,'Worked solutions · PDF'),link('#assessment','Final problems')));
   }
   function worksheet(i){
@@ -87,7 +88,7 @@ window.showCourse = function(route) {
       reason.className=ok?'right':'retry';
       reason.textContent=(ok?'Correct. ':'Try again. ')+w.options[state.choice][1];
       worked.innerHTML=chapter('Compare your work',w.tasks.map(([,a],j)=>reveal('Calculation '+(j+1),'<p>'+a+'</p>')).join('')+
-        links(slide(s.m,w.page,'Review slide '+w.page),labLink(i),link(pageURL(workbookKey,Math.ceil(i/3)),'Solutions · PDF')));
+        links(link('#revision/W'+pad(i),'Practise with new data'),slide(s.m,w.page,'Review slide '+w.page),labLink(i),link(pageURL(workbookKey,Math.ceil(i/3)),'Solutions · PDF')));
     }
     main.querySelectorAll('.working').forEach((field,j)=>{
       field.value=state.notes[j];
@@ -324,7 +325,7 @@ window.showCourse = function(route) {
       <p class="lead">A lake holds 150 fish. Two growth laws agree at every scheduled census. Will they give the same answer when a decision falls between dates?</p>
       <div class="actions">${link('#calendar','15 meetings →','btn')}${link('#workbook','Student workbook','btn ghost')}${myWork}</div>
       <p class="credit">Marzio De Corato · Università Cattolica del Sacro Cuore</p></div>${graph()}</div>`+
-      modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#lab','15 experiments'),link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
+      modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#lab','15 experiments'),link('#revision','Revision'),link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
   }
   function directoryView(){
     const intro={moduli:'Open a module or follow its meeting plan. Teaching notes use the same page numbers as the slides.',problems:'Try the exercises before opening the solutions. The five problem classes select exercises in teaching order. The later booklets accompany demonstrations.',further:'Work beyond the classroom sequence. Each link opens a question with a diagram and a worked answer. A meeting can also draw on these pages.',esercizi:'Begin with a prediction. Run the interactive cases here or open a module for Python code, reference output and data.'};
@@ -490,12 +491,13 @@ window.showCourse = function(route) {
       chapter('Reproduce the comparisons','<pre>python3 Corso/Guide/compare.py --check</pre><p>Uses the standard library, the two laboratory scripts and their saved coefficients. Omit --check to regenerate the tables. The printable guides use the same meeting plans and questions as the site.</p>'+links(link(repo+'Corso/Guide','Guide sources'),link(guide+'compare.py','Python'),link(guide+'lake.tex','TikZ')))+
       edition.map(m=>chapter(m.title,links(link(repo+m.root+'Sorgenti','TeX'),link(repo+m.root+'Laboratorio','Lab'),link(homeURL(m.id),'Study guide')),'Module '+pad(m.id))).join('');
   }
-  const pages={corso:home,notebook:()=>book.page(slide),lab:labIndex,calendar,workbook,assessment,oscillator,economics,interference,lake,network,inverse,starts,archive:archiveView,libri:bibliographyView,sorgenti:sourceView};
+  const pages={corso:home,revision:()=>revision.overview(guide,links),notebook:()=>book.page(slide),lab:labIndex,calendar,workbook,assessment,oscillator,economics,interference,lake,network,inverse,starts,archive:archiveView,libri:bibliographyView,sorgenti:sourceView};
   const match=route.match(/^session\/([1-9]|1[0-5])$/);
   const student=route.match(/^workbook\/([1-9]|1[0-5])$/);
   const practical=route.match(/^lab\/([1-9]|1[0-5])$/);
   const written=route.match(/^assessment\/([ABC])\/([1-4])$/);
   const questionId=written&&written[1]+written[2];
+  const practice=route.match(/^revision\/(W(?:0[1-9]|1[0-5])|[ABC][1-4])$/);
   let page=home;
   if(Object.hasOwn(pages,route))page=pages[route];
   else if(Object.hasOwn(modeNames,route))page=directoryView;
@@ -503,7 +505,10 @@ window.showCourse = function(route) {
   else if(student)page=()=>worksheet(+student[1]);
   else if(practical)page=()=>labPage(+practical[1]);
   else if(written)page=()=>paper.question(questionId,{chapter,links,slide,guide});
+  else if(practice)page=()=>revision.exercise(practice[1],{guide,chapter,links,slide});
   main.innerHTML=page();
+  if(route==='revision')revision.bindOverview(main);
+  if(practice)revision.bind(practice[1],main);
   if(written)paper.bind(questionId,main,saveText);
   if(route==='notebook')book.bind(main,saveText,slide);
   if(student)bindWorksheet(+student[1]);

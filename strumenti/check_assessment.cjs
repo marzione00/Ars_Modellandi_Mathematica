@@ -2,8 +2,8 @@
 'use strict';
 const assert=require('node:assert/strict');
 global.window={};
-for(const name of ['problems','review','workbook'])require('../Corso/Guide/'+name+'.js');
-for(const name of ['practicals','comparisons','assessment','notebook'])require('../sito/'+name+'.js');
+for(const name of ['problems','review','workbook','revision'])require('../Corso/Guide/'+name+'.js');
+for(const name of ['practicals','comparisons','assessment','revision','notebook'])require('../sito/'+name+'.js');
 const paper=window.AMM_PAPER, book=window.AMM_NOTEBOOK;
 const store=new Map();
 global.sessionStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};

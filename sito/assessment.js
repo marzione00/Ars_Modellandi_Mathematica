@@ -80,7 +80,7 @@ window.AMM_PAPER = (()=>{
   function overview(guide,links){
     return hero('Written practice · 3 cases · 30 points','Final problems',
       'Solve one case for 10 points or attempt all three. Show your reasoning and give units. The data are illustrative.')+
-      links(link('#notebook','My work'),link(guide+'Problems.pdf','Student paper · PDF'),link(guide+'Marking_guide.pdf','Worked solutions & marks · PDF'))+
+      links(link('#notebook','My work'),link('#revision','Revision'),link(guide+'Problems.pdf','Student paper · PDF'),link(guide+'Marking_guide.pdf','Worked solutions & marks · PDF'))+
       `<div class="paper-strip"><b>${summary()}</b>${resume()}${revisitLinks(stats().revisit)}</div>
        <p class="note work-hint">Compare your work with the solution to each question. You decide which steps you have shown. Your total appears when you have reviewed all 30 steps.</p>`+
       cases.map((a,i)=>{
@@ -120,7 +120,7 @@ window.AMM_PAPER = (()=>{
       <label class="revision-label" for="paper-revision">My correction or new calculation</label>
       <textarea class="working" id="paper-revision" rows="3" spellcheck="false" aria-describedby="paper-storage"></textarea>
       <details class="answer"><summary>Check your reasoning</summary><p>${info.answer}</p></details>
-      ${links(slide(m,info.page,'Module '+pad(m)+' · Slide '+info.page),link('#session/'+info.meeting,'Meeting '+pad(info.meeting)),link('#'+route,topic))}`;
+      ${links(link('#revision/'+id,'Practise with new data'),slide(m,info.page,'Module '+pad(m)+' · Slide '+info.page),link('#session/'+info.meeting,'Meeting '+pad(info.meeting)),link('#'+route,topic))}`;
     return hero('Case '+id[0]+' · '+a.title,info.title,a.brief)+
       `<div class="paper-jump">${link('#assessment','← All cases')}
         <div class="tabs" role="group" aria-label="Questions in case ${id[0]}">

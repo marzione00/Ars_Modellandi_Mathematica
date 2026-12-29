@@ -23,6 +23,7 @@ for name in ['index.html','sito/teaching.css','sito/teaching.js','sito/corso.js'
              'strumenti/check_guide.py','strumenti/check_practicals.cjs',
              'strumenti/check_comparisons.py','strumenti/check_notebook.cjs','strumenti/check_notebook.py',
              'strumenti/check_assessment.cjs','strumenti/check_assessment.py',
+             'strumenti/check_revision.cjs','strumenti/check_revision.py',
              'strumenti/pacchetto.py','strumenti/prepara_sito.py']:
     files.append(root/name)
 files = sorted(set(files))
