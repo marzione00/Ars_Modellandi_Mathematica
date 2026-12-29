@@ -1,4 +1,5 @@
 """Refresh Sorgenti.zip after changing a TeX source, a figure or a lab."""
+import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -17,6 +18,16 @@ for path in sorted((root/'Corso').rglob('*')):
             path.suffix in {'.py','.sh','.md','.tex','.ttf','.txt','.csv','.R',
                             '.cjs','.js','.json','.html','.css'}):
         files.append(path)
+# Include the seven original TikZ previews used to print the course map.
+def data(name):
+    return json.loads((root/name).read_text(encoding='utf-8').split(' = ',1)[1].strip()[:-1])
+
+
+modules = data('Corso/catalogo.js')
+for path in data('Corso/Guide/paths.js'):
+    n, page, _, _ = path['steps'][path['figure']]
+    m = modules[n-1]
+    files.append(root/m['root']/'sito/figures'/(m['slides'][page-1][1]+'.svg'))
 for pattern in ('*.js','*.css','marchio.svg'):
     files.extend((root/'sito').glob(pattern))
 for name in ['index.html','sito/teaching.css','sito/teaching.js','sito/corso.js',
@@ -24,6 +35,7 @@ for name in ['index.html','sito/teaching.css','sito/teaching.js','sito/corso.js'
              'strumenti/check_comparisons.py','strumenti/check_notebook.cjs','strumenti/check_notebook.py',
              'strumenti/check_assessment.cjs','strumenti/check_assessment.py',
              'strumenti/check_revision.cjs','strumenti/check_revision.py',
+             'strumenti/course_index.py','strumenti/check_map.cjs','strumenti/check_map.py',
              'strumenti/pacchetto.py','strumenti/prepara_sito.py']:
     files.append(root/name)
 files = sorted(set(files))

@@ -1,6 +1,7 @@
 /* The classroom route is independent of the topic catalogue's Core/Extension filter. */
 window.showCourse = function(route) {
   const meetings = window.AMM_MEETINGS, results = window.AMM_RESULTS;
+  const courseMap=window.AMM_MAP;
   const guide = 'Corso/Guide/', repo = 'https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/';
   const mod = n => edition[n-1], homeURL = n => mod(n).root+'index.html';
   const notes = n => mod(n).pdf.replace('_en.', '_notes_en.');
@@ -274,12 +275,13 @@ window.showCourse = function(route) {
   }
   function calendar(){
     return hero('February & March · 38 hours','15 meetings','Five lectures with problem classes, followed by five instructor-led demonstrations. Choose a meeting for the board plan, slides, exercises and a final check.')+
-      links(myWork,link('#workbook','Student workbook'),link('#lab','Class experiments'),link(workbookPDF,'Student PDF'),pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
+      links(link('#map','Course map'),myWork,link('#workbook','Student workbook'),link('#lab','Class experiments'),link(workbookPDF,'Student PDF'),pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
       meetings.map((s,i)=>([0,6,10].includes(i)?'<div class="section"><h2>'+({0:'Complex numbers and scalar equations',6:'Systems and transforms',10:'Numerical methods, PINNs and circuits'})[i]+'</h2></div>':'')+entry(s,i+1)).join('');
   }
   function session(i){
     const s=meetings[i-1], n=s.m;
     const writtenLinks=paper.meetingLinks(i);
+    const pathLinks=courseMap.forMeeting(i).map(p=>link(courseMap.route(p),p.title));
     let elapsed=0;
     const plan=s.blocks.map(([mins,task,pages,ex])=>{
       const start=elapsed;
@@ -295,6 +297,7 @@ window.showCourse = function(route) {
       (i>10?'<p class="note">Write a prediction before the demonstration. The practice booklet is available for independent work.</p>':'')+
       '<div class="section"><h2>At the board</h2></div>'+plan+
       chapter('One last question','<p>'+s.check+'</p>'+reveal('Check your reasoning','<p>'+s.answer+'</p>'),'Check')+
+      (pathLinks.length?chapter('Across modules',links(...pathLinks),'Course map'):'')+
       (writtenLinks.length?chapter('Written practice',links(...writtenLinks),'Final problems'):'')+
       chapter('Further reading','<p>'+s.bridge+'</p>'+links(...s.more.map(p=>slide(n,p)),link(homeURL(n)+'#laboratory','Module lab'),link('#economics','Economics')))+
       '<div class="travel">'+before+link('#calendar','Calendar')+next+'</div>';
@@ -323,9 +326,9 @@ window.showCourse = function(route) {
     return `<div class="hero launch"><div><div class="kicker">UNICATT · 15 meetings · 38 hours</div>
       <h1>Differential Equations <span>and Mathematical Modelling</span></h1>
       <p class="lead">A lake holds 150 fish. Two growth laws agree at every scheduled census. Will they give the same answer when a decision falls between dates?</p>
-      <div class="actions">${link('#calendar','15 meetings →','btn')}${link('#workbook','Student workbook','btn ghost')}${myWork}</div>
+      <div class="actions">${link('#calendar','15 meetings →','btn')}${link('#map','Course map','btn ghost')}${link('#workbook','Workbook')}${myWork}</div>
       <p class="credit">Marzio De Corato · Università Cattolica del Sacro Cuore</p></div>${graph()}</div>`+
-      modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#lab','15 experiments'),link('#revision','Revision'),link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
+      modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#workbook','Student workbook'),link('#lab','15 experiments'),link('#revision','Revision'),link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
   }
   function directoryView(){
     const intro={moduli:'Open a module or follow its meeting plan. Teaching notes use the same page numbers as the slides.',problems:'Try the exercises before opening the solutions. The five problem classes select exercises in teaching order. The later booklets accompany demonstrations.',further:'Work beyond the classroom sequence. Each link opens a question with a diagram and a worked answer. A meeting can also draw on these pages.',esercizi:'Begin with a prediction. Run the interactive cases here or open a module for Python code, reference output and data.'};
@@ -341,7 +344,7 @@ window.showCourse = function(route) {
       if(route==='esercizi') body=links(...meetings.flatMap((s,i)=>s.m===n?[labLink(i+1)]:[]))+links(link(homeURL(n)+'#laboratory','Module lab'),link(repo+m.root+'Laboratorio','Python & data'));
       return chapter(m.title,body+links(sessionLinks(n)),'Module '+pad(n));
     }).join('');
-    return hero('Ten modules',modeNames[route],intro[route])+modes()+(route==='esercizi'?links(link('#lab','15 class experiments →','btn'),...Object.entries(labNames).map(([id,name])=>link('#'+id,name)))+sign:'')+cards;
+    return hero('Ten modules',modeNames[route],intro[route])+links(link('#map','Course map'),link('#map/modules','Topic and exercise index'))+modes()+(route==='esercizi'?links(link('#lab','15 class experiments →','btn'),...Object.entries(labNames).map(([id,name])=>link('#'+id,name)))+sign:'')+cards;
   }
   function lake(){
     return hero('Modules 02, 06, 07 & 10','Will the lake reach 450 in time?','A lake starts with 150 fish and has capacity 600. There is no catch. Predict the stock at year 2.25 before moving the slider.')+
@@ -498,8 +501,11 @@ window.showCourse = function(route) {
   const written=route.match(/^assessment\/([ABC])\/([1-4])$/);
   const questionId=written&&written[1]+written[2];
   const practice=route.match(/^revision\/(W(?:0[1-9]|1[0-5])|[ABC][1-4])$/);
+  const path=courseMap.paths.find(p=>courseMap.route(p)==='#'+route);
   let page=home;
   if(Object.hasOwn(pages,route))page=pages[route];
+  else if(route==='map'||route==='map/modules')page=()=>courseMap.overview(route==='map/modules');
+  else if(path)page=()=>courseMap.detail(path,{slide,links,notes,sheet,chapter,reveal});
   else if(Object.hasOwn(modeNames,route))page=directoryView;
   else if(match)page=()=>session(+match[1]);
   else if(student)page=()=>worksheet(+student[1]);

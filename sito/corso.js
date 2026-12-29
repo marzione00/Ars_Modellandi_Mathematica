@@ -4,7 +4,6 @@ const lessons = modules.flatMap(m => m.parts.flatMap(p =>
   p.lessons.map(l => ({...l, module:m, part:p.name}))));
 const main = document.querySelector('#contenuto');
 const finder = document.querySelector('#finder');
-const input = document.querySelector('#query');
 const pad = n => String(n).padStart(2, '0');
 const lessonURL = l => '#lezione/' + l.id;
 const pageURL = (pdf,n) => pdf+'#page='+n;
@@ -47,7 +46,7 @@ function foot(prev,next){
 }
 const edition=window.AMM_EDITION;
 function revised(){
-  return '<div class="section"><h2>Ten modules</h2></div>'+edition.map(m=>
+  return '<div class="section"><h2>Ten modules</h2>'+link('#map/modules','Browse topics and exercises →')+'</div>'+edition.map(m=>
     link(m.root+'index.html','<span class="num">'+pad(m.id)+'</span><strong>'+m.title+'</strong><span class="stamp live">'+m.slides.length+
     ' slides</span><span class="count">'+m.exercises+' exercises</span>'+arrow,'row')).join('');
 }
@@ -208,54 +207,7 @@ function render(){
   if(target) target.scrollIntoView();
   else window.scrollTo(0,0);
 }
-function normalize(s){
-  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-}
-function search(){
-  const q=input.value.trim();
-  const number=q.match(/^(?:(\d+)\s*:\s*)?(\d+)$/);
-  const terms=normalize(q).split(' ');
-  const hits=[];
-  for(const m of edition){
-    m.slides.forEach((s,j)=>{
-      const [name,id,topic]=Array.isArray(s)?s:[s,'',''];
-      const n=j+1;
-      const match=number ? (!number[1]||Number(number[1])===m.id)&&Number(number[2])===n :
-        terms.every(term=>normalize([name,id,topic,m.title].join(' ')).includes(term));
-      if(q&&match){
-        hits.push('<div class="result">'+link(pageURL(m.pdf,n),'<span>'+pad(m.id)+' · '+pad(n)+'</span>'+name,'item')+
-          (id?link(m.root+'index.html#lezione/'+id,'Study'):'')+'</div>');
-      }
-    });
-  }
-  for(const m of modules){
-    m.titles.forEach((name,j)=>{
-      const n=j+1;
-      const lesson=lessons.find(l=>l.module===m&&l.start<=n&&l.end>=n);
-      const match=number ? (!number[1]||Number(number[1])===m.id)&&Number(number[2])===n :
-        terms.every(term=>normalize(name+' '+(lesson?.name||'')+' '+(lesson?.id||'')).includes(term));
-      if(!q||!match) return;
-      hits.push(`<div class="result">${link(pageURL(m.pdf,n),`<span>Earlier ${pad(m.id)} · ${pad(n)}</span>${name}`,'item')}${lesson?link(lessonURL(lesson),'Study'):''}</div>`);
-    });
-  }
-  document.querySelector('#count').textContent=!q?'Use a title, a page or a module and page. Use 2:105 for Essex. Earlier marks the previous edition.':hits.length?hits.length+' matching slide'+(hits.length===1?'':'s'):'No matching slides.';
-  document.querySelector('#results').innerHTML=hits.join('');
-}
-function openSearch(){
-  finder.showModal();input.value='';search();input.focus();
-}
-document.querySelector('#cerca').onclick=openSearch;
-document.querySelector('#close').onclick=()=>finder.close();
-input.addEventListener('input',search);
-input.addEventListener('keydown',e=>{
-  if(e.key==='Enter')document.querySelector('#results a')?.click();
-});
-finder.addEventListener('click',e=>{if(e.target.closest('a'))finder.close();});
-document.addEventListener('keydown',e=>{
-  if(!e.target.matches('input,textarea,select')&&!finder.open&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))){
-    e.preventDefault();openSearch();
-  }
-});
+window.AMM_FIND.bind(finder);
 document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();};
 window.addEventListener('hashchange',render);
 render();

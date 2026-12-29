@@ -22,7 +22,8 @@ def check_study_links(course, ids, counts):
     routes = {'corso', 'moduli', 'sorgenti', 'esercizi', 'libri'}
     routes.update({'lab','notebook','workbook','calendar','assessment','further','problems','economics','archive','archive-readings',
                    'archive-sources','archive-labs','lake','starts','network','inverse','oscillator','interference'})
-    routes.add('revision')
+    routes.update({'map','map/modules','revision'})
+    routes.update('path/'+p['id'] for p in data('../Corso/Guide/paths.js','window.AMM_PATHS = '))
     routes.update(f'revision/W{i:02}' for i in range(1,16))
     routes.update(f'revision/{case}{q}' for case in 'ABC' for q in range(1,5))
     routes.update(f'assessment/{case}/{q}' for case in 'ABC' for q in range(1,5))

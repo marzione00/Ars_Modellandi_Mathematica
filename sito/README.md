@@ -9,6 +9,8 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 | Fragment | Page |
 | --- | --- |
 | `#corso` | Course home |
+| `#map` and `#map/modules` | Seven questions or a searchable index by module |
+| `#path/harvest`, `#path/cohort`, `#path/spring`, `#path/transfer`, `#path/price`, `#path/census`, `#path/phase` | Four steps, a worked problem and links to the corresponding meetings |
 | `#notebook` | Personal worksheets, experiment settings, revision links and progress files |
 | `#workbook` | Student worksheets and printable set |
 | `#workbook/1` through `#workbook/15` | Two calculations, a check with feedback and a local text export |
@@ -29,6 +31,20 @@ Extract the repository and open `index.html`. The lectures, fonts, figures and s
 The [meeting guide](../Corso/Guide/README.md) documents the shared web and print sources. Open [teaching.js](teaching.js) to edit the course pages and [teaching.css](teaching.css) to adjust the responsive layout. Module study pages use their own fragments inside `Corso/NN/index.html`. The current [catalogue](../Corso/catalogo.js) supplies titles and slide pointers to the search dialog. Try **10:66** for extrapolation.
 
 The [class experiments](practicals.js) use one-based meeting numbers in the URL. Each entry supplies the controls, presets, calculation, interpretation and lecture page. [teaching.js](teaching.js) looks up the corresponding module and diagram in the catalogue. Test the numerical cases with `node strumenti/check_practicals.cjs` from the repository root. The guide checker runs them automatically when Node.js is installed.
+
+## Search the course
+
+Open search with **/**, **Ctrl + K** or **⌘ + K**. Use **↓** and **↑** to move through results and **Enter** to open one. **Reset** clears the query and both filters. With an empty search, choose a module and material to browse a list. A numerical address can return a current slide and an earlier one. The current slide comes first.
+
+| Search | Destination |
+| --- | --- |
+| `ex 3:12` | Module 03, exercise 12, with a separate link to the solution |
+| `2:60` | Module 02, slide 60, with its notes |
+| `path 6` | A choice between two census dates |
+| `meeting 5`, `W05` or `lab 5` | Meeting plan, student worksheet or experiment |
+| `A2` or `revision A2` | Written question or the corresponding follow-up calculations |
+
+[course-map.js](course-map.js) resolves each slide in its own module. [finder.js](finder.js) builds the search list in the browser from the course data. It does not read student progress files or index worked solutions. Run `node strumenti/check_map.cjs` from the repository root to check the addresses. With Playwright and Chromium, `python3 strumenti/check_map.py` also tests the page offline.
 
 ## Student progress files
 
@@ -82,7 +98,7 @@ The following fragments remain valid on the root page. Search marks these result
 | `#archive-readings` | Bibliography and historical readings |
 | `#archive-sources` | Sources and compilation instructions |
 
-Use **/** or **Ctrl + K** to search. **60** returns a result from each module. **2:60** isolates the second module. **3:101** opens the errors for the Essex comparison. **4:71** opens the two fishing rules. **5:97** opens the connected lakes after migration begins. **6:91** opens the crossing calculation. **7:83** opens the arrival law. Select a page title to open its PDF, or choose **Study** to see a question and its solution.
+Select **Earlier slides** in search for these examples. **60** returns a result from each earlier module. **2:60** isolates the second module. **3:101** opens the errors for the Essex comparison. **4:71** opens the two fishing rules. **5:97** opens the connected lakes after migration begins. **6:91** opens the crossing calculation. **7:83** opens the arrival law. Select a page title to open its PDF, or choose **Study** to see a question and its solution.
 
 ## Interactive figures in the archive
 
@@ -105,7 +121,7 @@ The horizontal slider sets the angle or the time. The two markers give the value
 
 - [catalogo.js](catalogo.js) contains the module paths, slide titles, parts, page ranges, diagrams and readings. Keep the assigned object in JSON syntax. Slide numbers start at 1.
 - [verifiche.js](verifiche.js) pairs a question with a worked answer for each lesson ID. Preserve existing IDs so that saved bookmarks keep working.
-- [corso.js](corso.js) handles navigation, search and bookmarks. [stile.css](stile.css) uses the bundled [fonts](../Sorgenti/comune/fonts/).
+- [corso.js](corso.js) handles navigation and bookmarks. [stile.css](stile.css) uses the bundled [fonts](../Sorgenti/comune/fonts/).
 - [markov.js](markov.js) contains the four Module 07 experiments. The paths use a reproducible seed. The network maps come from the TikZ figures on pages 2, 81, 82, 105 and 114. The interactive plots use the axes on pages 7–9 of [esperimenti.tex](grafica/esperimenti.tex).
 - [figure](figure/) contains SVG diagrams from the slides and the nine sets of plot axes. Update the linked page numbers when moving a diagram.
 

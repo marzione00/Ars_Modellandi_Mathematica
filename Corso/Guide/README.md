@@ -30,6 +30,14 @@ The first five pages follow the 15 meetings, three worksheets to a page. The rem
 
 The [revision data](revision.js) supply both handouts and the two checks per topic. Retain the identifiers W01–W15 and A1–C4 when editing. The lecture references come from the corresponding worksheet or written review. After editing, regenerate the handouts and run `python3 strumenti/check_guide.py --pdf`.
 
+## Course map
+
+Each page of the [printable map](Course_map.pdf) starts with one modelling question. Follow the four blue links to the meetings or go directly to the slides, notes and exercises. The final problem uses new data. The worked answer appears under **Compare your reasoning** on the [course website](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#map).
+
+[paths.js](paths.js) gives the steps in teaching order. Each step contains the module, slide page, meeting and instruction. A step can point to the second slide of a study topic. The figure field is the zero-based index of the step that supplies the TikZ diagram. The paper copy uses a light palette. Keep the path order stable because it determines the PDF page numbers.
+
+After changing a topic or an exercise title, run `python3 strumenti/course_index.py` from the repository root. The [index](course_index.js) takes its questions from the module topic lists and its exercise titles from the TeX problem books. Run `python3 Corso/Guide/print.py` to refresh the handouts and `python3 strumenti/check_guide.py --pdf` to verify the pages, dates, links and index.
+
 ## Editing the route
 
 - [meetings.js](meetings.js) supplies both the website and the printable guide. Each block contains minutes, the board instruction, slide pages and exercise numbers. Keep the assigned array in JSON syntax.
