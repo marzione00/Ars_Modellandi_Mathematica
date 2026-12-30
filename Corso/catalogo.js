@@ -3846,7 +3846,7 @@ window.AMM_EDITION = [
     "Five censuses"
    ],
    [
-    "The rate as a second measurement",
+    "The rate prescribed by the model",
     "N7.01",
     "Five censuses"
    ],

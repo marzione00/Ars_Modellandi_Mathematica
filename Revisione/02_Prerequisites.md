@@ -10,7 +10,7 @@ Use the questions to check the teaching order against the [fifteen meetings](../
 | 04 | 7–8 | Linear equations, matrix products and the scalar modes from M03 | How the sum and the difference separate a stationary mode from a decaying one, and when a quadratic loss invalidates that conclusion |
 | 05 | 9–10 | Integration by parts, partial fractions, M03 forcing and M04 balances | Where initial conditions enter a transform and how a repeated pole changes the response |
 | 06 | 11 | M01 iteration, M02 exact solutions, M04 free spring and M05 tank balances | Use a multiplier to separate crossing from decay. Compare a state error with a residual at the trial state before M07. |
-| 07 | 12 | Chain rule, M06 residuals and numerical error | What the loss samples and what may occur between the sample dates |
+| 07 | 12 | Chain rule, M06 residuals and numerical error | Differentiate one tanh unit. Evaluate the law at the predicted height. Identify which observations enter training and find an error between tests. |
 | 08 | 13 | M02 logistic solution, M04 observations and M07 fitting | Which measurements distinguish two parameter choices |
 | 09 | 14 | M01 phase, conjugation and modulus, M04 matrix multiplication | Why coherent alternatives must be added before squaring |
 | 10 | 15 | M02 normalisation, M08 prediction and M09 measurement | How to obtain a population from a circuit and test it outside the fitted interval |

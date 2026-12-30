@@ -159,7 +159,7 @@ window.AMM_PRACTICALS = (() => {
         return pair([['First midpoint in years',f(2/n,5)],['Largest sampled error in fish',f(peak,5)],['Largest sampled |residual| per year',f(residual,6)],['True peak error in fish','12.00000']],
           peak<1e-8?'All chosen dates miss the oscillation. Try adding a single point to the grid size.':'The grid detects '+f(100*peak/12,1)+'% of the true peak error. Compare 40 tests with 80.');
       },
-      'The midpoints are tⱼ = 4(j + 1/2)/n. At n = 20 every midpoint hits a zero of the perturbation and its derivative. At n = 40 each hits a maximum. At n = 80 the samples see half the peak.'),
+      'The midpoints are tⱼ = 4(j + 1/2)/n. At n = 20 every midpoint hits a zero of the perturbation and its derivative. At n = 40 each hits a maximum. At n = 80 the samples see half the peak. The separate 400-date check in Module 07 sees 11.70634 fish.'),
     model('Should the fit pass through year zero?',26,
       'Keep the counts at years 1 and 3 fixed at 282 and 518. Change the assumed starting count in a lake of capacity 600. Which prediction of year 2 will move?',
       [['Initial count in fish',120,180,1,150]],

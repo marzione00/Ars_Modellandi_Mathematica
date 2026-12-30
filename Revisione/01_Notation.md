@@ -15,3 +15,5 @@ This table is the reference for new edits. Deviations in earlier pages must be r
 | Circuits | $a_j$ denotes an amplitude and $p_j=\lvert a_j\rvert^2$ a probability. | State the measurement basis, normalisation and the map from probability to stock. |
 
 In [M06](Modulo_06/README.md), $e_n=Y_n-y(t_n)$ is the signed error. The defect $d_{n+1}$ uses the same subtraction after one step from the true state. The rate defect is $d_{n+1}/h$. Use absolute errors in ratios. The deviation $D_n=Y_n-K$ compares the computed stock with equilibrium, a different reference. See [Q01](questions.md).
+
+In [M07](Modulo_07/README.md), $R=g'-r(t)g(1-g)$ is a rate discrepancy at the trial fraction. Its unit on the annual clock is inverse years. The state error is $600(g-u)$ fish. A count discrepancy in the data term is $g(t_i)-N_i/600$. Reverse the sign when quoting the observed deviation from the model. The forward objective combines the mean squared equation residual with the initial penalty using numerical time in years. Changing the clock to months requires multiplying the equation term by 144. A reserved grid is disjoint by construction. No random sampling is assumed.
