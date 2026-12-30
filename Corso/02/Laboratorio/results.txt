@@ -9,6 +9,7 @@ Time       Logistic   Matched exponential
  2.197      450.000      779.423
  3.000      522.029     1423.160
 First arrival at 450  2.197225 years for logistic growth, 1.464816 years for exponential growth
+First gap above 30 fish on a 0.01-year grid  0.98 years
 
 THE PROBLEM CLASS
 Cooling at 4 minutes 35.0

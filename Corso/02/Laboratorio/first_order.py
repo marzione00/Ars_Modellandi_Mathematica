@@ -1,36 +1,54 @@
 """AMM 02. Exact trajectories and three-point fits. Python 3 standard library."""
-from math import exp, log, isclose, inf, cos, sin, pi, sqrt
+from math import exp, expm1, log, isclose, inf, sqrt, isfinite, copysign
 from pathlib import Path
 import csv
 from dataclasses import dataclass
 
+def _parameters(time_or_target, initial, capacity, rate):
+    if (not all(map(isfinite, (time_or_target, initial, capacity, rate)))
+            or min(time_or_target, rate, initial) < 0 or capacity <= 0):
+        raise ValueError("Use finite nonnegative data and a positive capacity.")
+
 def stock(t, initial=150, capacity=600, rate=1):
     """Logistic stock at a nonnegative time, with positive capacity."""
-    if min(t,rate,initial)<0 or capacity<=0:
-        raise ValueError("Use a nonnegative time, initial stock and rate, and a positive capacity.")
-    if not initial:
-        return 0.
+    _parameters(t, initial, capacity, rate)
+    if not t or not rate or initial in (0, capacity):
+        return float(initial)
+    # expm1 preserves 1 - exp(-rt) near the starting time.
     decay=exp(-rate*t)
-    return capacity*initial/(initial+(capacity-initial)*decay)
+    gain=-expm1(-rate*t)
+    if not decay:
+        return float(capacity)
+    if initial>capacity:
+        return capacity/(gain+decay*(capacity/initial))
+    return initial/(decay+gain*(initial/capacity))
 
 def reciprocal_solution(t,initial=150,capacity=600,rate=1):
+    _parameters(t, initial, capacity, rate)
     if initial<=0:
         raise ValueError("The reciprocal is defined only for positive stock.")
-    v=1/capacity+(1/initial-1/capacity)*exp(-rate*t)
+    v=exp(-rate*t)/initial-expm1(-rate*t)/capacity
     return 1/v
 
 def matched_growth(t, initial=150, capacity=600, rate=1):
+    _parameters(t, initial, capacity, rate)
+    if not t or not rate or initial in (0, capacity):
+        return float(initial)
     return initial*exp(rate*(1-initial/capacity)*t)
 
 def passage(target,initial=150,capacity=600,rate=1):
-    """First nonnegative crossing time or infinity when unreachable."""
-    if min(target,initial,rate)<0 or capacity<=0:
-        raise ValueError("Invalid population, rate or capacity.")
+    """First time of equality. Return infinity when the target is unreachable."""
+    _parameters(target, initial, capacity, rate)
     if target==initial:
         return 0.
     if not rate or initial==0 or not min(initial,capacity)<target<max(initial,capacity):
         return inf
-    return log(((capacity-initial)/initial)*(target/(capacity-target)))/rate
+    return (log(target)-log(initial)+log(abs(capacity-initial))-log(abs(capacity-target)))/rate
+
+def at_least(target,initial=150,capacity=600,rate=1):
+    """First time the stock is at least the target, as in the web table."""
+    _parameters(target, initial, capacity, rate)
+    return 0. if initial>=target else passage(target,initial,capacity,rate)
 
 def registers():
     with Path(__file__).with_name('essex.csv').open(newline='',encoding='utf-8') as src:
@@ -49,6 +67,8 @@ class Fit:
         return self.capacity>0 and self.rate>0
 
     def predict(self, year, *, formal=False):
+        if not isfinite(year):
+            raise ValueError("Use a finite date.")
         if not self.admissible and not formal:
             raise ValueError("Nonphysical fit. Use formal=True only to inspect the interpolation.")
         v=1/self.capacity+(1/self.start-1/self.capacity)*exp(-self.rate*(year-self.year))
@@ -58,14 +78,16 @@ class Fit:
 
 def three_point(counts, first=1811, step=10):
     """Use exactly three equally spaced observations. Report inadmissible fits."""
-    if step<=0:
-        raise ValueError("Use a positive step.")
+    if not isfinite(step) or not isfinite(first) or step<=0:
+        raise ValueError("Use a finite first date and a finite positive step.")
     ns=[counts[first+i*step] for i in range(3)]
-    if min(ns)<=0 or ns[0]==ns[1]:
+    if not all(map(isfinite, ns)) or min(ns)<=0 or ns[0]==ns[1]:
         raise ValueError("Positive counts and an initial change are required.")
     v,w,z=(1/n for n in ns)
+    if w==v:
+        raise ValueError("Indistinguishable reciprocal counts.")
     q=(z-w)/(w-v)
-    if q<=0 or isclose(q,1,rel_tol=1e-12):
+    if not isfinite(q) or q<=0 or isclose(q,1,rel_tol=1e-12):
         raise ValueError("No identifiable finite logistic fit of this form.")
     a=(w-q*v)/(1-q)
     if isclose(w,q*v,rel_tol=1e-13):
@@ -101,6 +123,11 @@ def check():
     assert passage(600)==inf and passage(150)==0 and passage(450,initial=0)==inf
     assert isclose(stock(passage(700,initial=800),initial=800),700)
     assert stock(10,initial=0)==0 and stock(10,initial=600)==600
+    assert at_least(450,initial=500)==0 and passage(450,initial=500)==inf
+    assert at_least(450)==passage(450) and stock(0,1e20)==1e20
+    first=next(i for i in range(401) if matched_growth(i/100)-stock(i/100)>30)
+    assert first==98
+    print("First gap above 30 fish on a 0.01-year grid  %.2f years"%(first/100))
     for initial in (1,150,300,600,800):
         for i in range(1,101):
             t=i/25
@@ -128,6 +155,13 @@ def check():
         v=x**3*(2-x)
         y=1/sqrt(v)
         assert isclose(-.5*(6*x*x-4*x**3)*v**(-1.5)+2*y/x,x*x*y**3,abs_tol=1e-10)
+    # Slide 82. The real cube root matters on the negative branch.
+    for y in (-8.,8.):
+        x=1.
+        root=copysign(abs(y)**(1/3), y)
+        dy=3*root**4-6*y/x
+        v=1/root
+        assert isclose(-dy/(3*root**4)-2*v/x,-1)
     print("\nESSEX  /  REGISTER COUNTS")
     census_check()
     print("All checks passed.")

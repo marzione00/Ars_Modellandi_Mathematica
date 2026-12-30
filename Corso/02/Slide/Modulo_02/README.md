@@ -9,7 +9,7 @@ The source code of a topic identifies the earlier AMM lecture where it was intro
 | Question | Topic | Role | Slides | Notes | Exercise | Solution |
 | --- | --- | --- | --- | --- | --- | --- |
 | [M2.40](../../index.html#lezione/M2.40) | Two models for one lake | Core | [3–4](Modulo_02_en.pdf#page=3) | [3–4](Modulo_02_notes_en.pdf#page=3) | [1](AMM_02_Practice.pdf#page=3) | [1](AMM_02_Solutions.pdf#page=3) |
-| [M2.02](../../index.html#lezione/M2.02) | Newton and Leibniz | History | [5–6](Modulo_02_en.pdf#page=5) | [5–6](Modulo_02_notes_en.pdf#page=5) | [9](AMM_02_Practice.pdf#page=7) | [9](AMM_02_Solutions.pdf#page=7) |
+| [M2.02](../../index.html#lezione/M2.02) | Newton and Leibniz | History | [5–6](Modulo_02_en.pdf#page=5) | [5–6](Modulo_02_notes_en.pdf#page=5) | [14](AMM_02_Practice.pdf#page=9) | [14](AMM_02_Solutions.pdf#page=9) |
 | [M2.03](../../index.html#lezione/M2.03) | Order and initial data | Core | [7–8](Modulo_02_en.pdf#page=7) | [7–8](Modulo_02_notes_en.pdf#page=7) | [2](AMM_02_Practice.pdf#page=3) | [2](AMM_02_Solutions.pdf#page=3) |
 | [M2.04](../../index.html#lezione/M2.04) | Linearity and autonomy | Core | [9–10](Modulo_02_en.pdf#page=9) | [9–10](Modulo_02_notes_en.pdf#page=9) | [1](AMM_02_Practice.pdf#page=3) | [1](AMM_02_Solutions.pdf#page=3) |
 | [M2.08](../../index.html#lezione/M2.08) | The Cauchy problem | Core | [11](Modulo_02_en.pdf#page=11) | [11](Modulo_02_notes_en.pdf#page=11) | [3](AMM_02_Practice.pdf#page=4) | [3](AMM_02_Solutions.pdf#page=4) |
@@ -102,5 +102,5 @@ The source code of a topic identifies the earlier AMM lecture where it was intro
 | [E2.28](../../index.html#lezione/E2.28) | Inverting a fractional power | Problem class | [124](Modulo_02_en.pdf#page=124) | [124](Modulo_02_notes_en.pdf#page=124) | [28](AMM_02_Practice.pdf#page=16) | [28](AMM_02_Solutions.pdf#page=16) |
 | [E2.35](../../index.html#lezione/E2.35) | The lake by separation | Problem class | [125](Modulo_02_en.pdf#page=125) | [125](Modulo_02_notes_en.pdf#page=125) | [35](AMM_02_Practice.pdf#page=20) | [35](AMM_02_Solutions.pdf#page=20) |
 | [E2.37](../../index.html#lezione/E2.37) | A census one year later | Problem class | [126](Modulo_02_en.pdf#page=126) | [126](Modulo_02_notes_en.pdf#page=126) | [37](AMM_02_Practice.pdf#page=21) | [37](AMM_02_Solutions.pdf#page=21) |
-| [E2.39](../../index.html#lezione/E2.39) | A negative capacity | Problem class | [127](Modulo_02_en.pdf#page=127) | [127](Modulo_02_notes_en.pdf#page=127) | [39](AMM_02_Practice.pdf#page=22) | [39](AMM_02_Solutions.pdf#page=22) |
+| [E2.39](../../index.html#lezione/E2.39) | Testing the fitted capacity | Problem class | [127](Modulo_02_en.pdf#page=127) | [127](Modulo_02_notes_en.pdf#page=127) | [39](AMM_02_Practice.pdf#page=22) | [39](AMM_02_Solutions.pdf#page=22) |
 

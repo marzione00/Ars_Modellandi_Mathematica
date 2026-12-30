@@ -43,10 +43,14 @@
 \newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
 \newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
 \newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
-\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\newcommand{\studentgrid}[1]{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
 \draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
-\draw[dimline,->] (0,0)--(5.77,0);
-\draw[dimline,->] (0,0)--(0,4.77);
+\ifnum#1=11\def\vx{2}\def\hy{3}\else
+\ifnum#1=13\def\vx{2.5}\def\hy{2.5}\else
+\ifnum#1=12\def\vx{1.5}\def\hy{0}\else
+\def\vx{0}\def\hy{0}\fi\fi\fi
+\draw[dimline,->] (0,\hy)--(5.77,\hy);
+\draw[dimline,->] (\vx,0)--(\vx,4.77);
 \end{tikzpicture}}
 \newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
 \newcommand{\Problem}[8]{%
@@ -66,7 +70,7 @@
 \fi
 \end{minipage}\hfill
 \begin{minipage}[c]{.39\linewidth}\centering
-\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid{#1}\fi}
 \end{minipage}\par\vfill
 \ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
 {\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
@@ -77,13 +81,13 @@
 \headrow{FIRST-ORDER EQUATIONS}
 \SectionTitle{\kind}
 {\large Initial values and first-order methods\par}\vspace{14pt}
-\ifanswers Use the same page as the student edition. Ask for a prediction first. Then work through the algebra and finish with the check. The slide below each problem points to the relevant lecture example.
+\ifanswers Use the same page as the student edition. Ask for a prediction first. Then work through the algebra and finish with the check. The number below each solution identifies the lecture slide.
 \else
-For each problem, state the interval and the initial value. Label the axes when sketching a field or a trajectory. Use the last line to record a check that does not repeat the calculation.
+For an initial value problem, give the datum and the interval on which your solution holds. Label the axes when sketching a field or a trajectory. Use the last line to record a check that does not repeat the calculation.
 \fi\par
 \vspace{19pt}\lead{Problem class}
 Classify the two growth laws in \E{1}. Compare a field and a solution in \E{4}, \E{5} and \E{6}. Test the limits of separation in \E{9} and \E{11}. Model cooling and mixing in \E{14} and \E{16}.\par\medskip
-Use an integrating factor in \E{18}, \E{19} and \E{23}. Recover the right branch in \E{27} and the missing solution in \E{28}. Finish with \E{35}, \E{37} and \E{39}. Select a number to open its page.\par
+Use an integrating factor in \E{18}, \E{19} and \E{23}. Recover the right branch in \E{27} and the missing solution in \E{28}. Use \E{35} and \E{37} for the lake. For an extension compare \E{38} and \E{39}. Select a number to open its page.\par
 \vspace{18pt}\lead{Find a problem}
 \entry{1}{01–08}{Initial values, direction fields and uniqueness}
 \entry{9}{09–16}{Separation, intervals, cooling and mixing}
@@ -98,7 +102,7 @@ Two populations start with the same count and the same slope. Which observation 
 \headrow{REFERENCE}
 \SectionTitle{Choosing a method}
 \lead{1\quad Read the field}
-For $y'=f(t,y)$, a segment at $(a,b)$ has slope $f(a,b)$. A curve of zero slopes can move with time. A constant $c$ is an equilibrium only if $f(t,c)=0$ throughout the interval. Continuity and a local Lipschitz bound in $y$ give local existence and uniqueness.\par\vspace{15pt}
+For $y'=f(t,y)$, a segment at $(a,b)$ has slope $f(a,b)$. A curve of zero slopes can move with time. A constant $c$ is an equilibrium only if $f(t,c)=0$ throughout the interval. Continuity and a Lipschitz bound in $y$ uniform in $t$ near the datum give local existence and uniqueness.\par\vspace{15pt}
 \lead{2\quad Check every factor before dividing}
 For $y'=a(t)b(y)$, first test the zeros of $b$. On any branch avoiding those zeros, separate and integrate with an initial value $y(t_0)=y_0$.
 \[
@@ -115,7 +119,7 @@ For $y'+py=qy^n$ with $n\ne0,1$, take $v=y^{1-n}$ on a branch where the power an
 \[
  v'+(1-n)pv=(1-n)q.
 \]
-The original initial value selects the sign. Check whether zero solves the original equation and whether the inverse introduces an endpoint.\par\vspace{13pt}
+Use the datum to select a sign if the inverse has two branches. Check whether zero solves the original equation and whether the inverse introduces an endpoint.\par\vspace{13pt}
 \lead{5\quad Test a prediction}
 Check a proposed function in the equation and at the initial point. To test a model against observations, set aside a count before estimating the parameters. Throughout this booklet a signed error means prediction minus observation.\par
 \vfill\ruleline\vspace{9pt}{\small\color{dimline}All logarithms are natural. Rates use the time unit specified in each problem. An interval of existence is a connected interval containing the prescribed initial time.}\par

@@ -19,11 +19,11 @@ window.AMM_WORKBOOK = [
 },
 {
  "meeting":3,"title":"Two laws with one tangent","page":95,
- "given":"Both lakes begin at 150 fish. Time is in years. Lake A follows N′ = aN. Lake B follows N′ = N(1 − N/600).",
+ "given":"A lake starts with 150 fish. Time is in years. Model A uses N′ = aN. Model B uses N′ = N(1 − N/600).",
  "tasks":[
-  ["Choose a so the two initial tangents coincide. Which lake has the greater second derivative at the start?","Both initial slopes must be 112.5 fish per year. This gives a = 0.75 per year. For A the initial second derivative is 84.375 fish per year squared. For B it is (1 − 2 × 150/600) × 112.5 = 56.25."],
+  ["Choose a so the two initial tangents coincide. Which model has the greater second derivative at the start?","Both initial slopes must be 112.5 fish per year. This gives a = 0.75 per year. For A the initial second derivative is 84.375 fish per year squared. For B it is (1 − 2 × 150/600) × 112.5 = 56.25."],
   ["Solve both initial value problems and forecast the two counts at year 1. Keep the unrounded values until the final step.","The paths are 150 exp(0.75t) and 600/[1 + 3 exp(−t)]. Their first annual counts are about 317.55 and 285.22 fish. The exponential forecast is higher by 32.33 fish."] ],
- "check":"A year-one reading of 300 has a guaranteed error of at most 16 fish. Which forecasts remain possible?",
+ "check":"For a separate test, take a year-one count of 300 with an error of at most 16 fish. Which forecasts remain possible?",
  "options":[["Only B","The admissible interval is [284, 316]. It contains 285.22 and excludes 317.55."],["Both A and B","Check the upper endpoint of the measurement interval against the exponential prediction."],["Neither A nor B","A reading with a stated error bound allows an interval of true values. Compare each forecast with that interval."]],"correct":0
 },
 {

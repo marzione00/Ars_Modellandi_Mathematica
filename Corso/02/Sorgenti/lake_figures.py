@@ -34,6 +34,12 @@ class Chart:
  def point(self,x,y,c=B,r=2.25):self.o+=dot(self.X(x),self.Y(y),c,r);return self
  def guide(self,x,y,u,v,c='secondario'):self.s+=line(self.X(x),self.Y(y),self.X(u),self.Y(v),c+',dashed,line width=.8pt');return self
  def label(self,x,y,t,c=A):self.o+=txt(self.X(x),self.Y(y),t,c,8.8);return self
+ def key(self,x,y,t,c,dashed=False):
+  # x and y are plotting coordinates for the left edge of the swatch.
+  style=c+',line width=1.5pt'+(',dashed' if dashed else '')
+  self.o+=line(self.X(x),self.Y(y),self.X(x)+16,self.Y(y),style)
+  self.o+=txt(self.X(x)+21,self.Y(y),t,c,8.8,'west')
+  return self
  def done(self,k):graphs[k]=wrap(k,self.s+self.o)
 def N(t):return 600/(1+3*exp(-t))
 def E(t):return 150*exp(.75*t)
@@ -53,7 +59,7 @@ for j in range(2):
  s+=txt(10,y0-22,'$1$',B)+txt(198,y0,'$t$','secondario')
 graphs['autonomy']=wrap('autonomy',s)
 Chart((0,3),(0,3),[0,1,2,3],[0,1,2,3],'Time',"Two solutions of $y'=t-y$").curve(lambda x:x-1+2*exp(-x)).curve(lambda x:x-1+3*exp(-x),B).label(1.98,2.25,'$y_2$',B).label(1.88,.8,'$y_1$').done('order')
-Chart((0,1),(0,.2),[0,.25,.5,.75,1],[0,.05,.1,.15,.2],'Time','Absolute discrepancy').curve(lambda x:exp(x)-P(x)).curve(lambda x:x**3/6,B).label(.53,.14,'Residual',B).label(.64,.061,'Value error').done('picard')
+Chart((0,1),(0,.2),[0,.25,.5,.75,1],[0,.05,.1,.15,.2],'Time','Absolute discrepancy').curve(lambda x:exp(x)-P(x)).curve(lambda x:x**3/6,B,dash=True).key(.05,.173,'Residual',B,True).key(.05,.139,'Value error',A).done('picard')
 c=Chart((-2,2),(-5,5),[-2,-1,0,1,2],[-5,0,5],'Time','Solutions through time zero')
 c.guide(-1,5,-1,-5).guide(1,5,1,-5).curve(lambda x:1/(1-x),A,-2,.8).curve(lambda x:-1/(1+x),B,-.8,2).curve(lambda x:0,G).point(0,1,A).point(0,-1).label(-1.5,2.5,'$a=1$').label(1.5,-2.52,'$a=-1$',B).done('interval')
 Chart((0,1),(0,.3),[0,.25,.5,.75,1],[0,.1,.2,.3],'Fraction of capacity $u$','Growth per year').curve(lambda x:x*(1-x)).guide(.25,.1875,.75,.1875).point(.25,.1875).point(.75,.1875).point(.5,.25,G).label(.5,.1,'$u(1-u)$').done('scale')
@@ -69,17 +75,26 @@ def table(k,heading,rows):
   s+=txt(4,y,l,'chiaro',9.6,'west')+txt(200,y,r,B,9.6,'east')+line(3,y+65/len(rows),201,y+65/len(rows),'griglia')
  graphs[k]=wrap(k,s)
 table('compare','Which states survive?',[(r'Original equation',r'$u=0,\ 1$'),('Divide by $u(1-u)$','Neither'),('Set $v=1/u$','$u=1$'),('At capacity','$v=1$'),('At 450 fish','$v=4/3$')])
-Chart((0,1),(0,36),[0,.25,.5,.75,1],[0,10,20,30],'Time (years)','Difference in fish').curve(lambda t:E(t)-N(t)).curve(lambda t:14.0625*t*t,B,dash=True).label(.57,25,'Exact gap').label(.62,2.3,'Quadratic term',B).done('curvature')
+Chart((0,1),(0,36),[0,.25,.5,.75,1],[0,10,20,30],'Time (years)','Difference in fish').curve(lambda t:E(t)-N(t)).curve(lambda t:14.0625*t*t,B,dash=True).key(.05,32.7,'Exact gap',A).key(.05,26,'Quadratic term',B,True).done('curvature')
 c=Chart((0,1.2),(130,390),[0,.3,.6,.9,1.2],[150,200,250,300,350],'Time (years)','Predictions and a test count')
-c.curve(E).curve(N,B).point(1,288,G).label(.49,285,'Exponential').label(.93,229,'Logistic',B).label(.57,350,'Test at year 1',G)
+c.curve(E).curve(N,B).point(1,288,G).label(.49,285,'Exponential').label(.93,229,'Logistic',B).label(.53,363,r'$288\pm5$ at year 1',G)
 c.o+=line(c.X(1),c.Y(283),c.X(1),c.Y(293),G+',line width=1.9pt')
+for y in (283,293):c.o+=line(c.X(1)-3,c.Y(y),c.X(1)+3,c.Y(y),G+',line width=1pt')
 c.done('observe')
-data={int(r[0]):int(r[1]) for r in list(csv.reader(open(dst.parents[1]/'Laboratorio/essex.csv',newline='',encoding='utf-8')))[1:]}
+with (dst.parents[1]/'Laboratorio/essex.csv').open(newline='',encoding='utf-8') as fp:
+ rows=list(csv.DictReader(fp))
+data={int(r['year']):int(r['registers']) for r in rows}
+published={int(r['year']):int(r['formula_1838']) for r in rows}
 def fit(h):
  v,w,z=[1/data[1811+h*i]for i in range(3)];q=(z-w)/(w-v);a=(w-q*v)/(1-q)
- return lambda t: 1/(a+(v-a)*q**((t-1811)/h))
-f=fit(5);g=fit(10)
-table('shortfit','Essex registers',[(str(i),f'{data[i]:,}')for i in (1811,1816,1821)]+[('Ratio $q$','0.938843'),('Capacity','$-3{,}290{,}658$')])
+ return q,1/a,lambda t: 1/(a+(v-a)*q**((t-1811)/h))
+q5,k5,f=fit(5)
+q10,k10,g=fit(10)
+obs,old,new=data[1816],published[1816],g(1816)
+table('260','Essex in 1816',[
+ ('Parish registers',f'{obs:,}'),('Formula in 1838',f'{old:,}'),('Reconstruction',f'{new:,.0f}'),
+ ('1838 excess',f'{old-obs:+,}'),('Reconstructed excess',f'{new-obs:+,.0f}')])
+table('shortfit','Essex registers',[(str(i),f'{data[i]:,}')for i in (1811,1816,1821)]+[('Ratio $q$',f'{q5:.6f}'),('Capacity','$'+f'{k5:,.0f}'.replace(',','{,}')+'$')])
 c=Chart((1811,1831),(245,343),[1811,1816,1821,1826,1831],[250,270,290,310,330],'Year','Essex population (thousands)')
 c.curve(lambda t:f(t)/1000,B,dash=True).curve(lambda t:g(t)/1000)
 for t,y in data.items():c.point(t,y/1000,'chiaro',1.45)
@@ -90,7 +105,10 @@ for t,y in data.items():
  e=(g(t)-y)/1000
  c.o+=line(c.X(t),c.Y(0),c.X(t),c.Y(e),(A if e>0 else B)+',line width=3pt')
  if t in (1811,1821,1831):c.point(t,0,G,2)
-c.label(1822.3,1.8,'1815 gap of 2,164').done('residual')
-Chart((0,600),(-115,80),[0,120,300,480,600],[-96,0,54],'Fish in the lake','Net growth (fish per year)').curve(lambda x:L(x)-96).guide(0,0,600,0).point(120,0).point(480,0).label(287,-46,'Quota of 96',B).done('empty')
-assert len(graphs)==19
+c.label(1822.3,1.8,f'1815 gap of {g(1815)-data[1815]:,.0f}').done('residual')
+c=Chart((0,600),(-115,80),[0,120,300,480,600],[-96,0,54],'Fish in the lake','Net growth (fish per year)').curve(lambda x:L(x)-96).guide(0,0,600,0).point(120,0).point(480,0).label(287,-46,'Quota of 96',B)
+c.o+=r'\draw[fill=sfondo,draw=ambra,line width=1.1pt]'+pt(c.X(0),c.Y(-96))+' circle[radius=2.6pt];\n'
+c.o+=r'\fill[pianoTeorico]'+pt(c.X(0)-2.4,c.Y(0)-2.4)+' rectangle '+pt(c.X(0)+2.4,c.Y(0)+2.4)+';\n'
+c.done('empty')
+assert len(graphs)==20
 (dst/'lake.tex').write_text('% New vector exhibits. Every coordinate is in the source.\n'+''.join(graphs.values()))

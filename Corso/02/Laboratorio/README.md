@@ -1,6 +1,6 @@
 # First-order models · Laboratory
 
-Open the [laboratory](../index.html#laboratory) in a browser or run the following command from the root of the archive. Python 3.9 or later is sufficient. The program uses only the standard library.
+Open the [laboratory](../index.html#laboratory) in a browser or run the following command from `Corso/02`. Python 3.9 or later is sufficient. The program uses only the standard library.
 
 ```sh
 python3 Laboratorio/first_order.py
@@ -10,7 +10,7 @@ Compare your output with [results.txt](results.txt). The program checks the init
 
 ## 1 · Designing a survey
 
-Begin with 150 fish, capacity 600 and an intrinsic rate of one per year. Before changing the time, calculate the exponential rate that gives the same initial tangent. Then use the controls to find the first year at which the forecasts differ by more than 30 fish.
+Begin with 150 fish, capacity 600 and an intrinsic rate of one per year. Before changing the time, calculate the exponential rate that gives the same initial tangent. Then use the controls to find the first time on the 0.01-year grid at which the forecasts differ by more than 30 fish.
 
 1. Write both forecasts at one year. Predict which one would be compatible with a hypothetical interval of 283 to 293 fish.
 2. Record the first time at which each reaches 450 fish. Explain the factor of nine in the logistic calculation using odds.
@@ -19,11 +19,13 @@ Begin with 150 fish, capacity 600 and an intrinsic rate of one per year. Before 
 
 ### Checks
 
-The initial per capita rate is 0.75 per year. At one year the forecasts are 317.55 and 285.22 fish. The logistic estimate falls inside the specified interval. At the threshold the times are 1.465 and 2.197 years, respectively. At small times the gap is approximately 14.0625 times the square of elapsed time. Slides 92–96 give the calculation.
+The initial per capita rate is 0.75 per year. At one year the forecasts are 317.55 and 285.22 fish. The logistic estimate falls inside the specified interval. At the threshold the times are 1.465 and 2.197 years, respectively. On this grid the gap grows from 29.75 fish at 0.97 years to 30.59 at 0.98. At small times the gap is approximately 14.0625 times the square of elapsed time. The gaps at 0.1 and 0.2 years are 0.1540 and 0.6737 fish. Their ratio tends to four as the times shrink. Slides 92–96 give the calculation.
+
+The browser asks when the stock first reaches **at least** 450 fish. In Python, `at_least(450, initial=500)` therefore returns zero. In contrast, `passage(450, initial=500)` asks for equality and returns infinity. The growing stock starts above 450 and never falls to it.
 
 ## 2 · Identifying capacity from three dates
 
-The [CSV file](essex.csv) contains the annual Essex table for 1811–1831, as transcribed for the [AMM course](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones). The source is the [1838 paper by Verhulst](https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf). The units are people. The column `registers` holds the historical counts and `formula_1838` holds historical calculated values. Fit only the counts.
+The [CSV file](essex.csv) contains the annual Essex table for 1811–1831, as transcribed for the [AMM course](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones). The source is the [1838 paper by Verhulst](https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf). The units are people. The column `registers` holds the historical counts and `formula_1838` holds historical calculated values. Fit only the counts. At 1816 the three entries to compare are 270,270 in the registers, 272,100 in the historical formula column and about 272,053 from the ten-year reconstruction. See pp. 6–7 of the translation.
 
 1. Fit 1811, 1821 and 1831. Inspect the error at 1816 and identify the largest absolute discrepancy among the 18 unused years.
 2. Switch to 1811, 1816 and 1821. Check the reciprocal capacity before reporting a forecast. Why is the expression at 1831 only a formal extrapolation?
