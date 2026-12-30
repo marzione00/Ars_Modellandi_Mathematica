@@ -11,10 +11,18 @@ def roots(z, n):
         raise ValueError("n must be a positive integer")
     if z == 0:
         return [0j]
-    return [abs(z)**(1/n) * exp(1j*(phase(z) + 2*k*pi)/n) for k in range(n)]
+    theta = phase(z)
+    # cmath uses the sign of a floating-point zero on the negative real axis.
+    # The lecture uses (-pi, pi], including when the input is -1-0j.
+    if theta == -pi:
+        theta = pi
+    return [abs(z)**(1/n) * exp(1j*(theta + 2*k*pi)/n) for k in range(n)]
 
 def grid_lines(f, offsets=(-1,0,1), steps=100):
     """Slide 50. Keep each family of lines in order. None marks a gap."""
+    if type(steps) is not int or steps < 1:
+        raise ValueError("steps must be a positive integer")
+    offsets = tuple(offsets)
     def value(z):
         try:
             return f(z)
@@ -45,6 +53,8 @@ def orbit(c, start=0j, n=80, power=2, fold=False):
 
 def newton(z, f, derivative, budget=36, tol=1e-12):
     """Slides 71–73 and 81. Use the residual and handle a zero derivative."""
+    if type(budget) is not int or budget < 0 or not 0 < tol < float('inf'):
+        raise ValueError("Use a nonnegative integer budget and a finite positive tolerance")
     seq = [z]
     for k in range(budget+1):
         if abs(f(z)) <= tol:
@@ -125,6 +135,8 @@ def problem_class():
             print("61   Cube roots", [complex(round(p.real,7),round(p.imag,7)) for p in pts])
             print("     Largest residual",format(max(abs(p**3+8) for p in pts),'.1e'))
     assert roots(0,4)==[0j]
+    assert roots(complex(-1,-0.0),2)==roots(-1,2)
+    assert abs(roots(-1,2)[0]-1j)<1e-12
     assert all(w*w-2*w+5==0 for w in [1+2j,1-2j])
     assert [abs(w)<=3 for w in [0,3j,4]] == [True,True,False]
     # The orientation of the angle is essential in exercise 53.

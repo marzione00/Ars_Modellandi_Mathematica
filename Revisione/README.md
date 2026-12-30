@@ -13,6 +13,13 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 | [Baseline](baseline.csv) | Paths, roles, lengths and SHA-256 digests of the 1,224 files at the start of the review |
 | [Open questions](questions.md) | Cross-module issues and their acceptance tests |
 
+## Completed lots
+
+- **00** · Baseline inventory, editorial standards, prerequisites, notation, model parameters and initial source register.
+- **01** · [Complex numbers and iteration](Modulo_01/README.md), with [page evidence](Modulo_01/pages.md), [study questions](Modulo_01/topics.md) and a deferred historical source check.
+
+## Reproducing the baseline
+
 The baseline includes the exported figures, support files and source archive. It excludes this review directory. To reproduce it, run `python3 Revisione/inventory.py /path/to/clean/baseline --verify` with PyMuPDF installed and the linked commit extracted in the specified directory. Never replace the baseline with the corrected files.
 
 Use a separate row for each PDF page or paired pages with the same number. Record the question that was checked even when it led to no change. Record the results of reading and testing separately. A list of file names alone establishes the scope of the work.

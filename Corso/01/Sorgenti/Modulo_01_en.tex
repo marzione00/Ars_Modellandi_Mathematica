@@ -49,7 +49,7 @@
     \hrule\medskip\insertnote
   \end{minipage}}
 \hypersetup{colorlinks=false,pdfborder={0 0 0}}
-% The wordmark returns to the cover offline. No public course URL is assumed.
+% The wordmark returns to the cover offline. Source links open online.
 \newcommand{\LicenzaACQ}{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en}
 \providecommand{\NumeroModulo}{01}
 \providecommand{\ParteCorrente}{}
@@ -65,7 +65,7 @@
     x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
   \begin{pgfinterruptboundingbox}
 }{\end{pgfinterruptboundingbox}\end{tikzpicture}}
-% \Scrivi[anchor]{x}{y}{size}{color}{text}
+% \Scrivi[anchor]{x}{y}{size}{colour}{text}
 \newcommand{\Scrivi}[6][west]{%
   \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
 \newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
@@ -192,19 +192,19 @@
  \Linea[griglia]{52}{#1+84}{1228}{#1+84}{1.5}}
 
 \title{Complex numbers and iteration}
-\subtitle{What do two quarter turns do to a point?}
+\subtitle{What do two positive quarter turns do to a point?}
 \author{Based on lectures by Marzio De Corato}
 \institute{Differential Equations and Mathematical Modelling}
 \date{}
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 01. Complex numbers and iteration},
-  pdfsubject={Differential Equations and Mathematical Modelling. What do two quarter turns do to a point?. CC BY-NC-SA 4.0},
+  pdfsubject={Differential Equations and Mathematical Modelling. What do two positive quarter turns do to a point? CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{01}
 \newcommand{\IndiceParte}{page2}
 \newcommand{\NomeParte}{Problem}
-\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO/blob/main/Sorgenti/Modulo_02_en.tex}
-\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Numeri_complessi/fractal_slides_python_figures_v4_complex_functions/Presentation_extended_fixed_v10.pdf}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/7a9723aa740e248157c28226f346a4d023314423/Sorgenti/Modulo_02_en.tex}
+\newcommand{\EarlierEdition}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_01/Modulo_01_en.pdf}
 \newcommand{\DynRef}[1]{\par\textbullet\enspace\href{https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf}{M. Lyubich, \emph{Six Lectures on Real and Complex Dynamics}, #1.}}
 \newcommand{\TeachingNote}[5][]{%
  \note{\textbf{Notes}\par\smallskip
@@ -212,7 +212,8 @@
  \textbullet\enspace #3\par
  \vspace{2\baselineskip}
  \textbf{Sources}\par\smallskip
- \textbullet\enspace\href{\SourceCourse}{M. De Corato, \emph{Complex numbers, Trigonometry and Fractals}, #4.}\par
+ \textbullet\enspace M. De Corato, \emph{Complex numbers, Trigonometry and Fractals}, #4.\par
+ \textbullet\enspace\href{\EarlierEdition\#page=\insertframenumber}{Earlier English edition, slide \insertframenumber.}\par
  \textbullet\enspace\href{\ACQsource}{M. De Corato and D. Bruschi, \emph{Mathematical foundations}, #5.}#1\par}}
 
 \input{comune/complex_practice.tex}
@@ -236,14 +237,14 @@
   \Linea[griglia]{54}{105}{1226}{105}{2}
   \Marchio{862}{181}{345}
   \Scrivi{51}{278.5}{75}{chiaro}{\TitoliACQ Complex numbers\\\TitoliACQ \textcolor{azzurro}{and iteration}}
-  \Scrivi{55}{440}{29}{testo}{What do two quarter turns do to a point?}
+  \Scrivi{55}{440}{29}{testo}{What do two positive quarter turns do to a point?}
   \Scrivi{55}{495.73}{23.33}{secondario}{Differential Equations and Mathematical Modelling}
   \Linea[griglia]{54}{613}{1226}{613}{2}
-  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
+  \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\EarlierEdition}{Based on lectures by Marzio De Corato}}
   \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
 \end{PaginaACQ}
-\TeachingNote{Plot $(1,0)$ and rotate it to $(0,1)$, then to $(-1,0)$. Which number could represent a quarter turn? Compare the two turns with $i^2=-1$ on slide 8. Now write $x^2-6x+25=0$.}
-{The example uses the number $3+4i$ from the course notes. The quadratic has this number and its conjugate as roots. Derive the factorization on slide 10. Return to this polynomial on slides 81 and 82.}{pp. 2--8 and 13--14}{pp. 1--4 and 11--17}
+\TeachingNote{Positive turns run anticlockwise. Rotate $(1,0)$ to $(0,1)$ and then to $(-1,0)$. Which number could represent a quarter turn? Compare the two turns with $i^2=-1$ on slide 8. Now write $x^2-6x+25=0$.}
+{The displacement $3+4i$ will serve as a root, a multiplier and a sensor axis. The quadratic has this number and its conjugate as roots. Derive the factorisation on slide 10. Return to this polynomial on slides 81 and 82.}{pp. 2--8 and 13--14}{pp. 1--4 and 11--17}
 \end{frame}
 
 % SLIDE [m01:quadratic] A quadratic with no real roots
@@ -262,7 +263,7 @@ For every real $x$, $(x-3)^2\geq 0$. The polynomial reaches its minimum at $x=3$
 }{\Grafico{m01:minimum}}{%
 The entire parabola lies above the $x$-axis. A root would have to satisfy $(x-3)^2=-16$.}
 \TeachingNote{Expand $(x-h)^2=x^2-2hx+h^2$. Matching the coefficient of $x$ gives $-2h=-6$, so $h=3$. The constant left over is $25-9=16$.}
-{Mark $(0,25)$ and $(6,25)$ on the graph. Their midpoint lies on the axis of symmetry $x=3$. Substitution gives $f(3)=9-18+25=16$.}{pp. 2--4, background for the quadratic example}{pp. 2--3, opening example}
+{Mark $(0,25)$ and $(6,25)$ on the graph. Their midpoint lies on the axis of symmetry $x=3$. Substitution gives $f(3)=9-18+25=16$.}{pp. 2--4, background for the quadratic example}{pp. 2--3, opening layout}
 \end{frame}
 
 % SLIDE [m01:roots] The two complex roots
@@ -294,7 +295,7 @@ The point $(a,b)$ represents $a+bi$. The two roots have coordinates $(3,4)$ and 
 \ParteIndice{410}{3}{III}{Iteration and fractals}{Critical orbits, Julia sets, Newton basins and branching models.}{53–82}
 \ParteIndice{520}{4}{IV}{Problem class}{From a quotient to a periodic orbit and a pair of amplitudes.}{86–105}
 \end{PaginaACQ}
-\TeachingNote{Select a part title to open its first lesson. The link on the right opens its topic index. Within the lesson, the part number in the footer returns to that index.}
+\TeachingNote{Select a part title to open its first lesson. The link on the right opens its topic index. For meeting 1, use pages 5–13, 16–18, 21, 25–28, 31–39 and 54–64 as needed. Within the lesson, the part number in the footer returns to that index.}
 {For the opening exercise, distinguish the midpoint of the roots, $(3,0)$, from their sum, $(6,0)$.}{pp. 2--8 and 11--14}{pp. 4 and 11--17}
 \end{frame}
 
@@ -338,8 +339,8 @@ z_1+z_2&=(3+4i)+(3-4i)\\
 The diagonal of the parallelogram ends at $(6,0)$.%
 }{\Grafico{m01:addition}}{%
 From the tip of $z_1$, following $z_2$ takes us three units to the right and four units down.}
-\TeachingNote{Translate the arrow for $z_2$ to the tip of $z_1$. Trace the other path by starting at $(3,-4)$ and adding $(3,4)$. Both paths end at $(6,0)$.}
-{For a second example, replace $z_2$ by $1+2i$. Now the vertical coordinates add to $6$, so $(3+4i)+(1+2i)=(3+1)+(4+2)i=4+6i$. Use the same two numbers for the product on slide 7.}{pp. 3--4 and 6}{p. 13}
+\TeachingNote{Translate the arrow for $z_2$ to the tip of $z_1$. Trace the other path by starting at $(3,-4)$ and adding $(3,4)$. Both paths end at $(6,0)$. The midpoint is $(3,0)$, half the sum.}
+{For a second example, replace $z_2$ by $1+2i$. Now the vertical coordinates add to $6$, so $(3+4i)+(1+2i)=(3+1)+(4+2)i=4+6i$. Keep this pair for slide 7.}{pp. 3--4 and 6}{p. 13}
 \end{frame}
 
 % CAPITOLO 02. Products and rotations
@@ -367,7 +368,7 @@ zw&=(3+4i)(1+2i)\\
 }{\Grafico{m01:product}}{%
 The term $8i^2$ contributes $-8$ to the real part. The point $(-5,10)$ lies in the second quadrant.}
 \TeachingNote{Check the two coordinates independently. The real part is $3\cdot1-4\cdot2=-5$. The imaginary part is $3\cdot2+4\cdot1=10$. The grid spacing on this slide is two units.}
-{Choose east and north as the map axes for a position sensor. Suppose one step along the first sensor axis moves a point $3$ meters east and $4$ meters north. The second axis has the same scale and points $90^\circ$ counterclockwise from the first. Keep the reading $(1,2)$ for slide 8.}{pp. 3--4 and 11}{p. 14}
+{Choose east and north as the map axes for a position sensor. Suppose one step along the first sensor axis moves a point $3$ metres east and $4$ metres north. The second axis has the same scale and points $90^\circ$ anticlockwise from the first. Keep the reading $(1,2)$ for slide 8.}{pp. 3--4 and 11}{p. 14}
 \end{frame}
 
 % SLIDE [m01:rotation] Multiplication by i as a rotation
@@ -378,7 +379,7 @@ The term $8i^2$ contributes $-8$ to the real part. The point $(-5,10)$ lies in t
 \Esempio{%
 For $z=a+bi$, multiplication by $i$ gives
 \Equazione{iz=ai+bi^2=-b+ai.}
-The map $(a,b)\mapsto(-b,a)$ rotates the vector $90^\circ$ counterclockwise about the origin.
+The map $(a,b)\mapsto(-b,a)$ rotates the vector $90^\circ$ anticlockwise about the origin.
 
 \textbf{Example.} For $z=3+4i$,
 \Equazione{i(3+4i)=3i+4i^2=-4+3i.}
@@ -387,7 +388,7 @@ Both vectors have the same squared length,
 }{\Grafico{m01:rotation}}{%
 Since $z(1+2i)=z+2iz$, the product on slide 7 has coordinates $(3,4)+2(-4,3)=(-5,10)$.}
 \TeachingNote{The coordinate rule sends $(1,0)$ to $(0,1)$ and $(0,1)$ to $(-1,0)$. A second multiplication by $i$ sends $(a,b)$ to $(-a,-b)$, in agreement with $i^2z=-z$.}
-{For the sensor on slide 7, assume both coordinate systems share an origin. One step along the second axis gives $(-4,3)$ meters. The reading $(1,2)$ gives $(3,4)+2(-4,3)=(-5,10)$ meters. The model predicts a position $5$ meters west and $10$ meters north of the origin.}{pp. 4 and 11}{p. 15}
+{For the sensor on slide 7, assume both coordinate systems share an origin. One step along the second axis gives $(-4,3)$ metres. The reading $(1,2)$ gives $(3,4)+2(-4,3)=(-5,10)$ metres. The unit square maps to the vertices $0,z,z+iz,iz$. Its sides have length 5 and meet at right angles, so its area is $25$ square metres.}{pp. 4 and 11}{p. 15}
 \end{frame}
 
 % CAPITOLO 03. Conjugation and modulus
@@ -502,7 +503,7 @@ On the unit circle $|z|=1$, the reciprocal coincides with the conjugate.}
 \Esempio{%
 Write $w=u+iv$. The equation $w^2=3+4i$ gives
 \Equazione{u^2-v^2=3,\qquad 2uv=4.}
-Since $|w|^2=|w^2|=5$, we also have $u^2+v^2=5$. Adding and subtracting the equations for the squares gives
+Square both equations and add. Then $(u^2+v^2)^2=25$, so $u^2+v^2=5$. Combining this with the difference gives
 \Equazione{2u^2=8,\qquad 2v^2=2.}
 The condition $uv=2$ fixes the relative signs.
 \Equazione{w=2+i\quad\text{or}\quad w=-2-i.}%
@@ -518,14 +519,14 @@ Both points have the same square, since $(2+i)^2=4+4i-1=3+4i$ and $(-w)^2=w^2$.}
 \hypertarget{page15}{}
 \Testata{15}{\insertframetitle}
 \Esempio{%
-One unit along a sensor's first axis corresponds to $3$ m east and $4$ m north. Its second axis has the same scale and points $90^\circ$ counterclockwise from the first.
+One unit along a sensor's first axis corresponds to $3$ m east and $4$ m north. Its second axis has the same scale and points $90^\circ$ anticlockwise from the first.
 \Equazione{e_1=3+4i,\qquad e_2=ie_1=-4+3i.}
 With a common origin, the reading $(1,2)$ gives
 \Equazione{e_1+2e_2=(3-8)+(4+6)i=-5+10i.}
 The position is $5$ m west and $10$ m north.%
 }{\Grafico{m01:sensor}}{%
 The inverse conversion recovers the reading, $(-5+10i)/(3+4i)=1+2i$.}
-\TeachingNote{The complex coefficients $e_1$ and $e_2$ are in meters per sensor unit. The input pair gives the number of units along each axis.}
+\TeachingNote{The complex coefficients $e_1$ and $e_2$ are in metres per sensor unit. The input pair gives the number of units along each axis.}
 {Multiply the inverse conversion by $(3-4i)/(3-4i)$. The numerator becomes $25+50i$ and the denominator is $25$. The calculation uses an ideal sensor with perpendicular axes.}{pp. 4, 11--12}{layout on pp. 11--17}
 \end{frame}
 
@@ -544,7 +545,7 @@ On the unit circle, the point at angle $\theta$ has coordinates
 Its distance from the origin is $1$, so
 \Equazione{\cos^2\theta+\sin^2\theta=1.}%
 }{\Grafico{m01:radians}}{%
-We measure positive angles counterclockwise from the positive real axis. A quarter turn is $\pi/2$.}
+We measure positive angles anticlockwise from the positive real axis. A quarter turn is $\pi/2$.}
 \TeachingNote{Walk along an arc whose length equals the radius. The angle swept out is one radian at every radius.}
 {The arc length formula uses a nonnegative angle. For clockwise rotation, attach a negative sign to the angle and keep the geometric length positive.}{pp. 7, 18, 21, 25}{layout on pp. 11--17}
 \end{frame}
@@ -589,14 +590,14 @@ Dividing $\sin^2\theta+\cos^2\theta=1$ by $\cos^2\theta$ gives $1+\tan^2\theta=\
 \hypertarget{page19}{}
 \Testata{19}{\insertframetitle}
 \Esempio{%
-A point moves around the unit circle at one radian per second. Its coordinates at time $t$ seconds are
+A point starts at $(1,0)$ and moves anticlockwise at one radian per second. Its coordinates at time $t$ seconds are
 \Equazione{x(t)=\cos t,\qquad y(t)=\sin t.}
 Both coordinates repeat after $2\pi$ seconds. The vertical coordinate reaches its first maximum a quarter period after the horizontal coordinate.
 \Equazione{\sin t=\cos(t-\pi/2).}%
 }{\Grafico{m01:waves}}{%
 At $t=\pi$ the point is $(-1,0)$. At $t=2\pi$ it returns to $(1,0)$.}
 \TeachingNote{Read the blue curve at $0,\pi/2,\pi,3\pi/2,2\pi$. Its values are $1,0,-1,0,1$.}
-{Read the second curve at the same times. The ordered pairs trace the unit circle counterclockwise.}{pp. 22--23, 25}{layout on pp. 11--17}
+{Read the second curve at the same times. The ordered pairs trace the unit circle anticlockwise.}{pp. 22--23, 25}{layout on pp. 11--17}
 \end{frame}
 
 % SLIDE [m01:tanwave] The poles and period of tangent
@@ -631,7 +632,7 @@ Rotating the point $(\cos\beta,\sin\beta)$ by the same angle gives the point at 
 \Equazione{\begin{aligned}\cos(\alpha+\beta)&=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\\ \sin(\alpha+\beta)&=\sin\alpha\cos\beta+\cos\alpha\sin\beta.\end{aligned}}%
 }{\Grafico{m01:additionangle}}{%
 Replacing $\beta$ by $-\beta$ leaves its cosine unchanged and reverses the sign of its sine.}
-\TeachingNote{Use $\cos\beta$ and $\sin\beta$ as the coefficients of the rotated basis vectors. Add the horizontal coordinates and then the vertical coordinates.}
+\TeachingNote{The second rotated vector is $i$ times the first (slide 8). Scale them by $\cos\beta$ and $\sin\beta$ respectively. Add the horizontal coordinates and then the vertical coordinates.}
 {For $\alpha=\pi/6$ and $\beta=\pi/3$, the horizontal coordinate vanishes and the vertical coordinate equals $1$.}{pp. 19, 31}{layout on pp. 11--17}
 \end{frame}
 
@@ -641,7 +642,7 @@ Replacing $\beta$ by $-\beta$ leaves its cosine unchanged and reverses the sign 
 \hypertarget{page22}{}
 \Testata{22}{\insertframetitle}
 \Esempio{%
-Divide the sine difference formula by the cosine difference formula. After canceling $\cos\alpha\cos\beta$ we obtain
+Divide the sine difference formula by the cosine difference formula. After dividing numerator and denominator by $\cos\alpha\cos\beta$ we obtain
 \Equazione{\tan(\alpha-\beta)=\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}.}
 Taking $\alpha=\pi/4$ and $\beta=\pi/6$ gives
 \Equazione{\tan\frac{\pi}{12}=\frac{\sqrt3-1}{\sqrt3+1}=\frac{(\sqrt3-1)^2}{2}=2-\sqrt3.}%
@@ -712,7 +713,7 @@ The origin has modulus zero. No direction is distinguished there, so its argumen
 \hypertarget{page26}{}
 \Testata{26}{\insertframetitle}
 \Esempio{%
-Angles that differ by a full turn give the same point. We choose the \textbf{principal argument} in $(-\pi,\pi]$.
+Angles differing by a full turn give the same ray. For $z\ne0$ choose the \textbf{principal argument} in $(-\pi,\pi]$.
 \Equazione{\arg z=\{\operatorname{Arg}z+2k\pi:k\in\mathbb Z\}.}
 For $z=-\sqrt3+i$, the reference angle is $\pi/6$. The point lies in the second quadrant, so
 \Equazione{\operatorname{Arg}z=\pi-\pi/6=5\pi/6.}%
@@ -731,14 +732,14 @@ The opposite point $\sqrt3-i$ has the same slope and principal argument $-\pi/6$
 \hypertarget{page27}{}
 \Testata{27}{\insertframetitle}
 \Esempio{%
-The series for the exponential converges absolutely for every complex $w$.
+Define the complex exponential by the absolutely convergent series
 \Equazione{e^w=\sum_{n=0}^{\infty}\frac{w^n}{n!}.}
 Set $w=i\theta$. Since $i^2=-1$ and $i^4=1$, successive powers of $i$ repeat every four terms.
 \Equazione{e^{i\theta}=1+i\theta-\frac{\theta^2}{2!}-i\frac{\theta^3}{3!}+\frac{\theta^4}{4!}+\cdots.}%
 }{\Grafico{m01:series}}{%
-The ratio of successive absolute terms is $|w|/(n+1)$. It tends to zero for fixed $w\ne0$.}
-\TeachingNote{Read the four unit vectors in counterclockwise order. They give the directions of the successive terms when $\theta>0$.}
-{For $w=0$ the series equals $1$. Absolute convergence allows us to collect even and odd powers separately.}{pp. 28--29}{layout on pp. 11--17}
+For $w\ne0$, successive term magnitudes have ratio $|w|/(n+1)$. Eventually each is at most half the last.}
+\TeachingNote{Read the four unit vectors in anticlockwise order. They give the directions of the successive terms when $\theta>0$.}
+{For $w=0$ the sum is 1. Once $n+1\ge 2|w|$, the tail is bounded by a geometric series with ratio $1/2$. This gives absolute convergence and justifies separating even and odd powers.}{pp. 28--29}{layout on pp. 11--17}
 \end{frame}
 
 % SLIDE [m01:euler] Euler's formula
@@ -749,12 +750,12 @@ The ratio of successive absolute terms is $|w|/(n+1)$. It tends to zero for fixe
 \Esempio{%
 Collect the real and imaginary terms of the exponential series for real $\theta$.
 \Equazione{\begin{aligned}e^{i\theta}&=\left(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\right)\\&\quad+i\left(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots\right).\end{aligned}}
-These are the cosine and sine series. Hence
+The Taylor series for cosine and sine give
 \Equazione{e^{i\theta}=\cos\theta+i\sin\theta.}%
 }{\Grafico{m01:euler}}{%
 At $\theta=\pi$ the point is $-1$, so $e^{i\pi}+1=0$.}
 \TeachingNote{The partial sums in the diagram use $\theta=\pi/2$. The first two terms end at $1+i\pi/2$, outside the unit circle.}
-{The terms of degrees two and three move the sum to the left and then down. Further corrections bring the endpoint to $i$.}{pp. 25, 28--30}{layout on pp. 11--17}
+{To identify the two series, recall the derivative cycle of sine and cosine from slide 23. Their Taylor remainders after degree $n$ are bounded by $|\theta|^{n+1}/(n+1)!$, which tends to zero for fixed $\theta$. If Taylor series are unfamiliar, give Euler’s identity first and use the diagram to illustrate it.}{pp. 25, 28--30}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 12. Oscillations
@@ -781,7 +782,7 @@ For $\theta=\pi/3$ the midpoint is $1/2$. The vertical displacement is $i\sqrt3$
 \hypertarget{page30}{}
 \Testata{30}{\insertframetitle}
 \Esempio{%
-Suppose a displacement in meters is given by
+Suppose a displacement in metres is given by
 \Equazione{x(t)=3\cos(2t)-4\sin(2t),}
 where $t$ is in seconds. Expanding $(3+4i)e^{2it}$ gives this displacement as its real part.
 \Equazione{3+4i=5e^{i\phi},\qquad \phi=\arctan(4/3).}
@@ -789,7 +790,7 @@ Thus $x(t)=5\cos(2t+\phi)$ has amplitude $5$ m and period $\pi$ s.%
 }{\Grafico{m01:phasor}}{%
 At $t=0$, the displacement is $3$ m and the velocity is $-8$ m/s. The displacement is decreasing.}
 \TeachingNote{The angular frequency is $2$ radians per second. The phase $\phi$ advances the cosine by $\phi/2$ seconds.}
-{Taking the derivative gives $-10\sin(2t+\phi)$ in meters per second. At zero this is $-10(4/5)=-8$.}{pp. 26--27}{layout on pp. 11--17}
+{Taking the derivative gives $-10\sin(2t+\phi)$ in metres per second. At zero this is $-10(4/5)=-8$.}{pp. 26--27}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 13. Products and quotients
@@ -825,7 +826,7 @@ Take $z=\sqrt3+i$ and $w=1+i$. Then
 \Equazione{q=\sqrt2\,e^{i(\pi/6-\pi/4)}=\sqrt2\,e^{-i\pi/12}.}%
 }{\Grafico{m01:polarquotient}}{%
 Multiplying by $1+i$ restores the length $2$ and adds $\pi/4$ to the angle $-\pi/12$.}
-\TeachingNote{Rationalizing gives $q=((\sqrt3+1)+(1-\sqrt3)i)/2$. The imaginary coordinate is negative, as the diagram indicates.}
+\TeachingNote{Rationalising gives $q=((\sqrt3+1)+(1-\sqrt3)i)/2$. The imaginary coordinate is negative, as the diagram indicates.}
 {If $z=0$, the quotient is zero and there is no argument to subtract.}{pp. 12, 17}{layout on pp. 11--17}
 \end{frame}
 
@@ -874,7 +875,7 @@ The imaginary parts give $\sin 2\theta=2uv$ and $\sin 3\theta=3v-4v^3$.}
 \hypertarget{page35}{}
 \Testata{35}{\insertframetitle}
 \Esempio{%
-For $z=re^{i\theta}\ne0$, the equation $w^2=z$ requires $|w|=\sqrt r$. The angle of $w$ must satisfy
+For $z=re^{i\theta}\ne0$, the equation $w^2=z$ requires $|w|=\sqrt r$. An argument of $w$ must satisfy
 \Equazione{2\phi=\theta+2k\pi,\qquad k\in\mathbb Z.}
 The two distinct solutions are
 \Equazione{w_0=\sqrt r\,e^{i\theta/2},\qquad w_1=-w_0.}
@@ -891,10 +892,10 @@ Increasing $\theta$ by $2\pi$ exchanges the two roots. A second full turn restor
 \hypertarget{page36}{}
 \Testata{36}{\insertframetitle}
 \Esempio{%
-Let $n\ge2$ be an integer. Writing $w=\rho e^{i\phi}$ in $w^n=re^{i\theta}$ gives
+Let $n\ge2$ be an integer and $r>0$. Writing $w=\rho e^{i\phi}$ in $w^n=re^{i\theta}$ gives
 \Equazione{\rho^n=r,\qquad n\phi=\theta+2k\pi.}
 Thus the solutions are
-\Equazione{w_k=r^{1/n}\exp\left(i\frac{\theta+2k\pi}{n}\right),\quad 0\le k<n.}
+\Equazione{w_k=r^{1/n}\exp\left(i\frac{\theta+2k\pi}{n}\right),\quad k=0,\ldots,n-1.}
 Consecutive roots differ in angle by $2\pi/n$. They form a regular polygon when $n\ge3$.%
 }{\Grafico{m01:nth}}{%
 Adding $n$ to $k$ changes the angle by $2\pi$, so the list repeats after $n$ distinct values.}
@@ -1015,7 +1016,7 @@ The circle omits the origin. As $|y|$ grows, the image tends to $0$ without reac
 \Esempio{%
 For $z=x+iy$, the exponential separates into a positive radius and a unit vector.
 \Equazione{e^{x+iy}=e^x(\cos y+i\sin y).}
-A vertical line $x=a$ maps to a circle of radius $e^a$. A horizontal line $y=b$ maps to a ray at angle $b$.
+A vertical line $x=a$ maps to a circle of radius $e^a$. A horizontal line $y=b$ maps to a ray at angle $b$, excluding zero.
 \Equazione{0\le x\le\ln 2\quad\Longrightarrow\quad1\le|e^z|\le2.}%
 }{\Grafico{m01:expgrid}}{%
 When $y$ runs from $0$ to $2\pi$, the two edges at $y=0$ and $y=2\pi$ trace the same radial segment.}
@@ -1033,8 +1034,8 @@ When $y$ runs from $0$ to $2\pi$, the two edges at $y=0$ and $y=2\pi$ trace the 
 \Testata{44}{\insertframetitle}
 \Esempio{%
 Solving $e^w=z$ for $z\ne0$ gives all values
-\Equazione{w=\ln|z|+i(\operatorname{Arg}z+2k\pi).}
-To obtain an analytic branch, remove the nonpositive real axis and take $-\pi<\operatorname{Arg}z<\pi$.
+\Equazione{w=\ln|z|+i(\operatorname{Arg}z+2k\pi),\quad k\in\mathbb Z.}
+For a continuous choice, remove the nonpositive real axis and take $-\pi<\operatorname{Arg}z<\pi$.
 \Equazione{\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z.}
 Near $-1$ the limiting angles from above and below are $\pi$ and $-\pi$.%
 }{\Grafico{m01:logcut}}{%
@@ -1095,32 +1096,32 @@ The linear term multiplies lengths by $2\sqrt2$ and rotates by $\pi/4$. The rela
 \Equazione{\frac{|h^2|}{|(2+2i)h|}=\frac{|h|}{2\sqrt2}.}
 It tends to zero with $|h|$.%
 }{\Grafico{m01:local}}{%
-A nonzero complex derivative preserves angles locally. At $z_0=0$ the square map doubles angles instead.}
+A nonzero derivative preserves angles. At zero, squaring doubles the angle of each ray.}
 \TeachingNote{The figure uses the two unit basis vectors to show the derivative, with the image origin translated to zero. Their images are $(2,2)$ and $(-2,2)$.}
 {For $|h|=0.1$, the quadratic remainder is about $3.54$ percent of the linear term. Halving the step halves this ratio.}{pp. 43, 48}{layout on pp. 11--17}
 \end{frame}
 
-% CAPITOLO 22. Domain coloring
-\renewcommand{\ParteCorrente}{DOMAIN COLORING}
+% CAPITOLO 22. Domain colouring
+\renewcommand{\ParteCorrente}{DOMAIN COLOURING}
 
-% SLIDE [m01:phase] Color as a record of phase
-\pdfbookmark[2]{Color as a record of phase}{ammphase}
-\begin{frame}{Color as a record of phase}
+% SLIDE [m01:phase] Colour as a record of phase
+\pdfbookmark[2]{Colour as a record of phase}{ammphase}
+\begin{frame}{Colour as a record of phase}
 \hypertarget{page48}{}
 \Testata{48}{\insertframetitle}
 \Esempio{%
-In a domain coloring plot, each input point takes a color determined by its output. Here hue records phase and successive rings mark equal steps in modulus.
+In a domain colouring plot, each input point takes a colour determined by its output. Here hue records phase and successive rings mark equal steps in modulus.
 \Equazione{z=re^{i\theta}\quad\Longrightarrow\quad z^2=r^2e^{2i\theta}.}
-A single circuit around the origin produces two complete color cycles. Opposite points have the same color.%
+A single circuit around the origin produces two complete colour cycles. Opposite points have the same colour.%
 }{\Grafico{m01:phase}}{%
 For $f(z)=z^2$, an output circle of radius $s>0$ comes from an input circle of radius $\sqrt s$.}
-\TeachingNote{Start on the positive real axis and move counterclockwise. The positive imaginary axis maps to the negative real axis, halfway through the color scale.}
-{The rings mark output moduli $1/4,1/2,3/4,1$. The diagram uses discrete phase sectors. At zero the output phase is undefined. The center is marked separately.}{pp. 49--50}{layout on pp. 11--17}
+\TeachingNote{Start on the positive real axis and move anticlockwise. The positive imaginary axis maps to the negative real axis, halfway through the colour scale.}
+{The rings mark output moduli $1/4,1/2,3/4,1$. The diagram uses discrete phase sectors. At zero the output phase is undefined. The centre is marked separately.}{pp. 49--50}{layout on pp. 11--17}
 \end{frame}
 
-% SLIDE [m01:pole] A pole reverses the order of the colors
-\pdfbookmark[3]{A pole reverses the order of the colors}{ammpole}
-\begin{frame}{A pole reverses the order of the colors}
+% SLIDE [m01:pole] A pole reverses the order of the colours
+\pdfbookmark[3]{A pole reverses the order of the colours}{ammpole}
+\begin{frame}{A pole reverses the order of the colours}
 \hypertarget{page49}{}
 \Testata{49}{\insertframetitle}
 \Esempio{%
@@ -1128,11 +1129,11 @@ For $z\ne0$, the function $f(z)=1/z$ has the polar expression
 \Equazione{f(re^{i\theta})=r^{-1}e^{-i\theta}.}
 As the input makes one positive turn, the phase decreases by $2\pi$. As $r$ tends to zero, the output modulus diverges.
 \Equazione{z f(z)=1\qquad (z\ne0).}
-This identity identifies a simple pole at the origin.%
+The product extends to a nonzero value at zero. This defines a simple pole.%
 }{\Grafico{m01:pole}}{%
 On a small circle, a zero of order two contributes two positive turns. A simple pole contributes one negative turn.}
 \TeachingNote{The rings correspond to output moduli $1,2,3,4$ and therefore to input radii $1,1/2,1/3,1/4$.}
-{The direction of phase winding differs from reflection of a small neighborhood. The reciprocal is holomorphic away from zero.}{pp. 44, 49--50}{layout on pp. 11--17}
+{A positive turn about zero becomes a negative turn about zero. At each $z\ne0$, however, the derivative $-1/z^2$ rotates and scales nearby displacements, as on slide 47.}{pp. 44, 49--50}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 23. Sampling a map
@@ -1208,7 +1209,7 @@ Each piece is a scaled copy of the initial triangle.%
 }{\Grafico{m01:sierpinski}}{%
 The total area is $A_0(3/4)^n$. It tends to zero as the Sierpi\'nski triangle takes shape.}
 \TeachingNote{Each of the four triangles formed at the first step has one quarter of the area of its parent. Retaining three multiplies the area by $3/4$.}
-{The drawing shows a finite stage. The limiting set has copies of itself at arbitrarily small scales.}{pp. 51, 54}{layout on pp. 11--17}
+{The picture shows stage four, with $3^4=81$ small triangles. The limiting set has copies of itself at arbitrarily small scales.}{pp. 51, 54}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 26. Quadratic orbits
@@ -1307,12 +1308,12 @@ Here $f_c^{\,n}$ means $n$ successive applications of $f_c$. The starting point 
 \hypertarget{page59}{}
 \Testata{59}{\insertframetitle}
 \Esempio{%
-Take a grid with spacing $h$ in each direction. For a cell with lower left corner $(a,b)$, sample its center
+Take a grid with spacing $h$ in each direction. For a cell with lower left corner $(a,b)$, sample its centre
 \Equazione{c=(a+h/2)+i(b+h/2).}
-Start at $z=0$ and compute $z\leftarrow z^2+c$. Record the first index $n$ with $|z|>2$. If the orbit stays inside through step $N$, leave the sample unclassified.%
+Start at $z=0$ and compute $z\leftarrow z^2+c$. Record the first index $n$ with $|z|>2$. If $|z_n|\le 2$ through step $N$, record an undecided sample.%
 }{\Grafico{m01:pixels}}{%
 A smaller $h$ improves spatial resolution. A larger $N$ tests each orbit for a longer time.}
-\TeachingNote{With $a=-0.3$, $b=0.5$ and $h=0.2$, the center is $-0.2+0.6i$. It will be the first parameter in the comparison.}
+\TeachingNote{With $a=-0.3$, $b=0.5$ and $h=0.2$, the centre is $-0.2+0.6i$. It will be the first parameter in the comparison.}
 {A squared modulus test $x^2+y^2>4$ gives the same stopping rule without a square root.}{pp. 53, 59--60, 63, 72}{layout on pp. 11--17}
 \end{frame}
 
@@ -1322,13 +1323,13 @@ A smaller $h$ improves spatial resolution. A larger $N$ tests each orbit for a l
 \hypertarget{page60}{}
 \Testata{60}{\insertframetitle}
 \Esempio{%
-Each point in this diagram represents a parameter $c$. The first escape index determines its color.\par
-Blue bands correspond to earlier escape. Green and amber bands correspond to later escape. The dark interior contains samples that stayed within radius $2$ through $80$ steps.\par
+Each point in this diagram represents a parameter $c$. The first escape index determines its colour.\par
+Blue bands correspond to earlier escape. Green and amber bands correspond to later escape. Dark samples have $|z_n|\le 2$ through step 80. Some may escape later.\par
 The marked parameters share the same imaginary part, $0.6$.%
 }{\Grafico{m01:mandel}}{%
 The two marked points are $c_1=-0.2+0.6i$ and $c_2=0.3+0.6i$. Their critical orbits differ.}
 \TeachingNote{The sampling window is $[-2.275,1.075]$ by $[-1.35,1.35]$. The contour thresholds are $3,5,8,14,24,81$ for an iteration budget of $80$.}
-{The darkest region can include parameters that escape later. The calculations on slides 61 through 63 decide the two marked cases independently of the colors.}{pp. 59--64}{layout on pp. 11--17}
+{Ask what happens at $c=-2$. The critical orbit reaches the boundary of the test disk and stays there. The calculations on slides 61 through 63 decide the two marked cases independently of the colours.}{pp. 59--64}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 29. Two critical orbits
@@ -1361,9 +1362,9 @@ For a small displacement $h$,
 \Equazione{f_{c_1}(p+h)-p=2ph+h^2.}
 Since $|2p|\approx0.94953<1$, nearby iterates approach $p$. This is an attracting fixed point.%
 }{\Grafico{m01:fixed}}{%
-For a quadratic polynomial, a finite attracting cycle attracts the critical orbit. Hence $c_1\in\mathcal M$.}
-\TeachingNote[\DynRef{Theorem 1.4}]{The exact root is $p=1/2-\sqrt{3/5}+i\sqrt{3/20}$. For $|h|\le0.04$, the next error is at most $(|2p|+0.04)|h|<0.99|h|$.}
-{The last step uses the critical point theorem for quadratic maps. Local attraction by itself only describes points sufficiently near $p$.}{pp. 57, 64--65, 70}{layout on pp. 11--17}
+By the critical point theorem, this attracting fixed point attracts the orbit of $0$. Thus $c_1\in\mathcal M$.}
+\TeachingNote[\DynRef{Theorem 1.4, p. 12}]{The exact root is $p=1/2-\sqrt{3/5}+i\sqrt{3/20}$. For $|h|\le0.04$, the next error is bounded by $(|2p|+0.04)|h|\le0.99|h|$. The disk maps into itself and the error falls geometrically. At $h=0$ both sides vanish.}
+{Why does this apply to the start $z_0=0$? The immediate basin of an attracting fixed point contains a critical point. Here $f'_{c_1}(z)=2z$, so the only finite critical point is zero. As a numerical check, $|z_{38}-p|\approx0.03755$.}{pp. 57, 64--65, 70}{layout on pp. 11--17}
 \end{frame}
 
 % SLIDE [m01:secondorbit] Escape at the fifteenth step
@@ -1399,7 +1400,7 @@ Its boundary is the \textbf{Julia set} $J_c=\partial K_c$. With $c=0$,
 }{\Grafico{m01:julia}}{%
 In a Mandelbrot plot each sample changes $c$. In a Julia plot each sample changes $z_0$.}
 \TeachingNote{At $c=0$ the open unit disk belongs to the interior of the filled set. The circle itself is the boundary.}
-{A point belongs to the boundary when every neighborhood contains both a point of the filled set and a point outside it.}{pp. 61, 66, 70}{layout on pp. 11--17}
+{A point belongs to the boundary when every neighbourhood contains both a point of the filled set and a point outside it.}{pp. 61, 66, 70}{layout on pp. 11--17}
 \end{frame}
 
 % SLIDE [m01:jone] Connectedness for the first parameter
@@ -1412,8 +1413,8 @@ The connectedness theorem for quadratic maps states that
 \Equazione{J_c\text{ is connected}\quad\Longleftrightarrow\quad c\in\mathcal M.}
 For $c_1=-0.2+0.6i$, the attracting fixed point on slide 62 implies that the critical orbit stays bounded. Hence $J_{c_1}$ is connected.%
 }{\Grafico{m01:jone}}{%
-The dark region estimates $K_{c_1}$ after $80$ iterations. Its boundary approximates $J_{c_1}$.}
-\TeachingNote[\DynRef{Theorem 1.2}]{This is a theorem for the family $z^2+c$. A finite grid cannot establish that a narrow connection survives at every smaller scale.}
+The dark samples survive 80 steps. Their outline suggests the location of $J_{c_1}$.}
+\TeachingNote[\DynRef{Theorem 1.2, p. 9}]{This is a theorem for the family $z^2+c$. Connected means that the set cannot be split into two disjoint nonempty pieces open in the set. A finite grid cannot rule out a gap below its resolution.}
 {The input window extends from $-1.8$ to $1.8$ horizontally and from $-1.5$ to $1.5$ vertically. The next slide uses the same window and iteration limit.}{pp. 65--66, 70}{layout on pp. 11--17}
 \end{frame}
 
@@ -1427,9 +1428,9 @@ For $c_2=0.3+0.6i$ the critical orbit escapes. The quadratic connectedness theor
 The filled Julia set equals its boundary and is a Cantor set. Each connected component consists of one point.
 \Equazione{K_{c_2}=J_{c_2}.}%
 }{\Grafico{m01:jtwo}}{%
-The colored bands trace successive escape times. Their visible thickness depends on the sampling grid.}
-\TeachingNote[\DynRef{Theorem 1.2}]{A finite plot of a Cantor set can show patches of adjacent samples. These patches should not be read as open subsets of the limiting set.}
-{Both the parameter and the orbit of zero changed between the two experiments. The starting points and the sampling window were held fixed across the two grids.}{pp. 67--70}{layout on pp. 11--17}
+The coloured bands trace successive escape times. Their visible thickness depends on the sampling grid.}
+\TeachingNote[\DynRef{Theorem 1.2, p. 9}]{A finite plot of a Cantor set can show patches of adjacent samples. These patches should not be read as open subsets of the limiting set.}
+{Both the parameter and the orbit of zero changed between the two experiments. The sampling grid and window stay fixed. Only the parameter changes between the two pictures.}{pp. 67--70}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 31. The Douady rabbit
@@ -1448,8 +1449,8 @@ Factoring the last expression gives
 The root $c=0$ is fixed. The solution of the cubic with positive imaginary part is approximately $-0.122561+0.744862i$.%
 }{\Grafico{m01:rabbit}}{%
 At the exact parameter the three-cycle contains $0$. Its derivative product is zero, so it is superattracting.}
-\TeachingNote[\DynRef{Figure 1.2 and Theorem 1.4}]{A shorter period dividing three could only be one. The nonzero cubic root rules out a fixed critical point.}
-{The plot uses the parameter to sixteen significant digits. The periodicity statement concerns the exact algebraic root.}{pp. 69--70}{layout on pp. 11--17}
+\TeachingNote[\DynRef{Figure 1.2, p. 10}]{A shorter period dividing three could only be one. The nonzero cubic root rules out a fixed critical point.}
+{The plot uses an approximation to the parameter. The periodicity statement concerns the exact algebraic root.}{pp. 69--70}{layout on pp. 11--17}
 \end{frame}
 
 % SLIDE [m01:compare] Two more parameter values
@@ -1465,7 +1466,7 @@ For $c_A$ the first escape occurs at step $26$. For $c_B$ it occurs at step $19$
 Both Julia sets are disconnected.%
 }{\Grafico{m01:compare}}{%
 The plots use the same window and scale. For $c_B$, the orbit crosses the threshold by only $0.00903$.}
-\TeachingNote[\DynRef{Theorem 1.2}]{The two escape indices refer to the critical point, while the two pictures vary the starting point. The connection between these statements is the quadratic connectedness theorem.}
+\TeachingNote[\DynRef{Theorem 1.2, p. 9}]{The two escape indices refer to the critical point, while the two pictures vary the starting point. The connection between these statements is the quadratic connectedness theorem.}
 {A computation capped at $18$ steps would decide neither parameter. The common plot budget is $80$ steps.}{pp. 70--71}{layout on pp. 11--17}
 \end{frame}
 
@@ -1533,12 +1534,12 @@ A basin of attraction consists of the starting points whose iterates approach a 
 \Esempio{%
 For $z\ne0$, the Newton map for the cubic is
 \Equazione{N(z)=z-\frac{z^3-1}{3z^2}=\frac{2z+z^{-2}}{3}.}
-The roots are $1$ and $-1/2\pm i\sqrt3/2$. Color each starting point by the root its iterates approach.\par
+The roots are $1$ and $-1/2\pm i\sqrt3/2$. Colour each starting point by the root its iterates approach.\par
 If $\omega^3=1$, then $N(\omega z)=\omega N(z)$.%
 }{\Grafico{m01:cube}}{%
 Rotation through $2\pi/3$ permutes the three basins. The white dots mark the roots.}
 \TeachingNote{The test allows $36$ updates. It assigns a root when the final distance to that root is below $10^{-6}$. The dark background marks unresolved samples.}
-{The rotational identity uses $\omega^{-2}=\omega$. It explains the symmetry of the basins independently of the colors.}{pp. 75--76}{layout on pp. 11--17}
+{The rotational identity uses $\omega^{-2}=\omega$. It explains the symmetry of the basins independently of the colours.}{pp. 75--76}{layout on pp. 11--17}
 \end{frame}
 
 % SLIDE [m01:quartic] Four basins for $z^4-1$
@@ -1547,7 +1548,7 @@ Rotation through $2\pi/3$ permutes the three basins. The white dots mark the roo
 \hypertarget{page73}{}
 \Testata{73}{\insertframetitle}
 \Esempio{%
-For the fourth roots of unity the Newton map becomes
+For $z^4-1$ and $z\ne0$, the Newton map is
 \Equazione{N(z)=\frac{3z+z^{-3}}4.}
 The roots of $z^4-1$ are $1,i,-1,-i$. A quarter turn commutes with the iteration because $i^{-3}=i$.
 \Equazione{N(iz)=\frac{3iz+i z^{-3}}4=iN(z).}%
@@ -1572,7 +1573,7 @@ The most frequent map in the Barnsley fern is
 \Equazione{T_2\binom{x}{y}=\begin{pmatrix}0.85&0.04\\-0.04&0.85\end{pmatrix}\binom{x}{y}+\binom{0}{1.6}.}%
 }{\Grafico{m01:affine}}{%
 Starting at the origin, two applications of $T_2$ give $(0,1.6)$ and then $(0.064,2.96)$.}
-\TeachingNote{The four probabilities sum to one. The first map is $T_1(x,y)=(0,0.16y)$ and gives points along the stem.}
+\TeachingNote{An affine map applies a linear transformation and then adds a displacement. For $T_2$, read off $x'=0.85x+0.04y$ and $y'=-0.04x+0.85y+1.6$. The probabilities sum to one. The first map is $T_1(x,y)=(0,0.16y)$ and gives points along the stem.}
 {The two side maps are $T_3(x,y)=(0.20x-0.26y,0.23x+0.22y+1.6)$ and $T_4(x,y)=(-0.15x+0.28y,0.26x+0.24y+0.44)$.}{p. 77}{layout on pp. 11--17}
 \end{frame}
 
@@ -1582,7 +1583,7 @@ Starting at the origin, two applications of $T_2$ give $(0,1.6)$ and then $(0.06
 \hypertarget{page75}{}
 \Testata{75}{\insertframetitle}
 \Esempio{%
-Plot the successive positions after discarding the first $30$ updates. Each point is colored by the last map applied.\par
+Plot the successive positions after discarding the first $30$ updates. Each point is coloured by the last map applied.\par
 The main map multiplies every length by
 \Equazione{\sqrt{0.85^2+0.04^2}\approx0.851.}
 It produces the smaller copies near the tip. The two side maps place leaves to the left and right of the stem.%
@@ -1657,7 +1658,7 @@ Describe a branch by its endpoint $p$ and its displacement $d$. Two daughter bra
 Their tips are $p+d_\pm$. At generation $n$ the model has $2^n$ branches of length $0.68^n|d_0|$.\par
 For a vertical parent $d_0=i$, the two horizontal offsets are $\pm0.34$.%
 }{\Grafico{m01:tree}}{%
-The total modeled length of one generation grows by a factor of $2(0.68)=1.36$.}
+The total modelled length of one generation grows by a factor of $2(0.68)=1.36$.}
 \TeachingNote{Each daughter has vertical component $0.68\sqrt3/2$. The horizontal offsets have opposite signs because the two rotations are symmetric.}
 {The rule specifies geometry only. Predicting flow would also require branch radii, pressure conditions and a transport law.}{pp. 80--81}{layout on pp. 11--17}
 \end{frame}
@@ -1671,7 +1672,7 @@ The total modeled length of one generation grows by a factor of $2(0.68)=1.36$.}
 To study a branching pattern, cover it with square cells of side $\varepsilon$ and count the occupied cells $N(\varepsilon)$.\par
 For two successive scales a local estimate is
 \Equazione{D_\varepsilon=\frac{\ln N(\varepsilon/2)-\ln N(\varepsilon)}{\ln2}.}
-In the simulated example, increasing the count from $18$ to $47$ gives $D_\varepsilon\approx1.38$.%
+For the illustrative counts, increasing the count from $18$ to $47$ gives $D_\varepsilon\approx1.38$.%
 }{\Grafico{m01:scales}}{%
 For a leaf or a river basin, report the range of scales used. A single ratio cannot establish a scaling law.}
 \TeachingNote{The counts are illustrative, with no field observations. Very large boxes hide fine branches. At very small scales the sampling resolution limits what can be seen.}
@@ -1688,7 +1689,7 @@ For a leaf or a river basin, report the range of scales used. A single ratio can
 \Testata{81}{\insertframetitle}
 \Esempio{%
 Return to $P(z)=(z-3)^2+16$. The change of variable $u=(z-3)/4$ puts the two roots at $u=\pm i$.\par
-Newton's update becomes
+For $u_n\ne0$, Newton's update becomes
 \Equazione{u_{n+1}=u_n-\frac{u_n^2+1}{2u_n}=\frac12\left(u_n-\frac1{u_n}\right).}
 Starting at $z_0=3+8i$ gives $u_0=2i$, $u_1=5i/4$ and $u_2=41i/40$.%
 }{\Grafico{m01:closing}}{%
@@ -1760,7 +1761,7 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \VoceIndice{666}{195}{page44}{07}{The logarithm}{44}
 \VoceIndice{666}{258}{page45}{08}{Complex derivatives}{45}
 \VoceIndice{666}{321}{page47}{09}{Local geometry}{47}
-\VoceIndice{666}{384}{page48}{10}{Domain coloring}{48}
+\VoceIndice{666}{384}{page48}{10}{Domain colouring}{48}
 \VoceIndice{666}{447}{page50}{11}{Sampling a map}{50}
 \VoceIndice{666}{510}{page51}{12}{Sampled rotations}{51}
 \end{PaginaACQ}
@@ -1814,7 +1815,7 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \begin{frame}{Which rotation gives the quotient?}
 \hypertarget{page87}{}
 \Testata{87}{\insertframetitle}
-\Esempio{Set $a=2+i$ and $b=1-2i$. Both vectors have length $\sqrt5$. We seek a factor $q$ such that $bq=a$. \Equazione{q=\frac{(2+i)(1+2i)}{(1-2i)(1+2i)}=\frac{5i}{5}=i.} The factor $i$ turns $b$ through a right angle counterclockwise.}{\AMMdiagram{7}}{Check that $i(1-2i)=2+i$. Applying the same rotation twice sends $b$ to $-b$.}
+\Esempio{Set $a=2+i$ and $b=1-2i$. Both vectors have length $\sqrt5$. We seek a factor $q$ such that $bq=a$. \Equazione{q=\frac{(2+i)(1+2i)}{(1-2i)(1+2i)}=\frac{5i}{5}=i.} The factor $i$ turns $b$ through a right angle anticlockwise.}{\AMMdiagram{7}}{Check that $i(1-2i)=2+i$. Applying the same rotation twice sends $b$ to $-b$.}
 \WorkshopNote{Draw the shorter turn from $b$ to $a$. Ask for the modulus of the quotient before expanding any products.}{Taking the conjugate of the entire fraction reverses the direction of rotation.}{Apply $(x,y)\mapsto(-y,x)$ to $(1,-2)$. The image is $(2,1)$.}{Exercise 7, slides 8 and 12–13.}
 \end{frame}
 
@@ -1833,7 +1834,7 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \hypertarget{page89}{}
 \Testata{89}{\insertframetitle}
 \Esempio{Both coordinates of $z=-2-2i$ are negative. The ray from the origin lies in quadrant III. \Equazione{\tan\theta=\frac{-2}{-2}=1.} The angle $5\pi/4$ locates the ray. Subtracting $2\pi$ gives the principal value $-3\pi/4$.}{\AMMdiagram{9}}{Adding an integer multiple of $2\pi$ preserves the ray. Adding $\pi$ reverses it.}
-\WorkshopNote{Mark the rays through $1+i$ and $-2-2i$. Ask which one has negative cosine.}{The principal inverse tangent gives $\pi/4$. The ratio has lost both signs.}{Multiply the cosine and sine of $-3\pi/4$ by $2\sqrt2$. Both coordinates equal $-2$.}{Exercise 9, slides 16–22.}
+\WorkshopNote{Mark the rays through $1+i$ and $-2-2i$. Ask which one has negative cosine.}{The principal inverse tangent gives $\pi/4$. The ratio has lost both signs.}{Multiply the cosine and sine of $-3\pi/4$ by $2\sqrt2$. Both coordinates equal $-2$.}{Exercise 9, slides 16–18 and 25–26.}
 \end{frame}
 
 % SLIDE [m01:studio90] Recovering a radius and an angle
@@ -1845,21 +1846,21 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \WorkshopNote{Locate the point on the circle of radius two. Compare the vertical leg with the radius.}{Reading the height 1 as the sine would give a right angle. Sine uses the height divided by the radius.}{The square is $2+2\sqrt3\,i$. Multiply once more by $\sqrt3+i$ to obtain $8i$.}{Exercise 10, slides 16–18 and 28.}
 \end{frame}
 
-% SLIDE [m01:studio91] Six multiplications by the same number
-\pdfbookmark[3]{Six multiplications by the same number}{studio91}
-\begin{frame}{Six multiplications by the same number}
+% SLIDE [m01:studio91] A sixth power in two steps
+\pdfbookmark[3]{A sixth power in two steps}{studio91}
+\begin{frame}{A sixth power in two steps}
 \hypertarget{page91}{}
 \Testata{91}{\insertframetitle}
-\Esempio{The number $1+i$ has modulus $\sqrt2$ and argument $\pi/4$. After six factors, \Equazione{(1+i)^6=(\sqrt2)^6e^{6i\pi/4}=8e^{3i\pi/2}.} The final ray points straight down. The answer is $-8i$.}{\AMMdiagram{14}}{Compare the result with three factors of $(1+i)^2=2i$.}
+\Esempio{The number $1+i$ has modulus $\sqrt2$ and argument $\pi/4$. After six factors, \Equazione{(1+i)^6=(\sqrt2)^6e^{6i\pi/4}=8e^{3i\pi/2}.} The labels $1$ to $6$ mark directions only. The sixth power is $8(-i)=-8i$.}{\AMMdiagram{14}}{Compare the result with three factors of $(1+i)^2=2i$.}
 \WorkshopNote{Track the tip after two, four and six factors. Keep a second column for the changing radius.}{Multiplying the radius by six would describe repeated addition along one ray.}{Compute $(2i)^3=8i^3=-8i$. The sign tests the direction on the vertical axis.}{Exercise 14, slides 31–34.}
 \end{frame}
 
-% SLIDE [m01:studio92] Three ways to cube to one
-\pdfbookmark[2]{Three ways to cube to one}{studio92}
-\begin{frame}{Three ways to cube to one}
+% SLIDE [m01:studio92] The three cube roots of unity
+\pdfbookmark[2]{The three cube roots of unity}{studio92}
+\begin{frame}{The three cube roots of unity}
 \hypertarget{page92}{}
 \Testata{92}{\insertframetitle}
-\Esempio{Write $1=e^{2\pi ik}$ for any integer $k$. Each root has modulus one and argument $2\pi k/3$. \Equazione{1,\qquad -\frac12+\frac{\sqrt3}{2}i,\qquad -\frac12-\frac{\sqrt3}{2}i.} Increasing $k$ by three adds one full turn to the root.}{\AMMdiagram{16}}{Why must the triangle have its centre at zero? Add the three coordinates.}
+\Esempio{Write $1=e^{2\pi ik}$ for any integer $k$. Each root has modulus one and argument $2\pi k/3$. \Equazione{1,\qquad -\frac12+\frac{\sqrt3}{2}i,\qquad -\frac12-\frac{\sqrt3}{2}i.} Increasing $k$ by three adds one full turn to the root.}{\AMMdiagram{16}}{Why must the triangle have its centre at zero? Add the three position vectors.}
 \WorkshopNote{Mark the real root first. Make two equal steps along the circle and stop before drawing the first point twice.}{Dividing only the principal argument by three finds just the root 1.}{Factor $z^3-1=(z-1)(z^2+z+1)$. The quadratic formula recovers the conjugate pair.}{Exercise 16, slides 35–39.}
 \end{frame}
 
@@ -1904,7 +1905,7 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \begin{frame}{A square root with two nonzero coordinates}
 \hypertarget{page97}{}
 \Testata{97}{\insertframetitle}
-\Esempio{If $(x+iy)^2=3+4i$, then $x^2-y^2=3$ and $2xy=4$. Moduli give $x^2+y^2=5$. \Equazione{x^2=4,\qquad y^2=1,\qquad xy=2.} The signs must agree. The roots are $2+i$ and $-2-i$.}{\AMMdiagram{35}}{Opposite points have the same square. Conjugate points generally have conjugate squares.}
+\Esempio{If $(x+iy)^2=3+4i$, then $x^2-y^2=3$ and $2xy=4$. Moduli give $x^2+y^2=5$. \Equazione{x^2=4,\qquad y^2=1,\qquad xy=2.} The signs must agree. The roots are $2+i$ and $-2-i$.}{\AMMdiagram{35}}{Opposite points have the same square. Conjugation always gives $(\bar z)^2=\overline{z^2}$.}
 \WorkshopNote{Recover the sum of the squares from the modulus of the target. Then add and subtract the two equations.}{Choosing both signs independently produces two extra candidates with product $xy=-2$.}{Square $2-i$. It gives $3-4i$, which identifies exactly what went wrong with the sign.}{Exercise 35, slide 14.}
 \end{frame}
 
@@ -1914,7 +1915,7 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \hypertarget{page98}{}
 \Testata{98}{\insertframetitle}
 \Esempio{For $z=x+iy$, the inequality $|z|\leq 3$ becomes \Equazione{x^2+y^2\leq 9.} The origin satisfies it. So does $3i$. Every point inside the circle and every point on it belongs to the set.}{\AMMdiagram{24}}{Replace $\leq$ by $<$ and then by $=$. In each case test $0$, $3i$ and $4$.}
-\WorkshopNote{Draw the boundary before shading. Test one point from each side of the circle.}{The equation alone selects the circumference. The inequality includes the interior.}{At $x=1$ the allowed heights satisfy $-\sqrt8\le y\le\sqrt8$. This gives a vertical chord.}{Exercise 24, slide 9.}
+\WorkshopNote{Draw the boundary before shading. Test one point from each side of the circle.}{The equation alone selects the circumference. The inequality includes the interior.}{At $x=1$ the allowed heights satisfy $-\sqrt8\le y\le\sqrt8$. This gives a vertical chord.}{Exercise 24, slides 10 and 55.}
 \end{frame}
 
 % SLIDE [m01:studio99] Which half of the circle?
@@ -1941,7 +1942,7 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \hypertarget{page101}{}
 \Testata{101}{\insertframetitle}
 \Esempio{Change only the parameter to $c=1$. The critical orbit starts \Equazione{0\ \longmapsto\ 1\ \longmapsto\ 2\ \longmapsto\ 5.} From $z_3=5$ onward the real terms satisfy $z_{n+1}\geq2z_n$. They grow without bound.}{\AMMdiagram{63}}{The strict test $|z_n|>2$ first succeeds at step 3. Equality alone would also flag the bounded orbit for $c=-2$.}
-\WorkshopNote{Write the three orbits for $c=-2,-1,1$ in adjacent columns. Mark the first certified escape.}{A finite list of small values cannot establish boundedness for all future times.}{For $c=-2$, the orbit is $0,-2,2,2,\ldots$. For $c=1$, the inequality follows from $(z_n-1)^2\geq0$.}{Exercise 63, slides 58–63.}
+\WorkshopNote{Write the three orbits for $c=-2,-1,1$ in adjacent columns. Mark the first certified escape.}{A finite list of small values cannot establish boundedness for all future times.}{For $c=-2$, the orbit is $0,-2,2,2,\ldots$. For $c=1$, subtract $2z_n$ from $z_n^2+1$ to get $(z_n-1)^2\geq0$. At step 2 the dot is on the threshold. Only step 3 is above it.}{Exercise 63, slides 58–63.}
 \end{frame}
 
 % SLIDE [m01:studio102] A pixel represents a parameter
@@ -1968,7 +1969,7 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \hypertarget{page104}{}
 \Testata{104}{\insertframetitle}
 \Esempio{Let $a=e^{i\pi/4}$ and $b=e^{-i\pi/4}$. Both have modulus one. Consider their average $A=(a+b)/2$. \Equazione{A=\cos(\pi/4)=1/\sqrt2,\qquad |A|^2=1/2.} The imaginary parts cancel. The real parts add.}{\AMMdiagram{66}}{The average of the squared moduli is $1$. Squaring the modulus after averaging gives $1/2$.}
-\WorkshopNote{Draw both vectors from the origin and join their endpoints. Mark the midpoint and read its real coordinate.}{Averaging intensities removes the relative phase before the two contributions have combined.}{Expand $4|A|^2=|a|^2+|b|^2+2\mathrm{Re}(a\bar b)$. Here $a\bar b=i$, so the cross term vanishes.}{Module 09 preview, slides 9 and 28.}
+\WorkshopNote{Draw both vectors from the origin and join their endpoints. Mark the midpoint and read its real coordinate.}{Averaging intensities removes the relative phase before the two contributions have combined.}{Expand $4|A|^2=|a|^2+|b|^2+2\mathrm{Re}(a\bar b)$. Here $a\bar b=i$, so the cross term vanishes.}{Module 01, slides 9 and 28. Compare Module 09, slides 63–65.}
 \end{frame}
 
 % SLIDE [m01:studio105] A phase that changes a probability
@@ -1976,8 +1977,8 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \begin{frame}{A phase that changes a probability}
 \hypertarget{page105}{}
 \Testata{105}{\insertframetitle}
-\Esempio{Two equal paths contribute $1/2$ and $e^{i\phi}/2$ to one output amplitude. Its probability is \Equazione{P=\left|\frac{1+e^{i\phi}}2\right|^2=\frac{1+\cos\phi}{2}.} At $\phi=0$ the contributions add. At $\phi=\pi$ they cancel and $P=0$.}{\AMMdiagram{64}}{The other output has amplitude $(1-e^{i\phi})/2$. Check that the probabilities sum to one.}
-\WorkshopNote{Use $\phi=0,\pi/2,\pi$ to predict the three probabilities $1,1/2,0$. The diagram shows the unit phasors before scaling.}{Adding the individual squared moduli gives $1/2$ for every angle. This discards the cross term.}{The second probability is $(1-\cos\phi)/2$. Multiplying both amplitudes by the same unit complex number changes neither probability.}{Exercise 64 and Module 09, interference.}
+\Esempio{Two paths of equal weight contribute $1/2$ and $e^{i\phi}/2$ to output 0. Its probability is \Equazione{p_0=\left|\frac{1+e^{i\phi}}2\right|^2=\frac{1+\cos\phi}{2}.} At $\phi=0$ the contributions add. At $\phi=\pi$ they cancel and $p_0=0$.}{\AMMdiagram{64}}{Output 1 has amplitude $(1-e^{i\phi})/2$. Check that $p_0+p_1=1$.}
+\WorkshopNote{Use $\phi=0,\pi/2,\pi$ to predict the three probabilities $1,1/2,0$. The diagram shows the unit phasors before scaling.}{Adding the individual squared moduli gives $1/2$ for every angle. This discards the cross term.}{Output 1 has probability $p_1=(1-\cos\phi)/2=\sin^2(\phi/2)$. In Module 10 the stock is $Kp_1$. Multiplying both amplitudes by the same unit complex number changes neither probability.}{Exercise 64. Module 09, slides 63–65. Module 10, slide 3.}
 \end{frame}
 
 \renewcommand{\ParteCorrente}{TOPIC INDEX}

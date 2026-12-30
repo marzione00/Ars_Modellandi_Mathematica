@@ -23,7 +23,7 @@
 \newcommand{\Arg}{\operatorname{Arg}}
 \newcommand{\cis}{\operatorname{cis}}
 \newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
-\hypersetup{pdftitle={AMM 01. Complex numbers and iteration. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\hypersetup{pdftitle={AMM 01. Complex numbers and iteration. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-GB},pdfstartview=FitH}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
@@ -74,7 +74,7 @@ Use the same page as the student edition. Ask for a prediction first. Draw the f
 Write your reasoning beside each diagram. Choose a scale and mark it on both axes. If a proposed solution fails your check, identify the first step that changed the answer.\par
 \fi
 \vspace{18pt}\lead{Problem class}
-Start with \E{6}, \E{7}, \E{8}, \E{9} and \E{10}. Use \E{14} to connect powers to rotations. Compare \E{16} with \E{61}, then solve \E{17}, \E{18} and \E{24}. Finish with the two orbits in \E{62} and \E{63}. Select any number to open its page.\par
+Start with \E{6}, \E{7}, \E{8}, \E{9} and \E{10}. Use \E{14} to connect powers to rotations. Solve \E{16}, \E{17}, \E{18} and \E{24}. Choose \E{62} or \E{63}. If time allows, compare \E{16} with \E{61}. Select any number to open its page.\par
 \vspace{19pt}\lead{Find an exercise}
 \entry{1}{01–10}{Coordinates, conjugation, division and angles}
 \entry{11}{11–18}{Products, powers and roots}
@@ -102,7 +102,7 @@ For $z\ne0$, let $r=|z|$ and $\theta=\Arg z\in(-\pi,\pi]$. Angles differing by a
  \cis(\theta)=\cos\theta+i\sin\theta=e^{i\theta},\qquad z=r\cis(\theta).
 \]
 \lead{3\quad Count the roots}
-For $n\ge1$ and $r>0$, start from the complete set of arguments $\theta+2k\pi$. The $n$ solutions of $w^n=z$ are
+For an integer $n\ge1$ and $r>0$, start from the complete set of arguments $\theta+2k\pi$. The $n$ solutions of $w^n=z$ are
 \[
  w_k=r^{1/n}\cis\!\left(\frac{\theta+2k\pi}{n}\right),\qquad k=0,\ldots,n-1.
 \]
@@ -110,7 +110,7 @@ At $z=0$ there is one distinct root. Verify a candidate by raising it to the ori
 \lead{4\quad Test the boundary}
 For a locus, first exclude points where the expression has no meaning. Test one point on each side and one on the boundary. For a prescribed argument, the direction along the ray matters as much as its slope.\par\vspace{15pt}
 \lead{5\quad Specify the variable in an iteration}
-Set $z_{n+1}=z_n^2+c$. In the parameter plane, fix $z_0=0$ and vary $c$. In the dynamical plane, choose one parameter and vary $z_0$. An exact repeat proves periodic behaviour from that point onward. A finite list of small values alone cannot prove boundedness.\par
+Set $z_{n+1}=z_n^2+c$. In the parameter plane, fix $z_0=0$ and vary $c$. In the dynamical plane, choose one parameter and vary $z_0$. An exact repeat proves periodic behaviour from that point onward. For an arbitrary start, $|z_n|>\max(2,|c|)$ proves escape. From zero, $|z_n|>2$ suffices. Equality alone leaves the test open.\par
 \vfill\ruleline\vspace{9pt}
 {\small\color{dimline}Lecture references use the 106-page edition of Module 01. The first 85 pages retain their original numbers. For the workshop index, turn to slide 106.}\par
 \footrow

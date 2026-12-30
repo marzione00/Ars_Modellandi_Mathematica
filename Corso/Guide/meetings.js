@@ -1,19 +1,19 @@
 window.AMM_MEETINGS = [
 {"m":1,"date":"8 Feb","title":"Rotations, roots and iteration","question":"For z = 3 + 4i, what does multiplication by z do to a square?","blocks":[
-[35,"Draw the images of 1 and i. Recover the scale from z times its conjugate and locate the angle in the correct quadrant.",[9,16,27],[]],
-[40,"Construct the cube roots of z. Explain the spacing before writing down any coordinates.",[35,36],[]],
-[45,"Compare the two pictures of z ↦ z² + c. Name the quantity that changes from one pixel to the next.",[58,64],[]]],
+[35,"Map the unit sides 1 and i to z and iz. Draw the other two vertices. Find the new side length and area, then recover the rotation angle.",[8,9,10,16,25,26],[]],
+[40,"Use Euler’s formula to multiply polar forms. Construct all cube roots of 3 + 4i. Check their common radius and angular spacing before cubing one of them.",[28,31,33,35,36],[]],
+[45,"Compare the orbits of 0 for c = −2 and c = 1. Justify the strict escape test, then decide what each pixel represents in the two plots.",[54,57,58,60,64],[]]],
 "check":"A point escapes after ten steps. What did that pixel represent in each picture?",
-"answer":"In the Mandelbrot experiment the pixel fixes c and the orbit starts at 0. For the filled Julia set it fixes the starting point and c stays fixed. A proven escape rules out membership. Ten bounded steps alone prove little.",
-"more":[45,61],"bridge":"Next, keep the same map and change only the start. Save relative phase for meeting 14."},
-{"m":1,"date":"9 Feb","title":"Calculate and check an orbit","question":"Can two different arguments describe the same complex number?","blocks":[
-[45,"Calculate a modulus and a conjugate. Check division by multiplying the quotient back.",[9,11],[6,7]],
-[45,"Convert between coordinates and angles. State the branch chosen for the argument.",[16,25,27],[8,9,10]],
-[60,"Use powers and roots to draw a regular polygon. Raise each answer to the original power.",[33,35,37],[14,16,17,18]],
-[30,"Complete exercise 24, then choose 62 or 63. Record the first three iterates before deciding whether the orbit escapes.",[61,64],[24,62,63]]],
+"answer":"With z₀ fixed at zero, the pixel specifies a parameter c outside the Mandelbrot set. With c fixed, it specifies a starting point outside the filled Julia set. Ten steps without escape leave the test open.",
+"more":[45,61],"bridge":"For the next class, compare two starts with c fixed. Revisit relative phase in meeting 14."},
+{"m":1,"date":"9 Feb","title":"Calculate and check an orbit","question":"When does reaching the boundary of a disk settle an orbit question?","blocks":[
+[45,"Reflect a point and find its squared length. Divide by a nonzero complex number and check the result by multiplication.",[9,10,12,86,87],[6,7]],
+[45,"Use the signs of both coordinates to choose the quadrant. Distinguish one argument from its principal value.",[16,25,26,89,90],[8,9,10]],
+[60,"Construct roots on a circle. Check them by taking powers. Complete the square in exercise 18 and locate the midpoint of the two roots.",[33,36,92,94,96],[14,16,17,18]],
+[30,"Test a boundary point in exercise 24. Choose 62 or 63. Explain why an exact return or a strict crossing can settle the question.",[55,57,98,100,101],[24,62,63]]],
 "check":"Start at 0 with c = −1. What certifies boundedness here?",
 "answer":"The orbit goes from 0 to −1 and back to 0. Determinism repeats that pair forever. For general c a finite list need not settle the question.",
-"more":[51,104,105],"bridge":"An iteration specifies a next value. A differential equation specifies a tangent. Compare these two instructions in meeting 3."},
+"more":[51,104,105],"bridge":"A recurrence gives the next value. A differential equation gives a slope. Compare these instructions in meeting 3."},
 {"m":2,"date":"15 Feb","title":"What does the first slope determine?","question":"Two lakes have the same initial stock and the same initial growth. Must their next censuses agree?","blocks":[
 [25,"Overlay the two initial tangents. Identify the state, time unit and information missing from the first measurement.",[3,4,7],[]],
 [35,"Draw a slope field. State a local uniqueness condition and test it near an equilibrium.",[16,22],[]],

@@ -5,7 +5,7 @@ At the [baseline](baseline.csv), the current course has 2,902 module pages and 6
 | Lot | Material | Lecture + notes | Practice + solutions | Topics | Exercises | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | 00 | Inventory, conventions and prerequisites | | | | | Baseline verified |
-| 01 | Complex numbers and iteration | 212 | 68 | 49 | 64 | Pending |
+| 01 | Complex numbers and iteration | 212 | 68 | 49 | 64 | [Reviewed](Modulo_01/README.md) · Q06 deferred |
 | 02 | Initial values and first-order methods | 268 | 44 | 70 | 40 | Pending |
 | 03 | Riccati equations and oscillations | 282 | 44 | 76 | 40 | Pending |
 | 04 | Linear systems and the phase plane | 310 | 44 | 81 | 40 | Pending |

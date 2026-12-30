@@ -235,14 +235,14 @@ window.AMM_EDITION = [
     "Local geometry"
    ],
    [
-    "Color as a record of phase",
+    "Colour as a record of phase",
     "M1.24",
-    "Domain coloring"
+    "Domain colouring"
    ],
    [
-    "A pole reverses the order of the colors",
+    "A pole reverses the order of the colours",
     "M1.24",
-    "Domain coloring"
+    "Domain colouring"
    ],
    [
     "Sampling a map along a line",
@@ -438,12 +438,12 @@ window.AMM_EDITION = [
     "Polar form and a sixth power"
    ],
    [
-    "Six multiplications by the same number",
+    "A sixth power in two steps",
     "M1.42",
     "Polar form and a sixth power"
    ],
    [
-    "Three ways to cube to one",
+    "The three cube roots of unity",
     "M1.43",
     "Two cubic equations"
    ],
