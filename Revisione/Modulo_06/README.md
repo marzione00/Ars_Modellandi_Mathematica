@@ -1,6 +1,6 @@
 # Lot 06 · Euler’s method, error and stability
 
-[Study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/06/) · [Meeting 11](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/11) · [Paired page record](pages.md) · [Questions and figures](topics.md)
+[Study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/06/index.html) · [Meeting 11](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/11) · [Paired page record](pages.md) · [Questions and figures](topics.md)
 
 The reading covers 106 slides with 106 corresponding notes, 22 student pages with 22 solution pages, all 40 exercises, 56 study questions, the seven experiments, both programs, the CSV and the material used in meeting 11. The comparison point is [the edition after lot 05](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/c2da8a7b6958130215340a20f98c86ae5510f1db/Corso/06).
 
