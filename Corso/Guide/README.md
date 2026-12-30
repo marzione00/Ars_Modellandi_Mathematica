@@ -58,6 +58,6 @@ python3 -c "import fitz, pathlib; f=fitz.open('lake.pdf'); pathlib.Path('lake.sv
 
 ## Numerical conventions
 
-The annual lake uses K = 600 and N(0) = 150. The separate weekly example uses K = 100 and N(0) = 20. Stock equals capacity times fraction. Signed errors in the new comparisons use prediction minus reference. Module 06 derives its error recurrence with the opposite sign. Crossing dates use piecewise linear interpolation for Euler and 365 days per year.
+The annual lake uses K = 600 and N(0) = 150. The separate weekly example uses K = 100 and N(0) = 20. Stock equals capacity times fraction. Signed errors use prediction minus reference. In Module 06 use Euler minus exact, including the defect of a step started at the exact stock. For the linear lake a second annual update gives +8.4384 inherited and +9.4274 new, or +17.8658 fish. Crossing dates use piecewise linear interpolation for Euler and 365 days per year.
 
 The inverse comparison fixes the initial count for the two analytic fits. The network penalises initial, observation and equation errors. Held-out RMSE uses each excluded observation once. The log fit here fixes the intercept, whereas slide 26 in module 08 interpolates two log odds. The circuit comparison reports all starts in order of training loss. The 400 checks cover the training interval. Year six is outside it.

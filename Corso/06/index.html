@@ -19,7 +19,7 @@
 <nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
 <noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
 <section id="route"><div class="over">TEACHING ROUTE</div><h2>Where did the oscillation come from?</h2>
-<p>A lake starts with 100 fish. The exact stock approaches 300 from below. A four-year Euler step sends it to 420. Change the step, then decide which features belong to the lake and which follow from the calculation.</p>
+<p>A lake starts with 100 fish. For N′ = 120 − 0.4N from 100 fish the exact stock approaches 300 from below. A four-year Euler step sends it to 420. Change the step, then decide which features belong to the lake and which follow from the calculation.</p>
 <div class="steps">
 <a href="#lezione/N6.01"><b>06.1</b><span>From a rate to a time step</span><em>3–18</em></a>
 <a href="#lezione/N6.09"><b>06.2</b><span>Stability around an equilibrium</span><em>19–34</em></a>
@@ -38,15 +38,23 @@
 <p>All seven experiments run offline. The lake starts at 100 fish with inflow 120 fish per year and loss coefficient 0.4 per year. The examples use illustrative parameters.</p>
 <nav class="small"><a href="#clocks">Four steps</a><a href="#refine">Accuracy</a><a href="#tanks">Tanks</a><a href="#spring">Spring</a><a href="#delay">Delay</a><a href="#weekly">Logistic growth</a><a href="#trial">Residuals</a></nav>
 <h3 id="clocks">1. Choose a step</h3>
-<div class="feature"><article><p>The exact stock approaches 300 from below. Predict the first crossing, then choose the number of years between updates.</p>
+<div class="feature"><article><p>For N′ = 120 − 0.4N from 100 fish the exact stock approaches 300 from below. Predict the first crossing, then choose the number of years between updates.</p>
 <nav id="intervals" aria-label="Years per step"><button data-step="1" aria-pressed="false">1 year</button><button data-step="4" aria-pressed="true">4 years</button><button data-step="5" aria-pressed="false">5 years</button><button data-step="6" aria-pressed="false">6 years</button></nav>
-<p id="decision" aria-live="polite"></p><table><thead><tr><th>Year</th><th>Euler</th><th>Exact</th></tr></thead><tbody id="lakeRows"></tbody></table>
-<p class="muted">The table gives the first two updates. The plot ends at year twelve.</p></article><figure><img id="lakePic" alt=""><figcaption>Blue shows the exact stock. Amber marks the Euler updates.</figcaption></figure></div>
+<p id="decision" aria-live="polite"></p><table><thead><tr><th>Year</th><th>Euler</th><th>Exact</th><th>Signed error</th></tr></thead><tbody id="lakeRows"></tbody></table>
+<p class="muted">Subtract the exact stock from the Euler estimate. A positive error means an overestimate.</p><p id="budget" aria-live="polite"></p><a href="#lezione/N6.18">Trace the second error</a></article><figure><img id="lakePic" alt=""><figcaption>Blue shows the exact stock. Amber marks the Euler updates.</figcaption></figure></div>
 <nav class="small"><a href="#lezione/N6.09">Multiplier</a><a href="Slide/Modulo_06/Modulo_06_en.pdf#page=20">Choose in the PDF</a><a href="Laboratorio/lake.csv" download>All grid values (CSV)</a></nav>
+<details id="secondLake"><summary>Change the lake and the clock · Exercise 14</summary>
+<p>Use weeks for N′ = 50 − N from 20 fish. Sketch both paths up to week three. Each step halves the distance to 50. Which path crosses 50?</p>
+<details><summary>Compare the two paths at week three</summary>
+<div class="feature"><article><p>The exact stock is 50 − 30 exp(−3) ≈ 48.50639 fish. The dashed path first reaches 65 and then falls to 42.5.</p>
+<table><thead><tr><th>Step</th><th>Steps</th><th>Stock</th><th>Signed error</th></tr></thead><tbody id="secondRows"></tbody></table>
+<a href="Slide/Modulo_06/Modulo_06_en.pdf#page=29">Slide 29</a></article>
+<figure><img src="sito/figures/N6.14.svg" alt="The half-week steps stay below 50. The 1.5-week steps cross it twice."><figcaption>Blue shows the exact stock. Compare the two polygons at the right edge.</figcaption></figure></div>
+</details></details>
 <h3 id="refine">2. Measure the error at the same date</h3>
 <p>Compare three methods at year four. Use the same step to compare formulas or compare Heun with Euler at half the step to match the number of rate evaluations.</p>
 <div class="controls inputs"><label>Step in years <select id="refStep"><option>4</option><option>2</option><option selected>1</option><option>0.5</option><option>0.25</option><option>0.125</option><option>0.0625</option></select></label></div>
-<table><thead><tr><th>Method</th><th>Year four</th><th>Absolute error</th></tr></thead><tbody id="refRows"></tbody></table><p id="order" aria-live="polite"></p>
+<table><thead><tr><th>Method</th><th>Year four</th><th>Signed error</th><th>Absolute error</th></tr></thead><tbody id="refRows"></tbody></table><p id="order" aria-live="polite"></p>
 <nav class="small"><a href="#lezione/N6.20">Observed order</a><a href="#lezione/N6.22">Heun’s correction</a></nav>
 <h3 id="tanks">3. The missing dye</h3>
 <p>Two 100-litre tanks start with 8 and 2 grams of dye. Equal flows run at 10 litres per minute. Compare a simultaneous step with a program that overwrites the first mass before calculating the second.</p>
@@ -73,7 +81,7 @@
 <table><thead><tr><th>Dates</th><th>Max error (fish)</th><th>Mean R²</th></tr></thead><tbody id="trialRows"></tbody></table><p id="initial" aria-live="polite"></p>
 <nav class="small"><a href="#lezione/E6.38">Exercise 38</a><a href="#lezione/N6.40">Two terms in the loss</a></nav>
 <h3>Reproduce the experiments</h3><p>Both scripts include numerical checks and exercise references. The R script uses base R. The Python script runs with the standard library.</p>
-<nav class="small"><a href="Laboratorio/euler.py" download>Python</a><a href="Laboratorio/euler.R" download>R</a><a href="Laboratorio/results.txt">Reference results</a><a href="Laboratorio/lake.csv" download>Lake data (CSV)</a></nav><p>Source lecture 11 refers to the original material by Marzio De Corato. Slides 35–37 use exact minus computed. The CSV and the course comparisons use computed minus exact.</p><nav class="small"><a href="../../index.html#lake">Check crossing delays</a><a href="../../index.html#libri">Course readings</a></nav></section>
+<nav class="small"><a href="Laboratorio/euler.py" download>Python</a><a href="Laboratorio/euler.R" download>R</a><a href="Laboratorio/results.txt">Reference results</a><a href="Laboratorio/lake.csv" download>Lake data (CSV)</a></nav><p>Source lecture 11 refers to the original material by Marzio De Corato. Signed errors throughout are computed minus exact. Absolute errors measure the size of the discrepancy.</p><nav class="small"><a href="../../index.html#lake">Check crossing delays</a><a href="../../index.html#libri">Course readings</a></nav></section>
 </main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 06</div>
 <nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://fncbook.com/euler/">Euler’s method</a><a href="https://fncbook.com/absstab-diffusion/">Absolute stability</a><a href="https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf">Tong, population dynamics</a></nav>
 </footer></body></html>

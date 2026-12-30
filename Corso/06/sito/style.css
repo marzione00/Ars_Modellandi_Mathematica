@@ -41,3 +41,15 @@ h1{font-size:clamp(30px,8.35vw,40px)}
 #laboratory table{border-spacing:0}
 #code{letter-spacing:.03em}
 }
+
+#study.attempt .feature{grid-template-columns:1fr}
+#study.attempt article{max-width:49rem}
+#study figure[hidden]{display:none}
+@media(max-width:400px){#laboratory td,#laboratory th{padding:7px 4px;font-size:.86rem}#laboratory th{overflow-wrap:anywhere}}
+
+
+#refine ~ table{max-width:100%}
+@media(max-width:500px){
+ #refine + p + div + table{table-layout:fixed;width:100%}
+ #refine + p + div + table :is(td,th){font-size:clamp(.65rem,2.85vw,.85rem);padding:7px 1px;overflow-wrap:anywhere}
+}

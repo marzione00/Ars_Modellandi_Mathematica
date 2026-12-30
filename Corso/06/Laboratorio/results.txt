@@ -3,6 +3,9 @@ h = 1  q = 0.6   100 180 228 256.8 274.08 284.448 290.669 294.401 296.641 297.98
 h = 4  q = -0.6   100 420 228 343.2
 h = 5  q = -1.0   100 500 100
 h = 6  q = -1.4   100 580 -92
+Second lake, week 3. Step, endpoint and signed error
+0.5 49.53125 +1.02486
+1.5 42.50000 -6.00639
 Exercises 17-24. Year four, fixed terminal time
 Step       Euler      Abs error    Order    Heun       Extrapolated
 1.000000  274.080000   14.459304  1.08312  257.237248  258.811136
@@ -12,6 +15,11 @@ Step       Euler      Abs error    Order    Heun       Extrapolated
 0.062500  260.433704    0.813007  1.00483  259.613838  259.617977
 0.031250  260.025840    0.405144  1.00241  259.618998  259.620020
 0.015625  259.822930    0.202234  1.00120  259.620274  259.620528
+Year   Inherited     Defect    Computed minus exact (fish)
+   1     0.00000    14.06401       14.06401
+   2     8.43841     9.42739       17.86579
+   4     0.00000   160.37930      160.37930
+   8   -96.22758    32.38002      -63.84756
 Exercises 25-32. Transfers, spring and biological delay
 h = 0.1, energy ratios 7.1066833 and 0.9132139
 h = 0.05, energy ratios 2.7048138 and 0.9556294

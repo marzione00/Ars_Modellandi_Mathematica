@@ -136,15 +136,15 @@ window.AMM_PRACTICALS = (() => {
       },
       'Subtract the balance equations. The difference d(t) is d(0) exp(−2kt). At year two the ratio is exp(−4k). When the initial difference vanishes the ratio is undefined.'),
     model('Step size and signed error',22,
-      'From 100 fish, integrate N′ = 120 − 0.4N over four years. Predict whether the first step crosses 300, then compare the year-four error under both sign conventions.',
+      'From 100 fish, integrate N′ = 120 − 0.4N over four years. Predict whether the first step crosses 300, then compare the signed and absolute errors at year four.',
       [['Number of equal steps',1,64,1,1]],
       [['Annual steps',4],['Quarterly steps',16],['Two-year steps',2]],
       n=>{
         const h=4/n,q=1-.4*h,approx=300-200*q**n,exact=300-200*exp(-1.6);
-        return pair([['Step in years',f(h,5)],['Gap multiplier',f(q,5)],['Euler estimate',f(approx,4)],['Exact count',f(exact,4)],['Computed − exact',f(approx-exact,4)],['Exact − computed',f(exact-approx,4)]],
+        return pair([['Step in years',f(h,5)],['Gap multiplier',f(q,5)],['Euler estimate',f(approx,4)],['Exact count',f(exact,4)],['Computed − exact',f(approx-exact,4)],['Absolute error',f(Math.abs(approx-exact),4)]],
           q<0?'The first step overshoots. Subsequent steps of the same size would alternate about 300.':'The computed stock stays below 300. Its signed error relative to the exact solution is positive.');
       },
-      'Each Euler step multiplies the difference from 300 by 1 − 0.4h. Slide 37 defines the error as exact minus computed. The laboratory CSV uses computed minus exact.'),
+      'Each Euler step multiplies the difference from 300 by 1 − 0.4h. Slide 37 and the laboratory CSV subtract the exact stock from the computed stock. A positive signed error means an overestimate.'),
     model('When a finer grid still misses the error',45,
       'To the exact annual fraction add 0.02 sin²(10πt). Test the midpoints of equal subintervals of years 0–4. Will doubling the number of tests always help?',
       [['Number of midpoint tests',5,100,1,20]],

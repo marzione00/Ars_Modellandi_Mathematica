@@ -8,9 +8,10 @@ const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
+ const numbered=/^exercise\s+(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
-   &&[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question,t.answer].join(' ').toLowerCase().includes(q));
+   &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
@@ -28,13 +29,22 @@ function refresh(){
  byId('next').href=route(order[(i+1)%order.length]);
  byId('prev').href=route(order[(i+order.length-1)%order.length]);
 }
+function problemFigure(){
+ const problem=active.group===6;
+ const reveal=byId('reveal');
+ const hide=problem&&!reveal.open;
+ byId('figure').parentElement.hidden=hide;
+ reveal.querySelector('summary').textContent=problem?'Worked answer and diagram':'Worked answer';
+ byId('study').classList.toggle('attempt',hide);
+}
+byId('reveal').addEventListener('toggle',problemFigure);
 function show(scroll){
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  active=topics.find(t=>t.id===key)||topics[0];
  const t=active;
  byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
- byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('question').textContent=t.question;byId('reveal').open=false;problemFigure();
  byId('answer').textContent=t.answer;
  byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
  byId('caption').textContent=t.title+' · '+t.figure;
@@ -63,20 +73,27 @@ function rows(id,data){
  for(const fields of data){const tr=el.insertRow();for(const field of fields)tr.insertCell().textContent=field}
 }
 const lake=t=>300-200*Math.exp(-.4*t);
+const signed=(x,d=4)=>(x>0?'+':'')+fmt(x,d);
 function clocks(h){
  const q=1-.4*h, meaning={1:'The stock stays below 300.',4:'The crossings shrink with time.',5:'The cycle repeats after ten years.',6:'At year twelve the estimate becomes negative.'};
  const drawing={1:'step-1',4:'N6.10',5:'step-5',6:'N6.11'};
  byId('lakePic').src='sito/figures/'+drawing[h]+'.svg';byId('lakePic').alt='Lake with step '+h+'. '+meaning[h];
  for(const button of document.querySelectorAll('button[data-step]'))button.setAttribute('aria-pressed',String(Number(button.dataset.step)===h));
  say('decision','Multiplier '+fmt(q,1)+'. '+meaning[h]);byId('decision').classList.toggle('caution',h>=5);
- rows('lakeRows',[0,1,2].map(j=>[j*h,fmt(300-200*q**j,2),fmt(lake(j*h),2)]));
+ rows('lakeRows',[0,1,2].map(j=>[j*h,fmt(300-200*q**j,2),fmt(lake(j*h),2),signed(300-200*q**j-lake(j*h),2)]));
+ const first=100+80*h-lake(h), inherited=q*first, defect=200*Math.exp(-.4*h)*(.4*h+Math.expm1(-.4*h));
+ say('budget','At year '+h+' the signed error is '+signed(first)+' fish. Multiply by '+fmt(q,1)+' to carry '+signed(inherited)+' fish into year '+2*h+'. Starting the second tangent at the exact stock adds '+signed(defect)+' fish. The total is '+signed(inherited+defect)+' fish.');
 }
 for(const button of document.querySelectorAll('button[data-step]'))button.onclick=()=>clocks(Number(button.dataset.step));
 clocks(4);
+rows('secondRows',[.5,1.5].map(h=>{
+ const n=3/h,y=50-30*(1-h)**n;
+ return [h,n,fmt(y,5),signed(y-(50-30*Math.exp(-3)),5)];
+}));
 function refinement(){
  const h=val('refStep'),x=.4*h,n=4/h,T=lake(4),end=(q,m=n)=>300-200*q**m;
  const a=end(1-x),b=end(1-x/2,2*n),c=end(1-x+x*x/2),d=end(1/(1+x));
- rows('refRows',[['Forward Euler',a],['Euler, half step',b],['Heun',c],['Backward Euler',d],['Extrapolated',2*b-a]].map(([k,y])=>[k,fmt(y,5),fmt(Math.abs(y-T),5)]));
+ rows('refRows',[['Forward Euler',a],['Euler, half step',b],['Heun',c],['Backward Euler',d],['Extrapolated',2*b-a]].map(([k,y])=>[k,fmt(y,5),signed(y-T,5),fmt(Math.abs(y-T),5)]));
  say('order','Exact stock '+fmt(T,5)+'. The observed Euler order for this pair of steps is '+fmt(Math.log2(Math.abs((a-T)/(b-T))),4)+'. Halve the step again to test whether this estimate persists.');
 }
 function tanks(){

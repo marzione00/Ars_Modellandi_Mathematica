@@ -200,12 +200,12 @@
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 06. Euler’s method, error and stability},
   pdfsubject={Population balances, numerical integration and residuals. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{06}
 \newcommand{\IndiceParte}{page3}
 \newcommand{\NomeParte}{Case 01}
-\newcommand{\SourceCourse}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf}
-\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones}
+\newcommand{\SourceCourse}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=23}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/7a9723aa740e248157c28226f346a4d023314423/Sorgenti/Modulo_02_en.tex}
 \newcommand{\EulerURL}{https://fncbook.com/euler/}
 \newcommand{\DiskURL}{https://fncbook.com/absstab-diffusion/}
 \newcommand{\TongURL}{https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf}
@@ -302,7 +302,7 @@
 \pdfbookmark[1]{One lake, two predictions}{topic3}
 \begin{frame}{One lake, two predictions}
 \hypertarget{page3}{}\Testata{3}{\insertframetitle}
-\Esempio{A lake contains 100 fish. Each year 120 fish enter. Losses occur at a rate of 0.4 per year per fish. Two calculations start from this same census.}{\Grafico{s01}}{The amber line crosses 300 several times. Which calculation can describe the lake?}
+\Esempio{A lake starts with 100 fish. The inflow is steady at 120 fish per year. Each fish faces a constant loss rate of 0.4 per year. Two calculations start from this same census.}{\Grafico{s01}}{The amber line crosses 300 several times. Which calculation can describe the lake?}
 \LectureNote{Show the two curves before writing an equation. Ask the class to predict the sign of the growth rate at 420 and at 228. The lines joining the amber points are guides to the eye.}{Exercise 1. Mark the equilibrium and use uniqueness before computing an exponential.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, pp. 104–115. \href{\SourceCourse}{M. De Corato, original AMM 02, slides 23–24.} The parameters are illustrative.}
 \end{frame}
 
@@ -322,7 +322,7 @@
 \pdfbookmark[2]{Subtracting the equilibrium}{topic5}
 \begin{frame}{Subtracting the equilibrium}
 \hypertarget{page5}{}\Testata{5}{\insertframetitle}
-\Esempio{Set $D=N-300$. The constant part of the balance disappears.\Equazione{D'=-0.4D,\qquad D(0)=-200.}The distance from equilibrium decays exponentially.}{\Grafico{s03}}{The signed deviation stays negative at every finite time.}
+\Esempio{Set $D=N-300$. The constant part of the balance disappears.\Equazione{D'=-0.4D,\qquad D(0)=-200.}Hence $D(t)=-200e^{-0.4t}$.}{\Grafico{s03}}{The signed deviation stays negative at every finite time.}
 \LectureNote{Obtain the equation for the deviation in two lines. Solve it before restoring the 300 fish. The sign of a solution of this scalar homogeneous equation cannot change.}{Exercise 2. Label the vertical distance to 300 and halve it twice.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, pp. 104–115. \href{\SourceCourse}{M. De Corato, original AMM 02, slides 23–24.} The parameters are illustrative.}
 \end{frame}
 
@@ -342,7 +342,7 @@
 \pdfbookmark[2]{The tangent at the initial census}{topic7}
 \begin{frame}{The tangent at the initial census}
 \hypertarget{page7}{}\Testata{7}{\insertframetitle}
-\Esempio{The first measured rate is $120-0.4(100)=80$ fish per year. If that rate lasted for $h$ years, the stock would be\Equazione{Y_1=100+80h.}}{\Grafico{s05}}{At one year the tangent gives 180 fish. The exact stock is about 165.94.}
+\Esempio{The model’s initial rate is $120-0.4(100)=80$ fish per year. If that rate lasted for $h$ years, the stock would be\Equazione{Y_1=100+80h.}}{\Grafico{s05}}{At one year the tangent gives 180 fish. The exact stock is about 165.94.}
 \LectureNote{Draw the horizontal increment before the rise. The model starts reducing the rate as soon as the stock grows. Freezing the initial rate therefore overestimates this gain.}{Exercise 3. Compare the two factors without drawing a second time step.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, pp. 104–115. \href{\SourceCourse}{M. De Corato, original AMM 02, slides 23–24.} The parameters are illustrative.}
 \end{frame}
 
@@ -362,7 +362,7 @@
 \pdfbookmark[2]{Change over a short interval}{topic9}
 \begin{frame}{Change over a short interval}
 \hypertarget{page9}{}\Testata{9}{\insertframetitle}
-\Esempio{The change in a solution of $y'=f(t,y)$ is an integral.\Equazione{y(t+h)-y(t)=\int_t^{t+h}f(s,y(s))\,ds.}For the lake the integrand starts at 80 and decreases.}{\Grafico{s07}}{The area under the rate curve has units of fish.}
+\Esempio{The change in a solution of $y'=f(t,y)$ is an integral.\Equazione{y(t+h)-y(t)=\int_t^{t+h}f(s,y(s))\,ds.}For the lake, $N'(s)=80e^{-0.4s}$ decreases from 80.}{\Grafico{s07}}{The area under the rate curve has units of fish.}
 \LectureNote{Relate the integral to the balance used for a finite input in Module 05. Over the first year the area is $200(1-e^{-0.4})$, about 65.94 fish.}{Exercise 4. Shade the gap between the top of the rectangle and the curve.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, pp. 104–115. \href{\SourceCourse}{M. De Corato, original AMM 02, slides 23–24.} The parameters are illustrative.}
 \end{frame}
 
@@ -370,7 +370,7 @@
 \pdfbookmark[2]{A rectangle gives the Euler rule}{topic10}
 \begin{frame}{A rectangle gives the Euler rule}
 \hypertarget{page10}{}\Testata{10}{\insertframetitle}
-\Esempio{Replace the varying rate by its value at the left endpoint. With $t_n=t_0+nh$ this gives\Equazione{Y_{n+1}=Y_n+h f(t_n,Y_n).}We can evaluate the right side before we know $Y_{n+1}$.}{\Grafico{s08}}{The base of the rectangle is the time step. Its height is the current rate.}
+\Esempio{Replace the varying rate by its value at the left endpoint. Set $Y_0=y(t_0)$ and $t_n=t_0+nh$. Then\Equazione{Y_{n+1}=Y_n+h f(t_n,Y_n).}We can evaluate the right side before we know $Y_{n+1}$.}{\Grafico{s08}}{The base of the rectangle is the time step. Its height is the current rate.}
 \LectureNote{Draw the unused area between the top of the rectangle and the rate curve. For a decreasing positive rate and an exact starting state the rectangle gives an upper estimate.}{Exercise 4. Subtracting the initial stock from $N(1)$ gives the same gain.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, pp. 104–115. \href{\SourceCourse}{M. De Corato, original AMM 02, slides 23–24.} The parameters are illustrative.}
 \end{frame}
 
@@ -390,7 +390,7 @@
 \pdfbookmark[2]{Four steps on the board}{topic12}
 \begin{frame}{Four steps on the board}
 \hypertarget{page12}{}\Testata{12}{\insertframetitle}
-\Esempio{Start each row with the stock in the preceding row. The annual rates are\Equazione{80,\quad48,\quad28.8,\quad17.28.}Their sum is 174.08 fish.}{\Grafico{s10}}{The estimate at year four is 274.08. Retain the decimal places until the final comparison.}
+\Esempio{Start each row with the stock in the preceding row. The rates in fish per year are\Equazione{80,\quad48,\quad28.8,\quad17.28.}Multiply each by one year and add the gains to get 174.08 fish.}{\Grafico{s10}}{The estimate at year four is 274.08. Retain the decimal places until the final comparison.}
 \LectureNote{Check the telescoping sum. Rounding each row to an integer changes the recurrence and can create artificial fixed points close to equilibrium.}{Exercise 5. The closed form gives $300-200(0.6)^4=274.08$.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, pp. 104–115. \href{\SourceCourse}{M. De Corato, original AMM 02, slides 23–24.} The parameters are illustrative.}
 \end{frame}
 
@@ -410,7 +410,7 @@
 \pdfbookmark[2]{An exponential from a product}{topic14}
 \begin{frame}{An exponential from a product}
 \hypertarget{page14}{}\Testata{14}{\insertframetitle}
-\Esempio{Take $n$ equal steps to time one. The endpoint becomes\Equazione{Y_n=(1+1/n)^n.}From $n\ln(1+1/n)=1-1/(2n)+O(n^{-2})$ we obtain the leading term of the error.}{\Grafico{s12}}{The difference $e-Y_n$ is asymptotic to $e/(2n)$.}
+\Esempio{Take $n$ equal steps to time one. The endpoint becomes\Equazione{Y_n=(1+1/n)^n.}From $n\ln(1+1/n)=1-1/(2n)+O(n^{-2})$ we obtain the leading term of the error.}{\Grafico{s12}}{The signed error (computed minus exact) is $Y_n-e\sim-e/(2n)$.}
 \LectureNote{Use the expansion of the logarithm only after fixing the final time. Exponentiating gives $Y_n=e(1-1/(2n)+O(n^{-2}))$.}{Exercise 6. The convex exponential lies above its tangent. The positive update factor preserves the order.}{\href{\ArchiveURL}{L. Euler, \emph{Institutionum calculi integralis}, vol. I, 1768.} \href{\SourceCourse}{M. De Corato, original AMM 02, pp. 23–24, topic M2.13.}}
 \end{frame}
 
@@ -422,7 +422,7 @@
 \pdfbookmark[2]{When the rate depends on time}{topic15}
 \begin{frame}{When the rate depends on time}
 \hypertarget{page15}{}\Testata{15}{\insertframetitle}
-\Esempio{Consider $y'=t+y/5$ with $y(0)=-3$. With step one the first slope is $-0.6$. The next slope uses $t=1$.\Equazione{Y_2=-3.6+(1-3.6/5)=-3.32.}}{\Grafico{s13}}{The state first falls and then rises. Keeping the clock at zero misses the change.}
+\Esempio{Consider $y'=t+y/5$ with $y(0)=-3$. With step one, $Y_1=-3-0.6=-3.6$. The next slope uses $t=1$.\Equazione{Y_2=-3.6+(1-3.6/5)=-3.32.}}{\Grafico{s13}}{The state first falls and then rises. Keeping the clock at zero misses the change.}
 \LectureNote{This is the initial value problem in Edwards, Penney and Calvis, section 2.4, Example 1. Recompute each entry from the equation and keep the time column visible.}{Exercise 7. Write the pair of arguments beside each slope evaluation.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, Example 1. The change of variable gives a separate check on the numerical table.}
 \end{frame}
 
@@ -431,7 +431,7 @@
 \begin{frame}{Checking an affine equation}
 \hypertarget{page16}{}\Testata{16}{\insertframetitle}
 \Esempio{Set $z=y+5t+25$. Then $z'=z/5$ and $z(0)=22$, so\Equazione{y(t)=22e^{t/5}-5t-25.}At $t=1$ the exact value is about $-3.12914$.}{\Grafico{s14}}{Five steps of length 0.2 give about $-3.23364$. One step gives $-3.6$.}
-\LectureNote{The substitution also works in the recurrence because the added function is affine. Thus $Z_n=22(1+h/5)^n$. Compare the two methods at the same time.}{Exercise 7. For $Z_n=Y_n+5t_n+25$ we get $Z_2=22(1.2)^2=31.68$.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, Example 1. The change of variable gives a separate check on the numerical table.}
+\LectureNote{Substitute $Y_{n+1}=Y_n+h(t_n+Y_n/5)$ into $Z_{n+1}=Y_{n+1}+5(t_n+h)+25$. Collect terms to get $Z_{n+1}=(1+h/5)Z_n$.}{Exercise 7. For $Z_n=Y_n+5t_n+25$ we get $Z_2=22(1.2)^2=31.68$.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, Example 1. The change of variable gives a separate check on the numerical table.}
 \end{frame}
 
 % N6.08 Common reporting dates
@@ -442,7 +442,7 @@
 \pdfbookmark[2]{One long step or four short steps?}{topic17}
 \begin{frame}{One long step or four short steps?}
 \hypertarget{page17}{}\Testata{17}{\insertframetitle}
-\Esempio{Use four years as the reporting interval. The long step freezes the rate at 80 throughout. The short steps update it each year.\Equazione{Y_1^{(4)}=420,\qquad Y_4^{(1)}=274.08.}}{\Grafico{s15}}{Both approximations overshoot the exact value. Only one overshoots equilibrium.}
+\Esempio{The superscript gives the step in years. Compare stocks at year four. The long step freezes the rate at 80 throughout. The short steps update it each year.\Equazione{Y_1^{(4)}=420,\qquad Y_4^{(1)}=274.08.}}{\Grafico{s15}}{Both approximations overshoot the exact value. Only one overshoots equilibrium.}
 \LectureNote{Use superscripts for the step size and subscripts for the step count. Comparing the two first rows would compare two different dates.}{Exercise 8. Mark the date in both tables before subtracting.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.4, pp. 104–115. \href{\SourceCourse}{M. De Corato, original AMM 02, slides 23–24.} The parameters are illustrative.}
 \end{frame}
 
@@ -463,15 +463,15 @@
 \begin{frame}{A multiplier for the deviation}
 \hypertarget{page19}{}\Testata{19}{\insertframetitle}
 \Esempio{For $N'=a-bN$ with $a,b>0$, set $K=a/b$ and $D_n=Y_n-K$. Subtract $K$ from the update.\Equazione{D_{n+1}=(1-bh)D_n=qD_n.}}{\Grafico{s17}}{The exact flow multiplies the deviation by $e^{-bh}$, which is always positive.}
-\LectureNote{Derive this identity without substituting numbers. For the lake, $q=1-0.4h$. Later the same reduction will apply to the difference between two tanks.}{Exercise 9. Ask for both the sign and the magnitude of the factor.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{Derive this identity without substituting numbers. For the lake, $q=1-0.4h$. Later the same reduction will apply to the difference between two tanks.}{Exercise 9. Ask for both the sign and the magnitude of the factor.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % SLIDE [s18] Choose the next census
 \pdfbookmark[2]{Choose the next census}{topic20}
 \begin{frame}{Choose the next census}
 \hypertarget{page20}{}\Testata{20}{\insertframetitle}
-\Esempio{Start at 100. Predict the sign of $q$ and the size of the first jump. Select a step to inspect its trajectory.\Equazione{\hyperlink{page21}{\textcolor{azzurro}{1\ \mathrm{yr}}}\quad\hyperlink{page22}{\textcolor{azzurro}{4\ \mathrm{yr}}}\quad\hyperlink{page23}{\textcolor{azzurro}{5\ \mathrm{yr}}}\quad\hyperlink{page24}{\textcolor{azzurro}{6\ \mathrm{yr}}}}}{\Grafico{s18}}{Use the four blue links. Each trajectory has a link back to this choice.}
-\LectureNote{Keep the opening forecast covered until the students have voted. The four plots use the same scales. A point is drawn only when the corresponding full step has been taken.}{Exercise 9. The same four stocks follow directly from $100+80h$.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\Esempio{Start at 100. Predict the sign of $q$ and the size of the first jump. Select a step to inspect its trajectory.\Equazione{\hyperlink{page21}{\textcolor{azzurro}{1\ \mathrm{yr}}}\quad\hyperlink{page22}{\textcolor{azzurro}{4\ \mathrm{yr}}}\quad\hyperlink{page23}{\textcolor{azzurro}{5\ \mathrm{yr}}}\quad\hyperlink{page24}{\textcolor{azzurro}{6\ \mathrm{yr}}}}}{\Grafico{s18}}{Will the stock stay below 300, cross it or eventually become negative?}
+\LectureNote{Keep the opening forecast covered until the students have voted. The four plots use the same scales. A point is drawn only when the corresponding full step has been taken.}{Exercise 9. The same four stocks follow directly from $100+80h$.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % N6.10 One year and four years
@@ -483,7 +483,7 @@
 \begin{frame}{One year at a time}
 \hypertarget{page21}{}\Testata{21}{\insertframetitle}
 \Esempio{For $h=1$ the multiplier is $0.6$. Each remaining gap has 60 percent of its previous size.\Equazione{100,\ 180,\ 228,\ 256.8,\ 274.08.}}{\Grafico{s19}}{The computed stock stays below 300. \hyperlink{page20}{\textcolor{azzurro}{Choose another step.}}}
-\LectureNote{The exact annual multiplier is about 0.67032. Compare the multipliers before looking at the graphs. The smaller factor takes the numerical stock towards equilibrium faster.}{Exercise 10. Write the stock as a function of step count and then add the clock.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{The exact annual multiplier is about 0.67032. Compare the multipliers before looking at the graphs. The smaller factor takes the numerical stock towards equilibrium faster.}{Exercise 10. Write the stock as a function of step count and then add the clock.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % SLIDE [s20] Four years at a time
@@ -491,7 +491,7 @@
 \begin{frame}{Four years at a time}
 \hypertarget{page22}{}\Testata{22}{\insertframetitle}
 \Esempio{For $h=4$ the multiplier is $-0.6$. At the first three reporting dates we find\Equazione{420,\quad228,\quad343.2.}Each step crosses equilibrium.}{\Grafico{s20}}{The excursions shrink after every crossing. \hyperlink{page20}{\textcolor{azzurro}{Choose another step.}}}
-\LectureNote{One annual step and one four-year step reduce the absolute deviation by the same factor. They cover different amounts of physical time.}{Exercise 10. At year two the coarse calculation has not yet completed its first step.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{One annual step and one four-year step reduce the absolute deviation by the same factor. They cover different amounts of physical time.}{Exercise 10. At year two the coarse calculation has not yet completed its first step.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % N6.11 Five years and six years
@@ -503,7 +503,7 @@
 \begin{frame}{A two-cycle after five years per step}
 \hypertarget{page23}{}\Testata{23}{\insertframetitle}
 \Esempio{At $h=5$, $q=-1$. Each update reflects the state across 300.\Equazione{Y_{n+1}=600-Y_n.}Two successive reflections return to the starting stock.}{\Grafico{s21}}{The stock alternates between 100 and 500. \hyperlink{page20}{\textcolor{azzurro}{Choose another step.}}}
-\LectureNote{The fixed point 300 is exceptional. Every other initial state returns after two updates. Boundedness at the boundary does not imply decay.}{Exercise 11. Ask which trajectory can be trusted after two updates and why.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{The fixed point 300 is exceptional. Every other initial state returns after two updates. Boundedness at the boundary does not imply decay.}{Exercise 11. Ask which trajectory can be trusted after two updates and why.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % SLIDE [s22] A negative census at year twelve
@@ -511,7 +511,7 @@
 \begin{frame}{A negative census at year twelve}
 \hypertarget{page24}{}\Testata{24}{\insertframetitle}
 \Esempio{With $h=6$ we have $q=-1.4$. The first step reaches 580 and the next rate is $-112$ fish per year.\Equazione{Y_2=580-6\cdot112=-92.}}{\Grafico{s22}}{The exact population is positive throughout. \hyperlink{page20}{\textcolor{azzurro}{Choose another step.}}}
-\LectureNote{Ask what clipping the result to zero would do. It would change the recurrence and conceal the instability. Preserve the negative value when diagnosing the computation.}{Exercise 11. The second six-year deviation is $-200(1.4)^2=-392$.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{Ask what clipping the result to zero would do. It would change the recurrence and conceal the instability. Preserve the negative value when diagnosing the computation.}{Exercise 11. The second six-year deviation is $-200(1.4)^2=-392$.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % N6.12 Stability and accuracy
@@ -523,15 +523,15 @@
 \begin{frame}{The decay interval}
 \hypertarget{page25}{}\Testata{25}{\insertframetitle}
 \Esempio{For $D_0\ne0$, convergence of $q^nD_0$ to zero requires\Equazione{|1-bh|<1\quad\Longleftrightarrow\quad0<h<2/b.}The lake permits steps shorter than five years for decay.}{\Grafico{s23}}{A monotone approach from below requires $0<h\le1/b$, including arrival in a single step.}
-\LectureNote{Use strict inequalities for asymptotic decay. At $h=0$ the clock does not advance. At $h=2/b$ successive values merely change sides.}{Exercise 12. Mark the two thresholds on one axis.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{Use strict inequalities for asymptotic decay. At $h=0$ the clock does not advance. At $h=2/b$ successive values merely change sides.}{Exercise 12. Mark the two thresholds on one axis.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % SLIDE [s24] Landing early
 \pdfbookmark[2]{Landing early}{topic26}
 \begin{frame}{Landing early}
 \hypertarget{page26}{}\Testata{26}{\insertframetitle}
-\Esempio{At $h=2.5$ the multiplier is zero. Every starting stock lands at equilibrium after one update.\Equazione{Y_1=300,\qquad N(2.5)=300-200/e.}}{\Grafico{s24}}{A stable choice can still miss a census by 73.58 fish.}
-\LectureNote{The update discards all dependence on the initial condition in a single step. The exact flow retains a factor of $1/e$ in that dependence.}{Exercise 12. At $h=20/3$ the factor is $-1$. At $10/3$ it is zero.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\Esempio{For $b=0.4$ and $h=2.5$ the multiplier is zero. Every starting stock lands at equilibrium after one update.\Equazione{Y_1=300,\qquad N(2.5)=300-200/e.}}{\Grafico{s24}}{A stable choice can still miss a census by 73.58 fish.}
+\LectureNote{The update discards all dependence on the initial condition in a single step. The exact flow retains a factor of $1/e$ in that dependence.}{Exercise 12 changes the loss coefficient to $0.3$. The corresponding steps are $10/3$ for arrival and $20/3$ for reflection.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % N6.13 Contraction per year
@@ -543,7 +543,7 @@
 \begin{frame}{The same separation per step}
 \hypertarget{page27}{}\Testata{27}{\insertframetitle}
 \Esempio{Take two numerical stocks with initial difference 10. Under the same inflow their difference satisfies\Equazione{\Delta_{n+1}=q\Delta_n.}For one-year and four-year steps its absolute value is $10(0.6)^n$.}{\Grafico{s25}}{The step number alone hides how much time has elapsed.}
-\LectureNote{Write the two recurrences and subtract. This calculation isolates sensitivity to initial data. It does not include errors made when replacing a curved trajectory by a tangent.}{Exercise 13. Write the time unit in the exponent.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{Write the two recurrences and subtract. This calculation isolates sensitivity to initial data. It does not include errors made when replacing a curved trajectory by a tangent.}{Exercise 13. Write the time unit in the exponent.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % SLIDE [s26] Contraction per year
@@ -551,7 +551,7 @@
 \begin{frame}{Contraction per year}
 \hypertarget{page28}{}\Testata{28}{\insertframetitle}
 \Esempio{For $0<|q|<1$ define the decay rate of the envelope by\Equazione{\alpha_h=-\ln|q|/h.}For steps of one and four years this gives 0.5108 and 0.1277 per year.}{\Grafico{s26}}{The exact decay rate is 0.4 per year. At year four compare $0.6^4$ with $0.6$.}
-\LectureNote{The absolute deviation is $|D_0|e^{-\alpha_h t_n}$. If the multiplier is negative the envelope omits the alternating sign.}{Exercise 13. After eight years the envelope retains $0.6^2=0.36$ of its start.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{The absolute deviation is $|D_0|e^{-\alpha_h t_n}$. If the multiplier is negative the envelope omits the alternating sign.}{Exercise 13. After eight years the envelope retains $0.6^2=0.36$ of its start.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % N6.14 Units and time scales
@@ -562,8 +562,8 @@
 \pdfbookmark[2]{A second lake (source lecture 11)}{topic29}
 \begin{frame}{A second lake (source lecture 11)}
 \hypertarget{page29}{}\Testata{29}{\insertframetitle}
-\Esempio{Now let $N'=50-N$ and $N(0)=20$. The exact solution is\Equazione{N(t)=50-30e^{-t}.}A half-unit step halves the remaining distance to 50.}{\Grafico{s27}}{After six steps $Y_6=49.53125$. The exact value at time three is 48.50639.}
-\LectureNote{Use the second scale to identify the dimensionless parameter $bh$. The multiplier is fixed by the product of a rate and a time.}{Exercise 14. Use this example to identify the dimensionless product of rate and step.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\Esempio{Measure time in weeks. For $N'=50-N$ from 20, the exact stock is\Equazione{N(t)=50-30e^{-t}.}Steps of 0.5 and 1.5 weeks give factors $+0.5$ and $-0.5$. Only the longer step crosses 50.}{\Grafico{s27}}{At week three the two estimates are 49.53125 and 42.5. The exact stock is 48.50639.}
+\LectureNote{Draw both polygons to week three. Six half-week steps leave a shortfall of $30/64$. Two steps of 1.5 weeks visit 65 and 42.5, leaving a shortfall of $30/4$.}{Exercise 14. At the same date, the signed errors are about $+1.02486$ and $-6.00639$. Both factors halve the gap per step.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % SLIDE [s28] Changing the unit of time
@@ -571,7 +571,7 @@
 \begin{frame}{Changing the unit of time}
 \hypertarget{page30}{}\Testata{30}{\insertframetitle}
 \Esempio{Write the first lake balance in months. Divide each annual rate by twelve.\Equazione{\frac{dN}{dm}=10-\frac{N}{30}.}A 12-month step gives $1-12/30=0.6$.}{\Grafico{s28}}{Changing units leaves $bh$ unchanged if the rate and the step are both converted.}
-\LectureNote{The inflow has units of fish per unit time and the loss coefficient has units of inverse time. The distinction matters when copying the model into a program.}{Exercise 14. After the first two steps the stock should be 35 and then 42.5.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{The inflow has units of fish per unit time and the loss coefficient has units of inverse time. The distinction matters when copying the model into a program.}{Exercise 14 used $b=1$. Here the original lake has $b=0.4$ per year. Twelve months from 100 fish give $100+12(10-100/30)=180$.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % N6.15 A positive update
@@ -583,15 +583,15 @@
 \begin{frame}{How far does the state travel?}
 \hypertarget{page31}{}\Testata{31}{\insertframetitle}
 \Esempio{Write the Euler update as\Equazione{Y_{n+1}=(1-bh)Y_n+bhK.}When $0\le bh\le1$, both weights are nonnegative and sum to one.}{\Grafico{s29}}{The new stock lies between the old stock and equilibrium.}
-\LectureNote{This is an interval preservation argument. A weighted average of two admissible values remains admissible. It also gives a direct proof of monotonicity below equilibrium.}{Exercise 15. Check the boundary before testing 900.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{This is an interval preservation argument. A weighted average of two admissible values remains admissible. It also gives a direct proof of monotonicity below equilibrium.}{Exercise 15. Check the boundary before testing 900.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % SLIDE [s30] A test with a larger initial stock
 \pdfbookmark[2]{A test with a larger initial stock}{topic32}
 \begin{frame}{A test with a larger initial stock}
 \hypertarget{page32}{}\Testata{32}{\insertframetitle}
-\Esempio{Take the same lake with $Y_0=900$ and $h=4$. The multiplier still has magnitude $0.6$.\Equazione{Y_1=300-0.6(900-300)=-60.}}{\Grafico{s30}}{Decay towards equilibrium can coexist with a negative first step.}
-\LectureNote{A single negative weight allows a sufficiently large input state to give a negative output. Positivity for every nonnegative starting value is stronger than asymptotic decay.}{Exercise 15. Starting from 800 gives an initial rate of $-200$ and exactly zero after four years.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\Esempio{Return to $N'=120-0.4N$ with $Y_0=900$ and $h=4$. The multiplier still has magnitude $0.6$.\Equazione{Y_1=300-0.6(900-300)=-60.}}{\Grafico{s30}}{Decay towards equilibrium can coexist with a negative first step.}
+\LectureNote{A single negative weight allows a sufficiently large input state to give a negative output. Positivity for every nonnegative starting value is stronger than asymptotic decay.}{Exercise 15. Starting from 800 gives an initial rate of $-200$ and exactly zero after four years.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % N6.16 Backward Euler
@@ -603,7 +603,7 @@
 \begin{frame}{Using the rate at the next state}
 \hypertarget{page33}{}\Testata{33}{\insertframetitle}
 \Esempio{Backward Euler evaluates the loss at the new stock.\Equazione{Y_{n+1}=Y_n+h(a-bY_{n+1}).}Collect the unknown terms to obtain\Equazione{Y_{n+1}=\frac{Y_n+ha}{1+hb}.}}{\Grafico{s31}}{For this linear balance the implicit equation takes one division to solve.}
-\LectureNote{Identify the unknown on both sides before rearranging. For a nonlinear balance this step can require a root-finding method.}{Exercise 16. Move all terms involving the new state to one side.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{Identify the unknown on both sides before rearranging. For a nonlinear balance this step can require a root-finding method.}{Exercise 16. Move all terms involving the new state to one side.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % SLIDE [s32] Two approximations to one decay
@@ -611,7 +611,7 @@
 \begin{frame}{Two approximations to one decay}
 \hypertarget{page34}{}\Testata{34}{\insertframetitle}
 \Esempio{Backward Euler multiplies the deviation by $1/(1+bh)$. For $x=bh>0$,\Equazione{1-x<e^{-x}<\frac1{1+x}.}The two formulas bound the exact one-step factor.}{\Grafico{s32}}{From below equilibrium, forward Euler overestimates the next stock. Backward Euler underestimates it.}
-\LectureNote{Use the tangent inequality $e^x>1+x$ and its counterpart at $-x$. Multiplication by a negative initial deviation reverses the order of the stocks.}{Exercise 16. The remaining shortfall is $200/2.6$ fish.}{M. De Corato, Lecture 11, pp. 7–12 and AMM step-size investigation. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
+\LectureNote{Use the tangent inequality $e^x>1+x$ and its counterpart at $-x$. Multiplication by a negative initial deviation reverses the order of the stocks.}{Exercise 16. The remaining shortfall is $200/2.6$ fish.}{M. De Corato, Lecture 11, pp. 7–12. Course plan, p. 4, board comparison at week three. \href{\DiskURL}{Driscoll and Braun, \emph{Fundamentals of Numerical Computation}, Absolute stability.}}
 \end{frame}
 
 % N6.17 Units of local error
@@ -622,16 +622,16 @@
 \pdfbookmark[1]{One step from an exact state}{topic35}
 \begin{frame}{One step from an exact state}
 \hypertarget{page35}{}\Testata{35}{\insertframetitle}
-\Esempio{Start at the true value $y(t_n)$. Define the one-step defect by\Equazione{d_{n+1}=y(t_{n+1})-y(t_n)-hf(t_n,y(t_n)).}Taylor’s theorem gives $d_{n+1}=h^2y''(\xi_n)/2$ for some $\xi_n$ in the step.}{\Grafico{s33}}{This convention measures the defect in state units. The sign is exact minus predicted.}
-\LectureNote{Assume two continuous derivatives on the step. Draw the tangent from the true starting point and mark the vertical gap at the right endpoint.}{Exercise 17. Use the bound before rounding the exact value.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\Esempio{Take a scalar solution $y\in C^2$. Start at the true state and subtract the exact endpoint from the Euler step.\Equazione{d_{n+1}=y(t_n)+hf(t_n,y(t_n))-y(t_{n+1}).}Taylor’s theorem gives $d_{n+1}=-h^2y''(\xi_n)/2$ for some $\xi_n$ in the step.}{\Grafico{s33}}{The defect has the units of the state. A positive defect means the tangent ends above the curve.}
+\LectureNote{Assume two continuous derivatives on the step. Draw the tangent from the true starting point and mark the vertical gap at the right endpoint.}{Exercise 17. Use the bound before rounding the exact value.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % SLIDE [s34] The defect in fish and in fish per year
 \pdfbookmark[2]{The defect in fish and in fish per year}{topic36}
 \begin{frame}{The defect in fish and in fish per year}
 \hypertarget{page36}{}\Testata{36}{\insertframetitle}
-\Esempio{For the first lake $N''=-32e^{-0.4t}$. The first step has\Equazione{d_1=200(1-e^{-0.4h})-80h.}At $h=0.5$ its value is about $-3.7462$ fish.}{\Grafico{s34}}{Dividing by $h$ gives the defect per unit time, about $-7.4923$ fish per year.}
-\LectureNote{Some texts define local truncation error as $d_{n+1}/h$. Record the units before comparing orders. The unscaled defect is second order in the step.}{Exercise 17. Since $|N''|\le32$, the absolute state defect is at most $16h^2=4$.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\Esempio{For the first lake $N''=-32e^{-0.4t}$. The first step has\Equazione{d_1=80h-200(1-e^{-0.4h}).}At $h=0.5$ its value is about $+3.7462$ fish.}{\Grafico{s34}}{Dividing by $h$ gives the defect per unit time, about $+7.4923$ fish per year.}
+\LectureNote{Some texts define local truncation error as $d_{n+1}/h$. Record the units before comparing orders. The unscaled defect is second order in the step.}{Exercise 17. Since $|N''|\le32$, the absolute state defect is at most $16h^2=4$.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % N6.18 An error budget
@@ -642,16 +642,16 @@
 \pdfbookmark[2]{The error carried from yesterday}{topic37}
 \begin{frame}{The error carried from yesterday}
 \hypertarget{page37}{}\Testata{37}{\insertframetitle}
-\Esempio{Write $e_n=y(t_n)-Y_n$. Add and subtract the Euler step that starts at the true state.\Equazione{e_{n+1}=e_n+h[f(t_n,y(t_n))-f(t_n,Y_n)]+d_{n+1}.}}{\Grafico{s35}}{The new discrepancy includes a contribution from the previous state and a fresh defect.}
-\LectureNote{Use two arrows of equal time length. The true trajectory and the numerical polygon generally give different slopes at the same date.}{Exercise 18. Mark the exact and computed starting points at year one.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\Esempio{Write $e_n=Y_n-y(t_n)$. Add and subtract the Euler step that starts at the true state.\Equazione{e_{n+1}=e_n+h[f(t_n,Y_n)-f(t_n,y(t_n))]+d_{n+1}.}}{\Grafico{s35}}{The new discrepancy includes a contribution from the previous state and a fresh defect.}
+\LectureNote{Use two arrows of equal time length. The true trajectory and the numerical polygon generally give different slopes at the same date.}{Exercise 18. Mark the exact and computed starting points at year one.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % SLIDE [s36] A budget for the second annual error
 \pdfbookmark[2]{A budget for the second annual error}{topic38}
 \begin{frame}{A budget for the second annual error}
 \hypertarget{page38}{}\Testata{38}{\insertframetitle}
-\Esempio{For the lake the rate difference is $-0.4e_n$. With $h=1$,\Equazione{e_2=0.6e_1+d_2.}The inherited contribution is $-8.4384$ fish. The fresh defect is about $-9.4274$.}{\Grafico{s36}}{Their sum is $210.1342-228=-17.8658$ fish, up to rounding.}
-\LectureNote{Compute the fresh tangent from $N(1)$ and compare it with $N(2)$. The inherited term is only 60 percent of the first error because the balance contracts.}{Exercise 18. Direct subtraction gives $210.1342-228$.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\Esempio{For the lake the rate difference is $-0.4e_n$. With $h=1$,\Equazione{e_2=0.6e_1+d_2.}The inherited contribution is $+8.4384$ fish. The fresh defect is about $+9.4274$.}{\Grafico{s36}}{Their sum is $228-210.1342=+17.8658$ fish, up to rounding.}
+\LectureNote{Compute $d_2=N(1)+80e^{-0.4}-N(2)$ from the true starting stock. The inherited term is only 60 percent of the first error because the balance contracts.}{Exercise 18. Direct subtraction gives $228-210.1342$.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % N6.19 A global bound
@@ -663,7 +663,7 @@
 \begin{frame}{Controlling the growth of errors}
 \hypertarget{page39}{}\Testata{39}{\insertframetitle}
 \Esempio{Suppose $|f(t,u)-f(t,v)|\le L|u-v|$ on a region containing both paths. If $|y''|\le2C$, then\Equazione{|e_{n+1}|\le(1+hL)|e_n|+Ch^2.}}{\Grafico{s37}}{The factor $1+hL$ bounds the amplification over one step.}
-\LectureNote{The absolute value estimate ignores cancellation. For the lake the sharp factor is $|1-0.4h|$. The general bound still works when the sign of a slope difference is unknown.}{Exercise 19. Obtain the limiting case directly before taking a limit in a formula.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\LectureNote{The absolute value estimate ignores cancellation. For the lake the sharp factor is $|1-0.4h|$. The general bound still works when the sign of a slope difference is unknown.}{Exercise 19. Obtain the limiting case directly before taking a limit in a formula.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % SLIDE [s38] Why the global order is one
@@ -671,7 +671,7 @@
 \begin{frame}{Why the global order is one}
 \hypertarget{page40}{}\Testata{40}{\insertframetitle}
 \Esempio{For exact initial data, $L>0$ and $nh\le T$, iteration gives\Equazione{|e_n|\le Ch^2\sum_{j=0}^{n-1}(1+hL)^j}\Equazione{\le\frac{Ch}{L}(e^{LT}-1).}}{\Grafico{s38}}{For $L=0$ the sum gives $CTh$. The bound concerns a fixed time interval.}
-\LectureNote{First write the geometric sum. Cancel one power of $h$ against its denominator. If the starting value has an error, add $e^{LT}|e_0|$ to the bound.}{Exercise 19. At $h=0.1$ at most twenty contributions of 0.03 are present.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\LectureNote{For $L>0$ the sum is $((1+hL)^n-1)/(hL)$. Use $1+hL\le e^{hL}$, then $nh\le T$. For $L=0$ each weight is one.}{Exercise 19. At $h=0.1$ at most twenty contributions of 0.03 are present.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % N6.20 Observed order
@@ -682,16 +682,16 @@
 \pdfbookmark[2]{Measuring the order at year four}{topic41}
 \begin{frame}{Measuring the order at year four}
 \hypertarget{page41}{}\Testata{41}{\insertframetitle}
-\Esempio{Let $E(h)=|Y_{4/h}-N(4)|$. To estimate the order from two runs, compute\Equazione{p_h=\log_2\frac{E(h)}{E(h/2)}.}If $E(h)\sim Ch^p$ with $C>0$, then $p_h\to p$.}{\Grafico{s39}}{For steps 1 and 0.5 the estimate is about 1.083. Further halvings bring it closer to one.}
-\LectureNote{Use full precision in the logarithm. A single ratio is evidence about a particular endpoint. It cannot establish a uniform convergence rate.}{Exercise 20. State the common terminal date before forming ratios.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\Esempio{Let $E(h)=|Y_{4/h}-N(4)|$. For integer $4/h$ and two nonzero errors, compute\Equazione{p_h=\log_2\frac{E(h)}{E(h/2)}.}If $E(h)\sim Ch^p$ with $C>0$, then $p_h\to p$.}{\Grafico{s39}}{For steps 1 and 0.5 the estimate is about 1.083. Further halvings bring it closer to one.}
+\LectureNote{Use full precision in the logarithm. A single ratio is evidence about a particular endpoint. It cannot establish a uniform convergence rate.}{Exercise 20. State the common terminal date before forming ratios.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % SLIDE [s40] The leading error for the lake
 \pdfbookmark[2]{The leading error for the lake}{topic42}
 \begin{frame}{The leading error for the lake}
 \hypertarget{page42}{}\Testata{42}{\insertframetitle}
-\Esempio{For small $h$ and fixed $T=nh$, expand the logarithm.\Equazione{\frac{T}{h}\ln(1-bh)=-bT-\frac{Tb^2}{2}h+O(h^2).}At $T=4$ the predicted limit of $E(h)/h$ is $64e^{-1.6}$.}{\Grafico{s40}}{The leading coefficient is about 12.92 fish per year.}
-\LectureNote{Exponentiate before multiplying by the initial deviation of $-200$. The numerical stock exceeds the true stock for small positive steps. The logarithm here requires $bh<1$.}{Exercise 20. Multiplying each error by the inverse step gives 14.46, 13.65 and 13.28.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\Esempio{Fix $T=nh$. With $b=0.4$ and $0<bh<1$,\Equazione{\frac{T}{h}\ln(1-bh)=-bT-\frac{Tb^2}{2}h+O(h^2).}Hence $Y_n-N(T)=100Tb^2e^{-bT}h+O(h^2)$.}{\Grafico{s40}}{At $T=4$ the leading coefficient is $64e^{-1.6}\approx12.92$ fish per year.}
+\LectureNote{Exponentiate before multiplying by the initial deviation of $-200$. The numerical stock exceeds the true stock for small positive steps. The logarithm here requires $bh<1$.}{Exercise 20. Multiplying each error by the inverse step gives 14.46, 13.65 and 13.28.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % N6.21 Extrapolating an endpoint
@@ -702,8 +702,8 @@
 \pdfbookmark[2]{Two grids without an exact solution}{topic43}
 \begin{frame}{Two grids without an exact solution}
 \hypertarget{page43}{}\Testata{43}{\insertframetitle}
-\Esempio{Suppose $Y_h(T)=y(T)+ch+O(h^2)$. At the same date the finer grid gives\Equazione{Y_{h/2}(T)=y(T)+ch/2+O(h^2).}Subtract to estimate the leading error of the finer result.}{\Grafico{s41}}{For order one, $Y_h-Y_{h/2}$ estimates $Y_{h/2}-y(T)$.}
-\LectureNote{State the expansion as an additional assumption. The existence of a first-order bound alone does not guarantee this asymptotic formula.}{Exercise 21. Keep the two error terms symbolic until they cancel.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\Esempio{Index the endpoint by its step $h$. Suppose $Y_h(T)=y(T)+ch+O(h^2)$. At the same date the finer grid gives\Equazione{Y_{h/2}(T)=y(T)+ch/2+O(h^2).}Subtract to estimate the leading error of the finer result.}{\Grafico{s41}}{For order one, $Y_h-Y_{h/2}$ estimates $Y_{h/2}-y(T)$.}
+\LectureNote{State the expansion as an additional assumption. The existence of a first-order bound alone does not guarantee this asymptotic formula.}{Exercise 21. Keep the two error terms symbolic until they cancel.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % SLIDE [s42] Cancelling the leading term
@@ -711,7 +711,7 @@
 \begin{frame}{Cancelling the leading term}
 \hypertarget{page44}{}\Testata{44}{\insertframetitle}
 \Esempio{For the annual and half-year grids the difference is 7.634432 fish. Subtract it from the finer estimate.\Equazione{2(266.445568)-274.08=258.811136.}}{\Grafico{s42}}{The corrected endpoint is about 0.81 fish below the exact census.}
-\LectureNote{Compare the actual fine-grid error of 6.824872 with the estimate. The extrapolated endpoint need not remain on the same side of the true solution.}{Exercise 21. The exact value 259.620696 differs from the corrected result by about 0.81.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} The state defect here equals the scaled local error multiplied by the step.}
+\LectureNote{Compare the actual fine-grid error of 6.824872 with the estimate. The extrapolated endpoint need not remain on the same side of the true solution.}{Exercise 21. The exact value 259.620696 differs from the corrected result by about 0.81.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.4–2.5. \href{\EulerURL}{Driscoll and Braun, Euler’s method, local and global error.} With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error.}
 \end{frame}
 
 % N6.22 Heun’s correction
@@ -722,7 +722,7 @@
 \pdfbookmark[2]{A second slope before accepting the step}{topic45}
 \begin{frame}{A second slope before accepting the step}
 \hypertarget{page45}{}\Testata{45}{\insertframetitle}
-\Esempio{Heun’s method starts with an Euler prediction $P=Y_n+hk_1$. Evaluate the rate twice.\Equazione{k_1=f(t_n,Y_n),\quad k_2=f(t_n+h,P).}\Equazione{Y_{n+1}=Y_n+\tfrac h2(k_1+k_2).}}{\Grafico{s43}}{The second slope uses the predicted endpoint. The accepted state uses the average slope.}
+\Esempio{Heun’s method predicts an endpoint with Euler.\Equazione{k_1=f(t_n,Y_n),\quad P=Y_n+hk_1.}Evaluate $k_2=f(t_n+h,P)$ and average the slopes.\Equazione{Y_{n+1}=Y_n+\tfrac h2(k_1+k_2).}}{\Grafico{s43}}{The second slope uses the predicted endpoint. The accepted state uses the average slope.}
 \LectureNote{At the lake take a one-year step. The predicted state 180 gives a second slope of 48. The mean rate is 64, so the accepted state is 164.}{Exercise 22. Write the prediction and acceptance in different columns.}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.5–2.6. Heun’s method here denotes the explicit trapezoidal rule with one predictor and one correction.}
 \end{frame}
 
@@ -762,16 +762,16 @@
 \pdfbookmark[2]{A release that ends mid-step}{topic49}
 \begin{frame}{A release that ends mid-step}
 \hypertarget{page49}{}\Testata{49}{\insertframetitle}
-\Esempio{Stock an empty pond at 120 fish per year until year 1.5. Ignore losses. Two annual left rectangles give 240 fish.\Equazione{N(2)=120\int_0^2\mathbf{1}_{t<1.5}\,dt=180.}}{\Grafico{s47}}{The second rectangle includes half a year after the release has stopped.}
-\LectureNote{Ask for the actual date of the switch before suggesting a smaller step. The smooth Taylor estimate cannot be applied across this jump.}{Exercise 24. Draw the rate first and mark the closing time.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf}{AMM 05, slides 75–86, tank balances and delayed inputs.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3, numerical methods for systems.}
+\Esempio{An empty pond receives 120 fish per year for $0\le t<1.5$, then none. Ignore losses. Two annual left rectangles give 240 fish.\Equazione{N(2)=120\int_0^2\mathbf{1}_{t<1.5}\,dt=180.}}{\Grafico{s47}}{The second rectangle includes half a year after the release has stopped.}
+\LectureNote{Ask for the actual date of the switch before suggesting a smaller step. The smooth Taylor estimate cannot be applied across this jump.}{Exercise 24. Draw the rate first and mark the closing time.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf\#page=85}{AMM 05, slides 85–86, switching times.} Split the grid at the end of the pulse.}
 \end{frame}
 
 % SLIDE [s48] Putting the switch on the grid
 \pdfbookmark[2]{Putting the switch on the grid}{topic50}
 \begin{frame}{Putting the switch on the grid}
 \hypertarget{page50}{}\Testata{50}{\insertframetitle}
-\Esempio{Stop the first annual step at year one. Take a half-year step to the closing date, then another to the reporting date.\Equazione{120(1)+120(0.5)+0(0.5)=180.}}{\Grafico{s48}}{A known event time can determine the next step exactly.}
-\LectureNote{Use the rate on the correct side of the switch for each subinterval. This example has constant rates on both pieces, so splitting removes the entire quadrature error.}{Exercise 24. The rectangle of width 1.5 and height 120 has area 180.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf}{AMM 05, slides 75–86, tank balances and delayed inputs.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3, numerical methods for systems.}
+\Esempio{The inflow at $t=1.5$ is zero. Take a half-year step to the closing date, then another to the reporting date.\Equazione{120(1)+120(0.5)+0(0.5)=180.}}{\Grafico{s48}}{A known event time can determine the next step exactly.}
+\LectureNote{Use the rate on the correct side of the switch for each subinterval. This example has constant rates on both pieces, so splitting removes the entire quadrature error.}{Exercise 24. The rectangle of width 1.5 and height 120 has area 180.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf\#page=85}{AMM 05, slides 85–86, switching times.} Split the grid at the end of the pulse.}
 \end{frame}
 
 % N6.25 Simultaneous transfers
@@ -782,8 +782,8 @@
 \pdfbookmark[1]{Two tanks in one step}{topic51}
 \begin{frame}{Two tanks in one step}
 \hypertarget{page51}{}\Testata{51}{\insertframetitle}
-\Esempio{Recall the dye masses $x=8$ and $y=2$ grams. The tanks exchange a fraction $k=0.1$ per minute. For a step of $h$ minutes,\Equazione{x_+=x+hk(y-x),\quad y_+=y+hk(x-y).}}{\Grafico{s49}}{Both fluxes use the same two starting masses.}
-\LectureNote{At five minutes the two changes are equal and opposite. Use one temporary variable for the transferred mass in a program.}{Exercise 25. Show the two assignments in the order a computer executes them.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf}{AMM 05, slides 75–86, tank balances and delayed inputs.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3, numerical methods for systems.}
+\Esempio{Two 100-litre tanks hold $x=8$, $y=2$ grams of dye. A flow of 10 litres per minute each way gives $k=0.1$ per minute. For a step of $h$ minutes,\Equazione{x_+=x+hk(y-x),\quad y_+=y+hk(x-y).}}{\Grafico{s49}}{Both fluxes use the same two starting masses.}
+\LectureNote{At five minutes the two changes are equal and opposite. Use one temporary variable for the transferred mass in a program.}{Exercise 25. Show the two assignments in the order a computer executes them.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf\#page=75}{AMM 05, slides 75–78, equal tanks.} Edwards, Penney and Calvis, 5th ed., \S4.3, numerical methods for systems.}
 \end{frame}
 
 % SLIDE [s50] An update that loses dye
@@ -791,7 +791,7 @@
 \begin{frame}{An update that loses dye}
 \hypertarget{page52}{}\Testata{52}{\insertframetitle}
 \Esempio{For $h=5$ the simultaneous update gives $(5,5)$. If we overwrite $x$ before computing $y_+$, we get\Equazione{y_+=2+0.5(5-2)=3.5.}}{\Grafico{s50}}{The sequential calculation loses 1.5 grams. The model has no outlet.}
-\LectureNote{A smaller step can make this programming error less conspicuous. Test the balance after a single step with unequal starting concentrations.}{Exercise 25. Only the simultaneous result retains all ten grams.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf}{AMM 05, slides 75–86, tank balances and delayed inputs.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3, numerical methods for systems.}
+\LectureNote{A smaller step can make this programming error less conspicuous. Test the balance after a single step with unequal starting concentrations.}{Exercise 25. Only the simultaneous result retains all ten grams.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf\#page=75}{AMM 05, slides 75–78, equal tanks.} Edwards, Penney and Calvis, 5th ed., \S4.3, numerical methods for systems.}
 \end{frame}
 
 % N6.26 A conserved total
@@ -803,7 +803,7 @@
 \begin{frame}{Two sensors, two multipliers}
 \hypertarget{page53}{}\Testata{53}{\insertframetitle}
 \Esempio{The total $S=x+y$ stays fixed. The difference $D=x-y$ satisfies\Equazione{D_+=(1-2kh)D.}The exact difference after five minutes is $6e^{-1}$ grams.}{\Grafico{s51}}{A five-minute step gets the total right and sets the difference to zero too soon.}
-\LectureNote{Use the exact masses from Module 05, approximately 6.1036 and 3.8964. A conserved total alone gives no information about the exchange rate.}{Exercise 26. Diagonalise the calculation by addition and subtraction.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf}{AMM 05, slides 75–86, tank balances and delayed inputs.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3, numerical methods for systems.}
+\LectureNote{Use the exact masses from Module 05, approximately 6.1036 and 3.8964. A conserved total alone gives no information about the exchange rate.}{Exercise 26. Diagonalise the calculation by addition and subtraction.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf\#page=75}{AMM 05, slides 75–78, equal tanks.} Edwards, Penney and Calvis, 5th ed., \S4.3, numerical methods for systems.}
 \end{frame}
 
 % SLIDE [s52] Which steps preserve the masses?
@@ -811,7 +811,7 @@
 \begin{frame}{Which steps preserve the masses?}
 \hypertarget{page54}{}\Testata{54}{\insertframetitle}
 \Esempio{Each updated mass is a weighted average if $0\le kh\le1$. Meanwhile $|1-2kh|<1$ requires $0<kh<1$.}{\Grafico{s52}}{At $h=10$ minutes the two masses simply swap. Both stay nonnegative forever.}
-\LectureNote{Distinguish positivity of the update matrix from decay of its second mode. For $5<h<10$ the two masses pass each other while approaching equal values.}{Exercise 26. Two updates reproduce $(8,2)$.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf}{AMM 05, slides 75–86, tank balances and delayed inputs.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3, numerical methods for systems.}
+\LectureNote{Distinguish positivity of the update matrix from decay of its second mode. For $5<h<10$ the two masses pass each other while approaching equal values.}{Exercise 26. Two updates reproduce $(8,2)$.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf\#page=75}{AMM 05, slides 75–78, equal tanks.} Edwards, Penney and Calvis, 5th ed., \S4.3, numerical methods for systems.}
 \end{frame}
 
 % N6.27 Different volumes
@@ -823,7 +823,7 @@
 \begin{frame}{Two volumes, one flow rate}
 \hypertarget{page55}{}\Testata{55}{\insertframetitle}
 \Esempio{Use 100 and 200 litres with 10 litres per minute in each direction. The total is ten grams, so\Equazione{x'=-0.1x+0.05(10-x)=0.5-0.15x.}}{\Grafico{s53}}{Equal concentrations require $x=10/3$ and $y=20/3$ grams.}
-\LectureNote{The column rates come from the donor volumes. Equal water flow rates need not give equal dye fluxes. Verify the equilibrium by computing both concentrations.}{Exercise 27. Test the update on each coordinate axis.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf}{AMM 05, slides 75–86, tank balances and delayed inputs.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3, numerical methods for systems.}
+\LectureNote{The column rates come from the donor volumes. Equal water flow rates need not give equal dye fluxes. Verify the equilibrium by computing both concentrations.}{Exercise 27. Test the update on each coordinate axis.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf\#page=79}{AMM 05, slides 79–80, unequal tanks.} Edwards, Penney and Calvis, 5th ed., \S4.3, numerical methods for systems.}
 \end{frame}
 
 % SLIDE [s54] A stable update with a negative entry
@@ -831,7 +831,7 @@
 \begin{frame}{A stable update with a negative entry}
 \hypertarget{page56}{}\Testata{56}{\insertframetitle}
 \Esempio{For unequal tanks the transient multiplier is $1-0.15h$. At $h=12$ it equals $-0.8$. From $(10,0)$ grams one step gives\Equazione{x_+=10-12(1)=-2,\qquad y_+=12.}}{\Grafico{s54}}{For all nonnegative initial masses, both diagonal weights must be nonnegative. Here $h\le10$.}
-\LectureNote{Write the two-by-two update matrix and test it on the two coordinate vectors. The eigenvalue test addresses long-run decay of a mode, not the signs of individual entries.}{Exercise 27. At $h=12$, $(10,0)$ becomes $(-2,12)$ despite decay of the transient.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf}{AMM 05, slides 75–86, tank balances and delayed inputs.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3, numerical methods for systems.}
+\LectureNote{Write the two-by-two update matrix and test it on the two coordinate vectors. The eigenvalue test addresses long-run decay of a mode, not the signs of individual entries.}{Exercise 27. At $h=12$, $(10,0)$ becomes $(-2,12)$ despite decay of the transient.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf\#page=79}{AMM 05, slides 79–80, unequal tanks.} Edwards, Penney and Calvis, 5th ed., \S4.3, numerical methods for systems.}
 \end{frame}
 
 % N6.28 A disk in the complex plane
@@ -842,7 +842,7 @@
 \pdfbookmark[2]{A complex mode}{topic57}
 \begin{frame}{A complex mode}
 \hypertarget{page57}{}\Testata{57}{\insertframetitle}
-\Esempio{For $y'=\lambda y$ one Euler step multiplies by $1+z$, where $z=h\lambda$. Decay requires\Equazione{|1+z|<1.}The boundary is a circle of radius one centred at $-1$.}{\Grafico{s55}}{A stable continuous mode has $\Re\lambda<0$. A stable Euler step must also land inside the disk.}
+\Esempio{For $y'=\lambda y$ one Euler step multiplies by $1+z$, where $z=h\lambda$. Decay requires\Equazione{|1+z|<1.}The boundary is a circle of radius one centred at $-1$.}{\Grafico{s55}}{A decaying mode has $\Re\lambda<0$. Its Euler approximation decays only inside the disc.}
 \LectureNote{Compare the negative real interval with the disk. Use a complex eigenvalue from a real conjugate pair and interpret its modulus as the amplitude multiplier.}{Exercise 28. Intersect the mode ray with the Euler stability circle.}{\href{\DiskURL}{Driscoll and Braun, Absolute stability.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3. The quadratic for the velocity-first update follows by direct substitution.}
 \end{frame}
 
@@ -863,15 +863,15 @@
 \begin{frame}{The free spring gains energy}
 \hypertarget{page59}{}\Testata{59}{\insertframetitle}
 \Esempio{For $x'=v$, $v'=-4x$, use $E=(v^2+4x^2)/2$. The exact derivative is zero. A simultaneous Euler step gives\Equazione{x_+=x+hv,\qquad v_+=v-4hx.}}{\Grafico{s57}}{Expand $v_+^2+4x_+^2$. The two mixed terms cancel.}
-\LectureNote{Use the scaled coordinates $(2x,v)$ to make the exact orbit a circle. The tangent at any point on the circle leads outside it.}{Exercise 29. Use the same old pair in both assignments.}{\href{\DiskURL}{Driscoll and Braun, Absolute stability.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3. The quadratic for the velocity-first update follows by direct substitution.}
+\LectureNote{Start from $(1,0)$ and take $h=0.1$. Use the scaled coordinates $(x,v/2)$ to make the exact orbit a circle. The tangent at any point on the circle leads outside it.}{Exercise 29. Use the same old pair in both assignments.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/04/Slide/Modulo_04/Modulo_04_en.pdf\#page=79}{AMM 04, slides 79–80, Euler and the free spring.} The energy factors and the invariant $Q$ follow by substitution into the two updates.}
 \end{frame}
 
 % SLIDE [s58] Energy after many steps
 \pdfbookmark[2]{Energy after many steps}{topic60}
 \begin{frame}{Energy after many steps}
 \hypertarget{page60}{}\Testata{60}{\insertframetitle}
-\Esempio{The expansion gives $E_{n+1}=(1+4h^2)E_n$. At $h=0.1$ and $T=5$ the energy ratio is\Equazione{E_{50}/E_0=1.04^{50}\approx7.107.}}{\Grafico{s58}}{Every positive fixed step produces growth. At fixed $T$ the energy ratio tends to one as $h$ decreases.}
-\LectureNote{Take logarithms to get $(T/h)\ln(1+4h^2)\sim4Th$. This explains why short-time convergence can coexist with long-time energy drift.}{Exercise 29. The continuous energy has derivative $v(-4x)+4xv=0$.}{\href{\DiskURL}{Driscoll and Braun, Absolute stability.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3. The quadratic for the velocity-first update follows by direct substitution.}
+\Esempio{The expansion gives $E_{n+1}=(1+4h^2)E_n$. For $E_0>0$, $h=0.1$ and $T=5$ the energy ratio is\Equazione{E_{50}/E_0=1.04^{50}\approx7.107.}}{\Grafico{s58}}{Every positive fixed step produces growth. At fixed $T$ the energy ratio tends to one as $h$ decreases.}
+\LectureNote{Take logarithms to get $(T/h)\ln(1+4h^2)\sim4Th$. This explains why short-time convergence can coexist with long-time energy drift.}{Exercise 29. The continuous energy has derivative $v(-4x)+4xv=0$.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/04/Slide/Modulo_04/Modulo_04_en.pdf\#page=79}{AMM 04, slides 79–80, Euler and the free spring.} The energy factors and the invariant $Q$ follow by substitution into the two updates.}
 \end{frame}
 
 % N6.30 Symplectic Euler
@@ -882,8 +882,8 @@
 \pdfbookmark[2]{Updating velocity first}{topic61}
 \begin{frame}{Updating velocity first}
 \hypertarget{page61}{}\Testata{61}{\insertframetitle}
-\Esempio{Try a different scheme for the spring. First set $v_+=v-4hx$, then use the new velocity in the position update.\Equazione{x_+=x+hv_+.}The update matrix has determinant one.}{\Grafico{s59}}{This is symplectic Euler. Its order of operations is part of the method.}
-\LectureNote{Contrast this deliberate scheme with accidentally overwriting a tank mass. Derive the matrix with first row $(1-4h^2,h)$ and second row $(-4h,1)$.}{Exercise 30. Expand the expression in two stages.}{\href{\DiskURL}{Driscoll and Braun, Absolute stability.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3. The quadratic for the velocity-first update follows by direct substitution.}
+\Esempio{Start again from $(1,0)$, now with $h=0.2$. First set $v_+=v-4hx$, then use the new velocity in the position update.\Equazione{x_+=x+hv_+.}The update matrix has determinant one.}{\Grafico{s59}}{This is symplectic Euler. Its order of operations is part of the method.}
+\LectureNote{Contrast this deliberate scheme with accidentally overwriting a tank mass. Derive the matrix with first row $(1-4h^2,h)$ and second row $(-4h,1)$.}{Exercise 30. Expand the expression in two stages.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/04/Slide/Modulo_04/Modulo_04_en.pdf\#page=79}{AMM 04, slides 79–80, Euler and the free spring.} The energy factors and the invariant $Q$ follow by substitution into the two updates.}
 \end{frame}
 
 % SLIDE [s60] A nearby quadratic is constant
@@ -891,7 +891,7 @@
 \begin{frame}{A nearby quadratic is constant}
 \hypertarget{page62}{}\Testata{62}{\insertframetitle}
 \Esempio{Substitution shows that the new scheme preserves\Equazione{Q=v^2+4x^2-4hxv.}Complete the square to get\Equazione{Q=(v-2hx)^2+4(1-h^2)x^2.}}{\Grafico{s60}}{For $0<h<1$ the level sets are ellipses. The physical energy can oscillate within bounds.}
-\LectureNote{Ask students to verify the cross term with one step from $(1,0)$. At $h=1$ the quadratic ceases to control both coordinates.}{Exercise 30. From $(1,0)$ at $h=0.2$ the new pair is $(0.84,-0.8)$ and $Q=4$.}{\href{\DiskURL}{Driscoll and Braun, Absolute stability.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.3. The quadratic for the velocity-first update follows by direct substitution.}
+\LectureNote{The blue line shows $Q/4$ and the amber points show $E/E_0$ at $h=0.2$. At $h=1$ the quadratic ceases to control both coordinates.}{Exercise 30. From $(1,0)$ at $h=0.2$ the new pair is $(0.84,-0.8)$ and $Q=4$.}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/04/Slide/Modulo_04/Modulo_04_en.pdf\#page=79}{AMM 04, slides 79–80, Euler and the free spring.} The energy factors and the invariant $Q$ follow by substitution into the two updates.}
 \end{frame}
 
 % N6.31 Delayed feedback
@@ -910,7 +910,7 @@
 \pdfbookmark[2]{The first imaginary crossing}{topic64}
 \begin{frame}{The first imaginary crossing}
 \hypertarget{page64}{}\Testata{64}{\insertframetitle}
-\Esempio{Set $x=1+u$. The linear part is $u'=-ru(t-\tau)$. Substitute $u=e^{\lambda t}$.\Equazione{\lambda+re^{-\lambda\tau}=0.}At the first positive imaginary root, $\omega=r$ and $\omega\tau=\pi/2$.}{\Grafico{s62}}{The critical delay is $\pi/(2r)\approx2.618$ years. This threshold belongs to the model.}
+\Esempio{Set $x=1+u$. The linear part is $u'=-ru(t-\tau)$. Substitute $u=e^{\lambda t}$.\Equazione{\lambda+re^{-\lambda\tau}=0.}For $\lambda=i\omega$, $\cos(\omega\tau)=0$ and $\omega=r\sin(\omega\tau)$.}{\Grafico{s62}}{The first positive frequency is $\omega=r$, giving $\tau=\pi/(2r)\approx2.618$ years.}
 \LectureNote{Separate the real and imaginary parts at $\lambda=i\omega$. The first crossing has positive real-part derivative $r^2/(1+(\pi/2)^2)$. The linearisation describes small perturbations only.}{Exercise 31. The period at the crossing is four times the delay.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, chapter 1, \S1.2 on delay.} The parameters and numerical comparisons are classroom examples.}
 \end{frame}
 
@@ -918,7 +918,7 @@
 \pdfbookmark[2]{Holding the delay fixed}{topic65}
 \begin{frame}{Holding the delay fixed}
 \hypertarget{page65}{}\Testata{65}{\insertframetitle}
-\Esempio{Use a grid with $\tau=mh$. Each step reads the stored value $m$ positions back.\Equazione{X_{n+1}=X_n+hrX_n(1-X_{n-m}).}Compare delays of two and three years.}{\Grafico{s63}}{With a two-year delay the early oscillations decay. With a three-year delay they initially grow.}
+\Esempio{Use a grid with $\tau=mh$. Each step reads the stored value $m$ positions back.\Equazione{X_{n+1}=X_n+hrX_n(1-X_{n-m}).}Use $h=1/128$ year and $X_j=0.9$ for $j\le0$.}{\Grafico{s63}}{With a two-year delay the early oscillations decay. With a three-year delay they initially grow.}
 \LectureNote{Use equal time axes and the same history. Repeat each run with twice as many steps per year. An integer lag is convenient here because the chosen grids contain each delay exactly.}{Exercise 31. Set the lag to 256 or 384 grid points for 128 steps per year. Halve the step and compare peak dates before interpreting a change in amplitude.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, chapter 1, \S1.2 on delay.} The parameters and numerical comparisons are classroom examples.}
 \end{frame}
 
@@ -930,7 +930,7 @@
 \pdfbookmark[2]{A cycle in continuous time}{topic66}
 \begin{frame}{A cycle in continuous time}
 \hypertarget{page66}{}\Testata{66}{\insertframetitle}
-\Esempio{Consider prey and predator densities $x,y>0$.\Equazione{x'=x(1-y),\qquad y'=y(x-1).}Along exact trajectories $H=x-\ln x+y-\ln y$ is constant.}{\Grafico{s64}}{A closed orbit away from $(1,1)$ can persist as the time step shrinks.}
+\Esempio{Start at prey and predator densities $(1.2,1)$.\Equazione{x'=x(1-y),\qquad y'=y(x-1).}Along exact trajectories $H=x-\ln x+y-\ln y$ is constant.}{\Grafico{s64}}{The blue curve is the level set $H(x,y)=H(1.2,1)$ around the equilibrium $(1,1)$.}
 \LectureNote{Differentiate $H$ and cancel $(x-1)(1-y)+(y-1)(x-1)$. The positive level curves surrounding the centre are compact and contain no other equilibrium.}{Exercise 32. Read the initial direction from both rates, then compare the invariant.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, chapter 1, \S1.4 on predator and prey.} The parameters and numerical comparisons are classroom examples.}
 \end{frame}
 
@@ -938,7 +938,7 @@
 \pdfbookmark[2]{An outward drift on a real orbit}{topic67}
 \begin{frame}{An outward drift on a real orbit}
 \hypertarget{page67}{}\Testata{67}{\insertframetitle}
-\Esempio{For a positive Euler step that stays in the positive quadrant, strict convexity gives\Equazione{H(X+hf)>H(X)+h\nabla H(X)\cdot f=H(X)}away from equilibrium.}{\Grafico{s65}}{The model supplies the oscillation. The growing amplitude in the Euler plot comes from the method.}
+\Esempio{Write $X=(x,y)$ and let $f$ be the velocity. If $h>0$ and both states are positive, strict convexity gives\Equazione{H(X+hf)>H(X)+h\nabla H(X)\cdot f=H(X)}away from equilibrium.}{\Grafico{s65}}{The amber orbit takes 126 Euler steps of length 0.1 from $(1.2,1)$. Each step raises $H$.}
 \LectureNote{The Hessian has positive diagonal entries $1/x^2$ and $1/y^2$. Apply the supporting-plane inequality along the step. Monitor the invariant as well as the curve.}{Exercise 32. The inequality $\ln(1+a)<a$ for $a>0$ confirms the sign.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, chapter 1, \S1.4 on predator and prey.} The parameters and numerical comparisons are classroom examples.}
 \end{frame}
 
@@ -950,7 +950,7 @@
 \pdfbookmark[1]{A logistic population measured weekly}{topic68}
 \begin{frame}{A logistic population measured weekly}
 \hypertarget{page68}{}\Testata{68}{\insertframetitle}
-\Esempio{In source lecture 11, let $K=100$, $r=\ln2$ per week and $N(0)=20$.\Equazione{N(t)=\frac{100}{1+4\,2^{-t}}.}At week two the population reaches half capacity.}{\Grafico{s66}}{The exact stocks at weeks zero and four are 20 and 80. The midpoint is the inflection date.}
+\Esempio{Measure $t$ in weeks. Solve $N'=(\ln 2)N(1-N/100)$ from $N(0)=20$.\Equazione{N(t)=\frac{100}{1+4\,2^{-t}}.}At week two the population reaches half capacity.}{\Grafico{s66}}{The exact stocks at weeks zero and four are 20 and 80. The midpoint is the inflection date.}
 \LectureNote{Derive the formula using the odds $N/(100-N)$, which double each week. The symmetry of the two endpoint stocks will matter for the measured order.}{Exercise 33. Write the exact odds at the two dates.}{M. De Corato, \emph{Euler Steps, Error and Stability}, Lecture 11, pp. 16–19. The leading error coefficient is derived for this smooth autonomous equation.}
 \end{frame}
 
@@ -970,7 +970,7 @@
 \pdfbookmark[2]{An endpoint that hides the error}{topic70}
 \begin{frame}{An endpoint that hides the error}
 \hypertarget{page70}{}\Testata{70}{\insertframetitle}
-\Esempio{At week four the Euler results for steps $1,1/2,1/4$ are\Equazione{79.28413,\quad79.84943,\quad79.96490.}The errors fall by a factor close to four on the finer grids.}{\Grafico{s68}}{Does this one endpoint make Euler a second-order method? Compare week two.}
+\Esempio{At week four the Euler results for steps $1,1/2,1/4$ are\Equazione{79.28413,\quad79.84943,\quad79.96490.}Halving the step from 0.5 to 0.25 gives an apparent order of 2.10.}{\Grafico{s68}}{Does this one endpoint make Euler a second-order method? Compare week two.}
 \LectureNote{Track both endpoints on the same grids. At week two the ratio tends to two. At week four the leading term cancels, leaving a smaller endpoint discrepancy.}{Exercise 34. Compare the two dates on the same grids.}{M. De Corato, \emph{Euler Steps, Error and Stability}, Lecture 11, pp. 16–19. The leading error coefficient is derived for this smooth autonomous equation.}
 \end{frame}
 
@@ -978,8 +978,8 @@
 \pdfbookmark[2]{Why the leading term disappears}{topic71}
 \begin{frame}{Why the leading term disappears}
 \hypertarget{page71}{}\Testata{71}{\insertframetitle}
-\Esempio{For $N'=f(N)>0$, write $N(t_n)-Y_n=h\,c(t_n)+O(h^2)$. Matching terms gives\Equazione{c'=f'(N)c+\tfrac12 f'(N)f(N).}\Equazione{c(T)=\tfrac12 f(N(T))\ln\frac{f(N(T))}{f(N(0))}.}}{\Grafico{s69}}{At 20 and 80 the logistic rates agree. The coefficient $c(4)$ vanishes.}
-\LectureNote{Divide the linear equation for $c$ by $f(N)$ and differentiate the quotient. Integrate with $c(0)=0$. Smoothness on this finite trajectory bounds the next defect by a constant times $h^3$.}{Exercise 34. At week two the errors are about 2.00835 and 0.98897. Their ratio is close to two.}{M. De Corato, \emph{Euler Steps, Error and Stability}, Lecture 11, pp. 16–19. The leading error coefficient is derived for this smooth autonomous equation.}
+\Esempio{For smooth $f>0$ write $Y_n-N(t_n)=h\,c(t_n)+O(h^2)$. With $c(0)=0$,\Equazione{c'=f'(N)c-\tfrac12 f'(N)f(N).}\Equazione{c(T)=-\tfrac12 f(N(T))\ln\frac{f(N(T))}{f(N(0))}.}}{\Grafico{s69}}{The rates at 20 and 80 agree, so $c(4)=0$. At week two the rate is higher and $c(2)<0$.}
+\LectureNote{Use $d=-h^2f'f/2+O(h^3)$ in the error recurrence. Matching powers gives the equation for $c$. Since $(c/f)'=-f'/2$ and $(\ln f(N))'=f'(N)$, integration gives the second line.}{Exercise 34. At week two the absolute errors are about 2.00835 and 0.98897. Their ratio is close to two.}{M. De Corato, \emph{Euler Steps, Error and Stability}, Lecture 11, pp. 16–19. The leading error coefficient is derived for this smooth autonomous equation.}
 \end{frame}
 
 % N6.35 Scaling a census
@@ -1010,7 +1010,7 @@
 \pdfbookmark[2]{Preserving the capacity}{topic74}
 \begin{frame}{Preserving the capacity}
 \hypertarget{page74}{}\Testata{74}{\insertframetitle}
-\Esempio{Let $F_h(u)=u+hu(1-u)$. Factor the gap to capacity.\Equazione{1-F_h(u)=(1-u)(1-hu).}For $0\le u\le1$ and $0<h\le1$, we have $u\le F_h(u)\le1$.}{\Grafico{s72}}{For $h>1$ any starting fraction strictly between $1/h$ and 1 overshoots.}
+\Esempio{With $r=1$ per year, $h$ counts years. Let $F_h(u)=u+hu(1-u)$. Factor the gap to capacity.\Equazione{1-F_h(u)=(1-u)(1-hu).}For $0\le u\le1$ and $0<h\le1$, we have $u\le F_h(u)\le1$.}{\Grafico{s72}}{For $h>1$ any starting fraction strictly between $1/h$ and 1 overshoots.}
 \LectureNote{At $h=1.5$ use $u=0.8$. The update gives 1.04 even though the multiplier at the upper equilibrium has magnitude less than one.}{Exercise 36. Ask for a fraction above the threshold $1/h$.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} AMM logistic experiment, $K=600$, $N(0)=150$. These are synthetic data.}
 \end{frame}
 
@@ -1018,7 +1018,7 @@
 \pdfbookmark[2]{The multiplier at capacity}{topic75}
 \begin{frame}{The multiplier at capacity}
 \hypertarget{page75}{}\Testata{75}{\insertframetitle}
-\Esempio{Differentiate the map with respect to the state.\Equazione{F'_h(1)=1-h.}For $1<h<2$ small deviations change sign and shrink near capacity.}{\Grafico{s73}}{A local test for decay does not guarantee that the whole interval $[0,1]$ is preserved.}
+\Esempio{Differentiate the map with respect to the state.\Equazione{F'_h(1)=1-h.}For $1<h<2$ small deviations change sign and shrink near capacity.}{\Grafico{s73}}{At $h=2$ the derivative is $-1$. The linear test alone cannot decide nonlinear stability.}
 \LectureNote{At $h=2$ the linearised test is inconclusive for the nonlinear map. Avoid importing the exact two-cycle result from the affine lake into this case.}{Exercise 36. The gap formula gives $(1-0.8)(1-1.5\cdot0.8)=-0.04$.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} AMM logistic experiment, $K=600$, $N(0)=150$. These are synthetic data.}
 \end{frame}
 
@@ -1079,7 +1079,7 @@
 \begin{frame}{A grid that misses the perturbation}
 \hypertarget{page81}{}\Testata{81}{\insertframetitle}
 \Esempio{Replace $w$ by $0.02\sin^2(\pi t)$. At every integer, both $w$ and $w'$ vanish. The perturbed curve passes the height and slope tests there.}{\Grafico{s79}}{At half-integers the perturbation equals 0.02, or twelve fish. Use additional dates for validation.}
-\LectureNote{Ask why adding slope tests at the original dates fails. Compare the residual on 20 midpoints with the five annual checks. No finite collection of samples proves equality on an interval.}{Exercise 39. For a capacity of 600 the hidden discrepancy is twelve fish.}{\href{\LossURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics Informed Deep Learning}, Part I, 2017.} AMM logistic experiment. The candidate curves and validation grids are illustrative.}
+\LectureNote{Ask why adding slope tests at the original dates fails. Compare the residual on 20 midpoints with the five annual checks. For unrestricted smooth trials, finitely many checks cannot prove equality throughout an interval.}{Exercise 39. For a capacity of 600 the hidden discrepancy is twelve fish.}{\href{\LossURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics Informed Deep Learning}, Part I, 2017.} AMM logistic experiment. The candidate curves and validation grids are illustrative.}
 \end{frame}
 
 % N6.40 The initial condition in a loss
@@ -1090,7 +1090,7 @@
 \pdfbookmark[2]{From a residual to an error bound}{topic82}
 \begin{frame}{From a residual to an error bound}
 \hypertarget{page82}{}\Testata{82}{\insertframetitle}
-\Esempio{Suppose $u$ and a smooth trial $g$ stay in $[0,1]$. Here $|f'|\le1$. If $|R_g|\le\varepsilon$ throughout $[0,T]$, then\Equazione{|g(T)-u(T)|\le e^T|g(0)-u(0)|+(e^T-1)\varepsilon.}}{\Grafico{s80}}{A bound over an interval is stronger than a small average at selected points.}
+\Esempio{Suppose $u$ and a smooth trial $g$ stay in $[0,1]$. Here $|f'|\le1$. If $|R_g|\le\varepsilon$ throughout $[0,T]$, then\Equazione{|g(T)-u(T)|\le e^T|g(0)-u(0)|+(e^T-1)\varepsilon.}}{\Grafico{s80}}{For equal starts and $\varepsilon=0.001$, the bound at year four is about 0.0536 in fraction units.}
 \LectureNote{Subtract the differential equations and integrate the inequality for the absolute error with factor $e^{-t}$. A sampled mean square alone cannot be inserted for the uniform residual bound.}{Exercise 40. List the two contributions separately before adding.}{\href{\LossURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics Informed Deep Learning}, Part I, 2017.} AMM logistic experiment. The candidate curves and validation grids are illustrative.}
 \end{frame}
 
@@ -1098,7 +1098,7 @@
 \pdfbookmark[2]{Two tests for a trial curve}{topic83}
 \begin{frame}{Two tests for a trial curve}
 \hypertarget{page83}{}\Testata{83}{\insertframetitle}
-\Esempio{For a smooth proposal $g$, choose $m$ interior times $s_j$. Score the initial value and the equation separately.\Equazione{\mathcal L=(g(0)-1/4)^2+\frac1m\sum_{j=1}^m R_g(s_j)^2.}The equilibria 0 and 1 have zero equation residual.}{\Grafico{s81}}{In Module 07 a neural network supplies $g$. Keep a second grid for checking its predictions.}
+\Esempio{Measure time in units of one year. For a smooth trial $g$ choose $m$ interior times $s_j$.\Equazione{\mathcal L=(g(0)-1/4)^2+\frac1m\sum_{j=0}^{m-1} R_g(s_j)^2.}The equilibria 0 and 1 have zero equation residual.}{\Grafico{s81}}{In Module 07 a neural network supplies $g$. Keep a second grid for checking its predictions.}
 \LectureNote{The example uses nondimensional time in units of one year and equal weights. Use the 20 midpoints $(j+1/2)/5$ for $j=0,\ldots,19$ and a distinct 400-point grid for testing. A collocation point requires no observed count.}{Exercise 40. The exact logistic solution scores zero on both terms.}{\href{\LossURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics Informed Deep Learning}, Part I, 2017.} AMM logistic experiment. The candidate curves and validation grids are illustrative.}
 \end{frame}
 
@@ -1110,7 +1110,7 @@
 \pdfbookmark[1]{The first crossing}{topic84}
 \begin{frame}{The first crossing}
 \hypertarget{page84}{}\Testata{84}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 3.}} From 100 fish, which Euler step reaches 300 in one update? Evaluate the true stock at that date.\par\smallskip Solve $100+80h=300$ to get $h=2.5$ years. The true stock is $300-200/e\approx226.42$ fish.}{\Grafico{s06}}{The Euler factor is $1-0.4(2.5)=0$ while the exact factor is positive.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 3.}} For $N'=120-0.4N$ from 100 fish, which Euler step reaches 300 in one update? Evaluate the true stock at that date.\par\smallskip Solve $100+80h=300$ to get $h=2.5$ years. The true stock is $300-200/e\approx226.42$ fish.}{\Grafico{s06}}{The Euler factor is $1-0.4(2.5)=0$ while the exact factor is positive.}
 \BoardNote{Compare the two factors without drawing a second time step.}{The direct jump to equilibrium is a property of the recurrence.}{The Euler factor is $1-0.4(2.5)=0$ while the exact factor is positive.}{Exercise 3, lecture slide 8.}
 \end{frame}
 
@@ -1146,7 +1146,7 @@
 \pdfbookmark[2]{The common grid}{topic87}
 \begin{frame}{The common grid}
 \hypertarget{page87}{}\Testata{87}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 8.}} For the original lake compare the one-year and four-year calculations at year eight. Find each signed error, computed minus exact.\par\smallskip The estimates are $300-200(0.6)^8=296.6408$ and $300-200(-0.6)^2=228$. The exact value is 291.8476. The errors are about $4.7932$ and $-63.8476$.}{\Grafico{s16}}{The coarse result is below 300 after two reflections. Its shortfall is 72 fish.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 8.}} For $N'=120-0.4N$ from 100, compare the one-year and four-year calculations at year eight. Find each signed error, computed minus exact.\par\smallskip The estimates are $300-200(0.6)^8=296.6408$ and $300-200(-0.6)^2=228$. The exact value is 291.8476. The errors are about $4.7932$ and $-63.8476$.}{\Grafico{s16}}{The coarse result is below 300 after two reflections. Its shortfall is 72 fish.}
 \BoardNote{Mark the date in both tables before subtracting.}{The index is eight on one grid and two on the other.}{The coarse result is below 300 after two reflections. Its shortfall is 72 fish.}{Exercise 8, lecture slide 18.}
 \end{frame}
 
@@ -1158,7 +1158,7 @@
 \pdfbookmark[2]{A negative second step}{topic88}
 \begin{frame}{A negative second step}
 \hypertarget{page88}{}\Testata{88}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 11.}} For $h=5$ and $h=6$ compute the first two iterates from 100. Which grid produces a two-cycle?\par\smallskip The five-year calculation gives 500 and 100. The six-year calculation gives 580 and $-92$. Only $q=-1$ reproduces the initial state every second step here.}{\Grafico{s22}}{The second six-year deviation is $-200(1.4)^2=-392$.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 11.}} For $N'=120-0.4N$ from 100, take two steps with $h=5$ and then repeat with $h=6$. Which grid produces a two-cycle?\par\smallskip The five-year calculation gives 500 and 100. The six-year calculation gives 580 and $-92$. Only $q=-1$ reproduces the initial state every second step here.}{\Grafico{s22}}{The second six-year deviation is $-200(1.4)^2=-392$.}
 \BoardNote{Ask which trajectory can be trusted after two updates and why.}{Clipping negative values changes the recurrence.}{The second six-year deviation is $-200(1.4)^2=-392$.}{Exercise 11, lecture slide 24.}
 \end{frame}
 
@@ -1170,7 +1170,7 @@
 \pdfbookmark[2]{Choosing a time step}{topic89}
 \begin{frame}{Choosing a time step}
 \hypertarget{page89}{}\Testata{89}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} For $N'=90-0.3N$, give the positive step ranges for decay and for monotone approach from below.\par\smallskip Decay requires $|1-0.3h|<1$, hence $0<h<20/3$. Monotone approach including a one-step arrival requires $0<h\le10/3$.}{\Grafico{s23}}{At $h=20/3$ the factor is $-1$. At $10/3$ it is zero.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} For $N'=90-0.3N$, give the positive step ranges for decay and for monotone approach from below.\par\smallskip Decay requires $|1-0.3h|<1$, hence $0<h<20/3$. Monotone approach including a one-step arrival requires $0<h\le10/3$.}{\Grafico{s82}}{At $h=20/3$ the factor is $-1$. At $10/3$ it is zero.}
 \BoardNote{Mark the two thresholds on one axis.}{The two upper endpoints have different inclusion rules.}{At $h=20/3$ the factor is $-1$. At $10/3$ it is zero.}{Exercise 12, lecture slide 25.}
 \end{frame}
 
@@ -1182,7 +1182,7 @@
 \pdfbookmark[2]{An implicit census}{topic90}
 \begin{frame}{An implicit census}
 \hypertarget{page90}{}\Testata{90}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 16.}} From 100 fish use one four-year backward Euler step for the original lake. Compare with the exact and forward values.\par\smallskip Solve $(1+1.6)Y_1=100+480$ to get $223.0769$. The exact result is 259.6207 and the forward estimate is 420.}{\Grafico{s31}}{The remaining shortfall is $200/2.6$ fish.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 16.}} Take one four-year backward Euler step for $N'=120-0.4N$ from 100. Compare with the exact and forward values.\par\smallskip Solve $(1+1.6)Y_1=100+480$ to get $223.0769$. The exact result is 259.6207 and the forward estimate is 420.}{\Grafico{s31}}{The remaining shortfall is $200/2.6$ fish.}
 \BoardNote{Move all terms involving the new state to one side.}{The backward rate uses the unknown final stock.}{The remaining shortfall is $200/2.6$ fish.}{Exercise 16, lecture slide 33.}
 \end{frame}
 
@@ -1194,8 +1194,8 @@
 \pdfbookmark[2]{Tracing the second error}{topic91}
 \begin{frame}{Tracing the second error}
 \hypertarget{page91}{}\Testata{91}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} For annual steps in the original lake, split $N(2)-Y_2$ into inherited error and a new defect.\par\smallskip The inherited part is $0.6(N(1)-180)=-8.4384$. The local part is $N(2)-N(1)-80e^{-0.4}=-9.4274$. Their sum is about $-17.8658$.}{\Grafico{s36}}{Direct subtraction gives $210.1342-228$.}
-\BoardNote{Mark the exact and computed starting points at year one.}{The local part starts from $N(1)$, not from 180.}{Direct subtraction gives $210.1342-228$.}{Exercise 18, lecture slide 38.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} For $N'=120-0.4N$ from 100 with $h=1$, split $Y_2-N(2)$ into inherited error and a new defect.\par\smallskip The inherited part is $0.6(180-N(1))=8.4384$. The local part is $N(1)+80e^{-0.4}-N(2)=9.4274$. Their sum is about $+17.8658$.}{\Grafico{s36}}{Direct subtraction gives $228-210.1342$.}
+\BoardNote{Mark the exact and computed starting points at year one.}{Use $N(1)$ as the starting point for the fresh defect.}{Direct subtraction gives $228-210.1342$.}{Exercise 18, lecture slide 38.}
 \end{frame}
 
 % E6.20 Recover the order
@@ -1218,7 +1218,7 @@
 \pdfbookmark[2]{Predict and correct}{topic93}
 \begin{frame}{Predict and correct}
 \hypertarget{page93}{}\Testata{93}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 22.}} Use one annual Heun step on the original lake. Give the predicted stock, both rates and the accepted stock.\par\smallskip The first rate is 80. The predicted state 180 gives a rate of 48. Their mean is 64, so the accepted stock is 164.}{\Grafico{s43}}{The deviation factor is $1-0.4+0.08=0.68$, giving $300-200(0.68)=164$.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 22.}} Take one annual Heun step for $N'=120-0.4N$ from 100. Give the predicted stock, both rates and the accepted stock.\par\smallskip The first rate is 80. The predicted state 180 gives a rate of 48. Their mean is 64, so the accepted stock is 164.}{\Grafico{s43}}{The deviation factor is $1-0.4+0.08=0.68$, giving $300-200(0.68)=164$.}
 \BoardNote{Write the prediction and acceptance in different columns.}{Retain the original starting value for the correction.}{The deviation factor is $1-0.4+0.08=0.68$, giving $300-200(0.68)=164$.}{Exercise 22, lecture slide 45.}
 \end{frame}
 
@@ -1278,8 +1278,8 @@
 \pdfbookmark[2]{A misleading convergence rate}{topic98}
 \begin{frame}{A misleading convergence rate}
 \hypertarget{page98}{}\Testata{98}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 34.}} For the preceding population the week-four estimates at $h=0.5,0.25$ are 79.849432 and 79.964897. The exact stock is 80. Estimate the order and explain the result.\par\smallskip The logarithm to base two of $0.150568/0.035103$ is about 2.10. The rates at 20 and 80 agree, cancelling the leading term for this endpoint.}{\Grafico{s68}}{At week two the errors are about 2.00835 and 0.98897. Their ratio is close to two.}
-\BoardNote{Compare the two dates on the same grids.}{A single endpoint can conceal the leading error.}{At week two the errors are about 2.00835 and 0.98897. Their ratio is close to two.}{Exercise 34, lecture slide 70.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 34.}} For logistic growth from 20 with $K=100$ and $r=\ln2$ per week, the week-four estimates at $h=0.5,0.25$ are 79.849432 and 79.964897. The exact stock is 80. Estimate the order and explain the result.\par\smallskip The logarithm to base two of $0.150568/0.035103$ is about 2.10. The rates at 20 and 80 agree, cancelling the leading term for this endpoint.}{\Grafico{s68}}{At week two the absolute errors are about 2.00835 and 0.98897. Their ratio is close to two.}
+\BoardNote{Compare the two dates on the same grids.}{A single endpoint can conceal the leading error.}{At week two the absolute errors are about 2.00835 and 0.98897. Their ratio is close to two.}{Exercise 34, lecture slide 70.}
 \end{frame}
 
 % E6.38 Five correct measurements
@@ -1418,7 +1418,7 @@
 \SourceRow{238}{1768}{\href{\ArchiveURL}{L. Euler, Institutionum calculi integralis, volume I}}{14}{Slide 14}
 \SourceRow{292}{Error}{\href{\EulerURL}{Driscoll and Braun, Euler’s method}}{39}{Slide 39}
 \SourceRow{346}{Decay}{\href{\DiskURL}{Driscoll and Braun, Absolute stability}}{57}{Slide 57}
-\SourceRow{400}{AMM 05}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf}{Two tanks and a conserved total}}{51}{Slide 51}
+\SourceRow{400}{AMM 05}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/Slide/Modulo_05/Modulo_05_en.pdf\#page=75}{Two tanks and a conserved total}}{51}{Slide 51}
 \SourceRow{454}{Delay}{\href{\TongURL}{D. Tong, Mathematical Biology, chapter 1}}{64}{Slide 64}
 \SourceRow{508}{PINN}{\href{\LossURL}{Raissi, Perdikaris and Karniadakis, Physics Informed Deep Learning}}{83}{Slide 83}
 \SourceRow{562}{Lab}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/06/Laboratorio/README.md}{Module 06, numerical experiments in Python and R}}{20}{Slide 20}

@@ -201,7 +201,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W11": {
     "title": "Convergence with overshoot",
-    "setup": "For N′ = 90 − 0.3N, start at 100 fish and apply forward Euler with a four-year step.",
+    "setup": "Change the rates as in M06 exercise 12. For N′ = 90 − 0.3N, start at 100 fish and take four-year forward Euler steps.",
     "parts": [
       {
         "question": "What stock does the first update predict?",

@@ -44,3 +44,5 @@ If you reorder the lecture, update the indexes, the page references in both sour
 Slide 20 contains four internal links to slides 21–24. Each target has a return link. Check these destinations if the sequence changes. The two extra site drawings for steps one and five are exported alongside the topic figures. Run `python3 Sorgenti/euler_figures.py` only when regenerating the TikZ source from the diagram program.
 
 The laboratory contains new implementations in Python and R. The [exercise index](../Laboratorio/README.md) maps their functions to the booklet. The numerical results are calculated from the stated models.
+
+The 84 TikZ drawings include separate tables for exercises 9, 12 and 19. The blue curve on slides 66–67 samples the level set through (1.2, 1) by bisection on rays from the centre. The amber line uses simultaneous Euler steps. The Lecture 11 page numbers are inherited references. The earlier English AMM 02 is available at the link above.

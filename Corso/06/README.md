@@ -28,9 +28,11 @@ Open [index.html](index.html) to study the lecture or [choose a step](index.html
 | 06.5 | [68–83](Slide/Modulo_06/Modulo_06_en.pdf#page=68) | Can a curve pass every observation and miss the slope? | 34, 38 |
 | Problem class | [84–99](Slide/Modulo_06/Modulo_06_en.pdf#page=84) | What would independently test this answer? | Sixteen worked examples |
 
-For a shorter lecture, use slides 3–12 and 17–26. Open the [four choices on slide 20](Slide/Modulo_06/Modulo_06_en.pdf#page=20). Ask for a prediction before revealing each plot. Return to the year-four comparison on 41–44. Close with the five annual observations on 78–83.
+For a shorter lecture, use slides 3–12 and 17–26. Open the [four choices on slide 20](Slide/Modulo_06/Modulo_06_en.pdf#page=20). Ask for a prediction before revealing each plot. Use [the second annual step](index.html#lezione/N6.18) on slides 35–38. The signed error is the estimate minus the exact stock. Split it into the part inherited from the preceding year and a new defect. Compare absolute errors at year four on 41–44. Close with the five annual observations on 78–83.
 
-For a systems class, compare the dye calculations on 51–56 with the exact solutions from Module 05. Move to the stability disk on 57–58. Test the free spring on 59–62 and verify the alternative invariant at the board. Assign exercises 25–30.
+For the board comparison on page 4 of the course plan, open [exercise 14](index.html#secondLake) after slide 28. Ask for the two sketches before revealing the week-three comparison. Return to the first lake for the change of units on slide 30.
+
+For a systems class, compare the dye calculations on 51–56 with the exact solutions from Module 05. Move to the stability disc on 57–58. Test the free spring on 59–62 and verify the alternative invariant at the board. Assign exercises 25–30.
 
 For a population seminar, compare the two-cycle on slide 23, the biological delay on 63–65 and the predator-prey orbit on 66–67. Ask what is held fixed during grid refinement. Contrast the weekly example on 68–71 with the annual experiment on 72–83. The latter uses capacity 600 and initial stock 150, the reference problem for Module 07.
 
@@ -40,4 +42,4 @@ The [source map](Sorgenti/README.md#finding-an-earlier-example) locates the orig
 
 For analysis, see Driscoll and Braun on [Euler stepping](https://fncbook.com/euler/) and [absolute stability](https://fncbook.com/absstab-diffusion/). For the population models see [David Tong, Mathematical Biology](https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf), sections 1.1.2, 1.2 and 1.4.1. The final question leads into [Raissi, Perdikaris and Karniadakis, Physics Informed Deep Learning, Part I](https://arxiv.org/abs/1711.10561). All census data in this module are illustrative.
 
-The [ACQ layout](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones) is credited to Marzio De Corato and Danilo Bruschi. Course material carries the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) notice. The font licences are included in [the font directory](Sorgenti/comune/fonts).
+The [ACQ layout](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/7a9723aa740e248157c28226f346a4d023314423/Sorgenti/Modulo_02_en.tex) is credited to Marzio De Corato and Danilo Bruschi. Course material carries the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) notice. The font licences are included in [the font directory](Sorgenti/comune/fonts).

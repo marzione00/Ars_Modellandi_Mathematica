@@ -14,4 +14,4 @@ This table is the reference for new edits. Deviations in earlier pages must be r
 | Inverse problems | Distinguish measurements, fitted values and held-out predictions. | State the fitted parameters, fixed data and normalisation used in the loss. |
 | Circuits | $a_j$ denotes an amplitude and $p_j=\lvert a_j\rvert^2$ a probability. | State the measurement basis, normalisation and the map from probability to stock. |
 
-In M06, preserve the sign convention used in the derivation until the worked examples have been checked. The comparison pages use prediction minus reference. See [Q01](questions.md).
+In [M06](Modulo_06/README.md), $e_n=Y_n-y(t_n)$ is the signed error. The defect $d_{n+1}$ uses the same subtraction after one step from the true state. The rate defect is $d_{n+1}/h$. Use absolute errors in ratios. The deviation $D_n=Y_n-K$ compares the computed stock with equilibrium, a different reference. See [Q01](questions.md).
