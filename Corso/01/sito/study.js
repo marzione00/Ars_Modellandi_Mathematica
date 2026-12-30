@@ -4,13 +4,13 @@ const route=t=>'#lezione/'+t.id;
 const docPath=(name,p)=>'Slide/Modulo_01/'+name+'.pdf#page='+p;
 const problem=(n,solutions=false)=>docPath(solutions?'AMM_01_Solutions':'AMM_01_Practice',3+Math.floor((n-1)/2));
 function link(text,href){const a=document.createElement('a');a.textContent=text;a.href=href;return a}
-let active=topics[3],mode='All';
+let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
  return topics.filter(t=>(
    mode==='All'||mode==='Core'&&t.group!=='Class'&&t.tag!=='Extension'||
    mode==='Class'&&t.group==='Class'||mode==='Extension'&&t.tag==='Extension')
-   &&[t.title,t.id,t.group,t.question,t.answer].join(' ').toLowerCase().includes(q));
+   &&[t.title,t.id,t.group,t.question].join(' ').toLowerCase().includes(q));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
@@ -32,7 +32,7 @@ function show(scroll){
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  const part={'#modulo/1/0':0,'#modulo/1/1':14,'#modulo/1/2':26,'#modulo/1/3':39};
- active=topics.find(t=>t.id===key)||topics[part[location.hash]??3];
+ active=topics.find(t=>t.id===key)||topics[part[location.hash]??0];
  const t=active;
  byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
  byId('question').textContent=t.question;byId('reveal').open=false;
@@ -58,13 +58,14 @@ show(location.hash.startsWith('#lezione/'));
 function simulate(cx,cy,x,y,n){
  const R=(x===0&&y===0)?2:Math.max(2,Math.hypot(cx,cy));
  const samples=[],seen=new Map();
+ const exact=[cx,cy,x,y].every(Number.isSafeInteger) && R<=6;
  let status='No escape detected by step '+n+'. The test is inconclusive.',reason='open';
  for(let j=0;j<=n;j++){
   const r=Math.hypot(x,y),key=x+','+y;
   samples.push([j,x,y,r]);
   if(r>R){status='Escape at step '+j+'. The modulus exceeds '+R+'.';reason='escape';break}
-  // Only the integer presets permit an exact repetition argument here.
-  if(Number.isInteger(cx)&&cy===0&&seen.has(key)){
+  // With Gaussian integer data and R <= 6, all pre-escape updates are exact.
+  if(exact&&seen.has(key)){
    const period=j-seen.get(key);
    status='The value at step '+seen.get(key)+' returns at step '+j+'. The least period of this cycle is '+period+'.';
    reason='period';break;

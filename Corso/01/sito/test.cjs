@@ -20,7 +20,7 @@ const context=vm.createContext({document,window,location});
 vm.runInContext(local('topics.js')+'\n'+local('study.js'),context);
 const topics=vm.runInContext('topics',context);
 assert.equal(elements.catalogue.children.length,49);
-assert.equal(elements.figure.src,'sito/figures/M1.04.svg');
+assert.equal(elements.figure.src,'sito/figures/M1.01.svg');
 for(const t of topics){
  location.hash='#lezione/'+t.id;
  window.hashchange();
@@ -52,3 +52,9 @@ for(const [parameter,start,steps,text] of [[4,0,14,'inconclusive'],[4,0,15,'Esca
  assert(elements.verdict.textContent.includes(text),text);
 }
 console.log('Study routes, filter states, exercise links and orbit examples passed.');
+
+// A real integer parameter alone cannot certify that two rounded iterates are equal.
+assert.equal(context.simulate(0,0,.5,0,30).reason,'open');
+assert.equal(context.simulate(-6,0,3,0,3).reason,'period');
+assert.equal(context.simulate(-6,0,0,0,3).samples.at(-1)[0],1);
+assert.equal(context.simulate(0,0,3,0,3).samples.at(-1)[0],0);

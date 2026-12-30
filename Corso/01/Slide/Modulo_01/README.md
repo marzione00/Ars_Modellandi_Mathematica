@@ -2,7 +2,7 @@
 
 [Open offline](../../index.html) · [Lecture](Modulo_01_en.pdf) · [Notes](Modulo_01_notes_en.pdf) · [Problems](AMM_01_Practice.pdf) · [Solutions](AMM_01_Solutions.pdf) · [Laboratory](../../Laboratorio/README.md)
 
-The first 39 codes and pages 1–85 retain their source references. Pages 86–105 form the new problem class. Page 106 indexes the examples. Follow the four units below, using the last column to select optional material. Every code opens a question and a worked answer in the offline edition.
+The first 39 codes and pages 1–85 retain their source references. Pages 86–105 form the problem class. Page 106 indexes the examples. Follow the four units below, using the last column to select optional material. Every code opens a question and a worked answer in the offline edition.
 
 
 ## 01.1 · Coordinates and arithmetic
@@ -42,7 +42,7 @@ The first 39 codes and pages 1–85 retain their source references. Pages 86–1
 | [M1.21](../../index.html#lezione/M1.21) | The logarithm | [44](Modulo_01_en.pdf#page=44) | [44](Modulo_01_notes_en.pdf#page=44) | Extension |
 | [M1.22](../../index.html#lezione/M1.22) | Complex derivatives | [45–46](Modulo_01_en.pdf#page=45) | [45–46](Modulo_01_notes_en.pdf#page=45) | Extension |
 | [M1.23](../../index.html#lezione/M1.23) | Local geometry | [47](Modulo_01_en.pdf#page=47) | [47](Modulo_01_notes_en.pdf#page=47) | Extension |
-| [M1.24](../../index.html#lezione/M1.24) | Domain coloring | [48–49](Modulo_01_en.pdf#page=48) | [48–49](Modulo_01_notes_en.pdf#page=48) | Extension |
+| [M1.24](../../index.html#lezione/M1.24) | Domain colouring | [48–49](Modulo_01_en.pdf#page=48) | [48–49](Modulo_01_notes_en.pdf#page=48) | Extension |
 | [M1.25](../../index.html#lezione/M1.25) | Sampling a map | [50](Modulo_01_en.pdf#page=50) | [50](Modulo_01_notes_en.pdf#page=50) | Extension |
 | [M1.26](../../index.html#lezione/M1.26) | Sampled rotations | [51–52](Modulo_01_en.pdf#page=51) | [51–52](Modulo_01_notes_en.pdf#page=51) | Extension |
 
@@ -81,8 +81,8 @@ The first 39 codes and pages 1–85 retain their source references. Pages 86–1
 
 ## Reading
 
-The original lecture is [Complex numbers, Trigonometry and Fractals](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Numeri_complessi/fractal_slides_python_figures_v4_complex_functions/Presentation_extended_fixed_v10.pdf) by Marzio De Corato. This edition develops a single quadratic throughout, adds models for sensing and sampled motion, and connects Newton iteration to the opening problem. All diagrams were redrawn in TikZ and PGF.
+The source lecture is *Complex numbers, Trigonometry and Fractals* by Marzio De Corato. The source page references in the notes refer to that original. The [earlier English edition](../../../../Slide/Modulo_01/Modulo_01_en.pdf) shares the first 85 slide numbers with this edition. This edition develops a single quadratic throughout, adds models for sensing and sampled motion, and connects Newton iteration to the opening problem. All diagrams were redrawn in TikZ and PGF.
 
-For the quadratic connectedness criterion, see Mikhail Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1, Theorems 1.2 and 1.4.
+For the connectedness criterion and the critical point theorem, see Mikhail Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1, Theorem 1.2 on p. 9 and Theorem 1.4 on p. 12. Figure 1.2 on p. 10 shows the rabbit.
 
 [AMM source library](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones) · [ACQ design reference](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones)

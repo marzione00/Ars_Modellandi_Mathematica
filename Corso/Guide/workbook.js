@@ -1,6 +1,6 @@
 window.AMM_WORKBOOK = [
 {
- "meeting":1,"title":"The image of a square","page":9,
+ "meeting":1,"title":"The image of a square","page":13,
  "given":"Multiply every point of the unit square with vertices 0, 1, 1 + i and i by z = 3 + 4i.",
  "tasks":[
   ["Predict the orientation of the image. Calculate the four vertices in order and mark the images of the two unit sides.","The vertices become 0, 3 + 4i, −1 + 7i and −4 + 3i. The sides from zero are (3, 4) and (−4, 3). The second is a positive quarter turn of the first, so orientation is preserved."],
@@ -9,7 +9,7 @@ window.AMM_WORKBOOK = [
  "options":[["3 − 4i","Conjugation reverses the angle but multiplies the length by 5 again. Check the product with z."],["(3 − 4i)/25","The product with z is (9 + 16)/25 = 1. This reverses the rotation and divides lengths by 5."],["(3 + 4i)/25","This corrects the scale but repeats the original rotation. Which sign reverses it?"]],"correct":1
 },
 {
- "meeting":2,"title":"A point on the escape boundary","page":61,
+ "meeting":2,"title":"A point on the escape boundary","page":57,
  "given":"Start at z₀ = 0 and iterate zₙ₊₁ = zₙ² + c. In the first experiment use c = −2. In the second use c = 2.",
  "tasks":[
   ["Write the first four values, including the start, for each parameter. What would a test based only on the first step report?","For −2 the values are 0, −2, 2, 2. For 2 they are 0, 2, 6, 38. Both first iterates have modulus 2, so the first modulus alone cannot decide escape."],

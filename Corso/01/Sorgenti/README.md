@@ -2,13 +2,13 @@
 
 The PDFs are ready to use. To edit or rebuild them, use a full TeX Live installation with XeLaTeX, Beamer, TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox and ragged2e. Python 3 and PyMuPDF are needed for the post-processing step. Node.js is optional for the study page tests.
 
-Run the following command at the root of the extracted archive.
+Run the following command at the root of the extracted course repository.
 
 ```bash
-bash build.sh 01
+bash Corso/01/build.sh 01
 ```
 
-The script compiles in a temporary directory, copies the four PDFs into Slide/Modulo_01, mirrors the slide bookmarks in the notes, exports the new vector previews, runs the lab and validates both pairs of documents. It replaces the output files in this archive.
+The script compiles in a temporary directory, copies the four PDFs into Slide/Modulo_01, mirrors the slide bookmarks in the notes, exports the new vector previews, runs the lab and validates both pairs of documents. It replaces the output files in this module.
 
 | File | Edit here |
 | --- | --- |
@@ -22,5 +22,7 @@ The script compiles in a temporary directory, copies the four PDFs into Slide/Mo
 | [../sito/topics.json](../sito/topics.json) | Website questions, answers, topic identifiers and page mapping |
 
 Lecture layout uses Chakra Petch for headings, IBM Plex Sans for prose, IBM Plex Mono for labels and Latin Modern Math for mathematics. Exercise sheets use dark ink on white for printing. Relative paths assume that XeLaTeX starts in Sorgenti.
+
+The build uses the root portal to validate cross-module links. After editing topics, regenerate the shared index and source archive from the repository root with `python3 strumenti/course_index.py` and `python3 strumenti/pacchetto.py`.
 
 To repeat only the document checks, run `python3 Slide/Modulo_01/verify.py` from the package root. The test verifies page counts, outlines, on-page text, image types, navigation destinations and the exercise pair. It does not evaluate mathematical proofs.

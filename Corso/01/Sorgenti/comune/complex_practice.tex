@@ -108,9 +108,11 @@
 \AMMplane{2}{%
 \draw[ar,primary] (0,0)--(-1,-1);
 \draw[secondary,line width=.8pt,->] (0:0.72) arc[start angle=0,end angle=-135,radius=0.72cm];
-\node[anchor=center,text=writing] at (-1.42,-1.28) {$z$};
+\node[anchor=center,text=writing] at (-1.29,-1.21) {$z$};
 \node[anchor=center,text=writing] at (-1.4,1.46) {$\mathrm{II}$};
 \node[anchor=center,text=writing] at (1.4,1.46) {$\mathrm{I}$};
+\node[text=primary] at (-1.4,-1.77) {$\mathbf{III}$};
+\node[text=writing] at (1.4,-1.77) {$\mathrm{IV}$};
 
 }}
 \expandafter\def\csname AMMfig10\endcsname{%
@@ -155,11 +157,16 @@
 }}
 \expandafter\def\csname AMMfig14\endcsname{%
 \AMMplane{0}{%
-\draw[ar,primary] (0,0)--(1,1);
-\draw[secondary,line width=.8pt,->] (0:0.65) arc[start angle=0,end angle=45,radius=0.65cm];
-\node[anchor=center,text=writing] at (1.34,1.28) {$1+i$};
-\node[anchor=center,text=writing] at (-1.31,-1.4) {$\theta=\pi/4$};
-
+\draw[guide] (0,0) circle[radius=1.69cm];
+\foreach \k in {1,...,6}{
+ \fill[primary] ({45*\k}:1.69) circle[radius=1.8pt];
+ \node[text=primary,font=\scriptsize] at ({45*\k-10}:1.94) {$\k$};
+}
+\draw[ar,primary] (0,0)--(45:1.69);
+\draw[ar,secondary] (0,0)--(270:1.69);
+\draw[secondary,->,line width=.75pt] (0:.72) arc(0:270:.72);
+\node[anchor=west,text=secondary] at (.21,-1.47) {$-i$};
+\node[anchor=west] at (.32,-.69) {$|z^6|=8$};
 }}
 \expandafter\def\csname AMMfig15\endcsname{%
 \AMMplane{1}{%
@@ -568,6 +575,8 @@
 \fill[primary] (1.47224,0.85) circle[radius=1.9pt];
 \fill[primary] (0.85,1.47224) circle[radius=1.9pt];
 \fill[primary] (1.04095e-16,1.7) circle[radius=1.9pt];
+\draw[secondary,line width=.9pt] (0.85,1.47224) circle[radius=3.7pt];
+\node[anchor=east,text=writing] at (0.61,1.82) {$z_2=w_1$};
 \fill[secondary] (-0.85,1.47224) circle[radius=1.9pt];
 \fill[secondary] (-1.7,2.0819e-16) circle[radius=1.9pt];
 \draw[secondary,line width=.8pt,->] (30:0.81) arc[start angle=30,end angle=60,radius=0.81cm];
@@ -632,15 +641,20 @@
 
 }}
 \expandafter\def\csname AMMfig63\endcsname{%
-\AMMplane{1}{%
-\draw[ar,primary] (0,0.05)--(0.97,0.05);
-\draw[ar,secondary] (1.02,0.05)--(1.96,0.05);
-\fill[primary] (0,0) circle[radius=1.9pt];
-\fill[primary] (1,0) circle[radius=1.9pt];
-\fill[primary] (2,0) circle[radius=1.9pt];
-\node[anchor=center,text=writing] at (1.23,0.57) {$0,1,2,5,\dots$};
-
-}}
+\begin{tikzpicture}[x=1.08cm,y=.69cm,>=Latex,font=\small]
+\path[use as bounding box] (-.7,-.85) rectangle (4.11,5.94);
+\draw[thinrule,step=1] (0,0) grid (3,5);
+\draw[dimline,->] (-.24,0)--(3.84,0) node[above] {$n$};
+\draw[dimline,->] (0,-.17)--(0,5.78) node[right] {$|z_n|$};
+\draw[secondary,dashed,thick] (-.15,2)--(3.4,2) node[right] {$R$};
+\foreach \k/\v in {0/0,1/1,2/2,3/5}{
+ \draw[primary,very thick] (\k,0)--(\k,\v);
+ \fill[primary] (\k,\v) circle[radius=2.3pt];
+ \node[below,text=writing] at (\k,-.05) {$\k$};
+}
+\foreach \h in {1,2,5}{\node[left,text=writing] at (0,\h) {$\h$};}
+\draw[secondary,->,thick] (2.14,2.4) -- (2.85,4.74);
+\end{tikzpicture}}
 \expandafter\def\csname AMMfig64\endcsname{%
 \AMMplane{0}{%
 \draw[guide] (0,0) circle[radius=1.55cm];

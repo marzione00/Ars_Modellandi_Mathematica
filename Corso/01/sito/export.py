@@ -24,7 +24,11 @@ with fitz.open(folder/'Modulo_01_en.pdf') as d:
   p=d[r['figure']-1]
   assert not p.get_images()
   # Restrict the viewport to the right-hand drawing of the selected Beamer frame.
-  p.set_cropbox(fitz.Rect(258,56,442,207))
+  # A two-line caption starts higher up the page. Stop before its amber rule.
+  rules=[item['rect'] for item in p.get_drawings()
+         if 18<item['rect'].x0<19 and 217<item['rect'].y1<219]
+  assert len(rules)==1, r['id']
+  p.set_cropbox(fitz.Rect(258,56,442,min(207,rules[0].y0-1)))
   svg=p.get_svg_image(text_as_path=True)
   (dst/(r['id']+'.svg')).write_text(svg,encoding='utf-8')
  print('Vector drawings and note bookmarks ready.',len(data),'study topics.')
