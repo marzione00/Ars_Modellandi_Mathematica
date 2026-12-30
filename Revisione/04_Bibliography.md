@@ -1,0 +1,15 @@
+# Source register
+
+For each externally attributed result retain the author, work, stable locator and precise claim. Distinguish the origin of a classroom example from a source establishing a theorem. Keep a separate record of diagram authorship and software licences.
+
+| Material | Starting point | Verification task |
+| --- | --- | --- |
+| Earlier lectures | [Pinned source history](../archivio/README.md) | Compare quoted slide numbers with the pinned edition and check the claim itself. |
+| Complex iteration | [Lecture source](../Corso/01/Sorgenti/Modulo_01_en.tex) | Separate the escape estimate from the connectedness theorem and from statements about a boundary. |
+| First-order equations and populations | [Historical readings](../sito/catalogo.js) | Check dates, names, original data and translations against primary sources. Distinguish illustrative parameters from observations. |
+| Systems and transforms | [M04](../Corso/04/README.md) and [M05](../Corso/05/README.md) | Check domains, assumptions on transforms and scope of stability claims. |
+| Numerical methods and learning | [M06](../Corso/06/README.md), [M07](../Corso/07/README.md), [M08](../Corso/08/README.md) | Identify the method, benchmark and exact validation protocol for each performance claim. |
+| Circuits | [M09](../Corso/09/README.md) and [M10](../Corso/10/README.md) | Trace gate conventions and distinguish simulations from hardware measurements. |
+| Guide and portal | [Guide data](../Corso/Guide/README.md), [site](../sito/README.md) | Match every reference to the edition named by the link. Verify chronology and distinguish external reading from required prior knowledge. |
+
+The initial register sets the verification tasks. Each module report records which sources were actually checked, including any inaccessible edition or unresolved reference.

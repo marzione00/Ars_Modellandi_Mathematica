@@ -1,0 +1,23 @@
+# Entry and exit checks
+
+Use the questions to check the teaching order against the [fifteen meetings](../Corso/Guide/meetings.js). The right-hand column is a proposed test of understanding. A reader who cannot answer it needs a worked bridge before the next use of that result.
+
+| Module | Meetings | Entry knowledge | Student should be able to explain |
+| --- | --- | --- | --- |
+| 01 | 1–2 | Cartesian coordinates, real quadratics, similar triangles and basic trigonometry | Why a non-zero multiplier rotates and scales, how to list all roots and what an escape test certifies |
+| 02 | 3–4 | Differentiation, integration, logarithms and initial values | Which solutions division may discard and how an initial value selects a curve |
+| 03 | 5–6 | M01 complex roots and M02 scalar ODEs | Why a quota changes equilibria and why a resonant trial needs a factor of time |
+| 04 | 7–8 | Linear equations, matrix products and the scalar modes from M03 | Which combinations of states reveal growth or conservation |
+| 05 | 9–10 | Integration by parts, partial fractions, M03 forcing and M04 balances | Where initial conditions enter a transform and how a repeated pole changes the response |
+| 06 | 11 | A tangent approximation, M01 iteration and M02 exact reference solutions | Why an oscillation may be a time-step artefact |
+| 07 | 12 | Chain rule, M06 residuals and numerical error | What the loss samples and what may occur between the sample dates |
+| 08 | 13 | M02 logistic solution, M04 observations and M07 fitting | Which measurements distinguish two parameter choices |
+| 09 | 14 | M01 phase, conjugation and modulus, M04 matrix multiplication | Why coherent alternatives must be added before squaring |
+| 10 | 15 | M02 normalisation, M08 prediction and M09 measurement | How to obtain a population from a circuit and test it outside the fitted interval |
+
+## Transitions to examine explicitly
+
+- Before 06, solve one decay equation exactly and then step it numerically. Identify the two quantities being subtracted.
+- Before 07, construct a curve that agrees at the observation dates and differs between them. Test its derivative as well.
+- Before 09, return to the last example of M01 and compute the two squared moduli before introducing gate notation.
+- Treat differentiation of complex functions, complex dynamics and fractal dimension as extensions of M01. State the extra assumptions locally. Avoid making them hidden entry requirements for M02.
