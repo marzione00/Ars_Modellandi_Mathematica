@@ -6,7 +6,7 @@ Use the questions to check the teaching order against the [fifteen meetings](../
 | --- | --- | --- | --- |
 | 01 | 1–2 | Cartesian coordinates, real quadratics, similar triangles and basic trigonometry | Why a non-zero multiplier rotates and scales, how to list all roots and what an escape test certifies |
 | 02 | 3–4 | Differentiation, substitution in integrals, partial fractions, exponentials and logarithms | How a datum selects a branch, which solutions division removes and how a second count tests a law |
-| 03 | 5–6 | M01 complex roots and M02 scalar ODEs | Why a quota changes equilibria and why a resonant trial needs a factor of time |
+| 03 | 5–6 | M01 complex exponentials and M02 integrating factors, uniqueness and scalar equilibria | Why a fixed quota changes the threshold, which solution the reciprocal excludes and how zero displacement can hide increasing energy |
 | 04 | 7–8 | Linear equations, matrix products and the scalar modes from M03 | Which combinations of states reveal growth or conservation |
 | 05 | 9–10 | Integration by parts, partial fractions, M03 forcing and M04 balances | Where initial conditions enter a transform and how a repeated pole changes the response |
 | 06 | 11 | A tangent approximation, M01 iteration and M02 exact reference solutions | Why an oscillation may be a time-step artefact |

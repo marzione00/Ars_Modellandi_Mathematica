@@ -8,8 +8,8 @@ const topics = [
   "figure": 4,
   "tag": "Worked example",
   "exercise": 1,
-  "question": "Where does annual recruitment equal the catch of 80?",
-  "answer": "Solve 0.6N − 0.001N² = 80. The factors (N − 200)(N − 400) give two stocks. Between them recruitment exceeds the quota.",
+  "question": "At what stocks does 0.6N − 0.001N² equal a quota of 80 fish per year?",
+  "answer": "The net rate is 0.001(N − 200)(400 − N). Recruitment exactly meets the quota at 200 and 400 fish. Between those stocks the lake gains fish.",
   "keys": [
    "402",
    "403"
@@ -25,8 +25,8 @@ const topics = [
   "figure": 6,
   "tag": "Core",
   "exercise": 2,
-  "question": "Why can two lakes with the same capacity have different thresholds?",
-  "answer": "Both the intrinsic growth rate and the quota enter the fraction removed per unit of potential growth. The capacity alone leaves that fraction undetermined.",
+  "question": "Why do two lakes with K = 600 have different fishing thresholds?",
+  "answer": "The scaled quota h = H/(rK) is 0.16 for r = 1 and H = 96, but 2/9 for r = 0.6 and H = 80. The fraction of peak recruitment removed is 4h. The lower equilibria are 120 and 200 fish respectively.",
   "keys": [
    "calibration",
    "divide"
@@ -76,7 +76,7 @@ const topics = [
   "figure": 11,
   "tag": "Extension",
   "exercise": 4,
-  "question": "How fast does the solution approach −2 as x grows?",
+  "question": "How fast does y = 1 − 3x³/(x³ + 2) approach −2 as x grows?",
   "answer": "Subtract −2 from 1 − 3x³/(x³ + 2). The gap is 6/(x³ + 2), which decays as 6/x³.",
   "keys": [
    "431"
@@ -109,7 +109,7 @@ const topics = [
   "figure": 15,
   "tag": "Worked example",
   "exercise": 6,
-  "question": "Why is the integrating factor one for the third Riccati example?",
+  "question": "For y′ = y² + 2y/x + 2/x², why is the integrating factor one after subtracting −1/x?",
   "answer": "With the reference −1/x the coefficient is 2(−1/x) + 2/x = 0. Hence u′ = −1, so u = C − x.",
   "keys": [
    "434",
@@ -126,7 +126,7 @@ const topics = [
   "figure": 16,
   "tag": "Worked example",
   "exercise": 6,
-  "question": "What is the slope at x = 1 for the branch through (1,0)?",
+  "question": "What slope does y = −1/x + 1/(2 − x) have at (1, 0)?",
   "answer": "The derivative is 1/x² + 1/(2 − x)². At 1 it equals 2. Substituting y = 0 into the original rate gives the same value.",
   "keys": [
    "436"
@@ -192,7 +192,7 @@ const topics = [
   "figure": 23,
   "tag": "Worked example",
   "exercise": 9,
-  "question": "What happens to 200 fish if the initial stock falls by one fish?",
+  "question": "With N′ = 0.001(N − 200)(400 − N), what changes if a census counts 199 fish instead of 200?",
   "answer": "A stock of 199 lies below the unstable threshold. The fixed catch then exceeds natural recruitment, so the deterministic path declines further.",
   "keys": [
    "447",
@@ -209,7 +209,7 @@ const topics = [
   "figure": 25,
   "tag": "Worked example",
   "exercise": 10,
-  "question": "Why does the stock starting at 150 disappear before the straight-line estimate?",
+  "question": "For N′ = 0.6N − 0.001N² − 80 starting at 150 fish, why is the tangent estimate of 12 years too long?",
   "answer": "Recruitment falls as the stock falls, increasing the net loss. The exact depletion time is 5 ln(5/2), about 4.58 years.",
   "keys": [
    "449",
@@ -226,7 +226,7 @@ const topics = [
   "figure": 27,
   "tag": "Extension",
   "exercise": 11,
-  "question": "How quickly can an overdrawn lake pass through 300 fish?",
+  "question": "How long does a fall from 350 to 250 fish take when N′ = −ε − 0.001(N − 300)² and ε > 0?",
   "answer": "With a quota 90 + ε and a positive excess ε, the passage from 350 down to 250 takes 2 arctan(50√(0.001/ε))/√(0.001ε) years. The time diverges as ε approaches zero.",
   "keys": [
    "critical",
@@ -243,8 +243,8 @@ const topics = [
   "figure": 29,
   "tag": "Worked example",
   "exercise": 12,
-  "question": "Why take a second stock count when the initial catch is the same?",
-  "answer": "At 250 fish both rules have slope 7.5 fish per year. After five years the fixed quota gives about 295 fish and proportional harvesting gives about 272. A later count distinguishes the paths.",
+  "question": "At 250 fish both a fixed quota of 80 and a catch of 0.32N remove 80 fish per year. What would a survey five years later show?",
+  "answer": "With annual recruitment 0.6N − 0.001N² the initial net rate is 7.5 under both rules. Five years later the stocks are about 295 and 272. The catches are 80 and about 87 fish per year.",
   "keys": [
    "471",
    "472"
@@ -277,8 +277,8 @@ const topics = [
   "figure": 33,
   "tag": "Worked example",
   "exercise": 14,
-  "question": "How can the Bernoulli solution be checked using a ratio?",
-  "answer": "Divide y² + 4x² = 5x³ by x². The result is (y/x)² + 4 = 5x, the same equation obtained by separating the ratio.",
+  "question": "How does v = y/x recover the branch of 2xyy′ = 4x² + 3y² through (1, 1)?",
+  "answer": "Integrating 2v dv/(4 + v²) = dx/x gives 4 + v² = 5x. The datum selects y = x√(5x − 4) for x > 4/5. At the endpoint the original equation cannot hold with y = 0.",
   "keys": [
    "453",
    "454"
@@ -310,7 +310,7 @@ const topics = [
   "figure": 36,
   "tag": "Worked example",
   "exercise": 15,
-  "question": "Where does the nonzero solution through (1,1) cease to exist on the right?",
+  "question": "Where does the solution of y′ = y/x + (y/x)² through (1, 1) cease to exist on the right?",
   "answer": "Its denominator is 1 − ln x. The first positive zero to the right of 1 is e. The original coefficients remain regular there.",
   "keys": [
    "456",
@@ -327,7 +327,7 @@ const topics = [
   "figure": 38,
   "tag": "Core",
   "exercise": 16,
-  "question": "Where is the pole when the initial ratio is negative?",
+  "question": "Where is the pole of y′ = y/x + (y/x)² when y(1) = −1?",
   "answer": "With x₀ = 1 and v₀ = −1 the reciprocal is −1 − ln x. The pole lies at 1/e. The maximal interval containing one extends from 1/e to infinity.",
   "keys": [
    "logtime",
@@ -377,7 +377,7 @@ const topics = [
   "figure": 43,
   "tag": "Extension",
   "exercise": 18,
-  "question": "Why does the positive square-root slope have no invariant ray?",
+  "question": "Why does y′ = √(1 + (y/x)²) have no invariant ray?",
   "answer": "The required equality √(1 + v²) = v would imply 1 = 0 after squaring. The ratio increases throughout its domain.",
   "keys": [
    "461",
@@ -394,7 +394,7 @@ const topics = [
   "figure": 44,
   "tag": "Extension",
   "exercise": 18,
-  "question": "How does the parameter v recover the initial point?",
+  "question": "For y′ = √(1 + (y/x)²), how does the parameter v = y/x recover (1, 0)?",
   "answer": "At v = 0 the integral H vanishes. Then x = exp(0) = 1 and y = vx = 0. The slope there is 1.",
   "keys": [
    "463"
@@ -410,7 +410,7 @@ const topics = [
   "figure": 46,
   "tag": "Extension",
   "exercise": 19,
-  "question": "What is the positive right endpoint for y(1) = 1?",
+  "question": "For y′ = y/x − x/y with y(1) = 1, where does the positive branch end on the right?",
   "answer": "The squared ratio 1 − 2 ln x vanishes at √e. The original slope contains x/y, so this endpoint cannot be included.",
   "keys": [
    "464",
@@ -427,7 +427,7 @@ const topics = [
   "figure": 47,
   "tag": "Extension",
   "exercise": 19,
-  "question": "Can y increase while y/x decreases?",
+  "question": "On y = x√(1 − 2 ln x), can y increase while y/x decreases?",
   "answer": "Yes. For 0 < x < 1 on this branch the ratio exceeds one and is falling, while y′ = v − 1/v is positive.",
   "keys": [
    "466"
@@ -443,7 +443,7 @@ const topics = [
   "figure": 49,
   "tag": "Worked example",
   "exercise": 20,
-  "question": "What does a doubling of X and a rise of Y by a factor √2 identify?",
+  "question": "For X′ = aX and Y′ = bY, what does a doubling of X and a rise of Y by a factor √2 identify?",
   "answer": "The ratio of logarithmic changes is 1/2. This determines b/a but does not fix a or b without elapsed time.",
   "keys": [
    "467",
@@ -493,7 +493,7 @@ const topics = [
   "end": 56,
   "figure": 56,
   "tag": "Core",
-  "exercise": 22,
+  "exercise": 21,
   "question": "What is the Wronskian of exp(−t) and exp(−3t) at zero?",
   "answer": "The two state columns are (1, −1) and (1, −3). Their determinant is −2, so every pair of initial values determines unique coefficients.",
   "keys": [
@@ -512,7 +512,7 @@ const topics = [
   "figure": 58,
   "tag": "Worked example",
   "exercise": 23,
-  "question": "What fraction of the surviving cohort are adults at their peak?",
+  "question": "If A′ = 0.4J − 0.2A, what fraction of the surviving cohort are adults at the adult peak?",
   "answer": "The peak condition is 0.4J = 0.2A, hence A = 2J. Adults form two thirds of the surviving cohort.",
   "keys": [
    "342",
@@ -529,7 +529,7 @@ const topics = [
   "figure": 60,
   "tag": "Worked example",
   "exercise": 24,
-  "question": "How does doubling the initial seed count change the peak time?",
+  "question": "How does doubling the seed supply change the peak time when L′ + 0.4L = 300 exp(−0.4t) and L(0) = 0?",
   "answer": "It doubles the seedling curve to 600t exp(−0.4t). The derivative still changes sign at 2.5 months, so peak height doubles at the same time.",
   "keys": [
    "344",
@@ -545,8 +545,8 @@ const topics = [
   "end": 62,
   "figure": 62,
   "tag": "Core",
-  "exercise": 24,
-  "question": "For a double root r, find a solution starting at zero with slope one.",
+  "exercise": 27,
+  "question": "For a double characteristic root r, which solution starts at zero with slope one?",
   "answer": "The function t exp(rt) has the required data. Applying D − r once gives exp(rt) and applying it again gives zero.",
   "keys": [
    "346",
@@ -562,7 +562,7 @@ const topics = [
   "end": 64,
   "figure": 64,
   "tag": "Core",
-  "exercise": 25,
+  "exercise": 28,
   "question": "Where does the orbit of y″ + 4y = 0 starting at (1,0) first cross the velocity axis?",
   "answer": "The solution is cos(2t). At t = π/4 its position is zero and its velocity is −2, so the first crossing is (0, −2).",
   "keys": [
@@ -647,7 +647,7 @@ const topics = [
   "figure": 73,
   "tag": "Core",
   "exercise": 28,
-  "question": "What initial data select a cosine with no sine term?",
+  "question": "Which initial data for x″ + 4x = 0 select a cosine with no sine term?",
   "answer": "For x″ + 4x = 0 the sine coefficient is half the initial velocity. Zero initial velocity removes the sine term. Both initial data determine the energy.",
   "keys": [
    "sine",
@@ -661,11 +661,11 @@ const topics = [
   "title": "A repeated root in a cohort",
   "page": 74,
   "end": 75,
-  "figure": 75,
+  "figure": 74,
   "tag": "Worked example",
   "exercise": 24,
-  "question": "If two loss rates coincide, what happens to the difference of exponentials?",
-  "answer": "After division by the rate difference the limit is t exp(−kt). For 300t exp(−0.4t) the maximum occurs at 2.5 months.",
+  "question": "What happens to the seedling peak when the loss rate rises from 0.4 to 0.6 per month?",
+  "answer": "For input 300 exp(−0.4t) and initially no seedlings, the equal-rate peak is at 2.5 months. Raising the loss rate by δ gives a peak at ln(1 + δ/0.4)/δ. At δ = 0.2 it comes earlier, after 2.03 months.",
   "keys": [
    "cohort",
    "peak"
@@ -714,7 +714,7 @@ const topics = [
   "figure": 80,
   "tag": "Extension",
   "exercise": 29,
-  "question": "Why does the particular solution include a constant when the input is t²?",
+  "question": "Why does the quadratic trial for y″ + y′ − 2y = t² include a constant?",
   "answer": "Differentiation of the quadratic and linear terms produces constants. Matching the constant coefficient requires 2A + B − 2C = 0, giving C = −3/4.",
   "keys": [
    "368",
@@ -731,7 +731,7 @@ const topics = [
   "figure": 82,
   "tag": "Extension",
   "exercise": 29,
-  "question": "At rest at the origin, how does the vector field depend on the clock?",
+  "question": "For y″ + y′ − 2y = t², how does the vector field at (0, 0) depend on the clock?",
   "answer": "For the input t², the state derivative at (0,0) is (0,t²). It vanishes at time zero and equals (0,4) at time two.",
   "keys": [
    "370",
@@ -748,7 +748,7 @@ const topics = [
   "figure": 85,
   "tag": "Worked example",
   "exercise": 31,
-  "question": "Why does the oscillator grow despite purely imaginary roots?",
+  "question": "Why does y″ + 4y = exp(3t) give unbounded motion despite purely imaginary roots?",
   "answer": "The input exp(3t) generates exp(3t)/13. Every homogeneous correction remains bounded, so the growing term is forced.",
   "keys": [
    "372",
@@ -783,7 +783,7 @@ const topics = [
   "figure": 89,
   "tag": "Extension",
   "exercise": 33,
-  "question": "Find the amplitude of the periodic part of y″ + y′ − 2y = sin t.",
+  "question": "What is the amplitude of the periodic part of y″ + y′ − 2y = sin t?",
   "answer": "The cosine and sine coefficients are −1/10 and −3/10. Their Euclidean length is √10/10.",
   "keys": [
    "375",
@@ -800,7 +800,7 @@ const topics = [
   "figure": 91,
   "tag": "Extension",
   "exercise": 33,
-  "question": "For zero starting position, what velocity gives a bounded response?",
+  "question": "For y″ + y′ − 2y = sin t with y(0) = 0, which velocity gives a bounded response?",
   "answer": "Cancel the growing mode. A decaying coefficient of 0.1 cancels the initial position of the periodic part. The initial slope is −0.3 − 0.2 = −0.5.",
   "keys": [
    "377",
@@ -817,7 +817,7 @@ const topics = [
   "figure": 93,
   "tag": "Core",
   "exercise": 34,
-  "question": "What distinguishes the rest responses to cos t and cos 2t for natural frequency 2?",
+  "question": "How do the responses from rest at zero to cos t and cos 2t differ when the natural frequency is 2?",
   "answer": "The first is bounded by 2/3. The second is t sin(2t)/4 and attains successively larger magnitudes because the input matches the natural frequency.",
   "keys": [
    "379",
@@ -834,8 +834,8 @@ const topics = [
   "figure": 94,
   "tag": "Core",
   "exercise": 35,
-  "question": "Why does an undamped resonant oscillator gain energy over a cycle?",
-  "answer": "At t = nπ the displacement is zero and the velocity is nπ/2. The energy is n²π²/8. The work supplied in the next cycle grows with n.",
+  "question": "For x″ + 4x = cos(2t) from rest at zero, how much work does the force supply during the third cycle?",
+  "answer": "At t = nπ we have x = 0 and v = nπ/2. For unit mass E = n²π²/8. The third cycle contributes E₃ − E₂ = 5π²/8.",
   "keys": [
    "work",
    "period"
@@ -869,8 +869,8 @@ const topics = [
   "figure": 100,
   "tag": "Extension",
   "exercise": 36,
-  "question": "Can a short record distinguish exact resonance from beats?",
-  "answer": "For fixed time the nearby response tends to the resonant response. At a detuning of 0.2 the first return of the envelope to zero occurs only after 10π time units.",
+  "question": "Why might six time units of displacement data at ν = 1.98 look resonant when the natural frequency is 2?",
+  "answer": "The driving phases differ by just 0.12 radians at t = 6. The first envelope zero after the start is at 100π. For ν = 1.8 it comes at 10π. At that time the two drives at 1.8 and 2 give equal positions but different velocities.",
   "keys": [
    "window",
    "detune"
@@ -903,7 +903,7 @@ const topics = [
   "figure": 104,
   "tag": "Extension",
   "exercise": 37,
-  "question": "Why does the amplitude factor exceed 1 for the inventory path?",
+  "question": "Why does the amplitude factor exceed 1 for an inventory deviation starting at x = 1, v = 0 with ω = 1 and ζ = 1/4?",
   "answer": "The cosine coefficient is 1 and the sine coefficient is 1/√15. The length of this coefficient pair is 4/√15, about 1.033.",
   "keys": [
    "359",
@@ -920,7 +920,7 @@ const topics = [
   "figure": 106,
   "tag": "Extension",
   "exercise": 37,
-  "question": "How long after the first shortage does the next positive maximum occur?",
+  "question": "For ωd = √15/4, how long after the deepest shortage does the next positive maximum occur?",
   "answer": "Adjacent extrema are separated by π/ωd. With ωd = √15/4 this is 4π/√15, about 3.24 time units.",
   "keys": [
    "361",
@@ -937,7 +937,7 @@ const topics = [
   "figure": 108,
   "tag": "Extension",
   "exercise": 38,
-  "question": "What does a ratio of 0.197 between consecutive positive peaks imply?",
+  "question": "In free underdamped motion, what does a ratio of 0.197 between consecutive positive peaks imply?",
   "answer": "The logarithmic decrement is ln(1/0.197) ≈ 1.625. Dividing by √(4π² + 1.625²) gives a damping ratio near 0.25.",
   "keys": [
    "363",
@@ -954,8 +954,8 @@ const topics = [
   "figure": 110,
   "tag": "Core",
   "exercise": 39,
-  "question": "Does the maximum displacement occur at the undamped natural frequency?",
-  "answer": "For x″ + 2γx′ + 4x = cos(νt) and 0 < γ < √2 the peak occurs at √(4 − 2γ²). For larger damping the maximum occurs at zero frequency.",
+  "question": "For x″ + 2γx′ + 4x = cos(νt) with γ > 0, where is the largest steady displacement?",
+  "answer": "For 0 < γ < √2 the peak frequency is √(4 − 2γ²). For γ ≥ √2 it is zero, including equality. Free oscillations persist for γ < 2. At γ = 1 the undamped, free damped and peak frequencies are 2, √3 and √2.",
   "keys": [
    "response",
    "shift"
@@ -1007,8 +1007,8 @@ const topics = [
   "figure": 117,
   "tag": "Core",
   "exercise": 28,
-  "question": "Why record velocity alongside position?",
-  "answer": "The free oscillator passes the origin twice per cycle with opposite velocities. A position and velocity determine a unique state. For a prescribed time-dependent force the phase of the drive also matters.",
+  "question": "For x″ + 4x = 0 starting at (1, 0), what is the state each time x crosses zero?",
+  "answer": "The two crossings per period are (0, −2) and (0, 2). The energy stays at 2, so the orbit never passes through (0, 0). With an external periodic force, the acceleration also depends on the phase of the drive.",
   "keys": [
    "portrait",
    "transfer"
@@ -1024,8 +1024,8 @@ const topics = [
   "figure": 119,
   "tag": "Problem class",
   "exercise": 1,
-  "question": "What ten-year changes would the two initial tangents predict?",
-  "answer": "The stocks begin at 150 and 250 fish. Subtract the quota of 80 from 67.5 and 87.5. Extending those slopes for ten years gives changes of −125 and +75 fish. The exact law updates the slope with the stock.",
+  "question": "For N′ = 0.6N − 0.001N² − 80, what ten-year changes would the initial tangents at 150 and 250 fish predict?",
+  "answer": "The stocks begin at 150 and 250 fish. Subtract the quota of 80 from 67.5 and 87.5. Extending those slopes for ten years gives changes of −125 and +75 fish. The exact law updates the slope with the stock. The stopped model gives about 0 and 342 fish at year ten.",
   "keys": [
    "e1"
   ],
@@ -1088,7 +1088,7 @@ const topics = [
   "figure": 123,
   "tag": "Problem class",
   "exercise": 9,
-  "question": "How long does it take a stock of 250 to reach 350 at a fixed catch of 80?",
+  "question": "For N′ = 0.001(N − 200)(400 − N), how many years does recovery from 250 to 350 fish take?",
   "answer": "The ratio (N − 200)/(400 − N) grows from 1/3 to 3 at an exponential rate of 0.2 per year. The time is 5 ln 9, about 10.99 years.",
   "keys": [
    "e9"
@@ -1104,7 +1104,7 @@ const topics = [
   "figure": 124,
   "tag": "Problem class",
   "exercise": 10,
-  "question": "What is the first depletion time for 150 fish at the same fixed catch?",
+  "question": "For N′ = 0.001(N − 200)(400 − N), when must fishing stop if N(0) = 150?",
   "answer": "The ratio (N − 200)/(400 − N) falls from −1/5 to −1/2. Its magnitude increases by a factor 2.5. Fishing must stop after 5 ln(2.5), about 4.58 years.",
   "keys": [
    "e10"
@@ -1152,7 +1152,7 @@ const topics = [
   "figure": 127,
   "tag": "Problem class",
   "exercise": 16,
-  "question": "What changes if the same field starts at (1, −1)?",
+  "question": "For y′ = y/x + (y/x)² through (1, −1), where are the pole and the maximum?",
   "answer": "The reciprocal ratio is −1 − ln x. The pole moves to 1/e. The branch through the starting point has a maximum at x = 1 and extends indefinitely to the right.",
   "keys": [
    "e16"
@@ -1248,7 +1248,7 @@ const topics = [
   "figure": 133,
   "tag": "Problem class",
   "exercise": 34,
-  "question": "Which sinusoidal trial works when the drive has frequency two?",
+  "question": "Which sinusoidal trial solves x″ + 4x = cos(2t) with x(0) = x′(0) = 0?",
   "answer": "For x″ + 4x = cos(2t) try At sin(2t). The free operator gives 4A cos(2t), so A = 1/4. The trial already satisfies both zero initial data.",
   "keys": [
    "e34"
@@ -1264,7 +1264,7 @@ const topics = [
   "figure": 134,
   "tag": "Problem class",
   "exercise": 36,
-  "question": "After ten natural periods, how can we distinguish driving frequencies 1.8 and 2?",
+  "question": "For x″ + 4x = cos(νt) starting at (0, 0), how can we distinguish ν = 1.8 and ν = 2 after ten natural periods?",
   "answer": "At 10π both displacements vanish. The detuned motion has zero velocity while the resonant velocity is 5π. Measuring velocity separates the two states.",
   "keys": [
    "e36"

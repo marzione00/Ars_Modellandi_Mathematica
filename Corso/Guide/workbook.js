@@ -36,8 +36,8 @@ window.AMM_WORKBOOK = [
  "options":[["Only u = 0","The reciprocal cannot be formed at zero. Substitute into the original equation first."],["Both equilibria","Dividing by u removes one of the two equilibria from the transformed problem."],["Only u = 1","The nonzero equilibrium becomes v = 1, which solves v′ + v = 1."]],"correct":2
 },
 {
- "meeting":5,"title":"A harvest close to the limit","page":22,
- "given":"In dimensionless variables, a harvest removes a constant amount h per unit time. The stock fraction obeys u′ = u(1 − u) − h. Begin with h = 3/16.",
+ "meeting":5,"title":"A harvest close to the limit","page":6,
+ "given":"Set u = N/K and s = rt. Then du/ds = u(1 − u) − h, with h = H/(rK). Use h = 3/16 here. The lecture lakes use 2/9.",
  "tasks":[
   ["Find both steady stocks and draw the direction of motion on each side. Which one attracts nearby positive stocks?","The right side factors as −(u − 1/4)(u − 3/4). It is positive between the roots and negative outside. The upper stock attracts nearby stocks and the lower stock repels them."],
   ["Use the lower steady stock a to set v = 1/(u − a). Derive the new equation and identify the solution excluded by the change.","Put w = u − 1/4. Then w′ = w/2 − w². Differentiating the reciprocal gives v′ + v/2 = 1. Recover u = 1/4 separately."] ],
@@ -49,7 +49,7 @@ window.AMM_WORKBOOK = [
  "given":"A spring starts from rest at x(0) = 0 and obeys x″ + 4x = cos(2t). A position sensor samples at t = nπ/2 for integers n ≥ 0.",
  "tasks":[
   ["Test x = A t sin(2t). Determine A and check both initial values.","Differentiation gives x″ + 4x = 4A cos(2t), so A = 1/4. Both t sin(2t) and its first derivative vanish at zero."],
-  ["Compute the state (x, x′) at π/2 and π. Suggest one change to the sensor schedule that would reveal growth.","The velocity is sin(2t)/4 + t cos(2t)/2. The states are (0, −π/4) and (0, π/2). Shift the samples by π/4. The new displacement magnitudes grow as t/4."] ],
+  ["Compute the state (x, x′) at π/2 and π. Suggest one change to the sensor schedule that would reveal growth.","The velocity is sin(2t)/4 + t cos(2t)/2. The states are (0, −π/4) and (0, π/2). At nπ/2, v = (−1)ⁿ nπ/4. Sample at nπ/2 + π/4 instead. Then x = (−1)ⁿ t/4."] ],
  "check":"What can the unshifted position record alone establish?",
  "options":[["Position vanishes at the sampling dates.","At each sample sin(nπ) vanishes. The growing velocity is invisible to this particular instrument."],["The spring has remained at rest.","A continuous trajectory can leave zero and return between readings. Evaluate the displacement halfway through one interval."],["The spring has lost all its energy.","Kinetic energy depends on velocity. The position readings contain no direct velocity measurement."]],"correct":0
 },

@@ -508,17 +508,27 @@
 <path transform="matrix(.8403,0,0,-.8403,5.2669298,8.779152)" d="M113.82463-101.51662C113.82463-100.2786 112.82101-99.275 111.58301-99.275 110.34499-99.275 109.34138-100.2786 109.34138-101.51662 109.34138-102.75464 110.34499-103.75824 111.58301-103.75824 112.82101-103.75824 113.82463-102.75464 113.82463-101.51662ZM111.58301-101.51662" fill="#f2b648"/>
 <path transform="matrix(.8403,0,0,-.8403,5.2669298,8.779152)" d="M155.66826-72.74416C155.66826-71.50613 154.66464-70.50253 153.42664-70.50253 152.18862-70.50253 151.18502-71.50613 151.18502-72.74416 151.18502-73.98216 152.18862-74.98578 153.42664-74.98578 154.66464-74.98578 155.66826-73.98216 155.66826-72.74416ZM153.42664-72.74416" fill="#f2b648"/>
 <path transform="matrix(.8403,0,0,-.8403,5.2669298,8.779152)" d="M197.51189-32.46368C197.51189-31.22566 196.50827-30.22206 195.27027-30.22206 194.03224-30.22206 193.02864-31.22566 193.02864-32.46368 193.02864-33.7017 194.03224-34.7053 195.27027-34.7053 196.50827-34.7053 197.51189-33.7017 197.51189-32.46368ZM195.27027-32.46368" fill="#f2b648"/>
-<use data-text="F" xlink:href="#font_6_34" transform="matrix(7.3669946,0,0,-7.3669946,56.376497,56.622476)" fill="#f2b648"/>
-<use data-text="u" xlink:href="#font_6_23" transform="matrix(7.3669946,0,0,-7.3669946,60.31047,56.622476)" fill="#f2b648"/>
-<use data-text="l" xlink:href="#font_6_14" transform="matrix(7.3669946,0,0,-7.3669946,64.49493,56.622476)" fill="#f2b648"/>
-<use data-text="l" xlink:href="#font_6_14" transform="matrix(7.3669946,0,0,-7.3669946,66.461917,56.622476)" fill="#f2b648"/>
-<use data-text="p" xlink:href="#font_6_18" transform="matrix(7.3669946,0,0,-7.3669946,70.196979,56.622476)" fill="#f2b648"/>
-<use data-text="e" xlink:href="#font_6_6" transform="matrix(7.3669946,0,0,-7.3669946,74.46983,56.622476)" fill="#f2b648"/>
-<use data-text="r" xlink:href="#font_6_20" transform="matrix(7.3669946,0,0,-7.3669946,78.51432,56.622476)" fill="#f2b648"/>
-<use data-text="i" xlink:href="#font_6_11" transform="matrix(7.3669946,0,0,-7.3669946,81.218,56.622476)" fill="#f2b648"/>
-<use data-text="o" xlink:href="#font_6_17" transform="matrix(7.3669946,0,0,-7.3669946,83.05975,56.622476)" fill="#f2b648"/>
-<use data-text="d" xlink:href="#font_6_5" transform="matrix(7.3669946,0,0,-7.3669946,87.18527,56.622476)" fill="#f2b648"/>
-<use data-text="s" xlink:href="#font_6_21" transform="matrix(7.3669946,0,0,-7.3669946,91.45813,56.622476)" fill="#f2b648"/>
+<use data-text="&#x1d461;" xlink:href="#font_8_1315" transform="matrix(7.3669946,0,0,-7.3669946,69.025539,48.9228)" fill="#f2b648"/>
+<use data-text="2" xlink:href="#font_8_1013" transform="matrix(5.1569216,0,0,-5.1569216,71.68509,46.248125)" fill="#f2b648"/>
+<use data-text="/" xlink:href="#font_8_16" transform="matrix(7.3669946,0,0,-7.3669946,75.03789,48.9228)" fill="#f2b648"/>
+<use data-text="8" xlink:href="#font_8_25" transform="matrix(7.3669946,0,0,-7.3669946,78.72138,48.9228)" fill="#f2b648"/>
+<use data-text="D" xlink:href="#font_6_32" transform="matrix(7.3669946,0,0,-7.3669946,44.529947,60.542474)" fill="#f2b648"/>
+<use data-text="o" xlink:href="#font_6_17" transform="matrix(7.3669946,0,0,-7.3669946,49.473199,60.542474)" fill="#f2b648"/>
+<use data-text="t" xlink:href="#font_6_22" transform="matrix(7.3669946,0,0,-7.3669946,53.598718,60.542474)" fill="#f2b648"/>
+<use data-text="s" xlink:href="#font_6_21" transform="matrix(7.3669946,0,0,-7.3669946,56.184534,60.542474)" fill="#f2b648"/>
+<use data-text="a" xlink:href="#font_6_1" transform="matrix(7.3669946,0,0,-7.3669946,61.5035,60.542474)" fill="#f2b648"/>
+<use data-text="t" xlink:href="#font_6_22" transform="matrix(7.3669946,0,0,-7.3669946,65.43748,60.542474)" fill="#f2b648"/>
+<use data-text="f" xlink:href="#font_6_7" transform="matrix(7.3669946,0,0,-7.3669946,69.7619,60.542474)" fill="#f2b648"/>
+<use data-text="u" xlink:href="#font_6_23" transform="matrix(7.3669946,0,0,-7.3669946,72.14881,60.542474)" fill="#f2b648"/>
+<use data-text="l" xlink:href="#font_6_14" transform="matrix(7.3669946,0,0,-7.3669946,76.33326,60.542474)" fill="#f2b648"/>
+<use data-text="l" xlink:href="#font_6_14" transform="matrix(7.3669946,0,0,-7.3669946,78.30762,60.542474)" fill="#f2b648"/>
+<use data-text="p" xlink:href="#font_6_18" transform="matrix(7.3669946,0,0,-7.3669946,82.04268,60.542474)" fill="#f2b648"/>
+<use data-text="e" xlink:href="#font_6_6" transform="matrix(7.3669946,0,0,-7.3669946,86.31554,60.542474)" fill="#f2b648"/>
+<use data-text="r" xlink:href="#font_6_20" transform="matrix(7.3669946,0,0,-7.3669946,90.360019,60.542474)" fill="#f2b648"/>
+<use data-text="i" xlink:href="#font_6_11" transform="matrix(7.3669946,0,0,-7.3669946,93.063709,60.542474)" fill="#f2b648"/>
+<use data-text="o" xlink:href="#font_6_17" transform="matrix(7.3669946,0,0,-7.3669946,94.90546,60.542474)" fill="#f2b648"/>
+<use data-text="d" xlink:href="#font_6_5" transform="matrix(7.3669946,0,0,-7.3669946,99.030979,60.542474)" fill="#f2b648"/>
+<use data-text="s" xlink:href="#font_6_21" transform="matrix(7.3669946,0,0,-7.3669946,103.30383,60.542474)" fill="#f2b648"/>
 </g>
 </g>
 </svg>

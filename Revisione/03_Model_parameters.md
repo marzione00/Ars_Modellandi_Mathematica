@@ -10,8 +10,12 @@ Keep examples separate when units or initial data change. Identify each numerica
 | Weekly lake | $K=100$, $N(0)=20$, time in weeks | The initial fraction is 0.2. The annual lake starts at 0.25. |
 | Quota of 96 | M02 p. 111 and E40. Start from the annual law with rate 1 and capacity 600. Stop the catch on depletion. | Positive equilibria 120 and 480. At 150 the net rate is +16.5 fish per year. |
 | Quota of 80 | Net change $f(N)=0.6N-0.001N^2-80$ in fish per year | M02 p. 110 and M03. Roots 200 and 400. At 150 the net rate is −12.5 fish per year. At stocks $q-d,q+d$, combined growth is $2f(q)-0.002d^2$. Internal transfers cancel. |
+| Scaled quota | $u=N/K$, $s=rt$, $h=H/(rK)$. The share of peak growth removed is $4h$. | M03 pp. 5–6 uses $h=2/9$ for the new lakes. Worksheet 05 uses $3/16$ and revision 05 uses $0.16$. The three lower equilibria are $1/3,1/4,1/5$. |
+| Policy comparison | M03 pp. 28–29, $N(0)=250$, $r=0.6$, $K=600$. Compare 80 per year with $0.32N$ per year. | Both start at +7.5 fish per year. At year 5 the stocks are 295.07 and 271.95 respectively. The quota ends at depletion. |
+| Seedlings | M03 pp. 59–60 and 74–75. Arrival rate $300e^{-0.4t}$ per month, loss coefficient $0.4+\delta$. | Starting at zero, peak times are 2.5 months for equal rates and 2.03 for $\delta=0.2$. |
 | Hatchery | Maturation 0.4 per year, loss 0.2 per year in each stage | A juvenile contributes $e^{-0.2a}-e^{-0.6a}$ adults at age $a$. Check both the age at census and the release date. |
-| Resonance | $x''+4x=\cos(2t)$ from rest | $x=t\sin(2t)/4$. Position vanishes at multiples of $\pi/2$ while velocity need not. |
+| Resonance | $x''+4x=\cos(2t)$ from rest | $x=t\sin(2t)/4$. At $n\pi/2$ the state is $(0,(-1)^n n\pi/4)$. W06 shifts the samples by $\pi/4$. |
+| Driven response | M03 pp. 98–110. The natural frequency is 2. With no damping, compare $\nu=1.98$ and $1.8$ with resonance. | The first envelope zeros are $100\pi$ and $10\pi$. With $\gamma=1$, free frequency is $\sqrt3$ and peak frequency is $\sqrt2$. |
 | M01 iteration | $z_0=0$ for parameter scans, fixed $c$ for starting-point scans | At $c=-1$ the origin has period two. At $c=1$ the first three iterates are 1, 2, 5. |
 | Phase and population | M01 and M09 phases are in radians unless labelled otherwise. M10 uses a measured probability. | With the stated Hadamard convention, $p_1=\sin^2(\phi/2)$. Multiply the probability by capacity once. |
 
