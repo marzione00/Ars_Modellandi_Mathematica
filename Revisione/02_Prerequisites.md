@@ -7,7 +7,7 @@ Use the questions to check the teaching order against the [fifteen meetings](../
 | 01 | 1–2 | Cartesian coordinates, real quadratics, similar triangles and basic trigonometry | Why a non-zero multiplier rotates and scales, how to list all roots and what an escape test certifies |
 | 02 | 3–4 | Differentiation, substitution in integrals, partial fractions, exponentials and logarithms | How a datum selects a branch, which solutions division removes and how a second count tests a law |
 | 03 | 5–6 | M01 complex exponentials and M02 integrating factors, uniqueness and scalar equilibria | Why a fixed quota changes the threshold, which solution the reciprocal excludes and how zero displacement can hide increasing energy |
-| 04 | 7–8 | Linear equations, matrix products and the scalar modes from M03 | Which combinations of states reveal growth or conservation |
+| 04 | 7–8 | Linear equations, matrix products and the scalar modes from M03 | How the sum and the difference separate a stationary mode from a decaying one, and when a quadratic loss invalidates that conclusion |
 | 05 | 9–10 | Integration by parts, partial fractions, M03 forcing and M04 balances | Where initial conditions enter a transform and how a repeated pole changes the response |
 | 06 | 11 | A tangent approximation, M01 iteration and M02 exact reference solutions | Why an oscillation may be a time-step artefact |
 | 07 | 12 | Chain rule, M06 residuals and numerical error | What the loss samples and what may occur between the sample dates |
@@ -17,6 +17,8 @@ Use the questions to check the teaching order against the [fifteen meetings](../
 
 ## Transitions to examine explicitly
 
+- In 04, use the cohort to recover the hidden count from the adult slope. Compare the signed dye difference with a concentration gap in unequal volumes. On the lakes, set the movement rate to zero to recover M03 up to the first depletion.
+- Before 05, write the transformed initial data for each tank and identify the oscillator response to a unit velocity jump on M04 slide 75. Compare with the convolution on slide 76.
 - Before 06, solve one decay equation exactly and then step it numerically. Identify the two quantities being subtracted.
 - Before 07, construct a curve that agrees at the observation dates and differs between them. Test its derivative as well.
 - Before 09, return to the last example of M01 and compute the two squared moduli before introducing gate notation.

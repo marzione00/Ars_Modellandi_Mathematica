@@ -2559,9 +2559,9 @@ window.AMM_EDITION = [
     "Equilibrium in unequal tanks"
    ],
    [
-    "Persistence of a breeding cohort",
+    "Growth of a breeding population",
     "E4.30",
-    "Persistence of a breeding cohort"
+    "Growth of a breeding population"
    ],
    [
     "A full turn under fishing",

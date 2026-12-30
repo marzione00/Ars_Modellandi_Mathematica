@@ -8,7 +8,7 @@ const topics = [
   "figure": 4,
   "tag": "Worked example",
   "exercise": 1,
-  "question": "If both pumps move 10 litres per minute, why does one tank lose dye?",
+  "question": "In well-mixed 100 L tanks with 8 g and 2 g of dye, why does A lose dye when the pumps exchange 10 L/min each way?",
   "answer": "The initial concentrations are 0.08 and 0.02 grams per litre. The two dye fluxes are 0.8 and 0.2 grams per minute, so A loses 0.6.",
   "keys": [
    "water",
@@ -25,7 +25,7 @@ const topics = [
   "figure": 6,
   "tag": "Worked example",
   "exercise": 2,
-  "question": "If 20 fish per year move from B to A on balance, how does migration change the initial total rate?",
+  "question": "Before migration the lakes change by −12.5 and 7.5 fish per year. How does a net transfer of 20 fish per year from B to A affect their sum?",
   "answer": "It adds 20 to A and subtracts 20 from B. The rates become 7.5 and −12.5 fish per year. Their sum is still −5.",
   "keys": [
    "502",
@@ -42,7 +42,7 @@ const topics = [
   "figure": 8,
   "tag": "Core",
   "exercise": 2,
-  "question": "Can the total of 400 fish determine its own derivative?",
+  "question": "If each lake has net rate f(N) = 0.001(N − 200)(400 − N), does a combined stock of 400 fish determine the total rate?",
   "answer": "No. A split of 200 and 200 gives zero change. A split of 150 and 250 gives a loss of five fish per year under the same rules.",
   "keys": [
    "505",
@@ -59,7 +59,7 @@ const topics = [
   "figure": 10,
   "tag": "Worked example",
   "exercise": 3,
-  "question": "With 800 animals in the west and 200 in the east, what are the gross and net westward flows?",
+  "question": "From 800 animals in the west and 200 in the east, 6% per year move east and 4% per year move west. What are the two flows and their net westward rate?",
   "answer": "Eight animals per year enter the west and 48 leave it. The net westward rate is −40 animals per year.",
   "keys": [
    "507",
@@ -76,7 +76,7 @@ const topics = [
   "figure": 12,
   "tag": "Worked example",
   "exercise": 4,
-  "question": "How can the adult count rise by 240 per year while the whole cohort shrinks?",
+  "question": "Start with 600 juveniles and no adults. Maturation and mortality rates are 0.4 and 0.2 per year. Why does the adult count rise while the cohort shrinks?",
   "answer": "Maturation transfers 240 juveniles per year into adulthood at the start. Only mortality changes the total, initially by −120 per year.",
   "keys": [
    "509",
@@ -93,7 +93,7 @@ const topics = [
   "figure": 14,
   "tag": "Core",
   "exercise": 4,
-  "question": "Where does the rate of maturation appear in the juvenile column?",
+  "question": "For maturation at rate 0.4 per year from J to A, which entries in the juvenile column change?",
   "answer": "It contributes −0.4 to the juvenile row and +0.4 to the adult row. The additional juvenile mortality of 0.2 makes the diagonal entry −0.6.",
   "keys": [
    "511",
@@ -109,7 +109,7 @@ const topics = [
   "end": 16,
   "figure": 16,
   "tag": "Core",
-  "exercise": 4,
+  "exercise": 3,
   "question": "Does a seasonal rate make the reserve equations nonlinear?",
   "answer": "A prescribed rate depending only on time still multiplies the state linearly. A rate depending on the current population can produce a nonlinear term.",
   "keys": [
@@ -143,8 +143,8 @@ const topics = [
   "end": 20,
   "figure": 20,
   "tag": "Worked example",
-  "exercise": 5,
-  "question": "If two solutions have the same input, what equation does their difference satisfy?",
+  "exercise": 8,
+  "question": "If two solutions satisfy x′ = M(t)x + b(t), what equation does their difference satisfy?",
   "answer": "Subtract their equations. The inputs cancel and the difference z solves z′ = Mz.",
   "keys": [
    "521",
@@ -195,7 +195,7 @@ const topics = [
   "figure": 26,
   "tag": "Worked example",
   "exercise": 6,
-  "question": "When does the solution from (5, −1) meet the horizontal axis?",
+  "question": "When does the solution of x′ = 4x + 2y, y′ = 3x − y from (5, −1) meet the horizontal axis?",
   "answer": "The growing and decaying coefficients are 2 and 1. Set 2 exp(5t) = 3 exp(−2t). The crossing is at ln(3/2)/7.",
   "keys": [
    "fit",
@@ -212,7 +212,7 @@ const topics = [
   "figure": 28,
   "tag": "Worked example",
   "exercise": 7,
-  "question": "For the matrix on slide 20, why does (2, 0, 1) fail at λ = 3?",
+  "question": "For the matrix with rows (3, −2, 0), (−1, 3, −2), (0, −1, 3), why does (2, 0, 1) fail at λ = 3?",
   "answer": "The middle component of the product is −4. It must be zero. Replacing the last entry by −1 makes the two terms cancel.",
   "keys": [
    "527",
@@ -229,7 +229,7 @@ const topics = [
   "figure": 30,
   "tag": "Worked example",
   "exercise": 3,
-  "question": "How much of (800, 200) lies in the decaying direction (1, −1)?",
+  "question": "If the limiting counts are (400, 600), how much of (800, 200) lies in the decaying direction (1, −1)?",
   "answer": "Subtract the equilibrium (400, 600). The difference is (400, −400), so its coefficient is 400.",
   "keys": [
    "529",
@@ -245,8 +245,8 @@ const topics = [
   "end": 32,
   "figure": 32,
   "tag": "Worked example",
-  "exercise": 8,
-  "question": "When is the western excess one quarter of its initial value?",
+  "exercise": 3,
+  "question": "Given W′ = 40 − 0.1W and W(0) = 800, when is the western excess above equilibrium one quarter of its starting value?",
   "answer": "Solve exp(−0.1t) = 1/4 to obtain 10 ln 4, about 13.86 years. West then holds 500 animals.",
   "keys": [
    "531",
@@ -262,7 +262,7 @@ const topics = [
   "end": 34,
   "figure": 34,
   "tag": "Core",
-  "exercise": 19,
+  "exercise": 8,
   "question": "For constant M, what is the initial value of the matrix exponential and what is its derivative at zero?",
   "answer": "The constant term is the identity matrix and the linear term is tM. Hence the initial value is I and the initial derivative is M.",
   "keys": [
@@ -313,7 +313,7 @@ const topics = [
   "end": 40,
   "figure": 40,
   "tag": "Core",
-  "exercise": 10,
+  "exercise": 9,
   "question": "For x′ = −3x and y′ = −y, what is the final approach direction when y starts nonzero?",
   "answer": "The ratio x/y decays by a factor exp(−2t). The path becomes tangent to the vertical axis at the origin.",
   "keys": [
@@ -348,7 +348,7 @@ const topics = [
   "figure": 44,
   "tag": "Core",
   "exercise": 10,
-  "question": "If the growing coefficient is 0.001 and the decaying coefficient is 1, when are their magnitudes equal?",
+  "question": "When do 0.001 exp(5t) and exp(−2t) agree?",
   "answer": "Solve 0.001 exp(5t) = exp(−2t). The crossing is at ln(1000)/7, roughly 0.987 time units.",
   "keys": [
    "543",
@@ -433,7 +433,7 @@ const topics = [
   "figure": 54,
   "tag": "Worked example",
   "exercise": 13,
-  "question": "For H on slide 51, what does (H + 0.4I) do to (1, 0)?",
+  "question": "For H with rows (−0.4, 0) and (0.3, −0.4), what does H + 0.4I do to (1, 0)?",
   "answer": "It returns (0, 0.3). Applying the same matrix once more gives zero.",
   "keys": [
    "553",
@@ -467,7 +467,7 @@ const topics = [
   "figure": 58,
   "tag": "Core",
   "exercise": 14,
-  "question": "A matrix has trace −4 and determinant 3. What type of equilibrium does it have?",
+  "question": "A real 2 × 2 matrix has trace −4 and determinant 3. What type of equilibrium does the linear system have?",
   "answer": "The polynomial is λ² + 4λ + 3. The roots are −1 and −3, so the origin is a stable node.",
   "keys": [
    "557",
@@ -484,7 +484,7 @@ const topics = [
   "figure": 60,
   "tag": "Core",
   "exercise": 14,
-  "question": "What happens at a = 0 in the family with eigenvalues a ± 3i?",
+  "question": "What happens at a = 0 in a planar linear system with eigenvalues a ± 3i?",
   "answer": "The trace vanishes and the determinant is nine. The linear motion is periodic with period 2π/3.",
   "keys": [
    "559",
@@ -500,7 +500,7 @@ const topics = [
   "end": 62,
   "figure": 62,
   "tag": "Worked example",
-  "exercise": 17,
+  "exercise": 14,
   "question": "For the matrix with rows (−2, 1) and (−5, 2), what are the trace and determinant?",
   "answer": "They are zero and one. The eigenvalues are ±i and every nonzero orbit is a closed ellipse.",
   "keys": [
@@ -534,7 +534,7 @@ const topics = [
   "end": 66,
   "figure": 66,
   "tag": "Extension",
-  "exercise": 16,
+  "exercise": 32,
   "question": "For a single lake with f(N) = 0.6N − 0.001N² − 80, what are the slopes at 200 and 400?",
   "answer": "The derivative is 0.6 − 0.002N. It gives +0.2 at the lower threshold and −0.2 at the upper equilibrium.",
   "keys": [
@@ -551,7 +551,7 @@ const topics = [
   "end": 68,
   "figure": 68,
   "tag": "Core",
-  "exercise": 16,
+  "exercise": 17,
   "question": "What initial state corresponds to y(0) = 3 and y′(0) = −1?",
   "answer": "Using position followed by velocity gives the column (3, −1). The first equation must read x₁′ = x₂.",
   "keys": [
@@ -586,7 +586,7 @@ const topics = [
   "figure": 71,
   "tag": "Core",
   "exercise": 17,
-  "question": "Which way does the state leave (1, 0) in the plane of position and velocity?",
+  "question": "For x″ + 4x = 0, which way does the state leave (1, 0) in the plane of position and velocity?",
   "answer": "The field there is (0, −4). It points downwards along the ellipse 4x² + v² = 4.",
   "keys": [
    "clock",
@@ -620,7 +620,7 @@ const topics = [
   "figure": 75,
   "tag": "Core",
   "exercise": 19,
-  "question": "Where does the factor one half in the displacement response come from?",
+  "question": "A unit velocity jump drives x″ + 4x = 0 from rest. Why is the displacement after time t equal to sin(2t)/2?",
   "answer": "Differentiating sin(2t) gives 2 cos(2t). The initial velocity will be one if the factor is one half.",
   "keys": [
    "kick",
@@ -637,7 +637,7 @@ const topics = [
   "figure": 78,
   "tag": "Worked example",
   "exercise": 20,
-  "question": "Which observation distinguishes the resonant motion from rest at multiples of π/2?",
+  "question": "For x = t sin(2t)/4, which observation distinguishes motion from rest at t = nπ/2 for positive integers n?",
   "answer": "The velocities are (−1)ⁿ nπ/4. The displacement vanishes at every one of these times.",
   "keys": [
    "res",
@@ -654,7 +654,7 @@ const topics = [
   "figure": 80,
   "tag": "Extension",
   "exercise": 21,
-  "question": "How can a numerical orbit move outwards while the exact orbit closes?",
+  "question": "Why does forward Euler make the orbit of x″ + 4x = 0 from (1, 0) move outwards?",
   "answer": "A tangent step multiplies energy by 1 + 4h². Repeating n steps multiplies energy by the nth power of that factor.",
   "keys": [
    "step",
@@ -688,7 +688,7 @@ const topics = [
   "figure": 84,
   "tag": "Core",
   "exercise": 23,
-  "question": "When does the mass gap first fall to one gram?",
+  "question": "If x − y = 6 exp(−0.2t) grams, when does the gap first fall to one gram?",
   "answer": "The gap is 6 exp(−0.2t). Its first passage to one gram occurs after 5 ln 6 minutes.",
   "keys": [
    "sum",
@@ -705,7 +705,7 @@ const topics = [
   "figure": 85,
   "tag": "Worked example",
   "exercise": 24,
-  "question": "What does a four-minute half-life tell us for two equal 100-litre tanks?",
+  "question": "In two 100 L tanks with a common pump setting, what does a four-minute half-life of the mass difference tell us?",
   "answer": "Twice the rate constant is ln 2 divided by four minutes. Each pump carries 100 ln(2)/8 litres per minute.",
   "keys": [
    "half",
@@ -722,7 +722,7 @@ const topics = [
   "figure": 88,
   "tag": "Extension",
   "exercise": 26,
-  "question": "Can a perfect record of total mass identify the two rates?",
+  "question": "Can a perfect record of total dye mass in a closed pair of tanks identify the two transfer rates?",
   "answer": "All rates give the same total. Instead measure the equilibrium fraction in one tank and how quickly its deviation decays.",
   "keys": [
    "infer",
@@ -739,7 +739,7 @@ const topics = [
   "figure": 90,
   "tag": "Extension",
   "exercise": 27,
-  "question": "Which column sum records the outlet from tank B?",
+  "question": "Tank B loses 5 L/min from 100 L, replaced by pure water. Which column sum records this loss of dye?",
   "answer": "The second column sums to −0.05 per minute. All transfers internal to the pair cancel.",
   "keys": [
    "leak",
@@ -773,7 +773,7 @@ const topics = [
   "figure": 94,
   "tag": "Worked example",
   "exercise": 28,
-  "question": "At the peak in tank 3, how do the two masses in tanks 2 and 3 compare?",
+  "question": "Given x₃′ = 0.25x₂ − 0.20x₃, how do the masses compare at an interior peak in tank 3?",
   "answer": "The balance 0.25x₂ = 0.20x₃ gives x₃ = 1.25x₂. Equal fluxes need not mean equal masses.",
   "keys": [
    "569",
@@ -824,7 +824,7 @@ const topics = [
   "figure": 100,
   "tag": "Worked example",
   "exercise": 29,
-  "question": "What initial redistribution isolates the fast mode while keeping 900 animals?",
+  "question": "For three habitats in a line with equal transfer rates each way, how can we excite just the fast mode about (300, 300, 300)?",
   "answer": "For example, start at (200, 500, 200). Subtracting (300, 300, 300) leaves 100 times (−1, 2, −1).",
   "keys": [
    "575",
@@ -841,7 +841,7 @@ const topics = [
   "figure": 102,
   "tag": "Extension",
   "exercise": 30,
-  "question": "What birth rate per adult balances mortality for a population with twice as many adults as juveniles?",
+  "question": "If every individual dies at rate 0.2 per year, what birth rate per adult balances mortality when A = 2J?",
   "answer": "With A = 2J, births bA must equal 0.2(J + A). Hence b = 0.3 per year.",
   "keys": [
    "577",
@@ -858,7 +858,7 @@ const topics = [
   "figure": 104,
   "tag": "Worked example",
   "exercise": 31,
-  "question": "At b = 0.3, which weighted count stays constant even while the total changes?",
+  "question": "For J′ = 0.3A − 0.6J and A′ = 0.4J − 0.2A, which weighted count stays constant?",
   "answer": "Differentiate 2J + 3A. The coefficients of J and A both cancel. This conserved quantity fixes the final level.",
   "keys": [
    "579",
@@ -874,8 +874,8 @@ const topics = [
   "end": 106,
   "figure": 106,
   "tag": "Core",
-  "exercise": 2,
-  "question": "Why is (200, 200) an equilibrium even when fish move between lakes?",
+  "exercise": 32,
+  "question": "Why is (200, 200) an equilibrium with symmetric migration and local net rate f(N) = 0.001(N − 200)(400 − N)?",
   "answer": "At 200 fish recruitment equals the catch in each lake. Equal stocks also give equal transfers, so both net rates vanish.",
   "keys": [
    "591",
@@ -892,7 +892,7 @@ const topics = [
   "figure": 108,
   "tag": "Extension",
   "exercise": 32,
-  "question": "At q = 200 and m = 0.2, what are the two linear rates?",
+  "question": "At 200 fish per lake the local slope is 0.2 per year. With symmetric migration m = 0.2 per year, what are the two linear rates?",
   "answer": "The common rate is +0.2 per year and the difference rate is −0.2. The equilibrium is a saddle.",
   "keys": [
    "593",
@@ -908,8 +908,8 @@ const topics = [
   "end": 110,
   "figure": 110,
   "tag": "Worked example",
-  "exercise": 2,
-  "question": "At fixed mean stock q, how much recruitment is lost when the two stocks are q − d and q + d?",
+  "exercise": 32,
+  "question": "For G(N) = 0.6N − 0.001N², how much recruitment is lost by changing the stocks from (q, q) to (q − d, q + d)?",
   "answer": "Expanding the two quadratic terms gives 2G(q) − 0.002d². At d = 50 the loss is five fish per year.",
   "keys": [
    "595",
@@ -925,9 +925,9 @@ const topics = [
   "end": 112,
   "figure": 112,
   "tag": "Worked example",
-  "exercise": 2,
-  "question": "What does a total near 329 at year ten tell us about the linear prediction of 400?",
-  "answer": "The linear model overestimates the total by about 71 fish. Its stable direction misses the loss of recruitment caused by the initial imbalance.",
+  "exercise": 32,
+  "question": "Starting at (150, 250) with m = 0.2 per year, why does the full model give about 329 fish at ten years while the linear prediction is 400?",
+  "answer": "In the linear approximation the common mode starts at zero. In the full model the squared half-gap lowers the mean rate by 0.001d², initially 2.5 fish per year. Once the mean drops below 200 it keeps falling.",
   "keys": [
    "597",
    "598"
@@ -942,7 +942,7 @@ const topics = [
   "end": 114,
   "figure": 114,
   "tag": "Core",
-  "exercise": 32,
+  "exercise": 33,
   "question": "For x′ = x(1 − y) and y′ = y(x − 1), which population grows at (1.2, 1)?",
   "answer": "The prey rate is zero and the predator rate is 0.2. The path moves upward at the prey maximum.",
   "keys": [
@@ -994,7 +994,7 @@ const topics = [
   "figure": 120,
   "tag": "Extension",
   "exercise": 35,
-  "question": "With a prey removal coefficient of 0.2, what are the mean densities?",
+  "question": "For x′ = x(0.8 − y) and y′ = y(x − 1), what are the mean densities over a positive periodic orbit?",
   "answer": "Integrate the logarithmic derivatives over a complete turn. The two endpoint changes vanish and the means are 1 for prey and 0.8 for predators.",
   "keys": [
    "level",
@@ -1011,7 +1011,7 @@ const topics = [
   "figure": 121,
   "tag": "Extension",
   "exercise": 36,
-  "question": "Which endpoint measurement checks the average prey density over a short record?",
+  "question": "When y′ = y(x − 1) with y positive, which endpoint readings check the average prey density over a short record?",
   "answer": "Subtract the initial log predator density from the final value and divide by the record length. Add one to get mean prey density.",
   "keys": [
    "window",
@@ -1045,7 +1045,7 @@ const topics = [
   "figure": 125,
   "tag": "Core",
   "exercise": 37,
-  "question": "When does the infectious fraction have a positive peak after the start?",
+  "question": "For a closed SIR model with i₀ > 0, when does the infectious fraction peak after the start?",
   "answer": "With a positive initial infectious fraction, the susceptible fraction must start above γ/β. It decreases across γ/β, where the infectious derivative changes sign.",
   "keys": [
    "peak",
@@ -1096,7 +1096,7 @@ const topics = [
   "figure": 132,
   "tag": "Worked example",
   "exercise": 40,
-  "question": "Can two records with the same exposed plus infectious fraction predict opposite trends?",
+  "question": "With i′ = e − i, can records with the same e + i predict opposite trends?",
   "answer": "Yes. At equal unit rates the derivative i′ is e − i. Exchanging 0.15 and 0.05 reverses its sign without changing their sum.",
   "keys": [
    "delay",
@@ -1113,7 +1113,7 @@ const topics = [
   "figure": 133,
   "tag": "Problem class",
   "exercise": 1,
-  "question": "What is the initial rate of the difference between the two dye masses?",
+  "question": "Two well-mixed 100 L tanks exchange 10 L/min each way. If x = 8 g and y = 2 g, what is the initial rate of x − y?",
   "answer": "The first mass loses 0.6 g/min and the second gains 0.6 g/min. The gap decreases by 1.2 g/min.",
   "keys": [
    "e1"
@@ -1129,7 +1129,7 @@ const topics = [
   "figure": 134,
   "tag": "Problem class",
   "exercise": 2,
-  "question": "What happens to the combined lake stock just after the channel opens?",
+  "question": "The local rates are −12.5 and 7.5 fish per year. What happens to the combined stock when 20 fish per year move from B to A on balance?",
   "answer": "Migration adds 20 to the first rate and subtracts it from the second. The total still falls by five fish per year.",
   "keys": [
    "e2"
@@ -1161,7 +1161,7 @@ const topics = [
   "figure": 136,
   "tag": "Problem class",
   "exercise": 6,
-  "question": "How soon does the saddle trajectory from (5, −1) cross the horizontal axis?",
+  "question": "How soon does the path from (5, −1) cross y = 0 for x′ = 4x + 2y, y′ = 3x − y?",
   "answer": "The second component is 2 exp(5t) − 3 exp(−2t). It first vanishes at ln(3/2)/7.",
   "keys": [
    "e6"
@@ -1257,7 +1257,7 @@ const topics = [
   "figure": 142,
   "tag": "Problem class",
   "exercise": 20,
-  "question": "What is the energy of the resonant response at time 2π?",
+  "question": "For x = t sin(2t)/4, what is E = v²/2 + 2x² at t = 2π?",
   "answer": "The position is zero but the velocity is π. The energy is π²/2.",
   "keys": [
    "e20"
@@ -1273,7 +1273,7 @@ const topics = [
   "figure": 143,
   "tag": "Problem class",
   "exercise": 23,
-  "question": "When is the dye gap one gram for two equal tanks with k = 0.1 and initial masses 8 and 2 grams?",
+  "question": "When is the dye gap one gram for two equal tanks with k = 0.1 per minute and initial masses 8 and 2 grams?",
   "answer": "After 5 ln 6 minutes the masses are 5.5 and 4.5 grams. The difference is one and their sum is ten.",
   "keys": [
    "e23"
@@ -1289,7 +1289,7 @@ const topics = [
   "figure": 144,
   "tag": "Problem class",
   "exercise": 25,
-  "question": "How is ten grams of dye divided at equilibrium between tanks of 100 and 200 litres?",
+  "question": "How are ten grams of dye divided at equilibrium between tanks of 100 and 200 litres with identical positive pump rates?",
   "answer": "With identical pump rates each litre contains 1/30 gram. The masses are 10/3 and 20/3 grams.",
   "keys": [
    "e25"
@@ -1299,13 +1299,13 @@ const topics = [
  {
   "id": "E4.30",
   "group": 6,
-  "title": "Persistence of a breeding cohort",
+  "title": "Growth of a breeding population",
   "page": 145,
   "end": 145,
   "figure": 145,
   "tag": "Problem class",
   "exercise": 30,
-  "question": "At which birth rate does the breeding cohort acquire a zero growth rate?",
+  "question": "For J′ = bA − 0.6J and A′ = 0.4J − 0.2A, when does the dominant growth rate vanish?",
   "answer": "The determinant 0.12 − 0.4b vanishes at b = 0.3. The other eigenvalue is −0.8.",
   "keys": [
    "e30"
@@ -1321,7 +1321,7 @@ const topics = [
   "figure": 146,
   "tag": "Problem class",
   "exercise": 35,
-  "question": "What are the period averages when the harvest coefficient for prey is 0.2?",
+  "question": "For x′ = x(0.8 − y), y′ = y(x − 1) and x, y positive, what are the averages over a complete turn?",
   "answer": "Both logarithmic changes vanish over a complete turn. The mean prey density is 1 and the mean predator density is 0.8.",
   "keys": [
    "e35"
@@ -1353,7 +1353,7 @@ const topics = [
   "figure": 148,
   "tag": "Problem class",
   "exercise": 40,
-  "question": "How can a combined fraction of 0.2 hide two opposite trends?",
+  "question": "If i′ = e − i, how can e + i = 0.2 hide two opposite trends?",
   "answer": "With unit stage rates i′ = e − i. Interchanging 0.15 and 0.05 reverses the sign without changing their sum.",
   "keys": [
    "e40"

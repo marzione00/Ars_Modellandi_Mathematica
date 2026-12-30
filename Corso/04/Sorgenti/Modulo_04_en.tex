@@ -200,15 +200,12 @@
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 04. Linear systems and the phase plane},
   pdfsubject={Migration, life stages and the geometry of linear systems. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{04}
 \newcommand{\IndiceParte}{page3}
 \newcommand{\NomeParte}{Case 01}
-\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Sistemi_Di_Equazioni/LinSys.pdf}
-\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO}
-\newcommand{\CourseFour}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Slide/Modulo_04/Modulo_04_en.pdf}
-\newcommand{\CourseThree}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Slide/Modulo_03/Modulo_03_en.pdf}
-\newcommand{\SystemsURL}{https://tutorial.math.lamar.edu/Classes/DE/SystemsDE.aspx}
+\newcommand{\SourceCourse}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/7a9723aa740e248157c28226f346a4d023314423/Sorgenti/Modulo_02_en.tex}
 \newcommand{\PhaseURL}{https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/}
 \newcommand{\RepeatURL}{https://tutorial.math.lamar.edu/Classes/DE/RepeatedEigenvalues.aspx}
 \newcommand{\LocalURL}{https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/linearization-near-critical-points/}
@@ -225,7 +222,7 @@
  \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{page#4}{#5}}
  \Linea[griglia]{52}{#1+26}{1228}{#1+26}{1.2}}
 \newcommand{\TongURL}{https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf}
-\newcommand{\Earlier}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/03/Slide/Modulo_03/Modulo_03_en.pdf}
+\newcommand{\Earlier}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/03/Slide/Modulo_03/Modulo_03_en.pdf}
 \let\LectureNote\TeachingNote
 \newcommand{\BoardNote}[4]{\note{\textbf{At the board}\par\smallskip #1\par\medskip
 \textbf{Common error}\par\smallskip #2\par\medskip
@@ -251,8 +248,8 @@
   \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
 \end{PaginaACQ}
 \LectureNote{Ask which instrument could detect a transfer between two tanks that have constant volumes. List a level gauge, a flow meter and a concentration probe.}
-{The pump rate and the concentration at the outlet are different measurements. Use their product to introduce the two balances.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
+{Flow times outlet concentration gives the mass rate. Record the initial masses and the common volume. On slide 85 use a later concentration reading to infer the pump setting.}
+{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 05.} Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
 \end{frame}
 % SLIDE [contents]
 \pdfbookmark[1]{Contents}{directory}
@@ -294,7 +291,7 @@
 \end{PaginaACQ}
 \LectureNote{Choose a part title to begin the lecture or its page range for a detailed index. The part link in each footer opens the corresponding index.}
 {Use the oscillator from Module 03 to interpret a complex pair. Return to the tanks to see what the zero eigenvalue measures.}
-{M. De Corato, AMM source lecture 05. The workshop uses the companion exercise booklet.}
+{M. De Corato, earlier English edition, AMM 05. The workshop uses the companion exercise booklet.}
 \end{frame}
 
 % M5.49 Two tanks and two fluxes
@@ -305,16 +302,16 @@
 \pdfbookmark[1]{What crosses the pipe?}{topic3}
 \begin{frame}{What crosses the pipe?}
 \hypertarget{page3}{}\Testata{3}{\insertframetitle}
-\Esempio{Each tank holds 100 litres of water. A pump sends 10 litres per minute in each direction. Tank A contains 8 grams of dye and tank B contains 2. Which tank gains dye?}{\Grafico{water}}{Both volumes stay fixed. A litre drawn from A carries four times as much dye as a litre drawn from B.}
-\LectureNote{Ask which facts come from the tank sizes and which come from the pumps. Equal volumes alone tell us neither flow rate.}{Assume perfect mixing. Each outlet samples the concentration in its own tank. Keep the two units, litres and grams, on the board.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\Esempio{Each well-mixed tank holds 100 litres. Two pumps each send 10 litres per minute to the opposite tank. Tank A contains 8 grams of dye and tank B contains 2. Which tank gains dye?}{\Grafico{water}}{Both volumes stay fixed. A litre drawn from A carries four times as much dye as a litre drawn from B.}
+\LectureNote{Ask which facts come from the tank sizes and which come from the pumps. Equal volumes alone tell us neither flow rate.}{Assume perfect mixing. Each outlet samples the concentration in its own tank. Keep the two units, litres and grams, on the board.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [flux] From a flow to a mass balance
 \pdfbookmark[2]{From a flow to a mass balance}{topic4}
 \begin{frame}{From a flow to a mass balance}
 \hypertarget{page4}{}\Testata{4}{\insertframetitle}
-\Esempio{Write $x$ and $y$ for the masses in grams. A pump moves $q=10$ litres per minute. Its dye flux from A is $qx/100$.\Equazione{x'=-0.1x+0.1y,\qquad y'=0.1x-0.1y.}What is the initial rate in A?}{\Grafico{flux}}{The outgoing flux is 0.8 grams per minute and the incoming flux is 0.2. Tank A loses 0.6 grams per minute.}
-\LectureNote{Ask for the mass in A after a short interval. The tangent line gives $8-0.6t$ grams. This is a local estimate.}{The coefficients have units of inverse minutes. Opposite signs on the same transfer make the sum constant. Return to this example after the phase portraits.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\Esempio{Write $x$ and $y$ for the masses in grams. A pump moves $q=10$ litres per minute. The outgoing flux from A is $qx/100$ grams per minute.\Equazione{x'=-0.1x+0.1y,\qquad y'=0.1x-0.1y.}What is the initial rate in A?}{\Grafico{flux}}{The outgoing flux is 0.8 grams per minute and the incoming flux is 0.2. Tank A loses 0.6 grams per minute.}
+\LectureNote{Ask for the mass in A after a short interval. The tangent line gives $8-0.6t$ grams. This is a local estimate.}{The coefficients have units of inverse minutes. Opposite signs on the same transfer make the sum constant. Return to this example after the phase portraits.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.01 A channel between two lakes
@@ -329,10 +326,10 @@
 Lake A holds 150 fish and lake B holds 250. Each lake supplies 80 fish a year. In both lakes the annual recruitment rate is
 \Equazione{G(N)=0.6N(1-N/600).}A channel opens. Fish move in each direction at a per capita rate of $0.20$ per year.%
 }{\Grafico{502}}{%
-Before the channel opens, lake A loses 12.5 fish per year and lake B gains 7.5. Which rate changes sign?}
+Before the channel opens, lake A loses 12.5 fish per year and lake B gains 7.5. Which rates change sign?}
 \TeachingNote{Use the fixed catch from Module 03 throughout. The quantities 150 and 250 are the two initial stocks, measured at the same instant.}
-{Ask for two predictions, one about the smaller stock and another about the total. Keep both predictions for the last six slides.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+{Ask for two predictions, one about the smaller stock and another about the total. Test both predictions on slides 105–112.}
+{\href{\SourceCourse\#page=2}{M. De Corato, earlier English edition, AMM 05, slide 2.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [503] Which lake gains fish today?
@@ -341,12 +338,12 @@ Before the channel opens, lake A loses 12.5 fish per year and lake B gains 7.5. 
 \hypertarget{page6}{}\Testata{6}{\insertframetitle}
 \Esempio{%
 The two streams through the channel carry $0.2(150)=30$ and $0.2(250)=50$ fish per year. Lake A gains 20 on balance.
-\Equazione{A'(0)=-12.5+20=7.5}What happens to the combined stock?%
+\Equazione{A'(0)=-12.5+20=7.5,\quad B'(0)=7.5-20=-12.5.}What happens to the combined stock?%
 }{\Grafico{503}}{%
 Both rates change sign. Lake B now loses 12.5 fish per year, so the two lakes together still lose 5.}
 \TeachingNote{The instantaneous flows have units of fish per year. Multiplying an initial flow by a year assumes it remains constant throughout the year.}
 {At an equal split of 200 fish per lake the total would also be 400, yet both rates would vanish. The distribution matters.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+{\href{\SourceCourse\#page=3}{M. De Corato, earlier English edition, AMM 05, slide 3.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.02 Choosing a state
@@ -361,10 +358,10 @@ Both rates change sign. Lake B now loses 12.5 fish per year, so the two lakes to
 Suppose the survey reports only 400 fish. The stocks could be $(200,200)$ or $(150,250)$. Compare the two recruitment totals.
 \Equazione{2G(200)=160}The annual catch across both lakes is 160.%
 }{\Grafico{505}}{%
-The unequal split produces only 155 fish per year. One total can describe two different futures.}
+The unequal split yields $67.5+87.5=155$ fish per year. One total can describe two different futures.}
 \TeachingNote{Ask students to propose a second statistic. One local count, a fraction or a signed difference would all distinguish the two allocations.}
 {The loss of information comes from the quadratic growth law. If recruitment were proportional to stock, the sum would suffice for the total.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+{\href{\SourceCourse\#page=5}{M. De Corato, earlier English edition, AMM 05, slide 5.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [506] Writing two balances
@@ -375,10 +372,10 @@ The unequal split produces only 155 fish per year. One total can describe two di
 Put $f(N)=G(N)-80$ and let $m$ denote the migration rate. Every departure arrives in the other lake.
 \Equazione{\begin{aligned} A'&=f(A)+m(B-A),\\B'&=f(B)+m(A-B).\end{aligned}}Which terms disappear on addition?%
 }{\Grafico{506}}{%
-The state is the ordered pair $(A,B)$. Its sum satisfies $(A+B)'=f(A)+f(B)$.}
+Migration cancels in $(A+B)'=f(A)+f(B)$. Stop this calculation when either stock first reaches zero.}
 \TeachingNote{Write the two diagonal losses before the incoming terms. Setting $m=0$ must recover the independent equations from Module 03.}
-{This is an autonomous nonlinear system. Later we approximate it near one equilibrium. We stop the fixed-catch model when either stock first reaches zero.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+{Module 03 follows the surviving isolated lake separately. Here the joint forecast ends at the first depletion. Continuing it would require a rule for incoming fish.}
+{\href{\SourceCourse\#page=6}{M. De Corato, earlier English edition, AMM 05, slide 6.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.03 Two connected reserves
@@ -396,7 +393,7 @@ Two reserves contain 1,000 animals. Births and deaths are negligible. The annual
 Every loss in the west is a gain in the east. Hence $E'=0.06W-0.04E$.}
 \TeachingNote{The two coefficients are rates per year. Draw the arrows before multiplying each rate by the population at its tail.}
 {With 800 in the west, the corridor carries 48 animals eastward and 8 westward per year at the start.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=7}{M. De Corato, earlier English edition, AMM 05, slide 7.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [508] Equal counts or balanced flows?
@@ -410,7 +407,7 @@ Adding the two equations gives $W+E=1{,}000$. At equal counts the annual flows a
 At $(400,600)$ each direction carries 24 animals per year. Equal counts would still give a net flow east.}
 \TeachingNote{The conservation equation selects one point on a whole line of equilibria. Change the total and the equilibrium moves along that line.}
 {Use the initial rates to sketch the direction of travel. At 500 animals in the west the western count is still falling.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=8}{M. De Corato, earlier English edition, AMM 05, slide 8.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.04 Life stages and losses
@@ -428,7 +425,7 @@ A cohort begins with 600 juveniles and no adults. Juveniles mature at rate 0.4 p
 Juveniles decline at 360 per year and adults increase at 240. The cohort loses 120 per year.}
 \TeachingNote{Keep the same 600 individuals under observation. New hatchlings would change the question from a cohort study to a population model.}
 {The maturation term occurs with opposite signs in the two balances. Mortality appears only as an outflow.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=9}{M. De Corato, earlier English edition, AMM 05, slide 9.} \href{\Earlier\#page=57}{Current AMM 03, slides 57–58.} Edwards, Penney and Calvis, 5th ed., \S5.1.}
 \end{frame}
 
 % SLIDE [510] A check on every census
@@ -442,7 +439,7 @@ Let $T=J+A$. Both stages have the same mortality rate. Add the balances before s
 The fraction is $e^{-1}$, about 37 percent. The two counts must sum to about 221 at year five.}
 \TeachingNote{If juvenile and adult mortality differed, the derivative of the total would depend on its composition. Compare this with the two lakes.}
 {Substituting $J=600e^{-0.6t}$ gives $A=600(e^{-0.2t}-e^{-0.6t})$. This recovers the curve from Module 03.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=10}{M. De Corato, earlier English edition, AMM 05, slide 10.} \href{\Earlier\#page=57}{Current AMM 03, slides 57–58.} Edwards, Penney and Calvis, 5th ed., \S5.1.}
 \end{frame}
 
 % M5.05 Reading a matrix by columns
@@ -460,7 +457,7 @@ Stack the counts in a column and keep their order fixed. The first column record
 An adult contributes no new juveniles in this cohort. Both columns sum to $-0.2$ per year.}
 \TeachingNote{Read down the first column with 100 juveniles and no adults. The output is $(-60,40)^T$ animals per year.}
 {The column convention matters when we compare the system with a transition matrix later in the course.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=11}{M. De Corato, earlier English edition, AMM 05, slide 11.} \href{\Earlier\#page=57}{Current AMM 03, slides 57–58.} Edwards, Penney and Calvis, 5th ed., \S5.1.}
 \end{frame}
 
 % SLIDE [512] A conservation test
@@ -474,7 +471,7 @@ Write $\mathbf x'=M\mathbf x$ and let $\mathbf 1$ be a column of ones. The total
 Every column must sum to zero. The reserve matrix passes this test. The cohort matrix records losses.}
 \TeachingNote{Sufficiency follows by multiplication. For necessity, test the derivative at each unit vector at time zero.}
 {For a weighted total replace the row of ones by the weights. This is useful when the state records concentrations in vessels of different volumes.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=12}{M. De Corato, earlier English edition, AMM 05, slide 12.} Edwards, Penney and Calvis, 5th ed., \S5.1.}
 \end{frame}
 
 % M5.06 Inputs and interactions
@@ -491,8 +488,8 @@ A changing season can alter a transfer rate. An external release can add animals
 }{\Grafico{513}}{%
 The input is $\mathbf b=(30,0)^T$. With purely internal transfers, the total now increases at 30 animals per year.}
 \TeachingNote{Call the system homogeneous if the external term vanishes. The coefficients may still depend on time.}
-{Distinguish a release rate from a single release of 30 animals, which would produce a jump in the state.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 5–6.} \href{\SystemsURL}{P. Dawkins, Systems of Differential Equations.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1.}
+{Distinguish a release rate from a single release of 30 animals, which would produce a jump in the state. If $\mathbf 1^T M(t)=0$, then $(\mathbf 1^T\mathbf x)'=\mathbf 1^T\mathbf b(t)$.}
+{\href{\SourceCourse\#page=13}{M. De Corato, earlier English edition, AMM 05, slide 13.} Edwards, Penney and Calvis, 5th ed., \S5.1.}
 \end{frame}
 
 % SLIDE [514] A test for linearity
@@ -506,7 +503,7 @@ In the lake model the transfer $m(B-A)$ doubles when both stocks double. Recruit
 Migration couples the equations. Crowding makes them nonlinear. A fixed quota contributes a constant input.}
 \TeachingNote{Apply the scaling test to the recruitment term on its own. The complete affine system with a nonzero input also fails the homogeneous scaling test.}
 {Even a single isolated lake has nonlinear growth. Coupling and nonlinearity answer different questions.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 5–6.} \href{\SystemsURL}{P. Dawkins, Systems of Differential Equations.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1.}
+{\href{\SourceCourse\#page=14}{M. De Corato, earlier English edition, AMM 05, slide 14.} Edwards, Penney and Calvis, 5th ed., \S5.1.}
 \end{frame}
 
 % M5.09 Superposition and independence
@@ -518,13 +515,13 @@ Migration couples the equations. Crowding makes them nonlinear. A fixed quota co
 \begin{frame}{Combining two motions}
 \hypertarget{page17}{}\Testata{17}{\insertframetitle}
 \Esempio{%
-Suppose $\mathbf u'=M(t)\mathbf u$ and $\mathbf v'=M(t)\mathbf v$. Form $\mathbf x=a\mathbf u+b\mathbf v$ with constant coefficients.
-\Equazione{\mathbf x'=aM\mathbf u+bM\mathbf v=M\mathbf x.}What changes if the coefficients vary with time?%
+For continuous $M(t)$ on an interval, let $\mathbf u'=M(t)\mathbf u$ and $\mathbf v'=M(t)\mathbf v$. Form $\mathbf x=a\mathbf u+b\mathbf v$ with constant coefficients.
+\Equazione{\mathbf x'=aM\mathbf u+bM\mathbf v=M\mathbf x.}What extra terms appear if $a$ and $b$ depend on time?%
 }{\Grafico{519}}{%
 Variable coefficients contribute $a'\mathbf u+b'\mathbf v$. Constant combinations solve the homogeneous system directly.}
 \TeachingNote{For fixed inputs, summing two forced solutions doubles the input. Their difference cancels it, a fact used on the next pair of slides.}
 {In a population example some combinations have negative components. Superposition describes a mathematical solution space, with feasibility checked separately.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1.}
+{\href{\SourceCourse\#page=19}{M. De Corato, earlier English edition, AMM 05, slide 19.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % SLIDE [520] Can we prescribe any initial pair?
@@ -532,13 +529,13 @@ Variable coefficients contribute $a'\mathbf u+b'\mathbf v$. Constant combination
 \begin{frame}{Can we prescribe any initial pair?}
 \hypertarget{page18}{}\Testata{18}{\insertframetitle}
 \Esempio{%
-For the original example take $M=\left(\begin{smallmatrix}4&-3\\6&-7\end{smallmatrix}\right)$. Two solutions are
+For a new system take $M=\left(\begin{smallmatrix}4&-3\\6&-7\end{smallmatrix}\right)$. Two solutions are
 \Equazione{\mathbf u=e^{2t}\binom32,\qquad\mathbf v=e^{-5t}\binom13.}Check their derivatives and form the determinant at zero.%
 }{\Grafico{520}}{%
 The determinant is $3\cdot3-2\cdot1=7$. Every initial pair has a unique expansion in these two directions.}
 \TeachingNote{Compute $M(3,2)^T=(6,4)^T$ and $M(1,3)^T=(-5,-15)^T$. Each derivative therefore agrees with the matrix product.}
 {The determinant at time $t$ is $7e^{-3t}$. A single nonsingular initial matrix suffices by uniqueness for continuous coefficients.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1.}
+{\href{\SourceCourse\#page=20}{M. De Corato, earlier English edition, AMM 05, slide 20.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % M5.10 A particular solution
@@ -556,7 +553,7 @@ Consider $\mathbf x'=M\mathbf x+\mathbf b(t)$. Suppose one function $\mathbf p$ 
 Solve the homogeneous system from $\mathbf x_0-\mathbf p(0)$ and add $\mathbf p(t)$ back at the end.}
 \TeachingNote{The graph uses $x'=-x+2$ with $x(0)=4$ and $p(0)=2$. The gap evolves independently of the input.}
 {This argument also works for continuous time-dependent matrices. The constant-matrix exponential will enter only after we specialise.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1, Example 9, p. 279. The third component of the middle mode is negative.}
+{\href{\SourceCourse\#page=21}{M. De Corato, earlier English edition, AMM 05, slide 21.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % SLIDE [522] Checking a three-component input
@@ -569,8 +566,8 @@ Take the matrix shown at right and set
 }{\Grafico{522}}{%
 The product $M\mathbf p$ cancels all terms in $t$ and leaves $M\mathbf p+\mathbf b=(3,0,2)^T=\mathbf p'$.}
 \TeachingNote{The first component is $9t-10-9t+13=3$. The second is $-7t+15+7t-15=0$. The third is $6t-5-6t+7=2$.}
-{A linear trial function $ut+v$ would give $Mu$ by matching slopes and $u-Mv$ by matching constants. We still need three independent homogeneous solutions.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1, Example 9, p. 279. The third component of the middle mode is negative.}
+{For $\mathbf p=t\mathbf u+\mathbf v$, match $\mathbf b=\mathbf p'-M\mathbf p=-tM\mathbf u+(\mathbf u-M\mathbf v)$. The slope of the input is $-M\mathbf u$. We still need three independent homogeneous solutions.}
+{\href{\SourceCourse\#page=22}{M. De Corato, earlier English edition, AMM 05, slide 22.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % M5.11 Exponential solutions
@@ -582,13 +579,13 @@ The product $M\mathbf p$ cancels all terms in $t$ and leaves $M\mathbf p+\mathbf
 \begin{frame}{Motion along a fixed line}
 \hypertarget{page21}{}\Testata{21}{\insertframetitle}
 \Esempio{%
-For a constant matrix $M$, try $\mathbf x(t)=s(t)\mathbf v$ with $\mathbf v\ne0$. A fixed direction requires $M\mathbf v=\lambda\mathbf v$.
+For a constant matrix $M$, try $\mathbf x(t)=s(t)\mathbf v$ with $\mathbf v\ne0$. For a nonzero motion on this real line we need $M\mathbf v=\lambda\mathbf v$.
 \Equazione{s'\mathbf v=s\lambda\mathbf v.}What time dependence follows?%
 }{\Grafico{523}}{%
 The amplitude is $s(t)=s(0)e^{\lambda t}$. The sign of a real eigenvalue determines growth or decay along that line.}
 \TeachingNote{A negative eigenvalue reverses the velocity relative to the position. The solution itself stays on its original ray for every finite time.}
 {For $\lambda=0$ the state remains fixed. This is the case that accounts for the reserve equilibrium.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 15–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 1, pp. 285–286.}
+{\href{\SourceCourse\#page=23}{M. De Corato, earlier English edition, AMM 05, slide 23.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [524] Finding the permitted rates
@@ -602,7 +599,7 @@ A nonzero vector solves $(M-\lambda I)\mathbf v=0$ only when the matrix is singu
 Set the determinant to zero. Each root gives a linear system for the associated directions.}
 \TeachingNote{Expand $(a-\lambda)(d-\lambda)-bc$. Keep the sign of the off-diagonal product visible.}
 {The roots are also the characteristic rates of the scalar equation obtained by eliminating one coordinate when the coupling permits it.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 15–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 1, pp. 285–286.}
+{\href{\SourceCourse\#page=24}{M. De Corato, earlier English edition, AMM 05, slide 24.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.12 A growing and a decaying mode
@@ -620,7 +617,7 @@ Consider the system $x'=4x+2y$, $y'=3x-y$. Its characteristic equation is
 The polynomial factors as $(\lambda-5)(\lambda+2)$. One direction grows and the other decays.}
 \TeachingNote{The determinant of the matrix is $-10$. The opposite signs can be predicted before computing the roots.}
 {Use the graph of the characteristic polynomial to distinguish the horizontal coordinate, a rate, from physical time.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 15–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 1, pp. 285–286.}
+{\href{\SourceCourse\#page=25}{M. De Corato, earlier English edition, AMM 05, slide 25.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [526] Two invariant lines
@@ -632,9 +629,9 @@ For $\lambda=5$ the first row gives $-x+2y=0$. For $\lambda=-2$ it gives $6x+2y=
 \Equazione{\mathbf v_+=\binom21,\qquad\mathbf v_-=\binom{1}{-3}.}What happens to an initial state on the second line?%
 }{\Grafico{526}}{%
 A point on $y=-3x$ approaches the origin. A point on $y=x/2$ moves away from it unless it starts at zero.}
-\TeachingNote{Multiplying either vector by a nonzero number changes its length without changing its line. Mark both halves of each line.}
+\TeachingNote{Scaling by $c\ne0$ multiplies the length by $|c|$ and preserves the line. For $c=-1$ only the orientation changes.}
 {With the columns in the order shown the determinant is $-7$. Thus both coefficients are determined by the initial state.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 15–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 1, pp. 285–286.}
+{\href{\SourceCourse\#page=26}{M. De Corato, earlier English edition, AMM 05, slide 26.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.50 Fitting a saddle trajectory
@@ -646,7 +643,7 @@ A point on $y=-3x$ approaches the origin. A point on $y=x/2$ moves away from it 
 \begin{frame}{Which line contains the initial state?}
 \hypertarget{page25}{}\Testata{25}{\insertframetitle}
 \Esempio{For the saddle with directions $(2,1)$ and $(1,-3)$ take $(x_0,y_0)=(5,-1)$. Write\Equazione{2a+b=5,\qquad a-3b=-1.}Can the solution approach the origin?}{\Grafico{fit}}{The coefficients are $a=2$ and $b=1$. The growing term is present even though the second coordinate starts negative.}
-\LectureNote{Obtain the two lines from the eigenvector equations before giving the initial state. Ask the class to place the point between them.}{The determinant of the basis matrix is $-7$. Every initial state has one decomposition. The sign of a component need not be the sign of a rate.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.}}
+\LectureNote{Obtain the two lines from the eigenvector equations before giving the initial state. Ask the class to place the point between them.}{The determinant of the basis matrix is $-7$. Every initial state has one decomposition. The sign of a component need not be the sign of a rate. The two coefficients multiply whole columns. Check the second coordinate separately at zero.}{Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [turn] When does the second component turn positive?
@@ -654,7 +651,7 @@ A point on $y=-3x$ approaches the origin. A point on $y=x/2$ moves away from it 
 \begin{frame}{When does the second component turn positive?}
 \hypertarget{page26}{}\Testata{26}{\insertframetitle}
 \Esempio{The two amplitudes evolve at rates $5$ and $-2$. Therefore\Equazione{y(t)=2e^{5t}-3e^{-2t}.}How soon does the trajectory cross the horizontal axis?}{\Grafico{turn}}{The crossing occurs at $t=\ln(3/2)/7$. At that instant $y'=3x>0$, so the trajectory crosses upwards.}
-\LectureNote{Divide the equality $2e^{5t}=3e^{-2t}$ by the positive exponential. This is the first crossing because the ratio is strictly increasing.}{The first coordinate is $4e^{5t}+e^{-2t}$, hence it stays positive. Use the original second row for the independent check.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.}}
+\LectureNote{Divide the equality $2e^{5t}=3e^{-2t}$ by the positive exponential. This is the first crossing because the ratio is strictly increasing.}{The first coordinate is $4e^{5t}+e^{-2t}$, hence it stays positive. Use the original second row for the independent check.}{Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.13 Checking the third mode
@@ -671,8 +668,8 @@ For the matrix on slide 20 the eigenvalues are $1,3,5$. At $\lambda=3$ the first
 }{\Grafico{527}}{%
 Use $(2,0,-1)^T$. Direct multiplication gives $(6,0,-3)^T$, three times the proposed vector.}
 \TeachingNote{The characteristic determinant is $(3-\lambda)((3-\lambda)^2-4)$. Test all three roots before finding their vectors.}
-{The original slides 12 and 13 show a positive third component for this choice of first component. The product test locates the sign error.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1, Example 9, p. 279. The third component of the middle mode is negative.}
+{With $(2,0,1)^T$ the middle entry of the product is $-4$, whereas $3v_2=0$. Reversing the sign of the entire correct vector would also work.}
+{\href{\SourceCourse\#page=27}{M. De Corato, earlier English edition, AMM 05, slide 27.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [528] Completing the forced solution
@@ -686,7 +683,7 @@ Let $V$ contain the three checked eigenvectors as columns. With $\mathbf p$ from
 Subtract $\mathbf p(0)=(0,5,0)^T$. The remainder is the middle column of $V$, so only $c_2=1$ survives.}
 \TeachingNote{Check the other columns by multiplication. The determinant of the displayed matrix is $-16$, so the expansion is unique.}
 {At zero the derivative is $(3,0,2)^T+3(2,0,-1)^T$. The full equation should return the same vector.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 7–13.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.1, Example 9, p. 279. The third component of the middle mode is negative.}
+{\href{\SourceCourse\#page=28}{M. De Corato, earlier English edition, AMM 05, slide 28.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.14 Resolving the reserve counts
@@ -704,7 +701,7 @@ For the reserve matrix the column sums vanish. Its determinant is zero and its t
 The vector $(2,3)^T$ fixes the equilibrium ratio. The second direction redistributes animals without changing the total.}
 \TeachingNote{The row $(1,1)$ is a left eigenvector for zero. The column $(2,3)^T$ is a right eigenvector for zero. They answer different questions.}
 {Ask students to normalise the right eigenvector to unit sum. The two fractions are 0.4 and 0.6.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=29}{M. De Corato, earlier English edition, AMM 05, slide 29.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [530] Decomposing the first census
@@ -718,7 +715,7 @@ At time zero the two reserves contain 800 and 200 animals.
 We obtain $W(t)=400+400e^{-0.1t}$. The other count is $600-400e^{-0.1t}$.}
 \TeachingNote{This solution agrees with the scalar balance for the western reserve. The stationary part already accounts for all 1,000 animals.}
 {The negative entry of the second mode represents a deficit relative to equilibrium. Both observed counts remain nonnegative.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=30}{M. De Corato, earlier English edition, AMM 05, slide 30.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.15 Timing the redistribution
@@ -730,13 +727,13 @@ We obtain $W(t)=400+400e^{-0.1t}$. The other count is $600-400e^{-0.1t}$.}
 \begin{frame}{How long does a difference last?}
 \hypertarget{page31}{}\Testata{31}{\insertframetitle}
 \Esempio{%
-Measure the western excess above 400 animals. Each year its rate of change is proportional to the excess.
+Measure the western excess above 400 animals. Take $W(0)=800$. For $W(0)\ne400$ the relative excess is
 \Equazione{\frac{W(t)-400}{W(0)-400}=e^{-0.10t}.}Find the time to remove half the initial excess.%
 }{\Grafico{531}}{%
 After $10\ln 2$ years, about 6.93, the counts are 600 and 400. Equal counts take twice as long.}
 \TeachingNote{The half-life concerns the distance from equilibrium. Halving the western population itself would require reaching its limiting value of 400.}
 {Sketch two successive halvings of the excess, from 400 to 200 and then from 200 to 100.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=31}{M. De Corato, earlier English edition, AMM 05, slide 31.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [532] What can a survey identify?
@@ -750,7 +747,7 @@ Suppose field workers know the limiting western share is 0.4. Let the rates east
 The share is unchanged. The half-life falls from 6.93 years to 3.47, so a timed observation can distinguish the rates.}
 \TeachingNote{If the decay rate $a+b$ is observed, multiplying it by the limiting share gives $b$. Subtraction gives $a$.}
 {This calculation assumes constant rates and no births or deaths. A survey conducted exactly at equilibrium carries no information about the relaxation time.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=32}{M. De Corato, earlier English edition, AMM 05, slide 32.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.16 The matrix exponential
@@ -767,8 +764,8 @@ For a constant matrix $M$ define
 }{\Grafico{533}}{%
 The matrix starts at $I$ and its derivative is $Me^{tM}$. Each column evolves from a unit initial state.}
 \TeachingNote{Multiplication by the initial column combines the responses to the unit vectors. No assumption of diagonalisation is required.}
-{When $M=V D V^{-1}$, powers of $M$ simplify. The exponential becomes $V e^{tD}V^{-1}$ with a scalar exponential for each diagonal entry.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.6–5.7.}
+{When $M=V D V^{-1}$, powers of $M$ simplify. The exponential becomes $V e^{tD}V^{-1}$ with a scalar exponential for each diagonal entry. On $|t|\le T$ the series is bounded termwise in norm by the series for $e^{T\|M\|}$. The derivative series has the same bound times $\|M\|$, justifying termwise differentiation.}
+{\href{\SourceCourse\#page=33}{M. De Corato, earlier English edition, AMM 05, slide 33.} Edwards, Penney and Calvis, 5th ed., \S5.6.}
 \end{frame}
 
 % SLIDE [534] When an input arrives
@@ -780,9 +777,9 @@ An input delivered at time $s$ evolves for $t-s$ time units. For continuous $\ma
 \Equazione{\mathbf x(t)=e^{tM}\mathbf x_0+\int_0^t e^{(t-s)M}\mathbf b(s)\,ds.}Which term supplies the initial condition?%
 }{\Grafico{534}}{%
 The integral starts at zero. Differentiating its upper limit contributes the current input $\mathbf b(t)$.}
-\TeachingNote{Apply the product rule to the first term and differentiate the integral under its sign. The remaining terms combine into $M\mathbf x(t)$.}
+\TeachingNote{Write $I_b$ for the integral. The endpoint gives $e^{0M}\mathbf b(t)$ and differentiation of the kernel gives $M I_b$. Thus $I_b'=M I_b+\mathbf b(t)$.}
 {The graph splits the solution of $x'=-x+1$, $x(0)=2$, into $2e^{-t}$ and $1-e^{-t}$. A seasonal input will use the same calculation on slide 82.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.6–5.7.}
+{\href{\SourceCourse\#page=34}{M. De Corato, earlier English edition, AMM 05, slide 34.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % M5.17 Reading a phase portrait
@@ -798,9 +795,9 @@ Take $x'=-x$ and $y'=-3y$. Start at $(2,2)$. Mark the state at times $0,\ln 2,2\
 \Equazione{x=2e^{-t},\qquad y=2e^{-3t}.}Which coordinate falls faster?%
 }{\Grafico{535}}{%
 The marked states are $(2,2)$, $(1,1/4)$ and $(1/2,1/32)$. The path bends towards the horizontal axis.}
-\TeachingNote{Eliminating time gives $y=x^3/4$ on this path. Restrict the curve to the initial quadrant and the stated time interval.}
+\TeachingNote{For $t\ge0$, $y=x^3/4$ with $0<x\le2$. The origin is a limit point. No finite time takes the starting state there.}
 {An arrow gives the local direction. Its drawn length may have been normalised for readability.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=35}{M. De Corato, earlier English edition, AMM 05, slide 35.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % SLIDE [536] The slope of a trajectory
@@ -814,7 +811,7 @@ At a point where $x'\ne0$, divide the vertical rate by the horizontal rate.
 The vertical axis is invariant. Along it $x$ stays zero and $y$ decays exponentially.}
 \TeachingNote{This is the ratio calculation from Module 03. Division by $x'$ omits the very path on which $x'$ vanishes everywhere.}
 {Check the axis directly in the time equations. A vertical tangent at one point alone would not prove invariance.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=36}{M. De Corato, earlier English edition, AMM 05, slide 36.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % M5.18 Nullclines and equilibria
@@ -832,7 +829,7 @@ For the original saddle system,
 The velocity there is $(0,5)$. The path crosses the line vertically. This line is the $x$-nullcline.}
 \TeachingNote{Read the first component as horizontal velocity. A vanishing component fixes the tangent direction at a regular point.}
 {The other nullcline is $y=3x$. At $(1,3)$ the velocity is $(10,0)$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=37}{M. De Corato, earlier English edition, AMM 05, slide 37.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % SLIDE [538] Where does motion stop?
@@ -846,7 +843,7 @@ A stationary state requires both derivatives to vanish.
 The two lines meet only at the origin. In the reserve problem both equations vanish on the same line.}
 \TeachingNote{Every homogeneous linear system has the origin as an equilibrium. Invertibility makes it the only equilibrium.}
 {The line of reserve equilibria intersects each fixed-total line once. Stability must be discussed on the relevant set of states.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=38}{M. De Corato, earlier English edition, AMM 05, slide 38.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % M5.19 Stable and unstable nodes
@@ -858,13 +855,13 @@ The two lines meet only at the origin. In the reserve problem both equations van
 \begin{frame}{A stable node}
 \hypertarget{page39}{}\Testata{39}{\insertframetitle}
 \Esempio{%
-Let $x'=-3x$ and $y'=-y$. Starting away from the horizontal axis, compare the two coordinates.
+Exchange the decay rates on slide 35. Now $x'=-3x$ and $y'=-y$. Starting away from the horizontal axis, compare the two coordinates.
 \Equazione{\frac{x(t)}{y(t)}=\frac{x_0}{y_0}e^{-2t}.}Which eigendirection dominates late in time?%
 }{\Grafico{539}}{%
 Every trajectory approaches zero. Except on the fast axis, the slower mode sets the final direction.}
 \TeachingNote{Compare the motion from $(2,1)$ and $(2,0)$. The second initial state has zero coefficient in the slow direction.}
 {A coordinate that is initially smaller can dominate later. The asymptotic comparison concerns exponential rates.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=39}{M. De Corato, earlier English edition, AMM 05, slide 39.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % SLIDE [540] An unstable node
@@ -875,10 +872,10 @@ Every trajectory approaches zero. Except on the fast axis, the slower mode sets 
 Reverse the signs in both equations. The paths in the plane keep their shape. Which arrows change?
 \Equazione{x(t)=x_0e^{3t},\qquad y(t)=y_0e^t.}Compare two initial values of $x_0$ near zero.%
 }{\Grafico{540}}{%
-All arrows reverse. Even a small horizontal component eventually grows faster than a nonzero vertical one.}
+All arrows reverse. If $x_0\ne0$, even a small $|x(t)|$ eventually exceeds $|y(t)|$.}
 \TeachingNote{Time reversal maps a solution at $t$ to its value at $-t$. The two portraits show the same sets of points with opposite orientations.}
 {The origin itself remains fixed. Instability concerns neighbouring initial states.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=40}{M. De Corato, earlier English edition, AMM 05, slide 40.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % M5.20 The two directions of a saddle
@@ -893,10 +890,10 @@ All arrows reverse. Even a small horizontal component eventually grows faster th
 Measure the amplitudes of the two eigenvectors from slide 24. Call them $u$ and $v$.
 \Equazione{u'=5u,\qquad v'=-2v.}Which initial states converge to the origin?%
 }{\Grafico{541}}{%
-Only $u_0=0$ suppresses the growing mode. The stable set is a line through the origin.}
+The stable line is $u=0$ in these coordinates. In the original plane it is $y=-3x$.}
 \TeachingNote{The coordinates record amplitudes along two independent directions. The original eigenvectors need not be perpendicular.}
-{Away from the axes $u^2v^5$ is constant along a path. Use this identity to check the bends in the portrait.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{Away from the axes $u^2v^5$ is constant along a path. Use this identity to check the bends in the portrait. Workbook W07 uses a different matrix, with rows $(1,2)$ and $(2,1)$. There the stable line is $x+y=0$. Test both claims by multiplying the relevant matrices.}
+{\href{\SourceCourse\#page=41}{M. De Corato, earlier English edition, AMM 05, slide 41.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % SLIDE [542] The same saddle in the original plane
@@ -910,7 +907,7 @@ Transform back to the measured coordinates.
 The stable line is $y=-3x$. The unstable line is $y=x/2$. They differ from both nullclines.}
 \TeachingNote{Use the words stable and unstable for invariant directions. The nullclines on slide 37 mark horizontal or vertical velocity.}
 {Test a point on each line by multiplication. The velocity is proportional to the position in both cases.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=42}{M. De Corato, earlier English edition, AMM 05, slide 42.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % M5.21 Initial data near a saddle
@@ -928,7 +925,7 @@ A survey gives $(x_0,y_0)$. Solve $x_0=2u_0+v_0$ and $y_0=u_0-3v_0$.
 The amplitudes are $0.001$ and $1$. A small change from $(1,-3)$ has introduced the growing direction.}
 \TeachingNote{The example uses a perturbation exactly parallel to the unstable eigenvector. The stable coefficient stays fixed.}
 {Separate the sensitivity of the subsequent dynamics from the accuracy of the initial linear solve.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=43}{M. De Corato, earlier English edition, AMM 05, slide 43.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % SLIDE [544] A temporary decline
@@ -941,8 +938,8 @@ The measured amplitudes now evolve as
 }{\Grafico{544}}{%
 The amplitudes agree at $t=\ln(1000)/7$. A short observation window can hide an unstable mode.}
 \TeachingNote{These are coefficients in the chosen eigenvector basis. Equal coefficients do not imply equal Euclidean lengths of the two vector contributions.}
-{Changing the normalisation of an eigenvector rescales its coefficient. The reconstructed state is unchanged.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 18–25.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{Changing the normalisation of an eigenvector rescales its coefficient. The reconstructed state is unchanged. Even in the amplitude plane, $(u^2+v^2)'=10u^2-4v^2$ vanishes earlier, at $u/v=\sqrt{2/5}$.}
+{\href{\SourceCourse\#page=44}{M. De Corato, earlier English edition, AMM 05, slide 44.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % M5.22 Complex conjugate modes
@@ -957,10 +954,10 @@ The amplitudes agree at $t=\ln(1000)/7$. A short observation window can hide an 
 Consider $x'=4x-3y$ and $y'=3x+4y$. Combine the coordinates as in Module 01.
 \Equazione{z=x+iy,\qquad z'=(4+3i)z.}What does multiplication by $i$ do to the vector $(x,y)$?%
 }{\Grafico{545}}{%
-It sends $(x,y)$ to $(-y,x)$. The velocity combines outward motion with a counterclockwise turn.}
+It sends $(x,y)$ to $(-y,x)$. The velocity combines outward motion with a anticlockwise turn.}
 \TeachingNote{The real part sets the radial rate for this particular matrix. More general real matrices with a complex pair may distort circles into ellipses.}
 {At $(1,0)$ the velocity is $(4,3)$. This fixes the orientation of the portrait.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=45}{M. De Corato, earlier English edition, AMM 05, slide 45.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % SLIDE [546] Why the roots come in pairs
@@ -974,7 +971,7 @@ The matrix is real. Its characteristic equation is
 The roots are $4\pm3i$. Conjugating an eigenvector gives a vector for the conjugate root.}
 \TeachingNote{Conjugation leaves a real matrix unchanged. The same step for a complex matrix would replace it by its conjugate.}
 {The two roots have the same real part. Taking real combinations will produce two independent real solutions.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=46}{M. De Corato, earlier English edition, AMM 05, slide 46.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % M5.23 Two real solutions
@@ -992,7 +989,7 @@ Use $\lambda=4-3i$. The first row of $(M-\lambda I)\mathbf v=0$ gives $iv_1-v_2=
 The second row gives $1+i^2=0$. Both components therefore satisfy the complex equation.}
 \TeachingNote{Choosing the conjugate vector with the opposite root merely changes the sign of the imaginary solution.}
 {Write $e^{-3it}=\cos(3t)-i\sin(3t)$. The minus sign fixes both entries of the second column.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=47}{M. De Corato, earlier English edition, AMM 05, slide 47.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % SLIDE [548] Recovering real initial data
@@ -1006,7 +1003,7 @@ Separate the real and imaginary parts into the two columns of a real matrix.
 The columns start at the coordinate vectors. The initial state supplies the two coefficients directly.}
 \TeachingNote{For $(1,0)$ the second coordinate initially increases. A wrong sign in the sine would make it decrease.}
 {The determinant is $e^{8t}$. The area scale is the square of the radial scale.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=48}{M. De Corato, earlier English edition, AMM 05, slide 48.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % M5.24 Spirals and centres
@@ -1024,7 +1021,7 @@ Change the real part from $4$ to $-1$. The angular speed remains three radians p
 After $2\pi/3$ time units the radius is $e^{-2\pi/3}$ times its starting value, about 12 percent.}
 \TeachingNote{A negative real part brings every orbit towards the origin. Here the Euclidean radius decays exactly exponentially.}
 {Use equal scales on both axes to preserve the angle of rotation. The path never reaches zero in finite time.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=49}{M. De Corato, earlier English edition, AMM 05, slide 49.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % SLIDE [550] A centre and an expanding spiral
@@ -1035,10 +1032,10 @@ After $2\pi/3$ time units the radius is $e^{-2\pi/3}$ times its starting value, 
 At $a=0$ the law $z'=(a+3i)z$ gives a circle. For $a=1$ the same starting point moves outwards.
 \Equazione{\frac{d}{dt}(x^2+y^2)=2a(x^2+y^2).}Which case preserves the distance to the origin?%
 }{\Grafico{550}}{%
-The centre preserves every radius. A positive real part yields an unstable spiral with the same period of rotation.}
+The centre preserves every radius. Both turns take $2\pi/3$. For $a=1$ the radius grows by a factor $e^{2\pi/3}$ per turn.}
 \TeachingNote{A centre is stable in the sense that nearby starts stay nearby. They do not converge to the origin.}
 {The energy identity follows by adding $2xx'$ and $2yy'$. The two cross terms cancel.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 55–68.} \href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=50}{M. De Corato, earlier English edition, AMM 05, slide 50.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S5.3.}
 \end{frame}
 
 % M5.25 A repeated root
@@ -1056,7 +1053,7 @@ Compare $M=-0.4I$ with the seedling matrix
 Every direction works for $M$. The equation $(H+0.4I)\mathbf v=0$ forces $v_1=0$.}
 \TeachingNote{The polynomial alone cannot distinguish the two portraits. The dimension of the eigenspace supplies the missing fact.}
 {For a scalar matrix each trajectory remains on its original ray. The off-diagonal entry of $H$ changes that geometry.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+{\href{\SourceCourse\#page=51}{M. De Corato, earlier English edition, AMM 05, slide 51.} \href{\Earlier\#page=59}{Current AMM 03, slides 59–60 and 74–75.} \href{\RepeatURL}{P. Dawkins, Repeated eigenvalues.} Edwards, Penney and Calvis, 5th ed., \S5.5–5.6.}
 \end{frame}
 
 % SLIDE [552] Seeds become seedlings
@@ -1068,9 +1065,9 @@ Start with 1,000 seeds and no seedlings. Seeds germinate at rate 0.3 per month a
 \Equazione{S'=-0.4S,\quad L'=0.3S-0.4L.}Which initial motion does the sole eigenvector miss?%
 }{\Grafico{552}}{%
 At the start $L'=300$ seedlings per month. A solution confined to the seedling axis cannot start at $(1000,0)$.}
-\TeachingNote{This is the same experiment as AMM source lecture 03, pp. 44–45. Here the second independent solution is the object of interest.}
+\TeachingNote{Module 03 used an integrating factor to count seedlings. Which initial seed counts can a single eigenvector represent?}
 {Read the column sums. The total leaves the two observed stages at rate $0.1S+0.4L$.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+{\href{\SourceCourse\#page=52}{M. De Corato, earlier English edition, AMM 05, slide 52.} \href{\Earlier\#page=59}{Current AMM 03, slides 59–60 and 74–75.} \href{\RepeatURL}{P. Dawkins, Repeated eigenvalues.} Edwards, Penney and Calvis, 5th ed., \S5.5–5.6.}
 \end{frame}
 
 % M5.26 The missing direction
@@ -1087,8 +1084,8 @@ Set $K=H+0.4I$. Choose $\mathbf w=(1,0)^T$ and $\mathbf v=K\mathbf w=(0,0.3)^T$.
 }{\Grafico{553}}{%
 The extra $\mathbf v$ equals $K(\mathbf w+t\mathbf v)$. This makes $\mathbf x'=H\mathbf x$.}
 \TeachingNote{The vector $\mathbf w$ is a generalised eigenvector. Its image under $K$ supplies the missing derivative.}
-{At zero the two solutions begin at $\mathbf w$ and $\mathbf v$. These vectors are independent even though only one is an eigenvector.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+{At zero the two solutions begin at $\mathbf w$ and $\mathbf v$. These vectors are independent even though only one is an eigenvector. The other solution is $e^{-0.4t}\mathbf v$. Taking 1,000 times the displayed solution gives $L(t)=300te^{-0.4t}$.}
+{\href{\SourceCourse\#page=53}{M. De Corato, earlier English edition, AMM 05, slide 53.} \href{\Earlier\#page=59}{Current AMM 03, slides 59–60 and 74–75.} \href{\RepeatURL}{P. Dawkins, Repeated eigenvalues.} Edwards, Penney and Calvis, 5th ed., \S5.5–5.6.}
 \end{frame}
 
 % SLIDE [554] Why the exponential stops after two terms
@@ -1102,7 +1099,7 @@ The matrix $K$ satisfies $K^2=0$. Since it commutes with the identity,
 The seedling count is $300te^{-0.4t}$. Its maximum is $750/e$, about 276 seedlings at 2.5 months.}
 \TeachingNote{Differentiate the seedling count to recover the maximum. At the peak, germination equals the exit rate of seedlings.}
 {Check the first column of the exponential against the solution just constructed. The second column is a pure exponential.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+{\href{\SourceCourse\#page=54}{M. De Corato, earlier English edition, AMM 05, slide 54.} \href{\Earlier\#page=59}{Current AMM 03, slides 59–60 and 74–75.} \href{\RepeatURL}{P. Dawkins, Repeated eigenvalues.} Edwards, Penney and Calvis, 5th ed., \S5.5–5.6.}
 \end{frame}
 
 % M5.27 Approaching equal rates
@@ -1114,13 +1111,13 @@ The seedling count is $300te^{-0.4t}$. Its maximum is $750/e$, about 276 seedlin
 \begin{frame}{Perturbing a loss rate}
 \hypertarget{page55}{}\Testata{55}{\insertframetitle}
 \Esempio{%
-Change the seedling exit rate to $0.4+h$ and keep the seed equation fixed. An integrating factor gives
+Keep $L_h(0)=0$ and the seed equation fixed. For an exit rate $0.4+h>0$ with $h\ne0$,
 \Equazione{L_h(t)=300e^{-0.4t}\frac{1-e^{-ht}}{h}.}How does this compare with the repeated-root case?%
 }{\Grafico{555}}{%
 As $h$ tends to zero the quotient tends to $t$. The two distinct exponentials give the same limiting solution.}
 \TeachingNote{Integrate the equation for $e^{(0.4+h)t}L_h$. The initial seedling count is zero. Assume $0.4+h>0$.}
 {The diagram compares a faster exit rate with the equal-rate curve. The limit concerns fixed observation times.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+{\href{\SourceCourse\#page=55}{M. De Corato, earlier English edition, AMM 05, slide 55.} \href{\Earlier\#page=59}{Current AMM 03, slides 59–60 and 74–75.} \href{\RepeatURL}{P. Dawkins, Repeated eigenvalues.} Edwards, Penney and Calvis, 5th ed., \S5.5–5.6.}
 \end{frame}
 
 % SLIDE [556] Computing the small difference
@@ -1134,7 +1131,7 @@ When $h$ is tiny, subtracting two nearly equal numbers can erase significant dig
 Use the limit $t$ at zero. For small nonzero $h$, the Python function \texttt{expm1} evaluates $e^x-1$ directly.}
 \TeachingNote{In the lab, compare the direct quotient at $h=10^{-12}$ with the expression using \texttt{expm1}. Do this at several times.}
 {For positive $h$ the first correction is negative. The perturbed count is lower than the equal-rate count for positive time.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 44–45.} \href{\RepeatURL}{P. Dawkins, Repeated Eigenvalues.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.5–5.6.}
+{\href{\SourceCourse\#page=56}{M. De Corato, earlier English edition, AMM 05, slide 56.} \href{\Earlier\#page=59}{Current AMM 03, slides 59–60 and 74–75.} \href{\RepeatURL}{P. Dawkins, Repeated eigenvalues.} Edwards, Penney and Calvis, 5th ed., \S5.5–5.6.}
 \end{frame}
 
 % M5.28 Trace and determinant
@@ -1152,7 +1149,7 @@ For a real two-by-two matrix set $\tau=\operatorname{tr}M$ and $\Delta=\det M$.
 A negative determinant gives real roots of opposite signs. The trace alone cannot identify a saddle.}
 \TeachingNote{The sum and product of the eigenvalues are $\tau$ and $\Delta$. Use the saddle on slide 23 as a numerical check.}
 {The diagram places the trace horizontally and determinant vertically. The lower half-plane consists entirely of saddles.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=57}{M. De Corato, earlier English edition, AMM 05, slide 57.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S6.1.}
 \end{frame}
 
 % SLIDE [558] The parabola of repeated roots
@@ -1162,10 +1159,10 @@ A negative determinant gives real roots of opposite signs. The trace alone canno
 \Esempio{%
 Compare $\Delta$ with $\tau^2/4$. Above this parabola the roots are complex. Between the horizontal axis and the curve they are real and have the same sign.%
 }{\Grafico{558}}{%
-For $\Delta>0$ the trace distinguishes decay from growth. At $\tau=0$ the linear system has a centre.}
+With $\Delta>0$, negative trace gives decay, positive trace gives growth and zero trace gives a linear centre.}
 \TeachingNote{On the parabola inspect the eigenspace dimension. The trace and determinant do not distinguish a scalar matrix from a defective one.}
 {On the horizontal axis at least one root is zero. An isolated equilibrium is impossible for a singular homogeneous matrix.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=58}{M. De Corato, earlier English edition, AMM 05, slide 58.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S6.1.}
 \end{frame}
 
 % M5.29 Moving across the diagram
@@ -1183,7 +1180,7 @@ For $M=\left(\begin{smallmatrix}a&-3\\3&a\end{smallmatrix}\right)$ we have $\tau
 At $(0,9)$ the radial rate vanishes. The points on either side give spirals of opposite stability.}
 \TeachingNote{Changing $a$ translates the real part of both roots. The distance above the discriminant parabola remains nine at a fixed trace.}
 {Compare the three portraits on slides 49 and 50 with the marked points on this curve.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=59}{M. De Corato, earlier English edition, AMM 05, slide 59.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S6.1.}
 \end{frame}
 
 % SLIDE [560] A zero eigenvalue in the reserves
@@ -1197,7 +1194,7 @@ The reserve system has $(\tau,\Delta)=(-0.1,0)$. The full plane contains an enti
 The conserved total restricts motion to a line. Its intersection with the equilibrium line is $(400,600)$.}
 \TeachingNote{A perturbation changing the total leads to a different limiting state. A perturbation preserving the total decays.}
 {This is why the zero eigenvalue does not contradict the observed relaxation within a fixed population.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=60}{M. De Corato, earlier English edition, AMM 05, slide 60.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S6.1.}
 \end{frame}
 
 % M5.30 A chance to classify a system
@@ -1215,7 +1212,7 @@ Consider $M=\left(\begin{smallmatrix}-2&1\\-5&2\end{smallmatrix}\right)$. Its tr
 All nonzero solutions return after $2\pi$. Their paths are ellipses in the original coordinates.}
 \TeachingNote{The even powers of the matrix give the cosine series and the odd powers give the sine series.}
 {Starting at $(0,1)$ gives $x=\sin t$ and $y=\cos t+2\sin t$. This also fixes the direction on the ellipse.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=61}{M. De Corato, earlier English edition, AMM 05, slide 61.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S6.1.}
 \end{frame}
 
 % SLIDE [562] A conserved quadratic expression
@@ -1229,7 +1226,7 @@ Set $u=x$ and $v=y-2x$. The equations reduce to $u'=v$ and $v'=-u$.
 Each ellipse satisfies $x^2+(y-2x)^2=C$. The transformed coordinates turn it into a circle.}
 \TeachingNote{For the initial state $(0,1)$ the constant is one. Check that the ellipse contains $(1,2)$.}
 {The conserved quantity is positive away from zero. The radius in the original coordinates can vary while this quantity stays fixed.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=62}{M. De Corato, earlier English edition, AMM 05, slide 62.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S6.1.}
 \end{frame}
 
 % M5.31 Transient growth
@@ -1246,8 +1243,8 @@ Let $x'=-x+6y$ and $y'=-2y$, with $(x_0,y_0)=(0,1)$. The eigenvalues are $-1,-2$
 }{\Grafico{563}}{%
 At $t=\ln2$ we have $x=1.5$ and $y=0.25$. Even the length of the state vector exceeds its initial value.}
 \TeachingNote{This is a linear demonstration of transient growth. The off-diagonal coefficient amplifies the input from the second coordinate.}
-{The eigenvectors are not orthogonal. Their contributions partly cancel at the start and decay at different rates.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{The eigenvectors are not orthogonal. Their contributions partly cancel at the start and decay at different rates. At the peak of $x$, $(x^2+y^2)'=-4y^2<0$. The norm has already begun to fall.}
+{\href{\SourceCourse\#page=63}{M. De Corato, earlier English edition, AMM 05, slide 63.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S6.1.}
 \end{frame}
 
 % SLIDE [564] What do the eigenvalues miss?
@@ -1259,9 +1256,9 @@ Replace 6 by a positive gain $k$. The matrix stays triangular and its eigenvalue
 \Equazione{x(t)=k(e^{-t}-e^{-2t}).}How large is the maximum for $k=2,4,6$?%
 }{\Grafico{564}}{%
 The maximum is $k/4$. All three systems relax to zero, with peak responses of 0.5, 1 and 1.5.}
-\TeachingNote{Differentiate once. The peak time is independent of the gain because the gain multiplies the whole trajectory.}
+\TeachingNote{Differentiate once. The peak time is independent of the gain because the gain multiplies the entire $x$ component while $y$ stays fixed.}
 {Compare the peak with that of the adults on slide 70. A stable node can produce a delayed maximum.}
-{\href{\PhaseURL}{MIT OpenCourseWare, 18.03SC, Phase Portraits.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.3 and \S6.1.}
+{\href{\SourceCourse\#page=64}{M. De Corato, earlier English edition, AMM 05, slide 64.} \href{\PhaseURL}{MIT 18.03SC, Phase portraits.} Edwards, Penney and Calvis, 5th ed., \S6.1.}
 \end{frame}
 
 % M5.32 From slopes to a Jacobian
@@ -1273,13 +1270,13 @@ The maximum is $k/4$. All three systems relax to zero, with peak responses of 0.
 \begin{frame}{A local model in two dimensions}
 \hypertarget{page65}{}\Testata{65}{\insertframetitle}
 \Esempio{%
-At an equilibrium $\mathbf x_*$ of $\mathbf x'=F(\mathbf x)$ put $\mathbf u=\mathbf x-\mathbf x_*$. The Jacobian collects the partial derivatives.
+For a $C^1$ field $F$ with $F(\mathbf x_*)=0$, put $\mathbf u=\mathbf x-\mathbf x_*$. The Jacobian collects the partial derivatives.
 \Equazione{\mathbf u'=DF(\mathbf x_*)\mathbf u+o(\lVert\mathbf u\rVert).}What does one column measure?%
 }{\Grafico{565}}{%
-Column $j$ gives the first-order change in every rate when only coordinate $j$ is perturbed by one small unit.}
+For a small step $\varepsilon$ in coordinate $j$, the change in rates is approximately $\varepsilon$ times column $j$.}
 \TeachingNote{Take one partial derivative at a time, keeping the other coordinate fixed. The constant term vanishes because the reference point is an equilibrium.}
 {The remainder is small relative to the displacement near the equilibrium. This does not bound the accumulated error over long times.}
-{\href{\LocalURL}{MIT OpenCourseWare, Linearization Near Critical Points.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.2.}
+{\href{\SourceCourse\#page=65}{M. De Corato, earlier English edition, AMM 05, slide 65.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % SLIDE [566] When the linear test is silent
@@ -1292,8 +1289,8 @@ Both planar systems below have a pure rotation as their linear part. In polar co
 }{\Grafico{566}}{%
 The first radius shrinks and the second grows. Imaginary eigenvalues alone cannot establish a nonlinear centre.}
 \TeachingNote{In Cartesian form add $\pm(x^2+y^2)(x,y)$ to the vector $(-y,x)$. The derivative of the cubic term vanishes at zero.}
-{For a continuously differentiable field, strictly negative real parts give local asymptotic stability. A positive real part implies instability. The borderline case needs more information.}
-{\href{\LocalURL}{MIT OpenCourseWare, Linearization Near Critical Points.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.2.}
+{For a continuously differentiable field, strictly negative real parts give local asymptotic stability. A positive real part implies instability. The borderline case needs more information. For $r_0>0$, $(r^{-2})'=\pm2$. Growth lasts only until $t=1/(2r_0^2)$.}
+{\href{\SourceCourse\#page=66}{M. De Corato, earlier English edition, AMM 05, slide 66.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % M5.07 From order two to dimension two
@@ -1311,7 +1308,7 @@ A damped oscillator has displacement $y$ satisfying
 Use $x_1=y$ and $x_2=y'$. The state records both displacement and velocity.}
 \TeachingNote{At the same displacement a positive velocity and a negative velocity give opposite initial motions. Plot the two points in state space.}
 {The two coordinates have different units. Each row of the matrix must produce the units of the corresponding derivative.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 5–6.} \href{\SystemsURL}{P. Dawkins, Systems of Differential Equations.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1.}
+{\href{\SourceCourse\#page=15}{M. De Corato, earlier English edition, AMM 05, slide 15.} Edwards, Penney and Calvis, 5th ed., \S4.2.}
 \end{frame}
 
 % SLIDE [516] Recovering the scalar equation
@@ -1325,7 +1322,7 @@ Differentiate the first coordinate and use the original equation for the second.
 The second row says $x_1''=-3x_1-4x_1'$. Both initial measurements survive the conversion.}
 \TeachingNote{For $y(0)=1$ and $y'(0)=0$ the initial acceleration is $-3$. Check the downward arrow at $(1,0)$.}
 {For higher orders take successive derivatives up to order $n-1$. The last equation supplies the highest derivative.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 5–6.} \href{\SystemsURL}{P. Dawkins, Systems of Differential Equations.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1.}
+{\href{\SourceCourse\#page=16}{M. De Corato, earlier English edition, AMM 05, slide 16.} Edwards, Penney and Calvis, 5th ed., \S4.2.}
 \end{frame}
 
 % M5.08 Recovering a second-order law
@@ -1341,9 +1338,9 @@ The adult balance contains $J$. Differentiate it and use the juvenile equation.
 \Equazione{A''=0.4(-0.6J)-0.2A'.}Replace $0.4J$ by $A'+0.2A$. Which second-order equation results?%
 }{\Grafico{517}}{%
 The adult count satisfies $A''+0.8A'+0.12A=0$, with $A(0)=0$ and $A'(0)=240$.}
-\TeachingNote{The elimination divides only by the nonzero maturation coefficient. If it vanished, adults would evolve independently and their counts could not reveal juveniles.}
-{The two decay rates can now be found from a quadratic. Compare them with the diagonal of the triangular matrix.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+\TeachingNote{Elimination uses a nonzero maturation rate. From the observed count and its slope we can recover $J=(A'+0.2A)/0.4$. If maturation vanished, adults would evolve independently of the juvenile count.}
+{Find the two decay rates from the quadratic. Check them against the diagonal entries of the triangular matrix.}
+{\href{\SourceCourse\#page=17}{M. De Corato, earlier English edition, AMM 05, slide 17.} \href{\Earlier\#page=57}{Current AMM 03, slides 57–58.} Edwards, Penney and Calvis, 5th ed., \S4.2.}
 \end{frame}
 
 % SLIDE [518] The adult maximum
@@ -1356,8 +1353,8 @@ The roots are $-0.6$ and $-0.2$. The initial conditions give
 }{\Grafico{518}}{%
 At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At that instant $A=2J$.}
 \TeachingNote{The balance $0.4J=0.2A$ gives a geometric test for the maximum. The state crosses the line $A=2J$.}
-{Before the crossing the adult derivative is positive. Afterwards it is negative even though juveniles continue to mature.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{Before the crossing the adult derivative is positive. At the crossing $A''=-0.12A<0$, and afterwards the adult count falls even though juveniles continue to mature.}
+{\href{\SourceCourse\#page=18}{M. De Corato, earlier English edition, AMM 05, slide 18.} \href{\Earlier\#page=57}{Current AMM 03, slides 57–58.} Edwards, Penney and Calvis, 5th ed., \S4.2.}
 \end{frame}
 
 % M5.51 A free oscillator
@@ -1368,8 +1365,8 @@ At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At th
 \pdfbookmark[2]{A clock in the phase plane}{topic71}
 \begin{frame}{A clock in the phase plane}
 \hypertarget{page71}{}\Testata{71}{\insertframetitle}
-\Esempio{Set $v=x'$ in the free equation $x''+4x=0$.\Equazione{\binom{x'}{v'}=\begin{pmatrix}0&1\\-4&0\end{pmatrix}\binom{x}{v}.}At $(1,0)$ the velocity in the plane is $(0,-4)$. Where is the state a quarter period later?}{\Grafico{clock}}{The solution is $(\cos 2t,-2\sin 2t)$. At $t=\pi/4$ it reaches $(0,-2)$, moving clockwise around the origin.}
-\LectureNote{Ask for the sign of the physical velocity and then for the vector field. At the starting point the physical velocity is zero while the acceleration is negative.}{Expansion of the characteristic determinant gives $\lambda^2+4$. The scalar equation and its matrix form have the same characteristic roots.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\Esempio{Set $v=x'$ in the free equation $x''+4x=0$.\Equazione{\binom{x'}{v'}=\begin{pmatrix}0&1\\-4&0\end{pmatrix}\binom{x}{v}.}At $(1,0)$ the mass has $v=0$ and the state has derivative $(0,-4)$. Where is the state a quarter period later?}{\Grafico{clock}}{The solution is $(\cos 2t,-2\sin 2t)$. At $t=\pi/4$ it reaches $(0,-2)$, moving clockwise around the origin.}
+\LectureNote{Ask for the sign of the physical velocity and then for the vector field. At the starting point the physical velocity is zero while the acceleration is negative.}{Expansion of the characteristic determinant gives $\lambda^2+4$. The scalar equation and its matrix form have the same characteristic roots.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S5.6.}
 \end{frame}
 
 % SLIDE [energy] Which quantity traces the orbit?
@@ -1377,7 +1374,7 @@ At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At th
 \begin{frame}{Which quantity traces the orbit?}
 \hypertarget{page72}{}\Testata{72}{\insertframetitle}
 \Esempio{Multiply the second equation by $v$ and use $x'=v$.\Equazione{\frac{d}{dt}\left(\frac{v^2}{2}+2x^2\right)=0.}Through $(1,0)$ the orbit satisfies $4x^2+v^2=4$. What does the change $u=2x$ do?}{\Grafico{energy}}{The ellipse becomes a circle in $(u,v)$. Changing the scale of one axis leaves the period unchanged.}
-\LectureNote{Compare the intercepts before introducing the energy. The two vertical intercepts are twice as far from zero as the horizontal ones.}{The Euclidean length in $(x,v)$ varies. The quadratic energy gives the appropriate invariant and supplies a check for numerical approximations.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\LectureNote{Compare the intercepts before introducing the energy. The two vertical intercepts are twice as far from zero as the horizontal ones.}{The Euclidean length in $(x,v)$ varies. The quadratic energy gives the appropriate invariant and supplies a check for numerical approximations.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S5.6.}
 \end{frame}
 
 % M5.52 Basis solutions and drag
@@ -1389,7 +1386,7 @@ At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At th
 \begin{frame}{How does a whole basis move?}
 \hypertarget{page73}{}\Testata{73}{\insertframetitle}
 \Esempio{Start two copies at $(1,0)$ and $(0,1)$. Put the resulting states in the columns of one matrix.\Equazione{P(t)=\begin{pmatrix}\cos 2t&\tfrac12\sin 2t\\-2\sin 2t&\cos 2t\end{pmatrix}.}What should $P(0)$ and $P(\pi/4)$ be?}{\Grafico{prop}}{The first matrix is the identity. After a quarter period the map sends $(x,v)$ to $(v/2,-2x)$.}
-\LectureNote{Each column solves the same differential system. Multiplying by the initial state combines them with the required coefficients.}{Verify $P'=MP$ and $\det P=1$. Applying the quarter-period map twice gives the negative identity.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\LectureNote{Each column solves the same differential system. Multiplying by the initial state combines them with the required coefficients.}{Verify $P'=MP$ and $\det P=1$. Applying the quarter-period map twice gives the negative identity.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S5.6.}
 \end{frame}
 
 % SLIDE [diss] A decaying spiral
@@ -1397,7 +1394,7 @@ At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At th
 \begin{frame}{A decaying spiral}
 \hypertarget{page74}{}\Testata{74}{\insertframetitle}
 \Esempio{Add a drag term to obtain $x''+2x'+4x=0$. The characteristic roots are $-1\pm i\sqrt3$.\Equazione{E' = v(v'+4x)=-2v^2.}Where can the energy derivative vanish?}{\Grafico{diss}}{The derivative vanishes along $v=0$. A state on this line with $x\ne0$ has acceleration $-4x$ and leaves the line immediately.}
-\LectureNote{Start at $(1,0)$. Write $x=e^{-t}(\cos(\sqrt3t)+\sin(\sqrt3t)/\sqrt3)$ and differentiate to recover the velocity.}{At a turning point the energy is instantaneously stationary. The integral of $2v^2$ is positive on any interval of positive length for a nonzero solution.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\LectureNote{Start at $(1,0)$. Write $x=e^{-t}(\cos(\sqrt3t)+\sin(\sqrt3t)/\sqrt3)$ and differentiate to recover the velocity.}{At a turning point the energy is instantaneously stationary. The integral of $2v^2$ is positive on any interval of positive length for a nonzero solution.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S5.6.}
 \end{frame}
 
 % M5.53 A kick and a continuous input
@@ -1408,16 +1405,16 @@ At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At th
 \pdfbookmark[2]{The effect of a kick}{topic75}
 \begin{frame}{The effect of a kick}
 \hypertarget{page75}{}\Testata{75}{\insertframetitle}
-\Esempio{At time $s$ a kick increases the velocity by one unit and leaves the displacement unchanged. Propagate this change for $t-s$ units of time.\Equazione{P(t-s)\binom01=\binom{\tfrac12\sin 2(t-s)}{\cos 2(t-s)}.}Which column did we use?}{\Grafico{kick}}{The second column gives the response. At $t=s$ the change in position is zero and the change in velocity is one.}
-\LectureNote{Regard the kick as a specified jump in the initial state. No distribution theory is needed for this argument.}{The displacement response has derivative one at the instant of the kick. Forgetting the factor one half would double the jump.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\Esempio{Return to $x''+4x=0$. A kick at $s$ adds one unit of velocity without moving the mass. For $t\ge s$ the change is\Equazione{P(t-s)\binom01=\binom{\tfrac12\sin 2(t-s)}{\cos 2(t-s)}.}Which column did we use?}{\Grafico{kick}}{The second column gives the response. At $t=s$ the change in position is zero and the change in velocity is one.}
+\LectureNote{Regard the kick as a specified jump in the initial state. No distribution theory is needed for this argument.}{Its right derivative at $s$ is one. Before $s$ the change is zero. Forgetting the factor one half would double the jump.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S5.6.}
 \end{frame}
 
 % SLIDE [drive] Adding contributions from earlier times
 \pdfbookmark[2]{Adding contributions from earlier times}{topic76}
 \begin{frame}{Adding contributions from earlier times}
 \hypertarget{page76}{}\Testata{76}{\insertframetitle}
-\Esempio{Start from rest and apply a continuous force $f$. An interval of width $ds$ contributes a velocity increment $f(s)\,ds$.\Equazione{x(t)=\tfrac12\int_0^t\sin(2(t-s))f(s)\,ds.}Which derivative first contains the current force explicitly?}{\Grafico{drive}}{The upper endpoint contributes zero to $x'$ and $f(t)$ to $x''$. The remaining integral gives $-4x(t)$.}
-\LectureNote{Differentiate the convolution twice. With continuous input this also proves the formula by uniqueness. Both initial conditions follow from the empty interval.}{Take the constant input one as a check. Direct integration yields $(1-\cos 2t)/4$.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\Esempio{Apply a continuous force $f$ to a unit mass with $x(0)=v(0)=0$. An interval of width $ds$ contributes a velocity increment $f(s)\,ds$.\Equazione{x(t)=\tfrac12\int_0^t\sin(2(t-s))f(s)\,ds.}Which derivative first contains the current force explicitly?}{\Grafico{drive}}{The upper endpoint contributes zero to $x'$ and $f(t)$ to $x''$. The remaining integral gives $-4x(t)$.}
+\LectureNote{Differentiate the convolution twice. With continuous input this also proves the formula by uniqueness. Both initial conditions follow from the empty interval.}{Take the constant input one as a check. Direct integration yields $(1-\cos 2t)/4$.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % M5.54 Resonance and observation times
@@ -1429,7 +1426,7 @@ At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At th
 \begin{frame}{The resonant force revisited}
 \hypertarget{page77}{}\Testata{77}{\insertframetitle}
 \Esempio{Set $f(s)=\cos 2s$. The product in the integral becomes\Equazione{\tfrac14\,[\sin 2t+\sin(2t-4s)].}The second sine has zero integral on $0\leq s\leq t$. What remains?}{\Grafico{res}}{The displacement is $t\sin(2t)/4$, the response obtained by undetermined coefficients in Module 03.}
-\LectureNote{The second term cancels under reflection about $s=t/2$. The first term is independent of the integration variable.}{In Module 05 the same calculation will yield $s/(s^2+4)^2$ in the transform variable. Reserve the inversion for that module.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\LectureNote{The second term cancels under reflection about $s=t/2$. The first term is independent of the integration variable.}{In Module 05 the same calculation will yield $s/(s^2+4)^2$ in the transform variable. Reserve the inversion for that module.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % SLIDE [sample] Can a survey miss every oscillation?
@@ -1437,7 +1434,7 @@ At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At th
 \begin{frame}{Can a survey miss every oscillation?}
 \hypertarget{page78}{}\Testata{78}{\insertframetitle}
 \Esempio{Sample the displacement at times $t_n=n\pi/2$. Every recorded value is zero. Differentiate the continuous solution first.\Equazione{v(t_n)=(-1)^n n\pi/4.}What would a velocity sensor record?}{\Grafico{sample}}{The speed increases by $\pi/4$ between readings. A displacement sensor shifted by $\pi/4$ would also reveal the growth.}
-\LectureNote{Ask the class to propose two motions consistent with the recorded positions. The motion at rest and the forced response agree at every sampling time.}{At these times all energy is kinetic. The energy is $n^2\pi^2/32$. Explain why a single series of positions is insufficient.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\LectureNote{Ask the class to propose two motions consistent with the recorded positions. Zero input gives rest. The resonant input gives the same sampled positions, but the velocities differ for $n\ge1$. With the same force and initial data the solution is unique.}{At these times all energy is kinetic. The energy is $n^2\pi^2/32$. Explain why a single series of positions is insufficient. At $t=t_n+\pi/4$ the displaced reading is $(-1)^nt/4$.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % M5.55 A forward Euler step
@@ -1448,16 +1445,16 @@ At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At th
 \pdfbookmark[2]{Does a tangent step keep the energy?}{topic79}
 \begin{frame}{Does a tangent step keep the energy?}
 \hypertarget{page79}{}\Testata{79}{\insertframetitle}
-\Esempio{A forward Euler step of length $h$ replaces $(x,v)$ by $(x+hv,v-4hx)$. Expand both squares in the new energy.\Equazione{E_{n+1}=(1+4h^2)E_n.}What happens to the cross terms?}{\Grafico{step}}{The cross terms cancel. Every positive step increases the energy of a nonzero state even though the exact motion conserves it.}
-\LectureNote{The exact orbit stays on one ellipse. The numerical endpoint lies on the tangent at the old state and outside that ellipse.}{Use the diagram as a preview of Module 06. The comparison here concerns one explicit method applied to one system.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\Esempio{Switch off the force. For $x''+4x=0$, a forward Euler step of length $h$ replaces $(x,v)$ by $(x+hv,v-4hx)$. Expand both squares in the new energy.\Equazione{E_{n+1}=(1+4h^2)E_n.}What happens to the cross terms?}{\Grafico{step}}{The cross terms cancel. Every positive step increases the energy of a nonzero state even though the exact motion conserves it.}
+\LectureNote{The exact orbit stays on one ellipse. The numerical endpoint lies on the tangent at the old state and outside that ellipse.}{Use the diagram as a preview of Module 06. The comparison here concerns one explicit method applied to one system.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S4.3.}
 \end{frame}
 
 % SLIDE [fixedtime] Compare after the same elapsed time
 \pdfbookmark[2]{Compare after the same elapsed time}{topic80}
 \begin{frame}{Compare after the same elapsed time}
 \hypertarget{page80}{}\Testata{80}{\insertframetitle}
-\Esempio{Take $T=5$ and start at $(1,0)$. For $n=T/h$ equal steps,\Equazione{E_n/E_0=(1+4h^2)^{T/h}.}Compare $h=0.1$ with $h=0.05$.}{\Grafico{fixedtime}}{The ratios are about 7.11 and 2.70. As $h$ tends to zero at fixed $T$, the logarithm of the ratio tends to zero.}
-\LectureNote{Ask why using the same number of steps would give a misleading comparison. It would also halve the simulated time.}{Use $\log(1+4h^2)\leq4h^2$ to bound the logarithm of the ratio by $4Th$. This proves convergence of the energy on a fixed time interval.}{\href{\Earlier}{AMM, Module 03, pp. 92–100 and 117–118.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapters 3 and 5.}
+\Esempio{Take $T=5$ and start at $(1,0)$. For $n$ equal steps of length $h=T/n$,\Equazione{E_n/E_0=(1+4h^2)^{T/h}.}Compare $h=0.1$ with $h=0.05$.}{\Grafico{fixedtime}}{The ratios are about 7.11 and 2.70. As $h$ tends to zero at fixed $T$, the logarithm of the ratio tends to zero.}
+\LectureNote{Ask why using the same number of steps would give a misleading comparison. It would also halve the simulated time.}{Use $\log(1+4h^2)\leq4h^2$ to bound the logarithm of the ratio by $4Th$. This proves convergence of the energy on a fixed time interval.}{\href{\Earlier\#page=92}{Current AMM 03, slides 92–100 and 117–118.} Edwards, Penney and Calvis, 5th ed., \S4.3.}
 \end{frame}
 
 % M5.40 Seasonal arrivals
@@ -1472,10 +1469,10 @@ At $t=\ln(3)/0.4$, about 2.75 years, the cohort contains about 231 adults. At th
 A stopover site receives $60+30\cos(2\pi t)$ animals per year. Residents leave at rate 0.5 per year. Let $C=\cos(2\pi t)$ and $S=\sin(2\pi t)$.
 \Equazione{N'=-0.5N+60+30C.}Which extra equations describe the clock?%
 }{\Grafico{581}}{%
-The clock satisfies $C'=-2\pi S$ and $S'=2\pi C$. With $U=N-120$ all three equations form a homogeneous linear system.}
+The clock satisfies $C'=-2\pi S$ and $S'=2\pi C$. With $U=N-120$, $U'=-0.5U+30C$ closes the homogeneous system.}
 \TeachingNote{Use the initial phase $(C,S)=(1,0)$ so arrivals peak at the start of each year. The clock rotates independently of the count.}
-{The constant 120 solves the mean balance. Other initial counts differ from the periodic response by a multiple of $e^{-0.5t}$.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 85–86.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.7.}
+{The constant 120 solves the mean balance. Other initial counts differ from the periodic response by a multiple of $e^{-0.5t}$. Module 03 used a different seasonal input and exit rate with time in months. This annual calibration changes the parameters as well as the clock.}
+{\href{\SourceCourse\#page=81}{M. De Corato, earlier English edition, AMM 05, slide 81.} \href{\Earlier\#page=112}{Current AMM 03, slides 112–113.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % SLIDE [582] Why the count peaks later
@@ -1484,12 +1481,12 @@ The clock satisfies $C'=-2\pi S$ and $S'=2\pi C$. With $U=N-120$ all three equat
 \hypertarget{page82}{}\Testata{82}{\insertframetitle}
 \Esempio{%
 For $\omega=2\pi$ the periodic response is
-\Equazione{N_p=120+\frac{30\cos(\omega t-\phi)}{\sqrt{0.5^2+\omega^2}},\quad \tan\phi=\frac{\omega}{0.5}.}Take $0<\phi<\pi/2$. When is the first peak?%
+\Equazione{N_p=120+\frac{30\cos(\omega t-\phi)}{\sqrt{0.5^2+\omega^2}},\quad \tan\phi=\frac{\omega}{0.5}.}Take $0<\phi<\pi/2$. When does $N_p$ first peak for $t\ge0$?%
 }{\Grafico{582}}{%
 The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates by about 4.76 animals around 120.}
 \TeachingNote{Substitute a cosine and sine combination in the scalar equation. The coefficients are $15/(0.25+\omega^2)$ and $30\omega/(0.25+\omega^2)$.}
-{The figure scales each deviation by its own amplitude. A transient can shift the first peak of a newly established population.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 85–86.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.7.}
+{For a different starting count, add $(N(0)-N_p(0))e^{-0.5t}$. Differentiate this term to see why the first observed maximum may differ from that of the periodic response.}
+{\href{\SourceCourse\#page=82}{M. De Corato, earlier English edition, AMM 05, slide 82.} \href{\Earlier\#page=112}{Current AMM 03, slides 112–113.} Edwards, Penney and Calvis, 5th ed., \S5.7.}
 \end{frame}
 
 % M5.56 Total mass and contrast
@@ -1501,7 +1498,7 @@ The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates 
 \begin{frame}{Return to the two tanks}
 \hypertarget{page83}{}\Testata{83}{\insertframetitle}
 \Esempio{Let $k=q/V$ for equal volumes $V$ and equal pump rates $q$. Add and subtract the two balances.\Equazione{S=x+y,\quad D=x-y,\qquad S'=0,\quad D'=-2kD.}Why does the rate double?}{\Grafico{sum}}{A transfer decreases one mass and increases the other by the same amount. Each gram transferred changes the difference by two grams.}
-\LectureNote{Write $x'=-kD$ and $y'=kD$. In this part $S$ denotes the total dye mass. Later $S$ will denote a population fraction or count.}{The two rows $(1,1)$ and $(1,-1)$ are left eigenvectors. They measure quantities with especially simple time dependence.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\LectureNote{Write $x'=-kD$ and $y'=kD$. In this part $S$ denotes the total dye mass. Later $S$ will denote a population fraction or count.}{The two rows $(1,1)$ and $(1,-1)$ are left eigenvectors. They measure quantities with especially simple time dependence.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [recover] Recovering the two masses
@@ -1509,7 +1506,7 @@ The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates 
 \begin{frame}{Recovering the two masses}
 \hypertarget{page84}{}\Testata{84}{\insertframetitle}
 \Esempio{With $(x_0,y_0)=(8,2)$ and $k=0.1$ per minute, $S=10$ and $D=6e^{-0.2t}$.\Equazione{x=5+3e^{-0.2t},\qquad y=5-3e^{-0.2t}.}When is the difference one gram?}{\Grafico{recover}}{The time is $5\ln6$ minutes, about 8.96. At that instant A contains 5.5 grams and B contains 4.5.}
-\LectureNote{Recover each mass by adding or subtracting the two new coordinates and dividing by two. Check both endpoints at time zero and at large time.}{Differentiate $x$ and substitute in the original equation. Its initial rate is the same $-0.6$ grams per minute obtained at the pumps.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\LectureNote{Recover each mass by adding or subtracting the two new coordinates and dividing by two. Check both endpoints at time zero and at large time.}{Differentiate $x$ and substitute in the original equation. Its initial rate is the same $-0.6$ grams per minute obtained at the pumps.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.57 Estimating the pump rate
@@ -1520,8 +1517,8 @@ The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates 
 \pdfbookmark[2]{A stopwatch measures an exchange rate}{topic85}
 \begin{frame}{A stopwatch measures an exchange rate}
 \hypertarget{page85}{}\Testata{85}{\insertframetitle}
-\Esempio{In a repeat trial the mass difference falls from 6 to 3 grams in 4 minutes. Keep equal volumes and equal pump rates.\Equazione{D(t)/D(0)=e^{-2kt}.}What pump rate fits the observation when $V=100$ litres?}{\Grafico{half}}{Here $k=\ln 2/8$ per minute, hence $q=100k\approx8.66$ litres per minute in each direction.}
-\LectureNote{The initial difference must be nonzero. A trial begun at equilibrium remains there whatever the exchange rate.}{One observation at a known positive time identifies this single parameter under the stated assumptions. A second observation can test the model.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\Esempio{Change the pump setting. With equal rates in both directions the mass difference halves from 6 to 3 grams in 4 minutes.\Equazione{D(t)/D(0)=e^{-2kt}.}What pump rate fits the observation when $V=100$ litres?}{\Grafico{half}}{Here $k=\ln 2/8$ per minute, hence $q=100k\approx8.66$ litres per minute in each direction.}
+\LectureNote{The initial difference must be nonzero. A trial begun at equilibrium remains there whatever the exchange rate.}{With known $S$ and $D(0)$, measure $x(t)$ once at $t>0$. Then $D(t)=2x(t)-S$ and $q=-V\ln(D(t)/D(0))/(2t)$. A second reading can test the fit.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [unequal] Different volumes, equal flows
@@ -1529,7 +1526,7 @@ The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates 
 \begin{frame}{Different volumes, equal flows}
 \hypertarget{page86}{}\Testata{86}{\insertframetitle}
 \Esempio{Now A holds 100 litres and B holds 200. Both pumps move 10 litres per minute. At equilibrium the mass fluxes agree.\Equazione{0.1x=0.05y,\qquad x+y=10.}How is the dye divided?}{\Grafico{unequal}}{A contains $10/3$ grams and B contains $20/3$. The concentrations are equal at $1/30$ grams per litre.}
-\LectureNote{The conserved total restricts the solution to a line. Its intersection with the equilibrium line determines the final state.}{Subtract the equilibrium before solving. The mass difference alone no longer decays to zero. The concentration difference decays at rate 0.15 per minute.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\LectureNote{The conserved total restricts the solution to a line. Its intersection with the equilibrium line determines the final state.}{The concentration gap $x/100-y/200$ decays at rate $0.15$ per minute. In contrast, the mass difference tends to $-10/3$ grams.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.58 What a sensor can identify
@@ -1540,8 +1537,8 @@ The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates 
 \pdfbookmark[2]{Two measurements recover two rates}{topic87}
 \begin{frame}{Two measurements recover two rates}
 \hypertarget{page87}{}\Testata{87}{\insertframetitle}
-\Esempio{Let the transfer rates out of A and B be $a,b>0$. Suppose one third of the dye remains in A at equilibrium. The deviation from equilibrium decays at rate 0.15 per minute.\Equazione{\frac{b}{a+b}=\frac13,\qquad a+b=0.15.}Which rate is larger?}{\Grafico{infer}}{The measurements give $b=0.05$ and $a=0.10$ per minute. The smaller tank loses a larger fraction of its contents per minute.}
-\LectureNote{Eliminate $y$ by using $y=S-x$. Then $x'=bS-(a+b)x$. The equilibrium measurement gives a ratio. The transient gives the sum.}{The equilibrium fraction in A has the incoming coefficient in its numerator. Check the result using the pump and volume data.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\Esempio{Let $a,b>0$ be the fractional rates per minute out of A and B. Suppose one third of the dye remains in A at equilibrium. The deviation from equilibrium decays at rate 0.15 per minute.\Equazione{\frac{b}{a+b}=\frac13,\qquad a+b=0.15.}Which rate is larger?}{\Grafico{infer}}{The measurements give $b=0.05$ and $a=0.10$ per minute. The smaller tank loses a larger fraction of its contents per minute.}
+\LectureNote{Eliminate $y$ by using $y=S-x$. Then $x'=bS-(a+b)x$. The equilibrium measurement gives a ratio. The transient gives the sum.}{The equilibrium fraction in A has the incoming coefficient in its numerator. Check the result using the pump and volume data.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [hidden] What if the sensor reports only the total?
@@ -1549,7 +1546,7 @@ The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates 
 \begin{frame}{What if the sensor reports only the total?}
 \hypertarget{page88}{}\Testata{88}{\insertframetitle}
 \Esempio{Three different pump settings produce exactly the same total at every observation. The tank volumes are equal and $x_0=8$, $y_0=2$.\Equazione{x(t)=5+3e^{-2kt}.}Where should a second sensor go?}{\Grafico{hidden}}{A local reading in either tank at a positive finite time can distinguish the rates. The total is always ten grams.}
-\LectureNote{Ask whether more frequent measurements of the same total can help. Its derivative is identically zero for every value of the parameter.}{With noisy measurements very late readings are close to equilibrium and difficult to distinguish. The ordering is exact for every finite positive time.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\LectureNote{Ask whether more frequent measurements of the same total can help. Its derivative is identically zero for every value of the parameter.}{With noisy measurements very late readings are close to equilibrium and difficult to distinguish. The ordering is exact for every finite positive time.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.59 An external drain
@@ -1560,8 +1557,8 @@ The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates 
 \pdfbookmark[2]{An outlet changes the total}{topic89}
 \begin{frame}{An outlet changes the total}
 \hypertarget{page89}{}\Testata{89}{\insertframetitle}
-\Esempio{Keep both pumps at 10 litres per minute in the equal tanks. Drain a further 5 litres per minute from B and add the same flow of pure water to B.\Equazione{x'=-0.1x+0.1y,\quad y'=0.1x-0.15y.}How much dye leaves initially?}{\Grafico{leak}}{The total satisfies $S'=-0.05y$. At $(8,2)$ the loss is 0.1 grams per minute. The added water carries no dye.}
-\LectureNote{Separate the external outlet from the transfer between the two tanks. Check that the volume of each tank still stays constant.}{Column sums are zero and $-0.05$. Only dye in B can leave the pair directly.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\Esempio{Return to two 100 litre tanks with both pumps at 10 litres per minute. Drain a further 5 litres per minute from B and add the same flow of pure water to B.\Equazione{x'=-0.1x+0.1y,\quad y'=0.1x-0.15y.}How much dye leaves initially?}{\Grafico{leak}}{The total satisfies $S'=-0.05y$. At $(8,2)$ the loss is 0.1 grams per minute. The added water carries no dye.}
+\LectureNote{Separate the external outlet from the transfer between the two tanks. Check that the volume of each tank still stays constant.}{Column sums are zero and $-0.05$. Only dye in B can leave the pair directly.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [drain] Long after the outlet opens
@@ -1569,7 +1566,7 @@ The lag is $\phi/\omega\approx0.237$ years, about 87 days. The count oscillates 
 \begin{frame}{Long after the outlet opens}
 \hypertarget{page90}{}\Testata{90}{\insertframetitle}
 \Esempio{For the system with a drain the characteristic equation becomes\Equazione{\lambda^2+0.25\lambda+0.005=0.}Can a nonzero mass remain in the long run?}{\Grafico{drain}}{Both roots are negative. The slower rate is about $-0.0219$ per minute. Both masses tend to zero.}
-\LectureNote{The exact roots are $(-5\pm\sqrt{17})/40$. Compare the slow rate with the outlet coefficient 0.05.}{A direct equilibrium check gives $y=0$ from the total balance. The first equation then gives $x=0$.}{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 4. Illustrative flow rates.}
+\LectureNote{The exact roots are $(-5\pm\sqrt{17})/40$. Compare the slow rate with the outlet coefficient 0.05.}{A direct equilibrium check gives $y=0$ from the total balance. The first equation then gives $x=0$.}{Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.33 Three tanks in series
@@ -1587,7 +1584,7 @@ Fresh water enters tank 1 at 10 gallons per minute. Each tank sends the same vol
 Perfect mixing gives exit rates of 0.5, 0.25 and 0.2 per minute. The volumes remain constant.}
 \TeachingNote{The first inlet carries no salt. Every other inlet has the concentration of the preceding tank at that instant.}
 {Check dimensions before writing the equations. Salt mass, concentration and salt flux have different units.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 2, pp. 287–288.}
+{\href{\SourceCourse\#page=67}{M. De Corato, earlier English edition, AMM 05, slide 67.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [568] Only the final outlet loses salt
@@ -1601,7 +1598,7 @@ Begin with 15 pounds of salt in tank 1 and none in the other two. The balances a
 The total derivative is $-0.2x_3$, initially zero. Salt starts leaving tank 1 immediately but has yet to reach the final outlet.}
 \TeachingNote{Use column sums to confirm that the first two transfers are internal. In particular $x_1'(0)=-7.5$ and $x_2'(0)=7.5$.}
 {The triangular system can be solved from the top down. Alternatively read the three distinct eigenvalues from its diagonal.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 2, pp. 287–288.}
+{\href{\SourceCourse\#page=68}{M. De Corato, earlier English edition, AMM 05, slide 68.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.34 Delayed peaks in an open chain
@@ -1619,7 +1616,7 @@ Solve the first balance and use its solution as the input to the second.
 The second tank reaches 7.5 pounds after $4\ln2$ minutes, about 2.77. At that time it holds twice the mass in tank 1.}
 \TeachingNote{Multiplying the second equation by $e^{0.25t}$ leaves the integral of $7.5e^{-0.25t}$. The initial amount fixes the integration constant.}
 {The balance implies equal concentrations in tanks 1 and 2. The volumes are different, so equal concentrations give different masses.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 2, pp. 287–288.}
+{\href{\SourceCourse\#page=69}{M. De Corato, earlier English edition, AMM 05, slide 69.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [570] The last tank peaks later
@@ -1633,7 +1630,7 @@ Use $x_2$ as the input to tank 3. Multiplication by $e^{0.2t}$ and integration g
 The peak is about 5.52 pounds after 6.88 minutes. All three masses tend to zero.}
 \TeachingNote{The flux equation also holds at zero. Bracket the later root between six and eight minutes to isolate the maximum.}
 {The three coefficients add to zero. The initial slope also vanishes. Check these two cancellations before plotting the curve.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 2, pp. 287–288.}
+{\href{\SourceCourse\#page=70}{M. De Corato, earlier English edition, AMM 05, slide 70.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % M5.35 Closing the circuit
@@ -1651,7 +1648,7 @@ Connect the last outlet to tank 1 and remove the fresh inlet. For the closed exa
 The new rates are $x_2'=0.2x_1-0.4x_2$ and $x_3'=0.4x_2-0.2x_3$. All 15 pounds stay in the circuit.}
 \TeachingNote{Separate the change of plumbing from the change of volumes. Closing the circuit alone conserves salt for any fixed positive volumes.}
 {The outflow from tank 3 now enters tank 1 without dilution. No external stream crosses the boundary.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 4, pp. 291–292. The closed circuit uses different volumes.}
+{\href{\SourceCourse\#page=71}{M. De Corato, earlier English edition, AMM 05, slide 71.} Edwards, Penney and Calvis, 5th ed., \S4.1.}
 \end{frame}
 
 % SLIDE [572] What survives after mixing?
@@ -1665,7 +1662,7 @@ The characteristic polynomial of the closed matrix is
 Equal concentrations give the ratio $2:1:2$. Starting with 15 pounds anywhere in the circuit leads to $(6,3,6)$ pounds.}
 \TeachingNote{The complex modes have decay time 2.5 minutes and rotation period about 31.4 minutes. Strong damping makes a full oscillation difficult to see.}
 {With all salt initially in tank 1, use $x_1=6+e^{-0.4t}(9\cos0.2t+3\sin0.2t)$. Check the initial derivative against the first balance.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 26–46.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2, Example 4, pp. 291–292. The closed circuit uses different volumes.}
+{\href{\SourceCourse\#page=72}{M. De Corato, earlier English edition, AMM 05, slide 72.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.36 Three connected habitats
@@ -1678,12 +1675,12 @@ Equal concentrations give the ratio $2:1:2$. Starting with 15 pounds anywhere in
 \hypertarget{page97}{}\Testata{97}{\insertframetitle}
 \Esempio{%
 Animals move between neighbouring habitats at rate 0.1 per year in each direction. The middle habitat has two exits.
-\Equazione{\mathbf x'=0.1\begin{pmatrix}-1&1&0\\1&-2&1\\0&1&-1\end{pmatrix}\mathbf x.}Why is the middle diagonal entry twice as large?%
+\Equazione{\mathbf x'=0.1\begin{pmatrix}-1&1&0\\1&-2&1\\0&1&-1\end{pmatrix}\mathbf x.}Why is the middle diagonal entry twice as large in magnitude?%
 }{\Grafico{573}}{%
 Each exit takes 0.1 times the middle count per year. Every column sums to zero, so the total is conserved.}
 \TeachingNote{Check that all off-diagonal entries are nonnegative. At any empty habitat, the instantaneous rate cannot point below zero.}
 {The negative of the matrix apart from the factor 0.1 is the graph Laplacian of a three-vertex path. This construction will recur in the course.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2–5.3. Original three-site exercise with illustrative movement rates.}
+{\href{\SourceCourse\#page=73}{M. De Corato, earlier English edition, AMM 05, slide 73.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [574] Two ways to disturb an equilibrium
@@ -1697,7 +1694,7 @@ Compare an imbalance between the ends with an excess in the middle.
 The end imbalance decays at rate 0.1 and the central excess at 0.3. Their decay times are ten years and one third of that.}
 \TeachingNote{The uniform vector supplies the stationary mode. Both disturbances sum to zero, as any change within a fixed total must.}
 {Use the two rates to predict which feature of a local release will remain visible several years later.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2–5.3. Original three-site exercise with illustrative movement rates.}
+{\href{\SourceCourse\#page=74}{M. De Corato, earlier English edition, AMM 05, slide 74.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.37 Where to release animals
@@ -1715,7 +1712,7 @@ Each site holds 200 animals. Release 300 more at the middle site. Symmetry keeps
 The excess falls to one quarter after $\ln(4)/0.3$, about 4.62 years. Each end then holds 275 animals.}
 \TeachingNote{Write the initial state as a uniform distribution plus 100 times the fast vector. The measured total is 900 throughout.}
 {The answer assumes movement alone. Births, deaths or continuing releases would change the balance.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2–5.3. Original three-site exercise with illustrative movement rates.}
+{\href{\SourceCourse\#page=75}{M. De Corato, earlier English edition, AMM 05, slide 75.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [576] A release at one end
@@ -1729,7 +1726,7 @@ Move the 300 additional animals to the first site instead. The counts begin at $
 The difference $x_1-x_3=300e^{-0.1t}$ contains only the slow mode. The middle count alone cannot detect it.}
 \TeachingNote{Apply the row $(1,0,-1)$ to each eigenvector. The fast contribution cancels exactly, including its initial effect.}
 {At year ten the two ends still differ by about 110 animals. A survey of the middle site alone could suggest nearly complete mixing.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S5.2–5.3. Original three-site exercise with illustrative movement rates.}
+{\href{\SourceCourse\#page=76}{M. De Corato, earlier English edition, AMM 05, slide 76.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.38 Adding reproduction
@@ -1744,10 +1741,10 @@ The difference $x_1-x_3=300e^{-0.1t}$ contains only the slow mode. The middle co
 Allow each adult to produce $b$ juveniles per year. Retain the maturation and mortality rates from slide 11.
 \Equazione{J'=bA-0.6J,\qquad A'=0.4J-0.2A.}What is the derivative of the total population?%
 }{\Grafico{577}}{%
-The total changes at $bA-0.2(J+A)$. The same total can grow or decline depending on its age composition.}
+For $T=J+A$, $T'=bA-0.2T$. Only if $b>0.2$ can two populations of the same size have opposite initial rates.}
 \TeachingNote{Here newborns join the count. We have switched from following one cohort to monitoring all individuals in the two stages.}
-{If $b=0$ the equations recover the earlier cohort. If all individuals are juveniles, births vanish initially for every $b$.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{If $b=0$ the equations recover the earlier cohort. If all individuals are juveniles, births vanish initially for every $b$. At $b=0.1$ even an all-adult population declines. At $b=0.5$ compare an all-adult population with an all-juvenile one of the same size.}
+{\href{\SourceCourse\#page=77}{M. De Corato, earlier English edition, AMM 05, slide 77.} \href{\Earlier\#page=57}{Current AMM 03, slides 57–58.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [578] A threshold for persistence
@@ -1760,8 +1757,8 @@ The characteristic equation of the breeding model is
 }{\Grafico{578}}{%
 The critical birth rate is $b=0.3$ per adult per year. Above it the larger root is positive.}
 \TeachingNote{For $b\ge0$ the roots are real, $-0.4\pm\sqrt{0.04+0.4b}$. The larger root is strictly increasing with $b$.}
-{For positive birth rates any nonzero nonnegative initial population has a positive component in the dominant direction.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{For positive birth rates any nonzero nonnegative initial population has a positive component in the dominant direction. The discriminant is $0.16+1.6b>0$. Below the threshold the product is positive and the sum is negative, so both roots are negative.}
+{\href{\SourceCourse\#page=78}{M. De Corato, earlier English edition, AMM 05, slide 78.} \href{\Earlier\#page=57}{Current AMM 03, slides 57–58.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.39 Persistence and composition
@@ -1779,7 +1776,7 @@ Start with 600 juveniles and no adults in each trial. Compare $b=0.1$, $0.3$ and
 The dominant rates are about $-0.117$, $0$ and $0.090$ per year. Only the last population grows indefinitely in this model.}
 \TeachingNote{Starting from juveniles alone delays births. With $b=0.5$ the initial decline precedes growth even though the dominant rate is positive.}
 {The linear model assumes unlimited resources. Revisit the carrying capacity in Module 03 before extrapolating growth over decades.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=79}{M. De Corato, earlier English edition, AMM 05, slide 79.} \href{\Earlier\#page=57}{Current AMM 03, slides 57–58.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % SLIDE [580] What persists at the threshold?
@@ -1787,13 +1784,13 @@ The dominant rates are about $-0.117$, $0$ and $0.090$ per year. Only the last p
 \begin{frame}{What persists at the threshold?}
 \hypertarget{page104}{}\Testata{104}{\insertframetitle}
 \Esempio{%
-Set $b=0.3$. At equilibrium $A=2J$. The weighted count $2J+3A$ stays constant.
-\Equazione{2J(0)+3A(0)=1200.}Find the limiting population for 600 initial juveniles.%
+At $b=0.3$ the birth term cancels the loss in this weighted sum.
+\Equazione{(2J+3A)'=(2b-0.6)A=0.}Start with 600 juveniles and no adults. Use $A=2J$ at equilibrium to find the limit.%
 }{\Grafico{580}}{%
 Solving $2J+3(2J)=1200$ gives 150 juveniles and 300 adults. The total falls from 600 to 450.}
 \TeachingNote{The zero eigenvalue fixes the ratio. The left eigenvector $(2,3)$ determines the amplitude from the initial counts.}
 {The remaining eigenvalue is $-0.8$. In fact $J=150+450e^{-0.8t}$ and $A=300-300e^{-0.8t}$.}
-{\href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S4.1 and \S5.1–5.3. Illustrative rates.}
+{\href{\SourceCourse\#page=80}{M. De Corato, earlier English edition, AMM 05, slide 80.} \href{\Earlier\#page=57}{Current AMM 03, slides 57–58.} Edwards, Penney and Calvis, 5th ed., \S5.2.}
 \end{frame}
 
 % M5.45 The lake equilibrium
@@ -1810,8 +1807,8 @@ Take $m=0.20$ per year. Recall that $f(N)=0.6N-0.001N^2-80$.
 }{\Grafico{591}}{%
 The pairs $(200,200)$ and $(400,400)$ are stationary. They correspond to the two equilibria of the isolated model.}
 \TeachingNote{The annual quota of 80 applies to each lake separately. At equal counts the migration terms vanish for any choice of $m$.}
-{The question asks only for symmetric equilibria. At this rate subtracting the equations also rules out asymmetric positive equilibria.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+{Use $q=(A+B)/2$ and $d=(B-A)/2$ as on slides 109–110. At equilibrium $0=(0.2-0.002q)d$. If $d\ne0$, then $q=100$ and $q'=f(100)-0.001d^2=-30-0.001d^2<0$, a contradiction.}
+{\href{\SourceCourse\#page=91}{M. De Corato, earlier English edition, AMM 05, slide 91.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % SLIDE [592] Two ways to perturb equal stocks
@@ -1823,9 +1820,9 @@ At a common stock $q$ the Jacobian has diagonal entries $f'(q)-m$ and off-diagon
 \Equazione{J(q)=\begin{pmatrix}f'(q)-m&m\\m&f'(q)-m\end{pmatrix}.}Test the vectors $(1,1)^T$ and $(1,-1)^T$.%
 }{\Grafico{592}}{%
 The common mode has rate $f'(q)$. The difference mode has rate $f'(q)-2m$.}
-\TeachingNote{Migration leaves an equal perturbation in both lakes unchanged. An excess of one fish in the first lake and a deficit of one in the second create a difference of two.}
+\TeachingNote{Migration contributes zero to a common perturbation. Local growth still acts. An excess of one fish in the first lake and a deficit of one in the second create a difference of two.}
 {At 400 fish both rates are negative, $-0.2$ and $-0.6$. The upper symmetric equilibrium is locally attracting.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+{\href{\SourceCourse\#page=92}{M. De Corato, earlier English edition, AMM 05, slide 92.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % M5.46 A saddle at the lower threshold
@@ -1840,10 +1837,10 @@ The common mode has rate $f'(q)$. The difference mode has rate $f'(q)-2m$.}
 Set $u=A-200$, $v=B-200$. At the lower threshold $f'(200)=0.2$. For $m=0.2$ the linear equations become
 \Equazione{u'=0.2v,\qquad v'=0.2u.}Which direction contains the initial displacement $(-50,50)$?%
 }{\Grafico{593}}{%
-The starting displacement lies exactly on the stable line of the linear system. The common mode initially vanishes.}
+In the linear system $v=-u$ is the stable line. Test whether the full equations preserve this line.}
 \TeachingNote{For the linear system the common direction grows at $0.2$ and the difference direction decays at the same rate.}
 {The stable line is tangent to the nonlinear stable curve at the equilibrium. Tangency does not put the entire line on that curve.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+{\href{\SourceCourse\#page=93}{M. De Corato, earlier English edition, AMM 05, slide 93.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % SLIDE [594] What the linear model predicts
@@ -1851,13 +1848,13 @@ The starting displacement lies exactly on the stable line of the linear system. 
 \begin{frame}{What the linear model predicts}
 \hypertarget{page108}{}\Testata{108}{\insertframetitle}
 \Esempio{%
-The initial displacement contains only the decaying mode.
+In the linear approximation only the decaying mode is present.
 \Equazione{A_L=200-50e^{-0.2t},\qquad B_L=200+50e^{-0.2t}.}What does this imply for the total at every census?%
 }{\Grafico{594}}{%
 The linear approximation keeps exactly 400 fish. At ten years it predicts roughly 193 in A and 207 in B.}
-\TeachingNote{Compare the predicted initial velocities of $10$ and $-10$ with the exact rates $7.5$ and $-12.5$ on slide 6.}
-{Both discrepancies have the same sign. The discarded terms act on the growing common direction.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\TeachingNote{Compare the linear rates of $10$ and $-10$ with the rates on slide 6. Which omitted terms would account for the difference?}
+{At the start the quadratic terms subtract $0.001(50)^2=2.5$ from each rate. Both corrections act along the growing common direction.}
+{\href{\SourceCourse\#page=94}{M. De Corato, earlier English edition, AMM 05, slide 94.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % M5.47 The cost of an uneven split
@@ -1873,9 +1870,9 @@ Define the mean $q=(A+B)/2$ and half the difference $d=(B-A)/2$. Expand the quad
 \Equazione{q'=f(q)-0.001d^2.}What happens at $q=200$ and $d=50$?%
 }{\Grafico{595}}{%
 The mean falls at 2.5 fish per year. The total therefore falls at five even though migration cancels in the sum.}
-\TeachingNote{The linear terms in $d$ cancel on averaging. Both quadratic terms have the same sign and survive.}
-{An unequal allocation lowers recruitment relative to an equal allocation with the same total. This is a direct consequence of concavity.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\TeachingNote{Substitute $A=q-d$ and $B=q+d$. The linear terms in $d$ cancel in the average and both squares contribute the same loss.}
+{At fixed mean the concavity of recruitment favours an equal split. Double $d$ and the shortfall quadruples.}
+{\href{\SourceCourse\#page=95}{M. De Corato, earlier English edition, AMM 05, slide 95.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % SLIDE [596] Does a smaller gap imply recovery?
@@ -1887,9 +1884,9 @@ Subtract the two balances and divide by two.
 \Equazione{d'=(0.6-0.002q-2m)d.}For $m=0.2$ and $q=200$ the gap initially contracts. Can the mean recover once it drops below 200?%
 }{\Grafico{596}}{%
 For $0<q<200$, $f(q)<0$. Subtracting $0.001d^2$ makes the mean fall at least as fast as in the equal split.}
-\TeachingNote{A decreasing gap and a falling mean can occur together. The sign of the gap derivative changes if the mean falls below 100 at this migration rate.}
-{As long as both stocks stay positive and the mean stays below 200, no internal transfer can make the mean increase under the fixed rule.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+\TeachingNote{For $m=0.2$ the factor in $d'$ is $0.2-0.002q$. A positive gap narrows above 100 and widens below 100.}
+{As long as both stocks stay positive and their mean lies below 200, even eliminating the gap leaves negative mean growth.}
+{\href{\SourceCourse\#page=96}{M. De Corato, earlier English edition, AMM 05, slide 96.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % M5.48 Testing the prediction
@@ -1906,8 +1903,8 @@ Integrate the full two-lake system from $(150,250)$. At first lake A gains 7.5 f
 }{\Grafico{597}}{%
 Lake A peaks at about 170 fish after 5.59 years. At year ten its stock is about 155 and lake B holds about 173.}
 \TeachingNote{The peak condition is a balance between net immigration and the local deficit. Locate it by bracketing the first change in the sign of the rate.}
-{The unrounded counts at year ten are about 155.435 and 173.097. Add before rounding. Their sum rounds to 329.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+{The laboratory uses fourth-order Runge–Kutta and halves the step. At year ten $A\approx155.435$ and $B\approx173.097$. Add before rounding. The total rounds to 329.}
+{\href{\SourceCourse\#page=97}{M. De Corato, earlier English edition, AMM 05, slide 97.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % SLIDE [598] Can both catches continue?
@@ -1921,7 +1918,7 @@ Compare the predicted totals at ten years. Continue the nonlinear calculation un
 The initial total rate already differs. Lake A reaches zero after about 15.85 years. The fixed catches cannot continue as stated.}
 \TeachingNote{Stop at the first zero. Any later forecast needs a new fishing rule. A negative stock would have no population interpretation.}
 {Record each stock and both catches at the same time. The linear model is a local approximation, and the quadratic correction sends the initial state away from its stable line.}
-{\href{\CourseFour}{AMM source lecture 04, pp. 2–3 and 47–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2 and \S6.2. The channel is an illustrative extension.}
+{\href{\SourceCourse\#page=98}{M. De Corato, earlier English edition, AMM 05, slide 98.} \href{\Earlier\#page=22}{Current AMM 03, slides 22–29.} \href{\LocalURL}{MIT 18.03SC, Linearization near critical points.} Edwards, Penney and Calvis, 5th ed., \S6.2.}
 \end{frame}
 
 % M5.43 Predators and prey
@@ -1939,7 +1936,7 @@ Use a dimensionless predator–prey model with prey $x$ and predators $y$.
 The prey turn on $y=1$ and the predators turn on $x=1$. The positive equilibrium is $(1,1)$.}
 \TeachingNote{The prey grow below the horizontal nullcline. Predators grow to the right of the vertical nullcline. Mark these signs before drawing a trajectory.}
 {Both axes are invariant. The interior calculation assumes strictly positive counts scaled by the coexistence values.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.3. \href{\LocalURL}{MIT OpenCourseWare, predator and prey example.} Dimensionless classroom model.}
+{\href{\SourceCourse\#page=87}{M. De Corato, earlier English edition, AMM 05, slide 87.} \href{\TongURL}{D. Tong, Mathematical Biology, \S1.4.1.} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % SLIDE [588] Which population peaks first?
@@ -1953,7 +1950,7 @@ Begin at $(1.2,1)$. Predators are increasing and the prey rate is momentarily ze
 The prey have a local maximum since $x''=-0.24$. The predator maximum follows when $x$ falls through one.}
 \TeachingNote{Track the path into the upper-right quadrant. The predator rate stays positive until the prey reach their equilibrium level.}
 {A time series and a phase portrait of the same solution answer different questions. Mark the two maxima on both plots.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.3. \href{\LocalURL}{MIT OpenCourseWare, predator and prey example.} Dimensionless classroom model.}
+{\href{\SourceCourse\#page=88}{M. De Corato, earlier English edition, AMM 05, slide 88.} \href{\TongURL}{D. Tong, Mathematical Biology, \S1.4.1.} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % M5.44 Local rotation and a first integral
@@ -1971,7 +1968,7 @@ Write $x=1+u$, $y=1+v$. The exact equations are
 The linear frequency is one. Near coexistence the predator peak follows the prey peak by about $\pi/2$ time units.}
 \TeachingNote{The Jacobian is a rotation generator. The linear solution from $(u,v)=(0.2,0)$ is $(0.2\cos t,0.2\sin t)$.}
 {In the full model the first predator peak occurs after about 1.452 time units, compared with 1.571 in the linear system. The exact model needs a separate argument to establish closed paths.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.3. \href{\LocalURL}{MIT OpenCourseWare, predator and prey example.} Dimensionless classroom model.}
+{\href{\SourceCourse\#page=89}{M. De Corato, earlier English edition, AMM 05, slide 89.} \href{\TongURL}{D. Tong, Mathematical Biology, \S1.4.1.} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % SLIDE [590] Checking the nonlinear orbit
@@ -1984,8 +1981,8 @@ For $x,y>0$ define
 }{\Grafico{590}}{%
 The terms cancel. The positive level curves around the minimum at $(1,1)$ are closed orbits for $H>2$.}
 \TeachingNote{The function $z-\ln z$ is strictly convex, tends to infinity at either end of the positive axis and has its minimum at one.}
-{The vector field has no zero on a level above two. It traverses each compact smooth level curve periodically. Check numerical drift in $H$ in the lab.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S6.3. \href{\LocalURL}{MIT OpenCourseWare, predator and prey example.} Dimensionless classroom model.}
+{A level above two is a compact smooth oval. The field is tangent and its speed has a positive minimum there, so a circuit takes finite time. Check drift in $H$ in the laboratory.}
+{\href{\SourceCourse\#page=90}{M. De Corato, earlier English edition, AMM 05, slide 90.} \href{\TongURL}{D. Tong, Mathematical Biology, \S1.4.1.} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % M5.60 Fishing and catch composition
@@ -1997,15 +1994,15 @@ The terms cancel. The positive level curves around the minimum at $(1,1)$ are cl
 \begin{frame}{Which fraction did the boats measure?}
 \hypertarget{page117}{}\Testata{117}{\insertframetitle}
 \Esempio{D’Ancona studied the composition of Adriatic fish landings. Suppose two surveys land 80 prey and 20 predators, then 60 prey and 20 predators. How does the predator share change?}{\Grafico{landing}}{The share rises from 20 to 25 percent while the predator catch stays fixed. These two surveys use illustrative counts.}
-\LectureNote{Distinguish a fraction of the landed catch from a fraction of the living stock. Fishing effort and the selectivity of the gear can change the relationship.}{Tong discusses the historical question. The classroom comparison uses invented numbers and isolates the effect of the denominator.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.4.1.} The selective harvest and the two initial values are classroom choices.}
+\LectureNote{Distinguish a fraction of the landed catch from a fraction of the living stock. Fishing effort and the selectivity of the gear can change the relationship.}{Tong discusses the historical question. The classroom comparison uses invented numbers and isolates the effect of the denominator.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.4.1.} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % SLIDE [harvest] Fishing only the prey
 \pdfbookmark[2]{Fishing only the prey}{topic118}
 \begin{frame}{Fishing only the prey}
 \hypertarget{page118}{}\Testata{118}{\insertframetitle}
-\Esempio{Remove a fraction $h$ of the prey per unit time, with $0\le h<1$. In scaled variables the equations are\Equazione{x'=x(1-h-y),\qquad y'=y(x-1).}Where do the two positive nullclines meet?}{\Grafico{harvest}}{The equilibrium is $(1,1-h)$. At $h=0.2$ the predator coordinate falls to 0.8. The prey coordinate stays at one.}
-\LectureNote{This is a selective harvest of prey. The historical question motivates it. Treat the choice of which species to remove as an explicit modelling assumption.}{In the positive quadrant both coordinates must be nonzero before one divides by them. The origin remains an equilibrium on the boundary.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.4.1.} The selective harvest and the two initial values are classroom choices.}
+\Esempio{Remove prey alone at a per capita rate $h$, with $0\le h<1$. In scaled variables the equations are\Equazione{x'=x(1-h-y),\qquad y'=y(x-1).}Where do the two positive nullclines meet?}{\Grafico{harvest}}{The equilibrium is $(1,1-h)$. At $h=0.2$ the predator coordinate falls to 0.8. The prey coordinate stays at one.}
+\LectureNote{Tong adds the loss $-hN$ to the prey equation in (1.110). Set all four original interaction and growth coefficients to one. The predator equation keeps its original form.}{For positive densities divide by $x$ and $y$ to find the coexistence point. Return to the undivided equations to recover the origin.}{\href{\TongURL\#page=45}{D. Tong, Mathematical Biology, \S1.4.1, p. 39, equations (1.110)–(1.111).} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % M5.61 An average over one period
@@ -2017,7 +2014,7 @@ The terms cancel. The positive level curves around the minimum at $(1,1)$ are cl
 \begin{frame}{Do the harvested trajectories close?}
 \hypertarget{page119}{}\Testata{119}{\insertframetitle}
 \Esempio{Put $a=1-h>0$. For positive populations define\Equazione{H=x-\ln x+y-a\ln y.}Differentiate along an orbit. Which two terms cancel?}{\Grafico{level}}{The derivative is $(x-1)(a-y)+(y-a)(x-1)=0$. Each level above the minimum is a closed curve around $(1,a)$.}
-\LectureNote{The Hessian has positive diagonal entries $1/x^2$ and $a/y^2$. The function diverges on approaching either axis or infinity.}{Each regular level is a compact oval. The field is tangent and nonzero there, so the orbit completes a turn in finite time. This justifies taking a period average.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.4.1.} The selective harvest and the two initial values are classroom choices.}
+\LectureNote{The Hessian has positive diagonal entries $1/x^2$ and $a/y^2$. The function diverges on approaching either axis or infinity.}{As on slide 116, regular levels above the minimum are compact ovals. The nonzero tangent field completes a turn in finite time. This justifies taking a period average.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.4.1.} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % SLIDE [means] What does one complete turn tell us?
@@ -2025,7 +2022,7 @@ The terms cancel. The positive level curves around the minimum at $(1,1)$ are cl
 \begin{frame}{What does one complete turn tell us?}
 \hypertarget{page120}{}\Testata{120}{\insertframetitle}
 \Esempio{Let $T$ be the period of a positive nonconstant orbit. Divide the two equations by $x$ and $y$.\Equazione{(\ln x)'=1-h-y,\quad (\ln y)'=x-1.}Integrate each relation from zero to $T$.}{\Grafico{means}}{Both logarithms return to their starting values. The time averages are $\bar x=1$ and $\bar y=1-h$.}
-\LectureNote{A time average weights every arc by the time the trajectory spends there. Averaging points equally spaced along a drawn curve gives a different quantity.}{For $h=0.2$ the model predicts mean predator density 0.8. It makes no prediction about catch shares until an observation model is supplied.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.4.1.} The selective harvest and the two initial values are classroom choices.}
+\LectureNote{A time average weights every arc by the time the trajectory spends there. Averaging points equally spaced along a drawn curve gives a different quantity.}{For $h=0.2$ the model predicts mean predator density 0.8. It makes no prediction about catch shares until an observation model is supplied.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.4.1.} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % M5.62 Short surveys and return times
@@ -2037,7 +2034,7 @@ The terms cancel. The positive level curves around the minimum at $(1,1)$ are cl
 \begin{frame}{What does a shorter record measure?}
 \hypertarget{page121}{}\Testata{121}{\insertframetitle}
 \Esempio{On an interval of length $L$, integrate the predator equation without assuming that its endpoints agree.\Equazione{\bar x_L=1+\frac{\ln y(L)-\ln y(0)}{L}.}What sign does the correction have while the predator count rises?}{\Grafico{window}}{If $y(L)>y(0)$ the prey average exceeds one. A complete period makes the correction vanish.}
-\LectureNote{Derive the companion identity for the predator average. It is $1-h-[\ln x(L)-\ln x(0)]/L$.}{This endpoint check also tests a numerical average without integrating a second copy of the model. The correction need not be small over one year.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.4.1.} The selective harvest and the two initial values are classroom choices.}
+\LectureNote{Derive the companion identity for the predator average. It is $1-h-[\ln x(L)-\ln x(0)]/L$.}{This endpoint check also tests a numerical average without integrating a second copy of the model. Even two model time units can give a visibly different average. For the next trial with $h=0.2$ and $L=2$ the prey mean is about $0.9478$. Thus $y(2)<y(0)$ even though $y$ rises at first.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.4.1.} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % SLIDE [periods] How long is one turn?
@@ -2045,7 +2042,7 @@ The terms cancel. The positive level curves around the minimum at $(1,1)$ are cl
 \begin{frame}{How long is one turn?}
 \hypertarget{page122}{}\Testata{122}{\insertframetitle}
 \Esempio{Start both trials at $(1.2,1)$. Record successive upward crossings of $y=1$ with $x>1$. Compare $h=0$ and $h=0.2$.}{\Grafico{periods}}{One turn takes about 6.30 and 7.08 time units respectively. A shared stopping time would truncate one of the cycles.}
-\LectureNote{At the initial point $y'=0.2$ in both trials. The other crossing of $y=1$ has $x<1$ and is downward. Require an upward crossing after the trajectory has gone below one.}{The laboratory refines the return time and checks both the invariant and the averages after halving the integration step. All densities are dimensionless.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.4.1.} The selective harvest and the two initial values are classroom choices.}
+\LectureNote{At the initial point $y'=0.2$ in both trials. The other crossing of $y=1$ has $x<1$ and is downward. Require an upward crossing after the trajectory has gone below one.}{The laboratory refines the return time and checks both the invariant and the averages after halving the integration step. All densities are dimensionless.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.4.1.} Edwards, Penney and Calvis, 5th ed., \S6.3.}
 \end{frame}
 
 % M5.41 Closed compartments
@@ -2063,7 +2060,7 @@ In a closed SIR model let $S,I,R$ be the susceptible, infectious and removed cou
 Both transfers are internal. The removed group remains in the population, so $S+I+R$ stays constant.}
 \TeachingNote{Contrast the final compartment with the open third tank. In the tank example an outflow crosses the model boundary.}
 {These symbols describe population accounting. No demographic entries or exits appear in this closed version.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 47–54.} Closed SIR and SEIR balances, with counts and fractions distinguished.}
+{\href{\SourceCourse\#page=83}{M. De Corato, earlier English edition, AMM 05, slide 83.} \href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.}}
 \end{frame}
 
 % SLIDE [584] Why the equations are nonlinear
@@ -2077,7 +2074,7 @@ Use fractions $s,i,r$ of a fixed total. In the standard closed model $F=\beta si
 The balance gives $r'=\gamma i$. The product $si$ prevents a constant transfer matrix from describing the full system.}
 \TeachingNote{Keep the distinction between counts on slide 123 and fractions here. The three fractions sum to one.}
 {The same flow appears with opposite signs in adjacent equations. Conservation alone cannot establish linearity.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 47–54.} Closed SIR and SEIR balances, with counts and fractions distinguished.}
+{\href{\SourceCourse\#page=84}{M. De Corato, earlier English edition, AMM 05, slide 84.} \href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.}}
 \end{frame}
 
 % M5.63 An interior maximum in SIR
@@ -2088,8 +2085,8 @@ The balance gives $r'=\gamma i$. The product $si$ prevents a constant transfer m
 \pdfbookmark[2]{When is there an interior peak?}{topic125}
 \begin{frame}{When is there an interior peak?}
 \hypertarget{page125}{}\Testata{125}{\insertframetitle}
-\Esempio{In the closed SIR model write $s,i,r$ for fractions. Assume $\beta,\gamma>0$ and $i_0>0$.\Equazione{i'=i(\beta s-\gamma),\qquad s'=-\beta si.}Which initial susceptible fractions allow $i$ to rise first?}{\Grafico{peak}}{A rise requires $s_0>\gamma/\beta$. At a positive interior maximum, $s=\gamma/\beta$ and the factor changes from positive to negative.}
-\LectureNote{For $s_0$ above the threshold, $i$ stays at least $i_0$ until the crossing, so $s$ falls at least exponentially fast on that interval. The crossing occurs in finite time.}{At equality the maximum is at the initial endpoint. Below threshold the infectious fraction falls immediately. If $i_0=0$ the solution stays on the boundary.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.5.1.} The extra stage is a compartment balance exercise. The fractions are illustrative.}
+\Esempio{In the closed SIR model write $s,i,r$ for fractions. Assume $\beta,\gamma>0$ and $i_0>0$.\Equazione{i'=i(\beta s-\gamma),\qquad s'=-\beta si.}When does $i$ rise initially?}{\Grafico{peak}}{For $s_0>\gamma/\beta$ the peak occurs at $s=\gamma/\beta$. For $s_0\le\gamma/\beta$ the maximum is at time zero.}
+\LectureNote{Write $c=\gamma/\beta$. While $s\ge c$, $i\ge i_0>0$, so $s'\le-\beta i_0 s$. Starting above $c$, the crossing must occur in finite time.}{At equality $i$ falls immediately after the initial instant. If $i_0=0$ it stays zero. Workbook W08 sets $c=1/3$. Slide 127 uses $c=1/2$.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.}}
 \end{frame}
 
 % SLIDE [height] Reading the height from the phase curve
@@ -2097,7 +2094,7 @@ The balance gives $r'=\gamma i$. The product $si$ prevents a constant transfer m
 \begin{frame}{Reading the height from the phase curve}
 \hypertarget{page126}{}\Testata{126}{\insertframetitle}
 \Esempio{For $s,i>0$ divide the two rates. Write $c=\gamma/\beta$.\Equazione{\frac{di}{ds}=-1+\frac{c}{s},\qquad i+s-c\ln s=C.}If $s_0>c$, what is the maximum of $i$?}{\Grafico{height}}{At $s=c$ the height is $i_0+s_0-c-c\ln(s_0/c)$. The time of the maximum requires a separate calculation.}
-\LectureNote{Check the invariant by differentiation in time. State the positivity assumptions before dividing by either rate.}{Use $u-1-\ln u>0$ for $u>1$ to verify that this interior peak exceeds the starting fraction. The horizontal axis decreases along the trajectory.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.5.1.} The extra stage is a compartment balance exercise. The fractions are illustrative.}
+\LectureNote{Check the invariant by differentiation in time. State the positivity assumptions before dividing by either rate.}{Put $u=s_0/c>1$. The gain in height is $c(u-1-\ln u)>0$. Draw an arrow in the direction of decreasing $s$ to show that this point lies on the future path.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.}}
 \end{frame}
 
 % M5.64 Height and direction of time
@@ -2109,7 +2106,7 @@ The balance gives $r'=\gamma i$. The product $si$ prevents a constant transfer m
 \begin{frame}{A peak in a closed population}
 \hypertarget{page127}{}\Testata{127}{\insertframetitle}
 \Esempio{Take $s_0=0.99$, $i_0=0.01$, $r_0=0$ and $c=0.5$. At the peak, $s=0.5$. Find both other fractions.\Equazione{i_*=0.5-0.5\ln(1.98).}Which fraction accounts for those who have left the infectious class?}{\Grafico{numbers}}{The infectious fraction is about 0.1585 and the removed fraction is about 0.3415. The three fractions sum to one.}
-\LectureNote{Use the phase curve to obtain a height without solving for the peak date. The numbers are an illustrative example with no fit to observations.}{If both coefficients double, the same state is reached in half the time. This distinguishes the geometry of the orbit from its timing.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.5.1.} The extra stage is a compartment balance exercise. The fractions are illustrative.}
+\LectureNote{Use the phase curve to obtain a height without solving for the peak date. The numbers are an illustrative example with no fit to observations.}{If both coefficients double, the same state is reached in half the time. This distinguishes the geometry of the orbit from its timing.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.}}
 \end{frame}
 
 % SLIDE [edge] What if the threshold is already past?
@@ -2117,7 +2114,7 @@ The balance gives $r'=\gamma i$. The product $si$ prevents a constant transfer m
 \begin{frame}{What if the threshold is already past?}
 \hypertarget{page128}{}\Testata{128}{\insertframetitle}
 \Esempio{Start instead at $s_0=0.4$, $i_0=0.1$, $r_0=0.5$, with $c=0.5$. A student inserts $s=0.5$ into the phase curve. Can this point lie ahead?}{\Grafico{edge}}{The susceptible fraction can only decrease. The forward maximum is $i_0=0.1$, attained at the initial time.}
-\LectureNote{The phase curve extends beyond the part traced in forward time. Put an arrow on it before locating any extreme value.}{When $i=0$ the entire edge is stationary. Dividing by $i$ would erase that family of solutions.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.5.1.} The extra stage is a compartment balance exercise. The fractions are illustrative.}
+\LectureNote{The phase curve extends beyond the part traced in forward time. Put an arrow on it before locating any extreme value.}{When $i=0$ the entire edge is stationary. Dividing by $i$ would erase that family of solutions.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.}}
 \end{frame}
 
 % M5.42 An intermediate compartment
@@ -2135,7 +2132,7 @@ In SEIR the intermediate group $E$ contains exposed individuals who are not yet 
 The total is $S+E+I+R$. Counting only three compartments omits the people in transit through $E$.}
 \TeachingNote{A standard fractional formulation uses $F=\beta si$, $K=\sigma e$ and $H=\gamma i$ with lowercase state variables.}
 {Keep all the quantities in a given balance in the same units. The transfer identities hold before specifying any rate law.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 47–54.} Closed SIR and SEIR balances, with counts and fractions distinguished.}
+{\href{\SourceCourse\#page=85}{M. De Corato, earlier English edition, AMM 05, slide 85.} \href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.} The added stage is a classroom extension.}
 \end{frame}
 
 % SLIDE [586] What survives aggregation?
@@ -2149,7 +2146,7 @@ Combine $E$ and $I$ into a single reported quantity $Q$. Then
 The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and different outgoing rates.}
 \TeachingNote{The sum is an observable. Its derivative may still require information about a hidden component. Compare the lake total on slide 7.}
 {A valid lower-dimensional model requires a closed equation for the chosen observables. Simply summing the balances does not guarantee one.}
-{\href{\SourceCourse}{M. De Corato, \emph{Linear systems of differential equations}, pp. 47–54.} Closed SIR and SEIR balances, with counts and fractions distinguished.}
+{\href{\SourceCourse\#page=86}{M. De Corato, earlier English edition, AMM 05, slide 86.} \href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.} The added stage is a classroom extension.}
 \end{frame}
 
 % M5.65 Hidden stages in SEIR
@@ -2161,7 +2158,7 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \begin{frame}{Where does the extra stage enter?}
 \hypertarget{page131}{}\Testata{131}{\insertframetitle}
 \Esempio{For normalised SEIR fractions write $F=\beta si$, $K=\sigma e$ and $H=\gamma i$. The exposed stage receives $F$ and passes on $K$.\Equazione{e'=F-K,\qquad i'=K-H.}What equality is necessary at an interior peak of $i$?}{\Grafico{delay}}{The incoming and outgoing rates must agree, $\sigma e=\gamma i$. The susceptible fraction alone no longer fixes the sign of $i'$.}
-\LectureNote{Require the derivative to change from positive to negative before calling a stationary value a maximum. An equality alone is insufficient.}{Keep the argument at the level of balance laws. Neither the rate coefficients nor the compartments here are fitted to a particular population.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.5.1.} The extra stage is a compartment balance exercise. The fractions are illustrative.}
+\LectureNote{Require the derivative to change from positive to negative before calling a stationary value a maximum. An equality alone is insufficient.}{Keep the argument at the level of balance laws. Neither the rate coefficients nor the compartments here are fitted to a particular population.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.} The added stage is a classroom extension.}
 \end{frame}
 
 % SLIDE [aggregate] Can two censuses hide opposite trends?
@@ -2169,7 +2166,7 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \begin{frame}{Can two censuses hide opposite trends?}
 \hypertarget{page132}{}\Testata{132}{\insertframetitle}
 \Esempio{Two records agree on $s=0.6$, $r=0.2$ and $e+i=0.2$. Let $\sigma=\gamma=1$. Compare the splits $(e,i)=(0.15,0.05)$ and $(0.05,0.15)$.}{\Grafico{aggregate}}{The two values of $i'$ are $0.10$ and $-0.10$. Measuring the total in the two stages hides which way the second stage is moving.}
-\LectureNote{Sum all four equations and obtain zero. This check is essential even when the reported data group two stages together.}{Return to the opening tanks. In each case a conserved or aggregated quantity can hide the sign of a component derivative. Ask which extra reading determines the state.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.5.1.} The extra stage is a compartment balance exercise. The fractions are illustrative.}
+\LectureNote{Sum all four equations and obtain zero. This check is essential even when the reported data group two stages together.}{Return to the opening tanks. In each case a conserved or aggregated quantity can hide the sign of a component derivative. Ask which extra reading determines the state.}{\href{\TongURL}{D. Tong, Mathematical Biology, \S1.5.1, closed SIR model.} The added stage is a classroom extension.}
 \end{frame}
 
 % E4.01 Two pumps and a dye
@@ -2180,7 +2177,7 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[1]{Two pumps and a dye}{topic133}
 \begin{frame}{Two pumps and a dye}
 \hypertarget{page133}{}\Testata{133}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 1.}} Each 100 L tank sends 10 L/min to the other. The masses are 8 and 2 grams. Find both initial mass rates and the initial rate of the difference $x-y$.\par\smallskip The outgoing dye fluxes are $0.8$ and $0.2$ g/min. Hence $x'=-0.6$, $y'=0.6$ and $(x-y)'=-1.2$ g/min.}{\Grafico{flux}}{The mass rates sum to zero. The difference changes twice as fast as the first mass.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 1.}} Each well-mixed 100 L tank sends 10 L/min to the other. The masses are 8 and 2 grams. Find both initial mass rates and the initial rate of the difference $x-y$.\par\smallskip The outgoing dye fluxes are $0.8$ and $0.2$ g/min. Hence $x'=-0.6$, $y'=0.6$ and $(x-y)'=-1.2$ g/min.}{\Grafico{flux}}{The mass rates sum to zero. The difference changes twice as fast as the first mass.}
 \BoardNote{Draw both arrows. Put the concentration and the flux on separate lines.}{A pump moves water. Multiply its volume rate by the concentration at its own inlet.}{The mass rates sum to zero. The difference changes twice as fast as the first mass.}{Exercise 1, lecture slide 4.}
 \end{frame}
 
@@ -2192,7 +2189,7 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[2]{Opening the channel}{topic134}
 \begin{frame}{Opening the channel}
 \hypertarget{page134}{}\Testata{134}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 2.}} Two lakes contain 150 and 250 fish. Before exchange their net rates are $-12.5$ and $7.5$ fish per year. Add migration at rate 0.2 per year in each direction.\par\smallskip The net transfer into A is $0.2(250-150)=20$. The new rates are $7.5$ and $-12.5$ fish per year.}{\Grafico{503}}{The total rate stays at $-5$ fish per year because the transfers cancel.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 2.}} Two lakes contain 150 and 250 fish. Before exchange their net rates are $-12.5$ and $7.5$ fish per year. With migration at rate 0.2 per year each way, find both initial rates and their sum.\par\smallskip The net transfer into A is $0.2(250-150)=20$. The new rates are $7.5$ and $-12.5$ fish per year.}{\Grafico{503}}{The total rate stays at $-5$ fish per year because the transfers cancel.}
 \BoardNote{Use a signed net flow and write it once with each sign.}{A positive initial slope does not imply long term recovery.}{The total rate stays at $-5$ fish per year because the transfers cancel.}{Exercise 2, lecture slide 6.}
 \end{frame}
 
@@ -2216,7 +2213,7 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[2]{Crossing an axis}{topic136}
 \begin{frame}{Crossing an axis}
 \hypertarget{page136}{}\Testata{136}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 6.}} For the saddle in exercise 5 start at $(5,-1)$. Determine the coefficients of $(2,1)$ and $(1,-3)$ and find the first crossing of $y=0$.\par\smallskip Solving $2a+b=5$ and $a-3b=-1$ gives $a=2,b=1$. The second coordinate vanishes when $e^{7t}=3/2$, so $t=\ln(3/2)/7$.}{\Grafico{turn}}{At the crossing $y'=3x>0$. The solution crosses the axis upwards.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 6.}} For $x'=4x+2y$, $y'=3x-y$ start at $(5,-1)$. Determine the coefficients of $(2,1)$ and $(1,-3)$ and find the first crossing of $y=0$.\par\smallskip Solving $2a+b=5$ and $a-3b=-1$ gives $a=2,b=1$. The second coordinate vanishes when $e^{7t}=3/2$, so $t=\ln(3/2)/7$.}{\Grafico{turn}}{At the crossing $y'=3x>0$. The solution crosses the axis upwards.}
 \BoardNote{Keep the modal coefficients distinct from the original coordinates.}{Use the second components of both eigenvectors in the crossing equation.}{At the crossing $y'=3x>0$. The solution crosses the axis upwards.}{Exercise 6, lecture slide 26.}
 \end{frame}
 
@@ -2240,8 +2237,8 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[2]{An error near the stable line}{topic138}
 \begin{frame}{An error near the stable line}
 \hypertarget{page138}{}\Testata{138}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 10.}} Suppose $u'=5u$, $v'=-2v$ with $u_0=10^{-3}$, $v_0=1$. When do the two amplitudes first agree?\par\smallskip Solve $10^{-3}e^{5t}=e^{-2t}$. The time is $\ln(1000)/7$, about 0.987 time units.}{\Grafico{543}}{The ratio $u/v$ increases by a factor of one thousand by this time.}
-\BoardNote{Work with the quotient. Compare its growth rate with the two original rates.}{Equal amplitudes need not occur at the minimum distance from the origin.}{The ratio $u/v$ increases by a factor of one thousand by this time.}{Exercise 10, lecture slide 43.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 10.}} Suppose $u'=5u$, $v'=-2v$ with $u_0=10^{-3}$, $v_0=1$. When do the two amplitudes first agree?\par\smallskip Solve $10^{-3}e^{5t}=e^{-2t}$. The time is $\ln(1000)/7$, about 0.987 time units.}{\Grafico{544}}{The ratio $u/v$ increases by a factor of one thousand by this time.}
+\BoardNote{Work with the quotient. Compare its growth rate with the two original rates.}{Equal amplitudes need not occur at the minimum distance from the origin.}{The ratio $u/v$ increases by a factor of one thousand by this time.}{Exercise 10, lecture slide 44.}
 \end{frame}
 
 % E4.12 One turn of a spiral
@@ -2252,7 +2249,7 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[2]{One turn of a spiral}{topic139}
 \begin{frame}{One turn of a spiral}
 \hypertarget{page139}{}\Testata{139}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} For $x'=-x-3y$ and $y'=3x-y$ start at $(1,0)$. Find the direction of rotation, the time for one turn and the new radius.\par\smallskip The initial field is $(-1,3)$, so motion is counterclockwise. Since $z'=(-1+3i)z$, the turn takes $2\pi/3$ and the radius becomes $e^{-2\pi/3}$.}{\Grafico{549}}{The squared radius satisfies $(r^2)'=-2r^2$.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} For $x'=-x-3y$ and $y'=3x-y$ start at $(1,0)$. Find the direction of rotation, the time for one turn and the new radius.\par\smallskip The initial field is $(-1,3)$, so motion is anticlockwise. Since $z'=(-1+3i)z$, the turn takes $2\pi/3$ and the radius becomes $e^{-2\pi/3}$.}{\Grafico{549}}{The squared radius satisfies $(r^2)'=-2r^2$.}
 \BoardNote{Use the field on an axis before introducing the complex coordinate.}{A return to the same direction need not return the motion to its starting point.}{The squared radius satisfies $(r^2)'=-2r^2$.}{Exercise 12, lecture slide 49.}
 \end{frame}
 
@@ -2264,8 +2261,8 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[2]{Trace and determinant}{topic140}
 \begin{frame}{Trace and determinant}
 \hypertarget{page140}{}\Testata{140}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 14.}} A real two by two matrix has trace $-4$ and determinant $3$. Classify the origin. Repeat with determinant $5$ at the same trace.\par\smallskip The roots of $\lambda^2+4\lambda+3$ are $-1,-3$, giving a stable node. The second pair is $-2\pm i$, giving a stable spiral.}{\Grafico{558}}{The boundary at this trace is $\Delta=4$, between the two cases.}
-\BoardNote{Mark both points on a trace and determinant diagram. Ask what information a portrait still needs.}{The eigenvalues alone do not specify clockwise or counterclockwise motion.}{The boundary at this trace is $\Delta=4$, between the two cases.}{Exercise 14, lecture slide 58.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 14.}} A real $2\times2$ matrix has trace $-4$ and determinant $3$. Classify the origin. Repeat with determinant $5$ at the same trace.\par\smallskip The roots of $\lambda^2+4\lambda+3$ are $-1,-3$, giving a stable node. The second pair is $-2\pm i$, giving a stable spiral.}{\Grafico{558}}{The boundary at this trace is $\Delta=4$, between the two cases.}
+\BoardNote{Mark both points on a trace and determinant diagram. Ask what information a portrait still needs.}{The eigenvalues alone do not specify clockwise or anticlockwise motion.}{The boundary at this trace is $\Delta=4$, between the two cases.}{Exercise 14, lecture slide 58.}
 \end{frame}
 
 % E4.17 A quarter turn
@@ -2288,8 +2285,8 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[2]{A hidden resonance}{topic142}
 \begin{frame}{A hidden resonance}
 \hypertarget{page142}{}\Testata{142}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 20.}} For $x=t\sin(2t)/4$ evaluate $x$ and $v$ at $t_n=n\pi/2$. Determine the energy of the fourth reading, starting at $n=0$, and also at $n=4$.\par\smallskip The position vanishes and $v_n=(-1)^n n\pi/4$. The fourth reading is $n=3$ with energy $9\pi^2/32$. At $n=4$ the energy is $\pi^2/2$.}{\Grafico{sample}}{At $t=2\pi$ the velocity is $\pi$, so the kinetic energy is $\pi^2/2$.}
-\BoardNote{Differentiate the continuous solution first. Fix the sample numbering explicitly.}{The derivative of the sampled positions cannot recover the derivative of the continuous motion.}{At $t=2\pi$ the velocity is $\pi$, so the kinetic energy is $\pi^2/2$.}{Exercise 20, lecture slide 78.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 20.}} For $x=t\sin(2t)/4$ evaluate $x$ and $v$ at $t_n=n\pi/2$. Find $E=v^2/2+2x^2$ at $n=3$ and $n=4$.\par\smallskip The position vanishes and $v_n=(-1)^n n\pi/4$. At $n=3$ the energy is $9\pi^2/32$. At $n=4$ the energy is $\pi^2/2$.}{\Grafico{sample}}{At $t=2\pi$ the velocity is $\pi$, so the kinetic energy is $\pi^2/2$.}
+\BoardNote{Differentiate the continuous solution first. Fix the sample numbering explicitly.}{Differencing successive sampled positions gives zero. Differentiate the continuous motion before sampling.}{At $t=2\pi$ the velocity is $\pi$, so the kinetic energy is $\pi^2/2$.}{Exercise 20, lecture slide 78.}
 \end{frame}
 
 % E4.23 The one-gram criterion
@@ -2300,7 +2297,7 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[2]{The one-gram criterion}{topic143}
 \begin{frame}{The one-gram criterion}
 \hypertarget{page143}{}\Testata{143}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 23.}} Return to exercise 1. Find the first time the dye masses differ by one gram. Recover both masses at that instant.\par\smallskip The total is 10. The difference solves $D'=-0.2D$ from 6, so $D=1$ after $5\ln6$ minutes. The masses are 5.5 and 4.5 grams.}{\Grafico{recover}}{At that instant the rates are $-0.1$ and $0.1$ grams per minute.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 23.}} Two well-mixed 100 L tanks exchange 10 L/min each way. They start with 8 g and 2 g of dye. Find the first time the dye masses differ by one gram. Recover both masses at that instant.\par\smallskip The total is 10. The difference solves $D'=-0.2D$ from 6, so $D=1$ after $5\ln6$ minutes. The masses are 5.5 and 4.5 grams.}{\Grafico{recover}}{At that instant the rates are $-0.1$ and $0.1$ grams per minute.}
 \BoardNote{Add and subtract the equations before computing any eigenvectors.}{The difference decays at twice the rate for a single pump.}{At that instant the rates are $-0.1$ and $0.1$ grams per minute.}{Exercise 23, lecture slide 84.}
 \end{frame}
 
@@ -2312,17 +2309,17 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[2]{Equilibrium in unequal tanks}{topic144}
 \begin{frame}{Equilibrium in unequal tanks}
 \hypertarget{page144}{}\Testata{144}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 25.}} Two pumps each move 10 L/min between tanks of 100 and 200 L. The total dye mass is 10 g. Find the limiting masses and the rate of decay of the deviation.\par\smallskip At balance $0.1x=0.05y$. The masses tend to $10/3$ and $20/3$ g. Substitution of $y=10-x$ gives $x'=0.5-0.15x$, with decay rate $0.15$ per minute.}{\Grafico{unequal}}{Both limiting concentrations are $1/30$ grams per litre.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 25.}} Two well-mixed tanks of 100 and 200 L exchange 10 L/min each way. The total dye mass is 10 g. Find the limiting masses and the rate of decay of the deviation.\par\smallskip At balance $0.1x=0.05y$. The masses tend to $10/3$ and $20/3$ g. Substitution of $y=10-x$ gives $x'=0.5-0.15x$, with decay rate $0.15$ per minute.}{\Grafico{unequal}}{Both limiting concentrations are $1/30$ grams per litre.}
 \BoardNote{Locate the intersection of the equilibrium line and the fixed total.}{Equal concentrations imply different masses when the volumes differ.}{Both limiting concentrations are $1/30$ grams per litre.}{Exercise 25, lecture slide 86.}
 \end{frame}
 
-% E4.30 Persistence of a breeding cohort
+% E4.30 Growth of a breeding population
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page154}
 
-% SLIDE [e30] Persistence of a breeding cohort
-\pdfbookmark[2]{Persistence of a breeding cohort}{topic145}
-\begin{frame}{Persistence of a breeding cohort}
+% SLIDE [e30] Growth of a breeding population
+\pdfbookmark[2]{Growth of a breeding population}{topic145}
+\begin{frame}{Growth of a breeding population}
 \hypertarget{page145}{}\Testata{145}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 30.}} Let $J'=bA-0.6J$ and $A'=0.4J-0.2A$, with $b\ge0$. At which value of $b$ does the dominant growth rate change sign?\par\smallskip The trace is $-0.8$ and the determinant is $0.12-0.4b$. A root passes through zero at $b=0.3$. For larger $b$ the roots have opposite signs.}{\Grafico{578}}{At $b=0.3$ the stationary ray is $A=2J$.}
 \BoardNote{Start with trace and determinant. Derive the stationary ratio from the two balances.}{The initial total can decline even with a positive dominant rate.}{At $b=0.3$ the stationary ray is $A=2J$.}{Exercise 30, lecture slide 102.}
@@ -2348,7 +2345,7 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \pdfbookmark[2]{An interior SIR maximum}{topic147}
 \begin{frame}{An interior SIR maximum}
 \hypertarget{page147}{}\Testata{147}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 37.}} In a closed SIR model $s'=-\beta si$, $i'=i(\beta s-\gamma)$ with positive rates and $i_0>0$. Give a necessary and sufficient condition for a later interior peak of $i$.\par\smallskip Write $c=\gamma/\beta$. If $s_0>c$, then $i$ grows until $s$ crosses $c$. While $s\ge c$, $i\ge i_0$ and $s$ falls at least exponentially. Afterwards $i$ decreases.}{\Grafico{peak}}{At a positive crossing $i''=\beta i s'<0$.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 37.}} In a closed SIR model $s'=-\beta si$, $i'=i(\beta s-\gamma)$ with positive rates and $i_0>0$. Give a necessary and sufficient condition for a later interior peak of $i$.\par\smallskip Write $c=\gamma/\beta$. If $s_0>c$, then $i$ grows until $s$ crosses $c$. While $s\ge c$, $i\ge i_0$ and $s$ falls at least exponentially. Afterwards $i$ decreases. If $s_0\le c$, then $s(t)\le c$ for all later times, so $i$ never increases.}{\Grafico{peak}}{At a positive crossing $i''=\beta i s'<0$.}
 \BoardNote{Establish the sign change and show that the crossing occurs in finite time.}{At $s_0=c$ the maximum is already at the initial endpoint.}{At a positive crossing $i''=\beta i s'<0$.}{Exercise 37, lecture slide 125.}
 \end{frame}
 
@@ -2497,7 +2494,7 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \VoceIndice{666}{242}{page142}{10}{A hidden resonance}{142}
 \VoceIndice{666}{299}{page143}{11}{The one-gram criterion}{143}
 \VoceIndice{666}{356}{page144}{12}{Equilibrium in unequal tanks}{144}
-\VoceIndice{666}{413}{page145}{13}{Persistence of a breeding cohort}{145}
+\VoceIndice{666}{413}{page145}{13}{Growth of a breeding population}{145}
 \VoceIndice{666}{470}{page146}{14}{A full turn under fishing}{146}
 \VoceIndice{666}{527}{page147}{15}{An interior SIR maximum}{147}
 \VoceIndice{666}{584}{page148}{16}{Two hidden splits}{148}
@@ -2510,10 +2507,10 @@ The intermediate flow cancels. Different pairs $(E,I)$ can give the same $Q$ and
 \begin{frame}{Readings and historical sources}
 \hypertarget{page155}{}\Testata{155}{\insertframetitle}
 \begin{PaginaACQ}
-\SourceRow{184}{Course}{\href{\SourceCourse}{M. De Corato, Linear systems of differential equations}}{21}{Slide 21}
+\SourceRow{184}{Course}{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 05, linear systems}}{21}{Slide 21}
 \SourceRow{238}{Modes}{\href{\PhaseURL}{MIT OpenCourseWare, Phase portraits}}{41}{Slide 41}
 \SourceRow{292}{Roots}{\href{\RepeatURL}{P. Dawkins, Repeated eigenvalues}}{53}{Slide 53}
-\SourceRow{346}{Input}{\href{\Earlier}{AMM 03, Pure resonance and work per cycle}}{77}{Slide 77}
+\SourceRow{346}{Input}{\href{\Earlier\#page=92}{Current AMM 03, forced oscillators and resonance, slides 92–100}}{77}{Slide 77}
 \SourceRow{400}{Local}{\href{\LocalURL}{MIT OpenCourseWare, Linearization near critical points}}{65}{Slide 65}
 \SourceRow{454}{Species}{\href{\TongURL}{D. Tong, Mathematical Biology, section 1.4.1}}{118}{Slide 118}
 \SourceRow{508}{SIR}{\href{\TongURL}{D. Tong, Mathematical Biology, section 1.5.1}}{125}{Slide 125}

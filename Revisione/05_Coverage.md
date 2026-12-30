@@ -8,7 +8,7 @@ At the [baseline](baseline.csv), the current course has 2,902 module pages and 6
 | 01 | Complex numbers and iteration | 212 | 68 | 49 | 64 | [Reviewed](Modulo_01/README.md) · Q06 deferred |
 | 02 | Initial values and first-order methods | 268 | 44 | 70 | 40 | [Reviewed](Modulo_02/README.md) · Q07 deferred |
 | 03 | Riccati equations and oscillations | 282 | 44 | 76 | 40 | [Reviewed](Modulo_03/README.md) · Q07 deferred |
-| 04 | Linear systems and the phase plane | 310 | 44 | 81 | 40 | Pending |
+| 04 | Linear systems and the phase plane | 310 | 44 | 81 | 40 | [Reviewed](Modulo_04/README.md) · Q08 deferred |
 | 05 | Laplace transforms | 306 | 44 | 80 | 40 | Pending |
 | 06 | Euler’s method, error and stability | 212 | 44 | 56 | 40 | Pending |
 | 07 | Physics-informed neural networks | 212 | 44 | 56 | 40 | Pending |

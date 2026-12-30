@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linear systems and the phase plane · Ars Modellandi Mathematica</title>
 <link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
 <script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
@@ -54,9 +54,12 @@
 <h3 id="lakes">3. Does migration sustain the catch?</h3>
 <p>Start with 150 and 250 fish. Each lake supplies 80 fish per year. Open the channel and find a date when the smaller stock has risen but the combined stock has fallen.</p>
 <div class="controls inputs"><label>Transfer rate per year <select id="move"><option value="0">0</option><option value="0.2" selected>0.20</option><option value="0.4">0.40</option></select></label><label>Years <input id="years" type="range" min="0" max="25" step=".1" value="10"><output id="date" for="years"></output></label></div>
-<table><thead><tr><th>Time reached</th><th>Lake A</th><th>Lake B</th><th>Total</th></tr></thead><tbody><tr><td id="stop"></td><td id="fishA"></td><td id="fishB"></td><td id="sumFish"></td></tr></tbody></table>
+<p>Compare the two predictions at year <strong id="stop"></strong>. The linear approximation is taken at (200, 200).</p>
+<table><thead><tr><th>Model</th><th>Lake A</th><th>Lake B</th><th>Total</th></tr></thead><tbody><tr><td>Full</td><td id="fishA"></td><td id="fishB"></td><td id="sumFish"></td></tr>
+<tr><td>Linear</td><td id="linearA"></td><td id="linearB"></td><td>400.00</td></tr></tbody></table>
+<p>In the full model the mean is <span id="meanStock"></span> fish and the half-gap is <span id="halfGap"></span>. At this instant unequal stocks reduce the growth rate of the mean by <span id="meanLoss"></span> fish per year.</p>
 <p id="verdict" aria-live="polite"></p>
-<details><summary>Model and stopping rule</summary><p>The local net rate is f(N) = 0.001(N − 200)(400 − N). The channel adds m(B − A) to the first rate and subtracts the same amount from the second. A fourth order Runge–Kutta calculation stops when either lake first reaches zero. The fixed catch rule would need to change at that point.</p></details>
+<details><summary>Model and stopping rule</summary><p>The local net rate is f(N) = 0.001(N − 200)(400 − N). The channel adds m(B − A) to the first rate and subtracts the same amount from the second. For q = (A + B)/2 and d = (B − A)/2 the exact rate is q′ = f(q) − 0.001d². Near (200, 200) the linear prediction keeps q = 200 and gives d = 50 exp((0.2 − 2m)t). A fourth-order Runge–Kutta calculation stops when either lake first reaches zero. The fixed catch rule would need to change at that point.</p></details>
 <nav class="small"><a href="#lezione/M5.47">Mean and gap</a><a href="#lezione/M5.48">Testing the forecast</a></nav>
 <h3 id="survey">4. A survey and a complete orbit</h3>
 <p>For prey x and predators y use x′ = x(1 − h − y) and y′ = y(x − 1). Both surveys begin at (1.2, 1). Select a record length and compare the two means with a full period at the same harvest rate.</p>
@@ -73,5 +76,5 @@
 <p>The examples use illustrative parameters. The Python program reproduces the lecture calculations and checks the numerical approximations.</p>
 <nav class="small"><a href="#lezione/E4.37">Exercise 37</a><a href="Laboratorio/systems.py" download>Python laboratory</a><a href="Laboratorio/results.txt">Sample output</a></nav></section>
 </main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 04</div>
-<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Advanced_calculus_and_stochastic_processes">Original lectures</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf">Tong, population dynamics</a><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/">MIT, phase portraits</a></nav>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf">Earlier English edition</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf">Tong, population dynamics</a><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/">MIT, phase portraits</a></nav>
 </footer></body></html>

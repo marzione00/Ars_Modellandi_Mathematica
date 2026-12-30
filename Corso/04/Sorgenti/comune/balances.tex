@@ -1113,3 +1113,92 @@
 \node[anchor=center,text=pianoTeorico,font={\sffamily\fontsize{9.2}{10.799999999999999}\selectfont}] at (53.000,150.000) {Exposed};
 \node[anchor=center,text=ambra,font={\sffamily\fontsize{9.2}{10.799999999999999}\selectfont}] at (151.000,150.000) {Infectious};
 \end{tikzpicture}}
+\expandafter\def\csname grafico@cubic\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Second coordinate $y$};
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {First coordinate $x$};
+\draw[griglia,line width=.6pt](56.000,22.000)--(56.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (56.000,134.000) {$0$};
+\draw[griglia,line width=.6pt](112.000,22.000)--(112.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (112.000,134.000) {$0.5$};
+\draw[griglia,line width=.6pt](168.000,22.000)--(168.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (168.000,134.000) {$1$};
+\draw[griglia,line width=.6pt](28.000,114.700)--(196.000,114.700);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,114.700) {$0$};
+\draw[griglia,line width=.6pt](28.000,73.500)--(196.000,73.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,73.500) {$1$};
+\draw[griglia,line width=.6pt](28.000,32.300)--(196.000,32.300);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,32.300) {$2$};
+\draw[secondario,line width=.65pt](28.000,125.000)--(196.000,125.000);
+\draw[secondario,line width=.65pt](28.000,22.000)--(28.000,125.000);
+\draw[ambra,dashed,line width=.8pt](56.000,125.000)--(56.000,22.000);
+\draw[secondario,dashed,line width=.8pt](28.000,114.700)--(196.000,114.700);
+\draw[azzurro,line width=1.45pt](56.000,114.700)--(56.000,113.876)--(56.001,113.052)--(56.003,112.228)--(56.007,111.404)--(56.014,110.580)--(56.024,109.756)--(56.038,108.932)--(56.057,108.108)--(56.082,107.284)--(56.112,106.460)--(56.149,105.636)--(56.194,104.812)--(56.246,103.988)--(56.307,103.164)--(56.378,102.340)--(56.459,101.516)--(56.550,100.692)--(56.653,99.868)--(56.768,99.044)--(56.896,98.220)--(57.037,97.396)--(57.193,96.572)--(57.363,95.748)--(57.548,94.924)--(57.750,94.100)--(57.969,93.276)--(58.204,92.452)--(58.459,91.628)--(58.732,90.804)--(59.024,89.980)--(59.337,89.156)--(59.670,88.332)--(60.025,87.508)--(60.402,86.684)--(60.802,85.860)--(61.225,85.036)--(61.673,84.212)--(62.146,83.388)--(62.644,82.564)--(63.168,81.740)--(63.719,80.916)--(64.298,80.092)--(64.905,79.268)--(65.541,78.444)--(66.206,77.620)--(66.902,76.796)--(67.628,75.972)--(68.386,75.148)--(69.177,74.324)--(70.000,73.500)--(70.857,72.676)--(71.748,71.852)--(72.674,71.028)--(73.636,70.204)--(74.634,69.380)--(75.669,68.556)--(76.742,67.732)--(77.853,66.908)--(79.002,66.084)--(80.192,65.260)--(81.422,64.436)--(82.693,63.612)--(84.005,62.788)--(85.360,61.964)--(86.758,61.140)--(88.200,60.316)--(89.685,59.492)--(91.216,58.668)--(92.793,57.844)--(94.416,57.020)--(96.086,56.196)--(97.804,55.372)--(99.570,54.548)--(101.385,53.724)--(103.250,52.900)--(105.165,52.076)--(107.132,51.252)--(109.150,50.428)--(111.220,49.604)--(113.344,48.780)--(115.521,47.956)--(117.753,47.132)--(120.040,46.308)--(122.383,45.484)--(124.782,44.660)--(127.238,43.836)--(129.752,43.012)--(132.325,42.188)--(134.957,41.364)--(137.648,40.540)--(140.400,39.716)--(143.213,38.892)--(146.088,38.068)--(149.025,37.244)--(152.026,36.420)--(155.090,35.596)--(158.219,34.772)--(161.414,33.948)--(164.673,33.124)--(168.000,32.300);
+\draw[azzurro,-{Latex[length=4pt,width=4pt]},line width=1.1pt](103.250,52.900)--(94.416,57.020);
+\draw[azzurro,-{Latex[length=4pt,width=4pt]},line width=1.1pt](61.225,85.036)--(59.337,89.156);
+\fill[azzurro](168.000,32.300) circle[radius=2.25pt];
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (142.240,90.804) {$x=y^3/8$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (88.480,33.124) {$x=0$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@quarter\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Imaginary part};
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Real part};
+\draw[griglia,line width=.6pt](49.000,22.000)--(49.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (49.000,134.000) {$0$};
+\draw[griglia,line width=.6pt](91.000,22.000)--(91.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (91.000,134.000) {$1$};
+\draw[griglia,line width=.6pt](133.000,22.000)--(133.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (133.000,134.000) {$2$};
+\draw[griglia,line width=.6pt](175.000,22.000)--(175.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (175.000,134.000) {$3$};
+\draw[griglia,line width=.6pt](28.000,114.700)--(196.000,114.700);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,114.700) {$0$};
+\draw[griglia,line width=.6pt](28.000,94.100)--(196.000,94.100);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,94.100) {$2$};
+\draw[griglia,line width=.6pt](28.000,73.500)--(196.000,73.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,73.500) {$4$};
+\draw[griglia,line width=.6pt](28.000,52.900)--(196.000,52.900);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,52.900) {$6$};
+\draw[griglia,line width=.6pt](28.000,32.300)--(196.000,32.300);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,32.300) {$8$};
+\draw[secondario,line width=.65pt](28.000,125.000)--(196.000,125.000);
+\draw[secondario,line width=.65pt](28.000,22.000)--(28.000,125.000);
+\draw[secondario,dashed,line width=.8pt](49.000,125.000)--(49.000,22.000);
+\draw[secondario,dashed,line width=.8pt](28.000,114.700)--(196.000,114.700);
+\draw[azzurro,line width=1.45pt](91.000,114.700)--(91.736,114.563)--(92.477,114.421)--(93.224,114.274)--(93.975,114.122)--(94.732,113.965)--(95.493,113.803)--(96.259,113.635)--(97.029,113.462)--(97.803,113.283)--(98.581,113.099)--(99.363,112.909)--(100.148,112.713)--(100.936,112.511)--(101.727,112.303)--(102.521,112.089)--(103.316,111.869)--(104.114,111.642)--(104.914,111.408)--(105.714,111.168)--(106.516,110.921)--(107.319,110.666)--(108.121,110.405)--(108.924,110.137)--(109.726,109.861)--(110.527,109.578)--(111.326,109.287)--(112.124,108.989)--(112.920,108.683)--(113.713,108.368)--(114.503,108.046)--(115.289,107.716)--(116.071,107.377)--(116.848,107.029)--(117.620,106.673)--(118.387,106.309)--(119.146,105.935)--(119.899,105.552)--(120.644,105.160)--(121.382,104.759)--(122.110,104.349)--(122.828,103.928)--(123.537,103.498)--(124.234,103.059)--(124.920,102.609)--(125.593,102.149)--(126.253,101.679)--(126.899,101.199)--(127.531,100.708)--(128.147,100.206)--(128.746,99.694)--(129.328,99.170)--(129.892,98.636)--(130.437,98.090)--(130.961,97.533)--(131.465,96.965)--(131.946,96.384)--(132.404,95.793)--(132.839,95.189)--(133.248,94.573)--(133.630,93.945)--(133.986,93.305)--(134.313,92.653)--(134.610,91.988)--(134.876,91.310)--(135.110,90.620)--(135.311,89.917)--(135.477,89.201)--(135.607,88.472)--(135.700,87.729)--(135.754,86.974)--(135.767,86.204)--(135.740,85.422)--(135.669,84.625)--(135.554,83.815)--(135.393,82.992)--(135.184,82.154)--(134.926,81.302)--(134.618,80.436)--(134.257,79.556)--(133.842,78.662)--(133.371,77.754)--(132.842,76.831)--(132.254,75.894)--(131.605,74.942)--(130.892,73.975)--(130.115,72.994)--(129.271,71.999)--(128.358,70.988)--(127.374,69.963)--(126.317,68.924)--(125.186,67.869)--(123.977,66.800)--(122.689,65.716)--(121.319,64.617)--(119.866,63.503)--(118.326,62.375)--(116.699,61.232)--(114.981,60.074)--(113.170,58.901)--(111.263,57.714)--(109.259,56.512)--(107.154,55.296)--(104.947,54.065)--(102.633,52.820)--(100.212,51.561)--(97.680,50.288)--(95.034,49.000)--(92.272,47.699)--(89.391,46.384)--(86.388,45.055)--(83.260,43.713)--(80.005,42.357)--(76.619,40.988)--(73.099,39.607)--(69.442,38.212)--(65.646,36.806)--(61.707,35.387)--(57.622,33.956)--(53.387,32.513)--(49.000,31.059);
+\draw[azzurro,-{Latex[length=4pt,width=4pt]},line width=1.1pt](135.066,90.759)--(135.740,85.422);
+\draw[azzurro,-{Latex[length=4pt,width=4pt]},line width=1.1pt](98.706,50.799)--(85.152,44.519);
+\fill[azzurro](91.000,114.700) circle[radius=2.25pt];
+\fill[ambra](49.000,31.059) circle[radius=2.25pt];
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (106.540,31.785) {$t=\pi/6$};
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (80.920,100.280) {$t=0$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@endpoints\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Change in $\ln y$};
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Elapsed time};
+\draw[griglia,line width=.6pt](52.000,22.000)--(52.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (52.000,134.000) {$0$};
+\draw[griglia,line width=.6pt](112.000,22.000)--(112.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (112.000,134.000) {$1$};
+\draw[griglia,line width=.6pt](172.000,22.000)--(172.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (172.000,134.000) {$2$};
+\draw[griglia,line width=.6pt](28.000,110.286)--(196.000,110.286);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,110.286) {$0$};
+\draw[griglia,line width=.6pt](28.000,73.500)--(196.000,73.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,73.500) {$0.05$};
+\draw[griglia,line width=.6pt](28.000,36.714)--(196.000,36.714);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,36.714) {$0.1$};
+\draw[secondario,line width=.65pt](28.000,125.000)--(196.000,125.000);
+\draw[secondario,line width=.65pt](28.000,22.000)--(28.000,125.000);
+\draw[secondario,dashed,line width=.8pt](52.000,110.286)--(172.000,110.286);
+\draw[secondario,dashed,line width=.8pt](52.000,36.714)--(172.000,36.714);
+\fill[azzurro](52.000,110.286) circle[radius=2.25pt];
+\fill[ambra](172.000,36.714) circle[radius=2.25pt];
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (107.800,54.371) {$\int_0^2(x-1)\,dt=0.1$};
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (112.000,91.893) {$\bar x=1.05$};
+\end{tikzpicture}}

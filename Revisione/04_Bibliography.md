@@ -8,7 +8,8 @@ For each externally attributed result retain the author, work, stable locator an
 | Complex iteration | [Lecture source](../Corso/01/Sorgenti/Modulo_01_en.tex) | Separate the escape estimate from the connectedness theorem and from statements about a boundary. |
 | First-order equations and populations | [Historical readings](../sito/catalogo.js) | See the [Module 02 source checks](Modulo_02/README.md#sources-and-limits) for the Essex transcription, historical claims and modern classroom choices. Original files still under Q07. |
 | Riccati equations and oscillations | [Module 03 checks](Modulo_03/README.md#sources-and-limits) | Record the corrected substitution on the original p. 35, Euler E62 and the two earlier English lecture numbers. The unavailable linear equations original remains under Q07. |
-| Systems and transforms | [M04](../Corso/04/README.md) and [M05](../Corso/05/README.md) | Check domains, assumptions on transforms and scope of stability claims. |
+| Linear systems | [M04 checks](Modulo_04/README.md#sources-and-limits) | Earlier AMM 05, current AMM 03, linearisation, repeated roots and Tong equations (1.110)–(1.111). Historical systems lecture under Q08. |
+| Laplace transforms | [M05](../Corso/05/README.md) | Check domains, assumptions on transforms and initial data against the oscillator and tank examples in M04. |
 | Numerical methods and learning | [M06](../Corso/06/README.md), [M07](../Corso/07/README.md), [M08](../Corso/08/README.md) | Identify the method, benchmark and exact validation protocol for each performance claim. |
 | Circuits | [M09](../Corso/09/README.md) and [M10](../Corso/10/README.md) | Trace gate conventions and distinguish simulations from hardware measurements. |
 | Guide and portal | [Guide data](../Corso/Guide/README.md), [site](../sito/README.md) | Match every reference to the edition named by the link. Verify chronology and distinguish external reading from required prior knowledge. |
