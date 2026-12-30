@@ -1,22 +1,40 @@
 """Exact solutions and numerical checks for Module 04. Standard Python 3."""
-from math import cos, exp, isclose, log, pi, sin, sqrt
+from math import cos, exp, expm1, isfinite, isclose, log, pi, sin, sqrt
+
+
+def nonnegative(*values):
+    if any(not isfinite(x) or x < 0 for x in values):
+        raise ValueError("Use finite, nonnegative values.")
+
+
+def seedlings(t, h=0.):
+    """Count after t months, with seedling exit rate 0.4+h per month."""
+    nonnegative(t)
+    if not isfinite(h) or h <= -.4:
+        raise ValueError("The exit rate must be finite and positive.")
+    # Factor out the slower exponential so the expm1 argument stays nonpositive.
+    exit_rate = min(.4, .4+h)
+    factor = -expm1(-abs(h)*t)/abs(h) if h else t
+    return 300*exp(-exit_rate*t)*factor
 
 
 def tanks(t, rate_a=.1, rate_b=.1, x0=8., y0=2.):
     """Mass in each perfectly mixed tank. Both rates are per minute."""
-    if min(t, rate_a, rate_b, x0, y0) < 0:
-        raise ValueError("Time, rates and masses must be nonnegative.")
-    total = x0 + y0
+    nonnegative(t, rate_a, rate_b, x0, y0)
     k = rate_a + rate_b
-    if not k:
+    total = x0 + y0
+    nonnegative(total, k)
+    if not k or not t:
         return x0, y0
-    equilibrium = total * rate_b / k
-    x = equilibrium + (x0 - equilibrium) * exp(-k*t)
-    return x, total-x
+    remaining = exp(-k*t)
+    moved = total*(-expm1(-k*t))
+    return (x0*remaining + moved*(rate_b/k),
+            y0*remaining + moved*(rate_a/k))
 
 
 def response(t):
     """Position, velocity and energy for x''+4x=cos(2t) from rest."""
+    nonnegative(t)
     x = t*sin(2*t)/4
     v = sin(2*t)/4 + t*cos(2*t)/2
     return x, v, v*v/2 + 2*x*x
@@ -24,7 +42,8 @@ def response(t):
 
 def energy_ratio(t, steps):
     """Forward Euler applied to the unforced oscillator."""
-    if steps < 1:
+    nonnegative(t)
+    if type(steps) is not int or steps < 1:
         raise ValueError("Use a positive step count.")
     x, v, h = 1., 0., t/steps
     for _ in range(steps):
@@ -62,6 +81,7 @@ def survey(h, dt=.02, duration=None):
     Integrate cumulative abundances as two more state components. Endpoint
     log ratios independently check the time averages for a partial record.
     """
+    nonnegative(h, dt, 0 if duration is None else duration)
     if not 0 <= h < 1 or not 0 < dt <= .1 or (duration is not None and duration <= 0):
         raise ValueError("Use 0 <= h < 1, 0 < dt <= 0.1 and positive duration.")
     a = 1-h
@@ -72,10 +92,15 @@ def survey(h, dt=.02, duration=None):
     z = (1.2,1.,0.,0.)
     initial = level(*z)
     drift = t = 0.
-    limit = 100. if duration is None else duration
+    # Search until the return. Report loss of numerical resolution explicitly.
+    limit = float("inf") if duration is None else duration
     while t < limit:
         step = min(dt,limit-t)
+        if t+step == t:
+            raise ArithmeticError("The step no longer advances time.")
         nxt = advance(model,z,step)
+        if min(nxt[:2]) <= 0 or not all(map(isfinite, nxt)):
+            raise ArithmeticError("Density outside floating point range. Check h and step size.")
         done = duration is None and z[1] < 1 <= nxt[1] and nxt[0] > 1
         if done:
             step,nxt = crossing(model,z,step,lambda r:r[1]-1)
@@ -84,44 +109,62 @@ def survey(h, dt=.02, duration=None):
         drift = max(drift,abs(level(*z)-initial))
         if done:
             break
-    if duration is None and not done:
-        raise ValueError("No complete turn in the observation interval.")
     x,y,u,v = z
     check_x = 1 + log(y)/t
     check_y = a - log(x/1.2)/t
     return t,u/t,v/t,drift,max(abs(check_x-u/t),abs(check_y-v/t))
 
 
-def lakes(dt=.01):
-    """Connected stocks from Module 03. Stop at the first depletion."""
-    def model(x,y):
-        move = .2*(y-x)
-        return (.001*(x-200)*(400-x)+move, .001*(y-200)*(400-y)-move)
+def lake_run(years, move=.2, dt=.01):
+    """Return actual time, stocks, first maximum of A and first depletion flag."""
+    nonnegative(years, move, dt)
+    if not 0 < dt <= .1 or move*dt > .1:
+        raise ValueError("Use 0 < dt <= 0.1 and move*dt <= 0.1.")
+    def model(x, y):
+        transfer = move*(y-x)
+        return (.001*(x-200)*(400-x)+transfer, .001*(y-200)*(400-y)-transfer)
     z = (150.,250.)
-    peak = total = None
+    peak = None if model(*z)[0] > 0 else (0.,z[0])
     t = 0.
-    for _ in range(int(30/dt)+1):
-        step = min(dt,10-t) if t < 10 else dt
+    while t < years:
+        step = min(dt,years-t)
+        if t+step == t:
+            raise ArithmeticError("The step no longer advances time.")
         nxt = advance(model,z,step)
         if peak is None and model(*nxt)[0] <= 0:
             ds,p = crossing(model,z,step,lambda r:-model(*r)[0])
             peak = (t+ds,p[0])
         if min(nxt) <= 0:
             ds,p = crossing(model,z,step,lambda r:-min(r))
-            return (*peak, total, t+ds)
+            return t+ds, tuple(max(0.,v) for v in p), peak, True
         z = nxt
         t += step
-        if t == 10:
-            total = sum(z)
-    raise RuntimeError("Depletion outside the observation interval.")
+    return t, z, peak, False
+
+
+def lake_state(years, move=.2, dt=.01):
+    """Compare the two predictions at the same time, stopping at first depletion."""
+    t, (a,b), _, stopped = lake_run(years,move,dt)
+    gap = 50*exp((.2-2*move)*t)
+    return t, a, b, (a+b)/2, (b-a)/2, 200-gap, 200+gap, stopped
+
+
+def lakes(dt=.01):
+    """Peak time and stock A, total at ten and first depletion for m=0.2."""
+    ten = lake_run(10.,dt=dt)
+    end, _, peak, stopped = lake_run(30.,dt=dt)
+    if not stopped or peak is None or ten[-1]:
+        raise ArithmeticError("Check time and event brackets.")
+    return (*peak, sum(ten[1]), end)
 
 
 def sir_peak(s0,i0,c):
     """Peak fractions for the closed compartment example, c = gamma/beta."""
-    if min(s0,i0) < 0 or s0+i0 > 1 or c <= 0:
+    nonnegative(s0,i0,c)
+    if s0+i0 > 1 or c <= 0:
         raise ValueError("Use fractions in the simplex and a positive rate ratio.")
     if i0 == 0 or s0 <= c:
-        return s0,i0,1-s0-i0
+        return s0,i0,1-(s0+i0)
     height = i0+s0-c-c*log(s0/c)
     return c,height,1-c-height
 
@@ -129,7 +172,12 @@ def sir_peak(s0,i0,c):
 def check():
     def close(a,b,tol=1e-8):
         assert isclose(a,b,abs_tol=tol,rel_tol=tol),(a,b)
-    print("CLOSED TANKS    /    minutes, mass A, mass B")
+    print("SEEDLINGS    /    months, naive count (h=1e-12), expm1 count, equal rates")
+    for t in (1., 2.5, 5.):
+        naive = 300*exp(-.4*t)*(1-exp(-1e-12*t))/1e-12
+        close(seedlings(t,1e-12), seedlings(t), 1e-10)
+        print(f"{t:6.2f} {naive:12.7f} {seedlings(t,1e-12):12.7f} {seedlings(t):12.7f}")
+    print("\nCLOSED TANKS    /    minutes, mass A, mass B")
     for t in (0.,5.,5*log(6),20.):
         x,y = tanks(t)
         close(x+y,10)
@@ -156,6 +204,18 @@ def check():
         print(f"{dt:.3f}",*(f"{v:.6f}" for v in vals))
         for value,target in zip(vals,(5.59,170,328.53,15.85)):
             assert abs(value-target) < (.6 if target == 170 else .01)
+    print("\nSAME DATE    /    m, year, A, B, mean, half-gap, linear A, linear B, stopped")
+    for move in (0.,.2,.4):
+        for years in (0.,5.,10.,25.):
+            t,a,b,q,d,u,v,stop = lake_state(years,move)
+            close(u+v,400)
+            close(a,q-d)
+            close(b,q+d)
+            if stop:
+                close(min(a,b),0.)
+            else:
+                close(t,years)
+            print(f"{move:.1f}",*(f"{r:.5f}" for r in (t,a,b,q,d,u,v)),stop)
     print("\nFISHING    /    h, step, duration, mean prey, mean predators, level drift, mean error")
     for h in (0.,.2):
         for duration in (2.,None):

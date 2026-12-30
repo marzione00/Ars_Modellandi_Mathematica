@@ -8,9 +8,10 @@ const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
+ const numbered=/^exercise\s+(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
-   &&[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question,t.answer].join(' ').toLowerCase().includes(q));
+   &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
@@ -28,13 +29,22 @@ function refresh(){
  byId('next').href=route(order[(i+1)%order.length]);
  byId('prev').href=route(order[(i+order.length-1)%order.length]);
 }
+function problemFigure(){
+ const problem=active.group===6;
+ const reveal=byId('reveal');
+ const hide=problem&&!reveal.open;
+ byId('figure').parentElement.hidden=hide;
+ reveal.querySelector('summary').textContent=problem?'Worked answer and diagram':'Worked answer';
+ byId('study').classList.toggle('attempt',hide);
+}
+byId('reveal').addEventListener('toggle',problemFigure);
 function show(scroll){
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  active=topics.find(t=>t.id===key)||topics[0];
  const t=active;
  byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
- byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('question').textContent=t.question;byId('reveal').open=false;problemFigure();
  byId('answer').textContent=t.answer;
  byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
  byId('caption').textContent=t.title+' · '+t.figure;
@@ -101,6 +111,10 @@ function lakes(){
  const f=([x,y])=>[net(x)+m*(y-x),net(y)+m*(x-y)];
  const [t,[x,y],done]=advance(f,[150,250],T,z=>-Math.min(...z));
  say('date',fmt(T,1));say('stop',fmt(t));say('fishA',fmt(x,2));say('fishB',fmt(y,2));say('sumFish',fmt(x+y,2));
+ const d=50*Math.exp((.2-2*m)*t);
+ say('linearA',fmt(200-d,2));say('linearB',fmt(200+d,2));
+ say('meanStock',fmt((x+y)/2,2));say('halfGap',fmt((y-x)/2,2));
+ say('meanLoss',fmt(.001*((y-x)/2)**2,3));
  say('verdict',done?'The calculation stops at the first empty lake. Fishing cannot continue under this rule.':
   t===0?'The initial total is 400 fish. Move the time slider to see the two local counts.':
   x>150&&x+y<400?'Lake A has gained fish, yet the combined stock has fallen.':'The total has fallen by '+fmt(400-x-y,2)+' fish since the initial survey.');
@@ -112,7 +126,7 @@ function fisheries(){
   const [t,[x,y,u,v],done]=advance(f,[1.2,1,0,0],id==='l'?T:9,id==='l'?null:z=>z[1]-1);
   if(id==='r'&&!done)throw Error('Missing upward return');
   say(id+'t',fmt(t,4));say(id+'x',fmt(u/t,4));say(id+'y',fmt(v/t,4));
-  if(id==='l')say('means','The endpoint change in log predator density gives a mean prey density of '+fmt(1+Math.log(y)/t,4)+'. The period mean is 1.');
+  if(id==='l')say('means','The endpoint log changes give a prey mean of '+fmt(1+Math.log(y)/t,4)+' and a predator mean of '+fmt(1-h-Math.log(x/1.2)/t,4)+'. Over one turn the means are 1 and '+fmt(1-h,1)+'.');
  }
 }
 function peak(){

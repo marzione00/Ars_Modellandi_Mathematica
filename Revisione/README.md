@@ -19,6 +19,7 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 - **01** · [Complex numbers and iteration](Modulo_01/README.md), with [page evidence](Modulo_01/pages.md), [study questions](Modulo_01/topics.md) and a deferred historical source check.
 - **02** · [Initial values and first-order methods](Modulo_02/README.md), with [paired pages](Modulo_02/pages.md), [study questions](Modulo_02/topics.md) and a deferred check of three original files.
 - **03** · [Riccati equations and oscillations](Modulo_03/README.md), with [paired pages](Modulo_03/pages.md), [76 questions](Modulo_03/topics.md) and meetings 5–6. The original linear equations file remains under Q07.
+- **04** · [Linear systems and the phase plane](Modulo_04/README.md), with [paired pages](Modulo_04/pages.md), [81 questions](Modulo_04/topics.md) and meetings 7–8. The original systems lecture remains under Q08.
 
 ## Reproducing the baseline
 

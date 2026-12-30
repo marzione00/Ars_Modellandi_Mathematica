@@ -55,7 +55,7 @@ window.AMM_WORKBOOK = [
 },
 {
  "meeting":7,"title":"Which initial state approaches the saddle?","page":41,
- "given":"Let x′ = x + 2y and y′ = 2x + y. Work with the sum s = x + y and the difference d = x − y.",
+ "given":"Change the matrix on slide 41. Use x′ = x + 2y and y′ = 2x + y. Set s = x + y and d = x − y.",
  "tasks":[
   ["Find the scalar equations for s and d. Use them to draw the stable and unstable lines through the origin.","Adding gives s′ = 3s and subtracting gives d′ = −d. Suppressing the growing sum requires y = −x, the stable line. The line y = x has d = 0 and is unstable."],
   ["Compare the initial states (1, −1) and (1, −0.99). Write each sum at time t. When does the second sum reach 1?","The first sum stays zero. The second equals 0.01 exp(3t) and reaches 1 at ln(100)/3, about 1.535. A small initial error excites the growing mode."] ],
@@ -64,7 +64,7 @@ window.AMM_WORKBOOK = [
 },
 {
  "meeting":8,"title":"The turning point of an outbreak","page":125,
- "given":"In a closed SIR model the fractions satisfy s′ = −βsi, i′ = βsi − γi and r′ = γi. Take β = 0.6 and γ = 0.2 per day. Initially s = 0.98, i = 0.02 and r = 0.",
+ "given":"In a closed SIR model the fractions satisfy s′ = −βsi, i′ = βsi − γi and r′ = γi. Use a different ratio from slide 127. Use β = 0.6 and γ = 0.2 per day. Initially s = 0.98, i = 0.02 and r = 0.",
  "tasks":[
   ["Calculate all three initial derivatives and check their sum. How does the sign of i′ depend on s when i is positive?","The initial derivatives are −0.01176, 0.00776 and 0.004 per day. Their sum is zero. For positive i, the sign of i′ is the sign of βs − γ."],
   ["Find the susceptible fraction at an interior infection peak. Verify the direction in which s crosses this value.","At the peak s = γ/β = 1/3. Here s′ = −γi is negative. As s crosses downward, i′ changes from positive to negative."] ],

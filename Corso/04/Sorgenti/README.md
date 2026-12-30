@@ -16,7 +16,7 @@ The build copies the source tree to a temporary directory, runs three lecture pa
 | --- | --- |
 | [Modulo_04_en.tex](Modulo_04_en.tex) | Lecture and instructor notes. Edit both in the same frame. |
 | [comune/grafici.tex](comune/grafici.tex) | Selected AMM drawings and the shared TikZ commands. |
-| [comune/balances.tex](comune/balances.tex) | Thirty-four additional vector drawings. |
+| [comune/balances.tex](comune/balances.tex) | Thirty-seven additional vector drawings, including the exercise plots for E9, E11 and E36. |
 | [balance_figures.py](balance_figures.py) | Optional source for the new diagrams. Running this overwrites the preceding file. |
 | [comune/marchio.tex](comune/marchio.tex) | TikZ source for the AMM mark. Its compiled PDF is included. |
 | [comune/problems.tex](comune/problems.tex) | Prompts, methods, errors, checks and cross-references shared by both booklets. |

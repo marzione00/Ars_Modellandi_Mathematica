@@ -29,7 +29,7 @@
 \input{comune/grafici.tex}
 \input{comune/balances.tex}
 \newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
-\hypersetup{pdftitle={AMM 04. Linear systems and the phase plane. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\hypersetup{pdftitle={AMM 04. Linear systems and the phase plane. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-GB},pdfstartview=FitH}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
@@ -44,10 +44,13 @@
 \newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
 \newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
 \newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
-\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\newcommand{\studentgrid}[1]{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
 \draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
-\draw[dimline,->] (0,0)--(5.77,0);
-\draw[dimline,->] (0,0)--(0,4.77);
+\def\hor{0}\def\vert{0}
+\foreach \ex in {1,2,5,6,7,9,10,11,12,14,16,17,18,19,20,21,27,30,32,40}{\ifnum#1=\ex\relax\xdef\hor{2}\fi}
+\foreach \ex in {5,6,7,9,11,12,14,16,17,18,21}{\ifnum#1=\ex\relax\xdef\vert{2.5}\fi}
+\draw[dimline,->] (0,\hor)--(5.77,\hor);
+\draw[dimline,->] (\vert,0)--(\vert,4.77);
 \end{tikzpicture}}
 \newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
 \newcommand{\Problem}[8]{%
@@ -67,7 +70,7 @@
 \fi
 \end{minipage}\hfill
 \begin{minipage}[c]{.39\linewidth}\centering
-\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid{#1}\fi}
 \end{minipage}\par\vfill
 \ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
 {\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
@@ -92,8 +95,8 @@ Find the oscillator state in \E{17} and interpret the record in \E{20}. Return t
 \entry{25}{25–32}{Unequal tanks, habitats and population thresholds}
 \entry{33}{33–40}{Closed orbits, fishing and compartment balances}
 \vspace{12pt}\lead{A measurement to discuss}
-Two tanks hold ten grams of dye between them. The total stays fixed for every pump setting. Which single measurement would distinguish slow exchange from fast exchange?
-\vfill{\small\color{dimline}The examples use illustrative rates and counts. Use positive populations for logarithmic derivatives. A constant catch ceases when the corresponding lake is empty.}\par
+Two well-mixed 100 L tanks start with 8 g and 2 g of dye. Both pumps run at the same constant rate. Which reading at four minutes would distinguish two possible settings?
+\vfill{\small\color{dimline}The examples use illustrative rates and counts. Use positive populations for logarithmic derivatives. In the two-lake calculation stop when either stock first reaches zero.}\par
 \footrow
 \hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
 \headrow{REFERENCE SHEET}
@@ -105,7 +108,7 @@ In a column state, a transfer from $j$ to $i$ at rate $kx_j$ contributes $-k$ in
 \]
 If $w^TM=0$ and $w^Tb(t)=0$, then $w^Tx$ stays fixed.\par\vspace{12pt}
 \lead{2\quad Test a proposed mode}
-Check $Mv=\lambda v$ with $v\ne0$. Given a particular solution $p$ and an eigenvector basis, determine the coefficients at time zero.
+Check $Mv=\lambda v$ with $v\ne0$. For constant $M$, given a particular solution $p$ and an eigenvector basis, determine the coefficients at time zero.
 \[
  x(t)=p(t)+\sum_j c_j e^{\lambda_jt}v_j,\qquad \sum_j c_j v_j=x(0)-p(0).
 \]

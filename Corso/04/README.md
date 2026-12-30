@@ -2,7 +2,7 @@
 
 ## Linear systems and the phase plane
 
-Two tanks hold 100 litres of water each. Two pumps move equal volumes in opposite directions. A level gauge shows no change. A concentration probe in the first tank records a steady decline. Can a single reading determine the pump rate?
+Two tanks hold 100 litres of water each. Two pumps move equal volumes in opposite directions. A level gauge shows no change. A concentration probe in the first tank records a steady decline. The initial masses are 8 g and 2 g. Can one further reading at a known time determine the common pump rate?
 
 Open [index.html](index.html) to study the lecture or run the five experiments. Extract the complete archive before using it offline. The four PDFs and the laboratory work without a network connection.
 
@@ -30,7 +30,7 @@ Open [index.html](index.html) to study the lecture or run the five experiments. 
 
 For a shorter lecture, begin with slides 3–4, 9–14 and 21–26. Use 35–42, 45–50 and 57–60 for portraits. Read the direction of rotation at a point on an axis. Use 67–73 for the oscillator and 83–86 for the tanks. Close with the distinction between an internal transfer and an exit on 123–132. Assign exercises 1, 5, 12, 17, 23 and 37.
 
-For a population seminar, compare the disconnected lakes in Module 03 with slides 5–8. Return to the lakes on 105–112 after deriving the growth threshold for a breeding cohort on 101–104. Use 113–122 to distinguish abundance, catch composition and the time average over a period. Ask the class to predict whether two measurements made at the same time in the two trials correspond to the same part of a cycle.
+For a population seminar, compare the disconnected lakes in Module 03 with slides 5–8. Return to the lakes on 105–112 after deriving the growth threshold for a breeding population on 101–104. Use 113–122 to distinguish abundance, catch composition and the time average over a period. Ask the class to predict whether two measurements made at the same time in the two trials correspond to the same part of a cycle.
 
 For the transition to Laplace transforms, retain the two tank balances from slides 83–84 and the resonant convolution on 75–78. The tangent approximation on 79–80 is a short preview of the numerical method in Module 06.
 
@@ -38,6 +38,6 @@ For the transition to Laplace transforms, retain the two tank balances from slid
 
 The example rates, surveys and catch counts are illustrative. In the two-lake calculation a constant catch stops at the first empty lake. The compartment examples use normalised fractions and give no empirical estimates.
 
-This edition develops Marzio De Corato’s [original systems lecture](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Sistemi_Di_Equazioni/LinSys.pdf) and the [earlier AMM module 05](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/Slide/Modulo_05). The teaching notes refer to Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, fifth edition, chapters 4–6. See also [MIT OpenCourseWare on phase portraits](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/) and David Tong’s [Mathematical Biology](https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf), sections 1.4.1 and 1.5.1. The selective harvest experiment uses a dimensionless classroom model.
+For the earlier treatment of the matrix examples, see Marzio De Corato’s [earlier English AMM 05](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf). The current Module 05 covers Laplace transforms. The teaching notes refer to Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, fifth edition, chapters 4–6. See also [MIT OpenCourseWare on phase portraits](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/) and David Tong’s [Mathematical Biology](https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf), sections 1.4.1 and 1.5.1. The selective harvest experiment uses a dimensionless classroom model.
 
 The [ACQ layout](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones) is credited to Marzio De Corato and Danilo Bruschi. Course material carries the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) notice. The font licences are included in [the font directory](Sorgenti/comune/fonts).
