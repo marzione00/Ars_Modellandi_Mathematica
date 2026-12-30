@@ -39,7 +39,7 @@ def coverage():
     register=(here/'topics.md').read_text(encoding='utf-8')
     for t in topics:
         ex='E'+str(t['exercise']) if t['exercise'] else '—'
-        assert f"#lezione/{t['id']}) | {t['range']} | {t['figure']} | {ex} |" in register
+        assert f"{public}Corso/01/index.html#lezione/{t['id']}) | {t['range']} | {t['figure']} | {ex} |" in register
         assert (unit/'sito/figures'/(t['id']+'.svg')).is_file()
     with fitz.open(docs/'Modulo_01_notes_en.pdf') as notes, fitz.open(root/old) as archive:
         assert len(archive)==85 and len(notes)==106
