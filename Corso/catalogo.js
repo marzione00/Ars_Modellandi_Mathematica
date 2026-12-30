@@ -526,7 +526,7 @@ window.AMM_EDITION = [
    "Initial values and first-order methods",
    "Contents",
    [
-    "Which population will reach 450 first?",
+    "Which model predicts 450 fish first?",
     "M2.40",
     "Two models for one lake"
    ],
@@ -1146,9 +1146,9 @@ window.AMM_EDITION = [
     "A census one year later"
    ],
    [
-    "A negative capacity",
+    "Testing the fitted capacity",
     "E2.39",
-    "A negative capacity"
+    "Testing the fitted capacity"
    ],
    "Index I",
    "Index II",

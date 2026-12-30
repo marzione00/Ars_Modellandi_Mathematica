@@ -24,9 +24,9 @@ const topics = [
   "end": 6,
   "figure": 6,
   "tag": "History",
-  "exercise": 9,
-  "question": "What would count as evidence for a constant cooling rate?",
-  "answer": "Measure temperature excess over the room at equal time intervals. Constant ratios of successive excesses support the model.",
+  "exercise": 14,
+  "question": "Does a cooling body lose the same number of degrees each minute?",
+  "answer": "For a fixed room temperature, compare successive temperature excesses at equally spaced times. Constant ratios indicate a fixed fractional loss. A fixed fall in degrees would give constant differences.",
   "keys": [
    "205",
    "206"
@@ -89,11 +89,11 @@ const topics = [
   "title": "Direction fields",
   "page": 12,
   "end": 14,
-  "figure": 14,
+  "figure": 12,
   "tag": "Core",
   "exercise": 4,
   "question": "What does a short segment represent?",
-  "answer": "It gives a tangent direction at one point. For y′ = t − y all segments in a row change slope as t changes.",
+  "answer": "At (t, y) the segment has slope t − y. Move up the line t = 1 from y = 0 to y = 2. The slopes are 1, 0 and −1.",
   "keys": [
    "216",
    "217",
@@ -126,8 +126,8 @@ const topics = [
   "figure": 18,
   "tag": "Core",
   "exercise": 6,
-  "question": "When can two solutions meet?",
-  "answer": "Under local uniqueness throughout the common domain, two solutions meeting at one time coincide on the common interval. A square root at zero can allow many continuations.",
+  "question": "Can two distinct solutions through the same point separate later?",
+  "answer": "Local uniqueness at every point of the common interval prevents separation. If a Lipschitz test fails, the question remains open. For y′ = 2√|y|, the zero solution and a solution that leaves zero after a delay give a counterexample to uniqueness.",
   "keys": [
    "220",
    "order",
@@ -194,7 +194,7 @@ const topics = [
   "tag": "Core",
   "exercise": 10,
   "question": "How long does doubling take?",
-  "answer": "The multiplier is exp(kt). At positive k it equals two after log(2)/k time units, independently of the starting amount.",
+  "answer": "For positive initial stock and k > 0, divide the new stock by the initial one. The multiplier exp(kt) reaches 2 when t = ln(2)/k. A zero stock stays at zero.",
   "keys": [
    "227",
    "228"
@@ -227,8 +227,8 @@ const topics = [
   "figure": 28,
   "tag": "Extension",
   "exercise": 12,
-  "question": "Where can an implicit solution stop being a graph?",
-  "answer": "Inspect the derivative with respect to the dependent variable. Here 3y² − 5 vanishes on two horizontal lines.",
+  "question": "Where can we solve the implicit cubic locally for y?",
+  "answer": "The derivative with respect to y is 3y² − 5. Where it is nonzero the implicit function theorem gives a local graph. On the two lines y = ±√(5/3) the stated differential equation is undefined.",
   "keys": [
    "230",
    "231"
@@ -381,7 +381,7 @@ const topics = [
   "tag": "Core",
   "exercise": 35,
   "question": "Why does the integral contain a difference of logarithms?",
-  "answer": "The derivative of K − P is negative. The two positive partial fractions integrate to log absolute P minus log absolute K − P.",
+  "answer": "For P different from 0 and K, K/[P(K − P)] = 1/P + 1/(K − P). Since d(K − P)/dP = −1, integration gives ln|P| − ln|K − P| + C. Check P = 0 and P = K separately.",
   "keys": [
    "252",
    "253",
@@ -519,8 +519,8 @@ const topics = [
   "figure": 65,
   "tag": "Worked example",
   "exercise": 20,
-  "question": "Why do equally long follow-up periods differ?",
-  "answer": "The hazard increases with age. Integrating it over each five-year interval gives a larger loss in the second period.",
+  "question": "Does a higher mortality hazard imply more birds die in the second five years?",
+  "answer": "The fractions surviving each period are exp(−1) and exp(−2). The second period loses a larger fraction of its starting cohort, but it begins with only about 368 birds. About 632 die in the first period and 318 in the second.",
   "keys": [
    "313",
    "314"
@@ -588,7 +588,7 @@ const topics = [
   "tag": "Extension",
   "exercise": 24,
   "question": "Which member extends through zero?",
-  "answer": "Only y = x in the family x + C/x can extend continuously there. Check the extended function in the original equation.",
+  "answer": "Only C = 0 in y = x + C/x gives a finite limit. The extension y = x solves xy′ + y = 2x at zero as well. The divided equation y′ + y/x = 2 remains undefined there.",
   "keys": [
    "321",
    "322"
@@ -723,7 +723,7 @@ const topics = [
   "tag": "Extension",
   "exercise": 29,
   "question": "Why can growth start after a delay?",
-  "answer": "The square-root rate fails the Lipschitz bound at zero. A flat segment joins the positive branch with matching zero derivative.",
+  "answer": "Failure of the Lipschitz test at zero leaves uniqueness undecided. Join the zero solution to a time shift of the positive branch. Both values and both derivatives agree at the join, so each delay gives a solution.",
   "keys": [
    "415",
    "416"
@@ -772,8 +772,8 @@ const topics = [
   "figure": 96,
   "tag": "Core",
   "exercise": 37,
-  "question": "What later measurement separates the two laws?",
-  "answer": "A one-year count distinguishes predictions of about 318 and 285 fish if the uncertainty is small enough. The initial slope alone is identical.",
+  "question": "With both laws fixed in advance, what would a year-one count of 288 ± 5 tell us?",
+  "answer": "The interval [283, 293] contains the logistic prediction 285.22 and excludes the exponential prediction 317.55. This comparison assumes the initial stock and rates are known. A different measurement error could change the decision.",
   "keys": [
    "recip",
    "solve",
@@ -858,8 +858,8 @@ const topics = [
   "figure": 105,
   "tag": "Extension",
   "exercise": 39,
-  "question": "Can a perfect interpolation have a negative capacity?",
-  "answer": "Yes. The 1811, 1816 and 1821 counts imply a negative limiting reciprocal. This rules out an exact fit by the positive-capacity logistic law.",
+  "question": "What warning do the Essex counts for 1811, 1816 and 1821 give before we fit a curve?",
+  "answer": "The successive five-year growth factors rise from 1.07049 to 1.07087. Below a positive capacity, logistic growth would give decreasing factors. The reciprocal calculation confirms the problem. It gives q ≈ 0.938843 and a negative capacity.",
   "keys": [
    "shortfit",
    "forecast",
@@ -910,8 +910,8 @@ const topics = [
   "figure": 111,
   "tag": "Core",
   "exercise": 40,
-  "question": "Why does a fixed catch change the method?",
-  "answer": "With a constant removal term the reciprocal equation contains a quadratic term. The ensuing Riccati problem opens Module 03.",
+  "question": "What changes when the catch is fixed, even at very low stocks?",
+  "answer": "With z = 1/N the quota contributes Hz². For r = 0.6 and H = 80 the equilibria are 200 and 400 fish. For r = 1 and H = 96 they are 120 and 480. Below the lower threshold the stock falls. At depletion we stop fishing and hold N at zero.",
   "keys": [
    "426",
    "empty"
@@ -960,7 +960,7 @@ const topics = [
   "tag": "Problem class",
   "exercise": 5,
   "question": "When does the solution of y′ = t − y with y(0) = 1 reach its minimum?",
-  "answer": "Multiplying by exp(t) gives y = t − 1 + 2 exp(−t). The derivative changes sign at t = ln 2. At that time the height is also ln 2.",
+  "answer": "The product rule gives (exp(t)y)′ = t exp(t). Integration gives exp(t)y = (t − 1)exp(t) + C, and y(0) = 1 fixes C = 2. The derivative 1 − 2 exp(−t) changes from negative to positive at t = ln 2. The minimum value is ln 2.",
   "keys": [
    "e5"
   ],
@@ -975,8 +975,8 @@ const topics = [
   "figure": 115,
   "tag": "Problem class",
   "exercise": 6,
-  "question": "How can a solution of y′ = 2√",
-  "answer": "y| stay at zero for any prescribed time a > 0?|Set y = 0 up to time a and y = (t − a)² afterwards. Both one-sided derivatives at the join vanish, as the equation requires.",
+  "question": "How can a solution of y′ = 2√|y| with y(0) = 0 stay at zero until a prescribed time a > 0?",
+  "answer": "Set y = 0 up to time a and y = (t − a)² afterwards. Both one-sided derivatives at the join vanish, as the equation requires.",
   "keys": [
    "e6"
   ],
@@ -1161,7 +1161,7 @@ const topics = [
  {
   "id": "E2.39",
   "group": 6,
-  "title": "A negative capacity",
+  "title": "Testing the fitted capacity",
   "page": 127,
   "end": 127,
   "figure": 127,
@@ -1176,3 +1176,4 @@ const topics = [
  }
 ];
 const registers = {"1811": 252473, "1812": 255410, "1813": 258393, "1814": 262705, "1815": 266143, "1816": 270270, "1817": 274088, "1818": 278513, "1819": 282232, "1820": 285797, "1821": 289424, "1822": 293085, "1823": 296436, "1824": 299166, "1825": 302302, "1826": 304482, "1827": 306474, "1828": 308877, "1829": 311807, "1830": 314306, "1831": 317233};
+const published = {"1811": 252473, "1812": 256600, "1813": 260500, "1814": 264400, "1815": 268300, "1816": 272100, "1817": 275650, "1818": 279300, "1819": 282700, "1820": 286100, "1821": 289424, "1822": 292600, "1823": 295750, "1824": 298800, "1825": 301600, "1826": 304570, "1827": 307300, "1828": 309800, "1829": 312400, "1830": 314900, "1831": 317233};

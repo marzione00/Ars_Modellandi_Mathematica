@@ -1,8 +1,8 @@
 # Building Module 02
 
-For viewing, use the four PDFs and the offline home page directly. For rebuilding, use Bash, XeLaTeX with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox and the standard LaTeX packages. Python 3 and PyMuPDF provide the vector export and quality checks. Install PyMuPDF in the Python environment that runs the build.
+In a full repository checkout, use the four PDFs and the offline home page directly. The source archive requires a build first. For rebuilding, use Bash, XeLaTeX with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox and the standard LaTeX packages. Python 3 and PyMuPDF provide the vector export and quality checks. Install PyMuPDF in the Python environment that runs the build.
 
-From the extracted module directory run
+From `Corso/02` run
 
 ```sh
 bash build.sh 02
@@ -16,7 +16,7 @@ The build copies the source tree to a temporary directory, runs three lecture pa
 | --- | --- |
 | [Modulo_02_en.tex](Modulo_02_en.tex) | Lecture and instructor notes. Edit both in the same frame. |
 | [comune/grafici.tex](comune/grafici.tex) | Selected AMM drawings and the shared TikZ commands. |
-| [comune/lake.tex](comune/lake.tex) | Nineteen additional vector drawings. |
+| [comune/lake.tex](comune/lake.tex) | Twenty additional vector drawings. |
 | [lake_figures.py](lake_figures.py) | Optional source for the new diagrams. Running this overwrites the preceding file. |
 | [comune/marchio.tex](comune/marchio.tex) | TikZ source for the AMM mark. Its compiled PDF is included. |
 | [comune/problems.tex](comune/problems.tex) | Prompts, methods, errors, checks and cross-references shared by both booklets. |
@@ -24,5 +24,7 @@ The build copies the source tree to a temporary directory, runs three lecture pa
 | [Site data](../sito/topics.json) | Topic labels, ranges, figure pages, questions, answers and exercise references. |
 
 The student and instructor entry points are [AMM_02_Practice.tex](AMM_02_Practice.tex) and [AMM_02_Solutions.tex](AMM_02_Solutions.tex). The slide master uses IBM Plex Sans, IBM Plex Mono, Chakra Petch and Latin Modern Math. Source figures are all mathematical drawings. The site uses SVG exports from the same PDF pages.
+
+Run `python3 Sorgenti/lake_figures.py` before building if the Essex data or plot definitions change. The script generates 20 diagrams, including the comparison for 1816. The other 89 drawings are in `comune/grafici.tex`.
 
 If you reorder the lecture, update the indexes, the page references in both source files and the website data. The test in [verify.py](../Slide/Modulo_02/verify.py) records the current structure. The notes inherit the lecture outline during the web export.

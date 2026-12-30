@@ -6,8 +6,10 @@ root=base.parent
 folder=root/'Slide/Modulo_02'
 data=json.loads((base/'topics.json').read_text(encoding='utf-8'))
 with (root/'Laboratorio/essex.csv').open(encoding='utf-8',newline='') as csvfile:
-    registers={row['year']:int(row['registers']) for row in csv.DictReader(csvfile)}
-(base/'topics.js').write_text('const topics = '+json.dumps(data,ensure_ascii=False,indent=1)+';\nconst registers = '+json.dumps(registers)+';\n',encoding='utf-8')
+    rows=list(csv.DictReader(csvfile))
+    registers={row['year']:int(row['registers']) for row in rows}
+    published={row['year']:int(row['formula_1838']) for row in rows}
+(base/'topics.js').write_text('const topics = '+json.dumps(data,ensure_ascii=False,indent=1)+';\nconst registers = '+json.dumps(registers)+';\nconst published = '+json.dumps(published)+';\n',encoding='utf-8')
 dst=base/'figures'
 dst.mkdir(exist_ok=True)
 with fitz.open(root/'Sorgenti/comune/marchio.pdf') as mark:

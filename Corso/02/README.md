@@ -4,7 +4,9 @@
 
 At the first survey a lake holds 150 fish. The population is growing at 112.5 fish per year. How soon will it reach 450? A count and a tangent constrain both candidate models. A second survey tests how their predictions differ.
 
-Extract the complete archive. Open [index.html](index.html) locally to browse the lecture, reveal worked answers or run the two experiments. Only the external readings require a network connection.
+For offline study, keep the full repository together and open [index.html](index.html). The course and meeting links use the parent directories. The two experiments run locally. External readings need a connection.
+
+If you have only `Sorgenti.zip`, change to `Corso/02` and follow the [build instructions](Sorgenti/README.md) to create the four PDFs and the web figures.
 
 | Material | How to use it |
 | --- | --- |
@@ -39,8 +41,8 @@ The lake, the second count of 288 ± 5, the animal cohorts and the temperature r
 
 ## Edition and sources
 
-This edition follows the revised course sequence. It draws on Marzio De Corato’s [original course](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes) and the [AMM lecture series](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones). It combines selected material from the earlier modules 02, 03 and 04. The [ACQ layout](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones) is credited to Marzio De Corato and Danilo Bruschi. Course material carries the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) notice. The font licences are included in [the font directory](Sorgenti/comune/fonts).
+This edition follows the revised course sequence. It draws on Marzio De Corato’s original course and the [AMM lecture series](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones). It combines selected material from the earlier English modules [02](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf), [03](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf), [04](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf). The [ACQ layout](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones) is credited to Marzio De Corato and Danilo Bruschi. Course material carries the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) notice. The font licences are included in [the font directory](Sorgenti/comune/fonts).
 
-The lecture and notes give source references at the point of use. For the growth law see [David Tong, Mathematical Biology, Chapter 1](https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf). For the historical table see [P.-F. Verhulst, 1838, English translation](https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf). The two three-point reconstructions are classroom calculations.
+The lecture and notes give source references at the point of use. For the growth law see [David Tong, Mathematical Biology, Chapter 1](https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf). For the historical table see [P.-F. Verhulst, 1838, English translation](https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf). Pages 6–7 distinguish the parish registers from the values published for the formula. Both classroom reconstructions use the registers alone.
 
-This archive has its own home page and build script. Its links and paths are local to the extracted folder.
+The [teaching plan](../Guide/meetings.js) uses this module in meetings 3 and 4. Worksheet 03 uses a separate reading of 300 ± 16 fish. The example on slide 96 uses 288 ± 5. In both tests the rates are fixed before the new count is observed.
