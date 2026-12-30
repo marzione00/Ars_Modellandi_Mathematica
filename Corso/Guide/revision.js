@@ -221,7 +221,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W12": {
     "title": "A residual that misses the peaks",
-    "setup": "A trial fraction adds w(t) = 0.03 sin²(4πt) to an exact solution. Capacity is 500 fish. Use years and radians.",
+    "setup": "Change the lake to 500 fish and add w(t) = 0.03 sin²(4πt) to its exact fraction. Use years and radians.",
     "parts": [
       {
         "question": "How many excess fish does the trial curve predict at t = 1/8?",

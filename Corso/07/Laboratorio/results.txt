@@ -1,5 +1,9 @@
 Weekly experiment, initial loss 0.02963575
+Week four, rounded coefficients 79.997573, reported 79.997560, exact 80
 Weekly straight line, two residuals 0.03909645 -0.02328680, loss 0.001035404
+Annual hand network, J_R 0.00620349  J_0 0.00118297  forward loss 0.00738646
+Fixed curve only, J_D 0.03581487  J_D omitting year 1 0.04592240
+Hidden excess, reserved maximum 11.706339 fish, true maximum 12 fish
 
 constant
 seed 37  loss 7.63871964e-33  nfev 57  status 1
@@ -20,6 +24,11 @@ seed 11  loss 2.82481073e-08  nfev 500  status 0
 seed 47  loss 7.28283362e-08  nfev 500  status 0
 seed 37  loss 7.29060871e-08  nfev 500  status 0
 selected 59  max fish 0.042510851  rms fish 0.018834212  rms residual 0.00018145596
+Peak stock error at year 1.175, peak absolute residual at year 0.005
+Year 4, predicted minus reference 0.005335 fish
+Year 5, predicted minus reference 1.026379 fish
+Year 6, predicted minus reference 1.875896 fish
+Limiting stock 599.220994 fish
 Euler h 1  max fish 30.622158
 Euler h 0.5  max fish 15.937694
 Euler h 0.25  max fish 8.217483
@@ -32,3 +41,7 @@ seed 11  loss 2.70659435e-26  nfev 122  status 1
 seed 23  loss 2.13682413e-24  nfev 258  status 1
 seed 47  loss 8.07323113e-18  nfev 500  status 0
 selected 59  max fish 2.6645353e-13  rms fish 1.0655539e-13  rms residual 1.0373704e-16
+Euler h 1  max fish 25.115624
+Euler h 0.5  max fish 11.525594
+Euler h 0.25  max fish 5.648697
+Euler h 0.125  max fish 2.773319

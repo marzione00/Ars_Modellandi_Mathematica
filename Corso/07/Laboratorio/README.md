@@ -28,7 +28,21 @@ The first command requires an unused filename and leaves the supplied coefficien
 | Seasonal | 59 | 500 | 0.042511 | 8.217483 |
 | Constant with exact initial stock | 59 | 59 | Below 1e−10 | 5.648697 |
 
-The constant-rate reference lies in the one-unit family. All five seasonal runs reached the evaluation limit. The reported maxima describe a particular test grid. They give no bound between dates and no guarantee of optimality. For the separate weekly experiment the script checks the initial loss from Lecture 12. Slide 67 quotes the original week-four forecast.
+The constant-rate reference lies in the one-unit family. All five seasonal runs reached the evaluation limit. The reported maxima describe a particular test grid. They give no bound between dates and no guarantee of optimality.
+
+## Weekly reconstruction
+
+Lecture 12, pp. 18–20 uses weeks, capacity 100 and an initial fraction of 0.2. The two hidden units take x = t/4. The sigmoid receives c + w₁ tanh(a₁x+b₁) + w₂ tanh(a₂x+b₂). Here the order is a₁, a₂, b₁, b₂, w₁, w₂, c. Bound each coefficient by 6 in magnitude. Test the equation at j/4 for j = 0,…,12 and add the initial penalty. The initial loss is 0.02963575. Week four lies outside the fit.
+
+Slide 67 quotes the original forecast 79.997560. Substitution of the printed six-decimal coefficients gives 79.997573. The original unrounded vector is unavailable. The exact stock is 80. The script prints all three figures separately.
+
+## Check the scores before fitting
+
+At year two the hand network gives a fraction of 0.5 and a slope of 0.15 per year. The equation requires 0.25 at that height. This particular residual of −0.10 is a hand check outside both grids. At the twenty training dates the mean square is 0.00620349. The initial penalty is 0.00118297. The constrained fit eliminates the initial row entirely.
+
+On the same fixed curve the three counts 282, 432 and 518 give J_D = 0.03581487. Omit year one and average over the remaining two to get 0.04592240. The [browser experiment](../index.html#observations) adds λ_D J_D to the score. All fifteen archived fits used λ_D = 0. The Python fit never reads these later observations.
+
+The CSV reader checks the five starts per case, finite values, free bounds, stopping records, the anchored bias and the residual norm. Selection uses twice the solver cost as stored. Tiny differences between near-zero losses can be smaller than the precision of the independent scalar evaluation.
 
 ## Browser investigations
 
@@ -36,7 +50,7 @@ The constant-rate reference lies in the one-unit family. All five seasonal runs 
 | --- | --- | --- |
 | [Between counts](../index.html#census) | Move from year 0.5 to year 1. | 1–5 |
 | [Network](../index.html#network) | Change the first weight to 0.32 at year two. | 7–16 |
-| [The initial stock](../index.html#penalty) | Compare a penalty with a derived output bias. Switch between years and months. | 17–21, 38 |
+| [The initial stock](../index.html#penalty) | Compare a penalty with a derived bias. Switch clocks and change the data weight. | 17–21, 38 |
 | [Hidden error](../index.html#alias) | Compare years 0.045, 0.05 and 0.1. | 22–24 |
 | [One bias](../index.html#descent) | Take two steps at learning rate one. | 25–27 |
 | [Five starts](../index.html#fits) | Compare the three cases and halve the Euler step. | 28–36 |

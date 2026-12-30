@@ -103,7 +103,7 @@ window.AMM_WORKBOOK = [
  "given":"The exact stock fraction satisfies u′ = u(1 − u), u(0) = 1/4. Form v = u + w with w(t) = 0.02 sin²(10πt). Check the equation at t = (j + 0.5)/5 for j from 0 to 19. Capacity is 600 fish.",
  "tasks":[
   ["Find w(0) and differentiate w. Show exactly what a test of v′ − v(1 − v) returns at all twenty dates.","At zero w vanishes. Its derivative is 0.2π sin(20πt). The sampled angles 10πt are odd multiples of π, so both w and w′ vanish. The sampled residual therefore vanishes too."],
-  ["Compute the stock error at year 0.05. Could the same discrepancy be present at year 0.10?","At 0.05 the sine squared equals 1. The error is +0.02 × 600 = +12 fish. At 0.10 the perturbation vanishes and the signed error is zero."] ],
+  ["Find trial minus exact in fish at years 0.045, 0.05 and 0.10. Does the reserved date capture the peak?","At 0.045 the excess is 12 sin²(0.45π) ≈ 11.7063 fish. At 0.05 it reaches 12 fish. At the training date 0.10 it vanishes. The reserved date detects the error but misses the peak."] ],
  "check":"Which additional test would reveal the discrepancy in stock?",
  "options":[["An independent stock measurement at year 0.15","The added term reaches its maximum at that date. A sufficiently precise count detects the discrepancy."],["A further residual check at year 0.20","The added term and its derivative vanish again at that time. Try shifting by a quarter of the sine period."],["A second evaluation at each original date","Repeating the same exact evaluations provides no information between the dates."]],"correct":0
 },

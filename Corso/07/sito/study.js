@@ -8,9 +8,10 @@ const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
+ const numbered=/^exercise\s+(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
-   &&[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question,t.answer].join(' ').toLowerCase().includes(q));
+   &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
@@ -28,13 +29,22 @@ function refresh(){
  byId('next').href=route(order[(i+1)%order.length]);
  byId('prev').href=route(order[(i+order.length-1)%order.length]);
 }
+function problemFigure(){
+ const problem=active.group===6;
+ const reveal=byId('reveal');
+ const hide=problem&&!reveal.open;
+ byId('figure').parentElement.hidden=hide;
+ reveal.querySelector('summary').textContent=problem?'Worked answer and diagram':'Worked answer';
+ byId('study').classList.toggle('attempt',hide);
+}
+byId('reveal').addEventListener('toggle',problemFigure);
 function show(scroll){
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  active=topics.find(t=>t.id===key)||topics[0];
  const t=active;
  byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
- byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('question').textContent=t.question;byId('reveal').open=false;problemFigure();
  byId('answer').textContent=t.answer;
  byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
  byId('caption').textContent=t.title+' · '+t.figure;
@@ -367,6 +377,16 @@ sliders(['year'],()=>{
  say('gap','Trial minus reference gives '+fmt(600*w,2)+' fish and '+fmt(600*v,2)+' fish per year.');
 });
 const hand=()=>[val('scale'),val('shift'),val('weight'),2,0,-.1,-1,0,-.2,.5];
+function observations(p,base){
+ const hold=val('omit'),lambda=val('lambda'),scores=[];
+ rows('observed',[282,432,518].map((n,i)=>{
+   const t=i+1,y=model(p,t).y,d=y-n/600;
+   if(t!==hold)scores.push(d*d);
+   return [t,n,fmt(600*y,2),fmt(600*d,2),t===hold?'Held out':lambda?'Used':'Check'];
+ }));
+ const data=mean(scores);
+ say('decomposition','J_D = '+fmt(data,8)+' over '+scores.length+' dates. J_R + J₀ = '+fmt(base,8)+'. With λ_D = '+lambda+', J = '+fmt(base+lambda*data,8)+'.');
+}
 function terms(){
  let p=hand(),q=p.slice(),factor=byId('restore').checked?val('units')**2:1;
  q[9]+=.25-model(p,0).y;
@@ -374,6 +394,7 @@ function terms(){
  rows('terms',[['Current',p],['Constrained',q],['Empty',constant(0)],['Full',constant(1)]].map(([label,par])=>{
    const eq=factor*mean(training.map(t=>{let {y,d}=model(par,t);return ((d-law(y))/val('units'))**2}));
    const init=(model(par,0).y-.25)**2;
+   if(par===p)observations(p,eq+init);
    return [label,fmt(eq,6),fmt(init,6),fmt(eq+init,6)];
  }));
  say('factor','Equation weight '+factor+'. The constrained output bias is '+fmt(q[9],6)+'.');
@@ -384,11 +405,11 @@ const adjust=sliders(['clock','scale','shift','weight'],()=>{
  say('hand','Predicted stock '+fmt(600*y,2)+' fish. The equation requires a slope of '+fmt(law(y),5)+' per year. The residual is '+fmt(d-law(y),5)+' per year.'+((y<0||y>1)?' This fraction is outside the physical range.':''));
  terms();
 });
-byId('units').oninput=byId('restore').oninput=terms;
+byId('lambda').oninput=byId('omit').oninput=byId('units').oninput=byId('restore').oninput=terms;
 byId('original').onclick=()=>{for(let [id,v] of Object.entries({clock:2,scale:1,shift:0,weight:.3}))byId(id).value=v;adjust()};
 const probe=sliders(['probe'],()=>{
  const t=val('probe'),w=.02*Math.sin(10*pi*t)**2,v=.2*pi*Math.sin(20*pi*t),y=exact(t);
- const where=t===0?'Initial date':t===.1?'Training date':Math.round(t*200)%2?'Independent date':'Additional probe';
+ const where=t===0?'Initial date':t===.1?'Training date':Math.round(t*200)%2?'Reserved date':'Additional probe';
  say('seen',where+'. Excess stock '+fmt(600*w,4)+' fish. Equation residual '+fmt(law(y)+v-law(y+w),6)+' per year.');
 });
 for(const button of document.querySelectorAll('[data-time]'))button.onclick=()=>{byId('probe').value=button.dataset.time;probe()};
@@ -422,8 +443,8 @@ function audit(){
   errors.push(Math.abs(600*(y-u)));res.push(d-law(y,t,s));
   comp.push(600*Math.abs(euler[i]+(t/h-i)*(euler[i+1]-euler[i])-u));
  }
- const m=Math.max(...errors);
- say('audit','Seed '+seed+' on 400 independent dates. Maximum error '+(m<1e-10?'below 0.0000000001 fish':fmt(m,6)+' fish at year '+fmt(checks[errors.indexOf(m)]))+'. RMS stock error '+rms(errors).toExponential(4)+' fish. RMS residual '+rms(res).toExponential(4)+' per year. Euler maximum '+fmt(Math.max(...comp),6)+' fish.');
+ const m=Math.max(...errors),abs=res.map(Math.abs),peak=Math.max(...abs);
+ say('audit','Seed '+seed+' on 400 reserved dates. Maximum error '+(m<1e-10?'below 0.0000000001 fish':fmt(m,6)+' fish at year '+fmt(checks[errors.indexOf(m)]))+'. RMS stock error '+rms(errors).toExponential(4)+' fish. RMS residual '+rms(res).toExponential(4)+' per year. '+(peak<1e-12?'':('Peak absolute residual '+peak.toExponential(4)+' per year at year '+fmt(checks[abs.indexOf(peak)])+'. '))+'Euler maximum '+fmt(Math.max(...comp),6)+' fish.');
  rows('weights',[0,3,6].map(i=>[i/3+1,...p.slice(i,i+3).map(v=>fmt(v,7))]));
  say('intercept','Output bias '+fmt(p[9],9)+'. Calculations use the full stored precision.');
  forecast();
