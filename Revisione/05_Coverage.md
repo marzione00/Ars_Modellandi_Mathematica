@@ -1,0 +1,25 @@
+# Coverage by review lot
+
+At the [baseline](baseline.csv), the current course has 2,902 module pages and 67 guide pages. The earlier edition has another 1,386 pages. The eleven single-page logo files are assets. Each exported figure, font, licence and script has an inventory entry. A generated copy of a question does not count as another question.
+
+| Lot | Material | Lecture + notes | Practice + solutions | Topics | Exercises | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| 00 | Inventory, conventions and prerequisites | | | | | Baseline verified |
+| 01 | Complex numbers and iteration | 212 | 68 | 49 | 64 | Pending |
+| 02 | Initial values and first-order methods | 268 | 44 | 70 | 40 | Pending |
+| 03 | Riccati equations and oscillations | 282 | 44 | 76 | 40 | Pending |
+| 04 | Linear systems and the phase plane | 310 | 44 | 81 | 40 | Pending |
+| 05 | Laplace transforms | 306 | 44 | 80 | 40 | Pending |
+| 06 | Euler’s method, error and stability | 212 | 44 | 56 | 40 | Pending |
+| 07 | Physics-informed neural networks | 212 | 44 | 56 | 40 | Pending |
+| 08 | Forward and inverse problems | 212 | 44 | 56 | 40 | Pending |
+| 09 | Quantum computing from first principles | 212 | 44 | 56 | 40 | Pending |
+| 10 | A circuit for the logistic curve | 212 | 44 | 56 | 40 | Pending |
+| 11 | Models, transitions and notation | | | | | Pending |
+| 12 | Laboratory code, data and numerical results | | | | | Pending |
+| 13 | Eight guide PDFs, 67 pages and their web counterparts | | | | | Pending |
+| 14 | Portal, search, seven paths and exports | | | | | Pending |
+| 15 | Earlier edition | 1,386 | | 325 | | Pending |
+| 16 | Final reading and publication | | | | | Pending |
+
+The website, shared source files, assessments and earlier edition may be consulted during any module review. A local check of one example does not close the later lot. Each report must identify the pages, tests and unresolved dependencies.

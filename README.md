@@ -219,3 +219,7 @@ The [reading guide](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lect
 > M. De Corato, *Ars Modellandi Mathematica · Lectiones. Advanced Calculus and Stochastic Processes*, Università Cattolica del Sacro Cuore, 2026. https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones
 
 The lecture slides and teaching notes carry the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) notice. The Beamer template and study page follow [Ars Computandi Quantica](https://github.com/marzione00/QuantumComputing_CORSO) and [Ars Computandi Quantica · Lectiones](https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones) by Marzio De Corato and Danilo Bruschi. The [GNU GPL 3.0 licence](LICENSE-QuantumComputing_CORSO.txt) accompanies the adapted template. Chakra Petch and IBM Plex use the [SIL Open Font License](Sorgenti/comune/fonts/). Third-party works retain their original terms.
+
+## Course review
+
+The [review register](Revisione/README.md) records the edition under review, mathematical conventions, prerequisites, open questions and coverage by module.
