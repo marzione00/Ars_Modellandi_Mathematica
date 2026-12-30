@@ -8,9 +8,10 @@ const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
+ const numbered=/^exercise\s+(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
-   &&[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question,t.answer].join(' ').toLowerCase().includes(q));
+   &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
@@ -28,13 +29,22 @@ function refresh(){
  byId('next').href=route(order[(i+1)%order.length]);
  byId('prev').href=route(order[(i+order.length-1)%order.length]);
 }
+function problemFigure(){
+ const problem=active.group===6;
+ const reveal=byId('reveal');
+ const hide=problem&&!reveal.open;
+ byId('figure').parentElement.hidden=hide;
+ reveal.querySelector('summary').textContent=problem?'Worked answer and diagram':'Worked answer';
+ byId('study').classList.toggle('attempt',hide);
+}
+byId('reveal').addEventListener('toggle',problemFigure);
 function show(scroll){
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  active=topics.find(t=>t.id===key)||topics[0];
  const t=active;
  byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
- byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('question').textContent=t.question;byId('reveal').open=false;problemFigure();
  byId('answer').textContent=t.answer;
  byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
  byId('caption').textContent=t.title+' · '+t.figure;
@@ -57,17 +67,24 @@ show(location.hash.startsWith('#lezione/'));
 
 const write=(k,val)=>{byId(k).textContent=val};
 const format=(v,d=2)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
-function lake(){
- const n=+byId('stock').value,t=+byId('years').value;
- const stop=n>=200?Infinity:5*Math.log((400-n)/(2*(200-n)));
+function survey(n,t){
+ const stop=n>=200?Infinity:5*Math.log1p(.5*n/(200-n));
  const a=n-200,b=(400-n)*Math.exp(-.2*t);
  const y=t>=stop?0:(400*a+200*b)/(a+b);
+ const alt=n?280*n/(n+(280-n)*Math.exp(-.28*t)):0;
+ return [y,alt,stop];
+}
+function lake(){
+ const n=+byId('stock').value,t=+byId('years').value;
+ const [y,alt,stop]=survey(n,t);
  write('initial',n);write('elapsed',format(t,1));write('n0',n);write('t0',format(t,1));write('remaining',format(y));
- write('slope',n===0?'The lake is empty. Fishing stops immediately.':'Initial net growth is '+format(.001*(n-200)*(400-n))+' fish per year.');
- let msg=n<200?'The stock reaches zero after '+format(stop,3)+' years.':n===200?'Exactly 200 fish is an unstable equilibrium. Try 199 and 201.':n===400?'The stock is at the stable equilibrium.':'The stock approaches 400 fish from '+(n>400?'above.':'below.');
+ write('quotaCatch',format(y>0?80:0));
+ write('altCount',format(alt));write('altCatch',format(.32*alt));
+ write('slope',n===0?'The lake is empty. Fishing stops immediately.':'Initial net growth in fish per year is '+format(.001*(n-200)*(400-n))+' under the quota and '+format(n*(.28-.001*n))+' under proportional fishing.');
+ let msg=n===0?'Neither rule adds fish to an empty lake.':n<200?'The stock reaches zero after '+format(stop,3)+' years.':n===200?'Exactly 200 fish is an unstable equilibrium. Try 199 and 201.':n===400?'The stock is at the stable equilibrium.':'The stock approaches 400 fish from '+(n>400?'above.':'below.');
  if(n===250)msg+=' It reaches 350 after '+format(5*Math.log(9),3)+' years.';
  if(n>0&&t>=stop)msg+=' Fishing has already stopped.';
- write('verdict',msg);
+ write('verdict',n?'Fixed quota. '+msg:msg);
 }
 const sinc=z=>z===0?1:Math.sin(z)/z;
 function driven(t,nu){
@@ -83,7 +100,8 @@ function oscillator(){
  const one=driven(t,nu),two=driven(t,2);
  for(const [j,k] of ['x','v','e'].entries()){write(k+'1',show3(one[j]));write(k+'2',show3(two[j]))}
  const dx=Math.abs(one[0]-two[0]),dv=Math.abs(one[1]-two[1]);
- let msg=nu===2?'Both drives are resonant. The exact limiting formula applies to both rows.':n===0?'Both oscillators start from rest at the origin.':dx<1e-8&&dv>1e-5?'Positions coincide. Velocities differ by '+show3(dv)+'.':'The position gap is '+show3(dx)+' and the velocity gap is '+show3(dv)+'.';
+ const gap=x=>x>0&&x<.0005?'less than 0.001':show3(x);
+ let msg=nu===2?'Both drives are resonant. The exact limiting formula applies to both rows.':n===0?'Both oscillators start from rest at the origin.':dx<1e-12&&dv>1e-5?'Positions coincide. Velocities differ by '+gap(dv)+'.':'The position gap is '+gap(dx)+' and the velocity gap is '+gap(dv)+'.';
  if(nu!==2)msg+=' The modulation first returns to zero after '+show3(2/Math.abs(nu-2))+' natural periods.';
  write('comparison',msg);
 }
@@ -96,7 +114,7 @@ function response(){
 for(const k of ['stock','years'])byId(k).oninput=lake;
 for(const k of ['nu','periods'])byId(k).oninput=oscillator;
 for(const b of document.querySelectorAll('button[data-n]'))b.onclick=()=>{byId('stock').value=b.dataset.n;lake()};
-for(const [id,nu,cycles] of [['beat',1.8,10],['early',1.98,1.9],['tune',2,10]]){
+for(const [id,nu,cycles] of [['beat',1.8,10],['early',1.98,1.9],['half',1.8,.5],['shift',1.8,.75],['tune',2,10]]){
  byId(id).onclick=()=>{byId('nu').value=nu;byId('periods').value=cycles;oscillator()};
 }
 byId('gamma').oninput=response;

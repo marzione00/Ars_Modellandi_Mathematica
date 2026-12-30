@@ -47,11 +47,11 @@ M3 and M4 retain the identifiers of the source lectures. E3 identifies the exerc
 | Question | Topic | Role | Slides | Notes | Exercise | Solution |
 | --- | --- | --- | --- | --- | --- | --- |
 | [M3.18](../../index.html#lezione/M3.18) | Euler’s exponential trial | History | [52–53](Modulo_03_en.pdf#page=52) | [52](Modulo_03_notes_en.pdf#page=52) | [21](AMM_03_Practice.pdf#page=13) | [21](AMM_03_Solutions.pdf#page=13) |
-| [M3.19](../../index.html#lezione/M3.19) | Initial data and the Wronskian | Core | [54–56](Modulo_03_en.pdf#page=54) | [54](Modulo_03_notes_en.pdf#page=54) | [22](AMM_03_Practice.pdf#page=13) | [22](AMM_03_Solutions.pdf#page=13) |
+| [M3.19](../../index.html#lezione/M3.19) | Initial data and the Wronskian | Core | [54–56](Modulo_03_en.pdf#page=54) | [54](Modulo_03_notes_en.pdf#page=54) | [21](AMM_03_Practice.pdf#page=13) | [21](AMM_03_Solutions.pdf#page=13) |
 | [M3.20](../../index.html#lezione/M3.20) | Juveniles and adults | Worked example | [57–58](Modulo_03_en.pdf#page=57) | [57](Modulo_03_notes_en.pdf#page=57) | [23](AMM_03_Practice.pdf#page=14) | [23](AMM_03_Solutions.pdf#page=14) |
 | [M3.21](../../index.html#lezione/M3.21) | Seeds and seedlings | Worked example | [59–60](Modulo_03_en.pdf#page=59) | [59](Modulo_03_notes_en.pdf#page=59) | [24](AMM_03_Practice.pdf#page=14) | [24](AMM_03_Solutions.pdf#page=14) |
-| [M3.22](../../index.html#lezione/M3.22) | Repeated roots | Core | [61–62](Modulo_03_en.pdf#page=61) | [61](Modulo_03_notes_en.pdf#page=61) | [24](AMM_03_Practice.pdf#page=14) | [24](AMM_03_Solutions.pdf#page=14) |
-| [M3.23](../../index.html#lezione/M3.23) | Complex roots and phase portraits | Core | [63–64](Modulo_03_en.pdf#page=63) | [63](Modulo_03_notes_en.pdf#page=63) | [25](AMM_03_Practice.pdf#page=15) | [25](AMM_03_Solutions.pdf#page=15) |
+| [M3.22](../../index.html#lezione/M3.22) | Repeated roots | Core | [61–62](Modulo_03_en.pdf#page=61) | [61](Modulo_03_notes_en.pdf#page=61) | [27](AMM_03_Practice.pdf#page=16) | [27](AMM_03_Solutions.pdf#page=16) |
+| [M3.23](../../index.html#lezione/M3.23) | Complex roots and phase portraits | Core | [63–64](Modulo_03_en.pdf#page=63) | [63](Modulo_03_notes_en.pdf#page=63) | [28](AMM_03_Practice.pdf#page=16) | [28](AMM_03_Solutions.pdf#page=16) |
 | [M3.24](../../index.html#lezione/M3.24) | A saddle | Extension | [65–66](Modulo_03_en.pdf#page=65) | [65](Modulo_03_notes_en.pdf#page=65) | [26](AMM_03_Practice.pdf#page=15) | [26](AMM_03_Solutions.pdf#page=15) |
 | [M3.25](../../index.html#lezione/M3.25) | An outward spiral | Extension | [67–68](Modulo_03_en.pdf#page=67) | [67](Modulo_03_notes_en.pdf#page=67) | [25](AMM_03_Practice.pdf#page=15) | [25](AMM_03_Solutions.pdf#page=15) |
 | [M3.26](../../index.html#lezione/M3.26) | A repeated negative root | Worked example | [69–70](Modulo_03_en.pdf#page=69) | [69](Modulo_03_notes_en.pdf#page=69) | [27](AMM_03_Practice.pdf#page=16) | [27](AMM_03_Solutions.pdf#page=16) |

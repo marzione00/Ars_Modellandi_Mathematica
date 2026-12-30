@@ -1,6 +1,5 @@
 from math import *
 from pathlib import Path
-import csv
 dst=Path(__file__).resolve().parent/'comune'
 A='azzurro';B='ambra';G='pianoTeorico';R='corsoRosso'
 def pt(x,y):return f'({x:.3f},{y:.3f})'
@@ -37,7 +36,7 @@ class Chart:
  def done(self,k):graphs[k]=wrap(k,self.s+self.o)
 def chart(x,y,xt,yt,xl,yl):return Chart(x,y,xt,yt,xl,yl)
 chart((0,600),(-100,60),[0,150,300,450,600],[-80,-40,0,40],'Fish in the lake','Net growth per year').curve(lambda n:n*(1-n/600)-96).curve(lambda n:.6*n-.001*n*n-80,B).guide(0,0,600,0).point(150,16.5,A).point(150,-12.5,B).label(300,33,'Reference',A).label(307,-17,'New lakes',B).done('calibration')
-chart((0,1),(0,.3),[0,.25,.5,.75,1],[0,.1,.2,.3],'Stock fraction','Growth per unit of scaled time').curve(lambda u:u*(1-u)).guide(0,2/9,1,2/9,B).point(1/3,2/9).point(2/3,2/9).label(.5,.14,'Catch fraction $2/9$',B).done('divide')
+chart((0,1),(0,.3),[0,.25,.5,.75,1],[0,.1,.2,.3],'Stock fraction','Growth per unit of scaled time').curve(lambda u:u*(1-u)).guide(0,2/9,1,2/9,B).point(1/3,2/9).point(2/3,2/9).label(.5,.14,'Scaled quota $2/9$',B).done('divide')
 chart((0,600),(-95,15),[0,150,300,450,600],[-90,-60,-30,0],'Fish in the lake','Net growth per year').curve(lambda n:-.001*(n-300)**2).guide(0,0,600,0).point(300,0).label(300,-26,'Double equilibrium',B).done('critical')
 chart((0,10),(0,300),[0,1,3,5,7,10],[0,64,150,225,300],'Excess catch per year','Time from 350 to 250 (years)').curve(lambda e:2*atan(50*sqrt(.001/e))/sqrt(.001*e),A,.1,10).point(1,63.68).label(5.5,120,'63.7 years at $H=91$',B).done('bottleneck')
 chart((-2,2),(-3,3),[-2,-1,0,1,2],[-3,-1,0,1,3],r'$s=\ln x$','Reciprocal ratio').curve(lambda x:1-x).curve(lambda x:-1-x,B).guide(-2,0,2,0).point(1,0,A).point(-1,0,B).label(1,1.9,'Positive start').label(-.8,-2,'Negative start',B).done('logtime')
@@ -53,6 +52,7 @@ def state(name,field):
     u,v=y*60,4*x*20;r=hypot(u,v)
     c.s+=line(c.X(x)-u*4/r,c.Y(y)-v*4/r,c.X(x)+u*4/r,c.Y(y)+v*4/r,'->,secondario,line width=.55pt')
  c.s+=r'\draw[azzurro,line width=1.6pt] '+'--'.join(pt(c.X(cos(i*pi/90)),c.Y(-2*sin(i*pi/90))) for i in range(181))+';\n'
+ c.s+=line(c.X(cos(.51)),c.Y(-2*sin(.51)),c.X(cos(.68)),c.Y(-2*sin(.68)),A+',-{Latex[length=5pt,width=5pt]},line width=1.6pt')
  c.point(1,0).point(0,-2,G).point(0,2,G)
  if not field:c.label(0,.35,'$E=2$')
  c.done(name)
@@ -62,16 +62,17 @@ seedlings('Seedling count').curve(lambda t:300*t*exp(-.4*t)).curve(lambda t:300*
 seedlings('Seedlings per month').curve(lambda t:300*exp(-.4*t)).curve(lambda t:120*t*exp(-.4*t),B).point(2.5,300/e,G).label(7,227,'Arrivals').label(7,175,'Losses',B).done('peak')
 chart((0,8),(0,1.05),[0,2,4,6,8],[0,.25,.5,.75,1],'Time','Repeated forcing exponent').curve(lambda t:exp(-t),B,dash=True).curve(lambda t:.5*t*t*exp(-t)).point(2,2/e**2,G).label(4,.68,'Input',B).label(4.8,.4,'Response').done('double')
 chart((0,4),(-1.3,.55),range(5),[-1,0],'Time','Scaled residual').curve(lambda t:-1,B).curve(lambda t:0).label(2,.25,'$u=t^2/2$').label(2,-.75,'$u=1$ or $u=t$',B).done('defect')
-chart((0,4*pi),(0,22),[0,3,6,9,12],[0,5,10,15,20],'Time','Energy').curve(lambda t:.5*(.25*sin(2*t)+.5*t*cos(2*t))**2+2*(t*sin(2*t)/4)**2).curve(lambda t:t*t/8,B,dash=True,w=.9).point(pi,pi*pi/8).point(2*pi,pi*pi/2).point(3*pi,9*pi*pi/8).point(4*pi,2*pi*pi).label(4.2,15,'Full periods',B).done('work')
+chart((0,4*pi),(0,22),[0,3,6,9,12],[0,5,10,15,20],'Time','Energy').curve(lambda t:.5*(.25*sin(2*t)+.5*t*cos(2*t))**2+2*(t*sin(2*t)/4)**2).curve(lambda t:t*t/8,B,dash=True,w=.9).point(pi,pi*pi/8).point(2*pi,pi*pi/2).point(3*pi,9*pi*pi/8).point(4*pi,2*pi*pi).label(4.2,17,r'$t^2/8$',B).label(4.2,14,'Dots at full periods',B).done('work')
 c=chart((0,6),(0,12),[1,2,3,4,5],[0,1,3,5,7,9,11],'Cycle number',r'Work in units of $\pi^2/8$')
 for j in range(1,6):c.s+=line(c.X(j),125,c.X(j),c.Y(2*j-1),'azzurro,line width=11pt')
 c.done('period')
 chart((0,6),(-1.65,1.65),range(7),[-1.5,-.75,0,.75,1.5],'Time','Displacement from rest').curve(lambda t:t*sin(2*t)/4,w=2).curve(lambda t:(cos(1.98*t)-cos(2*t))/(4-1.98**2),B,dash=True,w=1.1).label(1.8,1.2,r'$\nu=2$').label(1.8,-1.23,r'$\nu=1.98$',B).done('window')
-chart((0,40),(0,11),[0,10,20,30,40],[0,2.5,5,7.5,10],'Time','Displacement envelope').curve(lambda t:t/4).curve(lambda t:2*abs(sin(t*.1))/.76,B).point(10*pi,0,B).label(9,8,'Resonance').label(24,3.8,r'$\nu=1.8$',B).done('detune')
+chart((0,40),(0,11),[0,10,20,30,40],[0,2.5,5,7.5,10],'Time','Displacement envelope').curve(lambda t:t/4).curve(lambda t:2*abs(sin(t*.1))/.76,B,dash=True).guide(10*pi,0,10*pi,2.4).label(10*pi,3,r'$10\pi$',B).point(10*pi,0,B).label(9,8,'Resonance').label(24,3.8,r'$\nu=1.8$',B).done('detune')
 def amp(v,g):return 1/hypot(4-v*v,2*g*v)
-chart((0,4),(0,.7),range(5),[0,.2,.4,.6],'Driving frequency','Periodic amplitude').curve(lambda v:amp(v,.4)).curve(lambda v:amp(v,1),B).label(2.9,.55,r'$\gamma=0.4$').label(2.9,.28,r'$\gamma=1$',B).done('response')
+chart((0,4),(0,.7),range(5),[0,.2,.4,.6],'Driving frequency','Periodic amplitude').curve(lambda v:amp(v,.4)).curve(lambda v:amp(v,1),B,dash=True).label(2.9,.55,r'$\gamma=0.4$').label(2.9,.28,r'$\gamma=1$',B).done('response')
 c=chart((0,2),(.0,2.3),[0,.5,1,1.5,2],[0,.5,1,1.5,2],'Damping parameter','Angular frequency')
-c.curve(lambda g:2,G,dash=True).curve(lambda g:sqrt(max(0,4-g*g))).curve(lambda g:sqrt(max(0,4-2*g*g)),B).guide(1,0,1,2).point(1,2,G).point(1,sqrt(3),A).point(1,sqrt(2),B).label(.55,.53,'Peak',B).label(1.43,.98,'Free').done('shift')
-chart((0,pi),(-1.25,1.25),[0,1,2,3],[-1,0,1],'Time','Acceleration at the origin').curve(lambda t:cos(2*t)).point(0,1).point(pi/2,-1).point(pi,1).label(1.62,.65,'Same state',B).done('transfer')
-assert len(graphs)==20
+c.curve(lambda g:2,G,dash=True).curve(lambda g:sqrt(max(0,4-g*g))).curve(lambda g:sqrt(max(0,4-2*g*g)),B).guide(1,0,1,2).point(1,2,G).point(1,sqrt(3),A).point(1,sqrt(2),B).label(.55,.53,'Peak',B).label(1.43,.98,'Free').point(sqrt(2),0,B).done('shift')
+chart((0,pi),(-1.25,1.25),[0,1,2,3],[-1,0,1],'Time','Acceleration at the origin').curve(lambda t:cos(2*t)).point(0,1).point(pi/2,-1).point(pi,1).label(1.62,.65,'Field at $(0,0)$',B).done('transfer')
+chart((0,6),(2,8),[0,1,2,3,4,5,6],[2,3,4,5,6,7,8],'Time in years','Hundreds of fish').curve(lambda t:(7-exp(-.8*t))/(1+exp(-.8*t))).guide(0,7,6,7).point(0,3).point(log(7)/.8,6).guide(log(7)/.8,2,log(7)/.8,6,B).label(4.3,4.1,'600 fish',B).label(4.3,3.3,'at 2.43 years',B).done('inflow')
+assert len(graphs)==21
 (dst/'modes.tex').write_text('% Lecture diagrams. Generated from mode_figures.py.\n'+''.join(graphs.values()),encoding='utf-8')

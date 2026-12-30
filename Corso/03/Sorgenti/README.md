@@ -16,7 +16,7 @@ The build copies the source tree to a temporary directory, runs three lecture pa
 | --- | --- |
 | [Modulo_03_en.tex](Modulo_03_en.tex) | Lecture and instructor notes. Edit both in the same frame. |
 | [comune/grafici.tex](comune/grafici.tex) | Selected AMM drawings and the shared TikZ commands. |
-| [comune/modes.tex](comune/modes.tex) | Twenty additional vector drawings. |
+| [comune/modes.tex](comune/modes.tex) | Twenty-one additional vector drawings. |
 | [mode_figures.py](mode_figures.py) | Optional source for the new diagrams. Running this overwrites the preceding file. |
 | [comune/marchio.tex](comune/marchio.tex) | TikZ source for the AMM mark. Its compiled PDF is included. |
 | [comune/problems.tex](comune/problems.tex) | Prompts, methods, errors, checks and cross-references shared by both booklets. |

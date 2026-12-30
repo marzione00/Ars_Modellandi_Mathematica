@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riccati equations and oscillations · Ars Modellandi Mathematica</title>
 <link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
 <script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
@@ -35,22 +35,24 @@
 <p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
 <section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Quotas, beats and damping</h2>
 <nav class="small" aria-label="Class experiments"><a href="../../index.html#lab/5">Experiment 05 · Harvest thresholds</a><a href="../../index.html#lab/6">Experiment 06 · Sampling resonance</a><a href="../../index.html#oscillator">The oscillator across modules</a></nav>
-<h3>1. A fixed quota of 80 fish per year</h3>
-<p>For a stock N the lake produces 0.6N − 0.001N² fish per year. Start just below and just above 200. Compare both trajectories at the same date. The calculation stops fishing as soon as the stock reaches zero.</p>
+<h3>1. Two fishing policies</h3>
+<p>For a stock N the lake produces 0.6N − 0.001N² fish per year. Compare a quota of 80 fish per year with a catch of 0.32N per year. The catches agree at 250 fish. Try 199 and 201 next. The calculation stops fishing as soon as the stock reaches zero.</p>
 <div class="controls inputs"><label>Initial stock <input id="stock" type="range" min="0" max="600" step="1" value="150"><output id="initial" for="stock"></output></label>
 <label>Years <input id="years" type="range" min="0" max="30" step="0.1" value="5"><output id="elapsed" for="years"></output></label></div>
 <nav class="small"><button data-n="150">150 fish</button><button data-n="199">199</button><button data-n="200">200</button><button data-n="201">201</button><button data-n="250">250</button></nav>
 <p id="slope"></p>
-<table><thead><tr><th>Starting stock</th><th>Selected year</th><th>Remaining stock</th></tr></thead>
-<tbody><tr><td id="n0"></td><td id="t0"></td><td id="remaining"></td></tr></tbody></table>
+<p>From <span id="n0"></span> fish after <span id="t0"></span> years</p>
+<table aria-label="Fishing policies at the selected year"><thead><tr><th>Rule</th><th>Fish</th><th>Catch per year</th></tr></thead>
+<tbody><tr><td>Quota</td><td id="remaining"></td><td id="quotaCatch"></td></tr>
+<tr><td>Proportional</td><td id="altCount"></td><td id="altCatch"></td></tr></tbody></table>
 <p id="verdict" aria-live="polite"></p>
 <details><summary>Derive the time to depletion</summary><p>The ratio (N − 200)/(400 − N) grows in magnitude by exp(0.2t). For 0 &lt; N₀ &lt; 200 it reaches −1/2 at t = 5 ln[(400 − N₀)/(2(200 − N₀))]. As the starting stock tends to 200 from below, the depletion time tends to infinity.</p></details>
 <nav class="small"><a href="#lezione/M4.27">Threshold</a><a href="#lezione/E3.09">Recovery</a><a href="#lezione/E3.10">Depletion</a></nav>
 <h3>2. Which measurement reveals resonance?</h3>
-<p>Both motions solve x″ + 4x = cos(νt) from rest. One drive has frequency 2. Choose the other frequency and the number of natural periods. At ten periods compare displacement, velocity and energy.</p>
+<p>Both motions solve x″ + 4x = cos(νt) from x = v = 0. The natural period is π. One drive has frequency 2. Choose the other frequency and the number of natural periods. At ten periods compare displacement, velocity and energy.</p>
 <div class="controls inputs"><label>Drive ν <input type="range" id="nu" min="1" max="3" step="0.01" value="1.8"><output id="frequency" for="nu"></output></label>
 <label>Periods <input type="range" id="periods" min="0" max="20" step="0.05" value="10"><output id="cycles" for="periods"></output></label></div>
-<nav class="small"><button id="early">Short record</button><button id="beat">Ten periods</button><button id="tune">Exact resonance</button></nav>
+<nav class="small"><button id="early">Short record · 1.9π</button><button id="half">Half period</button><button id="shift">Shift by π/4</button><button id="beat">Ten periods</button><button id="tune">Exact resonance</button></nav>
 <p id="clock"></p>
 <table><thead><tr><th>Drive</th><th>Position</th><th>Velocity</th><th>Energy</th></tr></thead>
 <tbody><tr><td id="dr"></td><td id="x1"></td><td id="v1"></td><td id="e1"></td></tr><tr><td>2.00</td><td id="x2"></td><td id="v2"></td><td id="e2"></td></tr></tbody></table>
@@ -65,5 +67,5 @@
 <p id="decision" aria-live="polite"></p>
 <nav class="small"><a href="#lezione/M3.57">Derivation</a><a href="Laboratorio/oscillations.py" download>Python laboratory</a><a href="Laboratorio/results.txt">Sample output</a></nav></section>
 </main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 03</div>
-<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Advanced_calculus_and_stochastic_processes">Original lectures</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://encyclopediaofmath.org/wiki/Riccati_equation">Riccati equations</a><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-ii-second-order-constant-coefficient-linear-equations/pure-resonance/">MIT, Pure Resonance</a></nav>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md">Source history</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://encyclopediaofmath.org/wiki/Riccati_equation">Riccati equations</a><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-ii-second-order-constant-coefficient-linear-equations/pure-resonance/">MIT, Pure Resonance</a></nav>
 </footer></body></html>

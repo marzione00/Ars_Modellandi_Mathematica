@@ -29,7 +29,7 @@
 \input{comune/grafici.tex}
 \input{comune/modes.tex}
 \newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
-\hypersetup{pdftitle={AMM 03. Riccati equations and oscillations. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\hypersetup{pdftitle={AMM 03. Riccati equations and oscillations. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-GB},pdfstartview=FitH}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
@@ -44,10 +44,13 @@
 \newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
 \newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
 \newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
-\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\newcommand{\studentgrid}[1]{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
 \draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
-\draw[dimline,->] (0,0)--(5.77,0);
-\draw[dimline,->] (0,0)--(0,4.77);
+\def\hor{0}\def\vert{0}
+\foreach \ex in {1,3,4,5,6,7,13,15,16,17,21,25,28,29,33,34,36,37,38}{\ifnum#1=\ex\relax\xdef\hor{2}\fi}
+\foreach \ex in {13,17,28}{\ifnum#1=\ex\relax\xdef\vert{2.5}\fi}
+\draw[dimline,->] (0,\hor)--(5.77,\hor);
+\draw[dimline,->] (\vert,0)--(\vert,4.77);
 \end{tikzpicture}}
 \newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
 \newcommand{\Problem}[8]{%
@@ -67,7 +70,7 @@
 \fi
 \end{minipage}\hfill
 \begin{minipage}[c]{.39\linewidth}\centering
-\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid{#1}\fi}
 \end{minipage}\par\vfill
 \ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
 {\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
@@ -83,7 +86,7 @@
 Show the substitution, state the interval or time horizon and verify the original equation. Label the axes and include units whenever the problem specifies a physical model.
 \fi\par
 \vspace{19pt}\lead{Problem class}
-Start with the two catches in \E{1}. Establish the reciprocal method in \E{3}, \E{5} and \E{6}. Test the two initial stocks in \E{9} and \E{10}. Find the invariant ray and the pole in \E{13}, \E{15} and \E{16}.\par\medskip
+Start with the two starting stocks in \E{1}. Establish the reciprocal method in \E{3}, \E{5} and \E{6}. Test the two initial stocks in \E{9} and \E{10}. Find the invariant ray and the pole in \E{13}, \E{15} and \E{16}.\par\medskip
 Fit the three types of characteristic roots in \E{22}, \E{24} and \E{25}. Compare the forcing terms in \E{31}, \E{32} and \E{34}. End with a measurement that can distinguish the motions in \E{36}. Select an exercise number to open its page.\par
 \vspace{18pt}\lead{Find a problem}
 \entry{1}{01–08}{A known solution and the reciprocal difference}
@@ -93,7 +96,7 @@ Fit the three types of characteristic roots in \E{22}, \E{24} and \E{25}. Compar
 \entry{33}{33–40}{Resonance, energy, damping and seasonal inputs}
 \vspace{12pt}\lead{A measurement to discuss}
 Two oscillators pass through the same position after ten periods. Which additional measurement would reveal whether either oscillator has returned to its initial state?
-\vfill{\small\color{dimline}The physical and ecological examples use illustrative parameters. The reference lake in Module 02 has a different intrinsic growth rate from the two lakes in this booklet. See slide 5 for the comparison.}\par
+\vfill{\small\color{dimline}The physical and ecological examples use illustrative parameters. Module 02, slides 110–111, compares two lakes with $K=600$. Use $(r,H)=(0.6,80)$ here. The reference case uses $(1,96)$.}\par
 \footrow
 \hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
 \headrow{REFERENCE SHEET}
@@ -123,7 +126,7 @@ For $x''+2\gamma x'+4x=f(t)$ multiply by $x'$ to obtain
  E=\tfrac12(x')^2+2x^2,\qquad E'=f(t)x'-2\gamma(x')^2.
 \]
 An unforced, undamped motion conserves energy. For a driven motion integrate power over a complete cycle.\par
-\vfill\ruleline\vspace{9pt}{\small\color{dimline}Logarithms are natural. Frequencies are angular frequencies. A physical stock trajectory ends at depletion unless a different rule is specified.}\par
+\vfill\ruleline\vspace{9pt}{\small\color{dimline}Logarithms are natural. Frequencies are angular frequencies. For a depleted lake set both stock and catch to zero.}\par
 \footrow
 \input{comune/problems.tex}
 \end{document}

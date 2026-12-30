@@ -1,0 +1,152 @@
+"""Verify the paired register, source pages, study data and distributed files."""
+from pathlib import Path
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from zipfile import ZipFile
+import fitz
+
+here=Path(__file__).resolve().parent
+root=here.parents[1]
+unit=root/'Corso/03'
+docs=unit/'Slide/Modulo_03'
+guide=root/'Corso/Guide'
+public='https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/'
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8').split(' = ',1)[1].strip().rstrip(';'))
+
+
+def addresses(page):
+    return {link['uri'] for link in page.get_links() if 'uri' in link}
+
+
+def coverage():
+    pages=(here/'pages.md').read_text(encoding='utf-8')
+    claims=re.findall(r'^\| (\d+) \|',pages,re.M)
+    assert list(map(int,claims))==list(range(1,142))+list(range(1,23))
+    catalogue=read(root/'Corso/catalogo.js')[2]
+    topics=json.loads((unit/'sito/topics.json').read_text())
+    export=(unit/'sito/topics.js').read_text().split(' = ',1)[1]
+    assert json.JSONDecoder().raw_decode(export)[0]==topics and len(topics)==76
+    register=(here/'topics.md').read_text()
+    directory=(docs/'README.md').read_text()
+    for i,slide in enumerate(catalogue['slides'],1):
+        title=slide if isinstance(slide,str) else slide[0]
+        assert f'| {i} | {title.replace("|",chr(92)+"|")} |' in pages
+    for t in topics:
+        key=t['id']
+        n=t['exercise']
+        page=3+(n-1)//2
+        assert t['question'].endswith('?') and t['question'].count('|')%2==0,key
+        assert f"{public}Corso/03/index.html#lezione/{key}) | {t['range']} | {t['figure']} | E{n} |" in register
+        assert t['question'].replace('|',r'\|') in register
+        for slide in catalogue['slides'][t['page']-1:t['end']]:
+            assert slide[1:]==[t['id'],t['title']],(key,slide)
+        line=next(s for s in directory.splitlines() if s.startswith('| ['+key+']'))
+        assert t['title'] in line
+        for stem in ('Practice','Solutions'):
+            assert f'[{n}](AMM_03_{stem}.pdf#page={page})' in line
+        assert (unit/'sito/figures'/(key+'.svg')).is_file()
+    with fitz.open(docs/'AMM_03_Practice.pdf') as tasks,fitz.open(docs/'AMM_03_Solutions.pdf') as key:
+        for i in range(2,22):
+            text=tasks[i].get_text()
+            assert 'METHOD' not in text and 'PITFALL' not in text
+            for n in (2*i-3,2*i-2):
+                assert f'Exercise {n}' in key[i].get_text(),n
+        assert 'energy after three cycles' not in tasks[-1].get_text().lower()
+
+
+def sources():
+    tex=(unit/'Sorgenti/Modulo_03_en.tex').read_text()
+    assert 'Advanced_calculus_and_stochastic_processes' not in tex
+    docs_by_id={}
+    for m in (3,4):
+        path=f'Slide/Modulo_0{m}/Modulo_0{m}_en.pdf'
+        with fitz.open(root/path) as d:
+            for i,page in enumerate(d,1):
+                assert page.get_text().strip()
+                docs_by_id[f'{m}{i:02}']=public+path+f'#page={i}'
+    seen=set()
+    frames=re.findall(r'\\begin{frame}.*?\\end{frame}',tex,re.S)
+    with fitz.open(docs/'Modulo_03_notes_en.pdf') as notes:
+        assert len(frames)==len(notes)==141
+        for i in range(3,119):
+            key=re.search(r'\\Grafico\{(\w+)\}',frames[i-1])[1]
+            links=addresses(notes[i-1])
+            expected={docs_by_id[key]} if key.isdigit() else set()
+            assert {u for u in links if u.startswith(public+'Slide/')}==expected,(i,key,links)
+            if expected:seen.add(key)
+        assert any(u.endswith('/euler-works/62/') for u in addresses(notes[52]))
+        assert any('pure-resonance' in u for u in addresses(notes[92]))
+    assert len(seen)==96
+    graphs=[]
+    for name in ('grafici','modes'):
+        s=(unit/f'Sorgenti/comune/{name}.tex').read_text()
+        graphs+=re.findall(r'\\csname grafico@(\w+)\\endcsname',s)
+    assert len(set(graphs))==len(graphs)==117
+    ex=(unit/"Sorgenti/comune/problems.tex").read_text()
+    assert set(graphs)==set(re.findall(r'\\Grafico{(\w+)}',tex)) | set(re.findall(r"\\explot{(\w+)}",ex))
+    assert r'\def\explot{inflow}\Problem{8}' in ex
+    assert 'Work in the third cycle' in ex
+    for i,frame in enumerate(frames[118:134],119):
+        n=int(re.search(r'Exercise (\d+)\.',frame)[1])
+        entry=next(l for l in ex.splitlines() if '\\Problem{'+str(n)+'}' in l)
+        text=[]
+        depth=0
+        for j,c in enumerate(entry):
+            if c=='{':
+                if not depth:start=j+1
+                depth+=1
+            if c=='}':
+                depth-=1
+                if not depth:text.append(entry[start:j])
+        assert r'\Grafico{'+text[0]+'}' in frame
+        text=text[2:]
+        assert len(text)==7 and all(x in frame for x in text[:5]),(i,n)
+        assert f'Exercise {n}, lecture slide {text[5]}.' in frame
+    with fitz.open(docs/'Modulo_03_en.pdf') as d:
+        assert any(u.endswith('/Corso/03/Laboratorio/oscillations.py') for u in addresses(d[-1]))
+
+def teaching():
+    meetings=read(guide/'meetings.js')
+    sheets=read(guide/'workbook.js')
+    assert [s['page'] for s in sheets[4:6]]==[6,93]
+    with fitz.open(guide/'Teaching_guide.pdf') as d:
+        for j,total in ((5,120),(6,180)):
+            plan=meetings[j-1]
+            assert plan['m']==3 and sum(b[0] for b in plan['blocks'])==total
+            assert public+f'#session/{j}' in addresses(d[j])
+            text=' '.join(d[j].get_text().split())
+            for _,what,slides,ex in plan['blocks']:
+                assert what in text,(j,what)
+                for p in slides:
+                    assert public+f'Corso/03/Slide/Modulo_03/Modulo_03_en.pdf#page={p}' in addresses(d[j]),p
+    with fitz.open(guide/'Student_workbook.pdf') as d,fitz.open(guide/'Workbook_key.pdf') as k:
+        assert 'Use h = 3/16' in ' '.join(d[4].get_text().split())
+        assert 'nπ/2 + π/4' in ' '.join(k[1].get_text().split())
+
+
+def package():
+    lab=unit/'Laboratorio'
+    with tempfile.TemporaryDirectory() as temp:
+        result=subprocess.check_output([sys.executable,str(lab/'oscillations.py')],cwd=temp,text=True)
+    assert result.splitlines()==(lab/'results.txt').read_text().splitlines()
+    with ZipFile(root/'Sorgenti.zip') as archive:
+        for file in archive.namelist():
+            if file.startswith(('Corso/03/','Corso/Guide/')) or file=='Corso/catalogo.js':
+                assert archive.read(file)==(root/file).read_bytes(),file
+        for file in ('Sorgenti/comune/grafici.tex','Sorgenti/comune/modes.tex','Sorgenti/mode_figures.py',
+                     'Laboratorio/oscillations.py','sito/topics.json','sito/study.js'):
+            assert 'Corso/03/'+file in archive.namelist()
+
+
+if __name__=='__main__':
+    coverage()
+    sources()
+    teaching()
+    package()
+    print('163 page pairs, 76 topic records, 96 source mappings, 117 drawings, both meetings, lab run and archive passed.')

@@ -1,51 +1,84 @@
 """Module 03. Exact formulas for the two lakes, cohorts and oscillators."""
-from math import atan, cos, exp, expm1, hypot, inf, isclose, log, pi, sin, sqrt
+from math import atan, cos, exp, expm1, hypot, inf, isclose, isfinite, log, log1p, pi, sin, sqrt
+
+def finite(*values):
+    if not all(map(isfinite,values)):
+        raise ValueError('Use finite inputs.')
 
 def net(n):
-    return .001*(n-200)*(400-n)
+    """Fixed quota while stock remains. At depletion fishing stops."""
+    finite(n)
+    if n < 0:
+        raise ValueError('Use a nonnegative stock.')
+    return .001*(n-200)*(400-n) if n else 0.
 
 def depletion(n):
+    finite(n)
     if n < 0:
         raise ValueError('Use a nonnegative initial stock.')
-    if n >= 200:
-        return inf
-    return 5*log((400-n)/(2*(200-n)))
+    return 5*log1p(.5*n/(200-n)) if n<200 else inf
 
 def fixed(t,n=250):
-    """Stop when the stock first reaches zero. No recruitment or fishing afterwards."""
+    """Stock in fish after t years, stopped at the first zero."""
+    finite(t,n)
     if t<0 or n<0:
         raise ValueError('Use nonnegative time and stock.')
-    if t>=depletion(n):
-        return 0.
-    if n in (200,400):
+    if t==0 or n in (200,400):
         return float(n)
-    # Multiply numerator and denominator by exp(-0.2t) for large time.
-    a,b=n-200,(400-n)*exp(-.2*t)
-    return (400*a+200*b)/(a+b)
+    if n<200:
+        # Count back from depletion to avoid subtracting nearly equal stocks.
+        remaining=depletion(n)-t
+        if remaining<=0:
+            return 0.
+        gain=-expm1(-.2*remaining)
+        return 400*gain/(1+gain)
+    gain=-expm1(-.2*t)
+    scaled=(1-400/n)*gain
+    return (1+scaled)/(1/n+scaled/200)
 
 def proportional(t,n=250):
-    if min(t,n)<0:
+    finite(t,n)
+    if t<0 or n<0:
         raise ValueError('Use nonnegative time and stock.')
-    return 280*n/(n+(280-n)*exp(-.28*t)) if n else 0.
+    if t==0 or not n:
+        return float(n)
+    # Work in log odds for very small stocks at long horizons.
+    if n<140:
+        z=log(280-n)-log(n)-.28*t
+        return 280/(1+exp(z)) if z<=0 else 280*exp(-z)/(1+exp(-z))
+    return 280/(-expm1(-.28*t)+(280/n)*exp(-.28*t))
 
 def slow_passage(excess):
+    finite(excess)
     if excess<=0:
         return inf
-    return 2*atan(50*sqrt(.001/excess))/sqrt(.001*excess)
+    scale=sqrt(.001)*sqrt(excess)
+    return 2*atan(.05/scale)/scale
 
 def seedlings(t,delta=0):
-    """Difference between the two loss rates, in inverse months."""
+    """Seedling count at t months with loss rate 0.4 + delta per month."""
+    finite(t,delta)
     if t<0 or delta<-.4:
         raise ValueError('Use nonnegative rates and time.')
-    if delta<-.01:
-        return 300*(exp(-.4*t)-exp(-(.4+delta)*t))/delta
-    return 300*exp(-.4*t)*(t if delta==0 else -expm1(-delta*t)/delta)
+    # Factor out the slower exponential, whichever rate is smaller.
+    factor=-expm1(-abs(delta)*t)/abs(delta) if delta else t
+    return 300*exp(-(.4+min(delta,0))*t)*factor
+
+def seedling_peak(delta=0):
+    """Time in months. With no losses the supremum is never attained."""
+    finite(delta)
+    if delta<-.4:
+        raise ValueError('Use a nonnegative loss rate.')
+    if delta==-.4:
+        return inf
+    return log1p(delta/.4)/delta if delta else 2.5
 
 def sinc(x):
     return sin(x)/x if x else 1.
 
 def driven(t,nu=2):
     """Displacement, velocity and energy from rest for x'' + 4x = cos(nu*t)."""
+    finite(t,nu)
     if nu<0:
         raise ValueError('Use nonnegative angular frequency.')
     a=(nu+2)/2
@@ -56,11 +89,13 @@ def driven(t,nu=2):
     return x,v,.5*v*v+2*x*x
 
 def amplitude(gamma,nu):
+    finite(gamma,nu)
     if gamma<=0 or nu<0:
         raise ValueError('Use positive damping and nonnegative angular frequency.')
     return 1/hypot(4-nu**2,2*gamma*nu)
 
 def peak_frequency(gamma):
+    finite(gamma)
     if gamma<=0:
         raise ValueError('No bounded resonant response at zero damping.')
     return sqrt(max(0.,4-2*gamma**2))
@@ -89,10 +124,15 @@ def check():
     adults=600*(exp(-.2*t)-exp(-.6*t))
     close(adults,1200*exp(-.6*t))
     print(f"Adult maximum {adults:.3f} at {t:.4f} years")
+    assert net(0)==0 and fixed(10,150)==0
+    assert fixed(0,1e20)==1e20 and depletion(1e-14)>0
+    assert seedlings(1e6,-.001)==0 and seedling_peak(-.4)==inf
     close(seedlings(2.5),750/exp(1))
     print(f"Seedling peak {seedlings(2.5):.3f} at 2.5 months")
     for delta in (-.15,0,1e-12,.2):
-        t=2.5
+        t=seedling_peak(delta)
+        print(f"Loss rate {.4+delta:.12g} per month, peak at {t:.5f} months")
+        close((.4+delta)*seedlings(t,delta),300*exp(-.4*t))
         close((seedlings(t+h,delta)-seedlings(t-h,delta))/(2*h)+(.4+delta)*seedlings(t,delta),300*exp(-.4*t))
     print("\nOSCILLATOR   /   Position, velocity and energy after ten periods")
     for nu in (1,1.8,1.98,1.999999999,2,2.1):
