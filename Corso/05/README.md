@@ -28,7 +28,7 @@ Open [index.html](index.html) to study the lecture or run the five experiments. 
 | 05.5 | [109–130](Slide/Modulo_05/Modulo_05_en.pdf#page=109) | How does the survey date affect the choice of release schedule? | 36, 39 |
 | Problem class | [131–146](Slide/Modulo_05/Modulo_05_en.pdf#page=131) | Which independent measurement would check the calculation? | Sixteen worked answers |
 
-For a shorter lecture, use slides 3–4, 7–12 and 21–26. Invert one fraction by hand on 27–28, work through the repeated pole on 39–40 and complete the square on 35–36. Compare the response from rest in 59–60 with the opening spring in 61–62. Finish with 75–78 on dye exchange. Set exercises 15, 18, 19, 21, 24 and 25.
+For a shorter lecture, use slides 3–4, 7–12 and 21–26. Invert one fraction by hand on 27–28, work through the repeated pole on 39–40 and complete the square on 35–36. Compare zero initial data on 59–60 with (1, −1) on 61–62. W09 keeps the initial displacement and sets the velocity to zero. At time π, the forcing adds π/2 to all three velocities. Finish with 75–78 on dye exchange. Set exercises 15, 18, 19, 21, 24 and 25.
 
 For a modelling seminar, draw the two balances from Module 04 on the board. Transform the system on 75–82. Ask why losing dye through one outlet removes the zero pole. Use 83–94 for a delayed input, a pulse and two successive stages. Then teach 109–130 as one case study. Ask for a decision at years three and four before computing the crossover. Repeat the decision after changing the objective to accumulated adult-years.
 
@@ -36,9 +36,9 @@ For the next numerical lecture, retain the exact spring and equal-tank solutions
 
 ## Interpretation and sources
 
-The population rates are illustrative. The survey counts are expectations. Only the delayed batch in the final experiment is exposed to losses before release.
+In this model cohort age is time since release. The population rates are illustrative. The survey counts are expectations. Only the delayed batch in the final experiment is exposed to losses before release.
 
-This edition develops Marzio De Corato’s [original Laplace lecture](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/LaplaceTransform/lapalce_mod.pdf) and the [earlier AMM module 06](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/main/Slide/Modulo_06). The [example directory](Sorgenti/README.md#original-examples-in-the-revised-sequence) preserves the first thirteen numbers. The notes refer to Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, fifth edition, chapter 7.
+This edition develops Marzio De Corato’s Laplace lecture. The [earlier English edition, AMM 06](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_06/Modulo_06_en.pdf) uses the old numbering. The current Module 06 covers Euler steps. The [example directory](Sorgenti/README.md#original-examples-in-the-revised-sequence) preserves the first thirteen numbers. The notes refer to Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, fifth edition, chapter 7.
 
 For the transform conventions see [NIST DLMF 1.14(iii)](https://dlmf.nist.gov/1.14#iii). For worked examples see Paul Dawkins on [initial values](https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx) and [step functions](https://tutorial.math.lamar.edu/Classes/DE/StepFunctions.aspx), and [MIT OpenCourseWare on convolution](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/convolution/). The [St Andrews historical glossary](https://mathshistory.st-andrews.ac.uk/Miller/mathword/p/) gives the background to the probability generating function.
 

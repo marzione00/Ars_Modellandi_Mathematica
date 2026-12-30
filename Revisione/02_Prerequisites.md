@@ -19,6 +19,7 @@ Use the questions to check the teaching order against the [fifteen meetings](../
 
 - In 04, use the cohort to recover the hidden count from the adult slope. Compare the signed dye difference with a concentration gap in unequal volumes. On the lakes, set the movement rate to zero to recover M03 up to the first depletion.
 - Before 05, write the transformed initial data for each tank and identify the oscillator response to a unit velocity jump on M04 slide 75. Compare with the convolution on slide 76.
+- In 05, compare the three initial states in Exercises 13, 21 and W09 under a common force. Check the derivative rule on slides 21–24 before using the repeated quadratic. On slides 75–82 give each sensor a unit and a time. Return to M04 slides 11–14 before the release problem.
 - Before 06, solve one decay equation exactly and then step it numerically. Identify the two quantities being subtracted.
 - Before 07, construct a curve that agrees at the observation dates and differs between them. Test its derivative as well.
 - Before 09, return to the last example of M01 and compute the two squared moduli before introducing gate notation.

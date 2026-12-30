@@ -8,7 +8,7 @@ const topics = [
   "figure": 4,
   "tag": "Worked example",
   "exercise": 21,
-  "question": "How does a starting velocity of −1 change the response to cos 2t?",
+  "question": "For x″ + 4x = cos(2t) and x(0) = 1, how does changing the initial velocity from 0 to −1 change the motion?",
   "answer": "The free sine has coefficient −1/2. The forced term is unchanged. With initial position 1 the full response is cos 2t − sin(2t)/2 + t sin(2t)/4.",
   "keys": [
    "release",
@@ -22,7 +22,7 @@ const topics = [
   "title": "Laplace and the geometric sum",
   "page": 5,
   "end": 6,
-  "figure": 5,
+  "figure": 6,
   "tag": "History",
   "exercise": 14,
   "question": "Why does the infinite weighted sum need the factor h?",
@@ -109,7 +109,7 @@ const topics = [
   "end": 16,
   "figure": 16,
   "tag": "Core",
-  "exercise": 16,
+  "exercise": 14,
   "question": "For real s greater than zero, what is the transform of 3t² − 2t?",
   "answer": "The power formula gives 3 × 2/s³ − 2/s². At s = 1 the weighted integral is 4.",
   "keys": [
@@ -160,7 +160,7 @@ const topics = [
   "end": 22,
   "figure": 22,
   "tag": "Core",
-  "exercise": 1,
+  "exercise": 16,
   "question": "For x(0) = 2 and x′(0) = −1, what is the transform of x″?",
   "answer": "Applying the derivative rule twice gives s²X(s) − 2s + 1. The final plus sign comes from subtracting the negative initial velocity.",
   "keys": [
@@ -192,11 +192,11 @@ const topics = [
   "title": "Checking the initial signs",
   "page": 25,
   "end": 26,
-  "figure": 25,
+  "figure": 26,
   "tag": "Core",
   "exercise": 16,
-  "question": "How can a large positive value of s reveal the sign of the initial velocity?",
-  "answer": "For the smooth motion in this example, subtract x(0)/s from X and multiply by s². The result tends to x′(0), here −1.",
+  "question": "For x(0) = 1 and x′(0) = −1, what should s²[X(s) − 1/s] approach as real s grows?",
+  "answer": "For this smooth solution of exponential order, X(s) = 1/s − 1/s² + O(1/s³). The limit is −1. A plus sign would give the wrong initial velocity.",
   "keys": [
    "ledger",
    "large"
@@ -209,7 +209,7 @@ const topics = [
   "title": "Two simple poles",
   "page": 27,
   "end": 28,
-  "figure": 28,
+  "figure": 27,
   "tag": "Worked example",
   "exercise": 17,
   "question": "How can a nonzero transform with two simple poles have an inverse that starts at zero?",
@@ -260,7 +260,7 @@ const topics = [
   "title": "Quadratic factors",
   "page": 33,
   "end": 34,
-  "figure": 34,
+  "figure": 33,
   "tag": "Worked example",
   "exercise": 19,
   "question": "Why begin with a linear numerator over s² + 1 if the coefficient of s eventually vanishes?",
@@ -348,8 +348,8 @@ const topics = [
   "figure": 44,
   "tag": "Worked example",
   "exercise": 1,
-  "question": "For x″ − x′ − 6x = 0 with x(0) = 2, which initial velocity removes the growing mode?",
-  "answer": "A pure decay would be 2 exp(−2t). It starts with velocity −4, so choosing x′(0) = −4 cancels the pole at 3.",
+  "question": "If x″ − x′ − 6x = 0 starts from (2, −1), how long does the initial decline last?",
+  "answer": "The solution is (3 exp(3t) + 7 exp(−2t))/5. Its slope changes sign when 9 exp(5t) = 14, at t = ln(14/9)/5.",
   "keys": [
    "635",
    "636"
@@ -365,8 +365,8 @@ const topics = [
   "figure": 46,
   "tag": "Extension",
   "exercise": 20,
-  "question": "Which initial velocity suppresses the growing term of x″ − x′ − 6x = 0 when x(0) = 2?",
-  "answer": "The numerator 2s + v − 2 must vanish at s = 3, so v = −4. The response is 2 exp(−2t).",
+  "question": "For x″ − x′ − 6x = 0 and x(0) = 2, which velocity removes the growing mode? At v = −3.99, when do the two contributions to position agree?",
+  "answer": "The growing coefficient (4 + v)/5 vanishes at v = −4. At −3.99 the coefficients are 0.002 and 1.998. Equality requires exp(5t) = 999, after the minimum at ln(666)/5.",
   "keys": [
    "cancel",
    "residue"
@@ -399,8 +399,8 @@ const topics = [
   "figure": 50,
   "tag": "Worked example",
   "exercise": 5,
-  "question": "If x″ + 4x = 0 starts from zero with unit velocity, what are its amplitude and period?",
-  "answer": "The transform is 1/(s² + 4). Its inverse is sin(2t)/2, with amplitude one half and period π.",
+  "question": "If x″ + x = 0 starts from zero with unit velocity, what are its amplitude and period?",
+  "answer": "The transform is 1/(s² + 1). Its inverse is sin t, with amplitude 1 and period 2π.",
   "keys": [
    "639",
    "640"
@@ -416,7 +416,7 @@ const topics = [
   "figure": 52,
   "tag": "Worked example",
   "exercise": 6,
-  "question": "A constant force shifts the equilibrium to 2. Why does the solution of x″ + 4x = 8 keep moving?",
+  "question": "For x″ + 4x = 8 with x(0) = 1 and x′(0) = 0, why does the mass keep moving about the new equilibrium at 2?",
   "answer": "There is no damping. Relative to the new equilibrium the solution is −cos(2t), which retains its amplitude.",
   "keys": [
    "641",
@@ -447,7 +447,7 @@ const topics = [
   "title": "A second forced oscillator",
   "page": 55,
   "end": 56,
-  "figure": 56,
+  "figure": 55,
   "tag": "Worked example",
   "exercise": 12,
   "question": "At t = π/2, what is the response of x″ + x = sin(2t) with zero initial data?",
@@ -485,7 +485,7 @@ const topics = [
   "tag": "Worked example",
   "exercise": 13,
   "question": "For a positive natural frequency a, solve x″ + a²x = cos(at) with zero initial data.",
-  "answer": "The transform is s/(s² + a²)². Differentiate the transform of sin(at) and divide by 2a to obtain x(t) = t sin(at)/(2a).",
+  "answer": "Write S(s) = a/(s² + a²) for the sine transform. Then −S′(s) = 2as/(s² + a²)². Hence X = −S′/(2a) and x(t) = t sin(at)/(2a).",
   "keys": [
    "649",
    "650"
@@ -501,8 +501,8 @@ const topics = [
   "figure": 61,
   "tag": "Worked example",
   "exercise": 21,
-  "question": "How do the two initial values appear in the numerator?",
-  "answer": "They contribute s − 1. Dividing by s² + 4 gives cos 2t − sin(2t)/2 after inversion. The force contributes the other term.",
+  "question": "For x″ + 4x = cos(2t) from (1, −1), what changes if we set the velocity to zero as in W09?",
+  "answer": "The initial numerator changes from s − 1 to s. The position increases by the signed amount sin(2t)/2. Both experiments have the forced term t sin(2t)/4.",
   "keys": [
    "again",
    "match"
@@ -518,8 +518,8 @@ const topics = [
   "figure": 64,
   "tag": "Extension",
   "exercise": 22,
-  "question": "Why does only one term in the convolution contribute to the integral?",
-  "answer": "Reflection about the midpoint reverses the sign of the oscillating part. The other part stays equal to sin(2t)/4 over an interval of length t.",
+  "question": "Why does the integral of sin(2(t − u)) cos(2u)/2 from 0 to t reduce to t sin(2t)/4?",
+  "answer": "The product is [sin(2t) + sin(2t − 4u)]/4. Reflection u ↦ t − u reverses the second term, so it integrates to zero.",
   "keys": [
    "kernel",
    "integral"
@@ -534,7 +534,7 @@ const topics = [
   "end": 66,
   "figure": 66,
   "tag": "Worked example",
-  "exercise": 7,
+  "exercise": 10,
   "question": "For x′ + 2x = exp(−t) with x(0) = 0, when does the output peak?",
   "answer": "The solution is exp(−t) − exp(−2t). Its derivative vanishes when exp(t) = 2. At t = ln 2 the maximum equals 1/4.",
   "keys": [
@@ -569,7 +569,7 @@ const topics = [
   "figure": 70,
   "tag": "Worked example",
   "exercise": 3,
-  "question": "Why does the coupled system have natural frequencies 1 and 2 even though the diagonal coefficients are 3 and 2?",
+  "question": "For x″ = −3x + y and y″ = 2x − 2y, why are the natural frequencies 1 and 2?",
   "answer": "The determinant is (s² + 3)(s² + 2) − 2 = (s² + 1)(s² + 4). Its zeros give frequencies 1 and 2. Coupling changes both modes.",
   "keys": [
    "655",
@@ -603,7 +603,7 @@ const topics = [
   "figure": 74,
   "tag": "Core",
   "exercise": 24,
-  "question": "Why does a pole of a system matrix sometimes disappear from an observed output?",
+  "question": "Why can a pole of the resolvent (sI − B)⁻¹ be absent from an observed output?",
   "answer": "The input may fail to excite that mode, or the observation may cancel it. In either case its coefficient in the output is zero.",
   "keys": [
    "659",
@@ -637,8 +637,8 @@ const topics = [
   "figure": 78,
   "tag": "Core",
   "exercise": 25,
-  "question": "Which sensor can estimate the pump rate when the two initial masses differ?",
-  "answer": "A difference sensor records 6 exp(−2kt). A total sensor always reads 10 grams.",
+  "question": "Two equal tanks hold 8 and 2 g of dye and exchange at rate k each way. Which sensor can identify k?",
+  "answer": "The total is 10 g for every k. The difference D(t) = 6 exp(−2kt) gives k = −ln[D(t)/6]/(2t) at a known t > 0. Equal initial masses would give no information.",
   "keys": [
    "tankinv",
    "contrast"
@@ -651,11 +651,11 @@ const topics = [
   "title": "Unequal volumes",
   "page": 79,
   "end": 80,
-  "figure": 80,
+  "figure": 79,
   "tag": "Worked example",
   "exercise": 26,
-  "question": "Why does the limiting mass of tank A depend on the incoming rate b?",
-  "answer": "At balance ax = by and the total is ten grams. Hence the mass in A is 10b/(a + b). In the example it is 10/3 grams.",
+  "question": "Tank A holds 100 L and B holds 200 L. With 10 g of dye and equal positive flows each way, how much dye ends up in A?",
+  "answer": "Equal concentrations give x/100 = (10 − x)/200. Thus x tends to 10/3 g. Equivalently, if the exit rates are a and b, then ax = b(10 − x).",
   "keys": [
    "unequal",
    "equalconc"
@@ -671,8 +671,8 @@ const topics = [
   "figure": 82,
   "tag": "Extension",
   "exercise": 27,
-  "question": "How much time-integrated dye mass must pass through B when only B drains at rate 0.05?",
-  "answer": "The initial ten grams all leave through that outlet. The integral of y is 10/0.05 = 200 gram-minutes.",
+  "question": "A closed exchange starts with 10 g of dye. Add a drain to B at rate 0.05 per minute, replacing the loss with fresh water. If both masses tend to zero, what is the integral of the dye mass y in B?",
+  "answer": "The total satisfies (x + y)′ = −0.05y. The integral of y is 200 gram-minutes. Multiplying it by the drain rate gives the 10 g discharged.",
   "keys": [
    "transfer",
    "leak"
@@ -736,10 +736,10 @@ const topics = [
   "title": "Stopping a motion with two kicks",
   "page": 89,
   "end": 90,
-  "figure": 89,
+  "figure": 90,
   "tag": "Extension",
   "exercise": 29,
-  "question": "What is the sign of the second kick that stops the motion after half a period?",
+  "question": "A positive unit kick starts x″ + 4x = 0 from (0, 0). Which kick stops the mass half a period later?",
   "answer": "It is positive. Just before the kick the velocity is −1 and the position is zero. Adding one to the velocity brings the system to rest.",
   "keys": [
    "kick",
@@ -772,7 +772,7 @@ const topics = [
   "end": 94,
   "figure": 94,
   "tag": "Worked example",
-  "exercise": 10,
+  "exercise": 30,
   "question": "What happens to the convolution of exp(−at) and exp(−bt) when the rates become equal?",
   "answer": "At a = b the integrand is exp(−at), independent of the integration variable. The integral is t exp(−at), the inverse of 1/(s + a)².",
   "keys": [
@@ -908,8 +908,8 @@ const topics = [
   "end": 110,
   "figure": 110,
   "tag": "Worked example",
-  "exercise": 35,
-  "question": "What are the units of the number 300 in the gradual release? How many fish have entered after 18 months?",
+  "exercise": 36,
+  "question": "A hatchery releases 300 of its 600 juveniles per year for two years. What are the units of 300 and how many fish enter in 18 months?",
   "answer": "It is a rate in fish per year. Over 1.5 years the hatchery releases 300 × 1.5 = 450 fish. The other 150 have yet to enter the lake.",
   "keys": [
    "602",
@@ -926,7 +926,7 @@ const topics = [
   "figure": 112,
   "tag": "Core",
   "exercise": 35,
-  "question": "How many adults does the model predict at year two after a single release of 600 juveniles?",
+  "question": "With annual maturation rate 0.4 and mortality rate 0.2 in both stages, how many adults are expected two years after releasing 600 juveniles?",
   "answer": "The adult count is 600 times the difference exp(−0.4) − exp(−1.2). This gives 221.48 expected adults, or about 221 fish.",
   "keys": [
    "683",
@@ -943,7 +943,7 @@ const topics = [
   "figure": 114,
   "tag": "Core",
   "exercise": 36,
-  "question": "For a continuous release of 300 juveniles per year into an empty lake, how many adults are present after one year?",
+  "question": "Each juvenile contributes h(u) = exp(−0.2u) − exp(−0.6u) adults after u years. For 300 juveniles per year entering an empty lake, how many adults are expected after one year?",
   "answer": "The expected count is 300 times the integral of h from zero to one. The integral is about 0.15437 years, giving 46.31 expected adults.",
   "keys": [
    "685",
@@ -960,8 +960,8 @@ const topics = [
   "figure": 116,
   "tag": "Core",
   "exercise": 36,
-  "question": "At year four, which ages should enter the integral for a release spread over the first two years?",
-  "answer": "The oldest cohort is four and the youngest is two. Integrate h over ages two through four, then multiply by 300. Ages below two would include fish never released.",
+  "question": "At year four, what are the integration limits in time since release if 300 juveniles entered per year during the first two years?",
+  "answer": "The earliest arrivals have spent four years in the lake and the latest two. The count is 300 times the integral of h from 2 to 4.",
   "keys": [
    "687",
    "688"
@@ -977,7 +977,7 @@ const topics = [
   "figure": 118,
   "tag": "Worked example",
   "exercise": 36,
-  "question": "If the date is uncertain, is there one schedule that maximises the expected count at both year three and year four?",
+  "question": "Compare 600 juveniles now with 300 per year for two years, using h(u) = exp(−0.2u) − exp(−0.6u). Does the same schedule win at years three and four?",
   "answer": "No. At year three the batch gives about 230 adults against 213. At year four the gradual schedule gives about 226 against 215. The objective must specify a date or a weighting of dates.",
   "keys": [
    "689",
@@ -994,7 +994,7 @@ const topics = [
   "figure": 120,
   "tag": "Worked example",
   "exercise": 37,
-  "question": "Does the crossing of the two curves coincide with the maximum of either one?",
+  "question": "Does the positive crossing of the adult counts for the immediate batch and the two-year stream coincide with either peak?",
   "answer": "No. The batch peaks near 2.747 years, the curves cross at 3.507 years and the gradual release peaks near 3.878 years. Equality of levels and zero slope are different conditions.",
   "keys": [
    "691",
@@ -1011,7 +1011,7 @@ const topics = [
   "figure": 122,
   "tag": "Extension",
   "exercise": 38,
-  "question": "If the adult mortality rate is 0.2 per year, why does one released juvenile contribute 10/3 adult-years on average rather than five?",
+  "question": "Maturation occurs at rate 0.4 per year and both stages have mortality rate 0.2 per year. How many adult-years does one released juvenile contribute on average?",
   "answer": "The probability of reaching adulthood is 0.4/0.6 = 2/3. Conditional on maturing, the mean adult lifetime is five years. Multiplying gives 10/3 years per released juvenile.",
   "keys": [
    "693",
@@ -1025,10 +1025,10 @@ const topics = [
   "title": "Checking the prediction",
   "page": 123,
   "end": 124,
-  "figure": 124,
+  "figure": 123,
   "tag": "Worked example",
   "exercise": 36,
-  "question": "How can we verify the gradual count without using a Laplace transform?",
+  "question": "How can we verify the adult count for 300 releases per year over two years using h(u) = exp(−0.2u) − exp(−0.6u)?",
   "answer": "Divide the release interval into short batches and add the expected contribution of each batch at its midpoint age. Halving the time step tests convergence. A separate check integrates the two balance equations directly.",
   "keys": [
    "695",
@@ -1042,10 +1042,10 @@ const topics = [
   "title": "Choosing a release date",
   "page": 125,
   "end": 126,
-  "figure": 126,
+  "figure": 125,
   "tag": "Worked example",
   "exercise": 39,
-  "question": "If the census is fixed at year four and the full batch may be delayed, when should the hatchery release the fish?",
+  "question": "For a year-four census and costless holding, when should one batch enter if the adult response u years after release is h(u) = exp(−0.2u) − exp(−0.6u)?",
   "answer": "The age that maximises h is ln(3)/0.4, about 2.747 years. Release the batch at 4 − 2.747 = 1.253 years, assuming no cost or mortality before release.",
   "keys": [
    "697",
@@ -1062,8 +1062,8 @@ const topics = [
   "figure": 128,
   "tag": "Extension",
   "exercise": 39,
-  "question": "What is the best release date for a year-four census with holding loss 0.1 per year?",
-  "answer": "The unconstrained best age is ln(5)/0.4, slightly over four years. The feasible optimum is to release immediately.",
+  "question": "For h(u) = exp(−0.2u) − exp(−0.6u), which delay τ in [0, 4] maximises 600 exp(−0.1τ) h(4 − τ)?",
+  "answer": "The unconstrained time in the lake is ln(5)/0.4, just over four years. Release immediately. A delay helps only for holding loss rates below about 0.09881 per year at this census.",
   "keys": [
    "holding",
    "optimal"
@@ -1076,10 +1076,10 @@ const topics = [
   "title": "An observation or an integral",
   "page": 129,
   "end": 130,
-  "figure": 129,
+  "figure": 130,
   "tag": "Extension",
   "exercise": 40,
-  "question": "Can the same release date maximise the year-four count and the accumulated adult-years before year four?",
+  "question": "With costless holding and h(u) = exp(−0.2u) − exp(−0.6u), can one release date maximise both the adult count at year four and the adult-years accumulated by then?",
   "answer": "With costless holding, the year-four count peaks for a delay of about 1.253 years. The accumulated adult-years are highest for immediate release.",
   "keys": [
    "area",
@@ -1128,7 +1128,7 @@ const topics = [
   "figure": 133,
   "tag": "Problem class",
   "exercise": 3,
-  "question": "In the coupled mass problem, how can the first mass move if the force acts only on the second?",
+  "question": "For x″ = −3x + y and y″ = 2x − 2y + 40 sin(3t) from zero initial data, how can the first mass move if the force acts only on the second?",
   "answer": "The coupling contributes the second displacement to the first acceleration. Elimination gives X = 120/[(s² + 1)(s² + 4)(s² + 9)], so the first mass follows both natural modes and the driving frequency.",
   "keys": [
    "e3"
@@ -1272,7 +1272,7 @@ const topics = [
   "figure": 142,
   "tag": "Problem class",
   "exercise": 24,
-  "question": "In two equal tanks with exchange rate 0.1 per minute, what does the pole at zero represent?",
+  "question": "Two equal tanks start with 8 g and 2 g and exchange at rate 0.1 per minute each way. What does the pole at zero represent?",
   "answer": "The ten grams of dye are conserved. Each mass tends to five grams. The difference decays at twice the rate of either transfer.",
   "keys": [
    "e24"
@@ -1320,7 +1320,7 @@ const topics = [
   "figure": 145,
   "tag": "Problem class",
   "exercise": 36,
-  "question": "Release 600 fish now or 300 a year for two years. Which policy gives more adults at a year-four census?",
+  "question": "Release 600 fish now or 300 a year for two years. With h(u) = exp(−0.2u) − exp(−0.6u), which policy gives more adults at a year-four census?",
   "answer": "The two-year stream gives about 226.25 adults against 215.17 for the batch. At year three the same comparison favours the batch.",
   "keys": [
    "e36"
@@ -1336,7 +1336,7 @@ const topics = [
   "figure": 146,
   "tag": "Problem class",
   "exercise": 39,
-  "question": "A hatchery loses juveniles at rate 0.1 per year while it waits. Should it delay the batch for a year-four census?",
+  "question": "For a holding loss rate of 0.1 per year and h(u) = exp(−0.2u) − exp(−0.6u), should the hatchery delay its batch for a year-four census?",
   "answer": "Release immediately. With losses, the preferred age at census would be ln(5)/0.4 years, slightly more than the four years available.",
   "keys": [
    "e39"

@@ -14,10 +14,10 @@ The M6 codes retain the numbering of the earlier Laplace module. M6.49–M6.64 i
 | [M6.03](../../index.html#lezione/M6.03) | Convergence and growth | Core | [9–10](Modulo_05_en.pdf#page=9) | [9](Modulo_05_notes_en.pdf#page=9) | [15](AMM_05_Practice.pdf#page=10) | [15](AMM_05_Solutions.pdf#page=10) |
 | [M6.51](../../index.html#lezione/M6.51) | Boundary and truncation error | Core | [11–12](Modulo_05_en.pdf#page=11) | [11](Modulo_05_notes_en.pdf#page=11) | [15](AMM_05_Practice.pdf#page=10) | [15](AMM_05_Solutions.pdf#page=10) |
 | [M6.04](../../index.html#lezione/M6.04) | Linearity and inversion | Core | [13–14](Modulo_05_en.pdf#page=13) | [13](Modulo_05_notes_en.pdf#page=13) | [14](AMM_05_Practice.pdf#page=9) | [14](AMM_05_Solutions.pdf#page=9) |
-| [M6.05](../../index.html#lezione/M6.05) | Powers and the gamma integral | Core | [15–16](Modulo_05_en.pdf#page=15) | [15](Modulo_05_notes_en.pdf#page=15) | [16](AMM_05_Practice.pdf#page=10) | [16](AMM_05_Solutions.pdf#page=10) |
+| [M6.05](../../index.html#lezione/M6.05) | Powers and the gamma integral | Core | [15–16](Modulo_05_en.pdf#page=15) | [15](Modulo_05_notes_en.pdf#page=15) | [14](AMM_05_Practice.pdf#page=9) | [14](AMM_05_Solutions.pdf#page=9) |
 | [M6.06](../../index.html#lezione/M6.06) | Sine and cosine | Core | [17–18](Modulo_05_en.pdf#page=17) | [17](Modulo_05_notes_en.pdf#page=17) | [19](AMM_05_Practice.pdf#page=12) | [19](AMM_05_Solutions.pdf#page=12) |
 | [M6.07](../../index.html#lezione/M6.07) | Exponential weighting | Core | [19–20](Modulo_05_en.pdf#page=19) | [19](Modulo_05_notes_en.pdf#page=19) | [19](AMM_05_Practice.pdf#page=12) | [19](AMM_05_Solutions.pdf#page=12) |
-| [M6.14](../../index.html#lezione/M6.14) | Initial conditions | Core | [21–22](Modulo_05_en.pdf#page=21) | [21](Modulo_05_notes_en.pdf#page=21) | [1](AMM_05_Practice.pdf#page=3) | [1](AMM_05_Solutions.pdf#page=3) |
+| [M6.14](../../index.html#lezione/M6.14) | Initial conditions | Core | [21–22](Modulo_05_en.pdf#page=21) | [21](Modulo_05_notes_en.pdf#page=21) | [16](AMM_05_Practice.pdf#page=10) | [16](AMM_05_Solutions.pdf#page=10) |
 | [M6.15](../../index.html#lezione/M6.15) | Two differentiation rules | Core | [23–24](Modulo_05_en.pdf#page=23) | [23](Modulo_05_notes_en.pdf#page=23) | [13](AMM_05_Practice.pdf#page=9) | [13](AMM_05_Solutions.pdf#page=9) |
 | [M6.52](../../index.html#lezione/M6.52) | Checking the initial signs | Core | [25–26](Modulo_05_en.pdf#page=25) | [25](Modulo_05_notes_en.pdf#page=25) | [16](AMM_05_Practice.pdf#page=10) | [16](AMM_05_Solutions.pdf#page=10) |
 
@@ -49,7 +49,7 @@ The M6 codes retain the numbering of the earlier Laplace module. M6.49–M6.64 i
 | [M6.24](../../index.html#lezione/M6.24) | Resonance at frequency two | Worked example | [59–60](Modulo_05_en.pdf#page=59) | [59](Modulo_05_notes_en.pdf#page=59) | [13](AMM_05_Practice.pdf#page=9) | [13](AMM_05_Solutions.pdf#page=9) |
 | [M6.55](../../index.html#lezione/M6.55) | Returning to the spring | Worked example | [61–62](Modulo_05_en.pdf#page=61) | [61](Modulo_05_notes_en.pdf#page=61) | [21](AMM_05_Practice.pdf#page=13) | [21](AMM_05_Solutions.pdf#page=13) |
 | [M6.56](../../index.html#lezione/M6.56) | A third route to resonance | Extension | [63–64](Modulo_05_en.pdf#page=63) | [63](Modulo_05_notes_en.pdf#page=63) | [22](AMM_05_Practice.pdf#page=13) | [22](AMM_05_Solutions.pdf#page=13) |
-| [M6.25](../../index.html#lezione/M6.25) | Exponential inputs | Worked example | [65–66](Modulo_05_en.pdf#page=65) | [65](Modulo_05_notes_en.pdf#page=65) | [7](AMM_05_Practice.pdf#page=6) | [7](AMM_05_Solutions.pdf#page=6) |
+| [M6.25](../../index.html#lezione/M6.25) | Exponential inputs | Worked example | [65–66](Modulo_05_en.pdf#page=65) | [65](Modulo_05_notes_en.pdf#page=65) | [10](AMM_05_Practice.pdf#page=7) | [10](AMM_05_Solutions.pdf#page=7) |
 | [M6.26](../../index.html#lezione/M6.26) | Tracking a ramp | Worked example | [67–68](Modulo_05_en.pdf#page=67) | [67](Modulo_05_notes_en.pdf#page=67) | [9](AMM_05_Practice.pdf#page=7) | [9](AMM_05_Solutions.pdf#page=7) |
 | [M6.27](../../index.html#lezione/M6.27) | A coupled system | Worked example | [69–70](Modulo_05_en.pdf#page=69) | [69](Modulo_05_notes_en.pdf#page=69) | [3](AMM_05_Practice.pdf#page=4) | [3](AMM_05_Solutions.pdf#page=4) |
 | [M6.28](../../index.html#lezione/M6.28) | Recovering both displacements | Worked example | [71–72](Modulo_05_en.pdf#page=71) | [71](Modulo_05_notes_en.pdf#page=71) | [23](AMM_05_Practice.pdf#page=14) | [23](AMM_05_Solutions.pdf#page=14) |
@@ -68,7 +68,7 @@ The M6 codes retain the numbering of the earlier Laplace module. M6.49–M6.64 i
 | [M6.32](../../index.html#lezione/M6.32) | An impulse and a jump | Extension | [87–88](Modulo_05_en.pdf#page=87) | [87](Modulo_05_notes_en.pdf#page=87) | [29](AMM_05_Practice.pdf#page=17) | [29](AMM_05_Solutions.pdf#page=17) |
 | [M6.61](../../index.html#lezione/M6.61) | Stopping a motion with two kicks | Extension | [89–90](Modulo_05_en.pdf#page=89) | [89](Modulo_05_notes_en.pdf#page=89) | [29](AMM_05_Practice.pdf#page=17) | [29](AMM_05_Solutions.pdf#page=17) |
 | [M6.33](../../index.html#lezione/M6.33) | Adding responses over time | Core | [91–92](Modulo_05_en.pdf#page=91) | [91](Modulo_05_notes_en.pdf#page=91) | [30](AMM_05_Practice.pdf#page=17) | [30](AMM_05_Solutions.pdf#page=17) |
-| [M6.34](../../index.html#lezione/M6.34) | Two consecutive stages | Worked example | [93–94](Modulo_05_en.pdf#page=93) | [93](Modulo_05_notes_en.pdf#page=93) | [10](AMM_05_Practice.pdf#page=7) | [10](AMM_05_Solutions.pdf#page=7) |
+| [M6.34](../../index.html#lezione/M6.34) | Two consecutive stages | Worked example | [93–94](Modulo_05_en.pdf#page=93) | [93](Modulo_05_notes_en.pdf#page=93) | [30](AMM_05_Practice.pdf#page=17) | [30](AMM_05_Solutions.pdf#page=17) |
 | [M6.62](../../index.html#lezione/M6.62) | Nearly equal rates | Extension | [95–96](Modulo_05_en.pdf#page=95) | [95](Modulo_05_notes_en.pdf#page=95) | [30](AMM_05_Practice.pdf#page=17) | [30](AMM_05_Solutions.pdf#page=17) |
 | [M6.35](../../index.html#lezione/M6.35) | Periodic releases | Extension | [97–98](Modulo_05_en.pdf#page=97) | [97](Modulo_05_notes_en.pdf#page=97) | [31](AMM_05_Practice.pdf#page=18) | [31](AMM_05_Solutions.pdf#page=18) |
 | [M6.36](../../index.html#lezione/M6.36) | Price adjustment | Worked example | [99–100](Modulo_05_en.pdf#page=99) | [99](Modulo_05_notes_en.pdf#page=99) | [32](AMM_05_Practice.pdf#page=18) | [32](AMM_05_Solutions.pdf#page=18) |
@@ -81,7 +81,7 @@ The M6 codes retain the numbering of the earlier Laplace module. M6.49–M6.64 i
 
 | Question | Topic | Role | Slides | Notes | Exercise | Solution |
 | --- | --- | --- | --- | --- | --- | --- |
-| [M6.01](../../index.html#lezione/M6.01) | Two release schedules | Worked example | [109–110](Modulo_05_en.pdf#page=109) | [109](Modulo_05_notes_en.pdf#page=109) | [35](AMM_05_Practice.pdf#page=20) | [35](AMM_05_Solutions.pdf#page=20) |
+| [M6.01](../../index.html#lezione/M6.01) | Two release schedules | Worked example | [109–110](Modulo_05_en.pdf#page=109) | [109](Modulo_05_notes_en.pdf#page=109) | [36](AMM_05_Practice.pdf#page=20) | [36](AMM_05_Solutions.pdf#page=20) |
 | [M6.41](../../index.html#lezione/M6.41) | One cohort of juveniles | Core | [111–112](Modulo_05_en.pdf#page=111) | [111](Modulo_05_notes_en.pdf#page=111) | [35](AMM_05_Practice.pdf#page=20) | [35](AMM_05_Solutions.pdf#page=20) |
 | [M6.42](../../index.html#lezione/M6.42) | A constant stream of arrivals | Core | [113–114](Modulo_05_en.pdf#page=113) | [113](Modulo_05_notes_en.pdf#page=113) | [36](AMM_05_Practice.pdf#page=20) | [36](AMM_05_Solutions.pdf#page=20) |
 | [M6.43](../../index.html#lezione/M6.43) | Stopping the releases | Core | [115–116](Modulo_05_en.pdf#page=115) | [115](Modulo_05_notes_en.pdf#page=115) | [36](AMM_05_Practice.pdf#page=20) | [36](AMM_05_Solutions.pdf#page=20) |

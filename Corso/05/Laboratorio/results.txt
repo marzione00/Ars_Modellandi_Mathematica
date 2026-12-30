@@ -1,5 +1,5 @@
-10 partial fractions checked with exact rational arithmetic.
-13 IVPs (both coordinates of Example 3) and five adjustment models checked.
+12 rational identities checked with exact rational arithmetic.
+13 IVPs (both coordinates of Exercise 3) and five adjustment models checked.
 Five transform pairs checked at three positive weights.
 Years      Batch      Stream   Stream minus batch
 0.00000000 0.00000000 0.00000000 0.00000000
@@ -22,7 +22,11 @@ Midpoint sums at year four
 32 226.252502 error 0.0040079
 Crossover 3.506737 years. Peak times 2.746531 and 3.878126.
 Adult-years per schedule 2000. Best batch date for year four 1.253469.
+Spring (0, 0) at pi. Position -0.000000, velocity 1.570796.
+Spring (1, -1) at pi. Position 1.000000, velocity 0.570796.
+Spring (1, 0) at pi. Position 1.000000, velocity 1.570796.
 Finite records, shifted quadratic, dye balances, resonant convolution and coincident poles checked.
+Year-four threshold for holding losses 0.09881186 per year.
 Year-four survey. Holding loss / year, optimal delay, expected adults, adults after a one-year delay
 0.00 1.253469 230.94011 230.10765
 0.05 0.751793 219.47642 218.88517
