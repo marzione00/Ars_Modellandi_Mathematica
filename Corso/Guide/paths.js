@@ -20,11 +20,11 @@ window.AMM_PATHS = [
     "steps":[
       [3,58,5,"Write the two balances for the bird cohort. Find the condition for the adult count to stop rising."],
       [4,11,7,"Add the stage equations. Explain why maturation increases the adult count while leaving the total unchanged."],
-      [5,112,9,"Use the same rates for fish. Write the expected adult contribution of a single juvenile as a function of its age."],
+      [5,112,9,"For fish, express the expected adult contribution of one juvenile in terms of time since release."],
       [5,118,10,"Compare a single batch with gradual release. Move the census from year three to year four and check which schedule leads."]
     ],
-    "task":"One juvenile contributes h(a) = exp(−0.2a) − exp(−0.6a) expected adults at age a in years. A batch of 600 can be held without loss and released at any time from year zero to year five. Choose its release date for the year-five census.",
-    "answer":"Setting h′(a) = 0 gives exp(0.4a) = 3. The derivative changes from positive to negative at age ln(3)/0.4 ≈ 2.747 years. Release the batch at year 5 − 2.747 ≈ 2.253. The expected count is about 231 adults, compared with about 191 after immediate release.",
+    "task":"One juvenile contributes h(a) = exp(−0.2a) − exp(−0.6a) expected adults a years after release. A batch of 600 can be held without loss and released at any time from year zero to year five. Choose its release date for the year-five census.",
+    "answer":"Setting h′(a) = 0 gives exp(0.4a) = 3. The derivative changes from positive to negative ln(3)/0.4 ≈ 2.747 years after release. Release the batch at year 5 − 2.747 ≈ 2.253. The expected count is about 231 adults, compared with about 191 after immediate release.",
     "practice":null,"related":["session/10","Compare two transformed balances"]
   },
   {

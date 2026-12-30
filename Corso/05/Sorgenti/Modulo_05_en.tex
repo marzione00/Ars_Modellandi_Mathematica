@@ -200,14 +200,12 @@
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 05. Laplace transforms},
   pdfsubject={Inversion, convolution and the timing of releases. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{05}
 \newcommand{\IndiceParte}{page3}
 \newcommand{\NomeParte}{Case 01}
-\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/LaplaceTransform/lapalce_mod.pdf}
-\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO}
-\newcommand{\CourseFive}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf}
-\newcommand{\CourseThree}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf}
+\newcommand{\SourceCourse}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_06/Modulo_06_en.pdf}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones/blob/7a9723aa740e248157c28226f346a4d023314423/Sorgenti/Modulo_02_en.tex}
 \newcommand{\IntegralURL}{https://dlmf.nist.gov/1.14}
 \newcommand{\IVPURL}{https://tutorial.math.lamar.edu/classes/de/IVPWithLaplace.aspx}
 \newcommand{\StepURL}{https://tutorial.math.lamar.edu/Classes/DE/StepFunctions.aspx}
@@ -225,8 +223,8 @@
  \Scrivi[east]{1228}{#1}{20}{azzurro}{\ttfamily\hyperlink{page#4}{#5}}
  \Linea[griglia]{52}{#1+26}{1228}{#1+26}{1.2}}
 \newcommand{\HistoryURL}{https://mathshistory.st-andrews.ac.uk/Miller/mathword/p/}
-\newcommand{\Earlier}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/04/Slide/Modulo_04/Modulo_04_en.pdf}
-\newcommand{\Third}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/03/Slide/Modulo_03/Modulo_03_en.pdf}
+\newcommand{\Earlier}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/04/Slide/Modulo_04/Modulo_04_en.pdf}
+\newcommand{\Third}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/03/Slide/Modulo_03/Modulo_03_en.pdf}
 \let\LectureNote\TeachingNote
 \newcommand{\BoardNote}[4]{\note{\textbf{At the board}\par\smallskip #1\par\medskip
 \textbf{Common error}\par\smallskip #2\par\medskip
@@ -253,7 +251,7 @@
 \end{PaginaACQ}
 \LectureNote{Begin with the resonant motion from Modules 03 and 04. Change the initial state, keep the same input and ask which terms in the solution must change.}
 {Set aside the result from the time-domain calculation. Compare it with the inversion at the end of the resonance examples.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}.} Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
+{\href{\SourceCourse}{M. De Corato, \emph{Laplace transforms}, earlier English edition (AMM 06).} Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
 \end{frame}
 % SLIDE [contents]
 \pdfbookmark[1]{Contents}{directory}
@@ -306,16 +304,16 @@
 \pdfbookmark[1]{Where do the initial data go?}{topic3}
 \begin{frame}{Where do the initial data go?}
 \hypertarget{page3}{}\Testata{3}{\insertframetitle}
-\Esempio{A spring starts one unit from equilibrium with velocity $-1$. A force acts from time zero.\Equazione{x''+4x=\cos 2t,\qquad x(0)=1,\quad x'(0)=-1.}If we repeat the experiment from rest, which part of the motion changes?}{\Grafico{release}}{The displacement and velocity specify the free motion. The two trials receive the same force at the same times.}
-\LectureNote{Ask for the initial acceleration in both trials. The answers are $-3$ and $1$. A common force can produce different accelerations when the spring extensions differ.}{Use this question twice. Solve in time first. Later ask the class to point to each initial measurement in the transformed equation.}{\href{\Third}{AMM 03, slides 92–100, resonant response.} \href{\Earlier}{AMM 04, slides 75–78, response to an input.}}
+\Esempio{A spring starts one unit from equilibrium with velocity $-1$. A force acts from time zero.\Equazione{x''+4x=\cos 2t,\qquad x(0)=1,\quad x'(0)=-1.}If we repeat the experiment with $x(0)=x'(0)=0$, which part of the motion changes?}{\Grafico{release}}{The displacement and velocity specify the free motion. The two trials receive the same force at the same times.}
+\LectureNote{Ask for the initial acceleration in both trials. The answers are $-3$ and $1$. A common force can produce different accelerations when the spring extensions differ.}{Use this question twice. Solve in time first. Later ask the class to point to each initial measurement in the transformed equation.}{\href{\Third\#page=92}{Current AMM 03, slides 92–100.} \href{\Earlier\#page=75}{Current AMM 04, slides 75–78.}}
 \end{frame}
 
 % SLIDE [direct] One solution in the time variable
 \pdfbookmark[2]{One solution in the time variable}{topic4}
 \begin{frame}{One solution in the time variable}
 \hypertarget{page4}{}\Testata{4}{\insertframetitle}
-\Esempio{From Module 03 the response from rest is $p(t)=t\sin(2t)/4$. Add $A\cos 2t+B\sin 2t$.\Equazione{x(0)=A,\qquad x'(0)=2B.}Fit the data $1$ and $-1$.}{\Grafico{direct}}{We obtain $x(t)=\cos 2t-\tfrac12\sin 2t+\tfrac14t\sin 2t$. Keep this expression for comparison.}
-\LectureNote{The particular solution and its first derivative vanish at zero. This is why the two equations for the free coefficients are especially simple.}{Subtract the response from rest. The difference solves the homogeneous equation and retains both initial data. This gives a check that avoids differentiating the forced part.}{\href{\Third}{AMM 03, slides 92–100, resonant response.} \href{\Earlier}{AMM 04, slides 75–78, response to an input.}}
+\Esempio{In Module 03 the response from $(0,0)$ is $p(t)=t\sin(2t)/4$. Add $A\cos 2t+B\sin 2t$.\Equazione{x(0)=A,\qquad x'(0)=2B.}Fit the data $1$ and $-1$.}{\Grafico{direct}}{We obtain $x(t)=\cos 2t-\tfrac12\sin 2t+\tfrac14t\sin 2t$. Keep this expression for comparison.}
+\LectureNote{The particular solution and its first derivative vanish at zero. This is why the two equations for the free coefficients are especially simple.}{Subtract the response from rest. The difference solves the homogeneous equation and retains both initial data. This gives a check that avoids differentiating the forced part.}{\href{\Third\#page=92}{Current AMM 03, slides 92–100.} \href{\Earlier\#page=75}{Current AMM 04, slides 75–78.}}
 \end{frame}
 
 % M6.50 Laplace and the geometric sum
@@ -327,15 +325,15 @@
 \begin{frame}{Laplace and generating functions}
 \hypertarget{page5}{}\Testata{5}{\insertframetitle}
 \Esempio{Book I of Laplace's 1812 treatise on probability develops generating functions. Consider a sequence with values $1,1,1,\ldots$.\Equazione{1+z+z^2+\cdots=\frac1{1-z},\qquad |z|<1.}How does a small positive $z$ weight the later terms?}{\Grafico{history}}{The coefficient at index $n$ receives weight $z^n$. If $z=e^{-s\Delta t}$, the weight at $t_n=n\Delta t$ is $e^{-st_n}$.}
-\LectureNote{This is a historical point of contact between two types of weighted sums. The next calculation is a modern derivation using Riemann sums.}{Ask students to evaluate the first five weights at $z=1/2$. Distinguish the equal coefficients of the series from the decreasing weights applied to them.}{\href{\HistoryURL}{MacTutor, University of St Andrews, entry on probability generating functions.} P.-S. Laplace, \emph{Théorie analytique des probabilités}, 1812, Book I.}
+\LectureNote{The coefficients here are all one. Their sum diverges, so they cannot be the probabilities of a distribution. The next slide gives a modern Riemann sum argument.}{Ask students to evaluate the first five weights at $z=1/2$. Distinguish the equal coefficients of the series from the decreasing weights applied to them.}{\href{\HistoryURL}{MacTutor, Probability generating functions.} The constant sequence is a separate example.}
 \end{frame}
 
 % SLIDE [mesh] From a sum to an integral
 \pdfbookmark[2]{From a sum to an integral}{topic6}
 \begin{frame}{From a sum to an integral}
 \hypertarget{page6}{}\Testata{6}{\insertframetitle}
-\Esempio{Sample a constant signal at intervals of length $h$. For real $s>0$ the left rectangle sum on the whole half-line is\Equazione{h\sum_{n=0}^\infty e^{-snh}=\frac h{1-e^{-sh}}.}What happens as $h$ tends to zero?}{\Grafico{mesh}}{Since $1-e^{-sh}\sim sh$, the sum tends to $1/s$. The width $h$ turns each height into an area.}
-\LectureNote{The geometric series evaluates the entire sum before we take the limit. No exchange of two infinite operations is required here.}{At $s=1$ the left sum exceeds one because a decreasing exponential lies below the left rectangles. Compare the three widths in the figure.}{\href{\HistoryURL}{MacTutor, University of St Andrews, entry on probability generating functions.} P.-S. Laplace, \emph{Théorie analytique des probabilités}, 1812, Book I.}
+\Esempio{Sample a constant signal at intervals of length $h>0$. For real $s>0$ the left rectangle sum on the whole half-line is\Equazione{h\sum_{n=0}^\infty e^{-snh}=\frac h{1-e^{-sh}}.}What happens as $h$ tends to zero?}{\Grafico{mesh}}{Since $1-e^{-sh}\sim sh$, the sum tends to $1/s$. The width $h$ turns each height into an area.}
+\LectureNote{The geometric series evaluates the entire sum before we take the limit. No exchange of two infinite operations is required here.}{At $s=1$ the left sum exceeds one because a decreasing exponential lies below the left rectangles. Compare the three widths in the figure.}{\href{\HistoryURL}{MacTutor, Probability generating functions.} The constant sequence is a separate example.}
 \end{frame}
 
 % M6.02 Weighting a time record
@@ -351,9 +349,9 @@ For a real parameter $s$, multiply each value $f(t)$ by a weight and integrate f
 \Equazione{F_T(s)=\int_0^T e^{-st}f(t)\,dt.}For positive $s$ a later observation carries less weight. Increasing $s$ shortens the time over which the record contributes appreciably.%
 }{\Grafico{605}}{%
 If $t$ is in years, $s$ has units of inverse years. The product $st$ has no units.}
-\TeachingNote{Sketch two weights at times zero and two. Both curves begin at one, so different values of the parameter preserve the earliest observation.}
+\TeachingNote{Sketch two weights at times zero and two. For $s>0$ the weight reaches $1/e$ at $t=1/s$. Both weights start at one, yet changing only $f(0)$ leaves the integral unchanged.}
 {For a rate measured in fish per year, the integral has units of fish. For a count it has units of fish times years.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 18–22.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1. \href{\IntegralURL}{NIST DLMF, Integral Transforms.}}
+{\href{\SourceCourse\#page=5}{M. De Corato, earlier English edition, AMM 06, slide 5.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % SLIDE [606] The one-sided Laplace transform
@@ -368,7 +366,7 @@ Let the observation window grow without bound. We write
 At $s=0$ the area grows like $T$. The formula for the transform includes the restriction $s>0$.}
 \TeachingNote{First integrate to a finite endpoint. At $s=0$ the integrand is one. At negative real $s$ it grows exponentially.}
 {The graphs show how truncation affects the integral. The missing tail has size $e^{-sT}/s$ for this example.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 18–22.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
+{\href{\SourceCourse\#page=6}{M. De Corato, earlier English edition, AMM 06, slide 6.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % M6.03 Convergence and growth
@@ -384,10 +382,10 @@ For $f(t)=e^{at}$ with real $a$, combine the two exponentials before integrating
 \Equazione{\mathcal L\{e^{at}\}=\int_0^\infty e^{-(s-a)t}\,dt=\frac1{s-a}.}If $s$ is complex, its real part determines the size of the integrand.
 \Equazione{\lvert e^{-(s-a)t}\rvert=e^{-(\Re s-a)t}.}%
 }{\Grafico{607}}{%
-The integral converges for $\Re s>a$. On the boundary the integrand has constant magnitude.}
+The integral converges for $\Re s>a$. On $\Re s=a$ the primitive grows linearly or oscillates without a limit.}
 \TeachingNote{For a purely imaginary exponent the primitive either grows linearly or oscillates without approaching a limit. This settles the boundary separately.}
 {Choose $a=2$. Explain why the pole at 2 separates a half-plane of convergence from points where the formula alone can mislead.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 18–22.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
+{\href{\SourceCourse\#page=7}{M. De Corato, earlier English edition, AMM 06, slide 7.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % SLIDE [608] A sufficient condition for existence
@@ -401,7 +399,7 @@ Assume $f$ is piecewise continuous on every finite interval and $\lvert f(t)\rve
 The estimate gives absolute convergence. The transform may also exist for smaller values of $\Re s$.}
 \TeachingNote{Compare the tail to an exponential with decay rate $\sigma-c$. This is a sufficient bound and the chosen value of $c$ need not be sharp.}
 {For $e^{t^2}$ and real $s$ the exponent $t^2-st$ eventually exceeds zero and increases without bound. No real $s$ works.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 18–22.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
+{\href{\SourceCourse\#page=8}{M. De Corato, earlier English edition, AMM 06, slide 8.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % M6.51 Boundary and truncation error
@@ -413,7 +411,7 @@ The estimate gives absolute convergence. The transform may also exist for smalle
 \begin{frame}{Which side of the pole?}
 \hypertarget{page11}{}\Testata{11}{\insertframetitle}
 \Esempio{For $f(t)=e^{2t}$ let $s=\sigma+i\omega$. The weighted signal has modulus $e^{-(\sigma-2)t}$.\Equazione{F(s)=\frac{1}{s-2},\qquad \Re s>2.}Does the integral also give $F(1)=-1$?}{\Grafico{border}}{At $s=1$ the integrand is $e^t$ and its integral diverges. The rational expression extends beyond the domain of the integral.}
-\LectureNote{At $\sigma=2$ and $\omega\ne0$ the primitive contains a rotating term of fixed modulus. It has no limit. At $\omega=0$ the integral equals the window length.}{The picture shows a vertical boundary and the single pole. The integral fails everywhere on that line although most points on it are regular for the rational expression.}{\href{\IntegralURL}{NIST, Digital Library of Mathematical Functions, \S1.14(iii).} The finite observation intervals are classroom examples.}
+\LectureNote{At $\sigma=2$ and $\omega\ne0$ the primitive contains a rotating term of fixed modulus. It has no limit. At $\omega=0$ the integral equals the window length.}{The picture shows a vertical boundary and the single pole. The integral fails everywhere on that line although most points on it are regular for the rational expression.}{\href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % SLIDE [tail] How long a record is enough?
@@ -421,7 +419,7 @@ The estimate gives absolute convergence. The transform may also exist for smalle
 \begin{frame}{How long a record is enough?}
 \hypertarget{page12}{}\Testata{12}{\insertframetitle}
 \Esempio{Take $f(t)=e^{2t}$ and real $s>2$. Stop the integral at $T$. The omitted fraction of the full integral is\Equazione{\frac{F(s)-F_T(s)}{F(s)}=e^{-(s-2)T}.}Find the time needed to reduce this fraction to one percent.}{\Grafico{tail}}{The answer is $T=\ln(100)/(s-2)$. At $s=3$ this takes 4.61 time units. At $s=2.1$ it takes 46.05.}
-\LectureNote{A large numerical integral over a finite time interval is not a test of convergence. Have students move the weight towards the boundary in the laboratory.}{At $s=2$ the window integral grows linearly. Use the integral definition there, since the finite-window expression appears to divide by zero.}{\href{\IntegralURL}{NIST, Digital Library of Mathematical Functions, \S1.14(iii).} The finite observation intervals are classroom examples.}
+\LectureNote{A large numerical integral over a finite time interval is not a test of convergence. Have students move the weight towards the boundary in the laboratory.}{At $s=2$ the window integral grows linearly. Use the integral definition there, since the finite-window expression appears to divide by zero.}{\href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % M6.04 Linearity and inversion
@@ -440,7 +438,7 @@ Linearity follows from the finite integral and its limit. Take $f(t)=3-2e^{-t}$.
 The constant contributes a pole at zero. The decaying term contributes a pole at $-1$.}
 \TeachingNote{Check the initial value directly. The curve rises from one toward three even though its second term has a negative coefficient.}
 {Linearity applies on a common region. Exact cancellation can extend the domain of the sum, so examine the simplified signal as well.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 16–22.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
+{\href{\SourceCourse\#page=9}{M. De Corato, earlier English edition, AMM 06, slide 9.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % SLIDE [610] What does the inverse recover?
@@ -454,7 +452,7 @@ For piecewise continuous functions of exponential order, equality of transforms 
 We take switched inputs to be right-continuous. Their values at the switching instants then follow by convention.}
 \TeachingNote{Draw the same unit step with two different endpoint values. Removing or adding one point changes no area.}
 {For continuous solutions of the initial value problems here the inverse determines the whole trajectory. At zero we use the right limit.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 16–22.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
+{\href{\SourceCourse\#page=10}{M. De Corato, earlier English edition, AMM 06, slide 10.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % M6.05 Powers and the gamma integral
@@ -468,12 +466,12 @@ We take switched inputs to be right-continuous. Their values at the switching in
 \Esempio{%
 For real $s>0$, set $v=st$ in the integral of $t^\alpha$ with $\alpha>-1$.
 \Equazione{\int_0^\infty e^{-st}t^\alpha\,dt=\frac{\Gamma(\alpha+1)}{s^{\alpha+1}},}
-\Equazione{\Gamma(z)=\int_0^\infty v^{z-1}e^{-v}\,dv\quad(z>0).}The restriction on $\alpha$ controls the integrand near zero.%
+\Equazione{\Gamma(z)=\int_0^\infty v^{z-1}e^{-v}\,dv\quad(z>0).}For $-1<\alpha<0$ the singularity at zero is integrable. This extends slide 10.%
 }{\Grafico{611}}{%
 For integer $n\geq0$, integration by parts gives $\Gamma(n+1)=n!$.}
 \TeachingNote{Begin with $\Gamma(1)=1$ and obtain $\Gamma(z+1)=z\Gamma(z)$ for positive real $z$. The boundary term vanishes at both ends.}
 {Negative powers between $-1$ and zero have an integrable singularity. Check this directly because the earlier sufficient condition need not apply.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 19, 21 and 44–45.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
+{\href{\SourceCourse\#page=11}{M. De Corato, earlier English edition, AMM 06, slide 11.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % SLIDE [612] Two polynomial inputs
@@ -487,7 +485,7 @@ For a ramp, substitute $n=1$. For a quadratic input use $n=2$.
 The peaks of $te^{-t}$ and $t^2e^{-t}$ occur at $t=1$ and $t=2$.}
 \TeachingNote{Differentiate $t^n e^{-t}$ to get $t^{n-1}e^{-t}(n-t)$ for $n>0$. Distinguish height from integrated area.}
 {At $s=2$ both integrals equal one quarter. This gives a quick check on both the factorial and the power of $s$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 19, 21 and 44–45.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
+{\href{\SourceCourse\#page=12}{M. De Corato, earlier English edition, AMM 06, slide 12.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % M6.06 Sine and cosine
@@ -506,7 +504,7 @@ For real $s>0$ and real $\omega$, integrate the rotating signal from Module 01.
 The real and imaginary parts give two transforms from one integral.}
 \TeachingNote{The point $e^{i\omega t}$ moves around the unit circle. Multiplication by $e^{-st}$ contracts its radius exponentially.}
 {Keep $s$ real in this real and imaginary part argument. For complex $s$ one can instead combine the two exponentials with frequencies $\omega$ and $-\omega$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 20.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
+{\href{\SourceCourse\#page=13}{M. De Corato, earlier English edition, AMM 06, slide 13.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % SLIDE [614] Which numerator gives the sine?
@@ -521,7 +519,7 @@ Euler's formula separates the two coordinates of the rotating point.
 Both integrals converge for $\Re s>0$. The numerator sets the phase and amplitude of the inverse.}
 \TeachingNote{At time zero cosine is one and sine is zero. Ask students to recognise the numerator associated with each initial value.}
 {Use the test $\omega=0$ to recover the constant transform and the zero signal. Keep the domain of the original integrals in view.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 20.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
+{\href{\SourceCourse\#page=14}{M. De Corato, earlier English edition, AMM 06, slide 14.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.1.}
 \end{frame}
 
 % M6.07 Exponential weighting
@@ -537,10 +535,10 @@ Multiplying a signal by $e^{-at}$ changes the weight in its defining integral.
 \Equazione{\mathcal L\{e^{-at}f(t)\}=F(s+a).}For $f(t)=\sin 2t$ this gives
 \Equazione{\frac{2}{(s+3)^2+4}\quad\text{when }a=3.}%
 }{\Grafico{615}}{%
-The poles at $\pm2i$ move to $-3\pm2i$. The oscillation keeps the same frequency.}
+The poles at $\pm2i$ move to $-3\pm2i$. Convergence requires $\Re s>-3$. The frequency stays at 2.}
 \TeachingNote{The convergence region moves left by three as well. In time the amplitude decreases by a factor $e^{-3}$ each unit of time.}
 {Compare the envelopes with those of an unweighted sine. This shift changes the signal from the first instant.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 46–47.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=15}{M. De Corato, earlier English edition, AMM 06, slide 15.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % SLIDE [616] A repeated pole in the inverse
@@ -555,7 +553,7 @@ Start with the transform of $t$. Replace $s$ by $s+2$ throughout.
 The double pole gives a factor $t$. The maximum occurs at $t=1/2$.}
 \TeachingNote{The peak value is $1/(2e)$. A pure decaying exponential with the same exponent would have its maximum at zero.}
 {Ask for the analogous inverse of $(s+2)^{-3}$. The factor of two in the quadratic transform gives $t^2e^{-2t}/2$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 46–47.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=16}{M. De Corato, earlier English edition, AMM 06, slide 16.} \href{\IntegralURL}{NIST DLMF, 1.14(iii).} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % M6.14 Initial conditions
@@ -567,13 +565,13 @@ The double pole gives a factor $t$. The maximum occurs at $t=1/2$.}
 \begin{frame}{Where does the initial value enter?}
 \hypertarget{page21}{}\Testata{21}{\insertframetitle}
 \Esempio{%
-Let $x$ be continuous and piecewise smooth, with $x$ and $x'$ of exponential order. Integrate by parts.
+Write $X(s)=\mathcal L\{x\}(s)$. Take $x$ continuous and piecewise smooth with $x,x'$ of exponential order.
 \Equazione{\int_0^T e^{-st}x'(t)\,dt=[e^{-st}x(t)]_0^T+s\!\int_0^T e^{-st}x(t)\,dt.}For sufficiently large $\Re s$ the upper endpoint vanishes as $T$ grows.%
 }{\Grafico{629}}{%
 The lower endpoint survives. We obtain $\mathcal L\{x'\}=sX(s)-x(0)$.}
 \TeachingNote{On each smooth interval integrate separately. The interior endpoint terms cancel because $x$ is continuous there.}
 {For $x=e^{-t}$ the right side is $s/(s+1)-1=-1/(s+1)$. This confirms the sign of the boundary contribution.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 23–24.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2.}
+{\href{\SourceCourse\#page=29}{M. De Corato, earlier English edition, AMM 06, slide 29.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [630] The second derivative
@@ -581,14 +579,14 @@ The lower endpoint survives. We obtain $\mathcal L\{x'\}=sX(s)-x(0)$.}
 \begin{frame}{The second derivative}
 \hypertarget{page22}{}\Testata{22}{\insertframetitle}
 \Esempio{%
-Apply the same identity to $x'$ under the corresponding continuity and growth assumptions.
+For continuous $x,x'$ and piecewise continuous $x''$, all of exponential order, apply slide 21 to $x'$.
 \Equazione{\mathcal L\{x''\}=s[sX-x(0)]-x'(0).}For an initial displacement of 2 and velocity of $-1$ this becomes
 \Equazione{s^2X-2s+1.}%
 }{\Grafico{630}}{%
 The displacement multiplies $s$. The initial velocity appears as a constant.}
 \TeachingNote{Draw a tangent of slope $-1$ through the point $(0,2)$. It gives the first two coefficients of the local expansion.}
 {A jump in velocity requires an impulse or separate interval calculations. For now the velocity is continuous.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 23–24.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2.}
+{\href{\SourceCourse\#page=30}{M. De Corato, earlier English edition, AMM 06, slide 30.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.15 Two differentiation rules
@@ -607,7 +605,7 @@ A third application gives
 Each differentiation introduces one new initial value and shifts the earlier powers up by one.}
 \TeachingNote{Take $x(t)=t^2$. Substituting $X=2/s^3$, zero position and velocity, and acceleration 2 gives zero for the third derivative.}
 {For induction apply the first derivative identity to the previous derivative. State the needed regularity for each step.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 23–25 and 38.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2 and 7.4.}
+{\href{\SourceCourse\#page=31}{M. De Corato, earlier English edition, AMM 06, slide 31.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [632] Differentiating with respect to the parameter
@@ -619,10 +617,10 @@ Inside the convergence half-plane the exponential weight allows differentiation 
 \Equazione{F'(s)=-\int_0^\infty te^{-st}f(t)\,dt.}Apply this to $F(s)=2/(s^2+4)$.
 \Equazione{\mathcal L\{t\sin 2t\}=-F'(s)=\frac{4s}{(s^2+4)^2}.}%
 }{\Grafico{632}}{%
-Multiplication by time produces a derivative with respect to $s$. This explains a repeated quadratic in resonance.}
+Multiplication by $t$ gives the negative derivative with respect to $s$. Apply this rule to the sine transform on slide 59.}
 \TeachingNote{Choose a smaller positive margin inside the half-plane to dominate the extra factor $t$. A polynomial times a decaying exponential remains integrable.}
 {Contrast the operations by applying both to $e^{-t}$. The time derivative gives $-1/(s+1)$ and the time multiple gives $1/(s+1)^2$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 23–25 and 38.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2 and 7.4.}
+{\href{\SourceCourse\#page=32}{M. De Corato, earlier English edition, AMM 06, slide 32.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.4.}
 \end{frame}
 
 % M6.52 Checking the initial signs
@@ -634,7 +632,7 @@ Multiplication by time produces a derivative with respect to $s$. This explains 
 \begin{frame}{Two signs at the lower endpoint}
 \hypertarget{page25}{}\Testata{25}{\insertframetitle}
 \Esempio{Let $x(0)=1$ and $x'(0)=-1$. Write each derivative separately before collecting terms.\Equazione{\mathcal L\{x'\}=sX-1,}\Equazione{\mathcal L\{x''\}=s^2X-s+1.}Which initial datum supplies the positive constant?}{\Grafico{ledger}}{Subtracting the initial velocity contributes $-(-1)=1$. On moving that term to the right it becomes $-1$.}
-\LectureNote{Ask students to draw a line down the board. Put all terms containing $X$ on the left and all measured data on the right.}{The same convention applies to $x''+ax'+bx$. Its initial-data numerator is $(s+a)x(0)+x'(0)$.}{\href{\IVPURL}{P. Dawkins, Solving IVPs with Laplace Transforms.} \href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, pp. 17–30.}}
+\LectureNote{Ask students to draw a line down the board. Put all terms containing $X$ on the left and all measured data on the right.}{The same convention applies to $x''+ax'+bx$. Its initial-data numerator is $(s+a)x(0)+x'(0)$.}{\href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [large] Recovering the measurements at large s
@@ -642,7 +640,7 @@ Multiplication by time produces a derivative with respect to $s$. This explains 
 \begin{frame}{Recovering the measurements at large s}
 \hypertarget{page26}{}\Testata{26}{\insertframetitle}
 \Esempio{For a smooth motion with a right Taylor expansion at zero and exponential growth bound, the first terms give\Equazione{X(s)=\frac{x(0)}s+\frac{x'(0)}{s^2}+O(s^{-3})}as real $s\to+\infty$. What signs should appear for the spring?}{\Grafico{large}}{The first coefficients are $1$ and $-1$. A wrong sign in the velocity changes the term of order $1/s^2$.}
-\LectureNote{Integrate the Taylor polynomial on a fixed short interval. A remainder bounded by $Ct^2$ contributes at most $2C/s^3$. The rest is exponentially small for large real $s$.}{Write the checks as limits of $sX$ and then of $s(sX-x(0))$. These are checks at the starting time. A long-time limit needs a separate pole test.}{\href{\IVPURL}{P. Dawkins, Solving IVPs with Laplace Transforms.} \href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, pp. 17–30.}}
+\LectureNote{Integrate the Taylor polynomial on a fixed short interval. A remainder bounded by $Ct^2$ contributes at most $2C/s^3$. The rest is exponentially small for large real $s$.}{Write the checks as limits of $sX$ and then of $s(sX-x(0))$. These are checks at the starting time. A long-time limit needs a separate pole test.}{\href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.08 Two simple poles
@@ -660,7 +658,7 @@ Write $5/[(s+1)(s+2)]$ as $A/(s+1)+B/(s+2)$. Clearing denominators gives
 The inverse is $5(e^{-t}-e^{-2t})$. Its initial slope is 5.}
 \TeachingNote{The evaluation takes place in the polynomial identity after multiplication. Neither pole is a valid argument of the rational function.}
 {At large $s$ the terms of order $1/s$ cancel. Plotting the difference of the two decays explains the initial increase.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 6–7.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=17}{M. De Corato, earlier English edition, AMM 06, slide 17.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % SLIDE [618] One growing term
@@ -675,7 +673,7 @@ A new denominator has one positive root. Set
 The inverse $e^t+e^{-2t}$ initially decreases. The growing term eventually dominates.}
 \TeachingNote{Set the derivative to zero to find the minimum at $(\log 2)/3$. Both coefficients are positive even though the initial slope is negative.}
 {The common convergence region is $\Re s>1$. The pole at 1 determines the fastest growth of this signal.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 6–7.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=18}{M. De Corato, earlier English edition, AMM 06, slide 18.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % M6.09 A pole at the origin
@@ -694,7 +692,7 @@ The factor $s$ suggests a constant term in time. Clear the denominators in the p
 The inverse $2-e^{-2t}$ rises from 1 to 2. Later we will derive the equation that produces it.}
 \TeachingNote{Ask which coefficient remains after a long wait. The pole at zero is simple and the other exponential decays.}
 {Recombine over a common denominator and check both the leading coefficient and the constant term.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 8 and 48.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=19}{M. De Corato, earlier English edition, AMM 06, slide 19.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % SLIDE [620] Recovering the initial gap
@@ -709,7 +707,7 @@ Now invert a fraction with the same pole at zero and a slower transient.
 The pole at zero contributes 7. The initial gap of 4 decays with time constant 1.}
 \TeachingNote{Use this example to compare coefficient matching with substitution. Both methods work when the poles are distinct.}
 {Differentiate the result. It satisfies $f'=7-f$ with $f(0)=3$, a model of adjustment toward a target.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 8 and 48.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=20}{M. De Corato, earlier English edition, AMM 06, slide 20.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % M6.10 Repeated factors and division
@@ -727,7 +725,7 @@ For a double pole at $-1$ write
 The inverse $1-(1+t)e^{-t}$ has zero initial slope. Omitting the simple term changes the initial value.}
 \TeachingNote{Multiply the proposed answer through by the denominator. The numerator becomes $(s+1)^2-s(s+1)-s=1$.}
 {The simple and double terms at the same pole produce independent functions. Identify both before solving for the constants.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 9–10.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=21}{M. De Corato, earlier English edition, AMM 06, slide 21.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % SLIDE [622] Division before inversion
@@ -738,10 +736,10 @@ The inverse $1-(1+t)e^{-t}$ has zero initial slope. Omitting the simple term cha
 The numerator now has higher degree than the denominator. Division gives
 \Equazione{\frac{s^2+3s+5}{s+1}=s+2+\frac3{s+1}.}Only the remainder fraction tends to zero as real $s$ tends to infinity. Its inverse is $3e^{-t}$.%
 }{\Grafico{622}}{%
-The polynomial part requires generalised functions if the whole expression is to be inverted.}
+Ordinary transforms here tend to zero as $s\to+\infty$. A nonzero polynomial part requires generalised functions.}
 \TeachingNote{For a piecewise continuous signal of exponential order, the defining integral tends to zero by dominated convergence. Use a fixed sufficiently large real weight for domination.}
 {In the causal distribution convention the polynomial represents a derivative of an impulse and twice the impulse. Ordinary polynomial inputs have decreasing transforms.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 9–10.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=22}{M. De Corato, earlier English edition, AMM 06, slide 22.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % M6.11 Quadratic factors
@@ -754,12 +752,12 @@ The polynomial part requires generalised functions if the whole expression is to
 \hypertarget{page33}{}\Testata{33}{\insertframetitle}
 \Esempio{%
 Keep both numerator coefficients over the quadratic.
-\Equazione{\frac{s^2+s+2}{(s+1)(s^2+1)}=\frac A{s+1}+\frac{Bs+C}{s^2+1}.}At $s=-1$ the cleared identity gives $A=1$. The remaining numerator is $s+1$, so $B=0$ and $C=1$.%
+\Equazione{\frac{s^2+s+2}{(s+1)(s^2+1)}=\frac A{s+1}+\frac{Bs+C}{s^2+1}.}At $s=-1$ the cleared identity gives $A=1$. This leaves $(Bs+C)(s+1)=s+1$, so $B=0$ and $C=1$.%
 }{\Grafico{623}}{%
 The inverse $e^{-t}+\sin t$ retains an oscillation after the exponential has decayed.}
 \TeachingNote{Subtract $s^2+1$ from the target numerator. Dividing what remains by $s+1$ leaves the constant one.}
 {The graph separates the transient from the persistent oscillation. The presence of imaginary poles rules out a steady limit.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 11–12.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=23}{M. De Corato, earlier English edition, AMM 06, slide 23.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % SLIDE [624] Two quadratic factors
@@ -774,7 +772,7 @@ Both numerator and denominator are even in $s$. Put $z=s^2$.
 The second sine has amplitude $1/2$. The initial slopes cancel.}
 \TeachingNote{Check the constant numerator by subtracting $z+1$ from $z+4$. This avoids a four-coefficient system.}
 {Ask why replacing $s$ by $s^2$ as a variable for polynomial division works here. An odd numerator would require a separate term.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 11–12.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=24}{M. De Corato, earlier English edition, AMM 06, slide 24.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % M6.53 Completing a square
@@ -786,7 +784,7 @@ The second sine has amplitude $1/2$. The initial slopes cancel.}
 \begin{frame}{What is the centre of the quadratic?}
 \hypertarget{page35}{}\Testata{35}{\insertframetitle}
 \Esempio{Consider\Equazione{F(s)=\frac{2s+7}{s^2+4s+13}.}Complete the square in the denominator. The numerator must use the same shifted variable.\Equazione{s^2+4s+13=(s+2)^2+9.}How much of $2s+7$ remains after subtracting $2(s+2)$?}{\Grafico{square}}{The remainder is 3. The poles are $-2\pm3i$, so the oscillation has angular frequency 3 and decay rate 2.}
-\LectureNote{First locate the poles by solving the quadratic. Read the frequency from the imaginary part and check that it is three, not nine.}{Write $u=s+2$ on the board. Replacing only the denominator and forgetting the numerator would change the sine coefficient.}{\href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, pp. 3–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.3.}
+\LectureNote{First locate the poles by solving the quadratic. Read the frequency from the imaginary part and check that $\omega^2=9$ gives $\omega=3$.}{Write $u=s+2$ on the board. Replacing only the denominator and forgetting the numerator would change the sine coefficient.}{\href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % SLIDE [quadratic] Two terms in the inverse
@@ -794,7 +792,7 @@ The second sine has amplitude $1/2$. The initial slopes cancel.}
 \begin{frame}{Two terms in the inverse}
 \hypertarget{page36}{}\Testata{36}{\insertframetitle}
 \Esempio{Use the two numerators $s+2$ and $3$.\Equazione{F=\frac{2(s+2)}{(s+2)^2+9}+\frac3{(s+2)^2+9}.}What is the coefficient of $\sin 3t$ inside the decaying envelope?}{\Grafico{quadratic}}{The inverse is $e^{-2t}(2\cos 3t+\sin 3t)$. The sine coefficient is one. The initial slope is $-4+3=-1$.}
-\LectureNote{Verify the inverse by using the shift theorem on both sine and cosine. One common exponential multiplies the full oscillation.}{Check $F(s)=2/s-1/s^2+O(s^{-3})$ at large positive $s$. The two leading terms predict the same value and slope.}{\href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, pp. 3–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.3.}
+\LectureNote{Verify the inverse by using the shift theorem on both sine and cosine. One common exponential multiplies the full oscillation.}{Check $F(s)=2/s-1/s^2+O(s^{-3})$ at large positive $s$. The two leading terms predict the same value and slope.}{\href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % M6.12 A constant or a ramp
@@ -813,7 +811,7 @@ Clear the factors in the mixed decomposition.
 The inverse $1-\cos t$ oscillates between 0 and 2. The constant term gives its mean.}
 \TeachingNote{Check $f(0)=0$ and $f'(0)=0$. This bounded response will reappear when we apply a constant force to a spring.}
 {An imaginary pair produces a persistent oscillation. The simple pole at zero alone cannot tell us whether the solution settles.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 13–14.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=25}{M. De Corato, earlier English edition, AMM 06, slide 25.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % SLIDE [626] A ramp with a transient
@@ -828,7 +826,7 @@ Move the repeated factor to zero.
 The output eventually follows a line of slope 1. Its vertical distance below the input $t$ approaches 1.}
 \TeachingNote{The time signal starts flat even though it ultimately grows like a ramp. Use its Taylor expansion to find the leading term $t^2/2$.}
 {Substitution yields $f'+f=t$. Return to the same fraction when solving that initial value problem.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 13–14.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=26}{M. De Corato, earlier English edition, AMM 06, slide 26.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % M6.13 Coefficients at a double pole
@@ -840,13 +838,13 @@ The output eventually follows a line of slope 1. Its vertical distance below the
 \begin{frame}{Removing a double factor}
 \hypertarget{page39}{}\Testata{39}{\insertframetitle}
 \Esempio{%
-For the last decomposition let
+To separate the repeated pole, take
 \Equazione{F(s)=\frac{3s+5}{(s+1)^2(s+2)}.}Write $F=A/(s+1)+B/(s+1)^2+C/(s+2)$. Evaluating the cleared identity at $-1$ and $-2$ gives $B=2$ and $C=-1$.%
 }{\Grafico{627}}{%
 Matching the coefficient of $s^2$ gives $A+C=0$, so $A=1$.}
 \TeachingNote{Check at $s=0$. The proposed sum gives $1+2-1/2=5/2$, the value of the original expression.}
 {Write the inverse as $e^{-t}+2te^{-t}-e^{-2t}$. Its value at zero is zero and its slope is 3.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 15–16.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{\href{\SourceCourse\#page=27}{M. De Corato, earlier English edition, AMM 06, slide 27.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % SLIDE [628] A derivative recovers the missing term
@@ -860,8 +858,8 @@ Multiply by $(s+1)^2$ and simplify.
 }{\Grafico{628}}{%
 The value and slope of $R$ at $-1$ give the two coefficients at the repeated pole.}
 \TeachingNote{The tangent line at the point has equation $2+(s+1)$. The graph compares the line with the regularised function.}
-{This is a local coefficient calculation in the variable $s$. In a later exercise we differentiate an entire transform to obtain a time factor.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 15–16.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
+{Here we remove the pole before differentiating and evaluate at $-1$. On slide 59 the derivative of a transform is itself a function of $s$.}
+{\href{\SourceCourse\#page=28}{M. De Corato, earlier English edition, AMM 06, slide 28.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.3.}
 \end{frame}
 
 % M6.16 A first initial value problem
@@ -873,14 +871,14 @@ The value and slope of $R$ at $-1$ give the two coefficients at the repeated pol
 \begin{frame}{Finding the transform of the unknown}
 \hypertarget{page41}{}\Testata{41}{\insertframetitle}
 \Esempio{%
-Solve the original fourth example.
+Solve Exercise 4 by transformation.
 \Equazione{x'+2x=4,\qquad x(0)=1.}The derivative contributes $sX-1$ and the constant input contributes $4/s$. Hence
 \Equazione{(s+2)X=1+\frac4s,\qquad X=\frac{s+4}{s(s+2)}.}%
 }{\Grafico{633}}{%
 The same fraction appeared on slide 29. The numerator now records both the input and the initial value.}
 \TeachingNote{Separate the initial condition contribution $1/(s+2)$ and the driving contribution $4/[s(s+2)]$. They have different initial values.}
 {Ask what would happen if the initial condition were left out. The model would silently begin at zero.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 16, 25 and 34.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4. \href{\IVPURL}{P. Dawkins, Solving IVPs with Laplace Transforms.}}
+{\href{\SourceCourse\#page=33}{M. De Corato, earlier English edition, AMM 06, slide 33.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [634] Substitution checks the inverse
@@ -895,7 +893,7 @@ The two simple poles give
 The solution approaches 2 from below. Changing the initial value changes the transient coefficient.}
 \TeachingNote{For $x(0)=x_0$ obtain $2+(x_0-2)e^{-2t}$. The three curves begin on different sides of the same equilibrium.}
 {Use this as the standard check for every worked equation. Substitution and the initial data test different parts of the calculation.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 16, 25 and 34.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=34}{M. De Corato, earlier English edition, AMM 06, slide 34.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.17 A growing mode
@@ -907,14 +905,14 @@ The solution approaches 2 from below. Changing the initial value changes the tra
 \begin{frame}{Can an initial decline persist?}
 \hypertarget{page43}{}\Testata{43}{\insertframetitle}
 \Esempio{%
-Take $x(0)=2$ and $x'(0)=-1$ in the first worked example.
+Take $x(0)=2$ and $x'(0)=-1$ in Exercise 1.
 \Equazione{x''-x'-6x=0.}The initial values appear in both derivative terms.
 \Equazione{(s^2X-2s+1)-(sX-2)-6X=0.}Factor the resulting polynomial to obtain $X=(2s-3)/[(s-3)(s+2)]$.%
 }{\Grafico{635}}{%
 The initial velocity is negative. The pole at 3 nevertheless allows exponential growth.}
 \TeachingNote{Write the signs before inserting the data. In particular the entire transform of the first derivative carries a minus sign.}
 {With a general velocity $v$ the numerator is $2s+v-2$. A zero at $s=3$ requires $v=-4$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 27–28.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=35}{M. De Corato, earlier English edition, AMM 06, slide 35.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [636] When does the motion turn?
@@ -929,7 +927,7 @@ The coefficients at $3$ and $-2$ are $3/5$ and $7/5$.
 The minimum occurs at $t=\log(14/9)/5$, about $0.088$. The growing mode then wins.}
 \TeachingNote{Both coefficients are positive. Verify the initial velocity by computing $9/5-14/5$.}
 {The second derivative is positive throughout. This proves that the stationary point is the unique minimum.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 27–28.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=36}{M. De Corato, earlier English edition, AMM 06, slide 36.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.54 Removing a growing pole
@@ -941,7 +939,7 @@ The minimum occurs at $t=\log(14/9)/5$, about $0.088$. The growing mode then win
 \begin{frame}{When a growing mode disappears}
 \hypertarget{page45}{}\Testata{45}{\insertframetitle}
 \Esempio{Retain the equation $x''-x'-6x=0$ and let $x(0)=2$, $x'(0)=v$.\Equazione{X=\frac{2s+v-2}{(s-3)(s+2)}.}Which initial velocity cancels the growing mode?}{\Grafico{cancel}}{Set the numerator to zero at $s=3$. For $v=-4$ the factor cancels and $x(t)=2e^{-2t}$.}
-\LectureNote{Cancellation removes a pole of this particular response. The differential equation still admits solutions containing $e^{3t}$.}{In the phase plane the data lie on the stable line $x'=-2x$. A perturbation off that line changes the large-time behaviour.}{\href{\IVPURL}{P. Dawkins, Solving IVPs with Laplace Transforms.} \href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, pp. 17–30.}}
+\LectureNote{For $v=-4$ the state lies on $x'=-2x$. The domain becomes $\Re s>-2$. Every other velocity at $x(0)=2$ gives a nonzero growing term and requires $\Re s>3$.}{In the phase plane the data lie on the stable line $x'=-2x$. A perturbation off that line changes the large-time behaviour.}{\href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [residue] How accurately must we set the velocity?
@@ -949,7 +947,7 @@ The minimum occurs at $t=\log(14/9)/5$, about $0.088$. The growing mode then win
 \begin{frame}{How accurately must we set the velocity?}
 \hypertarget{page46}{}\Testata{46}{\insertframetitle}
 \Esempio{Perturb the previous initial velocity to $-4+\varepsilon$. Then\Equazione{x(t)=2e^{-2t}+\frac{\varepsilon}{5}(e^{3t}-e^{-2t}).}Take $\varepsilon=0.01$. When do the growing and decaying terms have equal size?}{\Grafico{residue}}{Equating $0.002e^{3t}$ and $1.998e^{-2t}$ gives $t=\ln(999)/5$, about 1.38 time units.}
-\LectureNote{Evaluate the residue at $s=3$ by multiplying by $s-3$ first. It is $\varepsilon/5$. The other coefficient follows from the initial value.}{The equality of the two terms is a timing criterion. The minimum of the trajectory occurs at a different time because the two rates have different magnitudes.}{\href{\IVPURL}{P. Dawkins, Solving IVPs with Laplace Transforms.} \href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, pp. 17–30.}}
+\LectureNote{Evaluate the residue at $s=3$ by multiplying by $s-3$ first. It is $\varepsilon/5$. The other coefficient follows from the initial value.}{The minimum occurs earlier. Setting $x'=0$ gives $3(0.002)e^{3t}=2(1.998)e^{-2t}$, hence $t=\ln(666)/5$. The marked point compares contributions to position.}{\href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.18 Two decaying modes
@@ -961,14 +959,14 @@ The minimum occurs at $t=\log(14/9)/5$, about $0.088$. The growing mode then win
 \begin{frame}{A solution released from rest}
 \hypertarget{page47}{}\Testata{47}{\insertframetitle}
 \Esempio{%
-The eleventh example starts from $x(0)=1$, $x'(0)=0$.
-\Equazione{x''+5x'+6x=0.}Transforming gives $(s^2+5s+6)X=s+5$. Evaluate the numerator at the two roots to obtain
+Exercise 11 starts from $x(0)=1$, $x'(0)=0$.
+\Equazione{x''+5x'+6x=0.}Transforming gives $(s^2+5s+6)X=s+5$. At each root divide $s+5$ by the other factor to obtain
 \Equazione{X=\frac3{s+2}-\frac2{s+3}.}%
 }{\Grafico{637}}{%
 The two coefficients add to 1. Their contributions to the initial slope cancel.}
 \TeachingNote{Ask how the numerator changes if the initial velocity becomes one. The constant term increases from five to six.}
 {A coefficient can be negative even though the state remains positive. Compare the decay rates as well as the amplitudes.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 41.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=37}{M. De Corato, earlier English edition, AMM 06, slide 37.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [638] A sign check for every positive time
@@ -983,7 +981,7 @@ Invert the two terms and factor the derivative.
 The slower decay controls the tail. The faster decay determines the initial cancellation.}
 \TeachingNote{Compute the curvature at zero directly from the equation. It is $-6$, in agreement with the plotted departure from rest.}
 {At large time a plot of $\log x$ against time has slope approaching $-2$. This supplies another way to recognise the slower mode.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 41.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=38}{M. De Corato, earlier English edition, AMM 06, slide 38.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.19 Initial velocity
@@ -995,14 +993,14 @@ The slower decay controls the tail. The faster decay determines the initial canc
 \begin{frame}{An oscillator starts at the origin}
 \hypertarget{page49}{}\Testata{49}{\insertframetitle}
 \Esempio{%
-In the fifth example the oscillator receives its velocity at the start.
+In Exercise 5 the oscillator starts at the origin.
 \Equazione{x''+x=0,\qquad x(0)=0,\quad x'(0)=1.}The derivative rule leaves a constant numerator.
 \Equazione{s^2X-1+X=0,\qquad X=\frac1{s^2+1}.}%
 }{\Grafico{639}}{%
 The displacement is $\sin t$. Its derivative at zero recovers the prescribed velocity.}
 \TeachingNote{A cosine would give the wrong initial displacement. Have students read the forcing and the initial data separately.}
 {With unit mass and stiffness the energy is $(x'^2+x^2)/2$. It remains one half for this solution.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 35.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=39}{M. De Corato, earlier English edition, AMM 06, slide 39.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [640] Reading the orbit in the phase plane
@@ -1016,7 +1014,7 @@ Write $v=x'$ and use $x=\sin t$.
 The orbit runs clockwise when displacement is horizontal and velocity is vertical.}
 \TeachingNote{Recover the same invariant from $x'=v$, $v'=-x$ by differentiating $x^2+v^2$. Connect this calculation to Module 04.}
 {Changing the natural frequency to 2 with the same initial speed gives the ellipse $4x^2+v^2=1$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 35.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=40}{M. De Corato, earlier English edition, AMM 06, slide 40.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.20 A constant force
@@ -1028,14 +1026,14 @@ The orbit runs clockwise when displacement is horizontal and velocity is vertica
 \begin{frame}{Where is the new equilibrium?}
 \hypertarget{page51}{}\Testata{51}{\insertframetitle}
 \Esempio{%
-Example 6 has a constant force and nonzero initial displacement.
+Exercise 6 has a constant force and nonzero initial displacement.
 \Equazione{x''+4x=8,\qquad x(0)=1,\quad x'(0)=0.}The equilibrium satisfies $4x_*=8$. Transforming the motion gives
 \Equazione{X=\frac{s^2+8}{s(s^2+4)}=\frac2s-\frac{s}{s^2+4}.}%
 }{\Grafico{641}}{%
 The constant term in time is the new equilibrium. The remaining term gives the motion about it.}
 \TeachingNote{Subtract two from the displacement. The shifted variable solves a homogeneous oscillator equation with initial position $-1$.}
 {Ask which numerator represents that initial position. It is the coefficient of $s$ over the quadratic.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 36.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=41}{M. De Corato, earlier English edition, AMM 06, slide 41.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [642] Does the motion settle?
@@ -1050,7 +1048,7 @@ The inverse gives
 The average displacement over a period is 2. The displacement itself has no limit.}
 \TeachingNote{Integrate the cosine over one period to check the mean. Show two sequences of times tending to infinity with different displacements.}
 {Later this solution will test a proposed rule for computing a final value from the transform at small $s$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 36.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=42}{M. De Corato, earlier English edition, AMM 06, slide 42.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.21 Two forcing frequencies
@@ -1062,13 +1060,13 @@ The average displacement over a period is 2. The displacement itself has no limi
 \begin{frame}{A sine force away from resonance}
 \hypertarget{page53}{}\Testata{53}{\insertframetitle}
 \Esempio{%
-In Example 2 the oscillator starts with zero position and velocity.
+In Exercise 2 the oscillator starts with zero position and velocity.
 \Equazione{x''+4x=\sin 3t,\qquad X=\frac3{(s^2+4)(s^2+9)}.}Put $z=s^2$. At $z=-4$ the remaining factor is 5. At $z=-9$ it is $-5$.%
 }{\Grafico{643}}{%
 The partial fraction coefficients are $3/5$ and $-3/5$. Both natural and driving frequencies appear.}
 \TeachingNote{Use the evenness of the transform before setting up the numerator. The algebra is the same as on slide 34 with different roots.}
 {The zero initial data still allow a natural oscillation. It cancels the initial velocity of the forced term.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 29–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=43}{M. De Corato, earlier English edition, AMM 06, slide 43.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [644] Checking both frequencies
@@ -1083,7 +1081,7 @@ Invert the two terms separately.
 The term at frequency 2 fixes the initial velocity. The term at frequency 3 supplies the force.}
 \TeachingNote{Over a full interval of length $2\pi$ each component completes an integer number of cycles. The complete response repeats.}
 {Ask whether the frequency 2 contribution will die away. There is no damping term in the equation.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 29–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=44}{M. De Corato, earlier English edition, AMM 06, slide 44.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.22 A second forced oscillator
@@ -1095,14 +1093,14 @@ The term at frequency 2 fixes the initial velocity. The term at frequency 3 supp
 \begin{frame}{Halving the natural frequency}
 \hypertarget{page55}{}\Testata{55}{\insertframetitle}
 \Esempio{%
-Example 12 uses a natural frequency of 1 and a driving frequency of 2. Start from rest.
+In Exercise 12 solve $x''+x=\sin 2t$ with $x(0)=x'(0)=0$. This gives
 \Equazione{X=\frac2{(s^2+1)(s^2+4)}.}Subtract the two reciprocal quadratics. Their difference has numerator 3.
 \Equazione{X=\frac23\left(\frac1{s^2+1}-\frac1{s^2+4}\right).}%
 }{\Grafico{645}}{%
 The inverse is $\tfrac23\sin t-\tfrac13\sin 2t$. The two initial velocities cancel.}
 \TeachingNote{Use $\sin 2t=2\sin t\cos t$ to factor the answer as $2\sin t(1-\cos t)/3$. This helps locate the zeros.}
 {Contrast the force at frequency 2 here with the natural frequency 2 on slide 53. The same number has two different roles.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 42.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=45}{M. De Corato, earlier English edition, AMM 06, slide 45.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [646] What if the frequencies approach each other?
@@ -1116,7 +1114,7 @@ For $x''+x=\sin bt$ from rest, with $b>0$ and $b\ne1$, the same calculation give
 For fixed $t$, the limit is $(\sin t-t\cos t)/2$. The factor $t$ allows the amplitude to grow.}
 \TeachingNote{Use the quotient limit at each fixed time. This does not claim uniform convergence on an unbounded interval.}
 {Verify the limiting response by differentiation. Its initial velocity is zero because the derivative is $t\sin t/2$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 42.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=46}{M. De Corato, earlier English edition, AMM 06, slide 46.} \href{\Third\#page=92}{Current AMM 03, slides 92–100.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.23 Resonance at unit frequency
@@ -1128,14 +1126,14 @@ For fixed $t$, the limit is $(\sin t-t\cos t)/2$. The factor $t$ allows the ampl
 \begin{frame}{A repeated quadratic}
 \hypertarget{page57}{}\Testata{57}{\insertframetitle}
 \Esempio{%
-In Example 8 both frequencies equal 1 and the forcing is a cosine. With zero initial data,
+In Exercise 8 both frequencies equal 1 and the forcing is a cosine. With zero initial data,
 \Equazione{x''+x=\cos t,\qquad (s^2+1)X=\frac{s}{s^2+1}.}The same quadratic enters twice.
 \Equazione{X=\frac{s}{(s^2+1)^2}.}%
 }{\Grafico{647}}{%
 The forcing and the free oscillator share a pair of poles. The solution now has double poles.}
 \TeachingNote{At zero the equation requires acceleration one. Keep this value as a test of the inverse.}
 {A simple sine and cosine combination cannot work because both functions solve the homogeneous equation.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 38.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=47}{M. De Corato, earlier English edition, AMM 06, slide 47.} \href{\Third\#page=92}{Current AMM 03, slides 92–100.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [648] A linearly growing envelope
@@ -1147,10 +1145,10 @@ Differentiate the transform of $\sin t$ with respect to $s$.
 \Equazione{-\frac{d}{ds}\frac1{s^2+1}=\frac{2s}{(s^2+1)^2}.}Half of that expression is $X$. Hence
 \Equazione{x(t)=\tfrac12t\sin t.}%
 }{\Grafico{648}}{%
-At the times $\pi/2+2k\pi$ the displacement touches the upper envelope $t/2$.}
+At $\pi/2+2k\pi$ for integers $k\ge0$ the displacement touches the upper envelope $t/2$.}
 \TeachingNote{The envelope is a bound on the magnitude. Its contact points need not be extrema of the displacement. At those points the slope is one half.}
 {Expand near zero. The first nonzero term is $t^2/2$, so the acceleration at zero is one.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 38.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=48}{M. De Corato, earlier English edition, AMM 06, slide 48.} \href{\Third\#page=92}{Current AMM 03, slides 92–100.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.24 Resonance at frequency two
@@ -1162,14 +1160,14 @@ At the times $\pi/2+2k\pi$ the displacement touches the upper envelope $t/2$.}
 \begin{frame}{What changes when the frequency doubles?}
 \hypertarget{page59}{}\Testata{59}{\insertframetitle}
 \Esempio{%
-In Example 13, $x''+4x=\cos 2t$ with zero initial data. The transform is
+In Exercise 13, $x''+4x=\cos 2t$ with zero initial data. The transform is
 \Equazione{X=\frac{s}{(s^2+4)^2}.}From slide 24, the transform of $t\sin 2t$ has numerator $4s$. We need one quarter of it.
 \Equazione{x(t)=\tfrac14t\sin 2t.}%
 }{\Grafico{649}}{%
 The period of the sine factor halves. The envelope slope falls from $1/2$ to $1/4$.}
 \TeachingNote{Check the initial acceleration from the second derivative of the answer. It is again one.}
 {Ask students to distinguish the period of the sine factor from the motion. The growing envelope prevents periodic motion.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=49}{M. De Corato, earlier English edition, AMM 06, slide 49.} \href{\Third\#page=92}{Current AMM 03, slides 92–100.} \href{\Earlier\#page=75}{Current AMM 04, slides 75–78.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [650] An independent check in time
@@ -1181,10 +1179,10 @@ For a general frequency $a>0$, set $x=t\sin(at)/(2a)$. Then
 \Equazione{x'=\frac{\sin at}{2a}+\frac t2\cos at,}
 \Equazione{x''=\cos at-\frac{at}{2}\sin at.}Adding $a^2x$ cancels the last term.%
 }{\Grafico{650}}{%
-The displacement and velocity both vanish at zero. The residual force is precisely $\cos at$.}
+The displacement and velocity both vanish at zero. The applied force is $\cos at$, so the residual $x''+a^2x-\cos at$ vanishes.}
 \TeachingNote{A useful check is to compute the residual before substituting a numerical frequency. It catches an incorrect factor of two.}
 {Hold the amplitude of the driving force fixed. The two example envelopes differ because the natural frequencies differ.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=50}{M. De Corato, earlier English edition, AMM 06, slide 50.} \href{\Third\#page=92}{Current AMM 03, slides 92–100.} \href{\Earlier\#page=75}{Current AMM 04, slides 75–78.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.55 Returning to the spring
@@ -1196,7 +1194,7 @@ The displacement and velocity both vanish at zero. The residual force is precise
 \begin{frame}{The spring in the transform variable}
 \hypertarget{page61}{}\Testata{61}{\insertframetitle}
 \Esempio{Return to $x''+4x=\cos2t$ with $x(0)=1$, $x'(0)=-1$. The derivative contributes $s^2X-s+1$.\Equazione{(s^2+4)X=s-1+\frac{s}{s^2+4}.}Separate the part that survives when we remove the force.}{\Grafico{again}}{The initial state contributes $(s-1)/(s^2+4)$. The force contributes $s/(s^2+4)^2$.}
-\LectureNote{Give the two terms separate colours on the board. A fresh trial from rest removes the entire first numerator. The second term is Example 13.}{The simple poles carry the two free coefficients. The extra power of the quadratic comes from forcing at the natural frequency.}{\href{\Third}{AMM 03, slides 92–100, resonant response.} \href{\Earlier}{AMM 04, slides 75–78, response to an input.}}
+\LectureNote{Give the two terms separate colours on the board. A fresh trial from $(0,0)$ removes the entire first numerator. The second term is Exercise 13.}{The simple poles carry the two free coefficients. The extra power of the quadratic comes from forcing at the natural frequency.}{\href{\Third\#page=92}{Current AMM 03, slides 92–100.} \href{\Earlier\#page=75}{Current AMM 04, slides 75–78.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [match] Do the two routes agree?
@@ -1204,7 +1202,7 @@ The displacement and velocity both vanish at zero. The residual force is precise
 \begin{frame}{Do the two routes agree?}
 \hypertarget{page62}{}\Testata{62}{\insertframetitle}
 \Esempio{Invert the free term with the cosine and sine pairs. Use the parameter derivative for the repeated quadratic.\Equazione{x(t)=\cos2t-\tfrac12\sin2t+\tfrac14t\sin2t.}Which coefficient would change if the initial velocity were $+1$?}{\Grafico{match}}{The coefficient of the free sine would become $+1/2$. The growing term would retain its coefficient $1/4$.}
-\LectureNote{Compare with the direct calculation on slide 4. Verify $x''(0)=-3$ by the original equation and the recovered solution.}{When two curves coincide, a graph of their difference is a better check than overlaying them. Here the agreement also follows by uniqueness of the initial value problem.}{\href{\Third}{AMM 03, slides 92–100, resonant response.} \href{\Earlier}{AMM 04, slides 75–78, response to an input.}}
+\LectureNote{Compare with the direct calculation on slide 4. Verify $x''(0)=-3$ by the original equation and the recovered solution.}{Worksheet W09 changes the initial velocity to zero. Its displacement exceeds the signed displacement here by $\sin(2t)/2$ when $\sin(2t)>0$. The forced response is identical in all three trials.}{\href{\Third\#page=92}{Current AMM 03, slides 92–100.} \href{\Earlier\#page=75}{Current AMM 04, slides 75–78.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.56 A third route to resonance
@@ -1215,8 +1213,8 @@ The displacement and velocity both vanish at zero. The residual force is precise
 \pdfbookmark[2]{The impulse response in the product}{topic63}
 \begin{frame}{The impulse response in the product}
 \hypertarget{page63}{}\Testata{63}{\insertframetitle}
-\Esempio{From rest the oscillator has transfer function $1/(s^2+4)$. Its inverse is $g(t)=\sin(2t)/2$.\Equazione{X(s)=\frac1{s^2+4}\frac{s}{s^2+4}.}Which two functions of time should be combined?}{\Grafico{kernel}}{The first factor gives the displacement after a unit velocity jump. The second gives the applied force $\cos 2t$.}
-\LectureNote{Refer to the second column of the evolution matrix in Module 04. Multiplying its transform by the input transform is the matrix calculation in one coordinate.}{The product of two transforms corresponds to convolution. The ordinary product $g(t)\cos 2t$ would produce a bounded sine of frequency four.}{\href{\Third}{AMM 03, slides 92–100, resonant response.} \href{\Earlier}{AMM 04, slides 75–78, response to an input.}}
+\Esempio{With zero initial data the oscillator has transfer function $1/(s^2+4)$. Its inverse is $g(t)=\sin(2t)/2$.\Equazione{X(s)=\frac1{s^2+4}\frac{s}{s^2+4}.}Which two functions of time should be combined?}{\Grafico{kernel}}{The first factor gives the displacement after a unit velocity jump. The second gives $\cos 2t$. Slides 91–92 justify the integral on slide 64.}
+\LectureNote{Refer to the second column of the evolution matrix in Module 04. Multiplying its transform by the input transform is the matrix calculation in one coordinate.}{The product of two transforms corresponds to convolution. The ordinary product $g(t)\cos 2t$ would produce a bounded sine of frequency four.}{\href{\Earlier\#page=75}{Current AMM 04, slides 75–78.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [integral] Integrating the two contributions
@@ -1224,7 +1222,7 @@ The displacement and velocity both vanish at zero. The residual force is precise
 \begin{frame}{Integrating the two contributions}
 \hypertarget{page64}{}\Testata{64}{\insertframetitle}
 \Esempio{Write the response from rest as\Equazione{\tfrac12\int_0^t\sin(2t-2u)\cos(2u)\,du.}The product identity gives one constant term $\sin(2t)/4$ and one oscillating term $\sin(2t-4u)/4$ in the integrand.}{\Grafico{integral}}{Reflect $u$ about $t/2$. The oscillating term changes sign and integrates to zero. The first term contributes $t\sin(2t)/4$.}
-\LectureNote{At $t=\pi/4$ every contribution is nonnegative. At $t=\pi/2$ cancellation is complete although the oscillator has acquired velocity.}{The same response now follows from three calculations. Compare the original trial in Module 03, the state propagation in Module 04 and the repeated pole in this lecture.}{\href{\Third}{AMM 03, slides 92–100, resonant response.} \href{\Earlier}{AMM 04, slides 75–78, response to an input.}}
+\LectureNote{At $t=\pi/4$ every contribution is nonnegative. At $t=\pi/2$ cancellation is complete although the oscillator has acquired velocity.}{The same response now follows from three calculations. Compare the original trial in Module 03, the state propagation in Module 04 and the repeated pole in this lecture.}{\href{\Earlier\#page=75}{Current AMM 04, slides 75–78.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.25 Exponential inputs
@@ -1236,14 +1234,14 @@ The displacement and velocity both vanish at zero. The residual force is precise
 \begin{frame}{Growth driven by a faster input}
 \hypertarget{page65}{}\Testata{65}{\insertframetitle}
 \Esempio{%
-Example 7 starts from zero and satisfies $x'-x=e^{2t}$. The transform gives
+Exercise 7 starts from zero and satisfies $x'-x=e^{2t}$. The transform gives
 \Equazione{(s-1)X=\frac1{s-2}.}The poles are 1 and 2, so
 \Equazione{X=\frac1{s-2}-\frac1{s-1},\qquad x=e^{2t}-e^t.}%
 }{\Grafico{651}}{%
 The solution starts with slope 1. The input grows faster than the homogeneous mode.}
 \TeachingNote{The convergence half-plane is $\Re s>2$. A right-half-plane pole is consistent with the rapidly growing time signal.}
 {Compute $x/e^{2t}=1-e^{-t}$. It tends to one, showing precisely which contribution dominates.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 37 and 40.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=51}{M. De Corato, earlier English edition, AMM 06, slide 51.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [652] A fading input with a delayed peak
@@ -1251,14 +1249,14 @@ The solution starts with slope 1. The input grows faster than the homogeneous mo
 \begin{frame}{A fading input with a delayed peak}
 \hypertarget{page66}{}\Testata{66}{\insertframetitle}
 \Esempio{%
-In Example 10 the equation is $x'+2x=e^{-t}$ with $x(0)=0$.
+In Exercise 10 the equation is $x'+2x=e^{-t}$ with $x(0)=0$.
 \Equazione{X=\frac1{(s+1)(s+2)},\qquad x=e^{-t}-e^{-2t}.}At the peak the input balances the loss.
 \Equazione{e^{-t}=2x(t).}%
 }{\Grafico{652}}{%
 The maximum is $1/4$ at $t=\log 2$. The input has already fallen to one half of its initial value.}
 \TeachingNote{This is one fifth of the signal from slide 27. Check the derivative of the exponential difference to obtain the maximum.}
 {The same competition between input and loss explains the adult peak in the hatchery model.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 37 and 40.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=52}{M. De Corato, earlier English edition, AMM 06, slide 52.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.26 Tracking a ramp
@@ -1270,14 +1268,14 @@ The maximum is $1/4$ at $t=\log 2$. The input has already fallen to one half of 
 \begin{frame}{An input that never settles}
 \hypertarget{page67}{}\Testata{67}{\insertframetitle}
 \Esempio{%
-In Example 9 a ramp drives a first-order adjustment.
+In Exercise 9 a ramp drives a first-order adjustment.
 \Equazione{x'+x=t,\qquad x(0)=0.}The transform equation $(s+1)X=1/s^2$ leads back to slide 38.
 \Equazione{X=\frac1{s^2}-\frac1s+\frac1{s+1}.}%
 }{\Grafico{653}}{%
 The inverse $x=t-1+e^{-t}$ grows without bound, even though its transient vanishes.}
 \TeachingNote{Differentiate the result and add it to the displacement. The exponential cancels and the constant terms disappear.}
 {Compare the slope at zero with the long-run slope. The output initially lags because the forcing itself starts at zero.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 39.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=53}{M. De Corato, earlier English edition, AMM 06, slide 53.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [654] Does the tracking error grow without bound?
@@ -1291,7 +1289,7 @@ Define the gap $d=t-x$. Then $x'=d$ and
 A bounded error can coexist with an unbounded output. Here the limiting gap is 1.}
 \TeachingNote{For a ramp of slope $r$ and an adjustment rate $k$ use $d=rt-x$. Its equation is $d'=r-kd$.}
 {The asymptotic gap $r/k$ has the units of the tracked quantity. Doubling the adjustment rate halves that gap.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 39.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=54}{M. De Corato, earlier English edition, AMM 06, slide 54.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.27 A coupled system
@@ -1303,14 +1301,14 @@ A bounded error can coexist with an unbounded output. Here the limiting gap is 1
 \begin{frame}{Two displacements and one applied force}
 \hypertarget{page69}{}\Testata{69}{\insertframetitle}
 \Esempio{%
-Example 3 starts with both masses at rest at zero displacement.
+Exercise 3 starts with both masses at rest at zero displacement.
 \Equazione{2x''=-6x+2y,}
 \Equazione{y''=2x-2y+40\sin 3t.}Divide the first equation by two. With zero initial data its transform reads $(s^2+3)X-Y=0$.%
 }{\Grafico{655}}{%
 The force acts on the second mass. The coupling term transmits its effect to the first.}
 \TeachingNote{The left mass is 2 and the right mass is 1. Draw a spring of stiffness 4 between the wall and the left mass and one of stiffness 2 between the masses. Both coordinates point right.}
 {The first force is $-4x+2(y-x)$. The second internal force is its coupling counterpart $2(x-y)$. The external force enters only the second balance.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=55}{M. De Corato, earlier English edition, AMM 06, slide 55.} \href{\Third\#page=57}{Current AMM 03, slides 57–58.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [656] Eliminating the second coordinate
@@ -1325,7 +1323,7 @@ The second equation gives
 The two factors come from the free system. The third factor $s^2+9$ comes from the force.}
 \TeachingNote{Expand the determinant before factoring. The constant term is $6-2=4$ and the coefficient of $s^2$ is 5.}
 {The coefficient 120 combines the force amplitude 40 with the frequency 3 in the transform of the sine.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 31–32.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=56}{M. De Corato, earlier English edition, AMM 06, slide 56.} \href{\Third\#page=57}{Current AMM 03, slides 57–58.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.28 Recovering both displacements
@@ -1344,7 +1342,7 @@ Put $z=s^2$. Eliminating $Y$ gives
 Dividing by the respective frequencies gives $x=5\sin t-4\sin 2t+\sin 3t$.}
 \TeachingNote{For the second coefficient use $120/[(-3)5]=-8$. For the third use $120/[(-8)(-5)]=3$.}
 {The derivative at zero is $5-8+3=0$. Failure to divide by frequency during inversion would violate this condition.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 32–33.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=57}{M. De Corato, earlier English edition, AMM 06, slide 57.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [658] The second displacement
@@ -1359,7 +1357,7 @@ Multiply each term by $z+3$. For example $(z+3)/(z+4)=1-1/(z+4)$. The constants 
 Both displacements vanish at zero. The second initial velocity is $10+8-18=0$.}
 \TeachingNote{A quick alternative is to compute $x''+3x$ directly from the first displacement. It must equal $y$.}
 {Have students identify the out-of-phase contribution at frequency two and compare it with the in-phase contribution at frequency one.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 32–33.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=58}{M. De Corato, earlier English edition, AMM 06, slide 58.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.29 Modes and the resolvent
@@ -1371,13 +1369,13 @@ Both displacements vanish at zero. The second initial velocity is $10+8-18=0$.}
 \begin{frame}{Which component carries the force?}
 \hypertarget{page73}{}\Testata{73}{\insertframetitle}
 \Esempio{%
-At frequencies 1 and 2 the coefficient ratios $y/x$ are 2 and $-1$. These are free modes. At frequency 3 the amplitudes are $1$ and $-6$.
+At frequencies 1 and 2 the coefficient ratios $y/x$ are 2 and $-1$. These are free modes. At frequency 3 the signed sine coefficients are $1$ and $-6$.
 \Equazione{y''+2y-2x=(54-12-2)\sin 3t.}The two free modes contribute zero to this residual.%
 }{\Grafico{659}}{%
 The residual equals $40\sin 3t$. This checks the sign and amplitude of the driving force.}
 \TeachingNote{The ratio refers to the coefficients of a single sine term. It need not describe the ratio of the full displacements at any instant.}
 {Check the first residual separately. For frequency three the coefficients give $-9+3+6=0$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 31–33.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=59}{M. De Corato, earlier English edition, AMM 06, slide 59.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [660] The same calculation for a first-order system
@@ -1389,10 +1387,10 @@ Write a constant-coefficient model in the notation of Module 04.
 \Equazione{\mathbf x'=B\mathbf x+\mathbf b u,\qquad \mathbf x(0)=\mathbf x_0.}Transform component by component.
 \Equazione{\mathbf X=(sI-B)^{-1}(\mathbf x_0+\mathbf b U).}The inverse matrix is the resolvent of $B$.%
 }{\Grafico{660}}{%
-The determinant locates possible poles. The input and the measured component determine which ones remain.}
+The determinant locates possible poles of the resolvent. The input can add poles and the observed component can cancel factors.}
 \TeachingNote{For the juvenile and adult system the diagonal entries of $B$ are $-0.6$ and $-0.2$. A release directly into the adult group would bypass the juvenile mode.}
 {The inverse exists away from the eigenvalues. The transformed initial value problem uses sufficiently large real part of $s$.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 31–33.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=60}{M. De Corato, earlier English edition, AMM 06, slide 60.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.57 Two transformed balances
@@ -1403,8 +1401,8 @@ The determinant locates possible poles. The input and the measured component det
 \pdfbookmark[2]{Where is the initial dye mass?}{topic75}
 \begin{frame}{Where is the initial dye mass?}
 \hypertarget{page75}{}\Testata{75}{\insertframetitle}
-\Esempio{Two 100-litre tanks begin with 8 and 2 grams of dye. Equal pumps give $k=0.1$ per minute. Transform $x'=k(y-x)$ and $y'=k(x-y)$.\Equazione{\begin{pmatrix}s+k&-k\\-k&s+k\end{pmatrix}\binom X Y=\binom82.}Which terms came from the initial state?}{\Grafico{balances}}{The two initial masses form the right column. Both off-diagonal entries are negative after the incoming fluxes move to the left.}
-\LectureNote{Check the sign in each row by switching off the pumps. The system should reduce to $sX=8$ and $sY=2$.}{Use the same units as in Module 04. The transform variable and the coefficient $k$ both have units of inverse minutes.}{\href{\Earlier}{AMM 04, slides 83–90, tanks and sensors.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.5.}
+\Esempio{Two well-mixed 100-litre tanks hold 8 and 2 g of dye. A flow of 10 L/min each way gives $k=0.1$ per minute. Transform $x'=k(y-x)$ and $y'=k(x-y)$.\Equazione{\begin{pmatrix}s+k&-k\\-k&s+k\end{pmatrix}\binom X Y=\binom82.}Which terms came from the initial state?}{\Grafico{balances}}{The two initial masses form the right column. Both off-diagonal entries are negative after the incoming fluxes move to the left.}
+\LectureNote{Check the sign in each row by switching off the pumps. The system should reduce to $sX=8$ and $sY=2$.}{Use the same units as in Module 04. The transform variable and the coefficient $k$ both have units of inverse minutes.}{\href{\Earlier\#page=83}{Current AMM 04, slides 83–90.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [det] What does the determinant measure?
@@ -1412,7 +1410,7 @@ The determinant locates possible poles. The input and the measured component det
 \begin{frame}{What does the determinant measure?}
 \hypertarget{page76}{}\Testata{76}{\insertframetitle}
 \Esempio{The determinant is $(s+k)^2-k^2=s(s+2k)$. Replace each column in turn by the initial masses.\Equazione{X=\frac{8s+10k}{s(s+2k)},\quad Y=\frac{2s+10k}{s(s+2k)}.}Why does each numerator contain $10k$?}{\Grafico{det}}{Both pumps transfer dye between the same two tanks. At the pole $s=0$ each residue is half the conserved total.}
-\LectureNote{For a general pair $(x_0,y_0)$ the two numerators are $sx_0+k(x_0+y_0)$ and $sy_0+k(x_0+y_0)$.}{For the sum, cancellation removes the pole at $-2k$. For the difference it removes the pole at zero. Ask the class to verify this before inversion.}{\href{\Earlier}{AMM 04, slides 83–90, tanks and sensors.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.5.}
+\LectureNote{For a general pair $(x_0,y_0)$ the two numerators are $sx_0+k(x_0+y_0)$ and $sy_0+k(x_0+y_0)$.}{For the sum, cancellation removes the pole at $-2k$. For the difference it removes the pole at zero. Ask the class to verify this before inversion.}{\href{\Earlier\#page=83}{Current AMM 04, slides 83–90.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.58 Two sensors and two poles
@@ -1424,7 +1422,7 @@ The determinant locates possible poles. The input and the measured component det
 \begin{frame}{Inverting both components}
 \hypertarget{page77}{}\Testata{77}{\insertframetitle}
 \Esempio{Separate the two poles with $k=0.1$ per minute.\Equazione{X=\frac5s+\frac3{s+0.2},\qquad Y=\frac5s-\frac3{s+0.2}.}How long until the masses differ by just one gram?}{\Grafico{tankinv}}{The masses are $5+3e^{-0.2t}$ and $5-3e^{-0.2t}$. Their gap reaches one gram after $5\ln6$ minutes.}
-\LectureNote{Use the residues as a check on signs. A negative decaying coefficient in the first tank would put the initially larger mass below equilibrium.}{Evaluate the sum, the initial masses and the initial slopes. The slopes should be $-0.6$ and $+0.6$ grams per minute.}{\href{\Earlier}{AMM 04, slides 83–90, tanks and sensors.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.5.}
+\LectureNote{Use the residues as a check on signs. A negative decaying coefficient in the first tank would put the initially larger mass below equilibrium.}{Evaluate the sum, the initial masses and the initial slopes. The slopes should be $-0.6$ and $+0.6$ grams per minute.}{\href{\Earlier\#page=83}{Current AMM 04, slides 83–90.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [contrast] Which sensor sees each pole?
@@ -1432,7 +1430,7 @@ The determinant locates possible poles. The input and the measured component det
 \begin{frame}{Which sensor sees each pole?}
 \hypertarget{page78}{}\Testata{78}{\insertframetitle}
 \Esempio{Add and subtract the transformed balances before solving the two by two system.\Equazione{s(X+Y)=10,\qquad (s+2k)(X-Y)=6.}The total sensor and the difference sensor each record one mode. Which one measures $k$?}{\Grafico{contrast}}{The difference decays at rate $2k$. Even an exact record of the total contains no information about the pump speed.}
-\LectureNote{This is the sum and difference argument of Module 04 in the transform variable. A change of measurement can remove a pole from a record.}{When the two initial masses agree, the difference vanishes identically. Even the second sensor then fails to identify $k$.}{\href{\Earlier}{AMM 04, slides 83–90, tanks and sensors.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.5.}
+\LectureNote{For $D=x-y$ with known $D(0)\ne0$, one exact difference at a known $t>0$ gives $k=-\ln[D(t)/D(0)]/(2t)$. If $D(0)=0$, every rate gives the same record.}{When the two initial masses agree, the difference vanishes identically. Even the second sensor then fails to identify $k$.}{\href{\Earlier\#page=83}{Current AMM 04, slides 83–90.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.59 Unequal volumes
@@ -1444,7 +1442,7 @@ The determinant locates possible poles. The input and the measured component det
 \begin{frame}{What changes with unequal volumes?}
 \hypertarget{page79}{}\Testata{79}{\insertframetitle}
 \Esempio{Let the volumes be 100 and 200 litres. At 10 litres per minute in each direction the exit rates are $a=0.1$ and $b=0.05$.\Equazione{X=\frac{8s+10b}{s(s+a+b)}.}Find the residue at the origin.}{\Grafico{unequal}}{The residue is $10b/(a+b)=10/3$. The two equilibrium masses differ, but each litre contains the same amount of dye.}
-\LectureNote{The first transformed equation is $(s+a)X-bY=8$. In the second equation the coefficients are $-a$ and $s+b$. Expanding gives the determinant $s(s+a+b)$.}{A quick check uses the limiting concentration of ten grams in 300 litres. The numerator of $X$ contains the rate from B into A.}{\href{\Earlier}{AMM 04, slides 83–90, tanks and sensors.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.5.}
+\LectureNote{The first transformed equation is $(s+a)X-bY=8$. In the second equation the coefficients are $-a$ and $s+b$. Expanding gives the determinant $s(s+a+b)$.}{A quick check uses the limiting concentration of ten grams in 300 litres. The numerator of $X$ contains the rate from B into A.}{\href{\Earlier\#page=83}{Current AMM 04, slides 83–90.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [equalconc] A measurement with zero final value
@@ -1452,7 +1450,7 @@ The determinant locates possible poles. The input and the measured component det
 \begin{frame}{A measurement with zero final value}
 \hypertarget{page80}{}\Testata{80}{\insertframetitle}
 \Esempio{For the unequal tanks subtract the concentrations instead of the masses. Write $c=x/100-y/200$.\Equazione{c(0)=0.07,\quad C(s)=\frac{0.07}{s+0.15}.}Why is the pole at the origin absent?}{\Grafico{equalconc}}{The equilibrium concentrations cancel. Their initial difference of 0.07 grams per litre decays to zero at rate 0.15 per minute.}
-\LectureNote{Show that $x'=-10c$ and $y'=10c$. Forming the concentration difference then gives $c'=-0.15c$ without inverting either component.}{The mass difference approaches $-10/3$ grams. Comparing it directly with a concentration difference would mix two different measurements.}{\href{\Earlier}{AMM 04, slides 83–90, tanks and sensors.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.5.}
+\LectureNote{Show that $x'=-10c$ and $y'=10c$. Forming the concentration difference then gives $c'=-0.15c$ without inverting either component.}{The mass difference approaches $-10/3$ grams. Comparing it directly with a concentration difference would mix two different measurements.}{\href{\Earlier\#page=83}{Current AMM 04, slides 83–90.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.60 A pulse and an outlet
@@ -1463,16 +1461,16 @@ The determinant locates possible poles. The input and the measured component det
 \pdfbookmark[2]{Can a pulse of dye reveal both rates?}{topic81}
 \begin{frame}{Can a pulse of dye reveal both rates?}
 \hypertarget{page81}{}\Testata{81}{\insertframetitle}
-\Esempio{Put one gram into A at the start of a fresh trial. B starts empty. With rates $a,b>0$ the second mass has transform\Equazione{Y=\frac{a}{s(s+a+b)}.}What does a first reading close to zero tell us?}{\Grafico{transfer}}{The initial slope is $a$ grams per minute. At long times the mass tends to $a/(a+b)$ grams. Together they determine both rates.}
-\LectureNote{Invert to get $y(t)=a(1-e^{-(a+b)t})/(a+b)$. At the start every gram of dye is in A. Only the rate out of A enters the first derivative.}{A measured initial slope requires at least a known baseline and another reading nearby. Discuss the uncertainty introduced by a finite observation interval.}{\href{\Earlier}{AMM 04, slides 83–90, tanks and sensors.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.5.}
+\Esempio{Add one gram to A. Tank B contains 200 litres of dye-free water. For $a,b>0$ the dye mass in B has transform\Equazione{Y=\frac{a}{s(s+a+b)}.}What can a reading shortly after the dose tell us?}{\Grafico{transfer}}{For this dose $y'(0)=a$ in g/min. The limiting fraction $L=a/(a+b)$ gives $b=a(1/L-1)$.}
+\LectureNote{Invert to get $y(t)=a(1-e^{-(a+b)t})/(a+b)$. At the start every gram of dye is in A. Only the rate out of A enters the first derivative.}{The graph uses $a=0.1$, $b=0.05$ per minute. Since $y$ is strictly concave, $y(t)/t$ underestimates the initial slope for every finite $t>0$. Ask how measurement error changes this estimate.}{\href{\Earlier\#page=83}{Current AMM 04, slides 83–90.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [leak] Where does the zero pole go?
 \pdfbookmark[2]{Where does the zero pole go?}{topic82}
 \begin{frame}{Where does the zero pole go?}
 \hypertarget{page82}{}\Testata{82}{\insertframetitle}
-\Esempio{Restore the 8 and 2 grams in equal tanks. Let pure water replace an extra outflow from B at rate 0.05 per minute. The determinant becomes\Equazione{(s+0.1)(s+0.15)-0.01.}Can either mass retain a constant term?}{\Grafico{leak}}{Both poles are negative, $(-5\pm\sqrt{17})/40$. With no continuing source of dye, both tanks empty of dye in the limit.}
-\LectureNote{The mass sum now satisfies $S'=-0.05y$. The sum of the two transformed equations is $s(X+Y)-10=-0.05Y$.}{For $s=0$ the determinant is $0.005$. Evaluating the total balance there gives $\int_0^\infty y(t)\,dt=200$ gram-minutes. Multiplying by the outlet rate accounts for all ten grams.}{\href{\Earlier}{AMM 04, slides 83–90, tanks and sensors.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1–7.5.}
+\Esempio{Restore two 100 L tanks, 8 and 2 g and 10 L/min each way. Drain an extra 5 L/min from B and replace it there with pure water. The determinant becomes\Equazione{(s+0.1)(s+0.15)-0.01.}Can either mass retain a constant term?}{\Grafico{leak}}{Both poles are negative, $(-5\pm\sqrt{17})/40$. With no continuing source of dye, both tanks empty of dye in the limit.}
+\LectureNote{The mass sum now satisfies $S'=-0.05y$. The sum of the two transformed equations is $s(X+Y)-10=-0.05Y$.}{For $s=0$ the determinant is $0.005$. Evaluating the total balance there gives $\int_0^\infty y(t)\,dt=200$ gram-minutes. Multiplying by the outlet rate accounts for all ten grams.}{\href{\Earlier\#page=83}{Current AMM 04, slides 83–90.} \href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.30 A delayed input
@@ -1487,10 +1485,10 @@ The determinant locates possible poles. The input and the measured component det
 Let $H_a(t)$ equal zero for $t<a$ and one for $t\geq a$, where $a>0$. Its transform begins at the switch.
 \Equazione{\mathcal L\{H_a\}=\int_a^\infty e^{-st}\,dt=\frac{e^{-as}}s.}For $a=2$ the input remains off for two time units.%
 }{\Grafico{661}}{%
-The factor $e^{-as}$ records a delay of $a$. The denominator $s$ belongs to the unit step.}
+The factor $e^{-as}$ records a delay of $a$. The step integral requires $\Re s>0$.}
 \TeachingNote{The jump point follows the right-continuous convention. Integrating from $a$ would give the same transform if the endpoint value were changed.}
 {Use a rate of 300 after the switch. Multiplication by 300 changes the height while leaving the delay unchanged.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 18 and 49.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.5. \href{\StepURL}{P. Dawkins, Step Functions.}}
+{\href{\SourceCourse\#page=61}{M. De Corato, earlier English edition, AMM 06, slide 61.} \href{\StepURL}{P. Dawkins, Step functions.} Edwards, Penney and Calvis, 5th ed., \S7.5.}
 \end{frame}
 
 % SLIDE [662] Which clock does the input use?
@@ -1505,7 +1503,7 @@ For a delayed copy set $v=t-a$ in the integral.
 The second ramp adds $ae^{-as}/s$ to the transform of the first.}
 \TeachingNote{Compare the two ramps immediately after the switch with $a=2$. One starts at zero while the other starts at two.}
 {Contrast the operations $F(s+a)$ and $e^{-as}F(s)$. The first weights an existing record and the second resets its time origin.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 18 and 49.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.5. Extension of the lecture example.}
+{\href{\SourceCourse\#page=62}{M. De Corato, earlier English edition, AMM 06, slide 62.} \href{\StepURL}{P. Dawkins, Step functions.} Edwards, Penney and Calvis, 5th ed., \S7.5.}
 \end{frame}
 
 % M6.31 A pulse of finite duration
@@ -1517,14 +1515,14 @@ The second ramp adds $ae^{-as}/s$ to the transform of the first.}
 \begin{frame}{Starting and stopping a flow}
 \hypertarget{page85}{}\Testata{85}{\insertframetitle}
 \Esempio{%
-Supply one unit per unit time from $0$ to $2$. The input has transform
+Supply one unit per unit time on $[0,2)$. The input has transform
 \Equazione{U(s)=\frac{1-e^{-2s}}s.}For $x'+x=u$ with $x(0)=0$,
 \Equazione{X=\frac{1-e^{-2s}}{s(s+1)}.}%
 }{\Grafico{663}}{%
-The numerator subtracts a delayed copy of the response to a permanent input.}
+At $s=0$ the removable singularity gives $U(0)=2$. In time we subtract a delayed copy of the step response.}
 \TeachingNote{The input has total area two. Verify this by integrating the rectangle directly and taking the removable limit of $U$ at zero.}
 {Ask for the sign of the state derivative just before and just after the tap closes. The state cannot lose its stored amount instantaneously.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.5. Extension of the lecture example.}
+{\href{\SourceCourse\#page=63}{M. De Corato, earlier English edition, AMM 06, slide 63.} \href{\StepURL}{P. Dawkins, Step functions.} Edwards, Penney and Calvis, 5th ed., \S7.5.}
 \end{frame}
 
 % SLIDE [664] The response after the input stops
@@ -1539,7 +1537,7 @@ The response to a permanent unit input is $g(t)=1-e^{-t}$. The pulse gives
 The peak occurs at the switch. The one-sided slopes differ by exactly 1.}
 \TeachingNote{Use $g(0)=0$ to show that the state is continuous. The slopes at the switch are $e^{-2}$ and $e^{-2}-1$.}
 {A pulse in a two-stage population model behaves differently. Juveniles may keep maturing after the hatchery stops releasing them.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.5. Extension of the lecture example.}
+{\href{\SourceCourse\#page=64}{M. De Corato, earlier English edition, AMM 06, slide 64.} \href{\StepURL}{P. Dawkins, Step functions.} Edwards, Penney and Calvis, 5th ed., \S7.5.}
 \end{frame}
 
 % M6.32 An impulse and a jump
@@ -1557,7 +1555,7 @@ Deliver $q$ units during $[a,a+\varepsilon)$ with $a>0$. The rate is $q/\varepsi
 The impulse represents a prescribed amount. Its defining property is its action under integration.}
 \TeachingNote{For a continuous test function the limiting integral equals $q$ times its value at $a$. A narrower pulse has a higher rate, preserving the area.}
 {At $s=0$ evaluate the fraction by continuity. At the initial instant we will instead record the full release as initial stock.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.6. Extension of the lecture example.}
+{\href{\SourceCourse\#page=65}{M. De Corato, earlier English edition, AMM 06, slide 65.} \href{\StepURL}{P. Dawkins, Step functions.} Edwards, Penney and Calvis, 5th ed., \S7.6.}
 \end{frame}
 
 % SLIDE [666] Which variable jumps?
@@ -1572,7 +1570,7 @@ For $x'+2x=q\delta(t-a)$ and zero initial stock, integrate across $a$.
 A direct impulse jumps the stock. In the hatchery model a juvenile release leaves the adult stock continuous.}
 \TeachingNote{Integrate the loss over a symmetric interval around the event. Since $x$ is bounded, this integral tends to zero as the width shrinks.}
 {For a second-order mechanical equation an impulse in the force changes momentum. The displacement remains continuous when velocity has a finite jump.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.6. Extension of the lecture example.}
+{\href{\SourceCourse\#page=66}{M. De Corato, earlier English edition, AMM 06, slide 66.} \href{\StepURL}{P. Dawkins, Step functions.} Edwards, Penney and Calvis, 5th ed., \S7.6.}
 \end{frame}
 
 % M6.61 Stopping a motion with two kicks
@@ -1583,16 +1581,16 @@ A direct impulse jumps the stock. In the hatchery model a juvenile release leave
 \pdfbookmark[2]{Delaying a velocity jump}{topic89}
 \begin{frame}{Delaying a velocity jump}
 \hypertarget{page89}{}\Testata{89}{\insertframetitle}
-\Esempio{An oscillator at rest receives a unit velocity jump at $t=1$. The transform of the displacement is\Equazione{X=\frac{e^{-s}}{s^2+4}.}Which part of the expression shifts the starting time?}{\Grafico{kick}}{The factor $e^{-s}$ delays the response. For $t\ge1$ the position is $\sin(2(t-1))/2$, and before that it is zero.}
-\LectureNote{Use a short pulse of fixed area to justify the limiting input. Integrating across the event gives a velocity jump of one and continuous position.}{The time argument of the sine must use elapsed time. Substituting $t=1$ gives position zero and right derivative one.}{\href{\Third}{AMM 03, slides 92–100, resonant response.} \href{\Earlier}{AMM 04, slides 75–78, response to an input.}}
+\Esempio{Start $x''+4x=0$ from $(0,0)$. At $t=1$ give it a unit velocity jump. The transform of the displacement is\Equazione{X=\frac{e^{-s}}{s^2+4}.}Which part of the expression shifts the starting time?}{\Grafico{kick}}{The factor $e^{-s}$ delays the response. For $t\ge1$ the position is $\sin(2(t-1))/2$, and before that it is zero.}
+\LectureNote{Use a short pulse of fixed area to justify the limiting input. Integrating across the event gives a velocity jump of one and continuous position.}{The time argument of the sine must use elapsed time. Substituting $t=1$ gives position zero and right derivative one.}{\href{\Earlier\#page=75}{Current AMM 04, slides 75–78.} \href{\StepURL}{P. Dawkins, Step functions.} Edwards, Penney and Calvis, 5th ed., \S7.6.}
 \end{frame}
 
 % SLIDE [brake] Can a second kick stop the motion?
 \pdfbookmark[2]{Can a second kick stop the motion?}{topic90}
 \begin{frame}{Can a second kick stop the motion?}
 \hypertarget{page90}{}\Testata{90}{\insertframetitle}
-\Esempio{At time $1+\pi/2$ the first kick has carried the oscillator through half a period. Just before the second kick its state is $(0,-1)$.\Equazione{X=\frac{e^{-s}+e^{-(1+\pi/2)s}}{s^2+4}.}Which sign should the second kick have?}{\Grafico{brake}}{A second positive unit kick cancels the velocity. The two shifted sine responses cancel for every later time.}
-\LectureNote{For $u=t-1$ the second response contains $\sin(2u-\pi)=-\sin(2u)$. The cancellation applies only once both responses have started.}{The position already vanishes at the second kick. A velocity jump cannot remove a nonzero spring extension.}{\href{\Third}{AMM 03, slides 92–100, resonant response.} \href{\Earlier}{AMM 04, slides 75–78, response to an input.}}
+\Esempio{At time $1+\pi/2$ the first kick has carried the oscillator through half a period. Just before the second kick its state is $(0,-1)$.\Equazione{X=\frac{e^{-s}+c e^{-(1+\pi/2)s}}{s^2+4}.}Which value of $c$ brings the mass to rest?}{\Grafico{brake}}{A second positive unit kick cancels the velocity. The two shifted sine responses cancel for every later time.}
+\LectureNote{For $u=t-1$ the second response contains $\sin(2u-\pi)=-\sin(2u)$. The cancellation applies only once both responses have started.}{The position already vanishes at the second kick. A velocity jump cannot remove a nonzero spring extension.}{\href{\Earlier\#page=75}{Current AMM 04, slides 75–78.} \href{\StepURL}{P. Dawkins, Step functions.} Edwards, Penney and Calvis, 5th ed., \S7.6.}
 \end{frame}
 
 % M6.33 Adding responses over time
@@ -1604,13 +1602,13 @@ A direct impulse jumps the stock. In the hatchery model a juvenile release leave
 \begin{frame}{How old is each contribution?}
 \hypertarget{page91}{}\Testata{91}{\insertframetitle}
 \Esempio{%
-A linear system starts at rest. Its response to a unit impulse depends only on elapsed time. Denote it by $h$. An input near time $\tau$ supplies $u(\tau)\,d\tau$ units.
-\Equazione{dx(t)=h(t-\tau)u(\tau)\,d\tau.}At time $t$ we add all contributions received so far.%
+A causal linear time-invariant system starts in the zero state. Write $h$ for its impulse response. An input over $d\tau$ contributes
+\Equazione{dx(t)=h(t-\tau)u(\tau)\,d\tau.}Add these contributions.\Equazione{x(t)=\int_0^t h(t-\tau)u(\tau)\,d\tau.}%
 }{\Grafico{667}}{%
 The integration variable $\tau$ gives the arrival time. The difference $t-\tau$ gives the age of the contribution.}
 \TeachingNote{Imagine four deliveries at different times. At a fixed census each delivery has its own age. The oldest need not contribute most.}
 {Linearity permits addition and time invariance permits shifting. A separate free response must be included if the initial state is nonzero.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 25 and 40.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4. \href{\ConvURL}{MIT OpenCourseWare, Convolution.}}
+{\href{\SourceCourse\#page=67}{M. De Corato, earlier English edition, AMM 06, slide 67.} \href{\ConvURL}{MIT 18.03SC, Convolution.} Edwards, Penney and Calvis, 5th ed., \S7.4.}
 \end{frame}
 
 % SLIDE [668] Why does a product become a convolution?
@@ -1624,7 +1622,7 @@ Define the causal convolution by
 Absolute convergence permits the change of integration order and gives $\mathcal L\{h*u\}=H(s)U(s)$.}
 \TeachingNote{Write the two separate integrals after the substitution. One contains $h(v)e^{-sv}$ and the other contains $u(\tau)e^{-s\tau}$.}
 {For an input measured in fish per year, multiplying by $d\tau$ gives fish. A dimensionless survival or maturation weight then gives an expected count.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 25 and 40.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4. Extension of the lecture example.}
+{\href{\SourceCourse\#page=68}{M. De Corato, earlier English edition, AMM 06, slide 68.} \href{\ConvURL}{MIT 18.03SC, Convolution.} Edwards, Penney and Calvis, 5th ed., \S7.4.}
 \end{frame}
 
 % M6.34 Two consecutive stages
@@ -1640,10 +1638,10 @@ Let $h(t)=e^{-at}$ and $u(t)=e^{-bt}$ with $a,b>0$ and $a\ne b$. Factor out the 
 \Equazione{(h*u)(t)=e^{-at}\int_0^t e^{(a-b)\tau}\,d\tau}
 \Equazione{=\frac{e^{-bt}-e^{-at}}{a-b}.}%
 }{\Grafico{669}}{%
-The expression is unchanged if we exchange the rates. The transform is $1/[(s+a)(s+b)]$.}
-\TeachingNote{Set $a=2,b=1$ and compare with Example 10. The curve has a peak even though both functions under convolution decrease.}
+Swapping the two scalar kernels preserves the output from zero initial data. The transform is $1/[(s+a)(s+b)]$.}
+\TeachingNote{Set $a=2,b=1$ and compare with Exercise 10. The curve has a peak even though both functions under convolution decrease.}
 {Changing the order of the stages preserves this output under our assumptions. Internal stocks can still differ.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 40 and 54.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4. Extension of the lecture example.}
+{\href{\SourceCourse\#page=69}{M. De Corato, earlier English edition, AMM 06, slide 69.} \href{\Earlier\#page=55}{Current AMM 04, slides 55–56.} \href{\ConvURL}{MIT 18.03SC, Convolution.} Edwards, Penney and Calvis, 5th ed., \S7.4.}
 \end{frame}
 
 % SLIDE [670] When the two rates coincide
@@ -1658,7 +1656,7 @@ If $a=b$, each arrival time has the same weight in the product.
 A double pole can result from two consecutive stages with the same rate.}
 \TeachingNote{Compute the limit by differentiating numerator and denominator with respect to $b$. This also explains the sign.}
 {Near equality the direct subtraction of two close exponentials loses precision. The laboratory uses a formula based on the exponential minus one.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 40 and 54.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4. Extension of the lecture example.}
+{\href{\SourceCourse\#page=70}{M. De Corato, earlier English edition, AMM 06, slide 70.} \href{\Earlier\#page=55}{Current AMM 04, slides 55–56.} \href{\ConvURL}{MIT 18.03SC, Convolution.} Edwards, Penney and Calvis, 5th ed., \S7.4.}
 \end{frame}
 
 % M6.62 Nearly equal rates
@@ -1669,8 +1667,8 @@ A double pole can result from two consecutive stages with the same rate.}
 \pdfbookmark[2]{Two almost equal rates}{topic95}
 \begin{frame}{Two almost equal rates}
 \hypertarget{page95}{}\Testata{95}{\insertframetitle}
-\Esempio{Take successive stages with rates $a=1$ and $b=1+\delta$. The response to a unit input at time zero is\Equazione{h_\delta(t)=e^{-t}\frac{1-e^{-\delta t}}{\delta}.}Why can the direct evaluation lose significant digits?}{\Grafico{near}}{For small $\delta t$ the two terms in the numerator agree to many places. Their difference is small relative to either term.}
-\LectureNote{At fixed $t$ the ratio tends to $t$. This explains the inverse of $1/(s+1)^2$ from two distinct poles.}{In floating point arithmetic, compute the numerator with the function that evaluates $\exp(z)-1$ accurately near zero. The laboratory also handles $\delta=0$ directly.}{\href{\ConvURL}{MIT OpenCourseWare, 18.03SC, Convolution.} \href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, Example 10.}}
+\Esempio{Take successive stages with rates $a=1$ and $b=1+\delta>0$. For $\delta\ne0$ the unit impulse response is\Equazione{h_\delta(t)=e^{-t}\frac{1-e^{-\delta t}}{\delta}.}Why can the direct evaluation lose significant digits?}{\Grafico{near}}{For small $\delta t$ the two terms in the numerator agree to many places. Their difference is small relative to either term.}
+\LectureNote{At fixed $t$ the ratio tends to $t$. This explains the inverse of $1/(s+1)^2$ from two distinct poles.}{In floating point arithmetic, compute the numerator with the function that evaluates $\exp(z)-1$ accurately near zero. The laboratory also handles $\delta=0$ directly.}{\href{\Earlier\#page=55}{Current AMM 04, slides 55–56.} \href{\ConvURL}{MIT 18.03SC, Convolution.} Edwards, Penney and Calvis, 5th ed., \S7.4.}
 \end{frame}
 
 % SLIDE [equalrate] The peak survives the limiting process
@@ -1678,7 +1676,7 @@ A double pole can result from two consecutive stages with the same rate.}
 \begin{frame}{The peak survives the limiting process}
 \hypertarget{page96}{}\Testata{96}{\insertframetitle}
 \Esempio{For $\delta>-1$ and $\delta\ne0$, differentiate the response and set it to zero.\Equazione{e^{\delta t_*}=1+\delta,\qquad t_*=\frac{\ln(1+\delta)}{\delta}.}What is the limiting peak time?}{\Grafico{equalrate}}{As $\delta$ tends to zero the peak tends to $t_*=1$. The equal-rate curve $te^{-t}$ reaches height $1/e$ there.}
-\LectureNote{The derivative is positive before this time and negative afterwards. Check both signs of $\delta$, since dividing by a negative difference reverses an inequality.}{For $\delta=1$ the peak time is $\ln2$. Compare Example 10, whose response is $e^{-t}-e^{-2t}$.}{\href{\ConvURL}{MIT OpenCourseWare, 18.03SC, Convolution.} \href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, Example 10.}}
+\LectureNote{The derivative is positive before this time and negative afterwards. Check both signs of $\delta$, since dividing by a negative difference reverses an inequality.}{For $\delta=1$ the peak time is $\ln2$. Compare Exercise 10, whose response is $e^{-t}-e^{-2t}$.}{\href{\Earlier\#page=55}{Current AMM 04, slides 55–56.} \href{\ConvURL}{MIT 18.03SC, Convolution.} Edwards, Penney and Calvis, 5th ed., \S7.4.}
 \end{frame}
 
 % M6.35 Periodic releases
@@ -1696,7 +1694,7 @@ Let a piecewise continuous input $u$ repeat every $P>0$. Integrate one period an
 Divide the transform of one isolated period by $1-e^{-sP}$ to include all subsequent periods.}
 \TeachingNote{Split the integral into consecutive periods before substituting the local clock in each. The same integral appears in every term.}
 {A periodic rate can have a finite transform for positive real $s$ while its undiscounted total over all time is infinite.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.5. Extension of the lecture example.}
+{\href{\SourceCourse\#page=71}{M. De Corato, earlier English edition, AMM 06, slide 71.} Edwards, Penney and Calvis, 5th ed., \S7.5.}
 \end{frame}
 
 % SLIDE [672] A seasonal input
@@ -1710,7 +1708,7 @@ Supply 100 fish per month during the first month of every four-month period. The
 The limit of $sU(s)$ is 25 fish per month. The input itself keeps switching between 0 and 100.}
 \TeachingNote{This example measures time in months. Ask what would change in the exponents if one unit represented a year.}
 {The limit gives the period average here. It cannot be the final value of a signal that continues switching.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.5. Extension of the lecture example.}
+{\href{\SourceCourse\#page=72}{M. De Corato, earlier English edition, AMM 06, slide 72.} Edwards, Penney and Calvis, 5th ed., \S7.5.}
 \end{frame}
 
 % M6.36 Price adjustment
@@ -1728,7 +1726,7 @@ Suppose near a reference price $p_*$ that excess demand is $D(p)=b(p_*-p)$ with 
 The slope of the excess demand curve and the speed of price adjustment enter through their product.}
 \TeachingNote{This is an illustrative local rule. Separate its behavioural assumption from the algebraic consequence. No market data have been fitted.}
 {A single adjustment path can identify the product $bc$ under these assumptions. It cannot separate the two factors without more information.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–52.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=73}{M. De Corato, earlier English edition, AMM 06, slide 73.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [674] A price below the target
@@ -1742,7 +1740,7 @@ Start at $p(0)=6$. The initial value enters the transformed balance.
 At one time unit the model gives $p(1)\approx9.46$. The remaining gap is about $0.54$.}
 \TeachingNote{Begin above 10 and change the sign of the transient. The adjustment rate remains the same on either side under this linear rule.}
 {Price is measured in price units. The coefficient 2 has units of inverse time and 20 has units of price per time.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–52.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=74}{M. De Corato, earlier English edition, AMM 06, slide 74.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.37 Capital adjustment
@@ -1754,14 +1752,14 @@ At one time unit the model gives $p(1)\approx9.46$. The remaining gap is about $
 \begin{frame}{How quickly does capital adjust?}
 \hypertarget{page101}{}\Testata{101}{\insertframetitle}
 \Esempio{%
-Suppose firms close half the gap to a desired capital stock of 100 per unit time. With $K(0)=60$,
+Suppose the instantaneous investment rate equals $0.5$ times the gap to a target stock of 100. With $K(0)=60$,
 \Equazione{K'=\tfrac12(100-K),\qquad (s+\tfrac12)\widehat K=60+\frac{50}s.}The split into a target and a transient is
 \Equazione{\widehat K=\frac{100}s-\frac{40}{s+1/2}.}%
 }{\Grafico{675}}{%
 The stock is $K=100-40e^{-t/2}$. The initial rate of investment is 20 units of capital per unit time.}
 \TeachingNote{A continuous rate of one half per time unit does not mean the gap halves after exactly one unit. Compute the remaining fraction $e^{-1/2}$.}
 {The model treats investment as the net rate of change. If depreciation is represented separately its effect must enter the balance.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–53.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=75}{M. De Corato, earlier English edition, AMM 06, slide 75.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [676] Comparing adjustment speeds
@@ -1773,10 +1771,10 @@ Price and capital have different units. Divide each gap by its own initial gap.
 \Equazione{d_p(t)=\frac{10-p(t)}{10-6}=e^{-2t},}
 \Equazione{d_K(t)=\frac{100-K(t)}{100-60}=e^{-t/2}.}Compare the times at which these fractions reach one half.%
 }{\Grafico{676}}{%
-With the same time unit, the capital gap takes four times as long to halve as the price gap.}
+The half-times are $2\ln 2$ for capital and $(\ln 2)/2$ for price. Their ratio is four in common time units.}
 \TeachingNote{The half-times are $2\log 2$ and $(\log 2)/2$. A ratio of raw changes would mix two different physical units.}
 {Require the two processes to share the same clock before comparing speeds. Both parameter choices are illustrative.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–53.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=76}{M. De Corato, earlier English edition, AMM 06, slide 76.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.38 A temporary inflation shock
@@ -1795,7 +1793,7 @@ Let $\pi$ denote a deviation in the inflation rate. A temporary disturbance star
 The shock is strongest at zero. The response peaks one time unit later.}
 \TeachingNote{Use the equal-rate convolution from slide 94 to obtain the same solution without partial fractions.}
 {The symbol $\pi$ here labels an economic variable. This is a hypothetical deviation from a baseline and carries no empirical claim.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 54.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=77}{M. De Corato, earlier English edition, AMM 06, slide 77.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [678] A peak and an accumulated effect
@@ -1810,7 +1808,7 @@ At the maximum the input just balances the adjustment term.
 The peak height, its date and the area under the curve measure different aspects of the shock.}
 \TeachingNote{The transform can be evaluated at zero because the integral is finite. The area has units of the deviation multiplied by time.}
 {The peak occurs when the two plotted curves meet. For different adjustment rates the time of this meeting changes.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 54.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=78}{M. De Corato, earlier English edition, AMM 06, slide 78.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.39 Participation and trust
@@ -1828,7 +1826,7 @@ Use an index $P$ starting at zero. A constant inflow of 12 index units per unit 
 The model approaches 4 index units. At $t=1$ it has reached about $95\%$ of that value.}
 \TeachingNote{State the scale before interpreting 4. A proportion would need to remain between zero and one, so this example uses an index.}
 {The same equation could describe a stock with a constant inflow. Interpreting it socially requires a definition of the index and observations.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 55–56.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=79}{M. De Corato, earlier English edition, AMM 06, slide 79.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [680] Recovery of a trust index
@@ -1842,7 +1840,7 @@ The last original example starts at $T(0)=2$ with a target of 8.
 The initial gap is 6 units. Its half-time is $\log 2$, independent of the initial gap in this model.}
 \TeachingNote{At one time unit the index is approximately 5.79. Compare the relative progress with participation measured on its own scale.}
 {The assumed constant target rules out changes in external conditions. A new event could be represented by a step in the target.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 55–56.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
+{\href{\SourceCourse\#page=80}{M. De Corato, earlier English edition, AMM 06, slide 80.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.40 Testing a final value
@@ -1854,13 +1852,13 @@ The initial gap is 6 units. Its half-time is $\log 2$, independent of the initia
 \begin{frame}{When does the final value exist?}
 \hypertarget{page107}{}\Testata{107}{\insertframetitle}
 \Esempio{%
-For a strictly proper rational $X$, suppose all poles of the simplified $sX$ have negative real part. Then only a constant can survive in the inverse.
+Let $x$ be the continuous inverse of a strictly proper rational $X$. If every pole of the reduced $sX$ has negative real part, then
 \Equazione{\lim_{t\to\infty}x(t)=\lim_{s\downarrow0}sX(s).}For the price model $sP=10-4s/(s+2)$, the only pole is $-2$.%
 }{\Grafico{681}}{%
 In the price model the final value is 10. The pole test justifies taking the limit in the transform.}
 \TeachingNote{Prove this rational case by partial fractions. Each pole in the open left half-plane contributes a polynomial times an exponentially decaying function.}
 {A possible simple pole of $X$ at the origin represents a constant. Multiplication by $s$ removes it before the test.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 36 and 52.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4. Extension of the lecture example.}
+{\href{\SourceCourse\#page=81}{M. De Corato, earlier English edition, AMM 06, slide 81.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % SLIDE [682] A finite limit that gives the wrong answer
@@ -1871,10 +1869,10 @@ In the price model the final value is 10. The pole test justifies taking the lim
 For the oscillator on slide 52,
 \Equazione{X=\frac2s-\frac{s}{s^2+4},\qquad sX=2-\frac{s^2}{s^2+4}.}The latter tends to 2 as $s$ decreases to zero. Yet $x(k\pi)=1$ and $x(k\pi+\pi/2)=3$ for every nonnegative integer $k$.%
 }{\Grafico{682}}{%
-The poles at $\pm2i$ remain in $sX$. The oscillation prevents convergence.}
+The poles at $\pm2i$ remain in $sX$. The value 2 is the mean over a period. The oscillation prevents convergence.}
 \TeachingNote{Use the two time sequences to disprove convergence without appealing to the graph. The fact that the test fails alone would not constitute that argument for arbitrary signals.}
 {The period average happens to equal the small-parameter limit in this example. Distinguish that average from the pointwise limit.}
-{\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 36 and 52.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4. Extension of the lecture example.}
+{\href{\SourceCourse\#page=82}{M. De Corato, earlier English edition, AMM 06, slide 82.} Edwards, Penney and Calvis, 5th ed., \S7.2.}
 \end{frame}
 
 % M6.01 Two release schedules
@@ -1889,10 +1887,10 @@ The poles at $\pm2i$ remain in $sX$. The oscillation prevents convergence.}
 A hatchery has 600 juveniles. It can release them all today or release 300 per year for two years. The next census will count adults only.
 \Equazione{300\ \text{fish/year}\times 2\ \text{years}=600\ \text{fish}.}Which schedule gives more adults at year three? Would you give the same answer at year four?%
 }{\Grafico{602}}{%
-The two schedules release the same number of fish. The ages of the fish at the census differ.}
-\TeachingNote{Use an empty lake and count time in years from the first release. Treat the two schedules as idealisations of a single batch and a continuous flow.}
+Both schedules release 600 fish. The time available for maturation and mortality depends on the release date.}
+\TeachingNote{Use an empty lake and measure time from today. Count expected survivors. All fish enter as juveniles. There are no births or migrations. Until slide 127, holding preserves every juvenile.}
 {Ask for a prediction at each date. An early release gives a fish longer to mature and longer to die. Keep both effects in view.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=2}{M. De Corato, earlier English edition, AMM 06, slide 2.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % SLIDE [603] Which fish enter the census?
@@ -1901,12 +1899,12 @@ The two schedules release the same number of fish. The ages of the fish at the c
 \hypertarget{page110}{}\Testata{110}{\insertframetitle}
 \Esempio{%
 Let $J$ count juveniles and $A$ count adults. Each year juveniles mature at rate $0.4$ and both groups die at rate $0.2$ per fish.
-\Equazione{J'=u-0.6J,\qquad A'=0.4J-0.2A.}The batch starts with $J(0)=600$ and $u=0$. The gradual release starts with $J(0)=0$. Both have $A(0)=0$.%
+\Equazione{J'=u-0.6J,\qquad A'=0.4J-0.2A.}The batch starts with $J(0)=600$ and $u=0$. For the stream $J(0)=0$ and $u=300$ on $[0,2)$, zero later. Both have $A(0)=0$.%
 }{\Grafico{603}}{%
 The initial maturation rates are 240 fish per year for the batch and zero for the stream.}
 \TeachingNote{Write the input in fish per year. The two loss terms in the juvenile equation represent maturation and death. Only maturation supplies adults.}
 {Summing gives $(J+A)'=u-0.2(J+A)$. The model follows expected counts and ignores births, crowding and seasonal effects.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=3}{M. De Corato, earlier English edition, AMM 06, slide 3.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % M6.41 One cohort of juveniles
@@ -1925,7 +1923,7 @@ Return to the hatchery. Release one juvenile at time zero with no later input. W
 The juvenile stage supplies adults at rate $0.4j$. A release into this stage cannot produce an adult immediately.}
 \TeachingNote{Interpret a fractional contribution as an expected count per released fish. In a survival model it is the probability of being alive and adult at the census.}
 {Add the balances. The probability of still being alive, in either group, is $e^{-0.2t}$. This gives an independent route to $h$.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=83}{M. De Corato, earlier English edition, AMM 06, slide 83.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % SLIDE [684] The adult response to a single release
@@ -1940,7 +1938,7 @@ Eliminate the juvenile transform and split the two poles.
 At year two the model predicts about 221 adults. The remaining juveniles number about 181.}
 \TeachingNote{Check the sum against $600e^{-0.4}$. It gives 402.19 survivors in total. Rounding each group separately can introduce a discrepancy.}
 {The two exponentials reproduce the calculation in Module 03. Here the response to one juvenile will be used to compare entire schedules.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=84}{M. De Corato, earlier English edition, AMM 06, slide 84.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % M6.42 A constant stream of arrivals
@@ -1952,13 +1950,13 @@ At year two the model predicts about 221 adults. The remaining juveniles number 
 \begin{frame}{Adding cohorts of different ages}
 \hypertarget{page113}{}\Testata{113}{\insertframetitle}
 \Esempio{%
-Now begin with both groups empty. During the first two years the hatchery delivers 300 juveniles per year. Each group released at time $\tau$ has age $t-\tau$ at the census.
+Now begin with both groups empty. During the first two years the hatchery delivers 300 juveniles per year. For a cohort released at $\tau$, the time spent in the lake by the census is $t-\tau$.
 \Equazione{A_2(t)=300\int_0^t h(t-\tau)\,d\tau,\qquad 0\leq t\leq2.}%
 }{\Grafico{685}}{%
-At year one the lake contains cohorts with ages between zero and one year. Their adult contributions differ.}
+Here cohort age means time since release. At year one this ranges from zero to one year.}
 \TeachingNote{Draw rectangles of width one quarter of a year. Each represents 75 incoming juveniles. Multiply by $h$ at the age of the midpoint cohort.}
 {The age variable runs backwards as the arrival time increases. Reversing the endpoints cancels the minus sign from the substitution.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=85}{M. De Corato, earlier English edition, AMM 06, slide 85.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative. \href{\ConvURL}{MIT 18.03SC, Convolution.}}
 \end{frame}
 
 % SLIDE [686] Integrating the cohort response
@@ -1970,10 +1968,10 @@ Define $G(t)$ for nonnegative $t$ by
 \Equazione{G(t)=\int_0^t h(v)\,dv}
 \Equazione{=\frac{1-e^{-0.2t}}{0.2}-\frac{1-e^{-0.6t}}{0.6}.}A constant stream of 300 per year produces $300G(t)$ adults for as long as it continues.%
 }{\Grafico{686}}{%
-By year two all 600 juveniles have entered. The steady stream has produced about 145 adults by that date.}
+By year two all 600 juveniles have entered. About 145 fish are alive as adults on that date.}
 \TeachingNote{Here $G$ is measured in years. Multiplication by fish per year returns a count. The other fish are either juveniles or dead.}
 {A permanent stream would eventually sustain 1000 adults, since $G$ tends to $10/3$. The release in this problem stops after two years.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=86}{M. De Corato, earlier English edition, AMM 06, slide 86.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative. \href{\ConvURL}{MIT 18.03SC, Convolution.}}
 \end{frame}
 
 % M6.43 Stopping the releases
@@ -1991,8 +1989,8 @@ For a stream lasting exactly two years,
 }{\Grafico{687}}{%
 The product describes the same cohorts as the integral on slide 113. The delay removes all arrivals after year two.}
 \TeachingNote{Reserve $H_2(t)$ for the step and $H(s)$ for the transform of the adult response. The subscript on $A_2$ denotes a duration.}
-{The poles of the two stages describe ageing. The exponential in the input transform represents the closing date.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{Distinguish $H_2(t)$, the step at year two, from $H(s)=0.4/[(s+0.6)(s+0.2)]$, the transform of the adult response to one juvenile.}
+{\href{\SourceCourse\#page=87}{M. De Corato, earlier English edition, AMM 06, slide 87.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative. \href{\ConvURL}{MIT 18.03SC, Convolution.}}
 \end{frame}
 
 % SLIDE [688] A moving interval of ages
@@ -2007,7 +2005,7 @@ Put $r=\max(0,t-2)$. Inverting the delayed term gives
 The count remains continuous when releases stop. Its slope is also continuous because $h(0)=0$.}
 \TeachingNote{Differentiate on both sides of year two. The new term on the right is $-300h(t-2)$, which vanishes at the switching instant.}
 {This explains why the adult population can still increase after the last release. Contrast the single stock on slide 86.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=88}{M. De Corato, earlier English edition, AMM 06, slide 88.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative. \href{\ConvURL}{MIT 18.03SC, Convolution.}}
 \end{frame}
 
 % M6.44 Two census dates
@@ -2019,14 +2017,14 @@ The count remains continuous when releases stop. Its slope is also continuous be
 \begin{frame}{The census at year three}
 \hypertarget{page117}{}\Testata{117}{\insertframetitle}
 \Esempio{%
-With a single batch all surviving fish are three years old. The gradual schedule contains ages one to three.
+The batch has spent three years in the lake. For the stream, times since release range from one to three years.
 \Equazione{A_0(3)=600h(3)\approx230.11,}
 \Equazione{A_2(3)=300[G(3)-G(1)]\approx213.12.}The batch is close to its peak. Many later arrivals are still juveniles.%
 }{\Grafico{689}}{%
 At year three a single release gives about 17 more adults than a release spread over two years.}
 \TeachingNote{Keep unrounded values through subtraction. The difference is approximately 16.99 expected adults. The displayed counts are model means.}
 {Ask what happens if the survey is postponed. Follow each cohort through one additional year without adding more fish.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=89}{M. De Corato, earlier English edition, AMM 06, slide 89.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % SLIDE [690] The census at year four
@@ -2034,14 +2032,14 @@ At year three a single release gives about 17 more adults than a release spread 
 \begin{frame}{The census at year four}
 \hypertarget{page118}{}\Testata{118}{\insertframetitle}
 \Esempio{%
-The surviving members of the batch are now four years old. The gradual schedule spans ages two to four.
+Four years have elapsed since the batch entered. Fish from the stream have spent two to four years in the lake.
 \Equazione{A_0(4)=600h(4)\approx215.17,}
 \Equazione{A_2(4)=300[G(4)-G(2)]\approx226.25.}The two-year stream now has the larger adult population.%
 }{\Grafico{690}}{%
 The advantage has changed sign. Continuity guarantees at least one crossing between years three and four.}
 \TeachingNote{The difference in favour of the gradual schedule is about 11.08. This comparison concerns adults, not the combined count of adults and juveniles.}
 {A graph can locate a crossing approximately. To establish uniqueness, simplify the difference after the last delivery.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=90}{M. De Corato, earlier English edition, AMM 06, slide 90.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % M6.45 The crossover and the peaks
@@ -2059,7 +2057,7 @@ For $t\geq2$, averaging $e^{-at}$ over the preceding two years multiplies it by 
 This is the only positive crossing. Before year two the released fraction is smaller and $h$ is increasing.}
 \TeachingNote{The full difference divided by 600 is $(c_{0.2}-1)e^{-0.2t}-(c_{0.6}-1)e^{-0.6t}$. Both coefficients are positive.}
 {For $0<t\leq2$, the integral is strictly less than $t h(t)$ since $h$ increases up to $\log(3)/0.4$. Thus $A_2(t)<A_0(t)$ there. Both are zero at time zero.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=91}{M. De Corato, earlier English edition, AMM 06, slide 91.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % SLIDE [692] The two dates of maximum abundance
@@ -2074,7 +2072,7 @@ For the batch, $h'(t)=0$ gives $t_0=\log(3)/0.4$. After year two,
 The batch peaks at about 231 adults at year 2.75. The stream peaks at about 226 at year 3.88.}
 \TeachingNote{The adult response is positive for positive ages. The gradual count therefore increases until releases stop. The later derivative changes sign once from positive to negative.}
 {Each peak occurs when maturation balances adult mortality, $0.4J=0.2A$. The crossing of the two schedules involves no such balance.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=92}{M. De Corato, earlier English edition, AMM 06, slide 92.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % M6.46 Expected time as an adult
@@ -2092,7 +2090,7 @@ Integrating an adult count over time gives adult-years. One juvenile contributes
 Each schedule yields 2000 expected adult-years over an unlimited horizon. Their census counts can still differ.}
 \TeachingNote{The input transform has a removable singularity at zero. Evaluate it as the integral of the input or use the limit of the exponential difference.}
 {Integrating $J'$ over all time gives total expected juvenile exposure $600/0.6$. Multiplying by $0.4$ gives 400 expected maturations.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=93}{M. De Corato, earlier English edition, AMM 06, slide 93.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % SLIDE [694] A probability interpretation
@@ -2106,7 +2104,7 @@ Assume constant competing rates for maturation and juvenile death. The probabili
 Among 600 juveniles we expect 400 to mature. Their combined expected time as adults is $400\times5$ years.}
 \TeachingNote{The individual interpretation assumes constant transition hazards and no return to the juvenile state. A random lifetime is different from the smooth expected count.}
 {The mean adult lifetime follows by integrating the survival function $e^{-0.2t}$. This connects occupancy integrals to waiting times in a stochastic model.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=94}{M. De Corato, earlier English edition, AMM 06, slide 94.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % M6.47 Checking the prediction
@@ -2121,10 +2119,10 @@ Among 600 juveniles we expect 400 to mature. Their combined expected time as adu
 Split the two years into $n$ equal intervals. At each midpoint $\tau_k=(k-1/2)2/n$ release $600/n$ fish. For $t\geq2$,
 \Equazione{A_{2,n}(t)=\frac{600}{n}\sum_{k=1}^n h(t-\tau_k).}At year four these sums approach $226.2485$.%
 }{\Grafico{695}}{%
-Doubling the number of batches tests the integration error. The limiting prediction still depends on the assumed rates.}
+These are integration weights. At $n=16$ each midpoint represents 37.5 fish in the model. A real release needs whole fish.}
 \TeachingNote{Use the midpoint formula with 2, 4, 8 and 16 intervals. For a smooth integrand the leading error decreases approximately by a factor of four on doubling.}
 {The laboratory also solves the differential equations directly. Its integrator ends one time step exactly at the input switch before starting the next interval.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=95}{M. De Corato, earlier English edition, AMM 06, slide 95.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % SLIDE [696] What changes if releases last one year?
@@ -2138,7 +2136,7 @@ Spread the same 600 juveniles uniformly over $d>0$ years. The arrival rate becom
 Extending the release to three years reduces the year-four count to about $216.70$. A longer release need not help.}
 \TeachingNote{Keep the total amount fixed. Increasing the duration without reducing the rate would change two assumptions at once.}
 {As $d$ tends to zero the moving average tends to $600h(t)$ for positive $t$. This recovers the single batch as a limiting case.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=96}{M. De Corato, earlier English edition, AMM 06, slide 96.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % M6.48 Choosing a release date
@@ -2150,14 +2148,14 @@ Extending the release to three years reduces the year-four count to about $216.7
 \begin{frame}{Can a delayed batch do better?}
 \hypertarget{page125}{}\Testata{125}{\insertframetitle}
 \Esempio{%
-Allow a single batch at time $\tau$ before the year-four census. Suppose the hatchery can hold every juvenile without loss or cost. The census then records
+Choose a release time $0\le\tau\le4$ for one batch. Suppose the hatchery can hold every juvenile without loss or cost. The census then records
 \Equazione{600h(4-\tau).}The best age is $\log(3)/0.4$. The corresponding release date is
 \Equazione{4-\frac{\log 3}{0.4}\approx1.253\ \text{years}.}%
 }{\Grafico{697}}{%
 The delayed batch gives about 231 adults at year four. Its advantage depends on the holding assumptions.}
 \TeachingNote{Any schedule of 600 releases produces a weighted sum of per-fish contributions bounded above by the maximum of $h$. A single batch at the best age attains this bound.}
 {Holding losses, maturation before release, capacity limits or density dependence change this optimisation problem. The original two schedules were more restrictive.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=97}{M. De Corato, earlier English edition, AMM 06, slide 97.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % SLIDE [698] Which schedule meets the objective?
@@ -2171,7 +2169,7 @@ Return to the two original options. A year-three survey favours the batch. A yea
 The choice depends on what the census measures and when it takes place. The total release alone cannot settle it.}
 \TeachingNote{Ask for a recommendation with the objective stated explicitly. A student who chooses the stream for year four should be able to explain why it loses at year three.}
 {The model is linear and time invariant. Seasonal survival could give two fish of the same age different prospects, invalidating a single age-dependent response.}
-{\href{\CourseFive}{M. De Corato, AMM source lecture 05, pp. 9–12.} \href{\CourseThree}{AMM source lecture 03, pp. 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\SourceCourse\#page=98}{M. De Corato, earlier English edition, AMM 06, slide 98.} \href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % M6.63 Survival during a delay
@@ -2182,16 +2180,16 @@ The choice depends on what the census measures and when it takes place. The tota
 \pdfbookmark[2]{What if waiting has a cost?}{topic127}
 \begin{frame}{What if waiting has a cost?}
 \hypertarget{page127}{}\Testata{127}{\insertframetitle}
-\Esempio{The year-four census previously assumed that all juveniles survived in the hatchery. Suppose instead that holding for $\tau$ years leaves a fraction $e^{-m\tau}$ alive.\Equazione{A(4,\tau)=600e^{-m\tau}h(4-\tau).}For $m=0.1$ compare release today with waiting one year.}{\Grafico{holding}}{Immediate release gives about 215 adults. Waiting one year gives about 208. The survival cost can reverse the preferred schedule.}
-\LectureNote{The age response $h(u)=e^{-0.2u}-e^{-0.6u}$ applies after release. Count the holding interval only once. The additional rate is an illustrative assumption.}{For $m=0$ a one-year delay gives about 230 adults. Keep the two survival factors separate when testing a change in policy.}{\href{\Earlier}{AMM 04, juvenile and adult balances, slides 11–14.} The extra holding loss and the census dates are illustrative assumptions.}
+\Esempio{The year-four census previously assumed that all juveniles survived in the hatchery. Suppose instead that holding for $\tau$ years leaves a fraction $e^{-m\tau}$ alive.\Equazione{A(4,\tau)=600e^{-m\tau}h(4-\tau).}For $m=0.1$ per year compare release today with waiting one year.}{\Grafico{holding}}{Immediate release gives about 215 adults. Waiting one year gives about 208. The survival cost can reverse the preferred schedule.}
+\LectureNote{The age response $h(u)=e^{-0.2u}-e^{-0.6u}$ applies after release. Count the holding interval only once. The additional rate is an illustrative assumption.}{For $m=0$ a one-year delay gives about 230 adults. Keep the two survival factors separate when testing a change in policy.}{\href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % SLIDE [optimal] Where is the best release date?
 \pdfbookmark[2]{Where is the best release date?}{topic128}
 \begin{frame}{Where is the best release date?}
 \hypertarget{page128}{}\Testata{128}{\insertframetitle}
-\Esempio{For a census at $T$ write $u=T-\tau$. Up to a constant the expected count is\Equazione{e^{-(0.2-m)u}(1-e^{-0.4u}).}If $0\le m<0.2$, set the derivative to zero and solve for the best age.}{\Grafico{optimal}}{The unconstrained age is $\ln[(0.6-m)/(0.2-m)]/0.4$. Use the smaller of this age and $T$. At $T=4$ and $m=0.1$, release immediately.}
-\LectureNote{At $m=0.1$ the free optimum is $\ln5/0.4$, just over four years. Releasing before time zero is infeasible. For $m\ge0.2$ both factors are nondecreasing in age.}{State the feasible interval first. Solving an unconstrained derivative equation alone can suggest an impossible release date.}{\href{\Earlier}{AMM 04, juvenile and adult balances, slides 11–14.} The extra holding loss and the census dates are illustrative assumptions.}
+\Esempio{For a census at $T>0$ let $u=T-\tau$ with $0\le u\le T$. The count is proportional to\Equazione{e^{-(0.2-m)u}(1-e^{-0.4u}).}For $m\ge0.2$ this increases with $u$. For $0\le m<0.2$ find the stationary point.}{\Grafico{optimal}}{For $m<0.2$, take the smaller of $T$ and $\ln[(0.6-m)/(0.2-m)]/0.4$. At $T=4$ and $m=0.1$, release immediately.}
+\LectureNote{At $m=0.1$ the free optimum is $\ln5/0.4$, just over four years. Releasing before time zero is infeasible. For $m\ge0.2$ both factors are nondecreasing in age.}{A delay helps only if the log derivative at $u=T$ is negative. This gives $m<0.2-0.4/(e^{0.4T}-1)$. For $T=4$ the threshold is about $0.09881$ per year. A nonpositive threshold rules out delay for every $m\ge0$.}{\href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % M6.64 An observation or an integral
@@ -2203,7 +2201,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \begin{frame}{Adult-years before a deadline}
 \hypertarget{page129}{}\Testata{129}{\insertframetitle}
 \Esempio{The batch yields $600h(t)$ adults at time $t$. Count every adult-year accumulated before the year-four survey.\Equazione{B(4)=600\int_0^4 h(u)\,du=600G(4).}Does the same date maximise this area and the final count?}{\Grafico{area}}{A delay shortens the integration interval. With costless holding the area is largest for immediate release, while the point count favours a delay.}
-\LectureNote{For a release at $\tau$ the accumulated total is $600G(4-\tau)$. Its derivative with respect to the delay is $-600h(4-\tau)$, negative before the deadline.}{The infinite-horizon area is independent of delay when holding is costless. Specify the horizon and the units before deciding which comparison to make.}{\href{\Earlier}{AMM 04, juvenile and adult balances, slides 11–14.} The extra holding loss and the census dates are illustrative assumptions.}
+\LectureNote{For a release at $\tau$ the accumulated total is $600G(4-\tau)$. Its derivative with respect to the delay is $-600h(4-\tau)$, negative before the deadline.}{The infinite-horizon area is independent of delay when holding is costless. Specify the horizon and the units before deciding which comparison to make.}{\href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % SLIDE [audit] Which record should the hatchery keep?
@@ -2211,7 +2209,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \begin{frame}{Which record should the hatchery keep?}
 \hypertarget{page130}{}\Testata{130}{\insertframetitle}
 \Esempio{Use the costless model and compare a batch today with a batch one year later. Keep the year-four adult count and the accumulated adult-years in different columns.}{\Grafico{audit}}{The delayed batch has more adults at year four. The immediate batch has contributed more adult-years by that date. Both lifetime totals are 2,000 adult-years.}
-\LectureNote{For the delayed trial, shift the input by one year in the transform. Its factor $e^{-s}$ is one at $s=0$, so the lifetime area stays fixed.}{Ask the class to express each claim as an equation. In Module 06 the same balances can be approximated in time steps and tested against these exact predictions.}{\href{\Earlier}{AMM 04, juvenile and adult balances, slides 11–14.} The extra holding loss and the census dates are illustrative assumptions.}
+\LectureNote{For the delayed trial, shift the input by one year in the transform. Its factor $e^{-s}$ is one at $s=0$, so the lifetime area stays fixed.}{Ask the class to express each claim as an equation. In Module 06 the same balances can be approximated in time steps and tested against these exact predictions.}{\href{\Earlier\#page=11}{Current AMM 04, slides 11–14.} Release schedules and census dates are illustrative.}
 \end{frame}
 
 % E5.01 An initially falling motion
@@ -2294,8 +2292,8 @@ The choice depends on what the census measures and when it takes place. The tota
 \pdfbookmark[2]{Resonance at frequency two}{topic137}
 \begin{frame}{Resonance at frequency two}
 \hypertarget{page137}{}\Testata{137}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 13.}} Solve $x''+4x=\cos2t$ from rest. Show the inversion step and evaluate the velocity at $t=\pi$.\par\smallskip The transform is $s/(s^2+4)^2$. Differentiate $2/(s^2+4)$ and multiply by $-1/4$. This gives $x=t\sin(2t)/4$ and $x'(\pi)=\pi/2$.}{\Grafico{649}}{Both initial data vanish. Differentiating twice gives $x''+4x=\cos2t$.}
-\BoardNote{Keep the original oscillator and the differentiated transform on the board. Compare with the convolution in Module 04.}{The numerator of the sine transform is two. Omitting it doubles the response.}{Both initial data vanish. Differentiating twice gives $x''+4x=\cos2t$.}{Exercise 13, lecture slide 59.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 13.}} Solve $x''+4x=\cos2t$ from $(0,0)$. Show the inversion step and evaluate the velocity at $t=\pi$.\par\smallskip The transform is $s/(s^2+4)^2$. Differentiate $2/(s^2+4)$ and multiply by $-1/4$. This gives $x=t\sin(2t)/4$ and $x'(\pi)=\pi/2$.}{\Grafico{649}}{Both initial data vanish. Differentiating twice gives $x''+4x=\cos2t$.}
+\BoardNote{Keep the original oscillator and the differentiated transform on the board. Compare with the convolution in Module 04.}{The negative derivative of $2/(s^2+4)$ gives $4s/(s^2+4)^2$. Divide by four to recover $X$.}{Both initial data vanish. Differentiating twice gives $x''+4x=\cos2t$.}{Exercise 13, lecture slide 59.}
 \end{frame}
 
 % E5.15 A convergence boundary
@@ -2319,7 +2317,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \begin{frame}{A double factor}
 \hypertarget{page139}{}\Testata{139}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} Invert $F=(3s+5)/[(s+1)^2(s+2)]$. Determine both terms from the double pole.\par\smallskip Let $Q=(s+1)^2F$. Then $Q(-1)=2$ and $Q'(-1)=1$. The residue at $-2$ is $-1$, so $f=(1+2t)e^{-t}-e^{-2t}$.}{\Grafico{627}}{The initial value is zero and the slope is three, agreeing with $F\sim3/s^2$.}
-\BoardNote{Expand $Q$ to first order at the double pole. Divide by the square only after writing both coefficients.}{The value of $Q$ gives the double term. Its derivative gives the simple term.}{The initial value is zero and the slope is three, agreeing with $F\sim3/s^2$.}{Exercise 18, lecture slide 39.}
+\BoardNote{Expand $Q$ to first order at the double pole. Divide by the square only after writing both coefficients.}{The value of $Q$ gives the double term. Its derivative gives the simple term.}{The initial value is zero and the slope is three, agreeing with $F\sim3/s^2$.}{Exercise 18, lecture slide 40.}
 \end{frame}
 
 % E5.19 A shifted quadratic
@@ -2354,7 +2352,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \pdfbookmark[2]{Two transformed balances}{topic142}
 \begin{frame}{Two transformed balances}
 \hypertarget{page142}{}\Testata{142}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 24.}} Equal tanks exchange dye at $k=0.1$ per minute. Transform $x'=k(y-x)$, $y'=k(x-y)$ from $(8,2)$ grams and recover both masses.\par\smallskip The determinant is $s(s+0.2)$. The numerators are $8s+1$ and $2s+1$. The inverse masses are $5+3e^{-0.2t}$ and $5-3e^{-0.2t}$ grams.}{\Grafico{tankinv}}{The sum stays at ten. At zero the two slopes are $-0.6$ and $0.6$ grams per minute.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 24.}} Two mixed 100 L tanks exchange 10 L/min each way, so $k=0.1$ per minute. Transform $x'=k(y-x)$, $y'=k(x-y)$ from $(8,2)$ grams and recover both masses.\par\smallskip The determinant is $s(s+0.2)$. The numerators are $8s+1$ and $2s+1$. The inverse masses are $5+3e^{-0.2t}$ and $5-3e^{-0.2t}$ grams.}{\Grafico{tankinv}}{The sum stays at ten. At zero the two slopes are $-0.6$ and $0.6$ grams per minute.}
 \BoardNote{Label the rows by origin and destination. Recover the same answer by addition and subtraction.}{Incoming fluxes acquire minus signs on the left of the transformed equations.}{The sum stays at ten. At zero the two slopes are $-0.6$ and $0.6$ grams per minute.}{Exercise 24, lecture slide 77.}
 \end{frame}
 
@@ -2366,7 +2364,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \pdfbookmark[2]{Which measurement identifies the pump?}{topic143}
 \begin{frame}{Which measurement identifies the pump?}
 \hypertarget{page143}{}\Testata{143}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 25.}} A sensor records two masses with a constant sum of ten grams. Their difference falls from 6 to 1 gram in $5\ln6$ minutes. Infer the common rate $k$.\par\smallskip Subtract the transformed balances to obtain $D=6/(s+2k)$. Thus $6e^{-2k(5\ln6)}=1$ and $k=0.1$ per minute.}{\Grafico{contrast}}{At the stated time the two masses are 5.5 and 4.5 grams.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 25.}} Two equal tanks exchange dye at rate $k$ each way. They contain ten grams in total. Their difference falls from 6 to 1 gram in $5\ln6$ minutes. Infer the common rate $k$.\par\smallskip Subtract the transformed balances to obtain $D=6/(s+2k)$. Thus $6e^{-2k(5\ln6)}=1$ and $k=0.1$ per minute.}{\Grafico{contrast}}{At the stated time the two masses are 5.5 and 4.5 grams.}
 \BoardNote{Repeat with equal initial masses. Ask whether the rate can still be measured.}{The total sensor alone cannot determine $k$.}{At the stated time the two masses are 5.5 and 4.5 grams.}{Exercise 25, lecture slide 78.}
 \end{frame}
 
@@ -2390,8 +2388,8 @@ The choice depends on what the census measures and when it takes place. The tota
 \pdfbookmark[2]{The census changes the decision}{topic145}
 \begin{frame}{The census changes the decision}
 \hypertarget{page145}{}\Testata{145}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 36.}} Compare a batch of 600 fish today with 300 per year for two years. Use $h$ from exercise 35. Which schedule gives more adults at years three and four?\par\smallskip For $t\ge2$ compare $600h(t)$ with $300\int_{t-2}^t h(u)\,du$. The counts at three are 230.11 and 213.12. At four they are 215.17 and 226.25.}{\Grafico{690}}{Both schedules release 600 fish. The sign of the difference reverses between the two dates.}
-\BoardNote{Mark the oldest and youngest cohort on the time axis before integrating.}{The integration limits describe ages at the census, not the dates of release.}{Both schedules release 600 fish. The sign of the difference reverses between the two dates.}{Exercise 36, lecture slide 118.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 36.}} Compare a batch of 600 fish today with 300 per year for two years. Use $h(u)=e^{-0.2u}-e^{-0.6u}$. Which schedule gives more adults at years three and four?\par\smallskip For $t\ge2$ compare $600h(t)$ with $300\int_{t-2}^t h(u)\,du$. The counts at three are 230.11 and 213.12. At four they are 215.17 and 226.25.}{\Grafico{690}}{Both schedules release 600 fish. The sign of the difference reverses between the two dates.}
+\BoardNote{Mark the oldest and youngest cohort on the time axis before integrating.}{The limits give the shortest and longest times since release.}{Both schedules release 600 fish. The sign of the difference reverses between the two dates.}{Exercise 36, lecture slide 118.}
 \end{frame}
 
 % E5.39 Losses before release
@@ -2402,7 +2400,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \pdfbookmark[2]{Losses before release}{topic146}
 \begin{frame}{Losses before release}
 \hypertarget{page146}{}\Testata{146}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 39.}} A hatchery keeps a fraction $e^{-0.1\tau}$ alive through a delay $\tau$. For a year-four census maximise $600e^{-0.1\tau}h(4-\tau)$ over $0\le\tau\le4$.\par\smallskip Put $u=4-\tau$. Up to a constant the objective is $e^{-0.1u}-e^{-0.5u}$. It rises until $u=\ln5/0.4>4$. The feasible maximum is at $\tau=0$.}{\Grafico{optimal}}{At zero delay the count is about 215.17. After one year of waiting it is about 208.21.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 39.}} Let $h(u)=e^{-0.2u}-e^{-0.6u}$. With a holding loss of 0.1 per year maximise $600e^{-0.1\tau}h(4-\tau)$ over $0\le\tau\le4$.\par\smallskip Put $u=4-\tau$. Up to a constant the objective is $e^{-0.1u}-e^{-0.5u}$. It rises until $u=\ln5/0.4>4$. The feasible maximum is at $\tau=0$.}{\Grafico{optimal}}{At zero delay the count is about 215.17. After one year of waiting it is about 208.21.}
 \BoardNote{Write the feasible interval in the new variable before differentiating.}{The unconstrained optimum would require a release before the start.}{At zero delay the count is about 215.17. After one year of waiting it is about 208.21.}{Exercise 39, lecture slide 128.}
 \end{frame}
 
@@ -2551,7 +2549,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \begin{frame}{Readings and source examples}
 \hypertarget{page153}{}\Testata{153}{\insertframetitle}
 \begin{PaginaACQ}
-\SourceRow{184}{Course}{\href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations}}{43}{Slide 43}
+\SourceRow{184}{Course}{\href{\SourceCourse}{M. De Corato, Laplace transforms, earlier English edition (AMM 06)}}{43}{Slide 43}
 \SourceRow{238}{1812}{\href{\HistoryURL}{MacTutor, Probability generating functions}}{5}{Slide 05}
 \SourceRow{292}{NIST}{\href{\IntegralURL}{Digital Library of Mathematical Functions, Integral Transforms}}{10}{Slide 10}
 \SourceRow{346}{Data}{\href{\IVPURL}{P. Dawkins, Initial value problems with Laplace transforms}}{21}{Slide 21}
@@ -2561,8 +2559,8 @@ The choice depends on what the census measures and when it takes place. The tota
 \SourceRow{562}{Lab}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/05/Laboratorio/laplace.py}{Module 05, numerical checks and the hatchery census}}{119}{Slide 119}
 \Scrivi{52}{609}{19.5}{secondario}{Select a title for the source or a page number for the example. Further references appear in the teaching notes.}
 \end{PaginaACQ}
-\LectureNote{The source lecture begins with ten decompositions on pp. 3–16. It presents transform pairs on pp. 17–25 and thirteen initial value examples on pp. 27–43. Use the same example numbers in the problem booklet.}
-{The adjustment examples refer to pp. 49–56. The two-tank model uses data from Module 04. The hatchery calculations use illustrative demographic rates.}
+\LectureNote{The linked English edition numbers Laplace transforms as Module 06. The current Module 06 covers Euler steps. Use the source guide for the historical numbering of Exercises 1–13.}
+{For the tank data see current Module 04, slides 83–90. The hatchery uses the rates on slides 11–14 of that module and adds illustrative release schedules.}
 {Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 7. The source lectures retain their earlier numbering.}
 \end{frame}
 \end{document}

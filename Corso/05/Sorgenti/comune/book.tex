@@ -29,7 +29,7 @@
 \input{comune/grafici.tex}
 \input{comune/transforms.tex}
 \newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
-\hypersetup{pdftitle={AMM 05. Laplace transforms. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\hypersetup{pdftitle={AMM 05. Laplace transforms. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-GB},pdfstartview=FitH}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
@@ -44,10 +44,13 @@
 \newcommand{\lead}[1]{{\displayfont\large\color{primary}#1\par}\vspace{4pt}}
 \newcommand{\E}[1]{\hyperlink{ex#1}{\textcolor{primary}{\textbf{#1}}}}
 \newcommand{\entry}[3]{\hyperlink{ex#1}{\makebox[52pt][l]{\ttfamily\color{primary}#2}#3\hfill{\small\ttfamily\color{dimline}p.\ \the\numexpr(#1-1)/2+3\relax}}\par\vspace{6pt}\ruleline\vspace{6pt}}
-\newcommand{\studentgrid}{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\newcommand{\studentgrid}[1]{\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
 \draw[thinrule,step=.5] (0,0) grid (5.5,4.5);
-\draw[dimline,->] (0,0)--(5.77,0);
-\draw[dimline,->] (0,0)--(0,4.77);
+\def\hor{0}\def\vert{0}
+\foreach \ex in {2,3,5,8,12,13,16,19,21,22,23,29}{\ifnum#1=\ex\relax\xdef\hor{2}\fi}
+\foreach \ex in {5}{\ifnum#1=\ex\relax\xdef\vert{2.5}\fi}
+\draw[dimline,->] (0,\hor)--(5.77,\hor);
+\draw[dimline,->] (\vert,0)--(\vert,4.77);
 \end{tikzpicture}}
 \newcommand{\promptlabel}[1]{{\ttfamily\fontsize{9}{11}\selectfont\color{secondary}#1}\quad}
 \newcommand{\Problem}[8]{%
@@ -67,7 +70,7 @@
 \fi
 \end{minipage}\hfill
 \begin{minipage}[c]{.39\linewidth}\centering
-\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid\fi}
+\resizebox{\linewidth}{!}{\ifanswers\Grafico{\explot}\else\studentgrid{#1}\fi}
 \end{minipage}\par\vfill
 \ifanswers{\small\textcolor{dimline}{See slide #7.\hfill\hyperlink{ex#1}{Exercise #1}}}\else
 {\small\color{dimline}Check\quad\textcolor{thinrule}{\rule{.895\linewidth}{.6pt}}}\fi
@@ -84,7 +87,7 @@ Use the one-sided transform. Write the initial data beside the differential equa
 \fi\par
 \vspace{19pt}\lead{Problem class}
 Start with the free motion in \E{1}. Compare the forcing in \E{2}, \E{10} and \E{13}. Use \E{3} for a pair of masses and \E{4} to test the sign of the initial term.\par\medskip
-Check the long-time prediction in \E{6}. Test the integral in \E{15}, invert the fractions in \E{18} and \E{19}, then change the initial velocity in \E{21}. Follow the dye in \E{24} and \E{25}. Time the second kick in \E{29}. In \E{36} and \E{39}, compare release policies at a fixed census date.\par
+Check the long-time prediction in \E{6}. Test the integral in \E{15}, invert the fractions in \E{18} and \E{19}, then change the initial velocity and displacement in \E{21}. Follow the dye in \E{24} and \E{25}. Time the second kick in \E{29}. In \E{36} and \E{39}, compare release policies at a fixed census date.\par
 \vspace{18pt}\lead{Find a problem}
 \entry{1}{01–08}{Free motion, forcing and two coupled masses}
 \entry{9}{09–16}{Ramps, resonance and the defining integral}
@@ -92,14 +95,14 @@ Check the long-time prediction in \E{6}. Test the integral in \E{15}, invert the
 \entry{25}{25–32}{Tank measurements, delayed inputs and investment}
 \entry{33}{33–40}{Final values, cohort survival and release dates}
 \vspace{12pt}\lead{A measurement to discuss}
-Two tanks hold ten grams of dye between them. The total stays fixed for every pump setting. Which single measurement would distinguish slow exchange from fast exchange?
+Exercises 13 and 21 use the same force. Subtract the two motions. Which initial displacement and velocity can you recover from the difference?
 \vfill{\small\color{dimline}Select an exercise number to open its page. The rates and cohort sizes in the population examples are illustrative.}\par
 \footrow
 \hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
 \headrow{REFERENCE SHEET}
 \SectionTitle{Five checks}
 \lead{1\quad Check convergence before integrating by parts}
-For a piecewise continuous function of exponential order $a$ the defining integral converges absolutely for $\operatorname{Re}s>a$. With sufficient regularity and growth bounds on the derivatives,
+For a piecewise continuous function of exponential order $a$ the defining integral converges absolutely for $\operatorname{Re}s>a$. Take $x,x'$ continuous and $x''$ piecewise continuous, all of exponential order. For sufficiently large $\Re s$,
 \[
  X(s)=\int_0^\infty e^{-st}x(t)\,dt,\qquad
  \mathcal L\{x''\}=s^2X(s)-sx(0)-x'(0).
@@ -112,14 +115,14 @@ Write the denominator as $(s+a)^2+b^2$ with $b>0$. Match both coefficients.
 \]
 For a double pole, $1/(s+a)^2$ gives $t e^{-at}$. Check the initial slope.\par\vspace{10pt}
 \lead{3\quad Start the clock at the input time}
-For a delay $d\ge0$, the transform of $H(t-d)f(t-d)$ is $e^{-ds}F(s)$. If $h$ is the impulse response of a causal linear time-invariant system, the response from rest is
+For a delay $d\ge0$, the transform of $H(t-d)f(t-d)$ is $e^{-ds}F(s)$. If $h$ is the impulse response of a causal linear time-invariant system, the response from the zero state is
 \[
  (h*f)(t)=\int_0^t h(t-u)f(u)\,du.
 \]
 \lead{4\quad Inspect the poles before taking a limit}
-For a strictly proper rational $X$, cancel common factors. If every pole of $sX(s)$ has negative real part, then $\lim_{t\to\infty}x(t)=\lim_{s\to0}sX(s)$. Check for oscillations before using the formula.\par\vspace{12pt}
+Take the continuous inverse of a strictly proper rational $X$. Cancel common factors. If every pole of $sX(s)$ has negative real part, then $\lim_{t\to\infty}x(t)=\lim_{s\to0}sX(s)$. Check for oscillations before using the formula.\par\vspace{12pt}
 \lead{5\quad Distinguish age from calendar time}
-A batch released at date $u$ has age $T-u$ at census time $T$. With $h$ now denoting the expected number of adults per released juvenile, $N$ juveniles and a holding loss rate $m$, the count is $Ne^{-mu}h(T-u)$ for $0\le u\le T$. Compare interior candidates with both endpoints.\par
+A batch released at $u$ has spent $T-u$ years in the lake by census time $T$. With $h$ now denoting the expected number of adults per released juvenile, $N$ juveniles and a holding loss rate $m$, the count is $Ne^{-mu}h(T-u)$ for $0\le u\le T$. Compare interior candidates with both endpoints.\par
 \vfill\ruleline\vspace{10pt}{\small\color{dimline}A census gives an expected count. Integrating the count over time gives adult-years.}\par
 \footrow
 \input{comune/problems.tex}

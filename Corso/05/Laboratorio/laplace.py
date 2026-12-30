@@ -1,7 +1,7 @@
-"""Module 05. Run with Python 3.8+ from the course root. No third-party packages."""
+"""Module 05. Run with Python 3.8+ from the module directory. No third-party packages."""
 import csv
 from fractions import Fraction
-from math import cos, exp, expm1, isclose, log, pi, sin
+from math import cos, exp, expm1, isclose, isfinite, log, pi, sin
 from pathlib import Path
 import sys
 
@@ -9,8 +9,27 @@ TOTAL = 600
 CENSUSES = (0, 1, 2, log(3)/.4, 3, 4, 5, 6, 8, 10)
 
 
+def _nonnegative(*values):
+    if any(not isfinite(x) or x < 0 for x in values):
+        raise ValueError('Expected finite nonnegative times or rates')
+
+
+def _steps(n):
+    if type(n) is not int or n <= 0:
+        raise ValueError('Use a positive integer number of steps')
+
+
+def spring(t, x0=1., v0=-1.):
+    """Free and forced displacements followed by their velocities."""
+    _nonnegative(t)
+    c, s = cos(2*t), sin(2*t)
+    return (x0*c + v0*s/2, t*s/4, -2*x0*s + v0*c, s/4 + t*c/2)
+
+
 def cohort(age):
     """Expected adults per juvenile, with time in years."""
+    if not isfinite(age):
+        raise ValueError('Time must be finite')
     if age < 0:
         return 0.
     return exp(-.2*age) * -expm1(-.4*age)
@@ -18,16 +37,21 @@ def cohort(age):
 
 def adults(t, duration=0.):
     """Uniform releases over [0, duration]. Zero duration means a batch."""
-    if t < 0 or duration < 0:
-        raise ValueError('Time and release duration must be nonnegative')
+    _nonnegative(t, duration)
     if duration == 0:
         return TOTAL * cohort(t)
-    width = min(t, duration)
-    if not width:
+    w = min(t, duration)
+    if not w:
         return 0.
-    def average(rate):
-        return exp(-rate * (t-width)) * -expm1(-rate*width)/(rate*width)
-    return TOTAL * width/duration * (average(.2)-average(.6))
+    # Average h over elapsed times [t-w,t]. Factor 1-r**3 before
+    # subtracting the two exponential means, with r = exp(-.2*w).
+    z = .2*w
+    q = -expm1(-z)
+    mean = q/z if z else 1.
+    youngest = t-w
+    p = exp(-.2*youngest)
+    gap = -expm1(-.4*youngest) + p*p*q*(3-q)/3
+    return TOTAL*(w/duration)*p*mean*gap
 
 
 def peaks():
@@ -40,12 +64,16 @@ def crossover():
 
 def midpoint(t, n):
     """Midpoint sum, with n intervals over the elapsed part of the stream."""
+    _nonnegative(t)
+    _steps(n)
     width = min(2, t)/n
     return 300*width*sum(cohort(t-(k+.5)*width) for k in range(n))
 
 
 def integrate(t, duration, steps):
     """Fourth-order Runge–Kutta on each side of the discontinuity."""
+    _nonnegative(t, duration)
+    _steps(steps)
     j, a = (0., 0.) if duration else (float(TOTAL), 0.)
     def rate(j, a, u):
         return u-.6*j, .4*j-.2*a
@@ -66,18 +94,20 @@ def integrate(t, duration, steps):
 
 
 def fractions():
-    """Exact evaluations at enough regular points to test all ten identities."""
+    """Exact evaluations at enough regular points to test twelve rational identities."""
     for s in map(Fraction, range(3, 12)):
         a, b, q, r = s+1, s+2, s*s+1, s*s+4
         checks = [
             (5/(a*b), 5/a-5/b), ((2*s+1)/((s-1)*b), 1/(s-1)+1/b),
             ((s+4)/(s*b), 2/s-1/b), (1/(s*a*a), 1/s-1/a-1/a**2),
             ((s*s+3*s+5)/a, s+2+3/a), ((s*s+s+2)/(a*q), 1/a+1/q),
+            ((3*s+7)/(s*a), 7/s-4/a),
+            ((2*s+7)/(s*s+4*s+13), 2*b/(b*b+9)+3/(b*b+9)),
             (3/(q*r), 1/q-1/r), (1/(s*q), 1/s-s/q),
             (1/(s*s*a), -1/s+1/s**2+1/a), ((3*s+5)/(a*a*b), 1/a+2/a**2-1/b)]
         for n, (left, right) in enumerate(checks, 1):
             assert left == right, (n, s)
-    print('10 partial fractions checked with exact rational arithmetic.')
+    print('12 rational identities checked with exact rational arithmetic.')
 
 
 def equations():
@@ -116,7 +146,7 @@ def equations():
                 assert abs(v-v0) < 1e-7
             scale = 1+abs(a*acc)+abs(b*v)+abs(c*z)
             assert abs(a*acc+b*v+c*z-u(t))/scale < 2e-7, (name,t)
-    print('13 IVPs (both coordinates of Example 3) and five adjustment models checked.')
+    print('13 IVPs (both coordinates of Exercise 3) and five adjustment models checked.')
 
 
 def transform_pairs():
@@ -181,36 +211,64 @@ def run():
 
 def weighted_record(s, T):
     """Integral of exp((2-s)t) over the finite record [0,T]."""
+    _nonnegative(T)
+    if not isfinite(s):
+        raise ValueError('Weight must be finite')
     return T if s == 2 else -expm1(-(s-2)*T)/(s-2)
 
 
 def near_poles(t, delta):
     """Continuous divided difference at coalescing poles."""
-    return t*exp(-t) if delta == 0 else exp(-t)*(-expm1(-delta*t))/delta
+    _nonnegative(t)
+    if not isfinite(delta) or delta <= -1:
+        raise ValueError('The second rate must be finite and positive')
+    if not delta:
+        return t*exp(-t)
+    # Factor out the slower exponential, also for negative gaps.
+    return exp(-(1+min(0.,delta))*t)*(-expm1(-abs(delta)*t)/abs(delta))
 
 
 def census(T, delay, m):
+    _nonnegative(T, delay, m)
     if not 0 <= delay <= T or m < 0:
         raise ValueError('Require 0 <= delay <= T and m >= 0')
     return TOTAL*exp(-m*delay)*cohort(T-delay)
 
 
 def optimal_delay(T, m):
-    if m < 0 or T < 0:
-        raise ValueError('Negative holding rate or time')
+    _nonnegative(T, m)
     return 0. if m >= .2 else max(0., T-log((.6-m)/(.2-m))/.4)
 
 
 def adult_years(age):
-    return TOTAL*(-expm1(-.2*age)/.2+expm1(-.6*age)/.6)
+    """Finite adult-years for an immediate batch of 600."""
+    _nonnegative(age)
+    q = -expm1(-.2*age)
+    return TOTAL*(5/3)*q*q*(3-q)
+
+
+def critical_loss(T):
+    """Delay helps exactly for 0 <= m < this threshold (zero if empty)."""
+    _nonnegative(T)
+    if T <= peaks()[0]:
+        return 0.
+    return .2-.4*exp(-.4*T)/(-expm1(-.4*T))
 
 
 def quadrature(f, T, n=16000):
+    _nonnegative(T)
+    _steps(n)
     dt = T/n
     return dt*sum(f((i+.5)*dt) for i in range(n))
 
 
 def additional_checks():
+    for x0, v0 in ((0,0), (1,-1), (1,0)):
+        free, forced, v, w = spring(0, x0, v0)
+        assert (free, forced, v, w) == (x0, 0, v0, 0)
+        free, forced, v, w = spring(pi, x0, v0)
+        assert abs(free-x0)+abs(forced)+abs(v-v0)+abs(w-pi/2) < 1e-12
+        print(f'Spring ({x0}, {v0}) at pi. Position {free+forced:.6f}, velocity {v+w:.6f}.')
     T = 10*log(100)
     assert isclose(weighted_record(2.1, T), 9.9)
     assert weighted_record(2, T) == T
@@ -225,7 +283,7 @@ def additional_checks():
     for t in (0, .25, 1, pi/2, pi, 5):
         forced = quadrature(lambda u:.5*sin(2*(t-u))*cos(2*u), t)
         assert abs(forced-t*sin(2*t)/4) < 1e-10
-        for delta in (0, 1e-12, .5, 1):
+        for delta in (-.5, -1e-12, 0, 1e-12, .5, 1):
             integral = quadrature(lambda u:exp(-t-delta*u), t)
             assert abs(integral-near_poles(t,delta)) < 1e-9
         assert abs(near_poles(t,1e-12)-near_poles(t,0)) < 1e-11
@@ -236,7 +294,13 @@ def additional_checks():
             best = optimal_delay(T,m)
             assert 0 <= best <= T
             assert census(T,best,m)+1e-9 >= max(census(T,T*j/4000,m) for j in range(4001))
+    assert isclose(near_poles(1000,-.9), exp(-100)/.9)
+    assert isclose(adults(1e-12,2), 60e-24)
+    assert isclose(adult_years(1e-12), 120e-24)
     assert optimal_delay(4,.1)==0
+    assert optimal_delay(4,critical_loss(4)-1e-6)>0
+    assert optimal_delay(4,critical_loss(4)+1e-6)==0
+    print(f'Year-four threshold for holding losses {critical_loss(4):.8f} per year.')
     assert adult_years(4)>adult_years(3) and census(4,0,0)<census(4,1,0)
     print('Year-four survey. Holding loss / year, optimal delay, expected adults, adults after a one-year delay')
     for m in (0, .05, .1, .2):

@@ -72,8 +72,8 @@ window.AMM_WORKBOOK = [
  "options":[["At a later crossing of s = 1/3","The susceptible fraction starts below the threshold and cannot rise to it in this closed model."],["When r first equals i","That equality does not set the derivative of i to zero. Inspect the two flows into and out of i."],["At the initial instant","The susceptible fraction starts below 1/3 and decreases. The infectious fraction therefore decreases from the start."]],"correct":2
 },
 {
- "meeting":9,"title":"Where the initial displacement appears","page":59,
- "given":"Return to the resonant spring x″ + 4x = cos(2t). This time x(0) = 1 and x′(0) = 0. Denote the Laplace transform of x by X(s).",
+ "meeting":9,"title":"Where the initial displacement appears","page":61,
+ "given":"Return to the resonant spring x″ + 4x = cos(2t). Keep x(0) = 1 from slide 61 and change x′(0) from −1 to 0. Denote the Laplace transform of x by X(s).",
  "tasks":[
   ["Transform the equation. Separate X(s) into the contribution from the initial displacement and the contribution from the force.","The second derivative contributes s²X − s. Thus (s² + 4)X = s + s/(s² + 4), giving X = s/(s² + 4) + s/(s² + 4)²."],
   ["Invert both terms and check the initial data. Which term would remain if the spring started from rest at zero?","The displacement is cos(2t) + t sin(2t)/4. At zero its value is 1 and its derivative is zero. Only the second term remains for zero initial data."] ],
@@ -81,8 +81,8 @@ window.AMM_WORKBOOK = [
  "options":[["The double poles at ±2i","The double poles generate a factor t. A free oscillation can change the initial position without cancelling this term."],["A pole at zero","The denominator is nonzero at s = 0. Locate the roots of s² + 4 instead."],["The nonzero initial displacement","The same resonant growth occurs with zero initial data. Separate the two contributions in the transformed equation."]],"correct":0
 },
 {
- "meeting":10,"title":"Estimating an exchange rate","page":77,
- "given":"Two accounts exchange funds with x′ = k(y − x) and y′ = k(x − y). Time is in years. Initially the balances are 80 and 20. At year 2 the first balance is 65.",
+ "meeting":10,"title":"Estimating an exchange rate","page":78,
+ "given":"Use the balance law of slide 78 for two accounts. Funds move according to x′ = k(y − x) and y′ = k(x − y). Time is in years. Initially the balances are 80 and 20. At year 2 the first balance is 65.",
  "tasks":[
   ["Find the total and the difference d = x − y as functions of time. Reconstruct the unreported balance at year 2.","The total stays at 100. The difference obeys d′ = −2kd, so d(t) = 60 exp(−2kt). At year 2 the second balance is 35 and the difference is 30."],
   ["Estimate k with units. Predict the first balance at year 4 without rounding the rate.","The ratio 30/60 equals exp(−4k). Thus k = ln(2)/4 per year, about 0.1733. The difference halves again to 15 at year 4. The first balance is (100 + 15)/2 = 57.5."] ],

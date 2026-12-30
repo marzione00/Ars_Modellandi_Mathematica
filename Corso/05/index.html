@@ -31,7 +31,7 @@
 <nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
 <section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
 <div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
-<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<input type="search" placeholder="Topic, code or Exercise 13" id="search" aria-label="Topic, code or Exercise 13"></div>
 <p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
 <section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>What does a finite record tell us?</h2>
 <nav class="small" aria-label="Class experiments"><a href="../../index.html#lab/9">Experiment 09 · Free and forced motion</a><a href="../../index.html#lab/10">Experiment 10 · Estimating exchange rates</a><a href="../../index.html#oscillator">The oscillator across modules</a></nav>
@@ -44,9 +44,11 @@
 <p id="tailnote" aria-live="polite"></p>
 <nav class="small"><a href="#lezione/M6.51">The boundary</a><a href="#lezione/E5.15">Exercise 15</a></nav>
 <h3 id="spring">2. Initial velocity and resonance</h3>
-<p>The spring satisfies x″ + 4x = cos 2t. Hold the initial position at 1. Change the release velocity and identify which term stays the same.</p>
+<p>The spring satisfies x″ + 4x = cos 2t. Compare the three initial states at the same time. Which part of the displacement stays fixed?</p>
+<div id="trials" role="group" aria-label="Spring experiments"><button data-trial="0,0">Exercise 13 · (0, 0)</button><button data-trial="1,-1">Exercise 21 · (1, −1)</button><button data-trial="1,0">W09 · (1, 0)</button></div>
+<p><label>Initial position <select id="start"><option>0</option><option selected>1</option></select></label></p>
 <div class="controls inputs"><label>Velocity at release <input type="range" id="velocity" min="-3" max="3" step="0.25" value="-1"><output id="v0" for="velocity"></output></label><label>Time in multiples of π <input type="range" id="clock" min="0" max="4" step="0.125" value="0.25"><output id="time" for="clock"></output></label></div>
-<table><thead><tr><th>Free motion</th><th>From rest</th><th>Position</th><th>Velocity</th></tr></thead><tbody><tr><td id="free"></td><td id="forced"></td><td id="position"></td><td id="speed"></td></tr></tbody></table>
+<table><thead><tr><th>Free motion</th><th>Forced</th><th>Position</th><th>Velocity</th></tr></thead><tbody><tr><td id="free"></td><td id="forced"></td><td id="position"></td><td id="speed"></td></tr></tbody></table>
 <p id="springnote" aria-live="polite"></p><nav class="small"><a href="#lezione/M6.56">Convolution</a><a href="#lezione/E5.21">Exercise 21</a></nav>
 <h3 id="tanks">3. Dye exchange at fixed water levels</h3>
 <p>Tank A holds 100 litres. Both pumps run at the same rate. Initially A contains 8 grams of dye and B contains 2. Compare the mass in each tank with its concentration.</p>
@@ -58,7 +60,7 @@
 <nav class="small"><a href="#lezione/M6.57">Mass balance</a><a href="#lezione/E5.25">Exercise 25</a></nav>
 <h3 id="rates">4. When two poles coincide</h3>
 <p>Two successive stages have rates 1 and 1 + δ. Invert 1/[(s + 1)(s + 1 + δ)] and compare the result with t exp(−t). Move δ all the way to zero.</p>
-<div class="controls inputs"><label>Rate gap δ <input type="range" id="gap" min="0" max="1" step="0.001" value="0.1"><output id="delta" for="gap"></output></label><label>Time <input type="range" id="elapsed" min="0" max="6" step="0.01" value="1"><output id="age" for="elapsed"></output></label></div>
+<div class="controls inputs"><label>Rate gap δ <input type="range" id="gap" min="-0.5" max="1" step="0.001" value="0.1"><output id="delta" for="gap"></output></label><label>Time <input type="range" id="elapsed" min="0" max="6" step="0.01" value="1"><output id="age" for="elapsed"></output></label></div>
 <table><thead><tr><th>Response</th><th>Equal rates</th><th>Peak time</th></tr></thead><tbody><tr><td id="actual"></td><td id="same"></td><td id="peak"></td></tr></tbody></table>
 <details><summary>Compute the limit</summary><p>Divide 1 − exp(−δt) by δ and multiply by exp(−t). The quotient tends to t as δ tends to zero. The calculation uses expm1 to preserve small differences. The peak time is ln(1 + δ)/δ, which tends to one.</p></details>
 <nav class="small"><a href="#lezione/M6.62">Repeated poles</a></nav>
@@ -72,10 +74,11 @@
 <div class="controls inputs"><label>Delay τ (years) <input type="range" id="delay" min="0" max="4" step=".01" value="1"><output id="tau" for="delay"></output></label><label>Loss rate m per year <input type="range" id="loss" min="0" max=".3" step=".005" value="0"><output id="rate" for="loss"></output></label></div>
 <table><thead><tr><th>Batch</th><th>Adults at T</th><th>Adult-years to T</th></tr></thead><tbody><tr><td>Today</td><td id="today"></td><td id="before"></td></tr><tr><td>Delayed</td><td id="later"></td><td id="after"></td></tr></tbody></table>
 <p id="bestnote" aria-live="polite"></p>
-<details><summary>Find the best date for a single census</summary><p>Write u = T − τ. Maximise exp(mu)h(u) over ages from zero to T. For m below 0.2, compare T with ln[(0.6 − m)/(0.2 − m)]/0.4. For m at least 0.2, release immediately. To maximise accumulated adult-years, release today for every nonnegative m.</p></details>
+<p id="threshold"></p>
+<details><summary>Find the best date for a single census</summary><p>Write u = T − τ. Maximise exp(mu)h(u) over times since release from zero to T. For m below 0.2, compare T with ln[(0.6 − m)/(0.2 − m)]/0.4. For m at least 0.2, release immediately. To maximise accumulated adult-years, release today for every nonnegative m.</p></details>
 <nav class="small"><a href="#lezione/E5.36">Exercise 36</a><a href="#lezione/E5.39">Exercise 39</a><a href="#lezione/M6.64">Adult-years</a></nav>
 <p>The Python program checks the counts by integrating both balance equations. The CSV lists the two schedules at the selected lecture dates, including both peaks and the crossover.</p>
 <nav class="small"><a href="Laboratorio/laplace.py" download>Python laboratory</a><a href="Laboratorio/releases.csv" download>Census data</a><a href="Laboratorio/results.txt">Sample output</a></nav></section>
 </main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 05</div>
-<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Advanced_calculus_and_stochastic_processes">Original lectures</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://dlmf.nist.gov/1.14">NIST, integral transforms</a><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/convolution/">MIT, convolution</a></nav>
+<nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_06/Modulo_06_en.pdf">Earlier AMM 06 · Laplace</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://dlmf.nist.gov/1.14">NIST, integral transforms</a><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/convolution/">MIT, convolution</a></nav>
 </footer></body></html>
