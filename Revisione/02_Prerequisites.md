@@ -9,7 +9,7 @@ Use the questions to check the teaching order against the [fifteen meetings](../
 | 03 | 5–6 | M01 complex exponentials and M02 integrating factors, uniqueness and scalar equilibria | Why a fixed quota changes the threshold, which solution the reciprocal excludes and how zero displacement can hide increasing energy |
 | 04 | 7–8 | Linear equations, matrix products and the scalar modes from M03 | How the sum and the difference separate a stationary mode from a decaying one, and when a quadratic loss invalidates that conclusion |
 | 05 | 9–10 | Integration by parts, partial fractions, M03 forcing and M04 balances | Where initial conditions enter a transform and how a repeated pole changes the response |
-| 06 | 11 | A tangent approximation, M01 iteration and M02 exact reference solutions | Why an oscillation may be a time-step artefact |
+| 06 | 11 | M01 iteration, M02 exact solutions, M04 free spring and M05 tank balances | Use a multiplier to separate crossing from decay. Compare a state error with a residual at the trial state before M07. |
 | 07 | 12 | Chain rule, M06 residuals and numerical error | What the loss samples and what may occur between the sample dates |
 | 08 | 13 | M02 logistic solution, M04 observations and M07 fitting | Which measurements distinguish two parameter choices |
 | 09 | 14 | M01 phase, conjugation and modulus, M04 matrix multiplication | Why coherent alternatives must be added before squaring |

@@ -21,6 +21,7 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 - **03** · [Riccati equations and oscillations](Modulo_03/README.md), with [paired pages](Modulo_03/pages.md), [76 questions](Modulo_03/topics.md) and meetings 5–6. The original linear equations file remains under Q07.
 - **04** · [Linear systems and the phase plane](Modulo_04/README.md), with [paired pages](Modulo_04/pages.md), [81 questions](Modulo_04/topics.md) and meetings 7–8. The original systems lecture remains under Q08.
 - **05** · [Laplace transforms](Modulo_05/README.md), with [paired pages](Modulo_05/pages.md), [80 questions](Modulo_05/topics.md) and meetings 9–10. The historical example pagination remains under Q09.
+- **06** · [Euler’s method, error and stability](Modulo_06/README.md), with [128 paired pages](Modulo_06/pages.md), [56 questions](Modulo_06/topics.md) and meeting 11. The original Lecture 11 pagination remains under Q10.
 
 ## Reproducing the baseline
 

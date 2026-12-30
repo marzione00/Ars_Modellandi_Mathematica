@@ -93,9 +93,9 @@ window.AMM_WORKBOOK = [
  "meeting":11,"title":"A numerical overshoot","page":37,
  "given":"A lake starts with 100 fish and follows N′ = 120 − 0.4N. Time is in years. Use forward Euler. Throughout this sheet signed error means computed minus exact.",
  "tasks":[
-  ["Find the equilibrium and derive the Euler multiplier of the gap from equilibrium. Predict the sign of the gap after a four-year step.","The equilibrium is 300. For g = N − 300 the update is gₙ₊₁ = (1 − 0.4h)gₙ. At h = 4 the multiplier is −0.6. The gap changes from −200 to +120, giving a count of 420."],
+  ["Find the equilibrium and derive the Euler multiplier of the gap from equilibrium. Predict the sign of the gap after a four-year step.","The equilibrium is 300. For Dₙ = Yₙ − 300 the update is Dₙ₊₁ = (1 − 0.4h)Dₙ. At h = 4 the multiplier is −0.6. The gap changes from −200 to +120, giving a count of 420."],
   ["Compare one four-year step with four annual steps. Calculate both signed errors at year 4 using the continuous solution.","The exact value is 300 − 200 exp(−1.6) ≈ 259.62. The annual steps give 300 − 200(0.6)⁴ = 274.08. The errors are about +160.38 and +14.46 fish, respectively."] ],
- "check":"For which positive steps is the Euler approach strictly increasing toward 300 at every step?",
+ "check":"For which positive steps is the Euler approach strictly increasing towards 300 at every step?",
  "options":[["0 < h < 5 years","That interval gives decay in magnitude. A negative multiplier also allows alternating overshoots."],["0 < h < 2.5 years","Strict approach from below requires 0 < 1 − 0.4h < 1. At h = 2.5 the method reaches equilibrium in a single step."],["2.5 < h < 5 years","The gap changes sign on every step in this interval. That produces a damped oscillation."]],"correct":1
 },
 {

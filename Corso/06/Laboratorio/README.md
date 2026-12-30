@@ -8,7 +8,7 @@ Open the [laboratory](../index.html#laboratory) or run `python3 Laboratorio/eule
 | --- | --- | --- | --- |
 | 1–8 | Does the next slope use the new date? | `first_steps` | `euler` |
 | 9–16 | Which multiplier changes the sign? | `records`, `first_steps` | `census`, `balance` |
-| 17–24 | How does halving the step affect an endpoint? | `order` | `refine`, `times` |
+| 17–24 | How does halving the step affect an endpoint? | `error_budget`, `order` | `error_budget`, `refine`, `times` |
 | 25–27 | Does the transfer conserve mass? | `systems` | `tanks` |
 | 28–30 | What does the spring preserve? | `systems` | `spring` |
 | 31–32 | What changes when only the grid is refined? | `delay`, `systems` | `delayed`, `H` |
@@ -17,7 +17,9 @@ Open the [laboratory](../index.html#laboratory) or run `python3 Laboratorio/eule
 
 ## Checks to run
 
-1. [Four clocks](../index.html#clocks). The CSV records complete Euler steps through year twelve. Compare rows by year. The five-year grid ends at year ten. The signed CSV error is computed minus exact. The error recursion in the lecture uses the opposite sign.
+1. [Four clocks](../index.html#clocks). The CSV records complete Euler steps through year twelve. Compare rows by year. The five-year grid ends at year ten. Use computed minus exact throughout. Run `error_budget` in either language. With annual updates, the second error is 8.4384 inherited plus 9.4274 newly introduced, giving +17.8658 fish. Repeat with four-year updates. At year eight the inherited term is negative and larger in magnitude than the fresh defect.
+For exercise 14 switch to weeks and to $N\prime=50-N$ from 20. Six half-week steps and two 1.5-week steps both reach week three. Compare the signed errors with `second_lake` in R or `first_steps` in Python.
+
 2. [Accuracy](../index.html#refine). Compare four Heun steps with eight Euler steps to the same date. Both require eight calls to the rate function. Extrapolation uses both Euler runs.
 3. [Tanks](../index.html#tanks). At five minutes the simultaneous masses are 5 and 5 grams. Overwriting one component early leaves 8.5 grams in total.
 4. [Spring](../index.html#spring). At step 0.1, the forward energy at time five is 7.106683 times its initial value. The velocity-first scheme preserves a different quadratic.

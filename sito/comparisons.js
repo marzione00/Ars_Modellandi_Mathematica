@@ -34,7 +34,7 @@ window.AMM_COMPARISONS = (() => {
       'A reading of 65 halves the initial balance difference. A reading of 50 would reduce the difference to zero in finite time. A positive exponential factor cannot do that.'],
     [[1],[4],
       'Compare one four-year Euler step with four annual steps. Which estimate stays below equilibrium, and which errors are positive?',
-      'The coarse step reaches 420. The annual steps reach 274.08, below the equilibrium of 300. Both estimates exceed the exact count of about 259.62. Reversing the error convention reverses both signs.'],
+      'The coarse step reaches 420. The annual steps reach 274.08, below the equilibrium of 300. Both estimates exceed the exact count of about 259.62. Subtracting the exact stock gives +160.38 and +14.46 fish respectively.'],
     [[40],[80],
       'Double the number of midpoint tests from 40 to 80. Will the largest observed stock error grow, shrink or stay fixed?',
       'The 40 midpoints hit the peaks of the added term. The 80 midpoints fall on its half-height points. The sampled maximum falls from 12 to 6 fish, although the true maximum stays at 12.'],

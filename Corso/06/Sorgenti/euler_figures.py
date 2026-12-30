@@ -66,7 +66,7 @@ def lake(t):return 300-200*exp(-.4*t)
 def flow(h,t):return 300-200*(1-.4*h)**round(t/h)
 def run(h,T):return [(i*h,flow(h,i*h)) for i in range(floor(T/h)+1)]
 def traject(k,h):
- graph(k,(0,12),(-110,610),range(0,13,3),[-100,100,300,500],'Years','Fish. Exact curve and Euler nodes',lake,xy=run(h,12),guide=300,labels=[(2.6,520,'$h=%g$'%h,B)] if h!=6 else [(2,490,'$h=6$',B)])
+ graph(k,(0,12),(-110,610),range(0,13,3),[-100,100,300,500],'Years','Stock in fish' if k==1 else 'Fish. Exact curve and Euler nodes',lake,xy=run(h,12),guide=300,labels=[(2.6,520,'$h=%g$'%h,B)] if h!=6 else [(2,490,'$h=6$',B)])
 traject(1,4)
 c=chart((0,500),(0,210),[0,100,300,500],[0,60,120,180],'Stock','Annual flows')
 c.curve(lambda n:120).curve(lambda n:.4*n,B).point(300,120,G).guide(300,120,300,0).label(100,144,'Inflow').label(429,142,'Loss',B).done(name(2))
@@ -90,13 +90,13 @@ tab(10,'Annual ledger. Stock and rate',*[f'$t={n}$|{flow(1,n):g} / {120-.4*flow(
 graph(11,(0,1),(.9,2.85),[0,.25,.5,.75,1],[1,1.5,2,2.5],'Time','Exponential growth',exp,xy=[(0,1),(.5,1.5),(1,2.25)])
 tab(12,'Exponential at time one',*[f'{n} steps|{(1+1/n)**n:.6f}' for n in [2,4,8,16,32]],'Exact|2.718282')
 aff=lambda t:22*exp(t/5)-5*t-25
-graph(13,(0,3),(-4,-.5),[0,1,2,3],[-4,-3,-2,-1],'Time','A time-dependent rate',aff,xy=[(i,22*1.2**i-5*i-25)for i in range(4)])
+graph(13,(0,3),(-4,.5),[0,1,2,3],[-4,-3,-2,-1,0],'Time','A time-dependent rate',aff,xy=[(i,22*1.2**i-5*i-25)for i in range(4)])
 graph(14,(0,1),(-3.65,-2.95),[0,.2,.4,.6,.8,1],[-3.6,-3.4,-3.2,-3],'Time','Five steps to time one',aff,xy=[(i/5,22*1.04**i-i-25)for i in range(6)])
 c=chart((0,4),(90,440),range(5),[100,200,300,400],'Years','Stock at year four')
 series(series(c.curve(lake),run(4,4)),run(1,4),G).label(.9,375,'Four years',B).label(3,158,'Annual',G).done(name(15))
 tab(16,'Annual / four-year updates',*[f'Year {i}|{flow(1,i):.2f} / {flow(4,i):.2f}' for i in (0,4,8,12)])
 graph(17,(0,6),(-1.5,1.25),[0,1,2.5,4,5,6],[-1,0,1],'Step in years','Exact and linear factors',lambda h:exp(-.4*h),lambda h:1-.4*h,guide=0,labels=[(4.5,.57,'Exact'),(1.7,-.64,'Euler',B)])
-tab(18,'Step / first estimate',*[f'{h} year'+('' if h==1 else 's')+f'|{100+80*h} fish'for h in (1,4,5,6)])
+tab(18,'Before choosing a step','Start|100 fish','Equilibrium|300 fish','Factor|$1-0.4h$','First stock|$100+80h$','Second stock|Above zero?')
 for k,h in enumerate([1,4,5,6],19):traject(k,h)
 c=chart((0,6),(-1.5,1.5),[0,1,2.5,4,5,6],[-1,0,1],'Step in years','Decay for $-1<q<1$')
 c.s+=box(c.X(0),c.Y(1),c.X(5)-c.X(0),c.Y(-1)-c.Y(1),'fondoA')
@@ -106,7 +106,11 @@ c.done(name(23))
 graph(24,(0,10),(80,340),[0,2.5,5,7.5,10],[100,200,300],'Years','Arrival in one step',lake,xy=run(2.5,10))
 graph(25,(0,6),(-7,11),range(7),[-6,-3,0,3,6,9],'Step number','Difference of two solutions',lambda n:10*.6**n,xy=[(i,10*(-.6)**i) for i in range(7)],guide=0)
 graph(26,(0,12),(0,1.1),[0,3,6,9,12],[0,.25,.5,.75,1],'Years','Fraction of initial distance',lambda t:.6**t,lambda t:.6**(t/4),labels=[(7.5,.63,'Four years',B),(5.8,.18,'Annual')])
-graph(27,(0,3),(18,53),[0,1,2,3],[20,30,40,50],'Time','Relaxation towards 50',lambda t:50-30*exp(-t),xy=[(i/2,50-30*.5**i) for i in range(7)])
+c=chart((0,3),(16,72),[0,1,1.5,2,3],[20,35,50,65],'Weeks','Stock, equilibrium 50')
+c.curve(lambda t:50-30*exp(-t)).guide(0,50,3,50)
+for h,col in [(.5,B),(1.5,G)]:
+ series(c,[(j*h,50-30*(1-h)**j) for j in range(round(3/h)+1)],col,True,h>1)
+c.label(.62,61,'$h=1.5$',G).label(2.27,32,'$h=0.5$',B).done(name(27))
 tab(28,'Annual / monthly units','Inflow|120 / 10','Loss rate|0.4 / 0.03333','Step|1 / 12','Product $bh$|0.4 / 0.4','Factor|0.6 / 0.6')
 graph(29,(0,1.2),(-.25,1.2),[0,.25,.5,.75,1],[0,.5,1],'Product $bh$','Weights in one update',lambda x:1-x,lambda x:x,guide=0,labels=[(.28,1.02,'Stock'),(.84,1.04,'Target',B)])
 graph(30,(0,12),(-100,970),[0,4,8,12],[0,300,600,900],'Years','Starting with 900 fish',lambda t:300+600*exp(-.4*t),xy=[(4*i,300+600*(-.6)**i) for i in range(4)],guide=300)
@@ -115,14 +119,14 @@ c=chart((0,1.5),(-.55,1.1),[0,.5,1,1.5],[-.5,0,.5,1],'Product $bh$','Three one-s
 c.curve(lambda x:1-x,B,dash=True).curve(lambda x:exp(-x)).curve(lambda x:1/(1+x),G).label(1.08,.76,'Backward',G).label(.59,-.23,'Forward',B).done(name(32))
 
 graph(33,(0,1.1),(95,200),[0,.25,.5,.75,1],[100,130,160,190],'Time','Defect at the right endpoint',lake,lambda t:100+80*t,xy=[(1,lake(1)),(1,180)])
-def defect(h):return 200*(1-exp(-.4*h))-80*h
-tab(34,'Step / absolute state defect',*[f'$h={h:g}$|{-defect(h):.5f}'for h in (1,.5,.25,.125,.0625)])
+def defect(h):return 80*h+200*expm1(-.4*h)
+tab(34,'Step / state defect in fish',*[f'$h={h:g}$|{defect(h):+.5f}'for h in (1,.5,.25,.125,.0625)])
 c=chart((1,2),(155,240),[1,1.5,2],[160,180,200,220,240],'Years','Two different starting points')
 series(c.curve(lake).curve(lambda t:lake(1)+(t-1)*80*exp(-.4),G),[(1,180),(2,228)]).point(1,lake(1),G).point(2,lake(2),A).done(name(35))
-tab(36,'Second annual error','$e_1$|$-14.0640$','Inherited|$-8.4384$','New defect|$-9.4274$','Total|$-17.8658$')
-graph(37,(0,3),(0,4.2),[0,1,2,3],[0,1,2,3,4],'$|e_n|$','Upper bound, $hL=0.25$',lambda t:.25+1.25*t,lambda t:t)
-c=chart((0,8),(0,2.2),[0,2,4,6,8],[0,.5,1,1.5,2],'Power $j$','Weights in the error bound')
-for i in range(8):c.s+=box(c.X(i+.12),c.Y(1.1**i),c.X(.76)-c.X(0),c.Y(0)-c.Y(1.1**i),A)
+tab(36,'Second annual error','$e_1$|$+14.0640$','Inherited|$+8.4384$','New defect|$+9.4274$','Total|$+17.8658$')
+graph(37,(0,3),(0,4.2),[0,1,2,3],[0,1,2,3,4],'$|e_n|$','Bound for $hL=Ch^2=0.25$',lambda t:.25+1.25*t,lambda t:t)
+c=chart((-.5,7.5),(0,2.2),[0,2,4,6,7],[0,.5,1,1.5,2],'Power $j$','Weights in the error bound')
+for i in range(8):c.s+=box(c.X(i-.38),c.Y(1.1**i),c.X(.76)-c.X(0),c.Y(0)-c.Y(1.1**i),A)
 c.label(2.4,1.83,'$(1.1)^j$',B).done(name(38))
 def err(h):return flow(h,4)-lake(4)
 steps=[1,.5,.25,.125,.0625]
@@ -133,7 +137,7 @@ graph(42,(0,1.1),(257,277),[0,.25,.5,.75,1],[258,263,268,273],'Step in years','E
 c=chart((0,1.1),(96,190),[0,.25,.5,.75,1],[100,125,150,175],'Years','One predictor and one correction')
 series(c.curve(lake),[(0,100),(1,180)]).guide(1,180,1,164).point(1,164,G).label(.45,171,'Predict',B).label(.8,124,'Correct',G).done(name(43))
 graph(44,(0,2),(0,1.15),[0,.5,1,1.5,2],[0,.25,.5,.75,1],'Product $bh$','Exact and quadratic factors',lambda x:exp(-x),lambda x:1-x+x*x/2,labels=[(1.54,1,'Heun',B),(1.05,.17,'Exact')])
-tab(45,'Eight rate evaluations','Euler, step 0.5|266.4456','Heun, step 1|257.2372','Exact|259.6207','Euler error|6.8249','Heun error|2.3834')
+tab(45,'Eight rate evaluations','Euler, step 0.5|266.4456','Heun, step 1|257.2372','Exact|259.6207','Euler abs. error|6.8249','Heun abs. error|2.3834')
 graph(46,(0,2.5),(-1.6,1.9),[0,.5,1,1.5,2,2.5],[-1,0,1],'Product $bh$','Forward Euler and Heun',lambda x:1-x,lambda x:1-x+x*x/2,guide=1,labels=[(.55,1.35,'Heun',B),(.55,-.76,'Euler')])
 for k in (47,48):
  c=chart((0,2),(0,145),[0,.5,1,1.5,2],[0,60,120],'Years','Release rate in fish per year')
@@ -187,7 +191,7 @@ x=1;v=0;z=[]
 for n in range(31):
  z.append((n*.2,x*x+v*v/4))
  v-=.8*x;x+=.2*v
-graph(60,(0,6),(.6,1.4),[0,2,4,6],[.6,.8,1,1.2,1.4],'Time','Scaled energy and invariant',lambda t:1,xy=z)
+graph(60,(0,6),(.6,1.4),[0,2,4,6],[.6,.8,1,1.2,1.4],'Time','Energy $E/E_0$ and $Q/4$',lambda t:1,xy=z)
 graph(61,(-3,3),(.8,1.14),[-3,-2,-1,0,1,2,3],[.8,.9,1,1.1],'Years','History and first three years',lambda t:.9*exp(.06*max(t,0)),guide=1,labels=[(-1.6,.98,'History'),(1.7,.86,'$' +r'\tau=3$')])
 graph(62,(0,4),(0,2.5),range(5),[0,.6,1.2,1.8,2.4],'Delay in years','Phase lag at frequency 0.6',lambda t:.6*t,xy=[(pi/1.2,0),(pi/1.2,pi/2)],guide=pi/2,labels=[(1,1.82,r'$\pi/2$',B)])
 def delay(tau):
@@ -196,6 +200,23 @@ def delay(tau):
  return [(i/8,v[16*i])for i in range(289)]
 c=chart((0,36),(.45,1.65),[0,9,18,27,36],[.5,.75,1,1.25,1.5],'Years','Delayed feedback')
 series(series(c,delay(2),A,False),delay(3),B,False,True).label(8,1.45,'2 years').label(8,.63,'3 years',B).done(name(63))
+def level_curve():
+ # On each ray from the minimum, H increases strictly with radius.
+ H=lambda x,y:x-log(x)+y-log(y)
+ target=H(1.2,1)
+ points=[]
+ for j in range(181):
+  a=j*pi/90
+  ray=lambda s:(1+s*cos(a),1+s*sin(a))
+  lo,hi=0,.45
+  assert H(*ray(hi))>target
+  for _ in range(50):
+   mid=(lo+hi)/2
+   if H(*ray(mid))<target:lo=mid
+   else:hi=mid
+  points.append(ray(mid))
+  assert abs(H(*points[-1])-target)<1e-13
+ return points
 def predator(dt):
  x,y=1.2,1;data=[(x,y)]
  for j in range(round(12.6/dt)):
@@ -203,7 +224,7 @@ def predator(dt):
   if (j+1)%max(1,round(.05/dt))==0:data.append((x,y))
  return data
 c=chart((.55,1.48),(.55,1.48),[.6,.8,1,1.2,1.4],[.6,.8,1,1.2,1.4],'Prey','Predator density')
-series(c,predator(.0005),A,False).point(1.2,1).point(1,1,G).done(name(64))
+series(c,level_curve(),A,False).point(1.2,1).point(1,1,G).done(name(64))
 series(c,predator(.1),B,False).done(name(65))
 def steps_of(h,x,r,K):
  v=[(0,x)]
@@ -240,7 +261,10 @@ c=chart((0,4),(-.05,1.15),range(5),[0,.25,.5,.75,1],'Years','Perturbation divide
 c.curve(lambda t:sin(pi*t)**2)
 for i in range(5):c.point(i,0,B)
 c.done(name(79))
-graph(80,(0,4),(0,.06),range(5),[0,.02,.04,.06],'Time','Error envelope for a residual of 0.001',lambda t:.001*expm1(t))
+graph(80,(0,4),(0,.06),range(5),[0,.02,.04,.06],'Time','Equal starts, residual bound 0.001',lambda t:.001*expm1(t))
 tab(81,'Two checks on constant proposals','Candidate|Initial term / ODE','$g=0$|0.0625 / 0','$g=1$|0.5625 / 0','$g=1/4$|0 / 0.03516','Exact curve|0 / 0')
-assert len(graphs)==81 and all(name(i) in graphs for i in range(1,82))
+tab(82,'Loss rate 0.3 per year','Step in years|Factor $q$','$h=0$|1','$h=10/3$|0','$h=5$|$-0.5$','$h=20/3$|$-1$','$h=7$|$-1.1$')
+tab(83,'No amplification, $L=0$','Step|Max. total defect',*[f'$h={h:g}$|{6*h:g}'for h in (.5,.25,.125,.1,.05)])
+tab(84,'Step and factor / first stock',*[f'{h} yr, $q={1-.4*h:g}$|{100+80*h} fish'for h in (1,4,5,6)])
+assert len(graphs)==84 and all(name(i) in graphs for i in range(1,85))
 (dst/'steps.tex').write_text(''.join(graphs.values()),encoding='utf-8')

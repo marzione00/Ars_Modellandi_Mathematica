@@ -72,7 +72,8 @@ with sync_playwright() as pw:
                 if i==2:
                     assert ['2','Result','Step 3','2.0000',''] in rows
                 if i==11:
-                    assert any(r[2]=='Exact − computed' and r[3]=='-160.3793' for r in rows)
+                    assert any(r[2]=='Computed − exact' and r[3]=='160.3793' for r in rows)
+                    assert any(r[2]=='Absolute error' and r[3]=='160.3793' for r in rows)
                 report=download('#export-report')
                 assert 'Draft '+str(i)+' <b>π</b>' in report and 'Reading '+str(i) in report
                 assert 'Calculated values' in report

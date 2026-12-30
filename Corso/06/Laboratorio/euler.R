@@ -1,7 +1,7 @@
 # Module 06. Run with Rscript euler.R or source the file in R.
 # These routines use only base R. All data are illustrative.
 euler <- function(rate, y0, h, n, heun = FALSE) {
-  stopifnot(h > 0, n >= 1, n == floor(n))
+  stopifnot(is.finite(h), h > 0, is.finite(n), n >= 0, n == floor(n))
   y <- numeric(n + 1)
   y[1] <- y0
   for (j in seq_len(n)) {
@@ -22,17 +22,45 @@ census <- function(h) {
   j <- 0:n
   y <- euler(balance, 100, h, n)
   check_near(y, 300 - 200 * (1 - 0.4 * h)^j)
-  data.frame(h, j, year = h*j, stock = y, exact = lake(h*j))
+  data.frame(h, j, year = h*j, stock = y, exact = lake(h*j), computed_minus_exact = y-lake(h*j))
 }
 clocks <- do.call(rbind, lapply(c(1,4,5,6), census))
 print(clocks, row.names = FALSE)
 check_near(euler(function(t, y) t + y/5, -3, 1, 2), c(-3, -3.6, -3.32))
 check_near((100 + 4*120) / 2.6, 223.0769230769)
 
+# E14. Change the law and measure time in weeks.
+second_lake <- function(h) {
+  n <- round(3/h)
+  stopifnot(h > 0, n >= 1, abs(n*h-3) < 1e-12)
+  y <- tail(euler(function(t, y) 50-y, 20, h, n), 1)
+  check_near(y, 50-30*(1-h)^n)
+  data.frame(h, n, week_three = y, computed_minus_exact = y-(50-30*exp(-3)))
+}
+print(rbind(second_lake(.5),second_lake(1.5)), row.names = FALSE)
+
 # 17-24. Fixed date, refinement, slope correction and an input switch.
+error_budget <- function(h, n = 2) {
+  stock <- euler(balance, 100, h, n)
+  t <- (seq_len(n)-1)*h
+  inherited <- (1-0.4*h)*(head(stock,-1)-lake(t))
+  defect <- 200*exp(-0.4*t)*(0.4*h+expm1(-0.4*h))
+  signed <- tail(stock,-1)-lake(t+h)
+  check_near(inherited+defect, signed)
+  data.frame(year = t+h, inherited, defect, computed_minus_exact = signed)
+}
+print(rbind(error_budget(1),error_budget(4)), row.names = FALSE)
+
+# Reject grids that would silently move the reporting date.
+step_count <- function(h, end = 4) {
+  stopifnot(is.finite(h), h > 0, is.finite(end), end > 0)
+  n <- round(end/h)
+  stopifnot(n >= 1, abs(n*h-end) < 1e-12*end)
+  n
+}
 refine <- function(h) {
   terminal <- function(step, heun = FALSE)
-    tail(euler(balance, 100, step, round(4/step), heun), 1)
+    tail(euler(balance, 100, step, step_count(step), heun), 1)
   full <- terminal(h)
   half <- terminal(h/2)
   order <- log2(abs((full-lake(4))/(half-lake(4))))
@@ -71,6 +99,8 @@ print(c(forward = spring(0.1,50), velocity_first = spring(0.1,50,TRUE)))
 
 # 31-32. Delayed feedback and a predator-prey invariant.
 delayed <- function(tau, steps = 128, years = 36) {
+  stopifnot(is.finite(steps), steps >= 1, steps == floor(steps),
+            is.finite(years), years >= 0, years == floor(years))
   lag <- round(tau*steps)
   stopifnot(lag > 0, abs(lag-tau*steps) < 1e-10)
   x <- numeric(years*steps+1)
@@ -85,8 +115,12 @@ stopifnot(H(1.2,1.02) > H(1.2,1))
 
 # 33-37. Two different logistic scales.
 weekly <- function(h)
-  tail(euler(function(t,y) log(2)*y*(1-y/100),20,h,round(4/h)),1)
-print(sapply(2^-(0:5), weekly))
+  tail(euler(function(t,y) log(2)*y*(1-y/100),20,h,step_count(h)),1)
+weekly_table <- function(h) {
+  y <- euler(function(t,y) log(2)*y*(1-y/100),20,h,step_count(h))
+  data.frame(h, week_two = y[step_count(h,2)+1], week_four = tail(y,1))
+}
+print(do.call(rbind, lapply(2^-(0:5), weekly_table)), row.names = FALSE)
 check_near(weekly(.5),79.84943226989)
 annual <- euler(function(t,u) u*(1-u),.25,1,4)
 check_near(annual[5],.98997740424238)

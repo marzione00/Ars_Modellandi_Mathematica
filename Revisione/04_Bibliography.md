@@ -10,7 +10,8 @@ For each externally attributed result retain the author, work, stable locator an
 | Riccati equations and oscillations | [Module 03 checks](Modulo_03/README.md#sources-and-limits) | Record the corrected substitution on the original p. 35, Euler E62 and the two earlier English lecture numbers. The unavailable linear equations original remains under Q07. |
 | Linear systems | [M04 checks](Modulo_04/README.md#sources-and-limits) | Earlier AMM 05, current AMM 03, linearisation, repeated roots and Tong equations (1.110)–(1.111). Historical systems lecture under Q08. |
 | Laplace transforms | [M05 checks](Modulo_05/README.md#sources-and-limits) | Earlier AMM 06, current AMM 03–04, Edwards, Penney and Calvis ch. 7, DLMF 1.14(iii), MacTutor, Dawkins and MIT 18.03SC. Historical page numbers under Q09. |
-| Numerical methods and learning | [M06](../Corso/06/README.md), [M07](../Corso/07/README.md), [M08](../Corso/08/README.md) | Identify the method, benchmark and exact validation protocol for each performance claim. |
+| Numerical methods | [M06 checks](Modulo_06/README.md#sources-and-limits) | Course plan p. 4, earlier AMM 02, Edwards, Penney and Calvis ``2.4–2.6 and 4.3, Euler Archive, Driscoll and Braun, Tong ch. 1. Original pagination under Q10. |
+| Learning | [M07](../Corso/07/README.md), [M08](../Corso/08/README.md) | Identify the method, benchmark and exact validation protocol for each performance claim. |
 | Circuits | [M09](../Corso/09/README.md) and [M10](../Corso/10/README.md) | Trace gate conventions and distinguish simulations from hardware measurements. |
 | Guide and portal | [Guide data](../Corso/Guide/README.md), [site](../sito/README.md) | Match every reference to the edition named by the link. Verify chronology and distinguish external reading from required prior knowledge. |
 

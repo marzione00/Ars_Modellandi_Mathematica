@@ -1,5 +1,5 @@
 """Module 06. Run with Python 3.9+ from any directory. No external packages."""
-from math import exp, sin, cos, log, log2, pi, isclose
+from math import exp, expm1, isfinite, sin, cos, log, log2, pi, isclose
 import csv
 import sys
 from pathlib import Path
@@ -11,6 +11,8 @@ def close(x, y, tol=1e-10):
 
 def euler(rate, start, h, n, heun=False):
     """Fixed grid. The last state is at n*h. The output includes the starting state."""
+    if not isfinite(h) or h <= 0 or type(n) is not int or n < 0:
+        raise ValueError('Use a positive step and a nonnegative integer count')
     values = [start]
     for j in range(n):
         y = values[-1]
@@ -29,6 +31,18 @@ def lake(t):
 
 def balance(t, y):
     return 120-.4*y
+
+
+def error_budget(h, steps):
+    """Yield date, inherited error, fresh state defect and signed error in fish."""
+    states = euler(balance, 100, h, steps)
+    error = 0.
+    for j, state in enumerate(states[1:]):
+        inherited = 0. if error == 0 else (1-.4*h)*error
+        defect = 200*exp(-.4*j*h)*(.4*h+expm1(-.4*h))
+        error = state-lake((j+1)*h)
+        close(inherited+defect, error)
+        yield ((j+1)*h, inherited, defect, error)
 
 
 def records():
@@ -55,6 +69,12 @@ def first_steps():
     for h in (1, 4, 5, 6):
         vals = euler(balance, 100, h, 12//h)
         print(f'h = {h}  q = {1-.4*h:.1f}  ', ' '.join(f'{v:g}' for v in vals))
+    print('Second lake, week 3. Step, endpoint and signed error')
+    for h in (.5, 1.5):
+        n = round(3/h)
+        y = euler(lambda t, y:50-y, 20, h, n)[-1]
+        close(y, 50-30*(1-h)**n)
+        print(f'{h:.1f} {y:.5f} {y-(50-30*exp(-3)):+.5f}')
     close(lake(4), 259.6206964010689)
     close(euler(balance, 100, 1, 4)[-1], 274.08)
     close(euler(balance, 100, 6, 2)[-1], -92)
@@ -76,21 +96,27 @@ def order():
     for k in range(7):
         h = 2.**(-k)
         coarse, fine, corrected = at(h), at(h/2), at(h, True)
-        err = coarse-lake(4)
-        p = log2(err/(fine-lake(4)))
+        err = abs(coarse-lake(4))
+        p = log2(err/abs(fine-lake(4)))
         close(corrected, 300-200*(1-.4*h+.08*h*h)**round(4/h))
         assert abs(2*fine-coarse-lake(4)) < fine-lake(4)
         print(f'{h:8.6f} {coarse:11.6f} {err:11.6f} {p:8.5f} {corrected:11.6f} {2*fine-coarse:11.6f}')
     assert 1 < p < 1.005
-    close(lake(2)-228, .6*(lake(1)-180) + lake(2)-lake(1)-balance(1,lake(1)))
+    print('Year   Inherited     Defect    Computed minus exact (fish)')
+    for h in (1, 4):
+        for row in error_budget(h, 2):
+            print('%4d %11.5f %11.5f %14.5f' % row)
+    close(228-lake(2), .6*(180-lake(1)) + lake(1)+balance(1,lake(1))-lake(2))
     pulse = lambda t:120 if t < 1.5 else 0
     close(sum((b-a)*pulse(a) for a,b in [(0,1),(1,1.5),(1.5,2)]),180)
 
 
 def delay(tau, steps, years=36):
     """Constant history 0.9. Only use grids resolving the physical delay exactly."""
+    if type(steps) is not int or steps < 1 or type(years) is not int or years < 0:
+        raise ValueError('Use whole years and a positive integer number of steps per year')
     lag = round(tau*steps)
-    if not isclose(lag, tau*steps) or lag < 1:
+    if not isclose(lag, tau*steps, abs_tol=1e-10, rel_tol=0) or lag < 1:
         raise ValueError('Choose an integer lag of at least one step')
     v = [.9]
     for j in range(years*steps):
