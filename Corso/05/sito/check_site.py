@@ -50,6 +50,10 @@ with sync_playwright() as pw:
  def read(i):return page.locator('#'+i).text_content()
  def setval(i,value):
   page.eval_on_selector('#'+i,"(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))}",value)
+ setval('weight',2.01)
+ assert '460.52' in read('tailnote') and 'exceeds' in read('tailnote')
+ setval('weight',2.1)
+ assert '46.05' in read('tailnote') and 'exceeds' not in read('tailnote')
  assert read('finite')=='6.3212' and read('missing')=='36.79%'
  capture('lab')
  setval('weight',2)
@@ -80,7 +84,7 @@ with sync_playwright() as pw:
  assert read('tau')=='0.00' and read('later')=='0.00' and 'NaN' not in read('bestnote')
  for a in page.locator('a[href^="#lezione/"]').all():
   assert a.get_attribute('href').split('/')[1] in {r['id'] for r in topics}
- for w in [360,390,768,1250]:
+ for w in [320,360,390,768,1250]:
   page.set_viewport_size({'width':w,'height':850})
   page.click('a.brand')
   page.wait_for_function("document.querySelector('#code').innerText.startsWith('M6.49')")
@@ -89,4 +93,4 @@ with sync_playwright() as pw:
   assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'),w
  assert not errs,errs
  b.close()
- print('80 topics, PDF references, filters, five experiments and four display widths passed offline.')
+ print('80 topics, PDF references, filters, five experiments and five display widths passed offline.')

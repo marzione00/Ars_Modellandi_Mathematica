@@ -43,7 +43,7 @@ The M6 codes retain the numbering of the earlier Laplace module. M6.49–M6.64 i
 
 | Question | Topic | Role | Slides | Notes | Exercise | Solution |
 | --- | --- | --- | --- | --- | --- | --- |
-| [M6.21](../../index.html#lezione/M6.21) | Two forcing frequencies | Worked example | [53–54](Modulo_05_en.pdf#page=53) | [53](Modulo_05_notes_en.pdf#page=53) | [2](AMM_05_Practice.pdf#page=3) | [2](AMM_05_Solutions.pdf#page=3) |
+| [M6.21](../../index.html#lezione/M6.21) | Natural and forcing frequencies | Worked example | [53–54](Modulo_05_en.pdf#page=53) | [53](Modulo_05_notes_en.pdf#page=53) | [2](AMM_05_Practice.pdf#page=3) | [2](AMM_05_Solutions.pdf#page=3) |
 | [M6.22](../../index.html#lezione/M6.22) | A second forced oscillator | Worked example | [55–56](Modulo_05_en.pdf#page=55) | [55](Modulo_05_notes_en.pdf#page=55) | [12](AMM_05_Practice.pdf#page=8) | [12](AMM_05_Solutions.pdf#page=8) |
 | [M6.23](../../index.html#lezione/M6.23) | Resonance at unit frequency | Worked example | [57–58](Modulo_05_en.pdf#page=57) | [57](Modulo_05_notes_en.pdf#page=57) | [8](AMM_05_Practice.pdf#page=6) | [8](AMM_05_Solutions.pdf#page=6) |
 | [M6.24](../../index.html#lezione/M6.24) | Resonance at frequency two | Worked example | [59–60](Modulo_05_en.pdf#page=59) | [59](Modulo_05_notes_en.pdf#page=59) | [13](AMM_05_Practice.pdf#page=9) | [13](AMM_05_Solutions.pdf#page=9) |
@@ -66,7 +66,7 @@ The M6 codes retain the numbering of the earlier Laplace module. M6.49–M6.64 i
 | [M6.30](../../index.html#lezione/M6.30) | A delayed input | Core | [83–84](Modulo_05_en.pdf#page=83) | [83](Modulo_05_notes_en.pdf#page=83) | [28](AMM_05_Practice.pdf#page=16) | [28](AMM_05_Solutions.pdf#page=16) |
 | [M6.31](../../index.html#lezione/M6.31) | A pulse of finite duration | Worked example | [85–86](Modulo_05_en.pdf#page=85) | [85](Modulo_05_notes_en.pdf#page=85) | [28](AMM_05_Practice.pdf#page=16) | [28](AMM_05_Solutions.pdf#page=16) |
 | [M6.32](../../index.html#lezione/M6.32) | An impulse and a jump | Extension | [87–88](Modulo_05_en.pdf#page=87) | [87](Modulo_05_notes_en.pdf#page=87) | [29](AMM_05_Practice.pdf#page=17) | [29](AMM_05_Solutions.pdf#page=17) |
-| [M6.61](../../index.html#lezione/M6.61) | Stopping a motion with two kicks | Extension | [89–90](Modulo_05_en.pdf#page=89) | [89](Modulo_05_notes_en.pdf#page=89) | [29](AMM_05_Practice.pdf#page=17) | [29](AMM_05_Solutions.pdf#page=17) |
+| [M6.61](../../index.html#lezione/M6.61) | Stopping a spring with two impulses | Extension | [89–90](Modulo_05_en.pdf#page=89) | [89](Modulo_05_notes_en.pdf#page=89) | [29](AMM_05_Practice.pdf#page=17) | [29](AMM_05_Solutions.pdf#page=17) |
 | [M6.33](../../index.html#lezione/M6.33) | Adding responses over time | Core | [91–92](Modulo_05_en.pdf#page=91) | [91](Modulo_05_notes_en.pdf#page=91) | [30](AMM_05_Practice.pdf#page=17) | [30](AMM_05_Solutions.pdf#page=17) |
 | [M6.34](../../index.html#lezione/M6.34) | Two consecutive stages | Worked example | [93–94](Modulo_05_en.pdf#page=93) | [93](Modulo_05_notes_en.pdf#page=93) | [30](AMM_05_Practice.pdf#page=17) | [30](AMM_05_Solutions.pdf#page=17) |
 | [M6.62](../../index.html#lezione/M6.62) | Nearly equal rates | Extension | [95–96](Modulo_05_en.pdf#page=95) | [95](Modulo_05_notes_en.pdf#page=95) | [30](AMM_05_Practice.pdf#page=17) | [30](AMM_05_Solutions.pdf#page=17) |
@@ -91,7 +91,7 @@ The M6 codes retain the numbering of the earlier Laplace module. M6.49–M6.64 i
 | [M6.47](../../index.html#lezione/M6.47) | Checking the prediction | Worked example | [123–124](Modulo_05_en.pdf#page=123) | [123](Modulo_05_notes_en.pdf#page=123) | [36](AMM_05_Practice.pdf#page=20) | [36](AMM_05_Solutions.pdf#page=20) |
 | [M6.48](../../index.html#lezione/M6.48) | Choosing a release date | Worked example | [125–126](Modulo_05_en.pdf#page=125) | [125](Modulo_05_notes_en.pdf#page=125) | [39](AMM_05_Practice.pdf#page=22) | [39](AMM_05_Solutions.pdf#page=22) |
 | [M6.63](../../index.html#lezione/M6.63) | Survival during a delay | Extension | [127–128](Modulo_05_en.pdf#page=127) | [127](Modulo_05_notes_en.pdf#page=127) | [39](AMM_05_Practice.pdf#page=22) | [39](AMM_05_Solutions.pdf#page=22) |
-| [M6.64](../../index.html#lezione/M6.64) | An observation or an integral | Extension | [129–130](Modulo_05_en.pdf#page=129) | [129](Modulo_05_notes_en.pdf#page=129) | [40](AMM_05_Practice.pdf#page=22) | [40](AMM_05_Solutions.pdf#page=22) |
+| [M6.64](../../index.html#lezione/M6.64) | Adults and adult-years | Extension | [129–130](Modulo_05_en.pdf#page=129) | [129](Modulo_05_notes_en.pdf#page=129) | [40](AMM_05_Practice.pdf#page=22) | [40](AMM_05_Solutions.pdf#page=22) |
 
 ## Problem class
 
@@ -109,9 +109,9 @@ The M6 codes retain the numbering of the earlier Laplace module. M6.49–M6.64 i
 | [E5.19](../../index.html#lezione/E5.19) | A shifted quadratic | Problem class | [140](Modulo_05_en.pdf#page=140) | [140](Modulo_05_notes_en.pdf#page=140) | [19](AMM_05_Practice.pdf#page=12) | [19](AMM_05_Solutions.pdf#page=12) |
 | [E5.21](../../index.html#lezione/E5.21) | The same force from a different state | Problem class | [141](Modulo_05_en.pdf#page=141) | [141](Modulo_05_notes_en.pdf#page=141) | [21](AMM_05_Practice.pdf#page=13) | [21](AMM_05_Solutions.pdf#page=13) |
 | [E5.24](../../index.html#lezione/E5.24) | Two transformed balances | Problem class | [142](Modulo_05_en.pdf#page=142) | [142](Modulo_05_notes_en.pdf#page=142) | [24](AMM_05_Practice.pdf#page=14) | [24](AMM_05_Solutions.pdf#page=14) |
-| [E5.25](../../index.html#lezione/E5.25) | Which measurement identifies the pump? | Problem class | [143](Modulo_05_en.pdf#page=143) | [143](Modulo_05_notes_en.pdf#page=143) | [25](AMM_05_Practice.pdf#page=15) | [25](AMM_05_Solutions.pdf#page=15) |
-| [E5.29](../../index.html#lezione/E5.29) | Two kicks | Problem class | [144](Modulo_05_en.pdf#page=144) | [144](Modulo_05_notes_en.pdf#page=144) | [29](AMM_05_Practice.pdf#page=17) | [29](AMM_05_Solutions.pdf#page=17) |
-| [E5.36](../../index.html#lezione/E5.36) | The census changes the decision | Problem class | [145](Modulo_05_en.pdf#page=145) | [145](Modulo_05_notes_en.pdf#page=145) | [36](AMM_05_Practice.pdf#page=20) | [36](AMM_05_Solutions.pdf#page=20) |
+| [E5.25](../../index.html#lezione/E5.25) | Estimating the pump rate | Problem class | [143](Modulo_05_en.pdf#page=143) | [143](Modulo_05_notes_en.pdf#page=143) | [25](AMM_05_Practice.pdf#page=15) | [25](AMM_05_Solutions.pdf#page=15) |
+| [E5.29](../../index.html#lezione/E5.29) | Two velocity impulses | Problem class | [144](Modulo_05_en.pdf#page=144) | [144](Modulo_05_notes_en.pdf#page=144) | [29](AMM_05_Practice.pdf#page=17) | [29](AMM_05_Solutions.pdf#page=17) |
+| [E5.36](../../index.html#lezione/E5.36) | Release schedules at two census dates | Problem class | [145](Modulo_05_en.pdf#page=145) | [145](Modulo_05_notes_en.pdf#page=145) | [36](AMM_05_Practice.pdf#page=20) | [36](AMM_05_Solutions.pdf#page=20) |
 | [E5.39](../../index.html#lezione/E5.39) | Losses before release | Problem class | [146](Modulo_05_en.pdf#page=146) | [146](Modulo_05_notes_en.pdf#page=146) | [39](AMM_05_Practice.pdf#page=22) | [39](AMM_05_Solutions.pdf#page=22) |
 
 [Detailed indexes](Modulo_05_en.pdf#page=147) · [Reading and sources](Modulo_05_en.pdf#page=153)

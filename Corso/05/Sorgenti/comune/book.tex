@@ -81,13 +81,13 @@
 \headrow{LAPLACE TRANSFORMS}
 \SectionTitle{\kind}
 {\large Laplace transforms\par}\vspace{14pt}
-\ifanswers Each exercise occupies the same page in both editions. Ask for the transform before showing the inversion. The last two lines identify a likely error and a way to check the result.
+\ifanswers The exercise and its solution share a page number. Compare the transformed equation first. Then verify the inverse in the original equation and check the initial data.
 \else
 Use the one-sided transform. Write the initial data beside the differential equation. Give a convergence condition for each integral you evaluate and check the result in the time variable.
 \fi\par
 \vspace{19pt}\lead{Problem class}
 Start with the free motion in \E{1}. Compare the forcing in \E{2}, \E{10} and \E{13}. Use \E{3} for a pair of masses and \E{4} to test the sign of the initial term.\par\medskip
-Check the long-time prediction in \E{6}. Test the integral in \E{15}, invert the fractions in \E{18} and \E{19}, then change the initial velocity and displacement in \E{21}. Follow the dye in \E{24} and \E{25}. Time the second kick in \E{29}. In \E{36} and \E{39}, compare release policies at a fixed census date.\par
+Check the long-time prediction in \E{6}. Test the integral in \E{15}, invert the fractions in \E{18} and \E{19}, then change the initial velocity and displacement in \E{21}. Follow the dye in \E{24} and \E{25}. Determine the second impulse time in \E{29}. In \E{36} and \E{39}, compare release policies at a fixed census date.\par
 \vspace{18pt}\lead{Find a problem}
 \entry{1}{01–08}{Free motion, forcing and two coupled masses}
 \entry{9}{09–16}{Ramps, resonance and the defining integral}
@@ -95,7 +95,7 @@ Check the long-time prediction in \E{6}. Test the integral in \E{15}, invert the
 \entry{25}{25–32}{Tank measurements, delayed inputs and investment}
 \entry{33}{33–40}{Final values, cohort survival and release dates}
 \vspace{12pt}\lead{A measurement to discuss}
-Exercises 13 and 21 use the same force. Subtract the two motions. Which initial displacement and velocity can you recover from the difference?
+Exercises 13 and 21 use the same force. Subtract the solution of Exercise 13 from that of Exercise 21. Calculate the initial displacement and velocity of the difference.
 \vfill{\small\color{dimline}Select an exercise number to open its page. The rates and cohort sizes in the population examples are illustrative.}\par
 \footrow
 \hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
@@ -114,8 +114,8 @@ Write the denominator as $(s+a)^2+b^2$ with $b>0$. Match both coefficients.
  \quad\longleftrightarrow\quad e^{-at}\big(A\cos bt+B\sin bt\big).
 \]
 For a double pole, $1/(s+a)^2$ gives $t e^{-at}$. Check the initial slope.\par\vspace{10pt}
-\lead{3\quad Start the clock at the input time}
-For a delay $d\ge0$, the transform of $H(t-d)f(t-d)$ is $e^{-ds}F(s)$. If $h$ is the impulse response of a causal linear time-invariant system, the response from the zero state is
+\lead{3\quad Measure the delay from the start of the input}
+For a delay $d\ge0$, write $H_d(t)=1$ for $t\ge d$ and zero otherwise. The transform of $H_d(t)f(t-d)$ is $e^{-ds}F(s)$. If $h$ is the impulse response of a causal linear time-invariant system, the response from the zero state is
 \[
  (h*f)(t)=\int_0^t h(t-u)f(u)\,du.
 \]
@@ -123,7 +123,7 @@ For a delay $d\ge0$, the transform of $H(t-d)f(t-d)$ is $e^{-ds}F(s)$. If $h$ is
 Take the continuous inverse of a strictly proper rational $X$. Cancel common factors. If every pole of $sX(s)$ has negative real part, then $\lim_{t\to\infty}x(t)=\lim_{s\to0}sX(s)$. Check for oscillations before using the formula.\par\vspace{12pt}
 \lead{5\quad Distinguish age from calendar time}
 A batch released at $u$ has spent $T-u$ years in the lake by census time $T$. With $h$ now denoting the expected number of adults per released juvenile, $N$ juveniles and a holding loss rate $m$, the count is $Ne^{-mu}h(T-u)$ for $0\le u\le T$. Compare interior candidates with both endpoints.\par
-\vfill\ruleline\vspace{10pt}{\small\color{dimline}A census gives an expected count. Integrating the count over time gives adult-years.}\par
+\vfill\ruleline\vspace{10pt}{\small\color{dimline}The model predicts an expected count at the census date. Integrating the count over time gives adult-years.}\par
 \footrow
 \input{comune/problems.tex}
 \end{document}

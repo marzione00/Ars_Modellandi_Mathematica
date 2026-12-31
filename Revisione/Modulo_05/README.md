@@ -2,7 +2,7 @@
 
 [Course unit](../../Corso/05/README.md) · [Paired page register](pages.md) · [Study questions](topics.md) · [Edition before this review](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/d3ece40473499c2bb637672f118d76c969ba6e03)
 
-**Verified for the current teaching edition.** The review covers 153 slides with their notes, 22 student pages with their solutions, all 40 problems, 80 study questions, five experiments and meetings 9–10. The page register compares rendered pages. There are visible changes on 62 slides, 133 notes, 18 student pages and 15 solution pages. The question register identifies the 38 records whose content or references changed. All study codes and page numbers are preserved.
+**First review.** For the current register and the second reading, see [E05](../E05/README.md). The review covers 153 slides with their notes, 22 student pages with their solutions, all 40 problems, 80 study questions, five experiments and meetings 9–10. The page register compares rendered pages. There are visible changes on 62 slides, 133 notes, 18 student pages and 15 solution pages. The question register identifies the 38 records whose content or references changed. All study codes and page numbers are preserved.
 
 ## Findings and checks
 

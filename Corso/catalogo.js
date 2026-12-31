@@ -2598,12 +2598,12 @@ window.AMM_EDITION = [
    "Laplace transforms",
    "Contents",
    [
-    "Where do the initial data go?",
+    "Initial conditions and the forced response",
     "M6.49",
     "The spring at release"
    ],
    [
-    "One solution in the time variable",
+    "Solution in the time domain",
     "M6.49",
     "The spring at release"
    ],
@@ -2618,7 +2618,7 @@ window.AMM_EDITION = [
     "Laplace and the geometric sum"
    ],
    [
-    "How much weight should a late observation carry?",
+    "Exponential weighting of a finite record",
     "M6.02",
     "Weighting a time record"
    ],
@@ -2628,7 +2628,7 @@ window.AMM_EDITION = [
     "Weighting a time record"
    ],
    [
-    "How fast may the signal grow?",
+    "Convergence for an exponential signal",
     "M6.03",
     "Convergence and growth"
    ],
@@ -2638,12 +2638,12 @@ window.AMM_EDITION = [
     "Convergence and growth"
    ],
    [
-    "Which side of the pole?",
+    "The integral and its rational continuation",
     "M6.51",
     "Boundary and truncation error"
    ],
    [
-    "How long a record is enough?",
+    "A one per cent truncation error",
     "M6.51",
     "Boundary and truncation error"
    ],
@@ -2653,12 +2653,12 @@ window.AMM_EDITION = [
     "Linearity and inversion"
    ],
    [
-    "What does the inverse recover?",
+    "Uniqueness at points of continuity",
     "M6.04",
     "Linearity and inversion"
    ],
    [
-    "Why does a factorial appear?",
+    "Power functions and the gamma integral",
     "M6.05",
     "Powers and the gamma integral"
    ],
@@ -2673,12 +2673,12 @@ window.AMM_EDITION = [
     "Sine and cosine"
    ],
    [
-    "Which numerator gives the sine?",
+    "Transforms of sine and cosine",
     "M6.06",
     "Sine and cosine"
    ],
    [
-    "Where do the poles move?",
+    "Exponential damping and the shift in s",
     "M6.07",
     "Exponential weighting"
    ],
@@ -2688,7 +2688,7 @@ window.AMM_EDITION = [
     "Exponential weighting"
    ],
    [
-    "Where does the initial value enter?",
+    "The initial value in the derivative rule",
     "M6.14",
     "Initial conditions"
    ],
@@ -2718,7 +2718,7 @@ window.AMM_EDITION = [
     "Checking the initial signs"
    ],
    [
-    "Separating two decay rates",
+    "Partial fractions at two simple poles",
     "M6.08",
     "Two simple poles"
    ],
@@ -2738,7 +2738,7 @@ window.AMM_EDITION = [
     "A pole at the origin"
    ],
    [
-    "Why keep both powers of a factor?",
+    "Simple and double terms at the same pole",
     "M6.10",
     "Repeated factors and division"
    ],
@@ -2758,7 +2758,7 @@ window.AMM_EDITION = [
     "Quadratic factors"
    ],
    [
-    "What is the centre of the quadratic?",
+    "Completing the square before inversion",
     "M6.53",
     "Completing a square"
    ],
@@ -2768,7 +2768,7 @@ window.AMM_EDITION = [
     "Completing a square"
    ],
    [
-    "A bounded response",
+    "The response to a constant input",
     "M6.12",
     "A constant or a ramp"
    ],
@@ -2778,7 +2778,7 @@ window.AMM_EDITION = [
     "A constant or a ramp"
    ],
    [
-    "Removing a double factor",
+    "Coefficients at a repeated pole",
     "M6.13",
     "Coefficients at a double pole"
    ],
@@ -2788,7 +2788,7 @@ window.AMM_EDITION = [
     "Coefficients at a double pole"
    ],
    [
-    "Finding the transform of the unknown",
+    "A constant input and a nonzero initial value",
     "M6.16",
     "A first initial value problem"
    ],
@@ -2798,37 +2798,37 @@ window.AMM_EDITION = [
     "A first initial value problem"
    ],
    [
-    "Can an initial decline persist?",
+    "Initial decline in an unstable system",
     "M6.17",
     "A growing mode"
    ],
    [
-    "When does the motion turn?",
+    "Time of minimum displacement",
     "M6.17",
     "A growing mode"
    ],
    [
-    "When a growing mode disappears",
+    "Cancellation of the growing mode",
     "M6.54",
     "Removing a growing pole"
    ],
    [
-    "How accurately must we set the velocity?",
+    "Sensitivity to the initial velocity",
     "M6.54",
     "Removing a growing pole"
    ],
    [
-    "A solution released from rest",
+    "Zero initial velocity and two decay rates",
     "M6.18",
     "Two decaying modes"
    ],
    [
-    "A sign check for every positive time",
+    "Sign of the velocity after release",
     "M6.18",
     "Two decaying modes"
    ],
    [
-    "An oscillator starts at the origin",
+    "Unit initial velocity",
     "M6.19",
     "Initial velocity"
    ],
@@ -2838,32 +2838,32 @@ window.AMM_EDITION = [
     "Initial velocity"
    ],
    [
-    "Where is the new equilibrium?",
+    "Shift of equilibrium under constant forcing",
     "M6.20",
     "A constant force"
    ],
    [
-    "Does the motion settle?",
+    "Periodic motion about equilibrium",
     "M6.20",
     "A constant force"
    ],
    [
     "A sine force away from resonance",
     "M6.21",
-    "Two forcing frequencies"
+    "Natural and forcing frequencies"
    ],
    [
     "Checking both frequencies",
     "M6.21",
-    "Two forcing frequencies"
+    "Natural and forcing frequencies"
    ],
    [
-    "Halving the natural frequency",
+    "Forcing at twice the natural frequency",
     "M6.22",
     "A second forced oscillator"
    ],
    [
-    "What if the frequencies approach each other?",
+    "The limit as the driving frequency tends to one",
     "M6.22",
     "A second forced oscillator"
    ],
@@ -2878,7 +2878,7 @@ window.AMM_EDITION = [
     "Resonance at unit frequency"
    ],
    [
-    "What changes when the frequency doubles?",
+    "Resonance at angular frequency two",
     "M6.24",
     "Resonance at frequency two"
    ],
@@ -2888,22 +2888,22 @@ window.AMM_EDITION = [
     "Resonance at frequency two"
    ],
    [
-    "The spring in the transform variable",
+    "Free and forced terms in the transform",
     "M6.55",
     "Returning to the spring"
    ],
    [
-    "Do the two routes agree?",
+    "Comparison with the direct solution",
     "M6.55",
     "Returning to the spring"
    ],
    [
-    "The impulse response in the product",
+    "Transfer function of the oscillator",
     "M6.56",
     "A third route to resonance"
    ],
    [
-    "Integrating the two contributions",
+    "The resonant response by convolution",
     "M6.56",
     "A third route to resonance"
    ],
@@ -2913,17 +2913,17 @@ window.AMM_EDITION = [
     "Exponential inputs"
    ],
    [
-    "A fading input with a delayed peak",
+    "Time lag between the input and the peak",
     "M6.25",
     "Exponential inputs"
    ],
    [
-    "An input that never settles",
+    "First-order response to a ramp",
     "M6.26",
     "Tracking a ramp"
    ],
    [
-    "Does the tracking error grow without bound?",
+    "Limiting error for a ramp input",
     "M6.26",
     "Tracking a ramp"
    ],
@@ -2933,7 +2933,7 @@ window.AMM_EDITION = [
     "A coupled system"
    ],
    [
-    "Eliminating the second coordinate",
+    "Elimination in the two-mass system",
     "M6.27",
     "A coupled system"
    ],
@@ -2948,62 +2948,62 @@ window.AMM_EDITION = [
     "Recovering both displacements"
    ],
    [
-    "Which component carries the force?",
+    "Verification of the applied force",
     "M6.29",
     "Modes and the resolvent"
    ],
    [
-    "The same calculation for a first-order system",
+    "Resolvent of a first-order system",
     "M6.29",
     "Modes and the resolvent"
    ],
    [
-    "Where is the initial dye mass?",
+    "Dye balances in two identical tanks",
     "M6.57",
     "Two transformed balances"
    ],
    [
-    "What does the determinant measure?",
+    "Poles of the two-tank system",
     "M6.57",
     "Two transformed balances"
    ],
    [
-    "Inverting both components",
+    "Mass in each tank",
     "M6.58",
     "Two sensors and two poles"
    ],
    [
-    "Which sensor sees each pole?",
+    "Estimating the exchange rate from a mass difference",
     "M6.58",
     "Two sensors and two poles"
    ],
    [
-    "What changes with unequal volumes?",
+    "Equilibrium masses for unequal volumes",
     "M6.59",
     "Unequal volumes"
    ],
    [
-    "A measurement with zero final value",
+    "Decay of the concentration difference",
     "M6.59",
     "Unequal volumes"
    ],
    [
-    "Can a pulse of dye reveal both rates?",
+    "Estimating two rates from a tracer dose",
     "M6.60",
     "A pulse and an outlet"
    ],
    [
-    "Where does the zero pole go?",
+    "Loss of dye through an outlet",
     "M6.60",
     "A pulse and an outlet"
    ],
    [
-    "A switch at time a",
+    "Transform of a unit step",
     "M6.30",
     "A delayed input"
    ],
    [
-    "Which clock does the input use?",
+    "A delayed ramp and a switched ramp",
     "M6.30",
     "A delayed input"
    ],
@@ -3013,7 +3013,7 @@ window.AMM_EDITION = [
     "A pulse of finite duration"
    ],
    [
-    "The response after the input stops",
+    "Decay after the flow stops",
     "M6.31",
     "A pulse of finite duration"
    ],
@@ -3023,27 +3023,27 @@ window.AMM_EDITION = [
     "An impulse and a jump"
    ],
    [
-    "Which variable jumps?",
+    "Jump in stock after an impulse",
     "M6.32",
     "An impulse and a jump"
    ],
    [
     "Delaying a velocity jump",
     "M6.61",
-    "Stopping a motion with two kicks"
+    "Stopping a spring with two impulses"
    ],
    [
-    "Can a second kick stop the motion?",
+    "Stopping the oscillator with a second impulse",
     "M6.61",
-    "Stopping a motion with two kicks"
+    "Stopping a spring with two impulses"
    ],
    [
-    "How old is each contribution?",
+    "Convolution for a system with zero initial state",
     "M6.33",
     "Adding responses over time"
    ],
    [
-    "Why does a product become a convolution?",
+    "The convolution theorem",
     "M6.33",
     "Adding responses over time"
    ],
@@ -3063,7 +3063,7 @@ window.AMM_EDITION = [
     "Nearly equal rates"
    ],
    [
-    "The peak survives the limiting process",
+    "Peak time for nearly equal rates",
     "M6.62",
     "Nearly equal rates"
    ],
@@ -3088,7 +3088,7 @@ window.AMM_EDITION = [
     "Price adjustment"
    ],
    [
-    "How quickly does capital adjust?",
+    "Capital adjustment towards a fixed target",
     "M6.37",
     "Capital adjustment"
    ],
@@ -3098,7 +3098,7 @@ window.AMM_EDITION = [
     "Capital adjustment"
    ],
    [
-    "Can a fading shock produce a rising response?",
+    "Response to a decaying inflation shock",
     "M6.38",
     "A temporary inflation shock"
    ],
@@ -3118,27 +3118,27 @@ window.AMM_EDITION = [
     "Participation and trust"
    ],
    [
-    "When does the final value exist?",
+    "The final value theorem for rational transforms",
     "M6.40",
     "Testing a final value"
    ],
    [
-    "A finite limit that gives the wrong answer",
+    "A periodic response without a final value",
     "M6.40",
     "Testing a final value"
    ],
    [
-    "When should a hatchery release 600 fish?",
+    "Two release schedules for 600 juveniles",
     "M6.01",
     "Two release schedules"
    ],
    [
-    "Which fish enter the census?",
+    "Juvenile and adult balances",
     "M6.01",
     "Two release schedules"
    ],
    [
-    "The fate of one juvenile",
+    "Adult survival after a single release",
     "M6.41",
     "One cohort of juveniles"
    ],
@@ -3178,7 +3178,7 @@ window.AMM_EDITION = [
     "Two census dates"
    ],
    [
-    "When do the schedules give equal counts?",
+    "The unique positive crossing time",
     "M6.45",
     "The crossover and the peaks"
    ],
@@ -3188,7 +3188,7 @@ window.AMM_EDITION = [
     "The crossover and the peaks"
    ],
    [
-    "What does the area under the curve measure?",
+    "Expected adult-years over a lifetime",
     "M6.46",
     "Expected time as an adult"
    ],
@@ -3203,39 +3203,39 @@ window.AMM_EDITION = [
     "Checking the prediction"
    ],
    [
-    "What changes if releases last one year?",
+    "Release duration and the year-four census",
     "M6.47",
     "Checking the prediction"
    ],
    [
-    "Can a delayed batch do better?",
+    "Optimal timing of a single batch",
     "M6.48",
     "Choosing a release date"
    ],
    [
-    "Which schedule meets the objective?",
+    "Comparing the two schedules at a fixed deadline",
     "M6.48",
     "Choosing a release date"
    ],
    [
-    "What if waiting has a cost?",
+    "Mortality before release",
     "M6.63",
     "Survival during a delay"
    ],
    [
-    "Where is the best release date?",
+    "Optimal release date with a holding loss",
     "M6.63",
     "Survival during a delay"
    ],
    [
     "Adult-years before a deadline",
     "M6.64",
-    "An observation or an integral"
+    "Adults and adult-years"
    ],
    [
-    "Which record should the hatchery keep?",
+    "Census counts and accumulated adult-years",
     "M6.64",
-    "An observation or an integral"
+    "Adults and adult-years"
    ],
    [
     "An initially falling motion",
@@ -3298,19 +3298,19 @@ window.AMM_EDITION = [
     "Two transformed balances"
    ],
    [
-    "Which measurement identifies the pump?",
+    "Estimating the pump rate",
     "E5.25",
-    "Which measurement identifies the pump?"
+    "Estimating the pump rate"
    ],
    [
-    "Two kicks",
+    "Two velocity impulses",
     "E5.29",
-    "Two kicks"
+    "Two velocity impulses"
    ],
    [
-    "The census changes the decision",
+    "Release schedules at two census dates",
     "E5.36",
-    "The census changes the decision"
+    "Release schedules at two census dates"
    ],
    [
     "Losses before release",
