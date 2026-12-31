@@ -121,6 +121,7 @@ def main():
         if '--pdf' in sys.argv:
             subprocess.run([sys.executable, str(slides/'verify.py')], check=True, cwd=unit)
     subprocess.run([sys.executable,str(ROOT/'strumenti/check_guide.py'),*sys.argv[1:]],check=True)
+    subprocess.run([sys.executable,str(ROOT/'Revisione/E00/audit.py'),'--check'],check=True)
     check_study_links(course, ids, counts)
     print(f"{len(revised)} revised modules with {sum(len(m['slides']) for m in revised)} slides.")
     assert ids == set(questions)

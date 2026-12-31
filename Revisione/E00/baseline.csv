@@ -1,0 +1,1283 @@
+area,file,location,code,excerpt
+Earlier,Sorgenti/Modulo_01_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+Earlier,Sorgenti/Modulo_01_en.tex,p4/note,repeat,Select a part title to open its first lesson.
+Earlier,Sorgenti/Modulo_01_en.tex,p4/note,repeat,The link on the right opens its topic index.
+Earlier,Sorgenti/Modulo_01_en.tex,p47/note,usage,"For $|h|=0.1$, the quadratic remainder is about $3.54$ percent of the linear term."
+Earlier,Sorgenti/Modulo_01_en.tex,p48/body,usage,A single circuit around the origin produces two complete color cycles.
+Earlier,Sorgenti/Modulo_01_en.tex,p48/body,usage,"In a domain coloring plot, each input point takes a color determined by its output."
+Earlier,Sorgenti/Modulo_01_en.tex,p48/body,usage,Opposite points have the same color.
+Earlier,Sorgenti/Modulo_01_en.tex,p48/note,usage,The center is marked separately.
+Earlier,Sorgenti/Modulo_01_en.tex,p48/note,usage,"ginary axis maps to the negative real axis, halfway through the color scale."
+Earlier,Sorgenti/Modulo_01_en.tex,p48/title,usage,Color as a record of phase
+Earlier,Sorgenti/Modulo_01_en.tex,p59/body,usage,"For a cell with lower left corner $(a,b)$, sample its center"
+Earlier,Sorgenti/Modulo_01_en.tex,p59/note,usage,"With $a=-0.3$, $b=0.5$ and $h=0.2$, the center is $-0.2+0.6i$."
+Earlier,Sorgenti/Modulo_01_en.tex,p60/body,usage,The first escape index determines its color.\par
+Earlier,Sorgenti/Modulo_01_en.tex,p72/body,usage,Color each starting point by the root its iterates approach.\par
+Earlier,Sorgenti/Modulo_01_en.tex,p79/body,usage,The total modeled length of one generation grows by a factor of $2(0.68)=1.36$.
+Earlier,Sorgenti/Modulo_02_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+Earlier,Sorgenti/Modulo_02_en.tex,p4/note,repeat,Select a part title to open its first lesson.
+Earlier,Sorgenti/Modulo_02_en.tex,p4/note,repeat,The link on the right opens its topic index.
+Earlier,Sorgenti/Modulo_02_en.tex,p42/note,usage,Both cases remove $90$ percent of the original gap.
+Earlier,Sorgenti/Modulo_02_en.tex,p47/note,usage,"https://math.uchicago.edu/~shmuel/Modeling/Malthus,\%20An\%20essay\%20on\%20the\%20principle\%20of\%20population.pdf"
+Earlier,Sorgenti/Modulo_02_en.tex,p58/note,usage,Compare the times for $50$ and $90$ percent of capacity.
+Earlier,Sorgenti/Modulo_02_en.tex,p76/body,usage,"https://math.uchicago.edu/~shmuel/Modeling/Malthus,\%20An\%20essay\%20on\%20the\%20principle\%20of\%20population.pdf"
+Earlier,Sorgenti/Modulo_03_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+Earlier,Sorgenti/Modulo_03_en.tex,p10/title,heading,How long does an input persist?
+Earlier,Sorgenti/Modulo_03_en.tex,p101/title,heading,Which curve fits the other 18 years?
+Earlier,Sorgenti/Modulo_03_en.tex,p102/title,heading,What can a population count establish?
+Earlier,Sorgenti/Modulo_03_en.tex,p103/note,repeat,Each entry opens the first slide for that topic.
+Earlier,Sorgenti/Modulo_03_en.tex,p103/note,repeat,The study guide includes a question and a worked answer.
+Earlier,Sorgenti/Modulo_03_en.tex,p104/note,repeat,Each entry opens the first slide for that topic.
+Earlier,Sorgenti/Modulo_03_en.tex,p104/note,repeat,The study guide includes a question and a worked answer.
+Earlier,Sorgenti/Modulo_03_en.tex,p105/note,repeat,Each entry opens the first slide for that topic.
+Earlier,Sorgenti/Modulo_03_en.tex,p105/note,repeat,The study guide includes a question and a worked answer.
+Earlier,Sorgenti/Modulo_03_en.tex,p107/body,repeat,Select here for the original lecture and its worked examples.
+Earlier,Sorgenti/Modulo_03_en.tex,p108/body,repeat,"Left column, pages in the original lecture."
+Earlier,Sorgenti/Modulo_03_en.tex,p11/title,heading,Can immigration sustain an island colony?
+Earlier,Sorgenti/Modulo_03_en.tex,p12/title,heading,When will the colony reach 200 birds?
+Earlier,Sorgenti/Modulo_03_en.tex,p14/note,lead,Ask what changes if living birds can permanently leave the study area.
+Earlier,Sorgenti/Modulo_03_en.tex,p20/title,heading,Where does the solution turn?
+Earlier,Sorgenti/Modulo_03_en.tex,p22/title,heading,Which curve can pass through zero?
+Earlier,Sorgenti/Modulo_03_en.tex,p29/title,heading,When should a lake receive 200 fish?
+Earlier,Sorgenti/Modulo_03_en.tex,p3/title,heading,What can two counts tell us about migration?
+Earlier,Sorgenti/Modulo_03_en.tex,p30/title,heading,Which plan provides more fish over the year?
+Earlier,Sorgenti/Modulo_03_en.tex,p32/title,heading,When do the reserves have equal populations?
+Earlier,Sorgenti/Modulo_03_en.tex,p33/title,heading,Can the payment cover the interest?
+Earlier,Sorgenti/Modulo_03_en.tex,p37/title,heading,Why do we need two initial values?
+Earlier,Sorgenti/Modulo_03_en.tex,p4/note,repeat,Select a part title to open its first slide.
+Earlier,Sorgenti/Modulo_03_en.tex,p43/title,heading,When does the adult population peak?
+Earlier,Sorgenti/Modulo_03_en.tex,p46/title,heading,What happens when the roots merge?
+Earlier,Sorgenti/Modulo_03_en.tex,p5/title,heading,What makes an equation linear?
+Earlier,Sorgenti/Modulo_03_en.tex,p61/title,heading,When is the first shortage largest?
+Earlier,Sorgenti/Modulo_03_en.tex,p65/title,heading,What changes when a force acts?
+Earlier,Sorgenti/Modulo_03_en.tex,p65/title,lead,What changes when a force acts?
+Earlier,Sorgenti/Modulo_03_en.tex,p71/title,heading,Which phase portrait belongs to the model?
+Earlier,Sorgenti/Modulo_03_en.tex,p77/title,heading,Why does the response grow?
+Earlier,Sorgenti/Modulo_03_en.tex,p87/title,heading,When is the room warmest?
+Earlier,Sorgenti/Modulo_03_en.tex,p90/note,repeat,The continuous model and numerical targets are classroom examples.
+Earlier,Sorgenti/Modulo_03_en.tex,p91/note,repeat,The continuous model and numerical targets are classroom examples.
+Earlier,Sorgenti/Modulo_03_en.tex,p91/title,heading,Which sign gives the equilibrium?
+Earlier,Sorgenti/Modulo_03_en.tex,p92/note,repeat,The continuous model and numerical targets are classroom examples.
+Earlier,Sorgenti/Modulo_03_en.tex,p93/body,usage,".02$ and $b_*=0.60$, the rule requires an annual surplus of 1.2 percent of GDP at the target."
+Earlier,Sorgenti/Modulo_03_en.tex,p93/note,repeat,The continuous model and numerical targets are classroom examples.
+Earlier,Sorgenti/Modulo_03_en.tex,p94/note,repeat,The continuous model and numerical targets are classroom examples.
+Earlier,Sorgenti/Modulo_03_en.tex,p94/title,heading,How fast does the gap close?
+Earlier,Sorgenti/Modulo_03_en.tex,p95/note,repeat,The continuous model and numerical targets are classroom examples.
+Earlier,Sorgenti/Modulo_03_en.tex,p96/note,repeat,The continuous model and numerical targets are classroom examples.
+Earlier,Sorgenti/Modulo_03_en.tex,p98/title,heading,How accurate is the linear approximation?
+Earlier,Sorgenti/Modulo_04_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+Earlier,Sorgenti/Modulo_04_en.tex,p13/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth."
+Earlier,Sorgenti/Modulo_04_en.tex,p14/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth."
+Earlier,Sorgenti/Modulo_04_en.tex,p15/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth."
+Earlier,Sorgenti/Modulo_04_en.tex,p15/title,heading,Which gap halves first?
+Earlier,Sorgenti/Modulo_04_en.tex,p16/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth."
+Earlier,Sorgenti/Modulo_04_en.tex,p16/title,heading,Can growth start from zero?
+Earlier,Sorgenti/Modulo_04_en.tex,p22/body,lead,What changes if the initial level is 8?
+Earlier,Sorgenti/Modulo_04_en.tex,p23/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use."
+Earlier,Sorgenti/Modulo_04_en.tex,p24/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use."
+Earlier,Sorgenti/Modulo_04_en.tex,p25/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use."
+Earlier,Sorgenti/Modulo_04_en.tex,p25/title,heading,At which stock is recruitment greatest?
+Earlier,Sorgenti/Modulo_04_en.tex,p3/title,heading,How much does the starting stock matter?
+Earlier,Sorgenti/Modulo_04_en.tex,p33/title,heading,Can a solution continue past a pole?
+Earlier,Sorgenti/Modulo_04_en.tex,p4/note,repeat,Select a part title to open its first slide.
+Earlier,Sorgenti/Modulo_04_en.tex,p4/note,repeat,The links on the right open the corresponding topic indexes.
+Earlier,Sorgenti/Modulo_04_en.tex,p40/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory."
+Earlier,Sorgenti/Modulo_04_en.tex,p41/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory."
+Earlier,Sorgenti/Modulo_04_en.tex,p42/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory."
+Earlier,Sorgenti/Modulo_04_en.tex,p42/title,heading,How much weight should an observation receive?
+Earlier,Sorgenti/Modulo_04_en.tex,p43/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory."
+Earlier,Sorgenti/Modulo_04_en.tex,p43/title,heading,Which root can be a variance?
+Earlier,Sorgenti/Modulo_04_en.tex,p44/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory."
+Earlier,Sorgenti/Modulo_04_en.tex,p49/title,heading,When will the second lake reach 350 fish?
+Earlier,Sorgenti/Modulo_04_en.tex,p50/title,heading,When must the first lake stop fishing?
+Earlier,Sorgenti/Modulo_04_en.tex,p60/title,heading,Where does the inverse fail?
+Earlier,Sorgenti/Modulo_04_en.tex,p64/body,lead,What remains after subtracting $v$?
+Earlier,Sorgenti/Modulo_04_en.tex,p72/title,heading,What should the next survey measure?
+Earlier,Sorgenti/Modulo_04_en.tex,p73/note,repeat,Each entry opens the first slide for that topic.
+Earlier,Sorgenti/Modulo_04_en.tex,p73/note,repeat,The study guide includes a question and a worked answer.
+Earlier,Sorgenti/Modulo_04_en.tex,p74/note,repeat,Each entry opens the first slide for that topic.
+Earlier,Sorgenti/Modulo_04_en.tex,p74/note,repeat,The study guide includes a question and a worked answer.
+Earlier,Sorgenti/Modulo_04_en.tex,p75/note,repeat,Each entry opens the first slide for that topic.
+Earlier,Sorgenti/Modulo_04_en.tex,p75/note,repeat,The study guide includes a question and a worked answer.
+Earlier,Sorgenti/Modulo_04_en.tex,p77/body,repeat,Select here for the original lecture and its worked examples.
+Earlier,Sorgenti/Modulo_04_en.tex,p78/body,repeat,"Left column, pages in the original lecture."
+Earlier,Sorgenti/Modulo_04_en.tex,p9/title,heading,Where does the upper branch end?
+Earlier,Sorgenti/Modulo_05_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+Earlier,Sorgenti/Modulo_05_en.tex,p10/body,usage,"$, about 37 percent."
+Earlier,Sorgenti/Modulo_05_en.tex,p100/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_05_en.tex,p100/note,repeat,The notes follow the same page numbers.
+Earlier,Sorgenti/Modulo_05_en.tex,p100/note,repeat,The website pairs each topic with a question and a worked solution.
+Earlier,Sorgenti/Modulo_05_en.tex,p101/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_05_en.tex,p101/note,repeat,The notes follow the same page numbers.
+Earlier,Sorgenti/Modulo_05_en.tex,p101/note,repeat,The website pairs each topic with a question and a worked solution.
+Earlier,Sorgenti/Modulo_05_en.tex,p102/body,usage,"Qualitative Behavior, Phase Portraits and the trace–determinant diagram"
+Earlier,Sorgenti/Modulo_05_en.tex,p103/body,repeat,Select here for the original lecture and its worked examples.
+Earlier,Sorgenti/Modulo_05_en.tex,p104/body,repeat,"Left column, pages in the original lecture."
+Earlier,Sorgenti/Modulo_05_en.tex,p19/body,lead,What changes if the coefficients vary with time?
+Earlier,Sorgenti/Modulo_05_en.tex,p2/title,heading,Can migration sustain both catches?
+Earlier,Sorgenti/Modulo_05_en.tex,p20/title,heading,Can we prescribe any initial pair?
+Earlier,Sorgenti/Modulo_05_en.tex,p21/note,repeat,The third component of the middle mode is negative.
+Earlier,Sorgenti/Modulo_05_en.tex,p22/note,repeat,The third component of the middle mode is negative.
+Earlier,Sorgenti/Modulo_05_en.tex,p27/note,repeat,The third component of the middle mode is negative.
+Earlier,Sorgenti/Modulo_05_en.tex,p28/note,repeat,The third component of the middle mode is negative.
+Earlier,Sorgenti/Modulo_05_en.tex,p3/title,heading,Which lake gains fish today?
+Earlier,Sorgenti/Modulo_05_en.tex,p31/title,heading,How long does a difference last?
+Earlier,Sorgenti/Modulo_05_en.tex,p32/title,heading,What can a survey identify?
+Earlier,Sorgenti/Modulo_05_en.tex,p37/title,heading,Where is the velocity vertical?
+Earlier,Sorgenti/Modulo_05_en.tex,p38/title,heading,Where does motion stop?
+Earlier,Sorgenti/Modulo_05_en.tex,p4/note,repeat,Select a part title to open its first slide.
+Earlier,Sorgenti/Modulo_05_en.tex,p4/note,repeat,The links on the right open the corresponding topic indexes.
+Earlier,Sorgenti/Modulo_05_en.tex,p49/body,usage,"$ times its starting value, about 12 percent."
+Earlier,Sorgenti/Modulo_05_en.tex,p5/title,heading,What must a survey record?
+Earlier,Sorgenti/Modulo_05_en.tex,p64/title,heading,What do the eigenvalues miss?
+Earlier,Sorgenti/Modulo_05_en.tex,p69/title,heading,When does the second tank peak?
+Earlier,Sorgenti/Modulo_05_en.tex,p72/title,heading,What survives after mixing?
+Earlier,Sorgenti/Modulo_05_en.tex,p72/title,lead,What survives after mixing?
+Earlier,Sorgenti/Modulo_05_en.tex,p8/title,heading,Equal counts or balanced flows?
+Earlier,Sorgenti/Modulo_05_en.tex,p80/title,heading,What persists at the threshold?
+Earlier,Sorgenti/Modulo_05_en.tex,p83/note,repeat,"Closed SIR and SEIR balances, with counts and fractions distinguished."
+Earlier,Sorgenti/Modulo_05_en.tex,p83/title,heading,An internal transfer or an exit?
+Earlier,Sorgenti/Modulo_05_en.tex,p84/note,repeat,"Closed SIR and SEIR balances, with counts and fractions distinguished."
+Earlier,Sorgenti/Modulo_05_en.tex,p85/note,repeat,"Closed SIR and SEIR balances, with counts and fractions distinguished."
+Earlier,Sorgenti/Modulo_05_en.tex,p86/note,emphasis,Simply summing the balances does not guarantee one.
+Earlier,Sorgenti/Modulo_05_en.tex,p86/note,repeat,"Closed SIR and SEIR balances, with counts and fractions distinguished."
+Earlier,Sorgenti/Modulo_05_en.tex,p86/title,heading,What survives aggregation?
+Earlier,Sorgenti/Modulo_05_en.tex,p86/title,lead,What survives aggregation?
+Earlier,Sorgenti/Modulo_05_en.tex,p87/title,heading,When do the two populations turn?
+Earlier,Sorgenti/Modulo_05_en.tex,p88/title,heading,Which population peaks first?
+Earlier,Sorgenti/Modulo_05_en.tex,p96/title,heading,Does a smaller gap imply recovery?
+Earlier,Sorgenti/Modulo_05_en.tex,p97/title,heading,Does the smaller lake recover?
+Earlier,Sorgenti/Modulo_05_en.tex,p98/title,heading,Can both catches continue?
+Earlier,Sorgenti/Modulo_05_en.tex,p99/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_05_en.tex,p99/note,repeat,The notes follow the same page numbers.
+Earlier,Sorgenti/Modulo_05_en.tex,p99/note,repeat,The website pairs each topic with a question and a worked solution.
+Earlier,Sorgenti/Modulo_06_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+Earlier,Sorgenti/Modulo_06_en.tex,p10/title,heading,What does the inverse recover?
+Earlier,Sorgenti/Modulo_06_en.tex,p100/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_06_en.tex,p100/note,repeat,The notes follow the same page numbers.
+Earlier,Sorgenti/Modulo_06_en.tex,p100/note,repeat,The website pairs each topic with a question and a worked solution.
+Earlier,Sorgenti/Modulo_06_en.tex,p101/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_06_en.tex,p101/note,repeat,The notes follow the same page numbers.
+Earlier,Sorgenti/Modulo_06_en.tex,p101/note,repeat,The website pairs each topic with a question and a worked solution.
+Earlier,Sorgenti/Modulo_06_en.tex,p103/body,repeat,Select here for the original lecture and its worked examples.
+Earlier,Sorgenti/Modulo_06_en.tex,p104/body,repeat,"Left column, pages in the original lecture."
+Earlier,Sorgenti/Modulo_06_en.tex,p11/title,heading,Why does a factorial appear?
+Earlier,Sorgenti/Modulo_06_en.tex,p14/title,heading,Which numerator gives the sine?
+Earlier,Sorgenti/Modulo_06_en.tex,p15/title,heading,Where do the poles move?
+Earlier,Sorgenti/Modulo_06_en.tex,p2/title,heading,When should a hatchery release 600 fish?
+Earlier,Sorgenti/Modulo_06_en.tex,p21/title,heading,Why keep both powers of a factor?
+Earlier,Sorgenti/Modulo_06_en.tex,p23/note,lead,Dividing what remains by $s+1$ leaves the constant one.
+Earlier,Sorgenti/Modulo_06_en.tex,p29/title,heading,Where does the initial value enter?
+Earlier,Sorgenti/Modulo_06_en.tex,p3/title,heading,Which fish enter the census?
+Earlier,Sorgenti/Modulo_06_en.tex,p35/title,heading,Can an initial decline persist?
+Earlier,Sorgenti/Modulo_06_en.tex,p36/title,heading,When does the motion turn?
+Earlier,Sorgenti/Modulo_06_en.tex,p4/note,repeat,Select a part title to open its first slide.
+Earlier,Sorgenti/Modulo_06_en.tex,p4/note,repeat,The links on the right open the corresponding topic indexes.
+Earlier,Sorgenti/Modulo_06_en.tex,p41/title,heading,Where is the new equilibrium?
+Earlier,Sorgenti/Modulo_06_en.tex,p42/title,heading,Does the motion settle?
+Earlier,Sorgenti/Modulo_06_en.tex,p46/title,heading,What if the frequencies approach each other?
+Earlier,Sorgenti/Modulo_06_en.tex,p49/title,heading,What changes when the frequency doubles?
+Earlier,Sorgenti/Modulo_06_en.tex,p49/title,lead,What changes when the frequency doubles?
+Earlier,Sorgenti/Modulo_06_en.tex,p5/title,heading,How much weight should a late observation carry?
+Earlier,Sorgenti/Modulo_06_en.tex,p54/title,heading,Does the tracking error grow without bound?
+Earlier,Sorgenti/Modulo_06_en.tex,p59/title,heading,Which component carries the force?
+Earlier,Sorgenti/Modulo_06_en.tex,p62/title,heading,Which clock does the input use?
+Earlier,Sorgenti/Modulo_06_en.tex,p66/title,heading,Which variable jumps?
+Earlier,Sorgenti/Modulo_06_en.tex,p67/title,heading,How old is each contribution?
+Earlier,Sorgenti/Modulo_06_en.tex,p68/title,heading,Why does a product become a convolution?
+Earlier,Sorgenti/Modulo_06_en.tex,p7/title,heading,How fast may the signal grow?
+Earlier,Sorgenti/Modulo_06_en.tex,p72/body,repeat,The limit of $sU(s)$ is 25 fish per month.
+Earlier,Sorgenti/Modulo_06_en.tex,p75/title,heading,How quickly does capital adjust?
+Earlier,Sorgenti/Modulo_06_en.tex,p77/title,heading,Can a fading shock produce a rising response?
+Earlier,Sorgenti/Modulo_06_en.tex,p81/title,heading,When does the final value exist?
+Earlier,Sorgenti/Modulo_06_en.tex,p91/title,heading,When do the schedules give equal counts?
+Earlier,Sorgenti/Modulo_06_en.tex,p93/title,heading,What does the area under the curve measure?
+Earlier,Sorgenti/Modulo_06_en.tex,p96/title,heading,What changes if releases last one year?
+Earlier,Sorgenti/Modulo_06_en.tex,p96/title,lead,What changes if releases last one year?
+Earlier,Sorgenti/Modulo_06_en.tex,p97/title,heading,Can a delayed batch do better?
+Earlier,Sorgenti/Modulo_06_en.tex,p98/title,heading,Which schedule meets the objective?
+Earlier,Sorgenti/Modulo_06_en.tex,p99/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_06_en.tex,p99/note,repeat,The notes follow the same page numbers.
+Earlier,Sorgenti/Modulo_06_en.tex,p99/note,repeat,The website pairs each topic with a question and a worked solution.
+Earlier,Sorgenti/Modulo_07_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+Earlier,Sorgenti/Modulo_07_en.tex,p10/title,heading,Which lake loses an exit?
+Earlier,Sorgenti/Modulo_07_en.tex,p105/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p106/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p107/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p108/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p109/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p11/title,heading,What counts as a path?
+Earlier,Sorgenti/Modulo_07_en.tex,p110/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p110/title,heading,When is the answer accurate enough?
+Earlier,Sorgenti/Modulo_07_en.tex,p111/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p112/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p113/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p114/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation."
+Earlier,Sorgenti/Modulo_07_en.tex,p114/title,heading,What does an extra link change?
+Earlier,Sorgenti/Modulo_07_en.tex,p125/title,heading,How often does the gradual plan win?
+Earlier,Sorgenti/Modulo_07_en.tex,p126/title,heading,Which observation answers the question?
+Earlier,Sorgenti/Modulo_07_en.tex,p127/note,repeat,Each topic has a question and a worked solution on the course site.
+Earlier,Sorgenti/Modulo_07_en.tex,p127/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_07_en.tex,p127/note,repeat,The teaching notes use the same page numbers.
+Earlier,Sorgenti/Modulo_07_en.tex,p128/note,repeat,Each topic has a question and a worked solution on the course site.
+Earlier,Sorgenti/Modulo_07_en.tex,p128/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p128/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_07_en.tex,p128/note,repeat,The teaching notes use the same page numbers.
+Earlier,Sorgenti/Modulo_07_en.tex,p129/note,repeat,Each topic has a question and a worked solution on the course site.
+Earlier,Sorgenti/Modulo_07_en.tex,p129/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p129/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_07_en.tex,p129/note,repeat,The teaching notes use the same page numbers.
+Earlier,Sorgenti/Modulo_07_en.tex,p130/note,repeat,Each topic has a question and a worked solution on the course site.
+Earlier,Sorgenti/Modulo_07_en.tex,p130/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_07_en.tex,p130/note,repeat,The teaching notes use the same page numbers.
+Earlier,Sorgenti/Modulo_07_en.tex,p131/note,repeat,Each topic has a question and a worked solution on the course site.
+Earlier,Sorgenti/Modulo_07_en.tex,p131/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_07_en.tex,p131/note,repeat,The teaching notes use the same page numbers.
+Earlier,Sorgenti/Modulo_07_en.tex,p132/note,repeat,Each topic has a question and a worked solution on the course site.
+Earlier,Sorgenti/Modulo_07_en.tex,p132/note,repeat,Select a topic to open its first slide.
+Earlier,Sorgenti/Modulo_07_en.tex,p132/note,repeat,The teaching notes use the same page numbers.
+Earlier,Sorgenti/Modulo_07_en.tex,p135/body,repeat,"Left column, pages in the original lecture."
+Earlier,Sorgenti/Modulo_07_en.tex,p15/title,heading,Can every fish reach D?
+Earlier,Sorgenti/Modulo_07_en.tex,p19/title,heading,Which connections arise by chance?
+Earlier,Sorgenti/Modulo_07_en.tex,p2/title,heading,Which channel can we close?
+Earlier,Sorgenti/Modulo_07_en.tex,p22/title,heading,Growth or rewiring?
+Earlier,Sorgenti/Modulo_07_en.tex,p24/title,heading,Degree or distance?
+Earlier,Sorgenti/Modulo_07_en.tex,p25/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p25/title,heading,What is a random observation?
+Earlier,Sorgenti/Modulo_07_en.tex,p26/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p27/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p28/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p29/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p29/title,heading,Does one event change the other?
+Earlier,Sorgenti/Modulo_07_en.tex,p3/title,heading,What should the receiver record?
+Earlier,Sorgenti/Modulo_07_en.tex,p30/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p31/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p32/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p33/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p34/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p34/title,heading,How much do counts vary?
+Earlier,Sorgenti/Modulo_07_en.tex,p35/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p36/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p37/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p38/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p39/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p4/note,repeat,Select a part title to open its first slide.
+Earlier,Sorgenti/Modulo_07_en.tex,p4/note,repeat,The links on the right open the corresponding topic indexes.
+Earlier,Sorgenti/Modulo_07_en.tex,p40/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p41/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p42/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p42/title,heading,Which exit comes first?
+Earlier,Sorgenti/Modulo_07_en.tex,p43/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p44/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p45/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p45/title,heading,Which lake receives more visits?
+Earlier,Sorgenti/Modulo_07_en.tex,p46/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p46/title,heading,Which lake holds more fish?
+Earlier,Sorgenti/Modulo_07_en.tex,p47/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p47/title,heading,What does the present tell us?
+Earlier,Sorgenti/Modulo_07_en.tex,p48/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p48/title,heading,What if direction matters?
+Earlier,Sorgenti/Modulo_07_en.tex,p49/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p5/note,lead,What changes if a gate permits movement only from C to A?
+Earlier,Sorgenti/Modulo_07_en.tex,p50/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p51/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p52/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p53/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p53/title,heading,Which states communicate?
+Earlier,Sorgenti/Modulo_07_en.tex,p54/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p55/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p55/title,heading,When does the law stay fixed?
+Earlier,Sorgenti/Modulo_07_en.tex,p56/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p56/title,heading,How quickly does weather forget?
+Earlier,Sorgenti/Modulo_07_en.tex,p57/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p58/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p59/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p59/title,heading,When can a fish return?
+Earlier,Sorgenti/Modulo_07_en.tex,p60/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p61/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p61/title,heading,First visit or current position?
+Earlier,Sorgenti/Modulo_07_en.tex,p62/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p63/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p64/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p65/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p66/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p67/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p68/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p68/title,heading,How long does play continue?
+Earlier,Sorgenti/Modulo_07_en.tex,p71/title,heading,Is one day of memory enough?
+Earlier,Sorgenti/Modulo_07_en.tex,p84/title,heading,Which channel can we close?
+Earlier,Sorgenti/Modulo_07_en.tex,p87/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p88/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p89/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p90/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p90/title,heading,Will every lineage die out?
+Earlier,Sorgenti/Modulo_07_en.tex,p91/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p92/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p93/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p94/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p95/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p96/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability."
+Earlier,Sorgenti/Modulo_07_en.tex,p96/title,heading,How fast does occupancy recover?
+Earlier,Sorgenti/Modulo_07_en.tex,p98/title,heading,Which difference lasts longest?
+Earlier,sito/verifiche.js,verifiche/M1.12/2,lead,The modulus is √2 and the point is in the second quadrant.
+Earlier,sito/verifiche.js,verifiche/M2.26/1,lead,What changes when per capita growth falls from r to r − bP?
+Earlier,sito/verifiche.js,verifiche/M3.06/2,usage,"Conditional survival is exp(−2), about 13.5 percent."
+Earlier,sito/verifiche.js,verifiche/M3.16/1,usage,12.5 be repaid with one unit per year at a continuous rate of 8 percent?
+Earlier,sito/verifiche.js,verifiche/M3.44/1,usage,"At a target of 60 percent of GDP and an interest-growth gap of 2 percentage points, what surplus balanc"
+Earlier,sito/verifiche.js,verifiche/M3.44/2,usage,"e required annual surplus is 0.02 × 0.60 = 0.012 of GDP, or 1.2 percent."
+Earlier,sito/verifiche.js,verifiche/M3.46/2,usage,Their ratio is 20 percent.
+Earlier,sito/verifiche.js,verifiche/M7.02/1,lead,What changes if a gate permits movement only from C to A?
+Guide,Corso/Guide/meetings.js,meetings/10/title,heading,What survives inversion?
+Guide,Corso/Guide/meetings.js,meetings/10/title,lead,What survives inversion?
+Guide,Corso/Guide/meetings.js,meetings/3/title,heading,What does the first slope determine?
+Guide,Corso/Guide/meetings.js,meetings/5/check,lead,What changes in the trial solution at resonance?
+Guide,Corso/Guide/revision.js,revision/W02/title,heading,Which iterate certifies escape?
+Guide,Corso/Guide/workbook.js,workbook/7/title,heading,Which initial state approaches the saddle?
+M01,Corso/01/Sorgenti/Modulo_01_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M01,Corso/01/Sorgenti/Modulo_01_en.tex,p101/title,heading,At which step is escape certain?
+M01,Corso/01/Sorgenti/Modulo_01_en.tex,p4/note,repeat,Select a part title to open its first lesson.
+M01,Corso/01/Sorgenti/Modulo_01_en.tex,p4/note,repeat,The link on the right opens its topic index.
+M01,Corso/01/Sorgenti/Modulo_01_en.tex,p47/note,usage,"For $|h|=0.1$, the quadratic remainder is about $3.54$ percent of the linear term."
+M01,Corso/01/Sorgenti/Modulo_01_en.tex,p87/title,heading,Which rotation gives the quotient?
+M01,Corso/01/Sorgenti/Modulo_01_en.tex,p95/title,heading,What changes when the target is sixteen?
+M01,Corso/01/Sorgenti/Modulo_01_en.tex,p95/title,lead,What changes when the target is sixteen?
+M01,Corso/01/Sorgenti/Modulo_01_en.tex,p99/title,heading,Which half of the circle?
+M01,Corso/01/Sorgenti/comune/book.tex,L26,repeat,Based on lectures and exercises by Marzio De Corato
+M01,Corso/01/Sorgenti/comune/problems.tex,L2,lead,The point is in quadrant II.
+M01,Corso/01/sito/topics.json,M1.31/question,lead,What changes between a budget of 14 and 15 steps for c = 0.3 + 0.6i?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p10/title,heading,Does the clock change the slope?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p104/title,heading,What did the first three counts predict?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p105/title,heading,What do the other eighteen years show?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p111/title,heading,What happens when the lake is empty?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p112/body,repeat,At 600 the logistic slope vanishes while the exponential slope is 450.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p112/note,repeat,At 600 the logistic slope vanishes while the exponential slope is 450.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p113/body,repeat,Along each diagonal $t-y=c$ all segments have slope $c$.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p113/note,repeat,Along each diagonal $t-y=c$ all segments have slope $c$.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p115/title,heading,When can a solution wait?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p116/body,repeat,When $a=1$ the final formula recovers the constant solution exactly.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p116/note,repeat,When $a=1$ the final formula recovers the constant solution exactly.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p117/body,repeat,"The derivative is $1/(1+t)^2$, which equals $y^2$ and is positive."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p117/note,repeat,"The derivative is $1/(1+t)^2$, which equals $y^2$ and is positive."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p117/title,heading,Which side of the pole?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p119/body,repeat,The initial slope is $2.4$ g/L per minute and the limiting concentration is 3 g/L.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p119/note,repeat,The initial slope is $2.4$ g/L per minute and the limiting concentration is 3 g/L.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p120/body,repeat,"Substituting $y=5$ into $6-2y$ gives $-4$, and $y'+2y=6$ for every $t$."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p120/note,repeat,"Substituting $y=5$ into $6-2y$ gives $-4$, and $y'+2y=6$ for every $t$."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p121/body,repeat,"At 200 birds the net rate is 20 birds per year, half the initial net rate."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p121/note,repeat,"At 200 birds the net rate is 20 birds per year, half the initial net rate."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p122/body,repeat,The value tends to zero as $x$ tends to infinity.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p122/note,repeat,The value tends to zero as $x$ tends to infinity.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p123/body,repeat,"At $x=1$ the formula gives height one and slope $7/2$, as does the equation."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p123/note,repeat,"At $x=1$ the formula gives height one and slope $7/2$, as does the equation."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p126/body,repeat,"Both models give the initial slope 112.5, so the first slope alone cannot make this choice."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p126/note,repeat,"Both models give the initial slope 112.5, so the first slope alone cannot make this choice."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p127/body,repeat,Positive logistic growth below capacity would give falling factors.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p127/note,repeat,Positive logistic growth below capacity would give falling factors.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p128/note,repeat,Select a title to return to the calculation.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p129/note,repeat,Select a title to return to the calculation.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p130/note,repeat,Select a title to return to the calculation.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p131/note,repeat,Select a title to return to the calculation.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p132/note,repeat,Select a title to return to the calculation.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p133/note,repeat,Select a title to return to the calculation.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p134/body,repeat,Further references appear in the teaching notes.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p2/note,repeat,Choose a part title to begin the lecture or its page range for a detailed index.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p2/note,repeat,The part link in each footer opens the corresponding index.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p20/title,heading,How accurate is the third approximation?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p3/title,heading,Which model predicts 450 fish first?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p41/note,usage,"https://math.uchicago.edu/~shmuel/Modeling/Malthus,\%20An\%20essay\%20on\%20the\%20principle\%20of\%20population.pdf"
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p51/note,usage,Compare the times for $50$ and $90$ percent of capacity.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p55/title,heading,What makes an equation linear?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p60/title,heading,How long does an input persist?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p62/title,heading,Can immigration sustain an island colony?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p63/title,heading,When will the colony reach 200 birds?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p65/note,lead,Ask what changes if living birds can permanently leave the study area.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p71/title,heading,Where does the solution turn?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p73/title,heading,Which curve can pass through zero?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p81/title,heading,Where does the upper branch end?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p85/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p86/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p87/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p87/title,heading,Which gap halves first?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p88/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p88/title,heading,Can growth start from zero?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p96/title,heading,Which census would distinguish the laws?
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p97/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p98/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p99/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use."
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p99/title,heading,At which stock is recruitment greatest?
+M02,Corso/02/Sorgenti/comune/book.tex,L31,repeat,Based on lectures and exercises by Marzio De Corato
+M02,Corso/02/Sorgenti/comune/problems.tex,L2,repeat,At 600 the logistic slope vanishes while the exponential slope is 450.
+M02,Corso/02/Sorgenti/comune/problems.tex,L22,repeat,When $a=1$ the final formula recovers the constant solution exactly.
+M02,Corso/02/Sorgenti/comune/problems.tex,L27,repeat,"The derivative is $1/(1+t)^2$, which equals $y^2$ and is positive."
+M02,Corso/02/Sorgenti/comune/problems.tex,L39,repeat,The initial slope is $2.4$ g/L per minute and the limiting concentration is 3 g/L.
+M02,Corso/02/Sorgenti/comune/problems.tex,L44,repeat,"Substituting $y=5$ into $6-2y$ gives $-4$, and $y'+2y=6$ for every $t$."
+M02,Corso/02/Sorgenti/comune/problems.tex,L47,repeat,"At 200 birds the net rate is 20 birds per year, half the initial net rate."
+M02,Corso/02/Sorgenti/comune/problems.tex,L57,repeat,The value tends to zero as $x$ tends to infinity.
+M02,Corso/02/Sorgenti/comune/problems.tex,L67,repeat,"At $x=1$ the formula gives height one and slope $7/2$, as does the equation."
+M02,Corso/02/Sorgenti/comune/problems.tex,L9,repeat,Along each diagonal $t-y=c$ all segments have slope $c$.
+M02,Corso/02/Sorgenti/comune/problems.tex,L92,repeat,"Both models give the initial slope 112.5, so the first slope alone cannot make this choice."
+M02,Corso/02/Sorgenti/comune/problems.tex,L97,repeat,Positive logistic growth below capacity would give falling factors.
+M02,Corso/02/sito/topics.json,E2.06/title,heading,When can a solution wait?
+M02,Corso/02/sito/topics.json,E2.11/title,heading,Which side of the pole?
+M02,Corso/02/sito/topics.json,M2.26/question,lead,What changes with crowding?
+M02,Corso/02/sito/topics.json,M2.44/question,lead,"What changes when the catch is fixed, even at very low stocks?"
+M02,Corso/02/sito/topics.json,M4.13/question,lead,What changes when the crowding power doubles?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p105/title,heading,When is the first shortage largest?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p114/title,heading,When is the room warmest?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p118/title,heading,What changes under a periodic force?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p118/title,lead,What changes under a periodic force?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p119/body,repeat,The net rate factors as $0.001(N-200)(400-N)$ and gives the same signs.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p119/note,repeat,The net rate factors as $0.001(N-200)(400-N)$ and gives the same signs.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p121/body,repeat,"For $a=0$ the answer is $t/(1+t)$, increasing towards 1 for positive time."
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p121/note,repeat,"For $a=0$ the answer is $t/(1+t)$, increasing towards 1 for positive time."
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p122/body,repeat,At the initial point the slope is $1+1=2$ as required.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p122/note,repeat,At the initial point the slope is $1+1=2$ as required.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p124/body,repeat,"The loss rate increases in magnitude below 150, so depletion precedes the tangent estimate of 12 years."
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p124/note,repeat,"The loss rate increases in magnitude below 150, so depletion precedes the tangent estimate of 12 years."
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p129/body,repeat,At 2.5 months the inflow and loss rates both equal $300/e$.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p129/note,repeat,At 2.5 months the inflow and loss rates both equal $300/e$.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p13/title,heading,Can a solution continue past a pole?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p135/note,repeat,Select a title to return to the calculation.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p136/note,repeat,Select a title to return to the calculation.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p137/note,repeat,Select a title to return to the calculation.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p138/note,repeat,Select a title to return to the calculation.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p139/note,repeat,Select a title to return to the calculation.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p140/note,repeat,Select a title to return to the calculation.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p2/note,repeat,Choose a part title to begin the lecture or its page range for a detailed index.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p2/note,repeat,The part link in each footer opens the corresponding index.
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p24/title,heading,When will the second lake reach 350 fish?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p25/title,heading,When must the first lake stop fishing?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p27/title,heading,How long does a slow decline last?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p29/title,heading,What should the next survey measure?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p4/title,heading,How much does the starting stock matter?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p41/title,heading,Where does the inverse fail?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p45/body,lead,What remains after subtracting $v$?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p5/title,heading,Which lake are we modelling?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p52/title,heading,Why do we need two initial values?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p58/title,heading,When does the adult population peak?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p6/title,heading,How much of potential growth is removed?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p61/title,heading,What happens when the roots merge?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p73/title,heading,Which ellipse contains the motion?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p75/title,heading,When are seedlings most numerous?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p76/title,heading,What changes when a force acts?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p76/title,lead,What changes when a force acts?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p82/title,heading,Which phase portrait belongs to the model?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p90/title,heading,Why does the response grow?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p94/title,heading,Where does the extra energy come from?
+M03,Corso/03/Sorgenti/Modulo_03_en.tex,p99/title,heading,Can six time units reveal resonance?
+M03,Corso/03/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato
+M03,Corso/03/Sorgenti/comune/problems.tex,L12,repeat,"For $a=0$ the answer is $t/(1+t)$, increasing towards 1 for positive time."
+M03,Corso/03/Sorgenti/comune/problems.tex,L14,repeat,At the initial point the slope is $1+1=2$ as required.
+M03,Corso/03/Sorgenti/comune/problems.tex,L2,repeat,The net rate factors as $0.001(N-200)(400-N)$ and gives the same signs.
+M03,Corso/03/Sorgenti/comune/problems.tex,L24,repeat,"The loss rate increases in magnitude below 150, so depletion precedes the tangent estimate of 12 years."
+M03,Corso/03/Sorgenti/comune/problems.tex,L59,repeat,At 2.5 months the inflow and loss rates both equal $300/e$.
+M03,Corso/03/sito/topics.json,M3.57/title,heading,Which frequency maximises displacement?
+M03,Corso/03/sito/topics.json,M4.27/question,lead,"With N′ = 0.001(N − 200)(400 − N), what changes if a census counts 199 fish instead of 200?"
+M04,Corso/04/README.md,L41,usage,uations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/) and David Tong’s [Mathematical Biology](https://davidtong.o
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p10/title,heading,Equal counts or balanced flows?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p104/title,heading,What persists at the threshold?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p110/title,heading,Does a smaller gap imply recovery?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p111/title,heading,Does the smaller lake recover?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p112/title,heading,Can both catches continue?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p113/title,heading,When do the two populations turn?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p114/title,heading,Which population peaks first?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p117/body,usage,The share rises from 20 to 25 percent while the predator catch stays fixed.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p117/title,heading,Which fraction did the boats measure?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p119/title,heading,Do the harvested trajectories close?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p12/body,usage,"$, about 37 percent."
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p120/title,heading,What does one complete turn tell us?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p121/title,heading,What does a shorter record measure?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p122/title,heading,How long is one turn?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p123/title,heading,An internal transfer or an exit?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p125/title,heading,When is there an interior peak?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p128/title,heading,What if the threshold is already past?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p130/note,emphasis,Simply summing the balances does not guarantee one.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p130/title,heading,What survives aggregation?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p130/title,lead,What survives aggregation?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p131/title,heading,Where does the extra stage enter?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p132/title,heading,Can two censuses hide opposite trends?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p133/body,repeat,The difference changes twice as fast as the first mass.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p133/note,repeat,The difference changes twice as fast as the first mass.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p134/body,repeat,The total rate stays at $-5$ fish per year because the transfers cancel.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p134/note,repeat,The total rate stays at $-5$ fish per year because the transfers cancel.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p137/body,repeat,The initial derivative is $-1$ and the limiting value is one.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p137/note,repeat,The initial derivative is $-1$ and the limiting value is one.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p138/body,repeat,The ratio $u/v$ increases by a factor of one thousand by this time.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p138/note,repeat,The ratio $u/v$ increases by a factor of one thousand by this time.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p141/body,repeat,The energy $v^2/2+2x^2$ equals two at both points.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p141/note,repeat,The energy $v^2/2+2x^2$ equals two at both points.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p143/body,repeat,At that instant the rates are $-0.1$ and $0.1$ grams per minute.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p143/body,repeat,Two well-mixed 100 L tanks exchange 10 L/min each way.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p143/note,repeat,At that instant the rates are $-0.1$ and $0.1$ grams per minute.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p146/body,repeat,Each mean agrees with the corresponding coordinate of the positive equilibrium.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p146/note,repeat,Each mean agrees with the corresponding coordinate of the positive equilibrium.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p148/body,repeat,The full fractions add to one in both states.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p148/note,repeat,The full fractions add to one in both states.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p149/note,repeat,Select a title to return to the calculation.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p150/note,repeat,Select a title to return to the calculation.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p151/note,repeat,Select a title to return to the calculation.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p152/note,repeat,Select a title to return to the calculation.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p153/note,repeat,Select a title to return to the calculation.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p154/note,repeat,Select a title to return to the calculation.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p155/body,repeat,Further references appear in the teaching notes.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p155/body,repeat,Select a title for the source or a page number for the example.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p18/title,heading,Can we prescribe any initial pair?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p2/note,repeat,Choose a part title to begin the lecture or its page range for a detailed index.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p2/note,repeat,The part link in each footer opens the corresponding index.
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p25/title,heading,Which line contains the initial state?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p26/title,heading,When does the second component turn positive?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p3/title,heading,What crosses the pipe?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p31/title,heading,How long does a difference last?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p32/title,heading,What can a survey identify?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p37/title,heading,Where is the velocity vertical?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p38/title,heading,Where does motion stop?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p49/body,usage,"$ times its starting value, about 12 percent."
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p5/title,heading,Can migration sustain both catches?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p6/title,heading,Which lake gains fish today?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p64/title,heading,What do the eigenvalues miss?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p7/title,heading,What must a survey record?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p72/title,heading,Which quantity traces the orbit?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p73/title,heading,How does a whole basis move?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p77/body,lead,What remains?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p78/title,heading,Can a survey miss every oscillation?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p79/title,heading,Does a tangent step keep the energy?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p88/title,heading,What if the sensor reports only the total?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p93/title,heading,When does the second tank peak?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p96/title,heading,What survives after mixing?
+M04,Corso/04/Sorgenti/Modulo_04_en.tex,p96/title,lead,What survives after mixing?
+M04,Corso/04/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato
+M04,Corso/04/Sorgenti/comune/problems.tex,L19,repeat,The initial derivative is $-1$ and the limiting value is one.
+M04,Corso/04/Sorgenti/comune/problems.tex,L2,repeat,The difference changes twice as fast as the first mass.
+M04,Corso/04/Sorgenti/comune/problems.tex,L24,repeat,The ratio $u/v$ increases by a factor of one thousand by this time.
+M04,Corso/04/Sorgenti/comune/problems.tex,L4,repeat,The total rate stays at $-5$ fish per year because the transfers cancel.
+M04,Corso/04/Sorgenti/comune/problems.tex,L42,repeat,The energy $v^2/2+2x^2$ equals two at both points.
+M04,Corso/04/Sorgenti/comune/problems.tex,L57,repeat,At that instant the rates are $-0.1$ and $0.1$ grams per minute.
+M04,Corso/04/Sorgenti/comune/problems.tex,L57,repeat,Two well-mixed 100 L tanks exchange 10 L/min each way.
+M04,Corso/04/Sorgenti/comune/problems.tex,L84,usage,The shares are $20/100=20$ percent and $20/80=25$ percent.
+M04,Corso/04/Sorgenti/comune/problems.tex,L87,repeat,Each mean agrees with the corresponding coordinate of the positive equilibrium.
+M04,Corso/04/Sorgenti/comune/problems.tex,L99,repeat,The full fractions add to one in both states.
+M04,Corso/04/sito/topics.json,E4.01/question,repeat,Two well-mixed 100 L tanks exchange 10 L/min each way.
+M04,Corso/04/sito/topics.json,M5.60/answer,usage,d reducing the prey catch from 80 to 60 raises it from 20 to 25 percent.
+M05,Corso/05/Laboratorio/README.md,L7,usage,At T = 10 the unobserved fraction is about 36.79 percent.
+M05,Corso/05/Laboratorio/README.md,L7,usage,Set T = 46.1 and compare it with one percent.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p101/title,heading,How quickly does capital adjust?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p103/title,heading,Can a fading shock produce a rising response?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p107/title,heading,When does the final value exist?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p109/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p109/title,heading,When should a hatchery release 600 fish?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p11/title,heading,Which side of the pole?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p110/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p110/title,heading,Which fish enter the census?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p111/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p112/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p113/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p114/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p115/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p116/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p117/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p118/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p119/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p119/title,heading,When do the schedules give equal counts?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p12/body,usage,Find the time needed to reduce this fraction to one percent.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p12/title,heading,How long a record is enough?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p120/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p121/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p121/title,heading,What does the area under the curve measure?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p122/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p123/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p124/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p124/title,heading,What changes if releases last one year?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p124/title,lead,What changes if releases last one year?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p125/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p125/title,heading,Can a delayed batch do better?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p126/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p126/title,heading,Which schedule meets the objective?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p127/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p127/title,heading,What if waiting has a cost?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p128/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p128/title,heading,Where is the best release date?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p129/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p130/note,repeat,Release schedules and census dates are illustrative.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p130/title,heading,Which record should the hatchery keep?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p131/body,repeat,The coefficients sum to 2 and the initial slope is $(9-14)/5=-1$.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p131/note,repeat,The coefficients sum to 2 and the initial slope is $(9-14)/5=-1$.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p134/body,repeat,The initial slope is two and the limiting value is two.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p134/note,repeat,The initial slope is two and the limiting value is two.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p136/body,repeat,"At the peak the input is $1/2$, exactly twice the response."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p136/note,repeat,"At the peak the input is $1/2$, exactly twice the response."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p138/body,usage,At $s=2.1$ find the record length for one percent relative error.\par\smallskip The integral is $1/(s-2)$ for $\Re s>2$.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p14/title,heading,What does the inverse recover?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p140/body,repeat,At zero the inverse is 2 and its slope is $-4+3=-1$.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p140/note,repeat,At zero the inverse is 2 and its slope is $-4+3=-1$.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p141/body,repeat,The resonant term has zero initial value and slope.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p141/note,repeat,The resonant term has zero initial value and slope.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p142/body,repeat,At zero the two slopes are $-0.6$ and $0.6$ grams per minute.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p142/note,repeat,At zero the two slopes are $-0.6$ and $0.6$ grams per minute.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p143/body,repeat,At the stated time the two masses are 5.5 and 4.5 grams.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p143/note,repeat,At the stated time the two masses are 5.5 and 4.5 grams.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p143/title,heading,Which measurement identifies the pump?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p144/body,repeat,After the second event the two shifted sine responses cancel for every later time.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p144/note,repeat,After the second event the two shifted sine responses cancel for every later time.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p145/body,repeat,The sign of the difference reverses between the two dates.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p145/note,repeat,The sign of the difference reverses between the two dates.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p147/note,repeat,Select a title to return to the calculation.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p148/note,repeat,Select a title to return to the calculation.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p149/note,repeat,Select a title to return to the calculation.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p15/title,heading,Why does a factorial appear?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p150/note,repeat,Select a title to return to the calculation.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p151/note,repeat,Select a title to return to the calculation.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p152/note,repeat,Select a title to return to the calculation.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p153/body,repeat,Further references appear in the teaching notes.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p153/body,repeat,Select a title for the source or a page number for the example.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p18/title,heading,Which numerator gives the sine?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p19/title,heading,Where do the poles move?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p2/note,repeat,Choose a part title to begin the lecture or its page range for a detailed index.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p2/note,repeat,The part link in each footer opens the corresponding index.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p21/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p21/title,heading,Where does the initial value enter?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p22/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p23/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p24/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p25/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p26/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p27/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p28/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p29/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p3/title,heading,Where do the initial data go?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p30/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p31/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p31/title,heading,Why keep both powers of a factor?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p32/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p33/note,lead,Dividing what remains by $s+1$ leaves the constant one.
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p33/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p34/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p35/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p35/title,heading,What is the centre of the quadratic?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p36/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p37/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p38/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p39/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p40/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p41/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p42/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p43/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p43/title,heading,Can an initial decline persist?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p44/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p44/title,heading,When does the motion turn?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p45/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p46/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p46/title,heading,How accurately must we set the velocity?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p47/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p48/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p49/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p50/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p51/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p51/title,heading,Where is the new equilibrium?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p52/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p52/title,heading,Does the motion settle?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p53/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p54/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p55/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p56/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p56/title,heading,What if the frequencies approach each other?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p57/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p58/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p59/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p59/title,heading,What changes when the frequency doubles?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p59/title,lead,What changes when the frequency doubles?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p60/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p61/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p62/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p62/title,heading,Do the two routes agree?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p63/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p64/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p65/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p66/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p67/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p68/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p68/title,heading,Does the tracking error grow without bound?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p69/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p7/title,heading,How much weight should a late observation carry?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p70/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p71/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p72/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p73/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p73/title,heading,Which component carries the force?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p74/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p75/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p75/title,heading,Where is the initial dye mass?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p76/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p76/title,heading,What does the determinant measure?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p77/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p78/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p78/title,heading,Which sensor sees each pole?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p79/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p79/title,heading,What changes with unequal volumes?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p79/title,lead,What changes with unequal volumes?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p80/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p81/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p81/title,heading,Can a pulse of dye reveal both rates?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p82/note,repeat,"Dawkins, Initial value problems with Laplace transforms."
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p82/title,heading,Where does the zero pole go?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p84/title,heading,Which clock does the input use?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p88/title,heading,Which variable jumps?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p9/title,heading,How fast may the signal grow?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p90/title,heading,Can a second kick stop the motion?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p91/title,heading,How old is each contribution?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p92/title,heading,Why does a product become a convolution?
+M05,Corso/05/Sorgenti/Modulo_05_en.tex,p98/body,repeat,The limit of $sU(s)$ is 25 fish per month.
+M05,Corso/05/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato
+M05,Corso/05/Sorgenti/comune/problems.tex,L2,repeat,The coefficients sum to 2 and the initial slope is $(9-14)/5=-1$.
+M05,Corso/05/Sorgenti/comune/problems.tex,L24,repeat,"At the peak the input is $1/2$, exactly twice the response."
+M05,Corso/05/Sorgenti/comune/problems.tex,L37,usage,At $s=2.1$ find the record length for one percent relative error.
+M05,Corso/05/Sorgenti/comune/problems.tex,L47,repeat,At zero the inverse is 2 and its slope is $-4+3=-1$.
+M05,Corso/05/Sorgenti/comune/problems.tex,L52,repeat,The resonant term has zero initial value and slope.
+M05,Corso/05/Sorgenti/comune/problems.tex,L59,repeat,At zero the two slopes are $-0.6$ and $0.6$ grams per minute.
+M05,Corso/05/Sorgenti/comune/problems.tex,L62,repeat,At the stated time the two masses are 5.5 and 4.5 grams.
+M05,Corso/05/Sorgenti/comune/problems.tex,L72,repeat,After the second event the two shifted sine responses cancel for every later time.
+M05,Corso/05/Sorgenti/comune/problems.tex,L77,repeat,The limit of $sU(s)$ is 25 fish per month.
+M05,Corso/05/Sorgenti/comune/problems.tex,L89,repeat,The sign of the difference reverses between the two dates.
+M05,Corso/05/Sorgenti/comune/problems.tex,L9,repeat,The initial slope is two and the limiting value is two.
+M05,Corso/05/sito/study.js,L84,usage,"tailnote To leave one percent unobserved, record until T = The integrand is one."
+M05,Corso/05/sito/topics.json,E5.15/question,usage,"At s = 2.1, how long a record of exp(2t) leaves one percent of the transform unobserved?"
+M05,Corso/05/sito/topics.json,E5.21/question,lead,"For x″ + 4x = cos 2t, what changes when the initial state moves from rest at zero to (1, −1)?"
+M05,Corso/05/sito/topics.json,E5.25/title,heading,Which measurement identifies the pump?
+M05,Corso/05/sito/topics.json,M6.55/question,lead,"For x″ + 4x = cos(2t) from (1, −1), what changes if we set the velocity to zero as in W09?"
+M06,Corso/06/Laboratorio/README.md,L14,lead,| 31–32 | What changes when only the grid is refined?
+M06,Corso/06/README.md,L24,lead,| 06.1 | [3–18](Slide/Modulo_06/Modulo_06_en.pdf#page=3) | What changes when a slope becomes a time step?
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p100/note,repeat,Select a title to return to the calculation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p101/note,repeat,Select a title to return to the calculation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p102/note,repeat,Select a title to return to the calculation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p103/note,repeat,Select a title to return to the calculation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p104/note,repeat,Select a title to return to the calculation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p105/note,repeat,Select a title to return to the calculation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p106/body,repeat,Further references appear in the teaching notes.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p106/body,repeat,Select a title for the source or a page number for the example.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p106/note,repeat,The exercise numbers refer to the present booklet.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p16/note,repeat,For $Z_n=Y_n+5t_n+25$ we get $Z_2=22(1.2)^2=31.68$.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p17/title,heading,One long step or four short steps?
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p21/body,usage,Each remaining gap has 60 percent of its previous size.\Equazione
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p31/title,heading,How far does the state travel?
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p35/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p35/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p36/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p36/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p37/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p37/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p38/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p38/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p38/note,usage,The inherited term is only 60 percent of the first error because the balance contracts.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p39/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p39/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p4/note,usage,Ask whether an annual rate of 0.4 means exactly 40 percent of a cohort disappear in a year.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p40/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p40/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p41/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p41/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p42/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p42/note,repeat,"Multiplying each error by the inverse step gives 14.46, 13.65 and 13.28."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p42/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p43/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p43/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p44/note,repeat,"Driscoll and Braun, Euler’s method, local and global error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p44/note,repeat,"With computed minus exact, our defect equals $-h$ times the text’s exact-minus-predicted rate error."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p45/note,repeat,Heun’s method here denotes the explicit trapezoidal rule with one predictor and one correction.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p46/note,repeat,Heun’s method here denotes the explicit trapezoidal rule with one predictor and one correction.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p47/note,repeat,Heun’s method here denotes the explicit trapezoidal rule with one predictor and one correction.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p48/note,repeat,Heun’s method here denotes the explicit trapezoidal rule with one predictor and one correction.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p48/title,heading,Does a correction allow a longer step?
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p54/body,emphasis,At $h=10$ minutes the two masses simply swap.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p54/title,heading,Which steps preserve the masses?
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p58/note,repeat,"At the boundary the multiplier is $0.6+0.8i$, of unit modulus."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p59/note,repeat,The energy factors and the invariant $Q$ follow by substitution into the two updates.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p60/note,repeat,The energy factors and the invariant $Q$ follow by substitution into the two updates.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p61/note,repeat,The energy factors and the invariant $Q$ follow by substitution into the two updates.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p62/note,repeat,The energy factors and the invariant $Q$ follow by substitution into the two updates.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p63/note,repeat,The parameters and numerical comparisons are classroom examples.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p64/note,repeat,The parameters and numerical comparisons are classroom examples.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p64/note,repeat,The period at the crossing is four times the delay.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p65/note,repeat,The parameters and numerical comparisons are classroom examples.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p66/note,repeat,The parameters and numerical comparisons are classroom examples.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p67/note,repeat,The parameters and numerical comparisons are classroom examples.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p68/note,repeat,The leading error coefficient is derived for this smooth autonomous equation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p69/note,repeat,The leading error coefficient is derived for this smooth autonomous equation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p70/note,repeat,The leading error coefficient is derived for this smooth autonomous equation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p71/note,repeat,At week two the absolute errors are about 2.00835 and 0.98897.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p71/note,repeat,The leading error coefficient is derived for this smooth autonomous equation.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p78/note,repeat,The candidate curves and validation grids are illustrative.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p79/note,repeat,The candidate curves and validation grids are illustrative.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p8/note,repeat,The Euler factor is $1-0.4(2.5)=0$ while the exact factor is positive.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p8/title,heading,How far should the tangent extend?
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p80/note,repeat,The candidate curves and validation grids are illustrative.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p81/note,repeat,The candidate curves and validation grids are illustrative.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p82/note,repeat,The candidate curves and validation grids are illustrative.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p83/note,repeat,The candidate curves and validation grids are illustrative.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p84/body,repeat,The Euler factor is $1-0.4(2.5)=0$ while the exact factor is positive.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p84/note,repeat,The Euler factor is $1-0.4(2.5)=0$ while the exact factor is positive.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p86/body,repeat,For $Z_n=Y_n+5t_n+25$ we get $Z_2=22(1.2)^2=31.68$.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p86/note,repeat,For $Z_n=Y_n+5t_n+25$ we get $Z_2=22(1.2)^2=31.68$.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p92/body,repeat,"Multiplying each error by the inverse step gives 14.46, 13.65 and 13.28."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p92/note,repeat,"Multiplying each error by the inverse step gives 14.46, 13.65 and 13.28."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p95/body,repeat,"At the boundary the multiplier is $0.6+0.8i$, of unit modulus."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p95/note,repeat,"At the boundary the multiplier is $0.6+0.8i$, of unit modulus."
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p97/body,repeat,The period at the crossing is four times the delay.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p97/note,repeat,The period at the crossing is four times the delay.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p98/body,repeat,At week two the absolute errors are about 2.00835 and 0.98897.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p98/note,repeat,At week two the absolute errors are about 2.00835 and 0.98897.
+M06,Corso/06/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato
+M06,Corso/06/Sorgenti/comune/problems.tex,L17,repeat,For $Z_n=Y_n+5t_n+25$ we get $Z_2=22(1.2)^2=31.68$.
+M06,Corso/06/Sorgenti/comune/problems.tex,L49,repeat,"Multiplying each error by the inverse step gives 14.46, 13.65 and 13.28."
+M06,Corso/06/Sorgenti/comune/problems.tex,L69,repeat,"At the boundary the multiplier is $0.6+0.8i$, of unit modulus."
+M06,Corso/06/Sorgenti/comune/problems.tex,L7,repeat,The Euler factor is $1-0.4(2.5)=0$ while the exact factor is positive.
+M06,Corso/06/Sorgenti/comune/problems.tex,L77,repeat,The period at the crossing is four times the delay.
+M06,Corso/06/Sorgenti/comune/problems.tex,L84,repeat,At week two the absolute errors are about 2.00835 and 0.98897.
+M06,Corso/06/sito/topics.json,N6.07/question,lead,What changes at the second step of y′ = t + y/5 from y(0) = −3?
+M06,Corso/06/sito/topics.json,N6.10/answer,usage,Both leave 60 percent of the previous distance to equilibrium after one update.
+M07,Corso/07/README.md,L28,lead,| V | [68–83](Slide/Modulo_07/Modulo_07_en.pdf#page=68) | What changes when the annual rate varies?
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p100/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p100/note,repeat,Select a title to revisit the calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p101/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p101/note,repeat,Select a title to revisit the calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p102/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p102/note,repeat,Select a title to revisit the calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p103/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p103/note,repeat,Select a title to revisit the calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p104/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p104/note,repeat,Select a title to revisit the calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p105/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p105/note,repeat,Select a title to revisit the calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p106/body,repeat,Further references appear in the teaching notes.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p106/body,repeat,Select a title for the source or a page number for the example.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p106/note,repeat,The exercise numbers refer to the present booklet.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p12/note,repeat,At year one the excess has exactly the opposite sign.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p16/note,repeat,The values a quarter-year to either side have opposite signs.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p26/note,repeat,The hand network gives about $0.1500003125$ at the smaller increment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p33/note,repeat,The annual calculation uses the Module 06 lake.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p34/note,repeat,The annual calculation uses the Module 06 lake.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p36/note,repeat,The annual calculation uses the Module 06 lake.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p38/title,heading,Which dates remain unseen?
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p39/note,repeat,The annual calculation uses the Module 06 lake.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p40/note,repeat,The annual calculation uses the Module 06 lake.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p42/title,heading,Which curve belongs to this lake?
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p46/note,repeat,At the reserved date 0.045 the excess is about 11.71 fish.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p47/note,repeat,The squared sine example uses the annual training grid.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p48/note,repeat,The squared sine example uses the annual training grid.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p49/note,repeat,The squared sine example uses the annual training grid.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p50/note,repeat,The squared sine example uses the annual training grid.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p52/note,repeat,Doubling the reported cost recovers the sum of the mean square and the penalty.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p53/note,repeat,"SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p53/note,repeat,The single bias update is a separate classroom calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p54/note,repeat,"SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p54/note,repeat,The single bias update is a separate classroom calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p55/note,repeat,"SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p55/note,repeat,The single bias update is a separate classroom calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p56/note,repeat,"SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p56/note,repeat,The single bias update is a separate classroom calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p57/note,repeat,"SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p57/note,repeat,The single bias update is a separate classroom calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p58/note,repeat,"SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p58/note,repeat,The single bias update is a separate classroom calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p59/note,repeat,"SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p59/note,repeat,The single bias update is a separate classroom calculation.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p59/title,heading,Which start should we keep?
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p60/note,repeat,The comparison uses the assigned growth law and the initial fraction $1/4$.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p61/note,repeat,The comparison uses the assigned growth law and the initial fraction $1/4$.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p62/note,repeat,The comparison uses the assigned growth law and the initial fraction $1/4$.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p63/note,repeat,The comparison uses the assigned growth law and the initial fraction $1/4$.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p64/note,repeat,A first-order method should give a ratio tending to two as the step is halved in this smooth example.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p65/note,repeat,The comparison uses the assigned growth law and the initial fraction $1/4$.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p66/note,repeat,The comparison uses the assigned growth law and the initial fraction $1/4$.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p67/note,repeat,The annual calculation uses the Module 06 lake.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p68/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p68/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p69/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p69/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p69/title,heading,How much growth has accumulated?
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p70/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p70/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p71/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p71/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p72/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p72/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p73/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p73/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p74/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p74/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p75/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p75/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p76/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p76/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p77/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p77/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p78/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p78/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p79/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p79/note,repeat,The corrected monthly value equals the original annual total.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p79/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p8/note,repeat,The one nonzero error is twice the RMS error for four observations.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p80/note,repeat,"Emmert-Streib et al., section 4.2, for related logistic examples."
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p80/note,repeat,The displayed numerical results come from the AMM experiment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p81/note,repeat,The annual calculation uses the Module 06 lake.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p83/note,repeat,The annual calculation uses the Module 06 lake.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p83/title,heading,Which quantity will we learn next?
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p84/body,repeat,The one nonzero error is twice the RMS error for four observations.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p84/note,repeat,The one nonzero error is twice the RMS error for four observations.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p85/body,repeat,At year one the excess has exactly the opposite sign.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p85/note,repeat,At year one the excess has exactly the opposite sign.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p86/body,repeat,The values a quarter-year to either side have opposite signs.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p86/note,repeat,The values a quarter-year to either side have opposite signs.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p89/body,repeat,The hand network gives about $0.1500003125$ at the smaller increment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p89/note,repeat,The hand network gives about $0.1500003125$ at the smaller increment.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p93/body,repeat,At the reserved date 0.045 the excess is about 11.71 fish.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p93/note,repeat,At the reserved date 0.045 the excess is about 11.71 fish.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p94/body,repeat,Doubling the reported cost recovers the sum of the mean square and the penalty.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p94/note,repeat,Doubling the reported cost recovers the sum of the mean square and the penalty.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p97/body,repeat,A first-order method should give a ratio tending to two as the step is halved in this smooth example.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p97/note,repeat,A first-order method should give a ratio tending to two as the step is halved in this smooth example.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p99/body,repeat,The corrected monthly value equals the original annual total.
+M07,Corso/07/Sorgenti/Modulo_07_en.tex,p99/note,repeat,The corrected monthly value equals the original annual total.
+M07,Corso/07/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato
+M07,Corso/07/Sorgenti/comune/problems.tex,L12,repeat,At year one the excess has exactly the opposite sign.
+M07,Corso/07/Sorgenti/comune/problems.tex,L17,repeat,The values a quarter-year to either side have opposite signs.
+M07,Corso/07/Sorgenti/comune/problems.tex,L29,repeat,The hand network gives about $0.1500003125$ at the smaller increment.
+M07,Corso/07/Sorgenti/comune/problems.tex,L54,repeat,At the reserved date 0.045 the excess is about 11.71 fish.
+M07,Corso/07/Sorgenti/comune/problems.tex,L62,repeat,Doubling the reported cost recovers the sum of the mean square and the penalty.
+M07,Corso/07/Sorgenti/comune/problems.tex,L7,repeat,The one nonzero error is twice the RMS error for four observations.
+M07,Corso/07/Sorgenti/comune/problems.tex,L77,repeat,A first-order method should give a ratio tending to two as the step is halved in this smooth example.
+M07,Corso/07/Sorgenti/comune/problems.tex,L94,repeat,The corrected monthly value equals the original annual total.
+M07,Corso/07/sito/topics.json,E7.11/question,lead,What changes?
+M07,Corso/07/sito/topics.json,N7.19/answer,usage,"e initial term is about 0.001183 out of 0.007386, or roughly 16 percent."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p100/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p100/note,repeat,Select a title to revisit the calculation.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p101/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p101/note,repeat,Select a title to revisit the calculation.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p102/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p102/note,repeat,Select a title to revisit the calculation.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p103/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p103/note,repeat,Select a title to revisit the calculation.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p104/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p104/note,repeat,Select a title to revisit the calculation.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p105/note,repeat,Ask for a prediction with units before opening the corresponding exercise.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p105/note,repeat,Select a title to revisit the calculation.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p106/body,repeat,Further references appear in the teaching notes.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p106/body,repeat,Select a title for the source or a page number for the example.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p106/note,repeat,The exercise numbers refer to the present booklet.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p12/note,repeat,"Starting with 20, four weekly doublings of the odds give 80."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p13/note,repeat,Parameter identifiability and model selection for sigmoid population growth models
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p14/note,repeat,Parameter identifiability and model selection for sigmoid population growth models
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p15/note,repeat,Parameter identifiability and model selection for sigmoid population growth models
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p16/note,repeat,Parameter identifiability and model selection for sigmoid population growth models
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p16/note,repeat,The revised rate and forecast are both lower than in the original example.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p17/note,repeat,Parameter identifiability and model selection for sigmoid population growth models
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p18/note,repeat,Parameter identifiability and model selection for sigmoid population growth models
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p21/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p22/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p23/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p24/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p24/note,repeat,"The second and first differ by 0.043069, about twenty times the smaller gap."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p24/title,heading,Can one line pass through them all?
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p25/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p26/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p26/note,repeat,The implied middle odds squared equal the product of the outer odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p27/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p28/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p29/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p29/title,heading,Which reading carries most weight?
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p30/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p31/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p32/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p33/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p34/note,repeat,Multiplying the two costs by their respective variances recovers 0.0004 in each case.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p34/note,repeat,The fixed-intercept comparison uses the three observed log odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p34/title,heading,Which information enters each method?
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p39/note,repeat,"Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p39/note,repeat,The annual experiment uses ten network coefficients.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p40/note,repeat,"Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p40/note,repeat,The annual experiment uses ten network coefficients.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p41/note,repeat,"Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p41/note,repeat,The annual experiment uses ten network coefficients.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p42/note,lead,Ask what changes when the measurement is given as 438 instead of 426 for the prediction.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p42/note,repeat,"Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p42/note,repeat,The annual experiment uses ten network coefficients.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p43/note,repeat,"Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p43/note,repeat,The annual experiment uses ten network coefficients.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p44/note,repeat,"Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p44/note,repeat,The annual experiment uses ten network coefficients.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p45/note,repeat,"Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p45/note,repeat,The annual experiment uses ten network coefficients.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p46/note,repeat,"Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p46/note,repeat,The annual experiment uses ten network coefficients.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p46/note,repeat,The result lies between the two local ratios and closer to one.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p47/note,repeat,"SciPy, nonlinear least squares, bounds, complex-step differentiation and termination status."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p48/note,repeat,"SciPy, nonlinear least squares, bounds, complex-step differentiation and termination status."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p49/note,repeat,"SciPy, nonlinear least squares, bounds, complex-step differentiation and termination status."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p50/note,repeat,"SciPy, nonlinear least squares, bounds, complex-step differentiation and termination status."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p50/note,usage,Their relative difference is about 0.022 percent of the lower loss.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p51/body,usage,The relative rate error is about 0.095 percent.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p51/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p52/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p52/note,repeat,"Their sum is the fitted stock minus the generating stock, $+1.358223$ fish."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p52/title,heading,Which census moved furthest?
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p53/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p54/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p55/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p56/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p57/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p57/title,heading,Does the fitted curve obey the law?
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p58/note,repeat,Divide 1.85272 by 600 to recover the fractional rate to rounding accuracy.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p58/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p59/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p60/note,repeat,"The sum is 1.358223 fish, equal to the direct subtraction."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p61/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p62/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p63/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p64/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p64/note,repeat,The two differences are separated by the 5.259243-fish perturbation of the census.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p65/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p65/note,repeat,The two differences are separated by the 5.259243-fish perturbation of the census.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p66/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p67/note,repeat,The additional fits remove one observation at a time and retain the same twenty slope tests.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p67/title,heading,What uncertainty remains?
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p68/note,repeat,"Simpson et al., parameter identifiability for sigmoid growth."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p69/note,repeat,"Simpson et al., parameter identifiability for sigmoid growth."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p70/note,repeat,"Simpson et al., parameter identifiability for sigmoid growth."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p71/note,repeat,Both rate and capacity pairs give 432 at year two.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p71/note,repeat,"Simpson et al., parameter identifiability for sigmoid growth."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p72/note,repeat,"Simpson et al., parameter identifiability for sigmoid growth."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p73/note,repeat,"Simpson et al., parameter identifiability for sigmoid growth."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p74/note,repeat,The numerical reconstructions use the stated subsets.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p75/note,repeat,The numerical reconstructions use the stated subsets.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p75/title,heading,Why use equally spaced dates?
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p76/note,repeat,The numerical reconstructions use the stated subsets.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p77/note,repeat,The numerical reconstructions use the stated subsets.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p78/note,repeat,The numerical reconstructions use the stated subsets.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p79/note,repeat,The numerical reconstructions use the stated subsets.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p80/note,repeat,The numerical reconstructions use the stated subsets.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p81/note,repeat,The numerical reconstructions use the stated subsets.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p81/title,heading,Which dates remain available?
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p82/title,heading,What would a new survey measure?
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p85/body,repeat,"Starting with 20, four weekly doublings of the odds give 80."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p85/note,repeat,"Starting with 20, four weekly doublings of the odds give 80."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p86/body,repeat,The revised rate and forecast are both lower than in the original example.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p86/note,repeat,The revised rate and forecast are both lower than in the original example.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p88/body,repeat,"The second and first differ by 0.043069, about twenty times the smaller gap."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p88/note,repeat,"The second and first differ by 0.043069, about twenty times the smaller gap."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p89/body,repeat,The implied middle odds squared equal the product of the outer odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p89/note,repeat,The implied middle odds squared equal the product of the outer odds.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p90/body,repeat,Multiplying the two costs by their respective variances recovers 0.0004 in each case.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p90/note,repeat,Multiplying the two costs by their respective variances recovers 0.0004 in each case.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p93/body,repeat,The result lies between the two local ratios and closer to one.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p93/note,repeat,The result lies between the two local ratios and closer to one.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p94/body,repeat,"Their sum is the fitted stock minus the generating stock, $+1.358223$ fish."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p94/note,repeat,"Their sum is the fitted stock minus the generating stock, $+1.358223$ fish."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p95/body,repeat,Divide 1.85272 by 600 to recover the fractional rate to rounding accuracy.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p95/note,repeat,Divide 1.85272 by 600 to recover the fractional rate to rounding accuracy.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p96/body,repeat,"The sum is 1.358223 fish, equal to the direct subtraction."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p96/note,repeat,"The sum is 1.358223 fish, equal to the direct subtraction."
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p97/body,repeat,The two differences are separated by the 5.259243-fish perturbation of the census.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p97/note,repeat,The two differences are separated by the 5.259243-fish perturbation of the census.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p98/body,repeat,Both rate and capacity pairs give 432 at year two.
+M08,Corso/08/Sorgenti/Modulo_08_en.tex,p98/note,repeat,Both rate and capacity pairs give 432 at year two.
+M08,Corso/08/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato
+M08,Corso/08/Sorgenti/comune/inverse.tex,L1287,usage,0.095 percent
+M08,Corso/08/Sorgenti/comune/problems.tex,L12,repeat,"Starting with 20, four weekly doublings of the odds give 80."
+M08,Corso/08/Sorgenti/comune/problems.tex,L14,lead,What changes if the two counts are both 40 at distinct dates?
+M08,Corso/08/Sorgenti/comune/problems.tex,L17,repeat,The revised rate and forecast are both lower than in the original example.
+M08,Corso/08/Sorgenti/comune/problems.tex,L27,repeat,"The second and first differ by 0.043069, about twenty times the smaller gap."
+M08,Corso/08/Sorgenti/comune/problems.tex,L29,repeat,The implied middle odds squared equal the product of the outer odds.
+M08,Corso/08/Sorgenti/comune/problems.tex,L39,repeat,Multiplying the two costs by their respective variances recovers 0.0004 in each case.
+M08,Corso/08/Sorgenti/comune/problems.tex,L54,repeat,The result lies between the two local ratios and closer to one.
+M08,Corso/08/Sorgenti/comune/problems.tex,L59,usage,Their relative difference is about 0.022 percent of the lower loss.
+M08,Corso/08/Sorgenti/comune/problems.tex,L62,repeat,"Their sum is the fitted stock minus the generating stock, $+1.358223$ fish."
+M08,Corso/08/Sorgenti/comune/problems.tex,L69,repeat,Divide 1.85272 by 600 to recover the fractional rate to rounding accuracy.
+M08,Corso/08/Sorgenti/comune/problems.tex,L72,repeat,"The sum is 1.358223 fish, equal to the direct subtraction."
+M08,Corso/08/Sorgenti/comune/problems.tex,L77,repeat,The two differences are separated by the 5.259243-fish perturbation of the census.
+M08,Corso/08/Sorgenti/comune/problems.tex,L84,repeat,Both rate and capacity pairs give 432 at year two.
+M08,Corso/08/Sorgenti/inverse_figures.py,L197,usage,oint estimate|1.000949 Difference|0.000949 Relative error|0.095 percent
+M08,Corso/08/sito/topics.json,I8.01/question,lead,What changes when the annual rate becomes unknown?
+M08,Corso/08/sito/topics.json,I8.25/answer,usage,"her by about 0.000949 per year, a relative error of about 0.095 percent."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p100/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p100/note,repeat,Select a title to revisit the calculation.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p101/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p101/note,repeat,Select a title to revisit the calculation.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p102/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p102/note,repeat,Select a title to revisit the calculation.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p103/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p103/note,repeat,Select a title to revisit the calculation.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p104/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p104/note,repeat,Select a title to revisit the calculation.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p105/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p105/note,repeat,Select a title to revisit the calculation.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p106/body,repeat,Further references appear in the teaching notes.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p106/body,repeat,Select a title for the source or a page number for the example.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p106/note,repeat,The exercise numbers refer to the present booklet.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p12/note,repeat,The ratio of lower to upper probability remains two.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p18/note,repeat,The lower-to-upper ratio is $i$ before and after the change.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p19/note,repeat,The three protocols use the same initial probability.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p20/note,repeat,The three protocols use the same initial probability.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p20/title,heading,What happens on the next trial?
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p21/note,repeat,The three protocols use the same initial probability.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p22/note,repeat,The three protocols use the same initial probability.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p23/note,repeat,The three protocols use the same initial probability.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p24/note,repeat,The three protocols use the same initial probability.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p24/title,heading,How often do the readings agree?
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p31/title,heading,What can repeated readings estimate?
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p32/note,repeat,The standard deviations differ by a factor of ten.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p38/note,repeat,"The columns have inner product one, whereas a unitary requires zero."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p42/note,repeat,A final $H$ distinguishes the two balanced states with certainty.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p54/title,heading,Which wire ends in one?
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p57/note,repeat,"The comparison of an inserted meter with an omitted meter follows the course plan, p."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p58/note,repeat,"The comparison of an inserted meter with an omitted meter follows the course plan, p."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p58/title,heading,How convincing are ten zeros?
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p59/note,repeat,"The comparison of an inserted meter with an omitted meter follows the course plan, p."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p60/note,repeat,The answer stays the same even if the first bit is certain.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p60/note,repeat,"The comparison of an inserted meter with an omitted meter follows the course plan, p."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p61/note,repeat,"The comparison of an inserted meter with an omitted meter follows the course plan, p."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p62/note,repeat,"The comparison of an inserted meter with an omitted meter follows the course plan, p."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p63/note,repeat,The extra setting resolves the cosine ambiguity.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p64/note,repeat,The extra setting resolves the cosine ambiguity.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p65/note,repeat,The extra setting resolves the cosine ambiguity.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p66/note,repeat,The extra setting resolves the cosine ambiguity.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p67/note,repeat,The extra setting resolves the cosine ambiguity.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p68/note,repeat,The state reconstruction and sampling examples use the measurement conventions on slide 68.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p69/note,repeat,The state reconstruction and sampling examples use the measurement conventions on slide 68.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p70/note,repeat,The state reconstruction and sampling examples use the measurement conventions on slide 68.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p71/note,repeat,The state reconstruction and sampling examples use the measurement conventions on slide 68.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p72/note,repeat,The state reconstruction and sampling examples use the measurement conventions on slide 68.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p73/note,repeat,The state reconstruction and sampling examples use the measurement conventions on slide 68.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p74/note,repeat,The state reconstruction and sampling examples use the measurement conventions on slide 68.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p75/note,repeat,The state reconstruction and sampling examples use the measurement conventions on slide 68.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p75/title,heading,How much can the phase change?
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p85/body,repeat,The ratio of lower to upper probability remains two.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p85/note,repeat,The ratio of lower to upper probability remains two.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p87/body,repeat,The lower-to-upper ratio is $i$ before and after the change.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p87/note,repeat,The lower-to-upper ratio is $i$ before and after the change.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p90/body,repeat,The standard deviations differ by a factor of ten.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p90/note,repeat,The standard deviations differ by a factor of ten.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p91/body,repeat,"The columns have inner product one, whereas a unitary requires zero."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p91/note,repeat,"The columns have inner product one, whereas a unitary requires zero."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p92/body,repeat,A final $H$ distinguishes the two balanced states with certainty.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p92/note,repeat,A final $H$ distinguishes the two balanced states with certainty.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p92/title,heading,Relative or global?
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p96/body,repeat,The answer stays the same even if the first bit is certain.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p96/note,repeat,The answer stays the same even if the first bit is certain.
+M09,Corso/09/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato
+M09,Corso/09/Sorgenti/comune/problems.tex,L12,repeat,The ratio of lower to upper probability remains two.
+M09,Corso/09/Sorgenti/comune/problems.tex,L19,repeat,The lower-to-upper ratio is $i$ before and after the change.
+M09,Corso/09/Sorgenti/comune/problems.tex,L37,repeat,The standard deviations differ by a factor of ten.
+M09,Corso/09/Sorgenti/comune/problems.tex,L44,repeat,"The columns have inner product one, whereas a unitary requires zero."
+M09,Corso/09/Sorgenti/comune/problems.tex,L49,repeat,A final $H$ distinguishes the two balanced states with certainty.
+M09,Corso/09/Sorgenti/comune/problems.tex,L72,repeat,The answer stays the same even if the first bit is certain.
+M09,Corso/09/sito/topics.json,E9.20/title,heading,Relative or global?
+M09,Corso/09/sito/topics.json,E9.29/question,usage,A first measurement has an 80 percent chance of zero.
+M09,Corso/09/sito/topics.json,Q9.26/question,lead,What changes if Z is inserted between the Hadamards?
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p100/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p100/note,repeat,Select a title to revisit the calculation.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p101/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p101/note,repeat,Select a title to revisit the calculation.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p102/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p102/note,repeat,Select a title to revisit the calculation.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p103/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p103/note,repeat,Select a title to revisit the calculation.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p104/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p104/note,repeat,Select a title to revisit the calculation.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p105/note,repeat,Ask for a prediction before opening the corresponding exercise.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p105/note,repeat,Select a title to revisit the calculation.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p106/body,repeat,Further references appear in the teaching notes.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p106/body,repeat,Select a title for the source or a page number for the example.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p106/note,repeat,The exercise numbers refer to the present booklet.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p11/title,heading,Which angle follows the equation?
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p20/note,repeat,The two phases have opposite sines and the same cosine.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p25/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p26/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p27/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p28/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p29/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p30/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p31/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p32/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p33/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p34/note,repeat,The seven-gate construction uses the annual laboratory coefficients.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p35/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware, Phys."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p36/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware, Phys."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p37/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware, Phys."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p38/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware, Phys."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p39/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware, Phys."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p40/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware, Phys."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p41/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware, Phys."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p42/note,repeat,The complex column uses half angles and the independent tangent calculation uses full angles.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p43/note,repeat,The complex column uses half angles and the independent tangent calculation uses full angles.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p44/note,repeat,The complex column uses half angles and the independent tangent calculation uses full angles.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p44/note,repeat,The derivative of the squared norm would be $0.02$ for the proposed vector.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p45/note,repeat,The complex column uses half angles and the independent tangent calculation uses full angles.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p46/note,repeat,The complex column uses half angles and the independent tangent calculation uses full angles.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p50/note,repeat,Both predictions are below the reference and differ by $0.035896$ individuals.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p51/note,repeat,"SciPy, bounded least squares, complex-step Jacobian, cost and status."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p52/note,repeat,"SciPy, bounded least squares, complex-step Jacobian, cost and status."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p53/note,repeat,"SciPy, bounded least squares, complex-step Jacobian, cost and status."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p54/note,repeat,"SciPy, bounded least squares, complex-step Jacobian, cost and status."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p55/note,repeat,"AMM 06, the piecewise linear extension of Euler values."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p56/note,repeat,"AMM 06, the piecewise linear extension of Euler values."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p57/note,repeat,"AMM 06, the piecewise linear extension of Euler values."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p58/note,repeat,"AMM 06, the piecewise linear extension of Euler values."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p59/note,repeat,"AMM 06, the piecewise linear extension of Euler values."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p60/note,repeat,"AMM 06, the piecewise linear extension of Euler values."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p61/note,repeat,Results at the evaluation limit describe finite runs.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p62/note,repeat,Results at the evaluation limit describe finite runs.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p63/note,repeat,Results at the evaluation limit describe finite runs.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p63/title,heading,Which start produced the curve?
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p64/note,repeat,Results at the evaluation limit describe finite runs.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p64/note,repeat,The first and third terms sum to $0.687460$ and the other pair to $-0.482079$.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p65/note,repeat,Results at the evaluation limit describe finite runs.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p65/note,repeat,The first and third terms sum to $0.687460$ and the other pair to $-0.482079$.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p68/note,repeat,"The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p69/note,repeat,"The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p70/note,repeat,"The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p71/note,repeat,"The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p72/note,repeat,"The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p73/note,repeat,"The analytic comparison uses the integrated rate in the log odds, as in AMM 02 and 08."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p73/title,heading,What changed in the comparison?
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p76/note,repeat,The setting count concerns separate shifted evaluations.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p77/note,repeat,The setting count concerns separate shifted evaluations.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p78/note,repeat,The setting count concerns separate shifted evaluations.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p79/note,repeat,The setting count concerns separate shifted evaluations.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p80/note,repeat,The setting count concerns separate shifted evaluations.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p81/note,repeat,The AMM experiment uses an ideal one-qubit simulator and measures approximation error.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p81/title,heading,What would a cost comparison need?
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p82/note,repeat,The AMM experiment uses an ideal one-qubit simulator and measures approximation error.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p83/note,repeat,The AMM experiment uses an ideal one-qubit simulator and measures approximation error.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p88/body,repeat,The two phases have opposite sines and the same cosine.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p88/note,repeat,The two phases have opposite sines and the same cosine.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p91/title,heading,Why a half-difference?
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p93/body,repeat,The derivative of the squared norm would be $0.02$ for the proposed vector.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p93/note,repeat,The derivative of the squared norm would be $0.02$ for the proposed vector.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p94/body,repeat,Both predictions are below the reference and differ by $0.035896$ individuals.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p94/note,repeat,Both predictions are below the reference and differ by $0.035896$ individuals.
+M10,Corso/10/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato
+M10,Corso/10/Sorgenti/comune/problems.tex,L22,repeat,The two phases have opposite sines and the same cosine.
+M10,Corso/10/Sorgenti/comune/problems.tex,L52,repeat,The derivative of the squared norm would be $0.02$ for the proposed vector.
+M10,Corso/10/Sorgenti/comune/problems.tex,L59,repeat,Both predictions are below the reference and differ by $0.035896$ individuals.
+M10,Corso/10/Sorgenti/comune/problems.tex,L77,repeat,The first and third terms sum to $0.687460$ and the other pair to $-0.482079$.
+M10,Corso/10/Sorgenti/comune/problems.tex,L87,usage,Relative to the constant problem it is about $45.48$ percent.
+M10,Corso/10/sito/topics.json,E10.18/title,heading,Why a half-difference?
+Portal,README.md,L1,usage,"<p align=""center""><img src=""sito/testata.svg"" width=""100%"" alt=""Ars Modellandi Mathematica · L"
+Portal,README.md,L133,usage,"<p align=""center""><img src=""sito/anteprima.png"" width=""100%"" alt=""Four lecture slides showing "
+Portal,sito/comparisons.js,L18,lead,What changes if the initial stock rises from 24% to 26% of capacity?
+Portal,sito/practicals.js,L175,lead,What remains of the interference pattern?

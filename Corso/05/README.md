@@ -2,7 +2,7 @@
 
 ## Laplace transforms
 
-A spring starts at displacement 1 with velocity −1. A periodic force acts at its natural frequency. Solve the problem in time, take the Laplace transform and compare the two answers. Where do the measured initial conditions appear in each calculation?
+A spring starts at displacement 1 with velocity −1. A periodic force acts at its natural frequency. Solve the problem in time, take the Laplace transform and compare the two answers. Identify the terms determined by the initial position and velocity in each solution.
 
 Open [index.html](index.html) to study the lecture or run the five experiments. Extract the complete archive before using it offline. The four PDFs and the laboratory work without a network connection.
 
@@ -23,10 +23,10 @@ Open [index.html](index.html) to study the lecture or run the five experiments. 
 | --- | --- | --- | --- |
 | 05.1 | [3–26](Slide/Modulo_05/Modulo_05_en.pdf#page=3) | What must vanish at the far endpoint in integration by parts? | 15 |
 | 05.2 | [27–52](Slide/Modulo_05/Modulo_05_en.pdf#page=27) | Which term in the inverse records the initial velocity? | 1, 4, 6, 18, 19 |
-| 05.3 | [53–82](Slide/Modulo_05/Modulo_05_en.pdf#page=53) | What can we infer from the sum and the difference of two measurements? | 2, 3, 10, 13, 21, 24, 25 |
-| 05.4 | [83–108](Slide/Modulo_05/Modulo_05_en.pdf#page=83) | When can a second kick stop the motion? | 29 |
+| 05.3 | [53–82](Slide/Modulo_05/Modulo_05_en.pdf#page=53) | Which measurement determines the exchange rate in two equal tanks? | 2, 3, 10, 13, 21, 24, 25 |
+| 05.4 | [83–108](Slide/Modulo_05/Modulo_05_en.pdf#page=83) | When can a second unit impulse stop the spring at equilibrium? | 29 |
 | 05.5 | [109–130](Slide/Modulo_05/Modulo_05_en.pdf#page=109) | How does the survey date affect the choice of release schedule? | 36, 39 |
-| Problem class | [131–146](Slide/Modulo_05/Modulo_05_en.pdf#page=131) | Which independent measurement would check the calculation? | Sixteen worked answers |
+| Problem class | [131–146](Slide/Modulo_05/Modulo_05_en.pdf#page=131) | How can the measured initial velocity be recovered from X(s)? | Sixteen worked answers |
 
 For a shorter lecture, use slides 3–4, 7–12 and 21–26. Invert one fraction by hand on 27–28, work through the repeated pole on 39–40 and complete the square on 35–36. Compare zero initial data on 59–60 with (1, −1) on 61–62. W09 keeps the initial displacement and sets the velocity to zero. At time π, the forcing adds π/2 to all three velocities. Finish with 75–78 on dye exchange. Set exercises 15, 18, 19, 21, 24 and 25.
 

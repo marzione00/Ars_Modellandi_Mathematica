@@ -72,8 +72,8 @@ window.AMM_WORKBOOK = [
  "options":[["At a later crossing of s = 1/3","The susceptible fraction starts below the threshold and cannot rise to it in this closed model."],["When r first equals i","That equality does not set the derivative of i to zero. Inspect the two flows into and out of i."],["At the initial instant","The susceptible fraction starts below 1/3 and decreases. The infectious fraction therefore decreases from the start."]],"correct":2
 },
 {
- "meeting":9,"title":"Where the initial displacement appears","page":61,
- "given":"Return to the resonant spring x″ + 4x = cos(2t). Keep x(0) = 1 from slide 61 and change x′(0) from −1 to 0. Denote the Laplace transform of x by X(s).",
+ "meeting":9,"title":"Initial displacement at resonance","page":61,
+ "given":"A spring obeys x″ + 4x = cos(2t). Keep x(0) = 1 from slide 61 and change x′(0) from −1 to 0. Denote the Laplace transform of x by X(s).",
  "tasks":[
   ["Transform the equation. Separate X(s) into the contribution from the initial displacement and the contribution from the force.","The second derivative contributes s²X − s. Thus (s² + 4)X = s + s/(s² + 4), giving X = s/(s² + 4) + s/(s² + 4)²."],
   ["Invert both terms and check the initial data. Which term would remain if the spring started from rest at zero?","The displacement is cos(2t) + t sin(2t)/4. At zero its value is 1 and its derivative is zero. Only the second term remains for zero initial data."] ],
@@ -87,7 +87,7 @@ window.AMM_WORKBOOK = [
   ["Find the total and the difference d = x − y as functions of time. Reconstruct the unreported balance at year 2.","The total stays at 100. The difference obeys d′ = −2kd, so d(t) = 60 exp(−2kt). At year 2 the second balance is 35 and the difference is 30."],
   ["Estimate k with units. Predict the first balance at year 4 without rounding the rate.","The ratio 30/60 equals exp(−4k). Thus k = ln(2)/4 per year, about 0.1733. The difference halves again to 15 at year 4. The first balance is (100 + 15)/2 = 57.5."] ],
  "check":"Which record would leave k undetermined?",
- "options":[["The first balance at a single known positive time, with the original initial data","Together with the conserved total it determines the difference and hence the rate."],["The difference at year 2, with its initial value known","The nonzero starting difference supplies the scale needed to recover the decay rate."],["A continuous record of the total alone","All positive rates produce the same total. Greater sampling frequency cannot recover a quantity that cancels from the observed equation."]],"correct":2
+ "options":[["The first balance at a single known positive time, with the original initial data","Together with the conserved total it determines the difference and hence the rate."],["The difference at year 2, with its initial value known","The nonzero starting difference supplies the scale needed to recover the decay rate."],["A continuous record of the total alone","All positive rates produce the same total. Adding the balances gives x′ + y′ = 0 for every k."]],"correct":2
 },
 {
  "meeting":11,"title":"A numerical overshoot","page":37,

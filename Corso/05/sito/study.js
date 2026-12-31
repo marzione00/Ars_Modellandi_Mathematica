@@ -81,7 +81,9 @@ function recordWindow(){
  say('ws',fmt(s,2));say('wt',fmt(T,1));say('finite',fmt(a===0?T:-Math.expm1(-a*T)/a,4));
  say('limit',a>0?fmt(1/a,4):'Diverges');
  say('missing',a>0?(a*T>Math.log(20000)?'< 0.005%':fmt(100*Math.exp(-a*T),2)+'%'):'Undefined');
- say('tailnote',a>0?'To leave one percent unobserved, record until T = '+fmt(Math.log(100)/a,2)+'.':a===0?'The integrand is one. The area grows linearly with T.':'The weighted record grows exponentially. Its integral has no finite limit.');
+ const target=a>0?Math.log(100)/a:Infinity;
+ const extra=target>Number(document.getElementById('windowEnd').max)?' This exceeds the maximum recording time on the slider.':'';
+ say('tailnote',a>0?'To capture 99% of the integral, record until T = '+fmt(target,2)+'.'+extra:a===0?'The integrand is one. The area grows linearly with T.':'The weighted record grows exponentially. Its integral has no finite limit.');
 }
 function response(){
  const x0=val('start'),v=val('velocity'),u=val('clock'),t=u*Math.PI,c=Math.cos(2*t),s=Math.sin(2*t),x=x0*c+v*s/2,p=t*s/4;

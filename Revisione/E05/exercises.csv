@@ -1,0 +1,47 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,task,"Solve $x''-x'-6x=0$ from $x(0)=2$, $x'(0)=-1$. Does the initial decline persist?",Solve $x''-x'-6x=0$ with $x(0)=2$ and $x'(0)=-1$. Find the time of minimum displacement.
+1,3,pitfall,The initial slope alone says little about the growing mode.,A negative initial velocity is compatible with a positive coefficient of $e^{3t}$.
+2,3,task,Solve $x''+4x=\sin3t$ from rest at the origin. Which frequencies remain?,Solve $x''+4x=\sin3t$ with $x(0)=x'(0)=0$. Identify the two angular frequencies in the response.
+3,4,pitfall,Divide the first balance by the mass before transforming it.,The factor 2 multiplying $x''$ divides both terms in the first balance.
+4,4,pitfall,The constant input contributes $4/s$. The initial value contributes one.,The constant input contributes $4/s$. The initial value contributes $1$ to $(s+2)X$.
+5,5,pitfall,A unit initial velocity goes into the constant term of the numerator.,The numerator comes from the initial velocity. A cosine would give the wrong initial displacement.
+6,5,task,"Solve $x''+4x=8$ with $x(0)=1$, $x'(0)=0$. Does the motion settle at the equilibrium?","Solve $x''+4x=8$ with $x(0)=1$, $x'(0)=0$. Calculate the equilibrium and decide whether $x(t)$ tends to it."
+7,6,method,We have $(s-1)X=1/(s-2)$. Inversion gives $x=e^{2t}-e^t$ and convergence requires $\Re s>2$.,From $(s-1)X=1/(s-2)$ obtain $X=1/(s-2)-1/(s-1)$. Thus $x=e^{2t}-e^t$ and $\Re s>2$.
+8,6,method,"Since $\mathcal L\{\sin t\}=1/(s^2+1)$, its negative derivative is $2s/(s^2+1)^2$. We need half of it. Thus $x=t\sin t/2$.","The transform is $s/(s^2+1)^2$. Differentiating $1/(s^2+1)$ gives $-2s/(s^2+1)^2$, so the displacement is $t\sin(t)/2$."
+9,7,method,Split $X=1/[s^2(s+1)]$ as $-1/s+1/s^2+1/(s+1)$. Then $x=t-1+e^{-t}$ and the error tends to one.,Split $X=1/[s^2(s+1)]$ as $-1/s+1/s^2+1/(s+1)$. Then $x=t-1+e^{-t}$ and $t-x=1-e^{-t}\to1$.
+10,7,method,"We get $X=1/[(s+1)(s+2)]$ and $x=e^{-t}-e^{-2t}$. The derivative changes sign at $\ln2$, giving height $1/4$.","The transform $X=1/[(s+1)(s+2)]$ gives $x=e^{-t}-e^{-2t}$. The derivative changes sign at $\ln2$, giving height $1/4$."
+11,8,pitfall,The damping term contributes $5x(0)$ to the numerator.,Omitting the term $5x(0)$ in the numerator changes the initial velocity.
+12,8,pitfall,A frequency ratio of two does not create a repeated pole here.,The forcing and natural frequencies are distinct. The poles at $\pm i$ and $\pm2i$ are simple.
+13,9,pitfall,The negative derivative of $2/(s^2+4)$ gives $4s/(s^2+4)^2$. Divide by four to recover $X$.,The factor $-1/4$ combines the minus sign in the differentiation rule and the factor four in the numerator.
+14,9,task,For $s>0$ sum $h\sum_{n\ge0}e^{-snh}$ and find its limit as $h\downarrow0$. Compare the sum with the integral for each positive $h$.,"For $s,h>0$ evaluate $h\sum_{n\ge0}e^{-snh}$. Compare it with $\int_0^\infty e^{-st}\,dt$ for fixed $h$ and as $h\downarrow0$."
+15,10,task,For $f(t)=e^{2t}$ determine the convergence half-plane. At $s=2.1$ find the record length for one percent relative error.,"Determine the convergence half-plane for $e^{2t}$. At $s=2.1$, how long a record gives one per cent relative truncation error?"
+16,10,pitfall,The initial state contributes to every derivative that contains it.,The term $4x'$ contributes $-4x(0)=-8$ as well as $4sX$.
+17,11,pitfall,Assign each coefficient to the factor that was removed.,At $s=-1$ evaluate $(s+1)F(s)$ after cancellation. Substitution in $F$ itself is undefined.
+18,11,pitfall,The value of $Q$ gives the double term. Its derivative gives the simple term.,$Q(-1)$ multiplies $(s+1)^{-2}$ and $Q'(-1)$ multiplies $(s+1)^{-1}$.
+19,12,task,Invert $(2s+7)/(s^2+4s+13)$ and check the first two data.,Invert $(2s+7)/(s^2+4s+13)$ and check the initial value and slope.
+19,12,pitfall,A shift of the denominator also changes the numerator used for the cosine.,Write $2s+7=2(s+2)+3$ before matching the cosine and sine terms.
+20,12,task,"Take $x''-x'-6x=0$, $x(0)=2$ and $x'(0)=v$. Find the cancelling value and the amplitude of the growing mode when $v$ increases by 0.01 from this value.","For $x''-x'-6x=0$ with $x(0)=2$ and $x'(0)=v$, find the velocity that eliminates $e^{3t}$. Increase it by 0.01 and determine the new coefficient of $e^{3t}$."
+21,13,pitfall,"A nonzero initial velocity changes the free sine, even though the driving force is a cosine.",The term $-1/(s^2+4)$ comes from the initial velocity and contributes $-\sin(2t)/2$.
+22,13,method,The integrand is $[\sin2t+\sin(2t-4u)]/4$. The second sine integrates to zero by reflection about $t/2$. The remaining term gives $t\sin(2t)/4$.,"The integrand is $[\sin2t+\sin(2t-4u)]/4$. The second sine integrates to zero by reflection about $t/2$. Integrating the first term over $[0,t]$ gives $t\sin(2t)/4$."
+23,14,pitfall,Restore all three frequency factors before interpreting the amplitudes.,"The numerators $10,8,-18$ must be divided by $1,2,3$ respectively to recover the signed coefficients."
+24,14,check,The sum stays at ten. At zero the two slopes are $-0.6$ and $0.6$ grams per minute.,The sum is 10 grams. The initial slopes are $-0.6$ and $+0.6$ grams per minute.
+25,15,title,Which measurement identifies the pump?,Estimating the pump rate
+25,15,pitfall,The total sensor alone cannot determine $k$.,The total is constant for every value of $k$.
+26,15,pitfall,The two equilibrium concentrations agree. The equilibrium masses differ.,Equal limiting concentrations imply a mass ratio of $1:2$ for these volumes.
+27,16,method,"Both roots of $\lambda^2+0.25\lambda+0.005$ are negative. Integrating $(x+y)'=-0.05y$ gives $-10=-0.05\int_0^\infty y(t)\,dt$. The answer is 200 gram-minutes.","Both roots of $\lambda^2+0.25\lambda+0.005$ are negative. Integrating $(x+y)'=-0.05y$ gives $-10=-0.05\int_0^\infty y(t)\,dt$, so the integral is 200 gram-minutes."
+28,16,pitfall,The second response uses elapsed time since the switch.,The delayed term uses $t-2$ as its argument and vanishes before the switch.
+29,17,title,Two kicks,Two velocity impulses
+29,17,task,An oscillator $x''+4x=0$ starts at rest at zero. Give it a unit velocity jump at $t=1$. Find the earliest subsequent time when another positive unit jump stops it at the origin.,A unit mass starts at the origin with zero velocity. Between impulses it obeys $x''+4x=0$. A unit velocity jump occurs at $t=1$. Find the earliest time when an identical impulse stops it at the origin.
+29,17,pitfall,An equal negative kick at that instant doubles the speed.,An impulse of $-1$ at the first return would change the velocity from $-1$ to $-2$.
+30,17,pitfall,Evaluating the quotient at $\delta=0$ gives an indeterminate expression.,Direct substitution of $\delta=0$ gives $0/0$. Expand $1-e^{-\delta t}$ to first order in $\delta$.
+31,18,pitfall,A periodic input can have a mean without converging to a constant.,The input alternates between 0 and 100 fish per month. Its period mean exists even though it has no final value.
+32,18,task,Solve $K'=0.5(100-K)$ from $K(0)=60$. How long does it take to close three quarters of the gap?,Solve $K'=0.5(100-K)$ from $K(0)=60$. Find the time needed to close three quarters of the initial gap.
+33,19,check,"Integration of the differential equation over the half-line gives the same area, since $\pi(0)=\pi(\infty)=0$.","Integrating the equation gives $\int_0^\infty\pi(t)\,dt=1$ since $\pi(0)=0$ and $\lim_{t\to\infty}\pi(t)=0$."
+34,19,check,"Averages over complete periods equal two, while two subsequences of positions tend to different values.",At $t=n\pi$ the displacement is 1. At $t=n\pi+\pi/2$ it is 3. Both sequences of times tend to infinity.
+35,20,pitfall,The adult response is zero at release.,Juvenile survival and adult occupancy have different initial values. In particular $h(0)=0$.
+36,20,title,The census changes the decision,Release schedules at two census dates
+36,20,check,Both schedules release 600 fish. The sign of the difference reverses between the two dates.,The batch gives 16.99 more expected adults at year three. The stream gives 11.08 more at year four.
+37,21,pitfall,The two-year averaging formula assumes the release has finished.,"For $0<t<2$ only part of the stream has entered the lake. Its age interval is $[0,t]$."
+38,21,task,Find the lifetime adult-years for the batch and the two-year stream. Use the zero-frequency value of the response transform.,"For the two schedules in Exercise 36, find the expected lifetime adult-years. Evaluate the transform of $h$ at zero."
+39,22,pitfall,The unconstrained optimum would require a release before the start.,The stationary point lies beyond the feasible interval $0\le u\le4$.
+40,22,pitfall,Do not replace an integral over a finite horizon by the lifetime integral.,"Replacing the finite-horizon integral by the lifetime total would assign both policies 2,000 adult-years."

@@ -9,7 +9,7 @@ At the [baseline](baseline.csv), the current course has 2,902 module pages and 6
 | 02 | Initial values and first-order methods | 268 | 44 | 70 | 40 | [Reviewed](Modulo_02/README.md) · Q07 deferred |
 | 03 | Riccati equations and oscillations | 282 | 44 | 76 | 40 | [Reviewed](Modulo_03/README.md) · Q07 deferred |
 | 04 | Linear systems and the phase plane | 310 | 44 | 81 | 40 | [Reviewed](Modulo_04/README.md) · Q08 deferred |
-| 05 | Laplace transforms | 306 | 44 | 80 | 40 | [Reviewed](Modulo_05/README.md) · Q09 deferred |
+| 05 | Laplace transforms | 306 | 44 | 80 | 40 | [First reading](Modulo_05/README.md) · [E05](E05/README.md) · Q09 deferred |
 | 06 | Euler’s method, error and stability | 212 | 44 | 56 | 40 | [Reviewed](Modulo_06/README.md) · Q10 closed |
 | 07 | Physics-informed neural networks | 212 | 44 | 56 | 40 | [Reviewed](Modulo_07/README.md) |
 | 08 | Forward and inverse problems | 212 | 44 | 56 | 40 | Pending |

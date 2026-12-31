@@ -25,8 +25,8 @@ const topics = [
   "figure": 6,
   "tag": "History",
   "exercise": 14,
-  "question": "Why does the infinite weighted sum need the factor h?",
-  "answer": "The weights give heights. Multiplication by the time interval h turns them into areas. The sum is h/(1 − exp(−sh)) and tends to 1/s for s positive.",
+  "question": "For the constant signal 1 sampled at times nh, n ≥ 0, with h > 0 and s > 0, find the limit of h Σ exp(−snh) as h tends to zero.",
+  "answer": "Each rectangle has width h. The geometric sum is h/(1 − exp(−sh)). Since (1 − exp(−sh))/h tends to s, the area tends to 1/s.",
   "keys": [
    "history",
    "mesh"
@@ -76,8 +76,8 @@ const topics = [
   "figure": 12,
   "tag": "Core",
   "exercise": 15,
-  "question": "How much longer a record is needed when s moves from 3 to 2.1 for the signal exp(2t)?",
-  "answer": "The required time for a given relative tail is proportional to 1/(s − 2). The time increases by a factor of ten.",
+  "question": "For exp(2t), find the recording time T needed to capture 99% of the transform at s = 3 and at s = 2.1.",
+  "answer": "The missing fraction is exp(−(s − 2)T). Setting this to 0.01 gives T = ln(100)/(s − 2). The two times are about 4.61 and 46.05.",
   "keys": [
    "border",
    "tail"
@@ -144,8 +144,8 @@ const topics = [
   "figure": 20,
   "tag": "Core",
   "exercise": 19,
-  "question": "Which way does the pole of 1/(s + 1) move when the time signal is multiplied by exp(−3t)?",
-  "answer": "Replace s by s + 3. The pole moves from −1 to −4 because the time signal decays four times as fast as exp(−t).",
+  "question": "Multiply exp(−t) by exp(−3t). Find the new transform and locate its pole.",
+  "answer": "The product is exp(−4t), with transform 1/(s + 4). Replacing s by s + 3 moves the pole from −1 to −4.",
   "keys": [
    "615",
    "616"
@@ -195,8 +195,8 @@ const topics = [
   "figure": 26,
   "tag": "Core",
   "exercise": 16,
-  "question": "For x(0) = 1 and x′(0) = −1, what should s²[X(s) − 1/s] approach as real s grows?",
-  "answer": "For this smooth solution of exponential order, X(s) = 1/s − 1/s² + O(1/s³). The limit is −1. A plus sign would give the wrong initial velocity.",
+  "question": "Suppose x and its first two derivatives are continuous and of exponential order. For x(0) = 1 and x′(0) = −1, find the limit of s²[X(s) − 1/s] as real s tends to infinity.",
+  "answer": "Two integrations by parts give s²X − s = −1 + L{x″}(s). The last transform tends to zero, so the limit is −1.",
   "keys": [
    "ledger",
    "large"
@@ -212,8 +212,8 @@ const topics = [
   "figure": 27,
   "tag": "Worked example",
   "exercise": 17,
-  "question": "How can a nonzero transform with two simple poles have an inverse that starts at zero?",
-  "answer": "The two exponential coefficients can sum to zero. For 5/((s + 1)(s + 2)) the coefficients are 5 and −5.",
+  "question": "Invert 5/[(s + 1)(s + 2)] and check the initial value.",
+  "answer": "The residues are 5 and −5. The inverse 5[exp(−t) − exp(−2t)] is zero at t = 0 and positive for t > 0.",
   "keys": [
    "617",
    "618"
@@ -247,7 +247,7 @@ const topics = [
   "tag": "Core",
   "exercise": 18,
   "question": "Can (s² + 3s + 5)/(s + 1) be the transform of an ordinary piecewise continuous function of exponential order?",
-  "answer": "No. Division gives s + 2 + 3/(s + 1). The polynomial grows as s increases, whereas an ordinary transform under these assumptions tends to zero.",
+  "answer": "Division gives s + 2 + 3/(s + 1). The transform of such a function tends to zero as real s tends to infinity. The polynomial part would require distributions at the origin.",
   "keys": [
    "621",
    "622"
@@ -263,8 +263,8 @@ const topics = [
   "figure": 33,
   "tag": "Worked example",
   "exercise": 19,
-  "question": "Why begin with a linear numerator over s² + 1 if the coefficient of s eventually vanishes?",
-  "answer": "A real quadratic allows both a sine and a cosine term. Matching coefficients decides whether either contribution vanishes.",
+  "question": "In the decomposition of (s² + s + 2)/[(s + 1)(s² + 1)], find the numerator Bs + C over the quadratic.",
+  "answer": "The residue at −1 is 1. Subtracting 1/(s + 1) leaves 1/(s² + 1), so B = 0 and C = 1. The quadratic contributes sin(t).",
   "keys": [
    "623",
    "624"
@@ -297,8 +297,8 @@ const topics = [
   "figure": 38,
   "tag": "Worked example",
   "exercise": 9,
-  "question": "What change in the denominator introduces a ramp into the inverse of a rational function?",
-  "answer": "A genuine double pole at zero contributes a nonzero multiple of 1/s². Its inverse is a multiple of t.",
+  "question": "Which transform has a ramp in its inverse, (s + 1)/s² or s/s²?",
+  "answer": "The first has a double pole at zero and inverts to 1 + t. Cancelling s in the second leaves 1/s, whose inverse is constant.",
   "keys": [
    "625",
    "626"
@@ -315,7 +315,7 @@ const topics = [
   "tag": "Worked example",
   "exercise": 18,
   "question": "Let F(s) have a double pole at −1 and set R(s) = (s + 1)²F(s). What do R(−1) and R′(−1) recover?",
-  "answer": "R(−1) is the coefficient of the double term. Its derivative at −1 gives the coefficient of the simple term at that pole.",
+  "answer": "Extend R continuously to −1. Its Taylor expansion starts with R(−1) + R′(−1)(s + 1). Dividing by (s + 1)² gives the coefficients of 1/(s + 1)² and 1/(s + 1) in that order.",
   "keys": [
    "627",
    "628"
@@ -366,7 +366,7 @@ const topics = [
   "tag": "Extension",
   "exercise": 20,
   "question": "For x″ − x′ − 6x = 0 and x(0) = 2, which velocity removes the growing mode? At v = −3.99, when do the two contributions to position agree?",
-  "answer": "The growing coefficient (4 + v)/5 vanishes at v = −4. At −3.99 the coefficients are 0.002 and 1.998. Equality requires exp(5t) = 999, after the minimum at ln(666)/5.",
+  "answer": "The growing coefficient (4 + v)/5 vanishes at v = −4. At −3.99 the coefficients are 0.002 and 1.998. They give equal displacements at t = ln(999)/5, after the minimum at ln(666)/5.",
   "keys": [
    "cancel",
    "residue"
@@ -382,8 +382,8 @@ const topics = [
   "figure": 48,
   "tag": "Worked example",
   "exercise": 11,
-  "question": "Why can an exponential sum with a negative coefficient stay positive for every t ≥ 0?",
-  "answer": "Here x(t) = exp(−2t)(3 − 2 exp(−t)). The factor in parentheses is at least one, so x(t) remains positive.",
+  "question": "Prove that x(t) = 3 exp(−2t) − 2 exp(−3t) stays positive for all t ≥ 0.",
+  "answer": "Factor out exp(−2t). The remaining factor 3 − 2 exp(−t) is at least 1 for t ≥ 0.",
   "keys": [
    "637",
    "638"
@@ -427,14 +427,14 @@ const topics = [
  {
   "id": "M6.21",
   "group": 3,
-  "title": "Two forcing frequencies",
+  "title": "Natural and forcing frequencies",
   "page": 53,
   "end": 54,
   "figure": 54,
   "tag": "Worked example",
   "exercise": 2,
-  "question": "Why is the coefficient of sin(2t) equal to 3/10 in the solution of x″ + 4x = sin(3t) from rest?",
-  "answer": "The partial fraction at s² + 4 has numerator 3/5. Inverting 1/(s² + 4) divides that coefficient by 2.",
+  "question": "For x″ + 4x = sin(3t) and x(0) = x′(0) = 0, compute the coefficient of sin(2t) by partial fractions.",
+  "answer": "X = (3/5)[1/(s² + 4) − 1/(s² + 9)]. Since 1/(s² + 4) inverts to sin(2t)/2, the coefficient is 3/10.",
   "keys": [
    "643",
    "644"
@@ -501,8 +501,8 @@ const topics = [
   "figure": 61,
   "tag": "Worked example",
   "exercise": 21,
-  "question": "For x″ + 4x = cos(2t) from (1, −1), what changes if we set the velocity to zero as in W09?",
-  "answer": "The initial numerator changes from s − 1 to s. The position increases by the signed amount sin(2t)/2. Both experiments have the forced term t sin(2t)/4.",
+  "question": "For x″ + 4x = cos(2t) and x(0) = 1, subtract the solution with x′(0) = −1 from the solution with x′(0) = 0 in W09.",
+  "answer": "The difference satisfies the homogeneous equation with initial displacement 0 and velocity 1. It is sin(2t)/2. The forced term t sin(2t)/4 cancels.",
   "keys": [
    "again",
    "match"
@@ -518,8 +518,8 @@ const topics = [
   "figure": 64,
   "tag": "Extension",
   "exercise": 22,
-  "question": "Why does the integral of sin(2(t − u)) cos(2u)/2 from 0 to t reduce to t sin(2t)/4?",
-  "answer": "The product is [sin(2t) + sin(2t − 4u)]/4. Reflection u ↦ t − u reverses the second term, so it integrates to zero.",
+  "question": "Evaluate the integral of sin(2(t − u)) cos(2u)/2 from u = 0 to u = t. Which term gives the factor t?",
+  "answer": "The integrand is [sin(2t) + sin(2t − 4u)]/4. The first term is constant in u and integrates to t sin(2t)/4. Reflection u ↦ t − u reverses the second term, so its integral is zero.",
   "keys": [
    "kernel",
    "integral"
@@ -586,8 +586,8 @@ const topics = [
   "figure": 72,
   "tag": "Worked example",
   "exercise": 23,
-  "question": "How do the coefficients 5, −8 and 3 for X change when recovering Y = (s² + 3)X?",
-  "answer": "At s² = −1, −4 and −9 multiply by 2, −1 and −6. This gives 10, 8 and −18. The constant terms cancel because 5 − 8 + 3 = 0.",
+  "question": "Given X = 5/(s² + 1) − 8/(s² + 4) + 3/(s² + 9), find the partial fractions of Y = (s² + 3)X.",
+  "answer": "For a denominator s² + a, write s² + 3 = (s² + a) + (3 − a). The constants sum to 5 − 8 + 3 = 0. Thus Y = 10/(s² + 1) + 8/(s² + 4) − 18/(s² + 9).",
   "keys": [
    "657",
    "658"
@@ -603,8 +603,8 @@ const topics = [
   "figure": 74,
   "tag": "Core",
   "exercise": 24,
-  "question": "Why can a pole of the resolvent (sI − B)⁻¹ be absent from an observed output?",
-  "answer": "The input may fail to excite that mode, or the observation may cancel it. In either case its coefficient in the output is zero.",
+  "question": "Two equal tanks exchange dye at rate k > 0. Why is the pole at −2k absent when the sensor reports only the total dye mass?",
+  "answer": "The mode has direction (1, −1). Adding the masses gives zero for this direction even if the initial difference is nonzero. Equal initial masses and symmetric inputs would leave the mode unexcited in the first place.",
   "keys": [
    "659",
    "660"
@@ -620,8 +620,8 @@ const topics = [
   "figure": 75,
   "tag": "Core",
   "exercise": 24,
-  "question": "Where do the initial 8 and 2 grams appear in the two transformed equations?",
-  "answer": "They form the right column after the derivative terms move to the left. The common determinant is s(s + 2k).",
+  "question": "Transform x′ = k(y − x), y′ = k(x − y) for initial dye masses 8 g and 2 g. Find the determinant.",
+  "answer": "The balances give (s + k)X − kY = 8 and −kX + (s + k)Y = 2. The determinant is (s + k)² − k² = s(s + 2k).",
   "keys": [
    "balances",
    "det"
@@ -705,8 +705,8 @@ const topics = [
   "figure": 86,
   "tag": "Worked example",
   "exercise": 28,
-  "question": "For x′ + x = 1 − H₂ and x(0) = 0, what happens at time two?",
-  "answer": "The state reaches 1 − exp(−2) and stays continuous. Its derivative decreases by one when the input stops. Thereafter the state decays exponentially.",
+  "question": "For x′ + x = 1 − H₂ and x(0) = 0, find x(2) and the two one-sided derivatives at the switch.",
+  "answer": "The state is continuous with x(2) = 1 − exp(−2). The derivative changes from exp(−2) on the left to exp(−2) − 1 on the right.",
   "keys": [
    "663",
    "664"
@@ -733,14 +733,14 @@ const topics = [
  {
   "id": "M6.61",
   "group": 4,
-  "title": "Stopping a motion with two kicks",
+  "title": "Stopping a spring with two impulses",
   "page": 89,
   "end": 90,
   "figure": 90,
   "tag": "Extension",
   "exercise": 29,
-  "question": "A positive unit kick starts x″ + 4x = 0 from (0, 0). Which kick stops the mass half a period later?",
-  "answer": "It is positive. Just before the kick the velocity is −1 and the position is zero. Adding one to the velocity brings the system to rest.",
+  "question": "A spring of unit mass and angular frequency 2 is at rest at equilibrium. A unit impulse acts at t = 1. Find the signed impulse needed to stop the spring half a period later.",
+  "answer": "At t = 1 + π/2 the displacement is zero and the incoming velocity is −1. A second impulse of +1 restores zero velocity.",
   "keys": [
    "kick",
    "brake"
@@ -757,7 +757,7 @@ const topics = [
   "tag": "Core",
   "exercise": 30,
   "question": "If the input u is constant at 2 and the response to a unit impulse is exp(−t), what is the output from zero initial stock?",
-  "answer": "Integrate 2 exp(−(t − τ)) from τ = 0 to τ = t. The answer is 2(1 − exp(−t)). It starts at zero and tends to two.",
+  "answer": "Integrating 2 exp(−(t − τ)) from τ = 0 to τ = t gives 2(1 − exp(−t)). The factor 2 is the input rate. The output starts at zero and tends to 2.",
   "keys": [
    "667",
    "668"
@@ -773,8 +773,8 @@ const topics = [
   "figure": 94,
   "tag": "Worked example",
   "exercise": 30,
-  "question": "What happens to the convolution of exp(−at) and exp(−bt) when the rates become equal?",
-  "answer": "At a = b the integrand is exp(−at), independent of the integration variable. The integral is t exp(−at), the inverse of 1/(s + a)².",
+  "question": "Compute the convolution of two identical causal signals exp(−at), a > 0. Locate the maximum.",
+  "answer": "At time t the integrand is exp(−at) throughout [0, t]. Differentiating t exp(−at) gives (1 − at) exp(−at), so the maximum occurs at t = 1/a.",
   "keys": [
    "669",
    "670"
@@ -790,8 +790,8 @@ const topics = [
   "figure": 96,
   "tag": "Extension",
   "exercise": 30,
-  "question": "What replaces the difference of two close exponentials at equal unit rates?",
-  "answer": "The exact limit is t exp(−t). The maximum occurs at one time unit and has height 1/e.",
+  "question": "For a small nonzero δ, how can we evaluate [exp(−t) − exp(−(1 + δ)t)]/δ without subtracting nearly equal values?",
+  "answer": "Use exp(−t)[−expm1(−δt)]/δ, where expm1(z) evaluates exp(z) − 1 accurately near zero. At δ = 0 use the limit t exp(−t).",
   "keys": [
    "near",
    "equalrate"
@@ -892,8 +892,8 @@ const topics = [
   "figure": 108,
   "tag": "Core",
   "exercise": 34,
-  "question": "For x(t) = 2 − cos(2t) we have lim sX(s) = 2 as s approaches zero from above. Why is that answer unsafe as a final value?",
-  "answer": "The poles of sX at ±2i produce an undamped oscillation. The displacement keeps moving between 1 and 3. The required pole condition fails.",
+  "question": "For x(t) = 2 − cos(2t), sX(s) tends to 2 as s decreases to zero. Test the proposed final value using t = nπ and t = nπ + π/2.",
+  "answer": "The first sequence gives 1 and the second gives 3 for every integer n ≥ 0. The displacement has no limit. The poles of sX at ±2i violate the final value theorem’s pole condition.",
   "keys": [
    "681",
    "682"
@@ -977,8 +977,8 @@ const topics = [
   "figure": 118,
   "tag": "Worked example",
   "exercise": 36,
-  "question": "Compare 600 juveniles now with 300 per year for two years, using h(u) = exp(−0.2u) − exp(−0.6u). Does the same schedule win at years three and four?",
-  "answer": "No. At year three the batch gives about 230 adults against 213. At year four the gradual schedule gives about 226 against 215. The objective must specify a date or a weighting of dates.",
+  "question": "Compare 600 juveniles released immediately with a release of 300 per year for two years. For h(u) = exp(−0.2u) − exp(−0.6u), which gives more adults at years three and four?",
+  "answer": "At year three the expected counts are 230.11 for the batch and 213.12 for the stream. At year four they are 215.17 and 226.25 respectively. The preferred schedule changes between the two censuses.",
   "keys": [
    "689",
    "690"
@@ -994,8 +994,8 @@ const topics = [
   "figure": 120,
   "tag": "Worked example",
   "exercise": 37,
-  "question": "Does the positive crossing of the adult counts for the immediate batch and the two-year stream coincide with either peak?",
-  "answer": "No. The batch peaks near 2.747 years, the curves cross at 3.507 years and the gradual release peaks near 3.878 years. Equality of levels and zero slope are different conditions.",
+  "question": "Let B and S denote the expected adult counts for an immediate batch and a two-year stream. Which equations locate their peaks and their positive crossing?",
+  "answer": "Solve B′(t) = 0 and S′(t) = 0 at interior maxima, checking the sign change. The peaks occur at about 2.747 and 3.878 years. Solving B(t) = S(t) for t > 0 gives 3.507 years.",
   "keys": [
    "691",
    "692"
@@ -1028,8 +1028,8 @@ const topics = [
   "figure": 123,
   "tag": "Worked example",
   "exercise": 36,
-  "question": "How can we verify the adult count for 300 releases per year over two years using h(u) = exp(−0.2u) − exp(−0.6u)?",
-  "answer": "Divide the release interval into short batches and add the expected contribution of each batch at its midpoint age. Halving the time step tests convergence. A separate check integrates the two balance equations directly.",
+  "question": "Estimate the year-four adult count for 300 releases per year over two years by midpoint sums. Use h(u) = exp(−0.2u) − exp(−0.6u).",
+  "answer": "For n batches of width Δ = 2/n years, sum 300Δ h(4 − (j + 1/2)Δ) for j = 0,…,n − 1. Doubling n gives estimates approaching 226.25 adults. Integrating the two balance equations gives an independent check.",
   "keys": [
    "695",
    "696"
@@ -1073,14 +1073,14 @@ const topics = [
  {
   "id": "M6.64",
   "group": 5,
-  "title": "An observation or an integral",
+  "title": "Adults and adult-years",
   "page": 129,
   "end": 130,
   "figure": 130,
   "tag": "Extension",
   "exercise": 40,
-  "question": "With costless holding and h(u) = exp(−0.2u) − exp(−0.6u), can one release date maximise both the adult count at year four and the adult-years accumulated by then?",
-  "answer": "With costless holding, the year-four count peaks for a delay of about 1.253 years. The accumulated adult-years are highest for immediate release.",
+  "question": "For 600 fish and no holding losses, compare immediate release with a one-year delay. Use h(u) = exp(−0.2u) − exp(−0.6u) and a year-four census. Which schedule gives more adult-years by then?",
+  "answer": "A delay raises the expected census from 215.17 to 230.11 adults. Integrating 600h from age zero to age 4 or 3 gives 742.73 or 518.86 adult-years. Immediate release gives about 224 more adult-years.",
   "keys": [
    "area",
    "audit"
@@ -1112,8 +1112,8 @@ const topics = [
   "figure": 132,
   "tag": "Problem class",
   "exercise": 2,
-  "question": "A mass with natural frequency 2 starts from rest at zero under a force sin 3t. Why does the frequency 2 survive?",
-  "answer": "The displacement is 3 sin(2t)/10 − sin(3t)/5. The natural motion supplies the initial velocity needed to cancel that of the particular solution.",
+  "question": "For x″ + 4x = sin(3t) and x(0) = x′(0) = 0, find A in x(t) = A sin(2t) − sin(3t)/5.",
+  "answer": "At release x′(0) = 2A − 3/5. Setting this to zero gives A = 3/10.",
   "keys": [
    "e2"
   ],
@@ -1208,7 +1208,7 @@ const topics = [
   "figure": 138,
   "tag": "Problem class",
   "exercise": 15,
-  "question": "At s = 2.1, how long a record of exp(2t) leaves one percent of the transform unobserved?",
+  "question": "At s = 2.1, how long a record of exp(2t) leaves one per cent of the transform unobserved?",
   "answer": "The missing fraction is exp(−0.1T), so T = 10 ln 100, about 46.05 time units.",
   "keys": [
    "e15"
@@ -1225,7 +1225,7 @@ const topics = [
   "tag": "Problem class",
   "exercise": 18,
   "question": "How do you recover both coefficients at the double pole of (3s + 5)/[(s + 1)²(s + 2)]?",
-  "answer": "Remove the double factor from the denominator. The remaining function has value 2 and derivative 1 at −1. The contribution in time is (2t + 1) exp(−t).",
+  "answer": "Set R(s) = (3s + 5)/(s + 2). Then R(−1) = 2 and R′(−1) = 1. The terms 2/(s + 1)² and 1/(s + 1) contribute (2t + 1) exp(−t).",
   "keys": [
    "e18"
   ],
@@ -1256,7 +1256,7 @@ const topics = [
   "figure": 141,
   "tag": "Problem class",
   "exercise": 21,
-  "question": "For x″ + 4x = cos 2t, what changes when the initial state moves from rest at zero to (1, −1)?",
+  "question": "The solution of x″ + 4x = cos(2t) from (0, 0) is t sin(2t)/4. Which homogeneous solution gives the initial state (1, −1)?",
   "answer": "Add the free motion cos 2t − sin(2t)/2 to t sin(2t)/4. It has exactly the required position and velocity at zero.",
   "keys": [
    "e21"
@@ -1282,7 +1282,7 @@ const topics = [
  {
   "id": "E5.25",
   "group": 6,
-  "title": "Which measurement identifies the pump?",
+  "title": "Estimating the pump rate",
   "page": 143,
   "end": 143,
   "figure": 143,
@@ -1298,14 +1298,14 @@ const topics = [
  {
   "id": "E5.29",
   "group": 6,
-  "title": "Two kicks",
+  "title": "Two velocity impulses",
   "page": 144,
   "end": 144,
   "figure": 144,
   "tag": "Problem class",
   "exercise": 29,
-  "question": "A unit kick reaches a resting oscillator of frequency 2 at t = 1. When can an identical kick bring it to rest at zero?",
-  "answer": "Wait half a period. At t = 1 + π/2 the velocity is −1 and the displacement is zero. The second kick cancels that velocity.",
+  "question": "A unit impulse acts at t = 1 on a unit mass at rest at equilibrium. The angular frequency is 2. When can an identical impulse first restore the initial state?",
+  "answer": "The first return to equilibrium occurs at t = 1 + π/2 with velocity −1. An impulse of +1 at that instant brings the mass to rest.",
   "keys": [
    "e29"
   ],
@@ -1314,14 +1314,14 @@ const topics = [
  {
   "id": "E5.36",
   "group": 6,
-  "title": "The census changes the decision",
+  "title": "Release schedules at two census dates",
   "page": 145,
   "end": 145,
   "figure": 145,
   "tag": "Problem class",
   "exercise": 36,
   "question": "Release 600 fish now or 300 a year for two years. With h(u) = exp(−0.2u) − exp(−0.6u), which policy gives more adults at a year-four census?",
-  "answer": "The two-year stream gives about 226.25 adults against 215.17 for the batch. At year three the same comparison favours the batch.",
+  "answer": "At year four the stream gives 300 times the integral of h from age 2 to age 4, about 226.25 adults. The batch gives 600h(4), about 215.17 adults.",
   "keys": [
    "e36"
   ],
@@ -1337,7 +1337,7 @@ const topics = [
   "tag": "Problem class",
   "exercise": 39,
   "question": "For a holding loss rate of 0.1 per year and h(u) = exp(−0.2u) − exp(−0.6u), should the hatchery delay its batch for a year-four census?",
-  "answer": "Release immediately. With losses, the preferred age at census would be ln(5)/0.4 years, slightly more than the four years available.",
+  "answer": "Writing u = 4 − τ for the age at census gives an unconstrained optimum at u = ln(5)/0.4 ≈ 4.024 years. The oldest feasible cohort is four years old, so release immediately.",
   "keys": [
    "e39"
   ],

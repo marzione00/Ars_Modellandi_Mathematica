@@ -125,8 +125,8 @@ chart((0,160),(0,11),[0,40,80,120,160],[0,2,4,6,8,10],'Time in minutes','Total d
 def kicks():return chart((0,6),(-.74,.74),[0,1,2,3,4,5,6],[-.5,0,.5],'Time','Displacement after a velocity jump')
 g=lambda t:sin(2*(t-1))/2 if t>=1 else 0
 u=1+pi/2
-kicks().curve(g).point(1,0).label(1.35,-.28,'Kick',B).done('kick')
-kicks().curve(g,B,lo=u,dash=True).curve(g,hi=u).curve(lambda t:0,lo=u).point(u,0).label(3.2,.36,'At rest').label(4.65,-.42,'One kick',B).done('brake')
+kicks().curve(g).point(1,0).label(1.42,-.28,'Impulse',B).done('kick')
+kicks().curve(g,B,lo=u,dash=True).curve(g,hi=u).curve(lambda t:0,lo=u).point(u,0).label(3.2,.36,'At rest').label(4.65,-.42,'One impulse',B).done('brake')
 def stage(t,d):return exp(-t)*(-expm1(-d*t)/d if d else t)
 c=chart((0,6),(0,.48),[0,1,2,3,4,5,6],[0,.1,.2,.3,.4],'Time','Response of two stages')
 c.curve(lambda t:stage(t,0)).curve(lambda t:stage(t,.1),G,dash=True).curve(lambda t:stage(t,1),B).label(1.4,.43,'$b=1$').label(3.65,.23,'$b=1.1$',G).label(1.12,.121,'$b=2$',B).done('near')

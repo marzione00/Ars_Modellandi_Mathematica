@@ -25,14 +25,15 @@ def addresses(page):
 
 
 def coverage():
-    pages=(here/'pages.md').read_text(encoding='utf-8')
+    current=here.parent/'E05'
+    pages=(current/'pages.md').read_text(encoding='utf-8')
     claims=re.findall(r'^\| (\d+) \|',pages,re.M)
     assert list(map(int,claims))==list(range(1,154))+list(range(1,23))
     catalogue=read(root/'Corso/catalogo.js')[4]
     topics=json.loads((unit/'sito/topics.json').read_text())
     export=(unit/'sito/topics.js').read_text().split(' = ',1)[1]
     assert json.JSONDecoder().raw_decode(export)[0]==topics and len(topics)==80
-    register=(here/'topics.md').read_text()
+    register=(current/'topics.md').read_text()
     directory=(docs/'README.md').read_text()
     for i,slide in enumerate(catalogue['slides'],1):
         title=slide if isinstance(slide,str) else slide[0]
@@ -44,6 +45,7 @@ def coverage():
         assert t['question'].strip() and t['question'].count('|')%2==0,key
         assert f"{public}Corso/05/index.html#lezione/{key}) | {t['range']} | {t['figure']} | E{n} |" in register
         assert t['question'].replace('|',r'\|') in register
+        assert t['answer'].replace('|',r'\|') in register
         for slide in catalogue['slides'][t['page']-1:t['end']]:
             assert slide[1:]==[t['id'],t['title']],(key,slide)
         line=next(s for s in directory.splitlines() if s.startswith('| ['+key+']'))
