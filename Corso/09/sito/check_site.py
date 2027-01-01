@@ -58,6 +58,43 @@ with sync_playwright() as pw:
  assert 'no direction' in read('unit') and 'nonzero' in read('recovery')
  page.click('[data-pair="3,0,0,4"]')
  assert '0.64000' in read('unit') and '0.8000i' in read('recovery')
+ # Compare all 9^4 columns with direct removal of the upper phase.
+ # In particular, (0, 1 + i) must give ket one even when P(1) rounds down.
+ counts=page.evaluate("""() => {
+   const inputs=['ar','ai','br','bi'].map(id=>document.getElementById(id));
+   const previous=inputs.map(e=>e.value);
+   let count=0,poles=0;
+   try {
+     for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++)
+       for(let c=-4;c<=4;c++)for(let d=-4;d<=4;d++){
+         const v=[a,b,c,d], u=a*a+b*b, n=u+c*c+d*d;
+         inputs.forEach((e,i)=>e.value=v[i]);
+         state();
+         const result=document.getElementById('recovery').textContent;
+         if(n===0){
+           if(!result.includes('nonzero'))throw Error('Zero column accepted');
+           continue;
+         }
+         count++;
+         if(u===0){
+           poles++;
+           if(!result.includes('ket one'))throw Error(v+' '+result);
+           continue;
+         }
+         // Multiply the lower amplitude by the conjugate of the upper phase.
+         const scale=Math.sqrt(u*n);
+         const lower=polar((a*c+b*d)/scale,(a*d-b*c)/scale);
+         const upper=Math.sqrt(u/n).toFixed(4);
+         if(!result.includes('upper entry is '+upper+' and the lower entry is '+lower+'.'))
+           throw Error(v+' '+result);
+       }
+   } finally {
+     inputs.forEach((e,i)=>e.value=previous[i]);
+     state();
+   }
+   return [count,poles];
+ }""")
+ assert counts==[6560,80],counts
  assert cell('pairs',4,2)=='0.6250' and cell('pairs',3,2)=='0.0625'
  for i in [0,.5,1]:
   setval('p',i)

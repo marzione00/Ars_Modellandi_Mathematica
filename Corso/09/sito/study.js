@@ -126,8 +126,9 @@ function state(){
  const p=choice==='mix'?[.5,.5,.5]:[pOne(step(v,'H')),pOne(step(step(v,'D'),'H')),pOne(v)];
  const [x,y,z]=p.map(t=>1-2*t);
  rows('contrasts',p.map((u,i)=>[['x · H','y · D then H','z · Direct'][i],fmt(u,5),fmt(1-2*u,5)]));
- const a=Math.sqrt(Math.max(0,(1+z)/2));
- say('recovery','Squared length '+fmt(x*x+y*y+z*z,6)+'. '+(choice==='mix'?'The centre describes a mixture. No pure column has these contrasts.':a<1e-8?'The state is ket one up to global phase.':'After removing the common phase, the upper entry is '+fmt(a,4)+' and the lower entry is '+polar(x/(2*a),y/(2*a))+'.'));
+ // Near z = -1, use x² + y² = 1 - z² to avoid subtracting nearly equal numbers.
+ const a=z<0?Math.hypot(x,y)/Math.sqrt(2*(1-z)):Math.sqrt((1+z)/2);
+ say('recovery','Squared length '+fmt(x*x+y*y+z*z,6)+'. '+(choice==='mix'?'The centre describes a mixture. No pure column has these contrasts.':a<=8*Number.EPSILON?'The state is ket one up to global phase.':'After removing the common phase, the upper entry is '+fmt(a,4)+' and the lower entry is '+polar(x/(2*a),y/(2*a))+'.'));
 }
 function lake(){
  const p=val('fish')/600,n=val('fishN'),s=600*Math.sqrt(p*(1-p)/n);
