@@ -32,7 +32,7 @@ window.AMM_PATHS = [
     "question":"A position sensor reports zero at every reading. How could a second sensor detect resonance?",
     "figure":2,"keywords":"forced harmonic oscillator aliasing resonance sampling Laplace transforms periodic forcing",
     "steps":[
-      [1,51,2,"Compare two sampled rotations. Determine how far the faster one travels between successive samples."],
+      [1,51,2,"Compute the turns between readings for 1 Hz and 5 Hz at four samples per second. Compare the positions at one eighth of a second."],
       [3,93,6,"Solve x″ + 4x = cos(2t) from rest. Explain why a constant multiple of cos(2t) cannot supply the forcing."],
       [4,78,8,"Use position and velocity as the state. Evaluate both at the sampling times nπ/2."],
       [5,59,9,"Locate the repeated poles of the transformed response. Identify the factor of time that they produce on inversion."]
@@ -88,7 +88,7 @@ window.AMM_PATHS = [
     "question":"How can a phase change alter a predicted stock even when the two input probabilities stay fixed?",
     "figure":1,"keywords":"complex numbers quantum computing qubit interference phase probability Hadamard measurement readout circuit",
     "steps":[
-      [1,105,1,"Add two complex contributions before taking the squared modulus. Compare equal phases with opposite phases."],
+      [1,105,1,"For output 1, square the modulus of (1 − exp(iφ))/2. Evaluate it at φ = 0 and φ = π before varying the phase."],
       [9,64,14,"Track the output labelled one after the second Hadamard. Check which phase cancels that amplitude."],
       [9,60,14,"Insert an intermediate measurement and discard its result. Calculate the output probability conditional on each possible intermediate bit."],
       [10,3,15,"Convert the probability of one into a stock by multiplying by the capacity. Keep the amplitude and the probability distinct."]

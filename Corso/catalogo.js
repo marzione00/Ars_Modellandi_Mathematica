@@ -155,7 +155,7 @@ window.AMM_EDITION = [
     "Products and quotients"
    ],
    [
-    "Division subtracts angles",
+    "The argument of a quotient",
     "M1.15",
     "Products and quotients"
    ],
@@ -185,7 +185,7 @@ window.AMM_EDITION = [
     "A fourth root problem"
    ],
    [
-    "The four vertices of the solution set",
+    "The square formed by the four roots",
     "M1.18",
     "A fourth root problem"
    ],
@@ -235,12 +235,12 @@ window.AMM_EDITION = [
     "Local geometry"
    ],
    [
-    "Colour as a record of phase",
+    "Phase and modulus in a colour plot",
     "M1.24",
     "Domain colouring"
    ],
    [
-    "A pole reverses the order of the colours",
+    "Winding around a simple pole",
     "M1.24",
     "Domain colouring"
    ],
@@ -250,7 +250,7 @@ window.AMM_EDITION = [
     "Sampling a map"
    ],
    [
-    "A sampled rotation",
+    "Aliasing of sampled rotations",
     "M1.26",
     "Sampled rotations"
    ],
@@ -300,7 +300,7 @@ window.AMM_EDITION = [
     "The Mandelbrot set"
    ],
    [
-    "The first critical orbit",
+    "The critical orbit near a fixed point",
     "M1.31",
     "Two critical orbits"
    ],
@@ -335,7 +335,7 @@ window.AMM_EDITION = [
     "The Douady rabbit"
    ],
    [
-    "Two more parameter values",
+    "Two escape times at the same radius",
     "M1.33",
     "The Douady rabbit"
    ],
@@ -385,7 +385,7 @@ window.AMM_EDITION = [
     "The Koch snowflake"
    ],
    [
-    "Counting copies at different scales",
+    "Similarity dimension",
     "M1.38",
     "Scaling and branching"
    ],
@@ -395,7 +395,7 @@ window.AMM_EDITION = [
     "Scaling and branching"
    ],
    [
-    "The range of a scaling law",
+    "Estimating a slope from box counts",
     "M1.38",
     "Scaling and branching"
    ],
@@ -418,7 +418,7 @@ window.AMM_EDITION = [
     "Conjugation and division"
    ],
    [
-    "Which rotation gives the quotient?",
+    "Division as a quarter turn",
     "M1.40",
     "Conjugation and division"
    ],
@@ -428,7 +428,7 @@ window.AMM_EDITION = [
     "Distance and quadrant"
    ],
    [
-    "A tangent does not specify a quadrant",
+    "Principal argument in the third quadrant",
     "M1.41",
     "Distance and quadrant"
    ],
@@ -438,7 +438,7 @@ window.AMM_EDITION = [
     "Polar form and a sixth power"
    ],
    [
-    "A sixth power in two steps",
+    "The modulus and direction of a sixth power",
     "M1.42",
     "Polar form and a sixth power"
    ],
@@ -453,12 +453,12 @@ window.AMM_EDITION = [
     "Two cubic equations"
    ],
    [
-    "A square with no vertex on an axis",
+    "The fourth roots of minus one",
     "M1.44",
     "Two sets of fourth roots"
    ],
    [
-    "What changes when the target is sixteen?",
+    "The fourth roots of sixteen",
     "M1.44",
     "Two sets of fourth roots"
    ],
@@ -468,7 +468,7 @@ window.AMM_EDITION = [
     "Quadratics and square roots"
    ],
    [
-    "A square root with two nonzero coordinates",
+    "Square roots with linked signs",
     "M1.45",
     "Quadratics and square roots"
    ],
@@ -478,7 +478,7 @@ window.AMM_EDITION = [
     "A disk and an open arc"
    ],
    [
-    "Which half of the circle?",
+    "An argument condition on the unit circle",
     "M1.46",
     "A disk and an open arc"
    ],
@@ -488,7 +488,7 @@ window.AMM_EDITION = [
     "Period two and escape"
    ],
    [
-    "At which step is escape certain?",
+    "The first strict crossing of radius two",
     "M1.47",
     "Period two and escape"
    ],
@@ -503,12 +503,12 @@ window.AMM_EDITION = [
     "Two planes for one map"
    ],
    [
-    "Combining two contributions",
+    "Averaging two unit phasors",
     "M1.49",
     "Phase and interference"
    ],
    [
-    "A phase that changes a probability",
+    "Relative phase and output probabilities",
     "M1.49",
     "Phase and interference"
    ],

@@ -26,3 +26,14 @@ Lecture layout uses Chakra Petch for headings, IBM Plex Sans for prose, IBM Plex
 The build uses the root portal to validate cross-module links. After editing topics, regenerate the shared index and source archive from the repository root with `python3 strumenti/course_index.py` and `python3 strumenti/pacchetto.py`.
 
 To repeat only the document checks, run `python3 Slide/Modulo_01/verify.py` from the package root. The test verifies page counts, outlines, on-page text, image types, navigation destinations and the exercise pair. It does not evaluate mathematical proofs.
+
+## Editions and page numbers
+
+| Edition | Pagination and use |
+| --- | --- |
+| M. De Corato, *Differential Equations*, complete course | Lecture 01, *Complex Numbers*, occupies PDF pages 2–102. Its printed page 1 is PDF page 2. The references in the notes use the printed numbers. Lecture 02, PDF pages 103–165, contains 18 worked exercises with its own numbering. |
+| Earlier English AMM edition | 85 pages. Each corresponding teaching note links directly to the earlier slide. The problem class starts on page 86 in the present edition. |
+| *Complex numbers, Trigonometry and Fractals* | The original PDF at the historical locator could not be authenticated. Its inherited references remain marked as unverified. Neither of the other editions establishes these page numbers. |
+| Current problem books | Exercises 1–60 retain their booklet numbers. Exercises 61–64 are extensions. Both books place exercise n on page 3 + floor((n − 1)/2). |
+
+The printed references to Lecture 01 cover arithmetic and the plane (7–24), the unit circle, angles and exponentials (26–49), powers and roots (51–59), iteration (81–91) and oscillations (95–98). For the proof of convergence in slide 62 use the independent interval calculation in [the laboratory](../Laboratorio/README.md).

@@ -27,7 +27,8 @@ def urls(page):
 
 
 def coverage():
-    pages=(here/'pages.md').read_text(encoding='utf-8')
+    current=here.parent/'E01'
+    pages=(current/'pages.md').read_text(encoding='utf-8')
     claims=re.findall(r'^\| (\d+) \|',pages,re.M)
     assert list(map(int,claims))==list(range(1,107))+list(range(1,35))
     topics=json.loads((unit/'sito/topics.json').read_text(encoding='utf-8'))
@@ -36,10 +37,11 @@ def coverage():
     for i,slide in enumerate(catalogue['slides'],1):
         title=slide if isinstance(slide,str) else slide[0]
         assert f'| {i} | {title.replace("|",chr(92)+"|")} |' in pages
-    register=(here/'topics.md').read_text(encoding='utf-8')
+    register=(current/'topics.md').read_text(encoding='utf-8')
     for t in topics:
         ex='E'+str(t['exercise']) if t['exercise'] else '—'
-        assert f"{public}Corso/01/index.html#lezione/{t['id']}) | {t['range']} | {t['figure']} | {ex} |" in register
+        pair=' | '.join(t[k].replace('|',r'\|') for k in ('question','answer'))
+        assert f"{public}Corso/01/index.html#lezione/{t['id']}) | {t['range']} | {t['figure']} | {ex} | {pair} |" in register
         assert (unit/'sito/figures'/(t['id']+'.svg')).is_file()
     with fitz.open(docs/'Modulo_01_notes_en.pdf') as notes, fitz.open(root/old) as archive:
         assert len(archive)==85 and len(notes)==106

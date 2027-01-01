@@ -15,7 +15,16 @@ const pad=n=>String(n).padStart(2,'0');
 for(const [kind,count] of Object.entries({slide:1219,topic:636,exercise:424,path:7,meeting:15,practice:69,earlier:693})){
   const rows=find('',kind);
   assert.equal(rows.length,count,kind);
-  assert(rows.every(r=>r.title && r.href && !r.body.includes('undefined')));
+  for(const row of rows){
+    assert(row.title && row.href && typeof row.prompt==='string',row.code);
+    // A mathematical prompt may legitimately ask where an operation is undefined.
+    const mentions=text=>(text.match(/\bundefined\b/gi)||[]).length;
+    assert.equal(mentions(row.body),mentions(row.prompt),row.code);
+    for(const [label,url] of row.more){
+      assert(label && url && !url.includes('undefined'),row.code);
+    }
+    assert(!row.href.includes('undefined'),row.code);
+  }
 }
 for(const m of map.modules){
   const n=m.id, prefix=m.root+'Slide/Modulo_'+pad(n)+'/AMM_'+pad(n);

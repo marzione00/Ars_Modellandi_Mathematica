@@ -25,6 +25,10 @@ for(const t of topics){
  location.hash='#lezione/'+t.id;
  window.hashchange();
  assert.equal(elements.question.textContent,t.question);
+ assert.equal(elements.drawing.hidden,t.group==='Class');
+ elements.reveal.open=true;
+ elements.reveal.toggle();
+ assert.equal(elements.drawing.hidden,false);
  assert.equal(elements.answer.textContent,t.answer);
  assert.equal(elements.figure.src,'sito/figures/'+t.id+'.svg');
  assert.equal(elements.links.children.length,t.exercise?4:2);
@@ -42,6 +46,11 @@ for(const btn of buttons){
  if(btn.dataset.mode==='Extension')assert(filtered>1&&filtered<49);
 }
 buttons[0].onclick();
+for(const query of ['E1','Exercise 13','exercise 63','E0','E61']){
+ elements.search.value=query;elements.search.input();
+ const n=Number(query.match(/\d+/)[0]);
+ assert.equal(elements.catalogue.children.length,topics.filter(t=>n>0 && t.exercise===n).length);
+}
 elements.search.value='M1.43';elements.search.input();
 assert.equal(elements.catalogue.children.length,1);
 for(const [parameter,start,steps,text] of [[4,0,14,'inconclusive'],[4,0,15,'Escape at step 15'],[6,3,4,'cycle is 1'],[0,0,4,'cycle is 2'],[1,0,4,'Escape at step 3'],[2,0,5,'cycle is 1']]){
@@ -51,6 +60,16 @@ for(const [parameter,start,steps,text] of [[4,0,14,'inconclusive'],[4,0,15,'Esca
  elements.budget.input();
  assert(elements.verdict.textContent.includes(text),text);
 }
+elements.param.selectedIndex=5;
+elements.start.selectedIndex=0;
+for(const n of [14,37,38,40]){
+ elements.budget.value=n;elements.budget.input();
+ assert.equal(elements.bound.hidden,false);
+ assert.equal(elements.estimate.textContent.includes('All later'),n>=38);
+ if(n===38)assert(elements.estimate.textContent.includes('0.037545'));
+}
+elements.start.selectedIndex=1;elements.start.input();
+assert.equal(elements.bound.hidden,true);
 console.log('Study routes, filter states, exercise links and orbit examples passed.');
 
 // A real integer parameter alone cannot certify that two rounded iterates are equal.

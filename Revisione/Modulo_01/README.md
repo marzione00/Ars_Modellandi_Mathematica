@@ -1,5 +1,7 @@
 # Lot 01 · Complex numbers and iteration
 
+The [second reading](../E01/README.md) contains the current page and study registers. The following report records the first reading.
+
 **Local review complete.** The [paired page register](pages.md) covers 106 slides with their 106 notes and 34 student pages with their 34 solution pages. The [study register](topics.md) covers 49 questions, worked answers and figures. The source of one set of historical page numbers remains open as Q06.
 
 | Reading | Extent | Visible change from the baseline |

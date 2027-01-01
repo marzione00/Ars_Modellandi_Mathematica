@@ -50,6 +50,13 @@ with sync_playwright() as pw:
     assert expected==outcomes, [(i,a,b) for i,(a,b) in enumerate(zip(expected,outcomes)) if a!=b][:4]
     page.select_option('#param',index=5)
     page.select_option('#start',index=0)
+    page.locator('#budget').fill('14')
+    assert page.is_visible('#bound') and 'All later' not in page.inner_text('#estimate')
+    page.locator('#budget').fill('38')
+    assert '0.037545' in page.inner_text('#estimate') and 'All later' in page.inner_text('#estimate')
+    page.select_option('#start',index=1)
+    assert not page.is_visible('#bound')
+    page.select_option('#start',index=0)
     page.locator('#budget').fill('40')
     page.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
     for width in (320,360,768,1280):
@@ -64,7 +71,12 @@ with sync_playwright() as pw:
                 if (byId('reveal').open || byId('question').textContent!==t.question ||
                     byId('answer').textContent!==t.answer ||
                     !byId('figure').src.endsWith('/'+t.id+'.svg')) bad.push([t.id,'content']);
-                byId('reveal').open=true;
+                if(byId('drawing').hidden !== (t.group==='Class')) bad.push([t.id,'answer visible']);
+                await new Promise(resolve=>{
+                    byId('reveal').addEventListener('toggle',resolve,{once:true});
+                    byId('reveal').open=true;
+                });
+                if(byId('drawing').hidden || !byId('figure').offsetWidth)bad.push([t.id,'hidden drawing']);
                 const exercise=2+Math.ceil(t.exercise/2);
                 const dest=['Modulo_01_en','Modulo_01_notes_en','AMM_01_Practice','AMM_01_Solutions']
                   .slice(0,t.exercise?4:2).map((s,i)=>'Slide/Modulo_01/'+s+'.pdf#page='+(i<2?t.page:exercise));

@@ -3,19 +3,19 @@ window.AMM_WORKBOOK = [
  "meeting":1,"title":"The image of a square","page":13,
  "given":"Multiply every point of the unit square with vertices 0, 1, 1 + i and i by z = 3 + 4i.",
  "tasks":[
-  ["Predict the orientation of the image. Calculate the four vertices in order and mark the images of the two unit sides.","The vertices become 0, 3 + 4i, −1 + 7i and −4 + 3i. The sides from zero are (3, 4) and (−4, 3). The second is a positive quarter turn of the first, so orientation is preserved."],
+  ["List the four images in order. Use the two sides from zero to decide whether the orientation is preserved.","The vertices become 0, 3 + 4i, −1 + 7i and −4 + 3i. The sides from zero are (3, 4) and (−4, 3). The second is a positive quarter turn of the first, so orientation is preserved."],
   ["Check that the new sides meet at right angles. Find the area and explain how it depends on the modulus of z.","The dot product is −12 + 12 = 0. Both lengths are 5, so the area is 25. Multiplication scales lengths by |z| and areas by |z|²."] ],
  "check":"Which multiplier undoes this transformation in a single step?",
- "options":[["3 − 4i","Conjugation reverses the angle but multiplies the length by 5 again. Check the product with z."],["(3 − 4i)/25","The product with z is (9 + 16)/25 = 1. This reverses the rotation and divides lengths by 5."],["(3 + 4i)/25","This corrects the scale but repeats the original rotation. Which sign reverses it?"]],"correct":1
+ "options":[["3 − 4i","Multiplication by the conjugate reverses the angle and scales lengths by 5 again. The product is 25."],["(3 − 4i)/25","The product with z is (9 + 16)/25 = 1. This reverses the rotation and divides lengths by 5."],["(3 + 4i)/25","The length factor is 1/5. The rotation has the same sign as the original one, so the angles add."]],"correct":1
 },
 {
- "meeting":2,"title":"A point on the escape boundary","page":57,
+ "meeting":2,"title":"Two orbits at radius two","page":57,
  "given":"Start at z₀ = 0 and iterate zₙ₊₁ = zₙ² + c. In the first experiment use c = −2. In the second use c = 2.",
  "tasks":[
-  ["Write the first four values, including the start, for each parameter. What would a test based only on the first step report?","For −2 the values are 0, −2, 2, 2. For 2 they are 0, 2, 6, 38. Both first iterates have modulus 2, so the first modulus alone cannot decide escape."],
-  ["Prove that the first orbit stays bounded. For the other, find an inequality valid after the second step that forces divergence.","In the first orbit 2 is fixed. In the second, once x ≥ 2 the recurrence gives x² + 2 ≥ 2x. The subsequent positive values grow at least geometrically."] ],
+  ["Write the first four values, including the start, for each parameter. Can the first modulus alone distinguish the two cases?","For −2 the values are 0, −2, 2, 2. For 2 they are 0, 2, 6, 38. Both first iterates have modulus 2, so the first modulus alone cannot decide escape."],
+  ["Prove that the first orbit stays bounded. For the other, find an inequality valid after the second step that forces divergence.","In the first orbit 2 is fixed. In the second, once x ≥ 2 the recurrence gives x² + 2 ≥ 2x. Starting with the second iterate 6, the subsequent terms at least double."] ],
  "check":"Which stopping rule is justified for this parameter experiment?",
- "options":[["Stop as soon as the modulus reaches 2.","The first orbit reaches 2 and remains bounded. Test the equality case separately."],["Declare membership after four bounded steps.","A finite list can precede escape. Look for an invariant region or an exact repetition."],["Certify escape once the modulus exceeds 2.","For |c| = 2 and r = |z| > 2, the next modulus is at least r² − 2. The excess over 2 grows by at least the factor r + 2."]],"correct":2
+ "options":[["Stop as soon as the modulus reaches 2.","The first orbit reaches 2 and remains bounded. Test the equality case separately."],["Declare membership after four steps inside the test disk.","At c = 0.3 + 0.6i the first crossing occurs at step 15. Four steps alone cannot establish boundedness."],["Certify escape once the modulus exceeds 2.","For |c| = 2 and r = |z| > 2, the next modulus is at least r² − 2. The excess over 2 grows by at least the factor r + 2."]],"correct":2
 },
 {
  "meeting":3,"title":"Two laws with one tangent","page":95,

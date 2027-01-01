@@ -1,0 +1,96 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,task,"Let $z=-3+3\ii$. Compute $\Ree(z)$, $\Imm(z)$, and say whether $z$ is real, purely imaginary, or neither.","For $z=-3+3i$, find $\Ree z$ and $\Imm z$. Decide whether the number lies on either coordinate axis."
+1,3,pitfall,The imaginary part is the real number $3$.,The term $3i$ has imaginary part $3$.
+1,3,check,The point is in quadrant II.,"The signs $(-,+)$ place $z$ in quadrant II."
+2,3,pitfall,Solve for the two real unknowns separately.,Equating $y$ directly to $-3$ omits the shift by $-2$.
+2,3,check,Substitution gives $5+(-3)i$.,"Substituting $(3,-1)$ gives $(6-1)+(-1-2)i=5-3i$."
+3,4,pitfall,Use a translation to preserve the second vector.,Translating an arrow preserves its direction. Reversing it would subtract the second vector.
+4,4,task,"Compute $z_2=(3-2\ii)-(1+\ii)$ and plot $3-2\ii$, $1+\ii$, and $z_2$.","Compute $z_2=(3-2i)-(1+i)$. Draw the displacement from $1+i$ to $3-2i$, then plot $z_2$ from zero."
+5,5,pitfall,Use $i^2=-1$ before collecting terms.,Treating $-2i^2$ as $-2$ would give real part zero.
+6,5,title,Conjugate and symmetry,Conjugation and reflection
+6,5,pitfall,Reflection changes only the imaginary coordinate.,Negating both coordinates gives $-z$. A reflection in the real axis fixes the first coordinate.
+7,6,method,Multiply both terms of the fraction by $1+2i$. The numerator is $2+4i+i+2i^2=5i$ and the denominator is $1+4=5$. The quotient is $i$.,Multiply the numerator and denominator by $1+2i$. The numerator is $2+4i+i+2i^2=5i$ and the denominator is $1+4=5$. The quotient is $i$.
+7,6,pitfall,Use the conjugate of the denominator in both products.,Multiplying only the denominator by its conjugate changes the quotient.
+8,6,pitfall,The sum of the legs gives a different path.,The sum $2+3$ measures a path along the legs of the triangle.
+9,7,pitfall,The tangent alone loses the quadrant.,The value $\arctan(1)=\pi/4$ would put the point in quadrant I.
+10,7,pitfall,Divide both coordinates by the same radius.,The height 1 is twice the sine of the argument because the radius is 2.
+10,7,check,"The real part exceeds the imaginary part, as it should.",The product $2(\sqrt3/2+i/2)$ recovers $\sqrt3+i$.
+11,8,title,Multiply in polar form,Multiplication in polar form
+11,8,pitfall,Keep the sign of the second angle.,Using $+\pi/6$ for the second angle would put the product on the imaginary axis.
+12,8,title,Divide in polar form,Division in polar form
+12,8,pitfall,Reversing the order of subtraction flips the sign.,Reversing the subtraction gives $-\pi/2$ and the wrong quotient $-2i$.
+13,9,task,"Using De Moivre's formula, compute $(\cis(\theta))^4$ and interpret the effect on the argument.",Use de Moivre's formula to compute $(\cis(\theta))^4$. Give the principal argument when $\theta=3\pi/4$.
+13,9,method,"Each factor adds $\theta$ to the angle while preserving radius one. Hence $(\cis\theta)^4=\cis(4\theta)$, with the angle taken modulo $2\pi$.","Each factor contributes the angle $\theta$ and has modulus one. Thus $(\cis\theta)^4=\cis(4\theta)$. For $\theta=3\pi/4$ the angle is $3\pi$, with principal value $\pi$."
+13,9,pitfall,A fourth power can pass through several full turns.,"The representative $-\pi$ lies outside $(-\pi,\pi]$."
+13,9,check,At $\theta=\pi/2$ the fourth power is $i^4=1$.,Squaring $\cis(3\pi/4)$ gives $-i$. Squaring again gives $-1$.
+14,9,pitfall,Raise the modulus to the sixth power too.,The unit circle shows directions. The sixth power has modulus $(\sqrt2)^6=8$.
+15,10,pitfall,A single square root leaves out its opposite.,Taking only the principal root $2i$ misses $-2i$.
+16,10,pitfall,Stop before the first vertex repeats.,The index $k=3$ repeats the point for $k=0$.
+17,11,pitfall,Allow all four sign combinations.,Independent sign choices are needed. Restricting the two signs to agree would omit half the roots.
+18,11,pitfall,Translate each root back by one unit.,Failing to restore the shift by one puts both roots on the imaginary axis.
+19,12,title,Modulus via conjugate,Modulus from a conjugate product
+19,12,pitfall,Take the square root after multiplication.,The product is the squared modulus. The distance is $\sqrt5$.
+19,12,check,The two reflected points are equidistant from zero.,The right triangle with legs 1 and 2 has hypotenuse $\sqrt5$.
+20,12,pitfall,Distances are independent of the order of the points.,The displacement changes sign when the points are exchanged. The distance stays positive.
+21,13,pitfall,Equality selects only the boundary.,Shading the interior would include points at distance less than 2.
+22,13,pitfall,Identify the coordinate that can vary.,The equation fixes one coordinate. A single plotted point leaves out the rest of the line.
+23,14,pitfall,Keep the boundary because equality is allowed.,An open half-plane would omit $-1+iy$ for every real $y$.
+24,14,check,"Test $0$, $3i$ and $4$. Only the last is excluded.","The origin is inside, $3i$ is on the boundary and $4$ is outside."
+25,15,pitfall,The imaginary coordinate is unrestricted.,Setting $y=0$ as well would discard every solution except the origin.
+26,15,title,Polar to algebraic,Cartesian coordinates from polar form
+26,15,pitfall,The angle is measured from the positive real axis.,Measuring the angle from the vertical axis would give the wrong direction.
+27,16,title,Euler's formula on key angles,Euler's formula at two special angles
+27,16,pitfall,Keep the angle in radians.,The angle $\pi/2$ is a quarter turn anticlockwise. The reverse turn would give $-i$.
+28,16,task,Expand $(\cos\theta+\ii\sin\theta)(\cos\varphi+\ii\sin\varphi)$ and deduce $\cos(\theta+\varphi)$ and $\sin(\theta+\varphi)$.,"Starting from the exponential series product on slide 43, expand $e^{i\theta}e^{i\varphi}$ in sine and cosine. Derive the two angle addition identities."
+28,16,check,Set $\varphi=-\theta$ to recover $1$ and $0$.,Set $\varphi=-\theta$. The real part becomes $\cos^2\theta+\sin^2\theta=1$ and the imaginary part vanishes.
+29,17,pitfall,"Return the representative in $(-\pi,\pi]$.",The angle $7\pi/6$ locates the correct ray but exceeds $\pi$.
+30,17,pitfall,Keep both constant terms when expanding.,Dropping the constant $4+1$ would give a parallel line through zero.
+31,18,task,Let $z=-1+2\ii$ and define $w=z+(1-\ii)$. Compute $w$ and represent both points. What geometric transformation is $w=z+(1-\ii)$?,Let $z=-1+2i$ and $w=z+(1-i)$. Plot both points and give the translation vector.
+31,18,method,Adding $1-i$ moves the point one unit right and one down. Starting from $-1+2i$ gives $w=i$. The same translation acts on every input.,"The coordinates change by $(1,-1)$. Applying this translation to $(-1,2)$ gives $(0,1)$, so $w=i$."
+31,18,pitfall,The shift is independent of the starting point.,Adding $1+i$ would move the point upwards.
+32,18,task,Let $z=2+\ii$ and $w=(1+\ii)z$. Compute $w$. Explain geometrically what multiplication by $1+\ii$ does.,"For $z=2+i$, compute $w=(1+i)z$. Find the angle of rotation and the scale factor of this map."
+32,18,pitfall,Rotation alone cannot change the length.,A rotation alone would preserve the length $\sqrt5$.
+33,19,pitfall,"On this ellipse $|x|\le2$, so both $2\pm x/2$ are positive. Squaring introduces no extra points.","Check both signs before reversing the squaring. Here $|x|\le2$, so both $2\pm x/2$ are positive."
+34,19,pitfall,Square the factor two as well.,The factor 2 becomes 4 when both distances are squared.
+35,20,pitfall,Signs are linked through the product $xy$.,Opposite signs of $x$ and $y$ give the conjugate target $3-4i$.
+36,20,pitfall,The target lies on the negative imaginary axis.,Taking $+\pi/2$ as the target angle would give cube roots of $8i$.
+36,20,check,The sum is zero and $(2i)^3=-8i$.,"The square of $\sqrt3-i$ is $2-2\sqrt3\,i$. One more factor gives $-8i$. The other two roots differ by cube roots of unity."
+37,21,pitfall,Retain both signs of the square root.,Taking only the positive square root loses the intersection below the real axis.
+38,21,pitfall,Inversion also reverses the angular direction.,Replacing $t$ by $t/2$ changes the angle incorrectly. The reciprocal changes its sign.
+39,22,pitfall,Changing the sign of the angle reverses the turn.,"The rule $(x,y)\mapsto(y,-x)$ turns clockwise and corresponds to multiplication by $-i$."
+40,22,pitfall,Two of the four roots are nonreal.,"Factoring out the two real roots leaves $z^2+4$, which has two more zeros."
+41,23,pitfall,The fifth step returns to the first point.,Indices 0 and 5 give the same vertex.
+42,23,pitfall,Cancel the factor only after excluding $\omega=1$.,For $\omega=1$ the factor $\omega-1$ vanishes and the sum is 3.
+43,24,pitfall,"There are six terms, indexed from zero through five.",Including $k=6$ would count the vector 1 twice.
+44,24,title,Perpendicular bisector via distances,The bisector of the segment from 1 to i
+44,24,pitfall,The midpoint alone is just one solution.,The midpoint satisfies the equation. It is only one point on the solution line.
+45,25,pitfall,The centre is shifted in both coordinates.,The line through the centre is $y=1$. Using $y=0$ would give a shorter chord.
+46,25,pitfall,Division by a negative number flips an inequality.,The inequality allows equality at every point on $y=-x$. A strict inequality would remove the boundary.
+47,26,pitfall,A determinant gives the area of a parallelogram.,The determinant is signed and gives the parallelogram area in magnitude. The triangle occupies half.
+48,26,title,Check collinearity,Collinearity and the midpoint
+48,26,pitfall,Opposite directions still define the same line.,Reversing a direction changes the vector sign while preserving the line.
+49,27,pitfall,A unit multiplier preserves distance from zero.,Using $e^{-i\pi/3}$ would produce a clockwise rotation with the same radius.
+50,27,pitfall,Restore the centre after rotating.,The intermediate result $1+2i$ is a displacement from the centre. Add $1+i$ to obtain the image.
+51,28,task,Find and sketch the set of $z=x+y\ii$ such that $z^2$ is purely imaginary (i.e. $\Ree(z^2)=0$).,Find and sketch all $z=x+iy$ satisfying $\Ree(z^2)=0$. Include the case $z=0$.
+51,28,pitfall,The stated condition includes zero.,Dividing by $x$ without a separate check would lose the origin.
+52,28,pitfall,At the endpoint the argument is undefined.,At the endpoint $z=1$ the argument of $z-1$ is undefined.
+53,29,method,For $z\ne-1$ the quotient equals $(x^2+y^2-1+2iy)/|z+1|^2$. A positive imaginary value requires $x^2+y^2=1$ and $y>0$. This is the open upper semicircle.,For $z\ne-1$ the quotient equals $(x^2+y^2-1+2iy)/|z+1|^2$. Its real part vanishes and its imaginary part is positive exactly when $x^2+y^2=1$ and $y>0$. This is the open upper semicircle.
+54,29,pitfall,Check the domain before multiplying.,The quotient at $z=-1$ is undefined. Check the domain before clearing the denominator.
+55,30,pitfall,The pole cannot be a fixed point.,Clearing the denominator requires $z\ne-1$. Neither candidate is the excluded value.
+56,30,task,"Let $w=z^2$. Take the three points $z_1=\cis(\pi/6)$, $z_2=\cis(\pi/3)$, $z_3=\cis(\pi/2)$ and compute $w_k=z_k^2$. Sketch both sets and comment.","For $z_1=\cis(\pi/6)$, $z_2=\cis(\pi/3)$ and $z_3=\cis(\pi/2)$, compute $w_k=z_k^2$. Plot both sets and identify their common point."
+56,30,pitfall,One image coincides with the second input.,Squaring doubles the angle and squares the modulus. Here the modulus remains 1.
+56,30,check,The last input is $i$ and its square is $-1$.,"The first output coincides with the second input, $\cis(\pi/3)$. The last input is $i$ and its square is $-1$."
+57,31,check,"On the unit circle $1/z=\bar z$, so the sum is real.","On the unit circle $1/z=\bar z$, so the sum equals $2x$. On the punctured real axis both terms are real."
+58,31,pitfall,The real coordinate remains arbitrary.,The common term $(x-2)^2$ cancels. Setting $x=2$ would restrict the locus to a point.
+59,32,pitfall,Measure the angle at $1$.,The angle belongs to the displacement $z-1$. Measuring it at zero would select a different point.
+60,32,task,"Let $z=2+\ii$. Compute $\overline{z}$ and compare $|z|$ with $|\overline{z}|$, and $\Arg(z)$ with $\Arg(\overline{z})$. Illustrate on the plane.","Let $z=2+i$. Plot $z$ and $\bar z$, then compare their moduli and principal arguments. Repeat for $z=-2$."
+60,32,method,"Conjugation gives $\bar z=2-i$ and both moduli equal $\sqrt5$. The two principal arguments are $\arctan(1/2)$ and $-\arctan(1/2)$, respectively.","For $2+i$, conjugation gives $2-i$. Both moduli are $\sqrt5$ and the arguments are $\pm\arctan(1/2)$ in that order. The number $-2$ is its own conjugate, with modulus 2 and principal argument $\pi$."
+60,32,pitfall,At a negative real number both principal values would be $\pi$.,Negating $\pi$ gives the same direction but lies outside the principal range.
+60,32,check,The product $z\bar z=5$ is positive real.,The two products with the conjugate are $5$ and $4$ respectively.
+61,33,pitfall,The real root alone misses two vertices.,Taking only the real cube root omits the vertices obtained by rotating it through $\pm2\pi/3$.
+62,33,method,"The orbit begins $0,-1,0$. The recurrence is deterministic, so the two values repeat forever. Since $z_1\ne z_0$, the least period is two. Thus $z_{101}=-1$.","At $c=-1$ the orbit $0,-1,0,\ldots$ gives least period two and $z_{101}=-1$. In general $z_2=c^2+c$. Factoring $c(c+1)=0$ gives $0$ and $-1$."
+62,33,check,Solving $c^2+c=0$ gives $0$ and $-1$. Only $-1$ has least period two.,The start is fixed for $c=0$. At $c=-1$ the first iterate differs from zero.
+63,34,task,"Start at $z_0=0$ and set $z_{n+1}=z_n^2+c$. For $c=1$, find the first $n$ with $|z_n|>2$ and prove escape. What would go wrong with $|z_n|\ge2$ for $c=-2$?","Start at $z_0=0$ and set $z_{n+1}=z_n^2+c$. For $c=1$, find the first $n$ with $|z_n|>2$ and prove divergence. Test the rule $|z_n|\ge2$ against $c=-2$."
+64,34,task,"Let $A_\pm=(1\pm e^{i\phi})/2$ for outputs 0 and 1 respectively. Find $|A_+|^2$ and $|A_-|^2$ for $\phi=0,\pi/2,\pi$. Prove their sum is one for every real $\phi$. What happens if both amplitudes are multiplied by $e^{i\alpha}$ for real $\alpha$?","Let $A_\pm=(1\pm e^{i\phi})/2$ for outputs 0 and 1 respectively. Find $|A_+|^2$ and $|A_-|^2$ at $\phi=0,\pi/2,\pi$. Prove that their sum is one and that a common factor $e^{i\alpha}$ leaves both probabilities unchanged for real $\alpha,\phi$."
+64,34,pitfall,Combine complex amplitudes before squaring.,Squaring the two contributions separately would remove the term involving $\cos\phi$.
+64,34,check,The cosine terms cancel in the sum. A common rotation preserves both moduli.,"Adding cancels the cosine terms. Since $|e^{i\alpha}|=1$, both squared moduli are invariant."

@@ -1,19 +1,19 @@
 window.AMM_MEETINGS = [
-{"m":1,"date":"8 Feb","title":"Rotations, roots and iteration","question":"For z = 3 + 4i, what does multiplication by z do to a square?","blocks":[
-[35,"Map the unit sides 1 and i to z and iz. Draw the other two vertices. Find the new side length and area, then recover the rotation angle.",[8,9,10,16,25,26],[]],
+{"m":1,"date":"8 Feb","title":"Rotations, roots and iteration","question":"Where does the unit square go under multiplication by the root 3 + 4i of x² − 6x + 25?","blocks":[
+[35,"Complete the square to find z = 3 + 4i. Draw 0, z, z + iz and iz. Find the side length, area and rotation angle.",[2,3,8,9,10,16,25,26],[]],
 [40,"Use Euler’s formula to multiply polar forms. Construct all cube roots of 3 + 4i. Check their common radius and angular spacing before cubing one of them.",[28,31,33,35,36],[]],
 [45,"Compare the orbits of 0 for c = −2 and c = 1. Justify the strict escape test, then decide what each pixel represents in the two plots.",[54,57,58,60,64],[]]],
-"check":"A point escapes after ten steps. What did that pixel represent in each picture?",
+"check":"The first escape occurs at step 10. Identify the variable at that pixel in each plot and the set from which it is excluded.",
 "answer":"With z₀ fixed at zero, the pixel specifies a parameter c outside the Mandelbrot set. With c fixed, it specifies a starting point outside the filled Julia set. Ten steps without escape leave the test open.",
-"more":[45,61],"bridge":"For the next class, compare two starts with c fixed. Revisit relative phase in meeting 14."},
-{"m":1,"date":"9 Feb","title":"Calculate and check an orbit","question":"When does reaching the boundary of a disk settle an orbit question?","blocks":[
+"more":[45,61],"bridge":"Compare the starts 0 and 1 at c = −1. Record the first repeated value in each orbit."},
+{"m":1,"date":"9 Feb","title":"Exact returns and escape","question":"Starting at zero, c = −2 and c = 2 both give modulus 2 after one step. Which orbit escapes?","blocks":[
 [45,"Reflect a point and find its squared length. Divide by a nonzero complex number and check the result by multiplication.",[9,10,12,86,87],[6,7]],
 [45,"Use the signs of both coordinates to choose the quadrant. Distinguish one argument from its principal value.",[16,25,26,89,90],[8,9,10]],
 [60,"Construct roots on a circle. Check them by taking powers. Complete the square in exercise 18 and locate the midpoint of the two roots.",[33,36,92,94,96],[14,16,17,18]],
-[30,"Test a boundary point in exercise 24. Choose 62 or 63. Explain why an exact return or a strict crossing can settle the question.",[55,57,98,100,101],[24,62,63]]],
+[30,"Test the boundary in Exercise 24. Choose 62 or 63, then compare c = −2 and c = 2 in W02. Identify the first decisive step.",[55,57,98,100,101],[24,62,63]]],
 "check":"Start at 0 with c = −1. What certifies boundedness here?",
-"answer":"The orbit goes from 0 to −1 and back to 0. Determinism repeats that pair forever. For general c a finite list need not settle the question.",
-"more":[51,104,105],"bridge":"A recurrence gives the next value. A differential equation gives a slope. Compare these instructions in meeting 3."},
+"answer":"The first two updates give −1 and 0. Reapplying the same rule repeats the pair indefinitely. Reaching the starting value in a rounded display alone would be insufficient.",
+"more":[51,104,105],"bridge":"For a stock of 150 fish, distinguish a predicted count next year from an initial rate measured in fish per year."},
 {"m":2,"date":"15 Feb","title":"What does the first slope determine?","question":"Two laws fit the same stock and initial growth rate in one lake. Must they predict the same count a year later?","blocks":[
 [25,"Match the initial tangents. Distinguish the count from the rate estimate and identify which law is linear.",[3,4,9,10],[]],
 [35,"Read a slope field. Test local uniqueness and verify a delayed solution at the join.",[12,15,16,17,18],[]],

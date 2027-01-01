@@ -20,21 +20,21 @@ window.AMM_REVISION_TASKS = {
     ]
   },
   "W02": {
-    "title": "Which iterate certifies escape?",
+    "title": "First crossings and first returns",
     "setup": "Start at z₀ = 0 and iterate zₙ₊₁ = zₙ² + c. Count the first update as step 1.",
     "parts": [
       {
         "question": "For c = 1, at which step does the modulus first exceed 2?",
         "quantity": "Step",
         "value": 3,
-        "hint": "Equality at the boundary leaves another update to compute.",
+        "hint": "Check whether the condition is strict. Compare the second and third updates.",
         "solution": "The orbit starts 0, 1, 2, 5. Only the third update gives a modulus strictly greater than 2."
       },
       {
         "question": "Now take c = −1. What is the smallest positive number of steps needed to return to zero?",
         "quantity": "Steps",
         "value": 2,
-        "hint": "Keep the minus sign on c when squaring the previous value.",
+        "hint": "Square the previous value first, then subtract 1.",
         "solution": "The first update gives −1. The next gives (−1)² − 1 = 0. This exact return forces repetition."
       }
     ]
