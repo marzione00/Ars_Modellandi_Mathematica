@@ -78,7 +78,7 @@ window.AMM_PRACTICALS = (() => {
       },
       'The growth parabola peaks at u = 1/2. Below the critical quota the smaller root repels and the larger attracts. At h = 1/4 the two roots coincide and stocks recover toward the equilibrium only from above.'),
     model('A sensor out of phase',93,
-      'A spring starts from rest and satisfies x″ + 4x = cos(2t). Sample every π/2 units of time. Can shifting the first reading reveal resonance?',
+      'A spring obeys x″ + 4x = cos(2t) with x(0) = x′(0) = 0. Sample every π/2 units of time. Can shifting the first reading reveal resonance?',
       [['First sample in units of π/8',0,4,1,0]],
       [['Shift by π/8',1],['Shift by π/4',2],['Shift by π/2',4]],
       k=>{
@@ -90,7 +90,7 @@ window.AMM_PRACTICALS = (() => {
           'Every sampled position is zero. The speed grows at successive readings.':
           'The displacement alternates in sign. Its magnitude increases by '+f(PI*abs(sin(k*PI/4))/8,4)+' per sample.');
       },
-      'The displacement is t sin(2t)/4. Sampling at t = nπ/2 always hits a zero. Adding π/4 gives the largest possible displacement magnitude at each of the shifted times.'),
+      'The displacement is t sin(2t)/4. Sampling at t = nπ/2 always hits a zero. Shift every sample by π/4. The sine then alternates between 1 and −1, so the displacement has magnitude t/4.'),
     model('A small departure from the stable line',41,
       'For x′ = x + 2y and y′ = 2x + y, start at (1, −1 + ε). Does a small displacement stay small? Compare the growing and decaying components.',
       [['Initial displacement ε',-.02,.02,.001,.01],['Time',0,3,.05,1.5]],
@@ -121,7 +121,7 @@ window.AMM_PRACTICALS = (() => {
           'The response at this instant is the sum of the two terms. The free component stays within ±'+f(abs(a))+'. The envelope of the forced term reaches '+f(t/4,4)+'.');
       },
       'The transform is X(s) = x(0)s/(s² + 4) + s/(s² + 4)². Changing the first coefficient cannot remove the double poles of the second term.'),
-    model('Can the balance reveal the rate?',77,
+    model('The transfer rate from one account',78,
       'Two accounts exchange funds symmetrically at a constant rate k ≥ 0. The total is 100. Choose a starting balance and a year-two reading for the first account. Which pairs can this model explain?',
       [['First balance at year 0',0,100,1,80],['First balance at year 2',0,100,1,65]],
       [['Equal balances',50,50],['Crossed equilibrium',80,45],['No transfer',80,80]],

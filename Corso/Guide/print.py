@@ -159,6 +159,9 @@ for i,s in enumerate(plans,1):
     y=para(y+12,s['bridge'],10.6,14,color=muted)+21
     x=text(L,y,'FURTHER READING',8.5,'M',muted)+12
     for p in s['more']:
+        if x + pm.stringWidth(str(p),'M',9) > R-149:
+            y+=16
+            x=L
         x=text(x,y,p,9,'M',blue,pdf(p))+12
     text(R-137,y,'MODULE '+str(n).zfill(2)+' LABORATORY',9,'M',blue,f'Corso/{n:02d}/index.html#laboratory')
     finish(y)

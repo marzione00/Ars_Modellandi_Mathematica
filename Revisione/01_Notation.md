@@ -17,3 +17,17 @@ This table is the reference for new edits. Deviations in earlier pages must be r
 In [M06](Modulo_06/README.md), $e_n=Y_n-y(t_n)$ is the signed error. The defect $d_{n+1}$ uses the same subtraction after one step from the true state. The rate defect is $d_{n+1}/h$. Use absolute errors in ratios. The deviation $D_n=Y_n-K$ compares the computed stock with equilibrium, a different reference. See [Q01](questions.md).
 
 In [M07](Modulo_07/README.md), $R=g'-r(t)g(1-g)$ is a rate discrepancy at the trial fraction. Its unit on the annual clock is inverse years. The state error is $600(g-u)$ fish. A count discrepancy in the data term is $g(t_i)-N_i/600$. Reverse the sign when quoting the observed deviation from the model. The forward objective combines the mean squared equation residual with the initial penalty using numerical time in years. Changing the clock to months requires multiplying the equation term by 144. A reserved grid is disjoint by construction. No random sampling is assumed.
+
+## Changes of observable
+
+Use [the comparison across modules](E11/README.md) when an example changes its measured quantity. Write the signed difference before taking a norm.
+
+| Calculation | Quantity | Interpretation |
+| --- | --- | --- |
+| M02 p. 20 | $d=u_3-e^t$, $R=u_3'-u_3$ | The value error solves $d'-d=R$ with zero initial data. |
+| M03–M06 | $E=(v^2+4x^2)/2$, $v=x'$ | For $x''+4x=F$, $E(t)-E(0)$ measures work. $E_h(t)-E(t)$ is the energy error. |
+| M04–M06 | $D=x-y$ in grams, $C=x/V_A-y/V_B$ in grams per litre | With positive equal flow, $C$ decays to zero. $D$ tends to zero for equal volumes. On the unequal-volume trial it tends to $-10/3$ g. |
+| M07–M08 | $N_{\rm pred}-N_{\rm observed}$ or $N_{\rm pred}-N_*$ | Identify the observation or analytic reference. A fit at the remaining dates may interpolate or extrapolate to the omitted date. |
+| M09–M10 | $p=P(1)$ and $N=Kp$ | The annual fraction called $u$ earlier is now the probability of one. A measured frequency estimates $p$. In the binomial experiment use the local definition of the count symbol before substituting a capacity. |
+
+On M03 pp. 94–95 the index counts **full periods** at $t=j\pi$. On M04 p. 78 and worksheet 06 the index counts **half periods** at $t=n\pi/2$. Taking $n=2j$ converts the energy $n^2\pi^2/32$ to $j^2\pi^2/8$.

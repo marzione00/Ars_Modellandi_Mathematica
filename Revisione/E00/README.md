@@ -54,8 +54,8 @@ Use the [severity definitions](../00_Editorial_standards.md), [notation](../01_N
 
 | Lot | Location | Test |
 | --- | --- | --- |
-| E11 | M02 pp. 20 and 59, M03, M05 pp. 59–64, M06, M07 and W09 | Separate the free response, the exact forced response, numerical error and equation residual. Compare the conventions in [Q01](../questions.md). |
-| E11 | M04 and M05 pp. 75–82 | Require a known volume before converting a transfer coefficient into a flow. Check the equilibrium in concentration units. |
+| [E11 checked](../E11/README.md) | M02 pp. 20 and 59, M03, M05 pp. 59–64, M06, M07 and W09 | Separate the free response, the exact forced response, numerical error and equation residual. Compare the conventions in [Q01](../questions.md). |
+| [E11 checked](../E11/README.md) | M04 and M05 pp. 75–82 | Require a known volume before converting a transfer coefficient into a flow. Check the equilibrium in concentration units. |
 | E12 | M08 pp. 21–34 and the guide | E08 removed a repeated instruction from 14 notes. Recheck the [four predictions](../Confronti/inverse.md) in exports under [Q02](../questions.md). |
 | E12 | M08 pp. 59–60, Exercise 29 and laboratory output | Identify the sampling interval and distinguish sums of errors from errors at one observation. |
 | E13 | Meetings 1–15 and the eight handouts | Solve each sheet from its printed data. Check variants and marking instructions against the matching web task. |

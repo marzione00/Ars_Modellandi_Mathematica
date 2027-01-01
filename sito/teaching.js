@@ -20,7 +20,7 @@ window.showCourse = function(route) {
   const modeNames = {'moduli':'Lecture','problems':'Problem class','further':'Further developments','esercizi':'Computational laboratory'};
   const modes = () => '<nav class="modes" aria-label="Study modes">'+Object.entries(modeNames).map(([id,k])=>link('#'+id,k)).join('')+'</nav>';
   const sessionLinks = n => meetings.map((s,i)=>s.m===n?link('#session/'+(i+1),kind(i+1)+' '+pad(i+1)):'').join('');
-  const labNames = {lake:'Crossing dates',network:'Between tests',inverse:'A hidden census',interference:'Two paths',starts:'Five starts',oscillator:'The same oscillator'};
+  const labNames = {lake:'Crossing dates',network:'Between tests',inverse:'A hidden census',interference:'Two paths',starts:'Five starts',oscillator:'Spring energy'};
   const sign = '<p class="note">Time in years. Stock N in fish, fraction u = N/600. Signed error = prediction − reference. Module 06, slides 35–37, and <a href="Corso/06/Laboratorio/lake.csv" download>lake.csv</a> both use computed minus exact. When checking a census, subtract the recorded count from the prediction. The separate weekly example uses capacity 100 and starts at 20.</p>';
   const table = (labels,rows,caption) => `<div class="scroll" tabindex="0" role="region" aria-label="${caption}"><table><caption>${caption}</caption><thead><tr>${labels.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
   const pdfGuide=link(guide+'Teaching_guide.pdf','Teaching guide · PDF');
@@ -352,25 +352,29 @@ window.showCourse = function(route) {
       chapter('One more visit','<p>Choose year 1 or 3. Counting error is bounded by 15 fish in either direction. Will the two ranges overlap?</p>'+
         reveal('Compare predictions',table(['Law','Year 1','Year 2.25','Year 3','Year at 450'],['Constant','Seasonal'].map((name,k)=>[name,...[1,2.25,3].map(t=>(600/(1+3*Math.exp(-t-k*.8/Math.PI*Math.sin(Math.PI*t/2)))).toFixed(2)),(k?results.lake[1].seasonal:results.lake[1].exact).toFixed(4)]),'Stocks in fish and first passage')+
         '<p>The first crossing precedes the second by about 45 days. Only the constant law meets the deadline. The year 1 gap of 38.14 fish exceeds 30. The year 3 gap of 18.96 allows overlap. With equal census costs, choose year 1.</p>'))+
-      chapter('Is one good crossing enough?','<p>Use a quarter-year Euler step under constant growth. Interpolate linearly between successive stocks. Predict whether the error doubles when the target changes from 300 to 450.</p>'+
+      chapter('Two targets on the same grid','<p>Use a quarter-year Euler step under constant growth. Interpolate linearly between successive stocks. Predict whether the error doubles when the target changes from 300 to 450.</p>'+
         reveal('Calculate the delays',table(['Target','Exact year','Euler year','Delay in days'],results.lake.map(x=>[x.n,x.exact.toFixed(5),x.euler.toFixed(5),'+'+x.days.toFixed(2)]),'Euler minus exact · 365 days per year')+
         '<p>The first-order contribution to the time error is proportional to ln[f(N)/f(150)] for f(N) = N(1 − N/600). It cancels at 450 because the endpoint slopes coincide. A single target can hide the leading error. Repeat at 300 and halve the step.</p>'))+sign+references([2,6,7,10]);
   }
   function network(){
-    return hero('Module 07 · PINNs','What happens between tests?','The annual fraction u(t) satisfies u′ = u(1 − u) with u(0) = 1/4. The twenty checks are at t = (j + 0.5)/5 for j from 0 to 19.')+
+    return hero('Module 07 · PINNs','A stock error between tests','The annual fraction u(t) satisfies u′ = u(1 − u) with u(0) = 1/4. The twenty checks are at t = (j + 0.5)/5 for j from 0 to 19.')+
       chapter('Start with an exact solution','<p>Put s = t/2 − 1. Find a bias b such that u(t) = 0.5 + 0.5 tanh(s + b) solves the initial value problem.</p>'+
         reveal('Recover the bias','<p>Set b = 1 − ln(3)/2. Substitution gives 1/[1 + 3 exp(−t)]. Differentiation gives u(1 − u). This proves that a single unit can represent the solution. A training run still has to find suitable weights.</p>'+links(slide(7,61),slide(7,62))))+
-      chapter('Move one test date','<p>Let v(t) = u(t) + 0.02 sin²(10πt). Predict the stock error at year 0.05. Compare it with the check at 0.10.</p>'+
-        '<div class="meter"><label for="probe">Year <output id="probe-t"></output></label><input id="probe" type="range" min="0" max="4" step="0.005" value="0.1"></div><div class="actions"><button type="button" class="btn ghost" data-t="0.05">Year 0.05</button><button type="button" class="btn ghost" data-t="0.1">Year 0.10</button></div><p id="probe-out" aria-live="polite"></p>'+
-        reveal('Explain the missed oscillation','<p>At every training date both the perturbation and its derivative vanish. The initial condition holds too. At 0.05 the fraction is high by 0.02, or 12 fish. Test on a separate grid. This constructed curve illustrates a limitation of sampled checks. It is not a recorded fit.</p>'))+sign+references([7]);
+      chapter('Probe the fitted interval','<p>Construct a trial fraction v(t) = u(t) + w(t) with w(t) = 0.02 sin²(10πt). The stock error is 600w. The residual is the added slope w′ minus the change in the required rate v(1 − v) − u(1 − u). At year 0.05 the added slope vanishes. Does the residual vanish too?</p>'+
+        '<div class="meter"><label for="probe">Year <output id="probe-t"></output></label><input id="probe" type="range" min="0" max="4" step="0.005" value="0.1"></div><div class="actions"><button type="button" class="btn ghost" data-t="0.025">Year 0.025</button><button type="button" class="btn ghost" data-t="0.045">Year 0.045</button><button type="button" class="btn ghost" data-t="0.05">Year 0.05</button><button type="button" class="btn ghost" data-t="0.1">Year 0.10</button></div><div aria-live="polite" aria-atomic="true"><p id="probe-out"></p><p id="probe-rates"></p></div>'+
+        reveal('Explain the missed oscillation','<p>At every training date both the perturbation and its derivative vanish. The initial condition holds too. At 0.05 the fraction is high by 0.02, or 12 fish. The larger fraction requires faster growth there. The added slope is zero and the residual is negative. The reserved date at 0.045 detects about 11.71 fish of the excess.</p>'+links(slide(6,81,'M06 · Annual dates'),slide(7,45,'M07 · Twenty dates'),link('#lab/12','Vary the grid'))))+sign+references([7]);
   }
   function bindProbe(){
     const t=main.querySelector('#probe');
     t.oninput=()=>{
       const x=+t.value,u=1/(1+3*Math.exp(-x)),d=.02*Math.sin(10*Math.PI*x)**2;
-      const residual=.2*Math.PI*Math.sin(20*Math.PI*x)-d*(1-2*u-d);
+      const slope=.2*Math.PI*Math.sin(20*Math.PI*x),change=d*(1-2*u-d);
+      const residual=slope-change,k=Math.round(200*x);
+      const date=k===0?'Initial date':k%40===20?'Training date':k%2?'Reserved date':'Additional probe';
+      const fixed=z=>(Math.abs(z)<.000005?0:z).toFixed(5);
+      main.querySelector('#probe-rates').textContent=date+'. Added slope '+fixed(slope)+' per year. Change in the required rate '+fixed(change)+' per year.';
       main.querySelector('#probe-t').textContent=x.toFixed(3);
-      main.querySelector('#probe-out').textContent='Stock error '+(600*d).toFixed(2)+' fish. Residual v′ − v(1 − v) = '+(Math.abs(residual)<1e-8?0:residual).toFixed(5)+' per year.';
+      main.querySelector('#probe-out').textContent='Stock error '+(600*d).toFixed(2)+' fish. Residual v′ − v(1 − v) = '+fixed(residual)+' per year.';
     };
     main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{t.value=b.dataset.t;t.oninput();});
     t.oninput();
@@ -433,8 +437,8 @@ window.showCourse = function(route) {
       [101,'Inventory adjustment','A deviation x satisfies x″ + 2x′ + 4x = 0. Does the inventory return monotonically to target?','The roots are −1 ± i√3. Every nonzero solution oscillates with envelope proportional to exp(−t). A positive initial gap alone does not determine the date of the first crossing.'],
       [83,'Transfers between accounts','Two balances start at 80 and 20. Each transfers 10% of its balance per year continuously to the other. What does their sum hide?','The total stays at 100. Their difference is 60 exp(−0.2t). The first balance is 50 + 30 exp(−0.2t). Observing only the total cannot recover the rate.'],
       [99,'Price response','A price starts at 6 and satisfies p′ = 2(10 − p). Which pole governs the adjustment?','The transform is P(s) = 10/s − 4/(s + 2). The pole at zero gives the long-run level. The pole at −2 determines the approach with half-life ln(2)/2 years.'],
-      [37,'A simulated price cycle','The same price appears to alternate between 6 and 14. Test whether the time step caused this cycle.','An annual forward step multiplies p − 10 by −1. A quarterly step multiplies it by 1/2. After four quarters the price is 9.75. The continuous solution never crosses 10.'],
-      [45,'An unobserved deviation','Add 0.1 sin²(4πt) to the exact price. Can quarterly tests of the value and residual detect the change?','At each quarter the addition and its derivative vanish. At t = 1/8 the price is high by 0.1. Test at interleaved dates before accepting the approximation.'],
+      [37,'A simulated price cycle','The price satisfies p′ = 2(10 − p) with p(0) = 6. A simulation alternates between 6 and 14. Test an annual step and a quarterly step.','An annual forward step multiplies p − 10 by −1. A quarterly step multiplies it by 1/2. After four quarters the price is 9.75. The continuous solution never crosses 10.'],
+      [45,'An unobserved deviation','For p′ = 2(10 − p) with p(0) = 6, add 0.1 sin²(4πt) to the exact price. Can quarterly tests of the value and residual detect the change?','At each quarter the addition and its derivative vanish. At t = 1/8 the price is high by 0.1. Test at interleaved dates before accepting the approximation.'],
       [13,'Identifying demand','If excess demand is b(10 − p) and p′ is c times excess demand, can a longer history distinguish (b,c) = (2,1) from (1,2)?','Both give the product 2. At price 6 their excess demands are 8 and 4. A single independent measurement there distinguishes them.'],
       [27,'An estimated event probability','A simulated binary readout encodes the probability of a loss. At probability 1/4, what is the standard error of the frequency after 1,200 independent preparations?','The standard error is √[0.25 × 0.75/1200] = 0.0125, or 1.25 percentage points. It quantifies sampling variation conditional on the encoding.'],
       [66,'A threshold decision','A circuit encodes two candidate loss probabilities 0.24 and 0.26. At 400 independent shots and a decision boundary of 0.25, is a gap of 0.01 large on the sampling scale?','At 0.25 the standard error is about 0.0217, larger than 0.01. More shots reduce sampling noise. They do not validate the mapping from market conditions to a probability.']
@@ -444,12 +448,50 @@ window.showCourse = function(route) {
       cases.map(([p,title,q,a],i)=>chapter(title,'<p>'+q+'</p>'+reveal('Work through the calculation','<p>'+a+'</p>')+links(slide(i+1,p,'Related method · slide '+p),sessionLinks(i+1)),'Module '+pad(i+1))).join('');
   }
   function oscillator(){
-    return hero('Modules 03–06','One oscillator, four calculations','Start from rest with x″ + 4x = cos(2t). Keep each answer for the next calculation.')+
-      [[3,93,'Response','Why does an ordinary sinusoidal trial fail?','Both sin(2t) and cos(2t) are free modes. Differentiating x = t sin(2t)/4 twice gives x″ + 4x = cos(2t). Both initial data vanish.'],
-       [4,78,'Measurement','Sample every π/2 units of time. What would a position sensor report?','Every sampled position is zero. At t = nπ/2 the velocity is (−1)ⁿ nπ/4. The phase plane reveals the growing speed.'],
-       [5,59,'Transform','Where does the extra factor of t appear in X(s)?','The forcing gives s/(s² + 4). Dividing by the oscillator polynomial gives s/(s² + 4)². The poles at ±2i are double.'],
-       [6,59,'Energy','Remove the forcing and start from displacement 1 with zero velocity. What happens to E = (v² + 4x²)/2 after one forward Euler step?','Use x₊ = x + hv and v₊ = v − 4hx. The cross terms cancel, leaving E₊ = (1 + 4h²)E. The free continuous system conserves energy. This growth comes from the step.']
-      ].map(([n,p,title,q,a])=>chapter(title,'<p>'+q+'</p>'+reveal('Check','<p>'+a+'</p>')+links(slide(n,p),sessionLinks(n)),'Module '+pad(n))).join('');
+    return hero('Modules 03–06','Motion between readings','For x″ + 4x = cos(2t) start with x(0) = v(0) = 0. A position sensor samples at t = nπ/2. What evidence of motion can these readings miss?')+
+      [[3,93,'Response','Can a linear combination of cos(2t) and sin(2t) supply the force?','Both terms satisfy the homogeneous equation. Multiplying the sine by t gives a new term. Substitution yields x(t) = t sin(2t)/4 with both initial values zero.'],
+       [4,78,'Measurement','At sample n, find x, v and the energy E = (v² + 4x²)/2.','Every sampled position is zero. Differentiate before substituting the time. The velocity is (−1)ⁿ nπ/4, so E = n²π²/32. Over each of these intervals the force does positive net work.'],
+       [5,59,'Transform','Write X(s) for x(0) = a and v(0) = b. Which term contains the initial velocity?','For x(0) = a and v(0) = b the transform is (as + b)/(s² + 4) + s/(s² + 4)². Changing b adds a sine to the free motion. The repeated poles still give t sin(2t)/4.'],
+       [6,59,'Free motion','Switch off the force and start from (1, 0). The exact energy stays at 2. What happens after one forward Euler step of length h?','Use x₊ = x + hv and v₊ = v − 4hx. The cross terms cancel, leaving E₊ = (1 + 4h²)E. All the energy gain in this experiment comes from the numerical step.']
+      ].map(([n,p,title,q,a])=>chapter(title,'<p>'+q+'</p>'+reveal('Check','<p>'+a+'</p>')+links(slide(n,p),sessionLinks(n)),'Module '+pad(n))).join('')+
+      chapter('Work and numerical error',
+        '<p>Take the initial state (1, −1) from Module 05. At sample 1, compare 16 and 256 Euler steps. Does the numerical solution get the sign of the energy change right?</p>'+
+        '<div class="meter"><label for="spring-case">Initial state and force</label><select id="spring-case">'+
+        '<option value="0">M03 · (0, 0), cos(2t)</option><option value="1" selected>M05 p. 61 · (1, −1), cos(2t)</option>'+
+        '<option value="2">W09 · (1, 0), cos(2t)</option><option value="3">M06 · (1, 0), no force</option></select></div>'+
+        '<div class="meter"><label for="spring-sample">Sample n <output id="sample-value" for="spring-sample"></output></label><input id="spring-sample" type="range" min="0" max="6" step="1" value="1"></div>'+
+        '<div class="meter"><label for="spring-steps">Euler steps per sample interval</label><select id="spring-steps">'+[16,32,64,128,256].map(n=>'<option>'+n+'</option>').join('')+'</select></div>'+
+        '<div id="spring-results" aria-live="polite" aria-atomic="true"></div>'+
+        reveal('Check the sign at sample 1','<p>For (1, −1) the exact energy falls from 2.5 to about 2.023. The computed energy rises by 0.739 with 16 steps. At 256 steps it falls by 0.420. The work of the force stays at −0.477. Refinement reduces the error enough to recover the direction of change.</p>')+
+        reveal('Derive the two energy changes','<p>With applied force F, differentiation gives E′ = v(v′ + 4x) = vF. The exact change E(t) − E(0) equals the work of the force. Subtract the exact final energy from the Euler energy to isolate the numerical error.</p><p>For F = cos(2t), the exact motion is a cos(2t) + (b/2) sin(2t) + t sin(2t)/4. At sample n the state is (−1)ⁿ times (a, b + nπ/4). With F = 0, omit the last term in the displacement and the increment nπ/4 in the velocity.</p>')+
+        links(link('#lab/6','Shift the sample'),link('#lab/9','Change the initial displacement'),link('#workbook/9','Worksheet 09'),slide(5,61,'M05 · Slide 61'),slide(6,60,'M06 · Slide 60')),'Comparison')+
+      chapter('A curve that misses the force',
+        '<p>For the forced problem with zero initial data, try u(t) = 0. It agrees with the exact positions at every sample. Calculate R = u″ + 4u − cos(2t) there.</p>'+
+        reveal('Compare residual and error','<p>The position error u − x vanishes at every sample, while the residual is −cos(nπ) = (−1)ⁿ⁺¹. It measures the missing acceleration. In the first-order problem in Module 02, the residual measures a rate. In Module 07 a perturbation makes both value and slope agree at the training dates.</p>')+
+        links(slide(2,20,'M02 · Picard iterate'),slide(2,59,'M02 · Integrating factor'),slide(7,45,'M07 · Hidden deviation'),link('#network','Test between dates')));
+  }
+  function bindOscillator(){
+    const node=id=>main.querySelector('#'+id);
+    function refresh(){
+      const [a,b,F]=[[0,0,1],[1,-1,1],[1,0,1],[1,0,0]][+node('spring-case').value];
+      const n=+node('spring-sample').value,m=+node('spring-steps').value,h=Math.PI/(2*m);
+      node('sample-value').textContent=n;
+      const sign=n%2?-1:1, exactX=sign*a, exactV=sign*(b+F*n*Math.PI/4);
+      const energy=(x,v)=>(4*x*x+v*v)/2;
+      const e=energy(exactX,exactV);
+      let x=a,v=b;
+      for(let j=0;j<n*m;j++){
+        [x,v]=[x+h*v,v+h*(F*Math.cos(2*j*h)-4*x)];
+      }
+      const fmt=x=>(Math.abs(x)<.000005?0:x).toFixed(5).replace('-','−');
+      const row=(name,y,ref)=>[name,fmt(ref),fmt(y),fmt(y-ref)];
+      node('spring-results').innerHTML=table(['Quantity','Exact','Euler','Error'],[
+        row('Position',x,exactX),row('Velocity',v,exactV),row('Energy',energy(x,v),e)
+      ],'Computed minus exact at t = '+fmt(n*Math.PI/2))+
+        '<p>Step h = '+fmt(h)+'. Initial energy '+fmt(energy(a,b))+'. Work of the force '+fmt(e-energy(a,b))+'. Energy error '+fmt(energy(x,v)-e)+'.</p>';
+    }
+    for(const id of ['spring-case','spring-sample','spring-steps'])node(id).addEventListener('input',refresh);
+    refresh();
   }
   function interference(){
     return hero('Modules 01, 09 & 10','Between two Hadamards','Prepare zero. After the first H the two amplitudes are equal. Insert a relative phase φ before the last H. Predict the probability of one.')+
@@ -542,4 +584,5 @@ window.showCourse = function(route) {
   if(route==='network')bindProbe();
   if(route==='starts')bindStarts();
   if(route==='interference')bindPhase();
+  if(route==='oscillator')bindOscillator();
 };

@@ -56,6 +56,12 @@ xelatex -no-shell-escape -halt-on-error lake.tex
 python3 -c "import fitz, pathlib; f=fitz.open('lake.pdf'); pathlib.Path('lake.svg').write_text(f[0].get_svg_image(text_as_path=True))"
 ```
 
+## Comparisons across meetings
+
+In the [spring experiment](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#oscillator), start from the state (1, −1) of Module 05, slide 61. At the first sample, record the sign of the exact energy change and compare the Euler values at 16 and 256 steps. Now change the initial velocity to zero as in worksheet 09. Finally remove the force as in Module 06. In this last case all the computed energy gain is numerical error.
+
+For the [two tanks](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#path/transfer) compare three trials. First fix the half-life at four minutes and double both volumes. Next keep the flow fixed and double only the second volume. Finally return to 100 L per tank with a flow of 10 L/min each way and take one five-minute step. State which conclusions follow from the total dye mass alone. Worksheet 10 changes to accounts and years. Its rate has units per year.
+
 ## Numerical conventions
 
 The annual lake uses K = 600 and N(0) = 150. The separate weekly example uses K = 100 and N(0) = 20. Stock equals capacity times fraction. Signed errors use prediction minus reference. In Module 06 use Euler minus exact, including the defect of a step started at the exact stock. For the linear lake a second annual update gives +8.4384 inherited and +9.4274 new, or +17.8658 fish. Crossing dates use piecewise linear interpolation for Euler and 365 days per year.
