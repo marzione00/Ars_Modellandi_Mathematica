@@ -2,7 +2,7 @@
 
 ## Quantum computing from first principles
 
-Two sources give a fair bit when measured directly. One always prepares the plus state. The other chooses between the two basis states with a fair coin. What will happen if we put a Hadamard gate before the detector?
+Two sources give a fair bit when measured directly. One always prepares the plus state. The other chooses between the two basis states with a fair coin. A Hadamard gate maps the plus state to ket zero. Either basis state still gives a fair bit after the gate.
 
 Open the [study page](index.html) or the [numerical laboratory](index.html#laboratory). To study offline, extract the archive first. The four PDFs and the seven browser experiments run locally.
 
@@ -30,7 +30,7 @@ Open the [study page](index.html) or the [numerical laboratory](index.html#labor
 
 For a short demonstration, begin with the [two sources](Slide/Modulo_09/Modulo_09_en.pdf#page=4). Establish the state and measurement rules on slides 5–10. Compare the two signs on slide 33, the gate columns on 41–44 and the paths on 51–54. Resolve the opening question on 57. Then ask what happens when the intermediate detector is present but its record is discarded.
 
-For a numerical class, [change the number of fresh preparations](index.html#sampling) before opening the circuit controls. Use the same input for HH and HZH. Then [adjust the phase](index.html#phase) to 60° and 300° and compare the predictions of both measurement settings.
+For a numerical class, compare 100 immediate readings of a single preparation with 100 independent trials on slide 31. Both counts have mean 25 at p = 1/4. The variances are 1,875 and 18.75 respectively. Next, [change the number of fresh preparations](index.html#sampling) before opening the circuit controls. Use the same input for HH and HZH. Then [adjust the phase](index.html#phase) to 60° and 300° and compare the predictions of both measurement settings.
 
 For a modelling seminar, use [three contrasts](index.html#reconstruct) to recover a pure state up to a common phase. Return to the [lake](index.html#stock), encode a stock of 150 fish and find the initial slope a time-dependent circuit would need to match. The final slide gives a check for Module 10.
 

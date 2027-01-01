@@ -16,6 +16,8 @@ Take the linear model $N'=120-0.4N$ from 100. The Euler value at step $j$ is $30
 
 ## Q04 · The sign in the last gate
 
+The [source comparison](quantum-sources.md) gives the English ACQ pages for gate order, the two phase outputs, measurements and mixtures. It also checks the links in the Module 09 notes.
+
 [Try the phase comparison](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#interference). Starting from the equal pair and inserting a relative phase gives $(1,e^{i\phi})/\sqrt{2}$. The lower rows of the two final gates take a difference or a sum. Multiplying both entries by a common phase leaves every probability in this table unchanged.
 
 | Probability of one | 0° | 90° | 180° | 270° |
@@ -43,3 +45,21 @@ Run `python3 Revisione/Confronti/check_clocks.py` to evaluate the [M10 coefficie
 The M10 record reproduces the forward forecast to the precision of Lecture 12. This agreement establishes a reproducible example. It cannot identify the original solver history. The inverse run is a separate calculation. With NumPy 2.3.5 and SciPy 1.17.0, add `--inverse` to start at a rate of 0.45 per week, fit its logarithm with the seven coefficients, use bounds of ±6 and stopping tolerances of $10^{-12}$. The run reached the chosen limit of 5,000 reported evaluations. Its rate rounds to 0.6931471816 per week. Its fourth-week prediction exceeds the printed inverse prediction by about 0.00000272 individuals.
 
 The annual comparison checks the five M08 forward controls against M07. It also checks all ten M10 annual neural weight vectors and their stopping records against M07, and all twenty annual entries in the guide against M10. Sharing the same forward runs makes the comparison reproducible. It gives no extra independent evidence for a particular model.
+
+## M09 · Reconstructing a column at the pole
+
+[Slide 71](../../Corso/09/Slide/Modulo_09/Modulo_09_en.pdf#page=71) prescribes the basis state $|1\rangle$ when $z=-1$. In [the sixth experiment](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/09/index.html#reconstruct) enter $(0,1+i)$ as the unnormalised column in experiment 1. Its lower probability is exactly one. Rounding that probability to just below one used to produce two displayed zero amplitudes.
+
+For a pure state with $z<0$, use $x^2+y^2=1-z^2$ to write the non-negative upper amplitude as
+
+$$\alpha=\frac{\sqrt{x^2+y^2}}{\sqrt{2(1-z)}}.$$
+
+This avoids cancellation near the pole. Return $|1\rangle$ when the upper amplitude vanishes to machine precision. For $z\ge0$ use the formula on the slide. The mixture has a separate branch. The identity assumes a pure state and does not apply to a general set of empirical frequencies.
+
+Run `python3 Corso/09/sito/check_site.py`. The [browser check](../../Corso/09/sito/check_site.py) compares the recovered amplitudes with direct removal of the upper phase for 6,480 columns, checks all 80 nonzero columns with zero upper entry and rejects the zero column.
+
+## Q05 · One topic code in two editions
+
+The two catalogues share 235 codes. The module number changes for 143 and the starting page for 171. At least one of the two changes for 192. For instance, search for `M4.41`. The [current study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/03/index.html#lezione/M4.41) compares fishing rules in Module 03 on pp. 28–29. The [earlier study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) uses Module 04 pp. 71–72. A search for the full code used to include slide 41 of both modules as well.
+
+Run `node strumenti/check_map.cjs` to compare each of the 726 distinct full codes with the ordered addresses in both catalogues. Run `python3 strumenti/check_map.py` to check search, notes and the earlier lesson in Chromium. The numeric shortcuts for slides and exercises remain separate.

@@ -17,7 +17,7 @@ Q9 identifies a lecture topic and E9 a board problem. The left column opens the 
 | [Q9.07](../../index.html#lezione/Q9.07) | The real circle | Worked example | [15–16](Modulo_09_en.pdf#page=15) | [15](Modulo_09_notes_en.pdf#page=15) | [7](AMM_09_Practice.pdf#page=6) | [7](AMM_09_Solutions.pdf#page=6) |
 | [Q9.08](../../index.html#lezione/Q9.08) | Global and relative phase | Extension | [17–18](Modulo_09_en.pdf#page=17) | [17](Modulo_09_notes_en.pdf#page=17) | [8](AMM_09_Practice.pdf#page=6) | [8](AMM_09_Solutions.pdf#page=6) |
 
-## What a measurement changes
+## Measurement and repeated trials
 
 | Question | Topic | Role | Slides | Notes | Exercise | Solution |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -101,7 +101,7 @@ window.AMM_REVIEW = {
       "I computed both coherent probabilities and explained the effect of the relative sign.",
       "I accounted for both possible outcomes of the intermediate measurement."
     ],
-    "prompt":"Start in the state |1⟩ instead. What are the probabilities of observing one in the same three experiments?",
+    "prompt":"Prepare |1⟩ for each of HH, HZH and HMH. For HMH, ignore the intermediate result in the computational basis. Which of the three probabilities change when the input is switched from zero to one?",
     "answer":"HH is the identity and HZH flips the basis state, so the first two probabilities are 1 and 0. After an intermediate measurement, either outcome gives probability 1/2 at the final meter."
   },
   "C3": {

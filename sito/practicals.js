@@ -172,7 +172,7 @@ window.AMM_PRACTICALS = (() => {
       },
       'Write L(t) = ln[N/(600 − N)]. Interpolation uses the mean of L(1) and L(3). Fixing the intercept instead gives the least-squares slope [L(1) − L(0) + 3(L(3) − L(0))]/10. Use the original count of 150 to compare with the saved PINN runs.'),
     model('Interference with occasional measurements',54,
-      'Start at zero, apply H, insert a phase and finish with H. In a fraction of runs a computational-basis measurement is made between the gates and its outcome is discarded. What remains of the interference pattern?',
+      'Prepare ket zero afresh on each run. Apply H, shift the phase of the lower amplitude and finish with H. On a fraction q of runs, measure just before the last H and discard the bit. Compare P(1) at 0° and 180° for q = 0, 0.5 and 1.',
       [['Relative phase in degrees',0,360,15,180],['Runs with a measurement (%)',0,100,5,0]],
       [['Two Hadamards',0,0],['Half measured',180,50],['Always measured',180,100]],
       (degrees,pct)=>{

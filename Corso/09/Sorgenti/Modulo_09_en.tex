@@ -269,7 +269,7 @@
 \Scrivi[east]{1228}{181}{20}{azzurro}{\ttfamily\hyperlink{page100}{Index\quad 03–18}}
 \Linea[griglia]{52}{181+55}{1228}{181+55}{1.5}
 \Scrivi{52}{257}{24}{azzurro}{\ttfamily\hyperlink{page19}{II}}
-\Scrivi{145}{257}{29}{chiaro}{\hyperlink{page19}{\RubricheACQ What a measurement changes}}
+\Scrivi{145}{257}{29}{chiaro}{\hyperlink{page19}{\RubricheACQ Measurement and repeated trials}}
 \Scrivi{145}{257+32}{21}{secondario}{Compare immediate repetition with an independent preparation.}
 \Scrivi[east]{1228}{257}{20}{azzurro}{\ttfamily\hyperlink{page101}{Index\quad 19–34}}
 \Linea[griglia]{52}{257+55}{1228}{257+55}{1.5}
@@ -607,7 +607,7 @@
 \pdfbookmark[2]{Two balanced states}{topic33}
 \begin{frame}{Two balanced states}
 \hypertarget{page33}{}\Testata{33}{\insertframetitle}
-\Esempio{Set $\kk+=\tfrac1{\sqrt2}(\kk0+\kk1)$ and $\kk-=\tfrac1{\sqrt2}(\kk0-\kk1)$. In both states the direct probabilities are\Equazione{(p_0,p_1)=(1/2,1/2).}}{\Grafico{s31}}{The ratio of lower to upper amplitude is $+1$ for one state and $-1$ for the other.}
+\Esempio{The two states differ by a relative sign.\Equazione{\kk+=\frac{\kk0+\kk1}{\sqrt2},\qquad\kk-=\frac{\kk0-\kk1}{\sqrt2}.}A direct measurement gives $p_0=p_1=1/2$ in either case.}{\Grafico{s31}}{The ratio of lower to upper amplitude is $+1$ for one state and $-1$ for the other.}
 \LectureNote{Make the distinction between changing just the lower sign and multiplying both entries by minus one.}{Exercise 16. The same probability $1/2$ applies to each bit, conditional on either source. Independence then gives the probability of an ordered record by multiplication.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 12. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=323}{ACQ 02, slide 323}.}
 \end{frame}
 
@@ -868,7 +868,7 @@
 \begin{frame}{A meter between the gates}
 \hypertarget{page59}{}\Testata{59}{\insertframetitle}
 \Esempio{Apply $H$ to $\kk0$, then measure. Keep the bit for now. A zero leaves $\kk0$ and a one leaves $\kk1$. The last $H$ produces $\kk+$ or $\kk-$ accordingly.}{\Grafico{s57}}{Both conditional states give a fair final bit.}
-\LectureNote{Show both branches. A reader who knows the intermediate outcome can predict the state before the final measurement but cannot predict that final bit with certainty.}{Exercise 29. Change the first branch probabilities to $0.8$ and $0.2$. Conditional on either branch the final probability of one is still $1/2$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. The intermediate measurement is an extension of the two-gate example on p. 17.}
+\LectureNote{Show both branches. A reader who knows the intermediate outcome can predict the state before the final measurement but cannot predict that final bit with certainty.}{Exercise 29. Change the first branch probabilities to $0.8$ and $0.2$. Conditional on either branch the final probability of one is still $1/2$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. Here a meter is added to the circuit on p. 17 of Lecture 14.}
 \end{frame}
 
 % SLIDE [s58] Discarding the intermediate bit
@@ -876,7 +876,7 @@
 \begin{frame}{Discarding the intermediate bit}
 \hypertarget{page60}{}\Testata{60}{\insertframetitle}
 \Esempio{Let $B$ be the intermediate bit and $C$ the final one. Average over $B$.\Equazione{P(C=1)=\sum_{b=0}^1 P(C=1\mid B=b)P(B=b)=\tfrac12.}Deleting the record leaves these statistics unchanged.}{\Grafico{s58}}{Performing a measurement and forgetting its result changes the experiment compared with omitting the meter.}
-\LectureNote{The arithmetic of the incorrect path sum on slide 52 now applies to mutually exclusive measured alternatives. The detector has changed the state.}{Exercise 29. In the limiting case of a certain first zero the final Hadamard acts on $\kk0$ and again gives probability $1/2$ of one. No conditioning on a zero-probability event is needed.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. The intermediate measurement is an extension of the two-gate example on p. 17.}
+\LectureNote{The arithmetic of the incorrect path sum on slide 52 now applies to mutually exclusive measured alternatives. The detector has changed the state.}{Exercise 29. In the limiting case of a certain first zero the final Hadamard acts on $\kk0$ and again gives probability $1/2$ of one. No conditioning on a zero-probability event is needed.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. For the two conditional outputs use the columns of the matrix on p. 16 of Lecture 14.}
 \end{frame}
 
 % Q9.30 Three experiments
@@ -888,7 +888,7 @@
 \begin{frame}{A phase flip after the meter}
 \hypertarget{page61}{}\Testata{61}{\insertframetitle}
 \Esempio{On the zero branch $Z$ does nothing. On the one branch it supplies only a global minus sign. Thus\Equazione{P(C=1\mid B=0)=P(C=1\mid B=1)=1/2.}}{\Grafico{s59}}{Once the intermediate basis has been measured, this phase flip cannot restore the lost interference.}
-\LectureNote{Place the phase flip immediately before the meter instead. The direct branch weights stay equal, so both versions give the same final probabilities.}{Exercise 30. A meter used on a fraction $q$ of runs gives a mixture of two experiments. The data are averaged over the choice of apparatus as well as over any intermediate bit.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. The intermediate measurement is an extension of the two-gate example on p. 17.}
+\LectureNote{Place the phase flip immediately before the meter instead. The direct branch weights stay equal, so both versions give the same final probabilities.}{Exercise 30. A meter used on a fraction $q$ of runs gives a mixture of two experiments. The data are averaged over the choice of apparatus as well as over any intermediate bit.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. Compare the relative sign on p. 15 of Lecture 14 with the global sign on p. 11.}
 \end{frame}
 
 % SLIDE [s60] Three different predictions
@@ -896,7 +896,7 @@
 \begin{frame}{Three different predictions}
 \hypertarget{page62}{}\Testata{62}{\insertframetitle}
 \Esempio{Starting at $\kk0$, the first two circuits combine amplitudes. In the third, average the conditional probabilities after the intermediate measurement.\Equazione{P_1(HH)=0,\quad P_1(HZH)=1,\quad P_1(HMH)=1/2.}}{\Grafico{s60}}{Here $M$ denotes a measurement whose outcome is ignored. In the sampling formula on slide 25 it counts trials.}
-\LectureNote{The three words read the same in either direction. Revisit slide 47 to avoid learning an ambiguous order convention from palindromes.}{Exercise 30. The final probability of one is $(1-q)0+q/2$. An exact probability above $1/2$ would contradict this model for any admissible $q$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. The intermediate measurement is an extension of the two-gate example on p. 17.}
+\LectureNote{The three words read the same in either direction. Revisit slide 47 to avoid learning an ambiguous order convention from palindromes.}{Exercise 30. The final probability of one is $(1-q)0+q/2$. An exact probability above $1/2$ would contradict this model for any admissible $q$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. For the coherent cases see Lecture 14, pp. 17 and 18. The mixed experiment is developed in Exercise 30.}
 \end{frame}
 
 % Q9.31 An adjustable phase
@@ -1320,7 +1320,7 @@
 % SLIDE [index2]
 \renewcommand{\ParteCorrente}{TOPIC INDEX}\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page19}
 \pdfbookmark[1]{Index II}{idx2}
-\begin{frame}{What a measurement changes}
+\begin{frame}{Measurement and repeated trials}
 \hypertarget{page101}{}\Testata{101}{\insertframetitle}
 \begin{PaginaACQ}
 \VoceIndice{51}{185}{page19}{01}{A second measurement}{19}

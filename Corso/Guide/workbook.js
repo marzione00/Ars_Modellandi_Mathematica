@@ -117,13 +117,13 @@ window.AMM_WORKBOOK = [
  "options":[["An extrapolation beyond the fitted dates","The prediction date falls between the two observations used to fit the line."],["An interpolation at a withheld date","The date lies inside the fitted interval. The unused count tests this interpolation."],["An exact reconstruction of a measured count","The fitted relation constrains the curve. A measurement can depart from it because of noise or model error."]],"correct":1
 },
 {
- "meeting":14,"title":"What an intermediate measurement changes","page":54,
- "given":"Start in state zero. A Hadamard gate H maps (a, b) to ((a + b)/√2, (a − b)/√2). The gate Z maps (a, b) to (a, −b). Use the squared modulus of the second amplitude for the probability of one.",
+ "meeting":14,"title":"A meter between two gates","page":54,
+ "given":"Prepare ket zero afresh for each circuit. A Hadamard gate H maps (a, b) to ((a + b)/√2, (a − b)/√2). The gate Z maps (a, b) to (a, −b). Use the squared modulus of the second amplitude for the probability of one.",
  "tasks":[
   ["Apply H twice. Then repeat with Z between the two gates. Write the final amplitudes and the probability of one in each case.","The first H gives (1/√2, 1/√2). The second H returns (1, 0), so the probability is zero. Inserting Z changes the sign of the second contribution. The final state is (0, 1), giving probability one."],
-  ["Instead, measure in the computational basis after the first H and ignore the outcome. Calculate the probability after the last H by conditioning on each outcome.","Both intermediate outcomes have probability 1/2. For either basis state the last H gives probability 1/2 of one. The weighted average is 1/2."] ],
- "check":"What happens if both amplitudes after the first H are multiplied by −1 before the final H?",
- "options":[["The probability of one becomes 1.","Changing both signs leaves their relative phase unchanged. Compare with flipping only the second sign."],["The probability of one becomes 1/2.","A common sign is a coherent change. It does not have the same effect as a measurement."],["The probability of one stays at 0.","Linearity gives (−1, 0) at the output. The global sign disappears when the squared moduli are taken."]],"correct":2
+  ["Replace Z by a measurement in the computational basis and ignore its outcome. Condition on each branch to find the final probability of one.","The meter leaves ket zero or ket one with probability 1/2 each. Both give a fair bit after H. Weighting the branches gives (1/2)(1/2) + (1/2)(1/2) = 1/2."] ],
+ "check":"Start with HH on ket zero. Multiply both amplitudes by −1 between the gates. Find the final probability of one.",
+ "options":[["The probability of one becomes 1.","Changing both signs leaves their relative phase unchanged. Compare with flipping only the second sign."],["The probability of one becomes 1/2.","After a common sign change the two amplitudes still agree. Their difference at the lower output vanishes."],["The probability of one stays at 0.","Linearity gives (−1, 0) at the output. The global sign disappears when the squared moduli are taken."]],"correct":2
 },
 {
  "meeting":15,"title":"A decision between census dates","page":83,
