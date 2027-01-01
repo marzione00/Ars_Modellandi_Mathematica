@@ -26,7 +26,7 @@ window.AMM_REVIEW = {
     "meeting":13,"page":15,
     "criteria":[
       "I inverted the one-year observation and reported the rate in inverse years.",
-      "I translated cent rounding into a price interval and bounded the rate."
+      "I included 9.455 and excluded 9.465, then converted both limits into rates."
     ],
     "prompt":"Suppose the price after six months is exactly 8. What rate does this imply? What would you infer if you mistook six months for a year?",
     "answer":"The gap has halved, so exp(−k/2) = 1/2. The rate is 2 ln 2 ≈ 1.386 per year. Using one year instead gives ln 2 ≈ 0.693 per year."
@@ -58,7 +58,7 @@ window.AMM_REVIEW = {
     "criteria":[
       "I computed the absolute gap between the year-one predictions.",
       "I computed the corresponding gap at year three.",
-      "I compared each gap with twice the error bound and chose a date."
+      "I compared each gap with 30 fish and chose the date with disjoint intervals."
     ],
     "prompt":"Suppose each reading can be off by 20 fish. Can either proposed census date guarantee that the two models can be distinguished?",
     "answer":"The two intervals are disjoint only if the gap exceeds 40 fish. The gaps are about 38.14 and 18.96, so each date admits a reading compatible with both laws."
@@ -92,7 +92,7 @@ window.AMM_REVIEW = {
       "I converted the fraction error at year 0.05 into a count."
     ],
     "prompt":"Add a test at year 0.15. What is the error in the stock? Does the derivative of the perturbation vanish there?",
-    "answer":"The angle is 3π/2, so sin²(10πt) = 1. The error is +12 fish. The added derivative vanishes because sin(3π) = 0. A slope reading alone misses the discrepancy."
+    "answer":"The angle is 3π/2, so sin²(10πt) = 1. The error is +12 fish. The added derivative vanishes because sin(3π) = 0. The measured slope agrees with u′. The equation residual still changes because v(1 − v) differs from u(1 − u)."
   },
   "C2": {
     "title":"Interference and measurement",
@@ -112,7 +112,7 @@ window.AMM_REVIEW = {
       "I took half the difference in the correct order.",
       "I multiplied by the angular speed and included time units."
     ],
-    "prompt":"At q = π/2 the angle is decreasing at 3 radians per year. What is the time derivative of the probability?",
+    "prompt":"For f(q) = sin²(q/2), the angle decreases at 3 radians per year as it passes π/2. What is the time derivative of the probability?",
     "answer":"The shifted probabilities are f(π) = 1 and f(0) = 0, so f′(π/2) = 1/2. Multiplying by −3 gives −1.5 per year. This is an instantaneous rate."
   },
   "C4": {

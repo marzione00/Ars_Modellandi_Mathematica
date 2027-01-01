@@ -1,5 +1,6 @@
 """Follow the printed guide links through a staged course without network access."""
 from collections import Counter
+import json
 import os
 from pathlib import Path
 import re
@@ -12,7 +13,61 @@ url = 'https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/'
 guide = root/'Corso/Guide'
 
 
+def labels(page, paper, links, meetings, paths):
+    """Match the visible characters under each PDF link to its page and booklet."""
+    words = page.get_text('words')
+    queue = []
+    step = -1
+    if paper=='Teaching_guide' and page.number:
+        meeting = meetings[page.number-1]
+        for _,_,slides,exercises in meeting['blocks']:
+            queue.extend((str(n),'en',n) for n in slides)
+            queue.append(('NOTES','notes_en',slides[0]))
+            for book in ('Practice','Solutions'):
+                queue.extend((str(n),book,3+(n-1)//2) for n in exercises)
+        queue.extend((str(n),'en',n) for n in meeting['more'])
+    for link in links:
+        address = link.get('uri','')
+        if '.pdf#' not in address:
+            continue
+        label = ' '.join(s for x,y,z,q,s,*_ in words if ((x+z)/2,(y+q)/2) in link['from'])
+        where = paper,page.number+1,label,address
+        if paper=='Teaching_guide':
+            if not queue:
+                raise AssertionError(where)
+            printed,book,number = queue.pop(0)
+            if printed!=label:
+                raise AssertionError((where,printed))
+            module = meeting['m']
+        else:
+            match = re.fullmatch(r'(?:(?:OPEN FIGURE / MODULE |M)(\d+) · )?(Slide|SLIDE|Notes|Exercise) (\d+)',label)
+            if not match:
+                raise AssertionError(where)
+            unit,kind,num = match.groups()
+            if unit:
+                module = int(unit)
+            else:
+                if kind=='Slide':
+                    step += 1
+                if paper!='Course_map' or step<0:
+                    raise AssertionError(where)
+                module,slide = paths[page.number]['steps'][step][:2]
+                if kind!='Exercise' and int(num)!=slide:
+                    raise AssertionError(where)
+            book = {'Notes':'notes_en','Exercise':'Practice'}.get(kind,'en')
+            number = 3+(int(num)-1)//2 if kind=='Exercise' else int(num)
+        prefix = 'AMM' if book in ('Practice','Solutions') else 'Modulo'
+        stem = f'Corso/{module:02}/Slide/Modulo_{module:02}/{prefix}_{module:02}_'
+        if address!=url+stem+book+'.pdf#page='+str(number):
+            raise AssertionError(where)
+    if queue:
+        raise AssertionError((paper,page.number+1,queue))
+
+
 def collect():
+    def read(name):
+        return json.loads((guide/name).read_text(encoding='utf-8').split(' = ',1)[1].strip()[:-1])
+    meetings,paths = read('meetings.js'),read('paths.js')
     records = Counter()
     counts = {}
     files = sorted(guide.glob('*.pdf'))
@@ -22,6 +77,7 @@ def collect():
         with fitz.open(paper) as doc:
             for page in doc:
                 links = page.get_links()
+                labels(page,paper.stem,links,meetings,paths)
                 for j,link in enumerate(links):
                     uri = link.get('uri','')
                     rect = link['from']

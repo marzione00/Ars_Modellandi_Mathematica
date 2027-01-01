@@ -10,7 +10,7 @@ A lake starts with 150 fish. Two growth laws agree at years 0, 2 and 4. Will the
 
 ## Fifteen meetings
 
-The 38-hour route pairs five lectures with five problem classes, then moves to five demonstrations. Each meeting links the opening question, board calculations, exercise pages, a final check and further reading. The English slides and teaching notes share page numbers.
+The 38-hour route pairs five lectures with five problem classes. Euler’s method closes the differential equations sequence at meeting 11. Meetings 12–15 cover machine learning and quantum computing through worked examples. Each meeting links the opening question, board calculations, exercise pages, a final check and further reading. The English slides and teaching notes share page numbers.
 
 | Meetings | Classroom work |
 | --- | --- |

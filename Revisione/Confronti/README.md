@@ -18,7 +18,11 @@ Run `python3 -B Revisione/Confronti/check_euler_languages.py` with R on the comm
 
 ## From printed handouts to the online course
 
+Run `python3 -B Revisione/Confronti/check_handouts.py` with PyMuPDF. The [text check](check_handouts.py) reads all 67 pages of the eight PDFs. It compares 800 entries with the course data, preserving decimal points, minus signs, primes, powers and subscripts. These include the fifteen calendar rows, workbook options, written marking criteria and the 54 revision results. It also checks for text outside the page and worked answers copied into student prompts. Matching text alone cannot establish that an answer is correct.
+
 [Check the guide links](check_guide_links.py) with `python3 -B Revisione/Confronti/check_guide_links.py`. In the E11 test the eight PDFs contained 1,086 links to 621 distinct addresses. Of those links, 661 identified specific PDF pages. The remaining links led to 123 distinct web destinations. The test checks each clickable area against the page boundary and looks for overlaps with other destinations. It checks the PDF page numbers and opens each web destination directly in a fresh document at a width of 390 pixels. The files are read locally. A separate comparison with the deployed edition is needed after publication.
+
+The [twelve online variations](marking.md) and the [revision sheets](../../Corso/Guide/Revision.pdf) share question numbers. Read the data in the selected version before comparing answers. The [self-assessment check](check_marks.cjs) tests all 59,049 combinations of the ten marks within each of the three written cases.
 
 ## Q02 · Predict before opening the count
 
