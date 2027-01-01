@@ -1849,7 +1849,7 @@ window.AMM_EDITION = [
    "Linear systems and the phase plane",
    "Contents",
    [
-    "What crosses the pipe?",
+    "Equal water flows and unequal dye fluxes",
     "M5.49",
     "Two tanks and two fluxes"
    ],
@@ -1859,17 +1859,17 @@ window.AMM_EDITION = [
     "Two tanks and two fluxes"
    ],
    [
-    "Can migration sustain both catches?",
+    "Opening a channel between the lakes",
     "M5.01",
     "A channel between two lakes"
    ],
    [
-    "Which lake gains fish today?",
+    "Migration reverses both initial rates",
     "M5.01",
     "A channel between two lakes"
    ],
    [
-    "What must a survey record?",
+    "Two allocations of 400 fish",
     "M5.02",
     "Choosing a state"
    ],
@@ -1884,7 +1884,7 @@ window.AMM_EDITION = [
     "Two connected reserves"
    ],
    [
-    "Equal counts or balanced flows?",
+    "Balanced flows between unequal populations",
     "M5.03",
     "Two connected reserves"
    ],
@@ -1894,7 +1894,7 @@ window.AMM_EDITION = [
     "Life stages and losses"
    ],
    [
-    "A check on every census",
+    "Survival after five years",
     "M5.04",
     "Life stages and losses"
    ],
@@ -1924,7 +1924,7 @@ window.AMM_EDITION = [
     "Superposition and independence"
    ],
    [
-    "Can we prescribe any initial pair?",
+    "Two independent solutions and the initial state",
     "M5.09",
     "Superposition and independence"
    ],
@@ -1959,24 +1959,24 @@ window.AMM_EDITION = [
     "A growing and a decaying mode"
    ],
    [
-    "Which line contains the initial state?",
+    "Decomposing the initial state of a saddle",
     "M5.50",
     "Fitting a saddle trajectory"
    ],
    [
-    "When does the second component turn positive?",
+    "Upward crossing of the horizontal axis",
     "M5.50",
     "Fitting a saddle trajectory"
    ],
    [
     "A sign in the third component",
     "M5.13",
-    "Checking the third mode"
+    "The sign of an eigenvector"
    ],
    [
     "Completing the forced solution",
     "M5.13",
-    "Checking the third mode"
+    "The sign of an eigenvector"
    ],
    [
     "The stationary distribution",
@@ -1989,12 +1989,12 @@ window.AMM_EDITION = [
     "Resolving the reserve counts"
    ],
    [
-    "How long does a difference last?",
+    "Half-life of the western excess",
     "M5.15",
     "Timing the redistribution"
    ],
    [
-    "What can a survey identify?",
+    "Equilibrium share and the rate of approach",
     "M5.15",
     "Timing the redistribution"
    ],
@@ -2004,7 +2004,7 @@ window.AMM_EDITION = [
     "The matrix exponential"
    ],
    [
-    "When an input arrives",
+    "Response to a continuous input",
     "M5.16",
     "The matrix exponential"
    ],
@@ -2019,12 +2019,12 @@ window.AMM_EDITION = [
     "Reading a phase portrait"
    ],
    [
-    "Where is the velocity vertical?",
+    "A vertical tangent on the first nullcline",
     "M5.18",
     "Nullclines and equilibria"
    ],
    [
-    "Where does motion stop?",
+    "Equilibria at the intersection of nullclines",
     "M5.18",
     "Nullclines and equilibria"
    ],
@@ -2054,17 +2054,17 @@ window.AMM_EDITION = [
     "Initial data near a saddle"
    ],
    [
-    "A temporary decline",
+    "A growing mode in a short record",
     "M5.21",
     "Initial data near a saddle"
    ],
    [
-    "A rotation written as a system",
+    "Rotation and expansion in complex coordinates",
     "M5.22",
     "Complex conjugate modes"
    ],
    [
-    "Why the roots come in pairs",
+    "Conjugate eigenvalues of a real matrix",
     "M5.22",
     "Complex conjugate modes"
    ],
@@ -2104,7 +2104,7 @@ window.AMM_EDITION = [
     "The missing direction"
    ],
    [
-    "Why the exponential stops after two terms",
+    "The matrix exponential when the square vanishes",
     "M5.26",
     "The missing direction"
    ],
@@ -2131,30 +2131,30 @@ window.AMM_EDITION = [
    [
     "Varying the radial rate",
     "M5.29",
-    "Moving across the diagram"
+    "A spiral becoming a centre"
    ],
    [
     "A zero eigenvalue in the reserves",
     "M5.29",
-    "Moving across the diagram"
+    "A spiral becoming a centre"
    ],
    [
     "A centre drawn in different coordinates",
     "M5.30",
-    "A chance to classify a system"
+    "An ellipse and its invariant"
    ],
    [
     "A conserved quadratic expression",
     "M5.30",
-    "A chance to classify a system"
+    "An ellipse and its invariant"
    ],
    [
-    "When both eigenvalues are negative",
+    "Transient growth with two negative eigenvalues",
     "M5.31",
     "Transient growth"
    ],
    [
-    "What do the eigenvalues miss?",
+    "Peak response at fixed eigenvalues",
     "M5.31",
     "Transient growth"
    ],
@@ -2164,7 +2164,7 @@ window.AMM_EDITION = [
     "From slopes to a Jacobian"
    ],
    [
-    "When the linear test is silent",
+    "Cubic terms near a linear centre",
     "M5.32",
     "From slopes to a Jacobian"
    ],
@@ -2194,12 +2194,12 @@ window.AMM_EDITION = [
     "A free oscillator"
    ],
    [
-    "Which quantity traces the orbit?",
+    "Energy levels of a free oscillator",
     "M5.51",
     "A free oscillator"
    ],
    [
-    "How does a whole basis move?",
+    "The matrix for a quarter period",
     "M5.52",
     "Basis solutions and drag"
    ],
@@ -2224,17 +2224,17 @@ window.AMM_EDITION = [
     "Resonance and observation times"
    ],
    [
-    "Can a survey miss every oscillation?",
+    "Zero readings from a moving oscillator",
     "M5.54",
     "Resonance and observation times"
    ],
    [
-    "Does a tangent step keep the energy?",
+    "Energy gain in one forward Euler step",
     "M5.55",
     "A forward Euler step"
    ],
    [
-    "Compare after the same elapsed time",
+    "Energy at a fixed final time",
     "M5.55",
     "A forward Euler step"
    ],
@@ -2244,22 +2244,22 @@ window.AMM_EDITION = [
     "Seasonal arrivals"
    ],
    [
-    "Why the count peaks later",
+    "Lag of the periodic population maximum",
     "M5.40",
     "Seasonal arrivals"
    ],
    [
-    "Return to the two tanks",
+    "Total dye mass and mass difference",
     "M5.56",
-    "Total mass and contrast"
+    "Total mass and mass difference"
    ],
    [
     "Recovering the two masses",
     "M5.56",
-    "Total mass and contrast"
+    "Total mass and mass difference"
    ],
    [
-    "A stopwatch measures an exchange rate",
+    "Pump flow from a measured half-life",
     "M5.57",
     "Estimating the pump rate"
    ],
@@ -2271,12 +2271,12 @@ window.AMM_EDITION = [
    [
     "Two measurements recover two rates",
     "M5.58",
-    "What a sensor can identify"
+    "Estimating transfer rates"
    ],
    [
-    "What if the sensor reports only the total?",
+    "Pump settings hidden by the total mass",
     "M5.58",
-    "What a sensor can identify"
+    "Estimating transfer rates"
    ],
    [
     "An outlet changes the total",
@@ -2299,7 +2299,7 @@ window.AMM_EDITION = [
     "Three tanks in series"
    ],
    [
-    "When does the second tank peak?",
+    "Maximum salt mass in the second tank",
     "M5.34",
     "Delayed peaks in an open chain"
    ],
@@ -2314,7 +2314,7 @@ window.AMM_EDITION = [
     "Closing the circuit"
    ],
    [
-    "What survives after mixing?",
+    "Limiting masses in the closed circuit",
     "M5.35",
     "Closing the circuit"
    ],
@@ -2331,12 +2331,12 @@ window.AMM_EDITION = [
    [
     "A release at the middle site",
     "M5.37",
-    "Where to release animals"
+    "Release at an end or in the middle"
    ],
    [
     "A release at one end",
     "M5.37",
-    "Where to release animals"
+    "Release at an end or in the middle"
    ],
    [
     "From one cohort to a breeding population",
@@ -2354,7 +2354,7 @@ window.AMM_EDITION = [
     "Persistence and composition"
    ],
    [
-    "What persists at the threshold?",
+    "Conserved weighted count at the birth threshold",
     "M5.39",
     "Persistence and composition"
    ],
@@ -2369,12 +2369,12 @@ window.AMM_EDITION = [
     "The lake equilibrium"
    ],
    [
-    "A promising linear prediction",
+    "Linearisation at the lower threshold",
     "M5.46",
     "A saddle at the lower threshold"
    ],
    [
-    "What the linear model predicts",
+    "A constant total in the linear approximation",
     "M5.46",
     "A saddle at the lower threshold"
    ],
@@ -2384,27 +2384,27 @@ window.AMM_EDITION = [
     "The cost of an uneven split"
    ],
    [
-    "Does a smaller gap imply recovery?",
+    "Decline below the mean threshold",
     "M5.47",
     "The cost of an uneven split"
    ],
    [
-    "Does the smaller lake recover?",
+    "The maximum in lake A",
     "M5.48",
-    "Testing the prediction"
+    "First depletion in the linked lakes"
    ],
    [
-    "Can both catches continue?",
+    "First depletion with and without migration",
     "M5.48",
-    "Testing the prediction"
+    "First depletion in the linked lakes"
    ],
    [
-    "When do the two populations turn?",
+    "Nullclines of the predator–prey system",
     "M5.43",
     "Predators and prey"
    ],
    [
-    "Which population peaks first?",
+    "Successive maxima of prey and predators",
     "M5.43",
     "Predators and prey"
    ],
@@ -2419,7 +2419,7 @@ window.AMM_EDITION = [
     "Local rotation and a first integral"
    ],
    [
-    "Which fraction did the boats measure?",
+    "The predator share of a landing",
     "M5.60",
     "Fishing and catch composition"
    ],
@@ -2429,37 +2429,37 @@ window.AMM_EDITION = [
     "Fishing and catch composition"
    ],
    [
-    "Do the harvested trajectories close?",
+    "Closed orbits under prey removal",
     "M5.61",
     "An average over one period"
    ],
    [
-    "What does one complete turn tell us?",
+    "Mean densities over a complete period",
     "M5.61",
     "An average over one period"
    ],
    [
-    "What does a shorter record measure?",
+    "Endpoint correction for a short record",
     "M5.62",
     "Short surveys and return times"
    ],
    [
-    "How long is one turn?",
+    "Measuring a period by successive crossings",
     "M5.62",
     "Short surveys and return times"
    ],
    [
-    "An internal transfer or an exit?",
+    "Transfers within a closed population",
     "M5.41",
     "Closed compartments"
    ],
    [
-    "Why the equations are nonlinear",
+    "The product of two population fractions",
     "M5.41",
     "Closed compartments"
    ],
    [
-    "When is there an interior peak?",
+    "Threshold for an interior peak",
     "M5.63",
     "An interior maximum in SIR"
    ],
@@ -2474,7 +2474,7 @@ window.AMM_EDITION = [
     "Height and direction of time"
    ],
    [
-    "What if the threshold is already past?",
+    "A maximum at the initial time",
     "M5.64",
     "Height and direction of time"
    ],
@@ -2484,24 +2484,24 @@ window.AMM_EDITION = [
     "An intermediate compartment"
    ],
    [
-    "What survives aggregation?",
+    "The balance for two pooled stages",
     "M5.42",
     "An intermediate compartment"
    ],
    [
-    "Where does the extra stage enter?",
+    "Equal transfer rates at a stationary point",
     "M5.65",
     "Hidden stages in SEIR"
    ],
    [
-    "Can two censuses hide opposite trends?",
+    "Opposite trends at the same reported total",
     "M5.65",
     "Hidden stages in SEIR"
    ],
    [
-    "Two pumps and a dye",
+    "Dye exchange between two tanks",
     "E4.01",
-    "Two pumps and a dye"
+    "Dye exchange between two tanks"
    ],
    [
     "Opening the channel",
@@ -2524,9 +2524,9 @@ window.AMM_EDITION = [
     "A constant input"
    ],
    [
-    "An error near the stable line",
+    "Growth of an initial error",
     "E4.10",
-    "An error near the stable line"
+    "Growth of an initial error"
    ],
    [
     "One turn of a spiral",
@@ -2544,9 +2544,9 @@ window.AMM_EDITION = [
     "A quarter turn"
    ],
    [
-    "A hidden resonance",
+    "Energy at successive zero crossings",
     "E4.20",
-    "A hidden resonance"
+    "Energy at successive zero crossings"
    ],
    [
     "The one-gram criterion",
@@ -2574,9 +2574,9 @@ window.AMM_EDITION = [
     "An interior SIR maximum"
    ],
    [
-    "Two hidden splits",
+    "Two compositions of the same total",
     "E4.40",
-    "Two hidden splits"
+    "Two compositions of the same total"
    ],
    "Index I",
    "Index II",

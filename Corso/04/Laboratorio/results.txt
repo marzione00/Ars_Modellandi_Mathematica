@@ -9,6 +9,14 @@ CLOSED TANKS    /    minutes, mass A, mass B
    8.95880    5.50000    4.50000
   20.00000    5.05495    4.94505
 
+FLOW TRIALS    /    litres per minute, mass in A after five minutes
+   5     6.819592
+  10     6.103638
+  30     5.149361
+FOUR-MINUTE HALF-LIFE    /    litres per tank, fitted litres per minute
+ 100     8.664340
+ 200    17.328680
+
 RESONANCE    /    sample, position, velocity, energy
    0     0.000000     0.000000     0.000000
    1     0.000000    -0.785398     0.308425
@@ -31,6 +39,14 @@ LINKED LAKES    /    step, peak time, peak A, total at ten, first depletion
 0.040 5.589529 169.594657 328.532482 15.852079
 0.020 5.589529 169.594657 328.532482 15.852079
 0.010 5.589529 169.594657 328.532482 15.852079
+
+CHANNEL    /    year, closed, open, increase, short-time estimate
+ 0.0  400.000000  400.000000    0.000000    0.000000
+ 0.1  399.484751  399.504889    0.020138    0.020000
+ 0.5  397.092194  397.611600    0.519406    0.500000
+ 1.0  393.218676  395.397519    2.178844    2.000000
+ 2.0  381.375525  391.243900    9.868375    8.000000
+ 4.0  324.748732  382.685703   57.936971   32.000000
 
 SAME DATE    /    m, year, A, B, mean, half-gap, linear A, linear B, stopped
 0.0 0.00000 150.00000 250.00000 200.00000 50.00000 150.00000 250.00000 False

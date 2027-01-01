@@ -136,6 +136,42 @@ assert U.subs(b,s.Rational(3,10))*M([150,300])==s.zeros(2,1)
 zero((f(q-d)+f(q+d))/2-f(q)+d*d/1000)
 zero((f(q+d)-f(q-d))/2-2*h*d-(s.Rational(3,5)-q/500-2*h)*d)
 assert f(100)==-30
+# Mean rate and initial curvature for the channel experiment.
+for movement,acc in ((0,-3),(s.Rational(1,5),1)):
+    a=f(150)+100*movement
+    b0=f(250)-100*movement
+    zero(a+b0+5)
+    zero((3*a+b0)/10-acc)
+for i in range(41):
+    elapsed=i/10
+    shut,opened,gain,est=lab.lake_comparison(elapsed)
+    r=m.exp(.2*elapsed)
+    near(shut,400+200*(r/(3+r)-r/(5-r)))
+    near(opened,lab.lake_comparison(elapsed,dt=.005)[1])
+    near(gain,opened-shut)
+    near(est,2*elapsed**2)
+near(lab.lake_comparison(1)[1],395.397519245)
+near(lab.lake_comparison(.001)[2]/1e-6,2.,.0004)
+for bad in (5,-1,m.inf,m.nan):rejected(lab.lake_comparison,bad)
+for size in (100,200):
+    for half in range(2,25):
+        H=half/2
+        k=lab.pump_from_half_life(H,size)/size
+        p1,p2=lab.tanks(H,k,k)
+        near(p1-p2,3.)
+for bad in (0,-1,m.inf,m.nan):
+    rejected(lab.pump_from_half_life,bad,100)
+    rejected(lab.pump_from_half_life,4,bad)
+for rate in (5,10,30):
+    near(lab.tanks(5,rate/100,rate/100)[0],5+3*m.exp(-rate/10))
+# Oblique saddle, transient amplification and work between samples.
+near(m.log(1e3*m.sqrt(.4))/7,.92137284472)
+near(lab.response(2*m.pi)[2]-lab.response(1.5*m.pi)[2],7*m.pi**2/32)
+zero(s.integrate((t*s.sin(2*t)/4).diff(t)*s.cos(2*t),(t,3*s.pi/2,2*s.pi))-7*s.pi**2/32)
+dominant=-s.Rational(2,5)+s.sqrt(s.Rational(1,25)+2*b/5)
+left=M([[s.Rational(2,5),dominant+s.Rational(3,5)]])
+assert (left*U-dominant*left).applyfunc(s.simplify)==s.zeros(1,2)
+near(.5*(2*.8*.05-.5*.1),.015)
 # An independent midpoint integration checks the four RK4 events.
 def midpoint(step):
     q,d,t=200.,50.,0.

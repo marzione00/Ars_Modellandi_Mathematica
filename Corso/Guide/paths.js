@@ -6,8 +6,8 @@ window.AMM_PATHS = [
     "steps":[
       [2,109,3,"Locate the maximum of the recruitment curve. Raise the horizontal catch line until the two equilibria meet."],
       [3,22,5,"For N′ = 0.001(N − 200)(400 − N), test 199, 200 and 201 fish. Decide whether a reading of 200 ± 1 fixes the sign."],
-      [4,105,7,"Open a channel between identical lakes. Add their equations and identify the two migration terms that cancel."],
-      [4,109,8,"Write the two stocks as q − d and q + d. Expand the quadratic terms before replacing either stock by its mean."]
+      [4,105,7,"Start at (150, 250). Compare the total after one year with and without migration at rate 0.2 per year."],
+      [4,109,8,"Write the stocks as q − d and q + d. At q = 200 and d = 50 calculate the term omitted by the linear approximation."]
     ],
     "task":"Each lake has net growth f(N) = 0.6N − 0.001N² − 80 fish per year. Compare initial stocks of 200 and 200 with stocks of 160 and 240. Find each initial rate of change of the total. What combined catch would keep each total steady at that instant?",
     "answer":"The balanced pair has f(200) = 0 in each lake. For the other pair, f(160) = −9.6 and f(240) = 6.4. The total falls at 3.2 fish per year. Equivalently, d = 40 gives a loss of 0.002d² = 3.2 relative to the balanced pair. The corresponding catches are 160 and 156.8 fish per year. As the split changes, the catch that balances recruitment may change too.",
@@ -46,7 +46,7 @@ window.AMM_PATHS = [
     "question":"A sensor weighs the contents of two connected tanks together. Can its record reveal the pump rate?",
     "figure":1,"keywords":"identifiability inverse problem conservation mixing tanks exchange mass balances rate",
     "steps":[
-      [4,83,7,"Add and subtract the mass balances. Determine which combination changes when the pump runs."],
+      [4,83,7,"Add and subtract the two mass balances. Fit q/V to a four-minute half-life. Use V = 100 litres to recover the flow."],
       [5,78,10,"Identify the poles in the two sensor records. Decide which record contains the unknown rate."],
       [6,53,11,"Apply a simultaneous Euler update. Compare both predicted masses with their exact values even when the total agrees."],
       [8,14,13,"Compare the constant total with a population at equilibrium. Identify the observation that loses sensitivity to the parameter."]

@@ -1,0 +1,58 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,title,Two pumps and a dye,Dye exchange between two tanks
+1,3,task,Each well-mixed 100 L tank sends 10 L/min to the other. The masses are 8 and 2 grams. Find both initial mass rates and the initial rate of the difference $x-y$.,"Each well-mixed 100 L tank sends 10 L/min to the other. The dye masses are $x=8$ g and $y=2$ g. Find the initial rates of $x$, $y$ and $x-y$."
+1,3,pitfall,A pump moves water. Multiply its volume rate by the concentration at its own inlet.,Using the same concentration in both pipes would give zero net transfer. Each pipe draws from a different tank.
+2,3,pitfall,A positive initial slope does not imply long term recovery.,The 20 fish per year already account for both streams. Applying this rate twice to one lake doubles the transfer.
+3,4,task,"Of 1,000 animals, 800 live in the west. The annual rates are 0.06 eastward and 0.04 westward. Find $W(t)$ and the first time $W=500$.","In two reserves with no births or deaths, 800 of 1,000 animals live in the west. The annual rates are 0.06 eastward and 0.04 westward. Find $W(t)$ and the first time $W=500$."
+3,4,pitfall,The equilibrium fraction in the west uses the incoming rate in its numerator.,The rate 0.06 multiplies the western count. Using it in the numerator of the western equilibrium share would give 600 animals.
+4,4,pitfall,Maturation removes an individual from one class and adds it to the other.,Adding maturation to the loss of the cohort counts the same individuals as both adults and departures.
+5,5,pitfall,The sign of a slope does not determine stability.,A negative slope describes the direction of a line. Test the sign of its eigenvalue to decide whether points move inwards.
+6,5,pitfall,Use the second components of both eigenvectors in the crossing equation.,The second components are 1 and $-3$. Equating the two amplitudes would miss both this factor and the sign.
+7,6,pitfall,Checking the first and last equations alone leaves the sign undetermined.,Both outer rows hold for every third component once $v_2=0$. Only the middle row determines $v_3$.
+8,6,pitfall,A contribution delivered at $s$ evolves for $t-s$ time units.,The factor $e^{-t}$ would give the same age to all contributions. The input at $s$ has evolved for $t-s$.
+9,7,title,Arrival at a node,Approach to a stable node
+9,7,pitfall,Both modes decay. The slower one fixes the final direction for these data.,At the origin both rates vanish. Evaluate $dx/dy$ on the trajectory before taking the limit.
+10,7,title,An error near the stable line,Growth of an initial error
+10,7,pitfall,Equal amplitudes need not occur at the minimum distance from the origin.,At equal amplitudes $(u^2+v^2)'=6u^2>0$. The distance in the amplitude plane has already passed its minimum.
+11,8,pitfall,The first positive imaginary point is a quarter turn from the starting ray.,A half turn reaches the negative real axis. The first crossing of the positive imaginary axis requires only a quarter turn.
+12,8,pitfall,A return to the same direction need not return the motion to its starting point.,The phase increases by $2\pi$ while the radius falls. The path cannot close after one turn.
+13,9,pitfall,Two equal roots still require two independent solutions.,A trial $L=Ce^{-0.4t}$ gives zero for every $C$ on the left of $L'+0.4L=0.3S$. A factor of $t$ is needed.
+14,9,task,A real $2\times2$ matrix has trace $-4$ and determinant $3$. Classify the origin. Repeat with determinant $5$ at the same trace.,"For $\mathbf x'=M\mathbf x$ with a real $2\times2$ matrix, the trace is $-4$ and the determinant is 3. Classify the origin. Repeat with determinant 5 at the same trace."
+14,9,pitfall,The eigenvalues alone do not specify clockwise or anticlockwise motion.,Reversing the rotation leaves both trace and determinant unchanged. The sign of a component of the velocity fixes the direction.
+15,10,pitfall,Negative roots imply decay at large times. A component can increase first.,At the maximum of $x$ the norm is already decreasing. Maximising $x^2+y^2$ would give an earlier time.
+16,10,title,A linear test without a verdict,Cubic radial growth and decay
+16,10,task,In polar coordinates let $\theta'=1$ and $r'=-r^3$. Find $r(t)$ for $r_0>0$. Compare with $r'=r^3$.,"For $\theta'=1$ and $r_0>0$, solve $r'=-r^3$ and $r'=r^3$. Give the forward interval of each solution."
+16,10,method,Differentiate $r^{-2}$. Its derivative is 2 in the first case and $-2$ in the second. Hence $r=(r_0^{-2}\pm2t)^{-1/2}$ with the plus sign for decay.,"Since $(r^{-2})'=-2r^{-3}r'$, decay gives $r=(r_0^{-2}+2t)^{-1/2}$ for $t\ge0$. Growth gives $r=(r_0^{-2}-2t)^{-1/2}$ for $0\le t<1/(2r_0^2)$."
+16,10,pitfall,Both systems have the same linear rotation at the origin.,Linearisation drops the only term that changes the radius. It predicts constant radius in both cases.
+17,11,pitfall,A zero starting velocity can accompany a nonzero acceleration.,At the initial point the mass is at rest. The phase point moves downwards because its second coordinate has derivative $-4$.
+18,11,pitfall,The two coefficients must account for the difference between the scales of the axes.,"The map $(x,v)\mapsto(v,-x)$ would turn the ellipse into a different ellipse. Check the two intercepts separately."
+19,12,pitfall,Using absolute time puts the jump at the wrong instant.,Substitution of $t$ for $t-1$ gives a nonzero displacement at the instant of the kick.
+20,12,title,A hidden resonance,Energy at successive zero crossings
+20,12,pitfall,Differencing successive sampled positions gives zero. Differentiate the continuous motion before sampling.,The finite difference of successive readings is zero. It gives the average velocity between samples.
+21,13,pitfall,Compare numerical and exact motion at the same final time.,Both increments use the old state. Updating $x$ before evaluating the increment of $v$ changes the method.
+22,13,pitfall,Phase angle and time delay have different units.,The angle $\arctan(2\omega)$ is in radians. A delay in years requires division by $\omega$.
+23,14,pitfall,The difference decays at twice the rate for a single pump.,Using 0.1 in the exponent accounts for the change in one tank only. The difference records the two opposite changes.
+24,14,pitfall,Volume divided by time is the pump rate. The exponential coefficient has units of inverse time.,The fitted exponent gives $2q/V$. Both the factor of two and the volume are needed to recover the flow in L/min.
+25,15,pitfall,Equal concentrations imply different masses when the volumes differ.,Equal masses would put twice the concentration in the smaller tank. Check the outgoing dye fluxes at that allocation.
+26,15,title,Which parameter can we measure?,Recovery of two transfer rates
+26,15,pitfall,A complete record of the total alone reveals neither rate.,The limiting share gives only $a:b$. Multiplying both by the same factor preserves that share and changes the half-life.
+27,16,pitfall,The loss coefficient applies to B alone.,The drain removes five litres per minute from B alone. Applying the loss coefficient to the total exaggerates the initial loss.
+28,16,pitfall,A zero total loss at time zero does not prevent redistribution.,Maximising the second mass requires equality of its two fluxes. Equal masses in tanks 1 and 2 would leave a positive net inflow.
+29,17,pitfall,The middle site has two exits.,The middle site loses 0.1 times its count through each of two exits. Omitting one changes the total.
+30,17,pitfall,The initial total can decline even with a positive dominant rate.,For $b=0.5$ a population of juveniles alone initially declines. Its first derivative cannot identify the long-term threshold.
+31,18,pitfall,The unweighted total is not conserved.,The total starts at 600 and ends at 450. Using it as the conserved quantity gives the wrong amplitude on the stationary ray.
+32,18,title,A misleading mean,Quadratic correction to mean growth
+32,18,task,"Start at $(A,B)=(150,250)$ with migration $0.2$ per year each way. Put $q=(A+B)/2$ and $d=(B-A)/2$. The local net rate is $f(N)=0.6N-0.001N^2-80$. Derive $q'$ and evaluate it initially.","In two lakes set $A_0=150$, $B_0=250$, $q=(A+B)/2$ and $d=(B-A)/2$. Each stock has local rate $f(N)=0.6N-0.001N^2-80$. Migration adds $0.2(B-A)$ to $A'$ and its opposite to $B'$. Find $q'$ initially and in terms of $q,d$."
+32,18,pitfall,Evaluating the rate at the mean omits the squared gap.,The two migration terms cancel on addition. The two squared deviations have the same sign and both contribute to the mean.
+33,19,pitfall,Imaginary linearised roots alone do not prove a nonlinear centre.,A pair of imaginary roots describes the linear approximation. A conserved function with compact regular levels justifies the closed nonlinear paths.
+34,19,method,The shares are $20/100=20$ percent and $20/80=25$ percent. The predator count in the catch is unchanged. The two observations alone cannot identify the living stocks.,The predator shares are $20/100=0.20$ and $20/80=0.25$. Both landings contain 20 predators. The sizes of the living stocks remain unknown.
+34,19,pitfall,Catch composition also depends on sampling effort and selectivity.,"The change is five percentage points. Relative to the first share, the increase is 25 per cent."
+35,20,pitfall,Equally spaced points along the drawn orbit do not usually represent equal time intervals.,A time average weights each arc by the time spent there. Equal lengths of arc generally have different weights.
+36,20,title,A partial observation,Mean prey density over two time units
+36,20,pitfall,Cancelling the endpoint terms would assume the conclusion.,The last predator count exceeds the first. Dropping the logarithmic endpoint term would force the mean to one.
+37,21,pitfall,At $s_0=c$ the maximum is already at the initial endpoint.,At $s_0=c$ the initial derivative is zero. Immediately afterwards $s<c$ and the infectious fraction falls.
+38,21,pitfall,The phase curve yields a peak height. It does not supply the date directly.,The orbit gives a height for a specified ratio of rates. Scaling both rates changes the time taken to reach it.
+39,22,pitfall,The two middle classes can have a stationary sum while both are changing.,Stationarity of $e+i$ requires $F=H$. This permits a nonzero derivative in each component.
+40,22,title,Two hidden splits,Two compositions of the same total
+40,22,task,"With $s=0.6$, $r=0.2$, $e+i=0.2$ and unit rates $K=e$, $H=i$, compare $i'$ for the splits $(0.15,0.05)$ and $(0.05,0.15)$.","In a closed four-stage model, $s=0.6$, $r=0.2$ and $e+i=0.2$. With unit rates $K=e$ into $i$ and $H=i$ out, find $i'$ for $(e,i)=(0.15,0.05)$ and $(0.05,0.15)$."
+40,22,pitfall,The sign of the change in one compartment cannot be inferred from conservation alone.,Replacing $e$ and $i$ by half the observed total would predict zero change in both records.

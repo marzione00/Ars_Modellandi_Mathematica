@@ -2,9 +2,9 @@
 
 ## Linear systems and the phase plane
 
-Two tanks hold 100 litres of water each. Two pumps move equal volumes in opposite directions. A level gauge shows no change. A concentration probe in the first tank records a steady decline. The initial masses are 8 g and 2 g. Can one further reading at a known time determine the common pump rate?
+Two tanks of 100 litres start with 8 g and 2 g of dye. Equal pump flows keep the water levels fixed. After five minutes a reading of 6.10 g in A suggests about 10 litres per minute in each direction. The total mass stays at 10 g for every setting.
 
-Open [index.html](index.html) to study the lecture or run the five experiments. Extract the complete archive before using it offline. The four PDFs and the laboratory work without a network connection.
+Open [index.html](index.html) to study the lecture or run the five experiments. For offline use keep the course tree together. If starting with the source archive, follow the [build guide](Sorgenti/README.md) to create the PDFs and web diagrams.
 
 | Material | How to use it |
 | --- | --- |
@@ -19,18 +19,18 @@ Open [index.html](index.html) to study the lecture or run the five experiments. 
 
 ## Teaching sequence
 
-| Part | Slides | Question for the class | Board exercises |
+| Part | Slides | Class calculation | Board exercises |
 | --- | --- | --- | --- |
-| 04.1 | [3–34](Slide/Modulo_04/Modulo_04_en.pdf#page=3) | What does a column of the transfer matrix say about a single stock? | 1, 2, 5, 6, 8 |
-| 04.2 | [35–66](Slide/Modulo_04/Modulo_04_en.pdf#page=35) | How much of a portrait can we draw before using initial data? | 10, 12, 14 |
-| 04.3 | [67–82](Slide/Modulo_04/Modulo_04_en.pdf#page=67) | Which measurement separates the resonant response from rest? | 17, 20 |
-| 04.4 | [83–112](Slide/Modulo_04/Modulo_04_en.pdf#page=83) | When does a smaller gap conceal a falling total? | 23, 25, 30 |
-| 04.5 | [113–132](Slide/Modulo_04/Modulo_04_en.pdf#page=113) | How does the observation interval affect a population average? | 35, 37, 40 |
-| Problem class | [133–148](Slide/Modulo_04/Modulo_04_en.pdf#page=133) | What independent observation would check the calculation? | Sixteen worked answers |
+| 04.1 | [3–34](Slide/Modulo_04/Modulo_04_en.pdf#page=3) | Find the sum of each column and predict the change in the total. | 1, 2, 5, 6, 8 |
+| 04.2 | [35–66](Slide/Modulo_04/Modulo_04_en.pdf#page=35) | Compare the stable line and the nullclines of the saddle. | 10, 12, 14 |
+| 04.3 | [67–82](Slide/Modulo_04/Modulo_04_en.pdf#page=67) | Evaluate position and velocity at nπ/2. | 17, 20 |
+| 04.4 | [83–112](Slide/Modulo_04/Modulo_04_en.pdf#page=83) | Compare the linear and full lake totals at ten years. | 23, 25, 30 |
+| 04.5 | [113–132](Slide/Modulo_04/Modulo_04_en.pdf#page=113) | Compare a two-unit survey with one complete period. | 35, 37, 40 |
+| Problem class | [133–148](Slide/Modulo_04/Modulo_04_en.pdf#page=133) | Test a new starting point or make a second measurement. | Sixteen worked answers |
 
 For a shorter lecture, begin with slides 3–4, 9–14 and 21–26. Use 35–42, 45–50 and 57–60 for portraits. Read the direction of rotation at a point on an axis. Use 67–73 for the oscillator and 83–86 for the tanks. Close with the distinction between an internal transfer and an exit on 123–132. Assign exercises 1, 5, 12, 17, 23 and 37.
 
-For a population seminar, compare the disconnected lakes in Module 03 with slides 5–8. Return to the lakes on 105–112 after deriving the growth threshold for a breeding population on 101–104. Use 113–122 to distinguish abundance, catch composition and the time average over a period. Ask the class to predict whether two measurements made at the same time in the two trials correspond to the same part of a cycle.
+For a population seminar, compare the disconnected lakes in Module 03 with slides 5–8. Return to the lakes on 105–112 after deriving the growth threshold for a breeding population on 101–104. Use 113–122 to distinguish abundance, catch composition and the time average over a period. Use an upward crossing of y = 1 to mark the end of each cycle.
 
 For the transition to Laplace transforms, retain the two tank balances from slides 83–84 and the resonant convolution on 75–78. The tangent approximation on 79–80 is a short preview of the numerical method in Module 06.
 

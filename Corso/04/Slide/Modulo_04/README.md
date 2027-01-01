@@ -20,7 +20,7 @@ M5.01–M5.48 retain the topic codes of the earlier systems lecture. M5.49–M5.
 | [M5.11](../../index.html#lezione/M5.11) | Exponential solutions | Core | [21–22](Modulo_04_en.pdf#page=21) | [21](Modulo_04_notes_en.pdf#page=21) | [5](AMM_04_Practice.pdf#page=5) | [5](AMM_04_Solutions.pdf#page=5) |
 | [M5.12](../../index.html#lezione/M5.12) | A growing and a decaying mode | Worked example | [23–24](Modulo_04_en.pdf#page=23) | [23](Modulo_04_notes_en.pdf#page=23) | [6](AMM_04_Practice.pdf#page=5) | [6](AMM_04_Solutions.pdf#page=5) |
 | [M5.50](../../index.html#lezione/M5.50) | Fitting a saddle trajectory | Worked example | [25–26](Modulo_04_en.pdf#page=25) | [25](Modulo_04_notes_en.pdf#page=25) | [6](AMM_04_Practice.pdf#page=5) | [6](AMM_04_Solutions.pdf#page=5) |
-| [M5.13](../../index.html#lezione/M5.13) | Checking the third mode | Worked example | [27–28](Modulo_04_en.pdf#page=27) | [27](Modulo_04_notes_en.pdf#page=27) | [7](AMM_04_Practice.pdf#page=6) | [7](AMM_04_Solutions.pdf#page=6) |
+| [M5.13](../../index.html#lezione/M5.13) | The sign of an eigenvector | Worked example | [27–28](Modulo_04_en.pdf#page=27) | [27](Modulo_04_notes_en.pdf#page=27) | [7](AMM_04_Practice.pdf#page=6) | [7](AMM_04_Solutions.pdf#page=6) |
 | [M5.14](../../index.html#lezione/M5.14) | Resolving the reserve counts | Worked example | [29–30](Modulo_04_en.pdf#page=29) | [29](Modulo_04_notes_en.pdf#page=29) | [3](AMM_04_Practice.pdf#page=4) | [3](AMM_04_Solutions.pdf#page=4) |
 | [M5.15](../../index.html#lezione/M5.15) | Timing the redistribution | Worked example | [31–32](Modulo_04_en.pdf#page=31) | [31](Modulo_04_notes_en.pdf#page=31) | [3](AMM_04_Practice.pdf#page=4) | [3](AMM_04_Solutions.pdf#page=4) |
 | [M5.16](../../index.html#lezione/M5.16) | The matrix exponential | Core | [33–34](Modulo_04_en.pdf#page=33) | [33](Modulo_04_notes_en.pdf#page=33) | [8](AMM_04_Practice.pdf#page=6) | [8](AMM_04_Solutions.pdf#page=6) |
@@ -41,8 +41,8 @@ M5.01–M5.48 retain the topic codes of the earlier systems lecture. M5.49–M5.
 | [M5.26](../../index.html#lezione/M5.26) | The missing direction | Worked example | [53–54](Modulo_04_en.pdf#page=53) | [53](Modulo_04_notes_en.pdf#page=53) | [13](AMM_04_Practice.pdf#page=9) | [13](AMM_04_Solutions.pdf#page=9) |
 | [M5.27](../../index.html#lezione/M5.27) | Approaching equal rates | Extension | [55–56](Modulo_04_en.pdf#page=55) | [55](Modulo_04_notes_en.pdf#page=55) | [13](AMM_04_Practice.pdf#page=9) | [13](AMM_04_Solutions.pdf#page=9) |
 | [M5.28](../../index.html#lezione/M5.28) | Trace and determinant | Core | [57–58](Modulo_04_en.pdf#page=57) | [57](Modulo_04_notes_en.pdf#page=57) | [14](AMM_04_Practice.pdf#page=9) | [14](AMM_04_Solutions.pdf#page=9) |
-| [M5.29](../../index.html#lezione/M5.29) | Moving across the diagram | Core | [59–60](Modulo_04_en.pdf#page=59) | [59](Modulo_04_notes_en.pdf#page=59) | [14](AMM_04_Practice.pdf#page=9) | [14](AMM_04_Solutions.pdf#page=9) |
-| [M5.30](../../index.html#lezione/M5.30) | A chance to classify a system | Worked example | [61–62](Modulo_04_en.pdf#page=61) | [61](Modulo_04_notes_en.pdf#page=61) | [14](AMM_04_Practice.pdf#page=9) | [14](AMM_04_Solutions.pdf#page=9) |
+| [M5.29](../../index.html#lezione/M5.29) | A spiral becoming a centre | Core | [59–60](Modulo_04_en.pdf#page=59) | [59](Modulo_04_notes_en.pdf#page=59) | [14](AMM_04_Practice.pdf#page=9) | [14](AMM_04_Solutions.pdf#page=9) |
+| [M5.30](../../index.html#lezione/M5.30) | An ellipse and its invariant | Worked example | [61–62](Modulo_04_en.pdf#page=61) | [61](Modulo_04_notes_en.pdf#page=61) | [14](AMM_04_Practice.pdf#page=9) | [14](AMM_04_Solutions.pdf#page=9) |
 | [M5.31](../../index.html#lezione/M5.31) | Transient growth | Worked example | [63–64](Modulo_04_en.pdf#page=63) | [63](Modulo_04_notes_en.pdf#page=63) | [15](AMM_04_Practice.pdf#page=10) | [15](AMM_04_Solutions.pdf#page=10) |
 | [M5.32](../../index.html#lezione/M5.32) | From slopes to a Jacobian | Extension | [65–66](Modulo_04_en.pdf#page=65) | [65](Modulo_04_notes_en.pdf#page=65) | [32](AMM_04_Practice.pdf#page=18) | [32](AMM_04_Solutions.pdf#page=18) |
 
@@ -63,21 +63,21 @@ M5.01–M5.48 retain the topic codes of the earlier systems lecture. M5.49–M5.
 
 | Question | Topic | Role | Slides | Notes | Exercise | Solution |
 | --- | --- | --- | --- | --- | --- | --- |
-| [M5.56](../../index.html#lezione/M5.56) | Total mass and contrast | Core | [83–84](Modulo_04_en.pdf#page=83) | [83](Modulo_04_notes_en.pdf#page=83) | [23](AMM_04_Practice.pdf#page=14) | [23](AMM_04_Solutions.pdf#page=14) |
+| [M5.56](../../index.html#lezione/M5.56) | Total mass and mass difference | Core | [83–84](Modulo_04_en.pdf#page=83) | [83](Modulo_04_notes_en.pdf#page=83) | [23](AMM_04_Practice.pdf#page=14) | [23](AMM_04_Solutions.pdf#page=14) |
 | [M5.57](../../index.html#lezione/M5.57) | Estimating the pump rate | Worked example | [85–86](Modulo_04_en.pdf#page=85) | [85](Modulo_04_notes_en.pdf#page=85) | [24](AMM_04_Practice.pdf#page=14) | [24](AMM_04_Solutions.pdf#page=14) |
-| [M5.58](../../index.html#lezione/M5.58) | What a sensor can identify | Extension | [87–88](Modulo_04_en.pdf#page=87) | [87](Modulo_04_notes_en.pdf#page=87) | [26](AMM_04_Practice.pdf#page=15) | [26](AMM_04_Solutions.pdf#page=15) |
+| [M5.58](../../index.html#lezione/M5.58) | Estimating transfer rates | Extension | [87–88](Modulo_04_en.pdf#page=87) | [87](Modulo_04_notes_en.pdf#page=87) | [26](AMM_04_Practice.pdf#page=15) | [26](AMM_04_Solutions.pdf#page=15) |
 | [M5.59](../../index.html#lezione/M5.59) | An external drain | Extension | [89–90](Modulo_04_en.pdf#page=89) | [89](Modulo_04_notes_en.pdf#page=89) | [27](AMM_04_Practice.pdf#page=16) | [27](AMM_04_Solutions.pdf#page=16) |
 | [M5.33](../../index.html#lezione/M5.33) | Three tanks in series | Extension | [91–92](Modulo_04_en.pdf#page=91) | [91](Modulo_04_notes_en.pdf#page=91) | [28](AMM_04_Practice.pdf#page=16) | [28](AMM_04_Solutions.pdf#page=16) |
 | [M5.34](../../index.html#lezione/M5.34) | Delayed peaks in an open chain | Worked example | [93–94](Modulo_04_en.pdf#page=93) | [93](Modulo_04_notes_en.pdf#page=93) | [28](AMM_04_Practice.pdf#page=16) | [28](AMM_04_Solutions.pdf#page=16) |
 | [M5.35](../../index.html#lezione/M5.35) | Closing the circuit | Extension | [95–96](Modulo_04_en.pdf#page=95) | [95](Modulo_04_notes_en.pdf#page=95) | [25](AMM_04_Practice.pdf#page=15) | [25](AMM_04_Solutions.pdf#page=15) |
 | [M5.36](../../index.html#lezione/M5.36) | Three connected habitats | Extension | [97–98](Modulo_04_en.pdf#page=97) | [97](Modulo_04_notes_en.pdf#page=97) | [29](AMM_04_Practice.pdf#page=17) | [29](AMM_04_Solutions.pdf#page=17) |
-| [M5.37](../../index.html#lezione/M5.37) | Where to release animals | Worked example | [99–100](Modulo_04_en.pdf#page=99) | [99](Modulo_04_notes_en.pdf#page=99) | [29](AMM_04_Practice.pdf#page=17) | [29](AMM_04_Solutions.pdf#page=17) |
+| [M5.37](../../index.html#lezione/M5.37) | Release at an end or in the middle | Worked example | [99–100](Modulo_04_en.pdf#page=99) | [99](Modulo_04_notes_en.pdf#page=99) | [29](AMM_04_Practice.pdf#page=17) | [29](AMM_04_Solutions.pdf#page=17) |
 | [M5.38](../../index.html#lezione/M5.38) | Adding reproduction | Extension | [101–102](Modulo_04_en.pdf#page=101) | [101](Modulo_04_notes_en.pdf#page=101) | [30](AMM_04_Practice.pdf#page=17) | [30](AMM_04_Solutions.pdf#page=17) |
 | [M5.39](../../index.html#lezione/M5.39) | Persistence and composition | Worked example | [103–104](Modulo_04_en.pdf#page=103) | [103](Modulo_04_notes_en.pdf#page=103) | [31](AMM_04_Practice.pdf#page=18) | [31](AMM_04_Solutions.pdf#page=18) |
 | [M5.45](../../index.html#lezione/M5.45) | The lake equilibrium | Core | [105–106](Modulo_04_en.pdf#page=105) | [105](Modulo_04_notes_en.pdf#page=105) | [32](AMM_04_Practice.pdf#page=18) | [32](AMM_04_Solutions.pdf#page=18) |
 | [M5.46](../../index.html#lezione/M5.46) | A saddle at the lower threshold | Extension | [107–108](Modulo_04_en.pdf#page=107) | [107](Modulo_04_notes_en.pdf#page=107) | [32](AMM_04_Practice.pdf#page=18) | [32](AMM_04_Solutions.pdf#page=18) |
 | [M5.47](../../index.html#lezione/M5.47) | The cost of an uneven split | Worked example | [109–110](Modulo_04_en.pdf#page=109) | [109](Modulo_04_notes_en.pdf#page=109) | [32](AMM_04_Practice.pdf#page=18) | [32](AMM_04_Solutions.pdf#page=18) |
-| [M5.48](../../index.html#lezione/M5.48) | Testing the prediction | Worked example | [111–112](Modulo_04_en.pdf#page=111) | [111](Modulo_04_notes_en.pdf#page=111) | [32](AMM_04_Practice.pdf#page=18) | [32](AMM_04_Solutions.pdf#page=18) |
+| [M5.48](../../index.html#lezione/M5.48) | First depletion in the linked lakes | Worked example | [111–112](Modulo_04_en.pdf#page=111) | [111](Modulo_04_notes_en.pdf#page=111) | [32](AMM_04_Practice.pdf#page=18) | [32](AMM_04_Solutions.pdf#page=18) |
 
 ## Interacting populations and compartments
 
@@ -98,21 +98,21 @@ M5.01–M5.48 retain the topic codes of the earlier systems lecture. M5.49–M5.
 
 | Question | Topic | Role | Slides | Notes | Exercise | Solution |
 | --- | --- | --- | --- | --- | --- | --- |
-| [E4.01](../../index.html#lezione/E4.01) | Two pumps and a dye | Problem class | [133](Modulo_04_en.pdf#page=133) | [133](Modulo_04_notes_en.pdf#page=133) | [1](AMM_04_Practice.pdf#page=3) | [1](AMM_04_Solutions.pdf#page=3) |
+| [E4.01](../../index.html#lezione/E4.01) | Dye exchange between two tanks | Problem class | [133](Modulo_04_en.pdf#page=133) | [133](Modulo_04_notes_en.pdf#page=133) | [1](AMM_04_Practice.pdf#page=3) | [1](AMM_04_Solutions.pdf#page=3) |
 | [E4.02](../../index.html#lezione/E4.02) | Opening the channel | Problem class | [134](Modulo_04_en.pdf#page=134) | [134](Modulo_04_notes_en.pdf#page=134) | [2](AMM_04_Practice.pdf#page=3) | [2](AMM_04_Solutions.pdf#page=3) |
 | [E4.05](../../index.html#lezione/E4.05) | Two invariant lines | Problem class | [135](Modulo_04_en.pdf#page=135) | [135](Modulo_04_notes_en.pdf#page=135) | [5](AMM_04_Practice.pdf#page=5) | [5](AMM_04_Solutions.pdf#page=5) |
 | [E4.06](../../index.html#lezione/E4.06) | Crossing an axis | Problem class | [136](Modulo_04_en.pdf#page=136) | [136](Modulo_04_notes_en.pdf#page=136) | [6](AMM_04_Practice.pdf#page=5) | [6](AMM_04_Solutions.pdf#page=5) |
 | [E4.08](../../index.html#lezione/E4.08) | A constant input | Problem class | [137](Modulo_04_en.pdf#page=137) | [137](Modulo_04_notes_en.pdf#page=137) | [8](AMM_04_Practice.pdf#page=6) | [8](AMM_04_Solutions.pdf#page=6) |
-| [E4.10](../../index.html#lezione/E4.10) | An error near the stable line | Problem class | [138](Modulo_04_en.pdf#page=138) | [138](Modulo_04_notes_en.pdf#page=138) | [10](AMM_04_Practice.pdf#page=7) | [10](AMM_04_Solutions.pdf#page=7) |
+| [E4.10](../../index.html#lezione/E4.10) | Growth of an initial error | Problem class | [138](Modulo_04_en.pdf#page=138) | [138](Modulo_04_notes_en.pdf#page=138) | [10](AMM_04_Practice.pdf#page=7) | [10](AMM_04_Solutions.pdf#page=7) |
 | [E4.12](../../index.html#lezione/E4.12) | One turn of a spiral | Problem class | [139](Modulo_04_en.pdf#page=139) | [139](Modulo_04_notes_en.pdf#page=139) | [12](AMM_04_Practice.pdf#page=8) | [12](AMM_04_Solutions.pdf#page=8) |
 | [E4.14](../../index.html#lezione/E4.14) | Trace and determinant | Problem class | [140](Modulo_04_en.pdf#page=140) | [140](Modulo_04_notes_en.pdf#page=140) | [14](AMM_04_Practice.pdf#page=9) | [14](AMM_04_Solutions.pdf#page=9) |
 | [E4.17](../../index.html#lezione/E4.17) | A quarter turn | Problem class | [141](Modulo_04_en.pdf#page=141) | [141](Modulo_04_notes_en.pdf#page=141) | [17](AMM_04_Practice.pdf#page=11) | [17](AMM_04_Solutions.pdf#page=11) |
-| [E4.20](../../index.html#lezione/E4.20) | A hidden resonance | Problem class | [142](Modulo_04_en.pdf#page=142) | [142](Modulo_04_notes_en.pdf#page=142) | [20](AMM_04_Practice.pdf#page=12) | [20](AMM_04_Solutions.pdf#page=12) |
+| [E4.20](../../index.html#lezione/E4.20) | Energy at successive zero crossings | Problem class | [142](Modulo_04_en.pdf#page=142) | [142](Modulo_04_notes_en.pdf#page=142) | [20](AMM_04_Practice.pdf#page=12) | [20](AMM_04_Solutions.pdf#page=12) |
 | [E4.23](../../index.html#lezione/E4.23) | The one-gram criterion | Problem class | [143](Modulo_04_en.pdf#page=143) | [143](Modulo_04_notes_en.pdf#page=143) | [23](AMM_04_Practice.pdf#page=14) | [23](AMM_04_Solutions.pdf#page=14) |
 | [E4.25](../../index.html#lezione/E4.25) | Equilibrium in unequal tanks | Problem class | [144](Modulo_04_en.pdf#page=144) | [144](Modulo_04_notes_en.pdf#page=144) | [25](AMM_04_Practice.pdf#page=15) | [25](AMM_04_Solutions.pdf#page=15) |
 | [E4.30](../../index.html#lezione/E4.30) | Growth of a breeding population | Problem class | [145](Modulo_04_en.pdf#page=145) | [145](Modulo_04_notes_en.pdf#page=145) | [30](AMM_04_Practice.pdf#page=17) | [30](AMM_04_Solutions.pdf#page=17) |
 | [E4.35](../../index.html#lezione/E4.35) | A full turn under fishing | Problem class | [146](Modulo_04_en.pdf#page=146) | [146](Modulo_04_notes_en.pdf#page=146) | [35](AMM_04_Practice.pdf#page=20) | [35](AMM_04_Solutions.pdf#page=20) |
 | [E4.37](../../index.html#lezione/E4.37) | An interior SIR maximum | Problem class | [147](Modulo_04_en.pdf#page=147) | [147](Modulo_04_notes_en.pdf#page=147) | [37](AMM_04_Practice.pdf#page=21) | [37](AMM_04_Solutions.pdf#page=21) |
-| [E4.40](../../index.html#lezione/E4.40) | Two hidden splits | Problem class | [148](Modulo_04_en.pdf#page=148) | [148](Modulo_04_notes_en.pdf#page=148) | [40](AMM_04_Practice.pdf#page=22) | [40](AMM_04_Solutions.pdf#page=22) |
+| [E4.40](../../index.html#lezione/E4.40) | Two compositions of the same total | Problem class | [148](Modulo_04_en.pdf#page=148) | [148](Modulo_04_notes_en.pdf#page=148) | [40](AMM_04_Practice.pdf#page=22) | [40](AMM_04_Solutions.pdf#page=22) |
 
 [Detailed indexes](Modulo_04_en.pdf#page=149) · [Reading and sources](Modulo_04_en.pdf#page=155)

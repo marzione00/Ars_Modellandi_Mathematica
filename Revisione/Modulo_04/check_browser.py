@@ -22,32 +22,41 @@ with sync_playwright() as pw:
     for n in (1,3,8,17,32,40):
         page.fill('#search',f'Exercise {n}')
         assert page.evaluate('(n)=>list().length>0 && list().every(t=>t.exercise===n)',n)
+        page.fill('#search',f'E{n}')
+        assert page.evaluate('(n)=>list().length>0 && list().every(t=>t.exercise===n)',n)
     page.fill('#search','disjoint-unmatched-phrase')
     assert page.evaluate('list().length===0')
     page.fill('#search','')
     print("Opening the study questions")
-    board=page.evaluate("""async () => {
-      let n=0;
-      for(const t of topics){
-        history.replaceState(null,'',route(t));show(false);
-        const fig=byId('figure'),details=byId('reveal');
-        await Promise.race([fig.decode(),new Promise((_,no)=>setTimeout(()=>no(Error(t.id)),2000))]);
-        if(fig.naturalWidth!==184 || fig.naturalHeight!==151 || details.open ||
-           fig.parentElement.hidden!==(t.group===6))throw Error(t.id);
-        details.open=true; problemFigure();
-        if(!fig.offsetWidth || document.documentElement.scrollWidth>320)throw Error(t.id+' overflow');
-        if(t.group===6)n++;
-      }
-      return n;
-    }""")
-    assert board==16
+    for width in (320,360,768,1280):
+        page.set_viewport_size(dict(width=width,height=820))
+        board=page.evaluate("""async () => {
+          let n=0;
+          for(const t of topics){
+            history.replaceState(null,'',route(t));show(false);
+            const fig=byId('figure'),details=byId('reveal');
+            await Promise.race([fig.decode(),new Promise((_,no)=>setTimeout(()=>no(Error(t.id)),2000))]);
+            if(fig.naturalWidth!==184 || fig.naturalHeight!==151 || details.open ||
+               fig.parentElement.hidden!==(t.group===6))throw Error(t.id);
+            await new Promise((ok,fail)=>{
+              const timer=setTimeout(()=>fail(Error(t.id+' toggle')),3000);
+              details.addEventListener('toggle',()=>{clearTimeout(timer);ok()},{once:true});
+              details.open=true;
+            });
+            if(!fig.offsetWidth || document.documentElement.scrollWidth>innerWidth)throw Error(t.id+' overflow');
+            if(t.group===6)n++;
+          }
+          return n;
+        }""")
+        assert board==16
+    page.set_viewport_size(dict(width=320,height=820))
     print("Comparing the laboratory formulas")
     cases=page.evaluate("""() => {
       const current=id=>Number(byId(id).textContent.replaceAll(',',''));
       const compare=(id,y)=>{if(!(Math.abs(current(id)-y)<=.0050001))throw Error([id,current(id),y])};
       const close=(x,y)=>{if(!(Math.abs(x-y)<1e-8))throw Error([x,y])};
       let counts=[0,0,0,0,0];
-      for(const volume of [100,200])for(let q=0;q<=25;q++){
+      for(const volume of [100,200])for(let q=0;q<=30;q++){
         byId('volume').value=volume;byId('pump').value=q;
         for(let i=0;i<=600;i++){
           const t=i/10;byId('minutes').value=t;tanks();
@@ -101,9 +110,28 @@ with sync_playwright() as pw:
         compare('rp',1-current('ip')-current('sp'));
         counts[4]++;
       }
+      for(const volume of [100,200])for(let n=2;n<=24;n++){
+        const H=n/2;
+        byId('commonVolume').value=volume;byId('halfLife').value=H;inferFlow();
+        const flow=Number(byId('inferred').textContent.split(' L/min')[0].split(' ').pop());
+        if(Math.abs(Math.exp(-2*flow*H/volume)-.5)>.00001)throw Error('half-life');
+      }
+      for(let j=0;j<=40;j++){
+        const t=j/10;
+        byId('earlyYear').value=t;compareLakes();
+        const r=Math.exp(.2*t);
+        const shut=400+200*(r/(r+3)-r/(5-r));
+        compare('shut',shut);compare('shortGain',2*t*t);
+        if(Math.abs(current('openTotal')-current('shut')-current('netGain'))>.0011)throw Error('gain');
+        if(j===10)compare('openTotal',395.397519);
+      }
       return counts;
     }""")
-    assert cases==[31252,170,753,80,100],cases
+    assert cases==[37262,170,753,80,100],cases
+    for q,x in [(5,'6.8196'),(10,'6.1036'),(30,'5.1494')]:
+        page.click(f'[data-pump="{q}"]')
+        assert page.inner_text('#xa')==x
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert not errors,errors
     browser.close()
-    print('81 topics, 16 hidden solutions. Tanks, sampled states, lakes, surveys and maxima passed',cases)
+    print('81 topics at four widths, 16 hidden solutions, 46 flow fits, 41 lake comparisons. Tanks, sampled states, lakes, surveys and maxima passed',cases)

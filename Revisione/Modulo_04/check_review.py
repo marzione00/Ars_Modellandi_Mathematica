@@ -25,14 +25,14 @@ def addresses(page):
 
 
 def coverage():
-    pages=(here/'pages.md').read_text(encoding='utf-8')
+    pages=(here.parent/'E04/pages.md').read_text(encoding='utf-8')
     claims=re.findall(r'^\| (\d+) \|',pages,re.M)
     assert list(map(int,claims))==list(range(1,156))+list(range(1,23))
     catalogue=read(root/'Corso/catalogo.js')[3]
     topics=json.loads((unit/'sito/topics.json').read_text())
     export=(unit/'sito/topics.js').read_text().split(' = ',1)[1]
     assert json.JSONDecoder().raw_decode(export)[0]==topics and len(topics)==81
-    register=(here/'topics.md').read_text()
+    register=(here.parent/'E04/topics.md').read_text()
     directory=(docs/'README.md').read_text()
     for i,slide in enumerate(catalogue['slides'],1):
         title=slide if isinstance(slide,str) else slide[0]
@@ -44,6 +44,7 @@ def coverage():
         assert t['question'].endswith('?') and t['question'].count('|')%2==0,key
         assert f"{public}Corso/04/index.html#lezione/{key}) | {t['range']} | {t['figure']} | E{n} |" in register
         assert t['question'].replace('|',r'\|') in register
+        assert t['answer'].replace('|',r'\|') in register
         for slide in catalogue['slides'][t['page']-1:t['end']]:
             assert slide[1:]==[t['id'],t['title']],(key,slide)
         line=next(s for s in directory.splitlines() if s.startswith('| ['+key+']'))
@@ -63,6 +64,7 @@ def coverage():
 def sources():
     tex=(unit/'Sorgenti/Modulo_04_en.tex').read_text()
     assert 'Advanced_calculus_and_stochastic_processes' not in tex
+    assert [tex.count(f'Lecture 0{m}, p') for m in (7,8)]==[30,31]
     docs_by_id={}
     for m in (5,):
         path=f'Slide/Modulo_0{m}/Modulo_0{m}_en.pdf'
@@ -109,6 +111,7 @@ def sources():
         assert r'\Grafico{'+text[0]+'}' in frame
         text=text[2:]
         assert len(text)==7 and all(x in frame for x in text[:5]),(i,n)
+        assert frame.count(text[4])==1,(i,n)
         assert f'Exercise {n}, lecture slide {text[5]}.' in frame
     with fitz.open(docs/'Modulo_04_en.pdf') as d:
         assert any(u.endswith('/Corso/04/Laboratorio/systems.py') for u in addresses(d[-1]))
