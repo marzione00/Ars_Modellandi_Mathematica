@@ -399,11 +399,12 @@ window.showCourse = function(route) {
       const err=+main.querySelector('#prediction').value-n;
       answer.innerHTML='<p><b>Year '+t+' recorded '+n+' fish.</b> Your error was '+err.toFixed(2)+' fish. '+(t===3?'This is a forecast beyond the remaining censuses.':'The remaining observations bracket this date.')+'</p>'+
         table(['Method','Rate / year','Prediction','Error'],labels.map((label,j)=>[label,run.rates[j].toFixed(6),run.predictions[j][t-1].toFixed(2),(run.predictions[j][t-1]-n).toFixed(2)]),'Withhold year '+t+' · prediction and signed error in fish')+
-        (t===2?'<p>The line through the two outer log odds on slide 26 predicts 421.79 fish and implies 149.64 at year zero. The log fit in the table fixes the intercept at −ln 3, giving 421.87. The last two predictions coincide only after rounding.</p>':'');
+        (t===2?'<p>The line through the two outer log odds on slide 26 predicts 421.79 fish and implies 149.64 at year zero. The log fit in the table fixes the intercept at −ln 3, giving 421.87. The last two predictions differ by about 0.00253 fish. <a href="Corso/08/Laboratorio/predictions.csv" download>Download the four predictions and signed errors (CSV)</a>.</p>':'');
       more.hidden=false;
       more.innerHTML=chapter('Errors on fitted and omitted counts',table(['Method','Full rate / year','Fit RMSE','Held-out RMSE'],labels.map((label,j)=>[label,joint.rates[j].toFixed(6),data.fit[j].toFixed(2),data.held[j].toFixed(2)]),'Root mean square errors in fish')+
         '<p>The first error uses a single fit to all three counts. For the second, omit each count in turn and score only the omitted prediction. The inverse network has the smallest training-count error and the largest held-out error in these three trials. All 15 omission runs reached their limit of 1,500 evaluations.</p>'+
         reveal('How the comparison works','<p>Fit the slope of ln[N/(600 − N)] with intercept −ln 3. Then minimise squared count errors directly over rates from 0.1 to 2 per year using the exact logistic law. The PINN penalises equation, initial and observation errors. For each network fit choose the smallest training loss among five starts. Only the year-three omission tests prediction beyond the last retained count.</p><p>A repeated census on the same day helps assess counting noise. A new date can test for systematic departures from the law.</p>')+
+        '<p>Exercise 29 uses the full fit. At year two it compares the network with the generating law. <a href="Corso/08/Laboratorio/errors.csv" download>Download the 400 test dates and the separate exercise row (CSV)</a>.</p>'+
         links(slide(8,26),slide(8,28),slide(8,40),slide(8,50),slide(8,64),slide(2,105,'Essex data')))+references([8]);
     };
   }

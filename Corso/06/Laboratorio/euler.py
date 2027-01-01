@@ -59,9 +59,9 @@ def save_records():
     if '--csv' in sys.argv:
         with path.open('w', encoding='utf-8', newline='') as f:
             csv.writer(f, lineterminator='\n').writerows(rows)
-    if path.exists():
-        with path.open(encoding='utf-8') as f:
-            assert list(csv.reader(f)) == [list(r) for r in rows]
+    with path.open(encoding='utf-8',newline='') as f:
+        if list(csv.reader(f)) != [list(r) for r in rows]:
+            raise ValueError('Expected the lake table with signed errors to eight places')
 
 
 def first_steps():
@@ -217,6 +217,8 @@ def logistic():
 
 
 if __name__=='__main__':
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled to check the laboratory results. Omit -O and unset PYTHONOPTIMIZE.')
     first_steps()
     order()
     systems()

@@ -1,5 +1,6 @@
 """Module 08. Check stored forward, inverse and leave-one-out fits with standard Python.
-Use --fit NEW.csv for a fresh run with NumPy and SciPy. Times are in years.
+Use --fit NEW.csv for a fresh run with NumPy and SciPy. Use --export NEW_DIR to save the four middle predictions and the joint error grid.
+The lake uses years. The separate short experiment uses weeks.
 """
 from pathlib import Path
 import math as m
@@ -69,8 +70,19 @@ def capacity(n0,n1,n2,h):
 
 
 def essex():
-    with (HERE/'essex.csv').open() as f:
-        return {int(row['year']): int(row['registers']) for row in csv.DictReader(f)}
+    data = {}
+    with Path(__file__).with_name('essex.csv').open(newline='',encoding='utf-8') as src:
+        rows = csv.reader(src)
+        if next(rows,None) != ['year','registers','formula_1838']:
+            raise ValueError('Expected the Essex table with both count columns')
+        for line,row in enumerate(rows,2):
+            year,register,formula = map(int,row)
+            if year != 1809+line or min(register,formula) <= 0:
+                raise ValueError(f'Invalid Essex record at line {line}')
+            data[year] = register
+    if len(data) != 21:
+        raise ValueError('Expected every year from 1811 to 1831 once')
+    return data
 
 
 def network(t,p):
@@ -168,7 +180,9 @@ def read(path):
                 raise ValueError(f'Coefficient outside its bounds at line {line}')
             if not (0<n<=budget and 0<=status<=4 and (status or n==budget)):
                 raise ValueError(f'Invalid stopping record at line {line}')
-            if not (loss>=0 and m.isclose(sum(components(p,r,CASES[case])),loss,abs_tol=1e-22,rel_tol=1e-6)):
+            if not (m.isfinite(loss) and loss>=0 and
+                    m.isclose(m.sqrt(sum(components(p,r,CASES[case]))),m.sqrt(loss),
+                              abs_tol=1e-14,rel_tol=1e-8)):
                 raise ValueError(f'Invalid training loss at line {line}')
             runs[case].append((loss,seed,p,r,n,status))
     for case,group in runs.items():
@@ -176,6 +190,44 @@ def read(path):
             raise ValueError(f'Expected one row per seed for {case}')
         group.sort()
     return runs
+
+
+def middle_predictions(runs):
+    """Use only the two outer counts for fitting. Score at year two afterwards."""
+    outer = {t: OBS[t] for t in CASES['omit2']}
+    first, last = (m.log(n/(600-n)) for n in outer.values())
+    free = (last-first)/2
+    initial = 600/(1+m.exp(free-first))
+    odds, counts = log_slope(outer), count_rate(outer)
+    loss, seed, p, rate, evaluations, status = runs['omit2'][0]
+    yield ('method','initial_rule','initial_fish','rate_per_year','prediction_year2_fish',
+           'observed_year2_fish','prediction_minus_observed_fish','seed','loss','nfev','status')
+    for label, rule, start, r in [('log_odds','free',initial,free),
+                                  ('log_odds','fixed',150,odds), ('counts','fixed',150,counts)]:
+        y = stock(2,r,600,start)
+        yield label, rule, start, r, y, OBS[2], y-OBS[2], '', '', '', ''
+    y = 600*network(2,p)[0]
+    yield ('network','penalised',600*network(0,p)[0],rate,y,OBS[2],y-OBS[2],
+           seed,loss,evaluations,status)
+
+
+def joint_errors(runs):
+    """Fit all three counts. Keep the exercise date out of the grid statistics."""
+    _, seed, p, r, _, _ = runs['joint'][0]
+    yield ('sample','year','seed','rate_per_year','network_fish','law_fitted_rate_fish',
+           'law_rate_one_fish','curve_error_fish','rate_error_fish','total_error_fish',
+           'fraction_residual_per_year')
+    for t in (*TEST, 2):
+        y, fitted, reference = 600*network(t,p)[0], stock(t,r), stock(t,1)
+        yield ('exercise_29' if t == 2 else 'grid',t,seed,r,y,fitted,reference,
+               y-fitted,fitted-reference,y-reference,residual(t,p,r))
+
+
+def export(folder,runs):
+    folder.mkdir(parents=True,exist_ok=False)
+    for name,rows in [('predictions.csv',middle_predictions),('errors.csv',joint_errors)]:
+        with (folder/name).open('x',encoding='utf-8',newline='') as f:
+            csv.writer(f,lineterminator='\n').writerows(rows(runs))
 
 
 def report(path):
@@ -249,13 +301,20 @@ def report(path):
                 print(f'withheld year {t}, {label}, rate {a:.9f}, predicted {pred:.6f}, signed error {pred-OBS[t]:+.6f}')
     print('Withheld RMS in fish, fixed log odds / exact in fish / network',*(f'{m.sqrt(ms(e)):.6f}' for e in errors))
 
+    return runs
+
 
 if __name__=='__main__':
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled to check the laboratory results. Omit -O and unset PYTHONOPTIMIZE.')
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--fit',type=Path,help='Fit all 25 cases and write a new coefficient file')
     mode.add_argument('--read',type=Path,help='Check a previous fit')
+    parser.add_argument('--export',type=Path,help='Create a new directory for the two comparison tables')
     args=parser.parse_args()
     if args.fit:
         train(args.fit)
-    report(args.fit or args.read or HERE/'runs.csv')
+    runs=report(args.fit or args.read or HERE/'runs.csv')
+    if args.export:
+        export(args.export,runs)

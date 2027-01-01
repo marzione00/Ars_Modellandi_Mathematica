@@ -10,6 +10,8 @@ Take the linear model $N'=120-0.4N$ from 100. The Euler value at step $j$ is $30
 
 [Check the four pages and the 23 records](check_transitions.py) with `python3 Revisione/Confronti/check_transitions.py`. Install Playwright and its Chromium browser first or point `CHROMIUM` to a local executable. The same test checks Q04.
 
+Run `python3 -B Revisione/Confronti/check_euler_languages.py` with R on the command path for the [cross-language check](check_euler_languages.py). It compares all 23 census rows, the 19 steps after the initial states, both two-step returns at 41 starting values and 840 slope residuals. For the delay experiment the two implementations must agree at **each** sample over 36 years. Delays of two and three years with 16 to 512 steps per year give 72,588 states across twelve grids, including their initial values.
+
 ## Conservation and numerical error
 
 [Two balances across Modules 03–06](balances.md) follows the dye concentration gap through the tank experiments and the transfer of energy in a resonant spring. Compare a true change in the system with a change caused by the update order or the time step.

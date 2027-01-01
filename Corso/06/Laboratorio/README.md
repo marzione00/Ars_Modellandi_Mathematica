@@ -1,6 +1,6 @@
 # Module 06 · Numerical experiments
 
-Open the [laboratory](../index.html#laboratory) or run `python3 Laboratorio/euler.py` and `Rscript Laboratorio/euler.R` from the module directory. The programs use the Python standard library and base R, respectively. Leave assertions enabled. Both implementations were written for this edition. For the state defect this edition uses computed minus exact. Lecture 11, p. 13, uses the opposite sign. Multiply its rate defect by the negative step size to obtain the state defect here. The [Python output](results.txt) provides comparison values. Add `--csv` to the Python command to regenerate [lake.csv](lake.csv).
+Open the [laboratory](../index.html#laboratory) or run `python3 Laboratorio/euler.py` and `Rscript Laboratorio/euler.R` from the module directory. The programs use the Python standard library and base R, respectively. Keep [lake.csv](lake.csv) beside the Python script for the check. To recreate a missing table, run the script with `--csv`. This option replaces the table. Both implementations were written for this edition. For the state defect this edition uses computed minus exact. Lecture 11, p. 13, uses the opposite sign. Multiply its rate defect by the negative step size to obtain the state defect here. The [Python output](results.txt) provides comparison values.
 
 ## Problem index
 

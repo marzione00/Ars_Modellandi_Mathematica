@@ -30,6 +30,7 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 - **09** · [Quantum computing from first principles](E09/README.md), with [128 page pairs](E09/pages.md), [56 study questions](E09/topics.md), meeting 14, the three measurement protocols and the initial slope in the lake model.
 - **10** · [A circuit for the logistic curve](E10/README.md), with [128 page pairs](E10/pages.md), [56 study questions](E10/topics.md), meeting 15, the weekly forecast and the annual census.
 - **11** · [Models and notation across modules](E11/README.md), covering the [spring and the tanks](Confronti/balances.md), nine transitions, all 28 steps on the seven paths and the signed differences in Q01.
+- **12** · [Laboratory calculations and exports](E12/README.md), covering the ten programs, the Python and R comparison, 62 fresh fits, the four predictions and the signed error tables.
 
 ## Reproducing the baseline
 

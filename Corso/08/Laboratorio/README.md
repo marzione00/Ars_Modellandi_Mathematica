@@ -40,9 +40,16 @@ Use only 282 and 518 at years one and three. Transform each count N to ln[N/(600
 | Interpolate two log odds | Implied | 0.981700 | 421.791367 |
 | Least squares in log odds | Fixed | 0.980407 | 421.872341 |
 | Least squares in fish | Fixed | 0.979910 | 421.747780 |
-| Joint network, seed 37 | Penalised | 0.980364 | 421.750310 |
+| Network without year two, seed 37 | Penalised | 0.980364 | 421.750310 |
 
 The direct count calculation solves the normal equation for the exact logistic trajectory by bisection between the individual rate estimates. The network fits the fractional counts and slopes together. Its initial stock can depart from 150. Only the omission of year three tests prediction after the last retained count. The other two predictions interpolate between the initial observation and year three.
+
+## Download the calculations
+
+Use `python3 Laboratorio/inverse.py --export tables` to create a new directory. Add `--read new.csv` to use your own coefficients. Each table reports the seed selected by training loss for its own set of counts.
+
+- [Four predictions](predictions.csv) uses the two outer counts. Compare `prediction_year2_fish` with 432. The two entries that round to 421.75 differ by about 0.00253 fish. The final row records the fitted initial count, the loss and the stopping status. Here status zero means the run used all 1,500 evaluations.
+- [Joint fit and Exercise 29](errors.csv) uses all three counts. Filter `sample` to `grid` for the 400 dates from 0.005 to 3.995 years. The final row gives year two separately. The curve error compares the network with the exact law at the fitted rate. The rate error compares that law with the generating law. Add the signed errors at each date before taking a root mean square. At 3.5 years the two terms have opposite signs. The last column measures the discrepancy in the derivative of the population fraction per year.
 
 ## Checks and precision
 
@@ -61,5 +68,3 @@ Lecture 13 reports 79.99737434 individuals at week four. The calculation in `inv
 | [Prediction error](../index.html#audit) | Compare years 1.985, 3.5 and 6. | 25–30, 32 |
 | [Unknown capacity](../index.html#habitat) | Match the same count under capacities of 500, 600 and 900. | 33–35 |
 | [Essex registers](../index.html#essex) | Change the spacing between observations from five to ten years. Check 1816 against the second fit. | 36–40 |
-
-Exercise 29 subtracts the three displayed stocks rounded to six decimal places. The browser rounds after subtraction. At year two this gives a total of 1.358224 fish in the browser and 1.358223 from the printed values.

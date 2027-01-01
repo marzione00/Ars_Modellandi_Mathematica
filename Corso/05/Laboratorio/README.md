@@ -1,6 +1,6 @@
 # Module 05 · Numerical laboratory
 
-Open the [five experiments](../index.html#laboratory) after extracting the archive. From the module directory run `python3 Laboratorio/laplace.py` to reproduce the [reference output](results.txt). Use `python3 Laboratorio/laplace.py --csv` to regenerate [releases.csv](releases.csv). The [program](laplace.py) uses the Python standard library. Leave assertions enabled.
+Open the [five experiments](../index.html#laboratory) after extracting the archive. From the module directory run `python3 Laboratorio/laplace.py` to reproduce the [reference output](results.txt). The [program](laplace.py) uses the Python standard library. Keep [releases.csv](releases.csv) beside the Python script for the check. To recreate a missing table, run the script with `--csv`. This option replaces the table.
 
 ## 1. Truncation error for exponential growth
 
