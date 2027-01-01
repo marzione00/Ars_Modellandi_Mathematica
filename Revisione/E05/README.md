@@ -1,5 +1,7 @@
 # E05 · Laplace transforms
 
+**Source follow-up.** [E15](../E15/README.md) compares the subsequently recovered teaching files. Statements about access below describe the material available during this review.
+
 [Study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/05/index.html) · [PDFs and topic index](../../Corso/05/Slide/Modulo_05/README.md) · [E00 baseline](../E00/README.md) · [First reading](../Modulo_05/README.md)
 
 ## Reading record

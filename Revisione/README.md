@@ -18,11 +18,11 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 ## Completed lots
 
 - **00** · Baseline inventory, editorial standards, prerequisites, notation, model parameters and initial source register.
-- **01** · [Complex numbers and iteration](Modulo_01/README.md), with [page evidence](Modulo_01/pages.md), [study questions](Modulo_01/topics.md) and a deferred historical source check.
-- **02** · [Initial values and first-order methods](Modulo_02/README.md), with [paired pages](Modulo_02/pages.md), [study questions](Modulo_02/topics.md) and a deferred check of three original files.
+- **01** · [Complex numbers and iteration](Modulo_01/README.md), with [page evidence](Modulo_01/pages.md), [study questions](Modulo_01/topics.md) and the source comparison subsequently completed in E15.
+- **02** · [Initial values and first-order methods](Modulo_02/README.md), with [paired pages](Modulo_02/pages.md), [study questions](Modulo_02/topics.md) and the three original files compared in E15.
 - **03** · [Riccati equations and oscillations](Modulo_03/README.md), with [paired pages](Modulo_03/pages.md), [76 questions](Modulo_03/topics.md) and meetings 5–6. The original linear equations file remains under Q07.
 - **04** · [Linear systems and the phase plane](Modulo_04/README.md), with [paired pages](Modulo_04/pages.md), [81 questions](Modulo_04/topics.md) and meetings 7–8. The original systems lecture remains under Q08.
-- **05** · [Laplace transforms](Modulo_05/README.md), with [paired pages](Modulo_05/pages.md), [80 questions](Modulo_05/topics.md) and meetings 9–10. The historical example pagination remains under Q09.
+- **05** · [Laplace transforms](Modulo_05/README.md), with [paired pages](Modulo_05/pages.md), [80 questions](Modulo_05/topics.md) and meetings 9–10. E15 verifies the example pagination under Q09.
 - **06** · [Euler’s method, error and stability](Modulo_06/README.md), with [128 paired pages](Modulo_06/pages.md), [56 questions](Modulo_06/topics.md) and meeting 11. The original Lecture 11 pages were recovered in lot 07.
 - **07** · [Physics-informed neural networks](Modulo_07/README.md), with [128 page pairs](Modulo_07/pages.md), [56 study questions](Modulo_07/topics.md), meeting 12 and a repeat of all fifteen annual fits.
 
@@ -33,6 +33,8 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 - **12** · [Laboratory calculations and exports](E12/README.md), covering the ten programs, the Python and R comparison, 62 fresh fits, the four predictions and the signed error tables.
 - **13** · [Timetable, exercises and assessment](E13/README.md), covering all 67 pages of the eight guides, 15 worksheets, 12 written questions and the separate variations.
 - **14** · [Portal, search, study paths and exports](E14/README.md), covering the two catalogues, 57 printed indexes and the 44 exercises without a separate study topic.
+
+- **15** · [Earlier lectures and historical references](E15/README.md), covering 693 slide and note pairs, 325 topics, the [historical page guide](../archivio/README.md) and the original weekly fits.
 
 ## Reproducing the baseline
 

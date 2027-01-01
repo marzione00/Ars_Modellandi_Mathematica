@@ -1,5 +1,7 @@
 # E04 · Linear systems and the phase plane
 
+**Source follow-up.** [E15](../E15/README.md) compares the subsequently recovered teaching files. Statements about access below describe the material available during this review.
+
 [Course unit](../../Corso/04/README.md) · [Paired pages](pages.md) · [Study questions and answers](topics.md) · [Exercise changes](exercises.csv) · [Retained passages](retained.csv) · [First reading](../Modulo_04/README.md)
 
 ## Two lakes at the first census

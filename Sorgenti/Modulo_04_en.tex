@@ -65,7 +65,7 @@
     x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
   \begin{pgfinterruptboundingbox}
 }{\end{pgfinterruptboundingbox}\end{tikzpicture}}
-% \Scrivi[anchor]{x}{y}{size}{color}{text}
+% \Scrivi[anchor]{x}{y}{size}{colour}{text}
 \newcommand{\Scrivi}[6][west]{%
   \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
 \newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
@@ -200,18 +200,18 @@
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 04. Bernoulli, Riccati and homogeneous equations},
   pdfsubject={Nonlinear growth, filtering and scale invariance. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{04}
 \newcommand{\IndiceParte}{page3}
 \newcommand{\NomeParte}{Case 01}
-\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Bernoulli_e_riccati/BernoulliandRiccatiV2/BernoulliandRiccati.pdf}
-\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO}
+\newcommand{\SourceCourse}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md\#substitutions}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones}
 \newcommand{\BernURL}{https://tutorial.math.lamar.edu/classes/de/bernoulli.aspx}
 \newcommand{\SubURL}{https://tutorial.math.lamar.edu/classes/de/substitutions.aspx}
 \newcommand{\SolowURL}{https://doi.org/10.2307/1884513}
 \newcommand{\GrowthURL}{https://doi.org/10.1093/jxb/10.2.290}
 \newcommand{\FilterURL}{https://eceweb1.rutgers.edu/~gajic/pdffiles/519KalmanFiltering/KalmanBucy1961.pdf}
-\newcommand{\CourseThree}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Slide/Modulo_03/Modulo_03_en.pdf}
+\newcommand{\CourseThree}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf}
 \newcommand{\TeachingNote}[3]{%
  \note{\textbf{Notes}\par\smallskip
  \textbullet\enspace #1\par\medskip
@@ -262,16 +262,16 @@ Suppose two lakes have the same carrying capacity of 600 fish. In the absence of
 The lakes differ by only 100 fish, yet their initial rates have opposite signs. Compare recruitment with the catch.}
 \TeachingNote{Use years for time and fish for the stock. Treat catches as a continuous flow. These are illustrative rates, and the model ends if the stock reaches zero.}
 {First draw the recruitment curve without the quota. It reaches 90 fish per year at a stock of 300. Add the horizontal line at 80 and ask where it intersects the curve.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
-% SLIDE [m04:003] How much does the starting stock matter?
+% SLIDE [m04:003] Initial growth in the two lakes
 \renewcommand{\ParteCorrente}{TWO LAKES WITH ONE QUOTA}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{How much does the starting stock matter?}{ammfour3}
-\begin{frame}{How much does the starting stock matter?}
+\pdfbookmark[2]{Initial growth in the two lakes}{ammfour3}
+\begin{frame}{Initial growth in the two lakes}
 \hypertarget{page3}{}
 \Testata{3}{\insertframetitle}
 \Esempio{%
@@ -281,7 +281,7 @@ At 150 fish the lake adds 67.5 fish per year before fishing. At 250 it adds 87.5
 The initial rates are $-12.5$ and $+7.5$ fish per year. Both rates change as the stock changes.}
 \TeachingNote{Straight-line estimates give 12 years to exhaustion and about 13.33 years to reach 350. Keep these estimates for comparison with the exact answers on slides 49 and 50.}
 {Ask students to try $1/N$ as in Module 03. The fixed catch contributes $80/N^2$ to its derivative, leaving a quadratic term in the reciprocal.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
@@ -381,12 +381,12 @@ The transformed solution is negative for $0<x<4/5$. No real square root exists t
 \end{frame}
 
 
-% SLIDE [m04:009] Where does the upper branch end?
+% SLIDE [m04:009] The left endpoint of the positive branch
 \renewcommand{\ParteCorrente}{AN ENDPOINT AT ZERO}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{Where does the upper branch end?}{ammfour9}
-\begin{frame}{Where does the upper branch end?}
+\pdfbookmark[2]{The left endpoint of the positive branch}{ammfour9}
+\begin{frame}{The left endpoint of the positive branch}
 \hypertarget{page9}{}
 \Testata{9}{\insertframetitle}
 \Esempio{%
@@ -495,12 +495,12 @@ With $s=0.6$, $\delta=0.2$ and $\alpha=1/2$, the transformed target is 3 and the
 \end{frame}
 
 
-% SLIDE [m04:015] Which gap halves first?
+% SLIDE [m04:015] Half-lives of two different gaps
 \renewcommand{\ParteCorrente}{CAPITAL GAPS AND INITIAL DATA}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{Which gap halves first?}{ammfour15}
-\begin{frame}{Which gap halves first?}
+\pdfbookmark[2]{Half-lives of two different gaps}{ammfour15}
+\begin{frame}{Half-lives of two different gaps}
 \hypertarget{page15}{}
 \Testata{15}{\insertframetitle}
 \Esempio{%
@@ -514,12 +514,12 @@ At $t=10\ln2$ the stock is 4. Its original gap of 8 has fallen to 5. The capital
 \end{frame}
 
 
-% SLIDE [m04:016] Can growth start from zero?
+% SLIDE [m04:016] Delayed growth from zero capital
 \renewcommand{\ParteCorrente}{CAPITAL GAPS AND INITIAL DATA}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{Can growth start from zero?}{ammfour16}
-\begin{frame}{Can growth start from zero?}
+\pdfbookmark[2]{Delayed growth from zero capital}{ammfour16}
+\begin{frame}{Delayed growth from zero capital}
 \hypertarget{page16}{}
 \Testata{16}{\insertframetitle}
 \Esempio{%
@@ -622,7 +622,7 @@ The positive equilibrium is $D_*=(r/a)^{1/(\gamma-1)}$. Debt below it grows and 
 Take $w=D^{1-\gamma}$ for $D>0$. Apply the chain rule before moving any terms.
 \Equazione{w'=(1-\gamma)(rw-a).}For $\gamma=2$ the variable is $1/D$. What sign should the surplus contribute to its derivative?%
 }{\Grafico{21}}{%
-The correct linear equation is $w'+(\gamma-1)rw=(\gamma-1)a$. A larger surplus increases the reciprocal of debt.}
+The chain rule gives $w'+(\gamma-1)rw=(\gamma-1)a$. At fixed debt a larger surplus raises the rate of change of $1/D$.}
 \TeachingNote{The two minus signs cancel. At $w=a/r$ the derivative must vanish. This gives a second check independently of the algebra.}
 {For $r=0.2$, $a=0.04$ and $\gamma=2$, $w'=0.04-0.2w$. At $D=2$ the derivative is $-0.06$, consistent with $D'=0.24$.}
 {\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 21–25.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 59–63.}
@@ -639,7 +639,7 @@ The correct linear equation is $w'+(\gamma-1)rw=(\gamma-1)a$. A larger surplus i
 \Testata{22}{\insertframetitle}
 \Esempio{%
 For $r=0.2$, $a=0.04$ and $\gamma=2$ the equilibrium is 5. With $D(0)=2$,
-\Equazione{\frac1{D(t)}=0.2+0.3e^{-0.2t}.}When does debt first reach 4? What changes if the initial level is 8?%
+\Equazione{\frac1{D(t)}=0.2+0.3e^{-0.2t}.}Find the first time $D=4$ and test whether a path from $D(0)=8$ can reach that level.%
 }{\Grafico{22}}{%
 Setting $1/D=0.25$ gives $t=5\ln6\approx8.96$ years. From 8 the stock falls toward 5 and never reaches 4.}
 \TeachingNote{For $D(0)=8$, the coefficient of the exponential is $1/8-1/5=-0.075$. The transformed value increases toward $0.2$ from below.}
@@ -686,12 +686,12 @@ For $\nu=2$ the time is $\ln(6.4)/0.6\approx3.09$ years. For $\nu=1$ it is $\ln4
 \end{frame}
 
 
-% SLIDE [m04:025] At which stock is recruitment greatest?
+% SLIDE [m04:025] Stock at peak recruitment
 \renewcommand{\ParteCorrente}{PEAK RECRUITMENT}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{At which stock is recruitment greatest?}{ammfour25}
-\begin{frame}{At which stock is recruitment greatest?}
+\pdfbookmark[2]{Stock at peak recruitment}{ammfour25}
+\begin{frame}{Stock at peak recruitment}
 \hypertarget{page25}{}
 \Testata{25}{\insertframetitle}
 \Esempio{%
@@ -720,7 +720,7 @@ Return to the lake with $N'=0.6N-0.001N^2-80$. For $N>0$, let $z=1/N$.
 The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will give us a better choice of variable.}
 \TeachingNote{To work with smaller coefficients in the next part, measure the population in hundreds. Multiplying the state by a constant changes coefficients but preserves the time scale.}
 {Ask students to find a nonzero solution they already know. An intersection of the recruitment curve and the catch line is a constant solution.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
@@ -838,12 +838,12 @@ The lower solution approaches 1 from below. The upper solution moves away and di
 \end{frame}
 
 
-% SLIDE [m04:033] Can a solution continue past a pole?
+% SLIDE [m04:033] The two branches at a pole
 \renewcommand{\ParteCorrente}{A REPEATED EQUILIBRIUM}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{Can a solution continue past a pole?}{ammfour33}
-\begin{frame}{Can a solution continue past a pole?}
+\pdfbookmark[2]{The two branches at a pole}{ammfour33}
+\begin{frame}{The two branches at a pole}
 \hypertarget{page33}{}
 \Testata{33}{\insertframetitle}
 \Esempio{%
@@ -1010,12 +1010,12 @@ Here $q$ is the process noise intensity and $R>0$ is the observation noise inten
 \end{frame}
 
 
-% SLIDE [m04:042] How much weight should an observation receive?
+% SLIDE [m04:042] The gain that minimises the variance rate
 \renewcommand{\ParteCorrente}{THE KALMAN–BUCY GAIN}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{How much weight should an observation receive?}{ammfour42}
-\begin{frame}{How much weight should an observation receive?}
+\pdfbookmark[2]{The gain that minimises the variance rate}{ammfour42}
+\begin{frame}{The gain that minimises the variance rate}
 \hypertarget{page42}{}
 \Testata{42}{\insertframetitle}
 \Esempio{%
@@ -1029,12 +1029,12 @@ The quadratic in $L$ has derivative $-2cP+2LR$. Its minimum occurs at $L=cP/R$.}
 \end{frame}
 
 
-% SLIDE [m04:043] Which root can be a variance?
+% SLIDE [m04:043] The admissible equilibrium variance
 \renewcommand{\ParteCorrente}{THE KALMAN–BUCY GAIN}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{Which root can be a variance?}{ammfour43}
-\begin{frame}{Which root can be a variance?}
+\pdfbookmark[2]{The admissible equilibrium variance}{ammfour43}
+\begin{frame}{The admissible equilibrium variance}
 \hypertarget{page43}{}
 \Testata{43}{\insertframetitle}
 \Esempio{%
@@ -1082,7 +1082,7 @@ Measure the stock $n=N/100$ in hundreds of fish. Keep the original growth rate a
 The stock approaches 700 fish. At that level the lake loses 70 fish per year naturally and the inflow replaces them.}
 \TeachingNote{The original carrying capacity describes a closed population. An external supply can sustain a higher stock. The root $n=-1$ has no demographic interpretation.}
 {The stable positive root gives a particular solution for the reciprocal substitution. The next slide uses a ratio of distances to both roots.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
@@ -1101,7 +1101,7 @@ For $0\le n<7$ define $z=(7-n)/(n+1)$. Differentiation gives
 At $n=5$ the ratio is $1/3$. Solving $3e^{-0.8t}=1/3$ gives $t=\ln9/0.8\approx2.75$ years.}
 \TeachingNote{The ratio can be written as $-1+8/(n+1)$, an affine change of the reciprocal difference from the negative root. Its inverse is $n=(7-z)/(1+z)$.}
 {Explain why a negative equilibrium can be used algebraically without treating negative fish counts as measurements.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
@@ -1118,9 +1118,9 @@ Return to the opening lakes. With $n=N/100$ the rate is
 \Equazione{n'=0.6n-0.1n^2-0.8=0.1(n-2)(4-n).}Find the sign in each interval separated by 2 and 4. Which stocks can recover after a small loss?%
 }{\Grafico{47}}{%
 A stock of 200 fish is an unstable threshold. A stock of 400 fish is a stable equilibrium.}
-\TeachingNote{In a neighbourhood of 2 the derivative of the rate is $+0.2$. Near 4 it is $-0.2$. Compare with the linear models from Module 03.}
+\TeachingNote{Differentiate the rate $F(n)$. Since $F'(n)=0.6-0.2n$, the slopes at $n=2$ and $n=4$ are $+0.2$ and $-0.2$ per year respectively.}
 {A stock above 400 falls toward 400. A stock below 200 falls toward zero. Stop harvesting when the stock reaches zero.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
@@ -1139,16 +1139,16 @@ For $2<n<4$, set $z=(n-2)/(4-n)$. Then
 The inverse is $n=(2+4z)/(1+z)$. Increasing $z$ moves the stock toward 400 fish.}
 \TeachingNote{This ratio is $-1+2/(4-n)$. It is a shifted and scaled reciprocal difference from the stable root.}
 {Use the units consistently. In the equation for $n$, a unit is one hundred fish. In the graph the vertical axis is the dimensionless ratio.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
-% SLIDE [m04:049] When will the second lake reach 350 fish?
+% SLIDE [m04:049] Recovery from 250 to 350 fish
 \renewcommand{\ParteCorrente}{RECOVERY AND DEPLETION TIMES}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{When will the second lake reach 350 fish?}{ammfour49}
-\begin{frame}{When will the second lake reach 350 fish?}
+\pdfbookmark[2]{Recovery from 250 to 350 fish}{ammfour49}
+\begin{frame}{Recovery from 250 to 350 fish}
 \hypertarget{page49}{}
 \Testata{49}{\insertframetitle}
 \Esempio{%
@@ -1158,16 +1158,16 @@ At 350 fish the ratio $(n-2)/(4-n)$ equals 3. It began at $1/3$.
 The exact time is 10.99 years. The initial rate predicts 13.33 years because it misses faster growth near 300 fish.}
 \TeachingNote{Net growth peaks at ten fish per year at a stock of 300. At 250 and 350 the rates are equal. Between these levels they exceed the initial rate.}
 {The logarithm of the ratio changes linearly with time. The two halves of the journey each take $5\ln3$ years.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
-% SLIDE [m04:050] When must the first lake stop fishing?
+% SLIDE [m04:050] Time to depletion from 150 fish
 \renewcommand{\ParteCorrente}{RECOVERY AND DEPLETION TIMES}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{When must the first lake stop fishing?}{ammfour50}
-\begin{frame}{When must the first lake stop fishing?}
+\pdfbookmark[2]{Time to depletion from 150 fish}{ammfour50}
+\begin{frame}{Time to depletion from 150 fish}
 \hypertarget{page50}{}
 \Testata{50}{\insertframetitle}
 \Esempio{%
@@ -1177,7 +1177,7 @@ At 150 fish the same ratio starts at $-1/5$. It reaches $-1/2$ at zero fish.
 The stock reaches zero after $5\ln(5/2)\approx4.58$ years. The straight-line estimate was 12 years.}
 \TeachingNote{The ratio equation holds below 2 as well. A negative transformed coordinate represents a perfectly valid stock until the physical boundary is reached.}
 {The formula can be continued mathematically into negative populations. The plotted stock stops at its first zero. Ask how an effort-based rule would change this conclusion.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
@@ -1323,7 +1323,7 @@ The pole occurs at $x=e$. The coefficients remain regular there. The interval co
 \Testata{58}{\insertframetitle}
 \Esempio{%
 For $y'=y/(x+y)$ the slope is undefined on $y=-x$. On $x>0$, write $y=xv$.
-\Equazione{xv'=\frac{v}{1+v}-v=-\frac{v^2}{1+v}.}Which ratio gives an invariant ray, and which one makes the equation meaningless?%
+\Equazione{xv'=\frac{v}{1+v}-v=-\frac{v^2}{1+v}.}Check $v=0$ and $v=-1$ in the original equation.%
 }{\Grafico{58}}{%
 The ratio 0 gives the solution $y=0$. The ratio $-1$ is forbidden because the denominator vanishes.}
 \TeachingNote{The slope field changes abruptly on the two sides of the diagonal. Avoid drawing a segment on the diagonal itself.}
@@ -1351,12 +1351,12 @@ The implicit curve is $x=y(1+\ln y)$ on the positive branch. At $(1,1)$ its slop
 \end{frame}
 
 
-% SLIDE [m04:060] Where does the inverse fail?
+% SLIDE [m04:060] A vertical tangent on the negative branch
 \renewcommand{\ParteCorrente}{AN IMPLICIT TURNING POINT}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{Where does the inverse fail?}{ammfour60}
-\begin{frame}{Where does the inverse fail?}
+\pdfbookmark[2]{A vertical tangent on the negative branch}{ammfour60}
+\begin{frame}{A vertical tangent on the negative branch}
 \hypertarget{page60}{}
 \Testata{60}{\insertframetitle}
 \Esempio{%
@@ -1438,7 +1438,7 @@ At $v=0$ we obtain $(1,0)$. The parametrisation gives the whole curve for $x>0$.
 \Testata{64}{\insertframetitle}
 \Esempio{%
 Consider the scale-invariant equation
-\Equazione{y'=\frac yx-\frac xy,\qquad x>0,\quad y\ne0.}The two terms are dimensionless if the coordinates have the same unit. Set $v=y/x$. What remains after subtracting $v$?%
+\Equazione{y'=\frac yx-\frac xy,\qquad x>0,\quad y\ne0.}The two terms are dimensionless if the coordinates have the same unit. Set $v=y/x$. Substitute $y'=v+xv'$ and isolate $xv'$.%
 }{\Grafico{64}}{%
 We have $xv'=-1/v$. Along a positive branch the ratio decreases even where the height increases.}
 \TeachingNote{Two points on a ray see the same slope. The reciprocal term excludes the horizontal axis, so no solution may be continued through a zero of $y$.}
@@ -1576,16 +1576,16 @@ Start again with 250 fish. Choose an annual catch proportional to the current st
 The new equilibrium is 280 fish. The stock starts with the same slope as under the fixed quota but never reaches 350.}
 \TeachingNote{The exact solution through 250 is $280/[1+0.12e^{-0.28t}]$. At the same opening count both rules remove 80 fish per year. Later the proportional rule takes more as the stock grows.}
 {Apply the same effort rate to a stock of 150. It initially removes only 48 fish per year, allowing a positive initial change of 19.5 fish per year.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
-% SLIDE [m04:072] What should the next survey measure?
+% SLIDE [m04:072] Stock and catch at the next survey
 \renewcommand{\ParteCorrente}{COMPARING TWO FISHING RULES}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{What should the next survey measure?}{ammfour72}
-\begin{frame}{What should the next survey measure?}
+\pdfbookmark[2]{Stock and catch at the next survey}{ammfour72}
+\begin{frame}{Stock and catch at the next survey}
 \hypertarget{page72}{}
 \Testata{72}{\insertframetitle}
 \Esempio{%
@@ -1595,7 +1595,7 @@ With an initial count of 250, both fishing rules predict a gain of 7.5 fish per 
 Record the catch and the stock at the same time. A fixed quota predicts 80 fish per year. The proportional rule predicts about 87 at year five.}
 \TeachingNote{For the quota use $z=e^{0.2t}/3$ and $N=100(2+4z)/(1+z)$. For the proportional rule use $280/(1+0.12e^{-0.28t})$. The initial agreement does not persist.}
 {A fixed catch also creates the lower threshold of 200 fish. In a survey, record uncertainty in the count and check whether the estimated stock is close to that threshold.}
-{\href{\CourseThree}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
+{\href{\CourseThree\#page=25}{Module 03, slides 25–30.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1–2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
 
@@ -1624,7 +1624,7 @@ Record the catch and the stock at the same time. A fixed quota predicts 80 fish 
 \VoceIndice{669}{592}{page25}{14}{Peak recruitment}{25}
 \end{PaginaACQ}
 \TeachingNote{Compare the zero solution in the fractional-power example with the delayed solutions of the capital model. A change of variable may omit an entire family at zero.}
-{Each entry opens the first slide for that topic. The study guide includes a question and a worked answer. Slide numbers and note numbers match.}
+{At $y=0$ the derivative of $|y|^{4/3}$ exists. For $\sqrt{k}$ the slope becomes unbounded as $k$ approaches zero. Check the delayed solution on slide 16 at the joining time.}
 {\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 4–25.}}
 \end{frame}
 
@@ -1654,7 +1654,7 @@ Record the catch and the stock at the same time. A fixed quota predicts 80 fish 
 \VoceIndice{669}{592}{page49}{28}{Recovery and depletion times}{49}
 \end{PaginaACQ}
 \TeachingNote{Distinguish a missing particular solution from an inadmissible equilibrium. In the filtering example the negative root cannot represent a variance.}
-{Each entry opens the first slide for that topic. The study guide includes a question and a worked answer. Slide numbers and note numbers match.}
+{For the variance on slide 43, substitute both roots into the rate law. Use $P=\mathbb E[e_t^2]$ to decide which one can describe the estimate.}
 {\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 26–46.}}
 \end{frame}
 
@@ -1683,7 +1683,7 @@ Record the catch and the stock at the same time. A fixed quota predicts 80 fish 
 \VoceIndice{669}{526}{page71}{41}{Comparing two fishing rules}{71}
 \end{PaginaACQ}
 \TeachingNote{For a homogeneous field, compare the tangent slope with the ratio of the coordinates. Return to the lakes to check which model permits recovery from a small stock.}
-{Each entry opens the first slide for that topic. The study guide includes a question and a worked answer. Slide numbers and note numbers match.}
+{At a count of 150 fish the proportional rule removes 48 fish per year. Compare that catch with recruitment of 67.5 and with the fixed quota of 80.}
 {\href{\SourceCourse}{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 47–65.}}
 \end{frame}
 
@@ -1697,7 +1697,7 @@ Record the catch and the stock at the same time. A fixed quota predicts 80 fish 
 \hypertarget{page76}{}
 \Testata{76}{\insertframetitle}
 \begin{PaginaACQ}
-\SourceRow{186}{AMM 03}{\href{\CourseThree}{Linear differential equations, growth and fishing rules}}{2}{p. 02}
+\SourceRow{186}{AMM 03}{\href{\CourseThree\#page=25}{Linear differential equations, growth and fishing rules}}{2}{p. 02}
 \SourceRow{240}{Lamar}{\href{\BernURL}{Paul Dawkins, Bernoulli Differential Equations}}{5}{p. 05}
 \SourceRow{294}{1956}{\href{\SolowURL}{Robert M. Solow, A Contribution to the Theory of Economic Growth}}{13}{p. 13}
 \SourceRow{348}{1959}{\href{\GrowthURL}{F. J. Richards, A Flexible Growth Function for Empirical Use}}{23}{p. 23}
@@ -1730,7 +1730,7 @@ Record the catch and the stock at the same time. A fixed quota predicts 80 fish 
 \SourceRow{456}{2.1}{Population growth and carrying capacity}{23}{p. 23}
 \SourceRow{510}{2.2}{Constant removal and population thresholds}{47}{p. 47}
 \Scrivi{52}{575}{21}{secondario}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th edition.}
-\Scrivi{52}{607}{20}{secondario}{The left column gives textbook sections. \hyperlink{page78}{Select here for the original lecture and its worked examples.}}
+\Scrivi{52}{607}{20}{secondario}{The left column gives textbook sections. \hyperlink{page78}{Compare the original examples with the pages in this edition.}}
 \end{PaginaACQ}
 \TeachingNote{In the textbook, compare Examples 2 and 4 of section 1.6. Both lead to the same implicit curve through different variables.}
 {For Riccati equations, first check the proposed particular solution by differentiation. Use problem 63 to derive the linear equation for the reciprocal difference.}
@@ -1754,7 +1754,7 @@ Record the catch and the stock at the same time. A fixed quota predicts 80 fish 
 \SourceRow{402}{40–46}{Estimation error and the Kalman–Bucy filter}{40}{p. 40}
 \SourceRow{456}{48–57}{Scale invariance and implicit solutions}{51}{p. 51}
 \SourceRow{510}{58–65}{Rationalisation and reciprocal ratios}{61}{p. 61}
-\Scrivi{52}{575}{21}{secondario}{\href{\SourceCourse}{M. De Corato, Bernoulli, Riccati and Homogeneous ODEs, 1 March 2026. Open the original lecture.}}
+\Scrivi{52}{575}{21}{secondario}{\href{\SourceCourse}{M. De Corato, Bernoulli, Riccati and Homogeneous ODEs, 1 March 2026. Source and page guide.}}
 \Scrivi{52}{607}{20}{secondario}{Left column, pages in the original lecture. Right column, pages in this edition. \hyperlink{page2}{Return to the two lakes.}}
 \end{PaginaACQ}
 \TeachingNote{Each of the three parts contains the five original examples. The additional population models connect their substitutions to the questions from Module 03.}

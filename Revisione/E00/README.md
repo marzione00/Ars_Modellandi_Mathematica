@@ -12,17 +12,18 @@ The scan covers 254 source files. It gives a list of passages for a reader to in
 
 | Lot | Subject | Slides | Questions in titles at E00 | Current | Second reading |
 | --- | --- | ---: | ---: | ---: | --- |
-| E01 | Complex numbers and iteration | 106 | 4 | 0 | [Completed](../E01/README.md). Historical source Q06 outstanding |
-| E02 | Initial values and first-order methods | 134 | 19 | 0 | [Completed](../E02/README.md). Historical sources Q07 outstanding |
-| E03 | Riccati equations and oscillations | 141 | 22 | 0 | [Completed](../E03/README.md). Historical source Q07 outstanding |
-| E04 | Linear systems and the phase plane | 155 | 37 | 0 | [Completed](../E04/README.md). Historical source Q08 outstanding |
-| E05 | Laplace transforms | 153 | 47 | 0 | [Pilot completed](../E05/README.md). Historical source Q09 outstanding |
+| E01 | Complex numbers and iteration | 106 | 4 | 0 | [Completed](../E01/README.md). Q06 checked on the recovered copy in [E15](../E15/README.md) |
+| E02 | Initial values and first-order methods | 134 | 19 | 0 | [Completed](../E02/README.md). Q07 checked on the recovered copy in [E15](../E15/README.md) |
+| E03 | Riccati equations and oscillations | 141 | 22 | 0 | [Completed](../E03/README.md). Q07 checked on the recovered copy in [E15](../E15/README.md) |
+| E04 | Linear systems and the phase plane | 155 | 37 | 0 | [Completed](../E04/README.md). Q08 checked on the recovered copy in [E15](../E15/README.md) |
+| E05 | Laplace transforms | 153 | 47 | 0 | [Pilot completed](../E05/README.md). Q09 checked on the recovered copy in [E15](../E15/README.md) |
 | E06 | Euler’s method, error and stability | 106 | 5 | 0 | [Completed](../E06/README.md). Lecture 11 located under Q10 |
 | E07 | Physics-informed neural networks | 106 | 5 | 0 | [Completed](../E07/README.md). [Weekly forward calculation reproduced with M10 coefficients](../Confronti/README.md) |
-| E08 | Forward and inverse problems | 106 | 9 | 0 | [Combined readings](../E08/README.md). Original weekly inverse weights unavailable |
+| E08 | Forward and inverse problems | 106 | 9 | 0 | [Combined readings](../E08/README.md). Original weekly inverse fit reproduced in [E15](../Confronti/README.md) |
 | E09 | Quantum computing from first principles | 106 | 7 | 0 | [Combined readings](../E09/README.md). Lecture 14 and ACQ 02–03 checked |
 | E10 | A circuit for the logistic curve | 106 | 5 | 0 | [Combined readings](../E10/README.md). Lecture 15 and the 22 AMM fits checked |
 | **Current course** | | **1,219** | **160** | **0** | |
+| E15 | Earlier English edition | 693 | 117 | 0 | [Source comparisons](../E15/README.md) |
 
 ## Editorial decisions
 
@@ -50,7 +51,7 @@ Use the [severity definitions](../00_Editorial_standards.md), [notation](../01_N
 | 5 | Rebuild and compare PDFs. Open all study links and diagrams, try wrong answers and run numerical checks. | Page differences, working anchors and test output |
 | 6 | Read the corrected sequence again. Compare the distributed files with their sources. | Module report, page and topic registers and open items |
 
-## Cross-module decisions still to check
+## Cross-module decisions
 
 | Lot | Location | Test |
 | --- | --- | --- |
@@ -60,7 +61,7 @@ Use the [severity definitions](../00_Editorial_standards.md), [notation](../01_N
 | [E12 checked](../E12/README.md) | M08 pp. 59–60, Exercise 29 and laboratory output | Identify the sampling interval and distinguish sums of errors from errors at one observation. |
 | [E13 checked](../E13/README.md) | Meetings 1–15 and the eight handouts | Solve each sheet from its printed data. Check variants and marking instructions against the matching web task. |
 | [E14 checked](../E14/README.md) | Navigation, search, study paths and exported material | Review the 24 original instances of “Select a title to revisit the calculation.” in M07–M10. E07–E10 replaced all 24. Check their public destinations again. Put navigation where it is needed and supply a mathematical check where a note is empty. |
-| E15 | Earlier lectures, historical page mappings and source links | Resolve the outstanding source questions separately. Keep the evidence for different editions distinct. |
+| [E15 checked](../E15/README.md) | Earlier lectures, historical page mappings and source links | Resolve the outstanding source questions separately. Keep the evidence for different editions distinct. |
 | E16 | Course in teaching order | Recheck every open issue against a named edition, compare the released archive, and verify the deployed links. |
 
 ## Reproducing the scan
@@ -78,3 +79,5 @@ python3 Revisione/E00/audit.py --check --write /tmp/amm-current.csv
 The scanner reads TeX frames, notes, exercise and figure sources, topic JSON, guide records, Markdown, HTML and selected strings in scripts. It skips generated search and topic mirrors. It locates question headings, stock openings, empty summaries, emphasis, rhetorical contrasts, usage variants and repeated wording. Exact repetitions in teaching records are reported from nine words at three addresses or seven words at five addresses. A passage can have more than one flag. Source fields, citations and technical terms need a reader’s judgement. Code strings and LaTeX fragments are only approximations of the rendered text. The scan cannot establish authorship, correctness or complete coverage.
 
 The reference file contains 1,282 flags. The count fell to 1,193 after E05, 1,178 after E01, 1,106 after E02, 1,057 after E03, 977 after E04, 900 after E06, 818 after E07, 707 after E08, 651 after E09 and 593 after E10 across both editions and the guide. E01 retains the two [cover credits](../E01/retained.csv). The 100 retained pilot flags are all repetitions with [recorded reasons](../E05/retained.csv). The standard course check reports new passages as warnings. It checks the pilot’s topic titles, printed index and class exercises. In E01 it compares the 106 PDF bookmark declarations with the catalogue, all 49 study ranges with the indexed pages and 17 shared exercise drawings with their slide links. E02 keeps [twelve entries](../E02/retained.csv). The check covers all 134 bookmarks, 70 topic ranges and the five shared fields of each of the 16 board exercises. E03 keeps [three entries](../E03/retained.csv). It checks 141 bookmarks, 76 topic ranges and the same five fields for 16 board exercises. E04 keeps [five entries](../E04/retained.csv). It checks 155 bookmarks, 81 study ranges and the corresponding fields of 16 board exercises. E06 retains [15 entries](../E06/retained.csv). It checks 106 bookmarks, 56 study ranges and five shared fields in each of 16 board problems. E07 keeps [34 entries](../E07/retained.csv) for credits, sources and shared checks. The index and board checks now also cover the 106 pages and 56 topics in E07. E08 retains [40 entries](../E08/retained.csv). The check covers 106 bookmarks, 56 topic ranges and the five shared fields of all 16 board problems. E09 retains [22 entries](../E09/retained.csv). The check covers the same numbers of bookmarks, topics and board problems as E08. E10 retains [33 entries](../E10/retained.csv). Its 106 bookmarks, 56 study topics and 16 board problems follow the same checks. The reference file remains unchanged.
+
+E15 leaves 400 flags, comprising 393 repeats and seven usage checks. The [134 decisions](../E15/retained.csv) for the earlier course and portal now replace their initial scan as the comparison set. The earlier editions and current course together had 277 question headings. Questions remain in exercises and in prompts that ask for a prediction or explanation.

@@ -1,0 +1,135 @@
+area,file,location,code,excerpt,decision
+Earlier,Sorgenti/Modulo_01_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the source lecturer on every cover.
+Earlier,Sorgenti/Modulo_02_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the source lecturer on every cover.
+Earlier,Sorgenti/Modulo_02_en.tex,p47/note,usage,"https://math.uchicago.edu/~shmuel/Modeling/Malthus,\%20An\%20essay\%20on\%20the\%20principle\%20of\%20population.pdf",Keep the percent-encoded title in the source URL.
+Earlier,Sorgenti/Modulo_02_en.tex,p76/body,usage,"https://math.uchicago.edu/~shmuel/Modeling/Malthus,\%20An\%20essay\%20on\%20the\%20principle\%20of\%20population.pdf",Keep the percent-encoded title in the source URL.
+Earlier,Sorgenti/Modulo_03_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the source lecturer on every cover.
+Earlier,Sorgenti/Modulo_03_en.tex,p107/body,repeat,Compare the original examples with the pages in this edition.,Distinguish the two columns of the comparison table in each lecture.
+Earlier,Sorgenti/Modulo_03_en.tex,p108/body,repeat,"Left column, pages in the original lecture.",Identify the pagination of the original in each concordance.
+Earlier,Sorgenti/Modulo_03_en.tex,p4/note,repeat,Select a part title to open its first slide.,Give keyboard and mouse users the same starting point in each contents page.
+Earlier,Sorgenti/Modulo_03_en.tex,p90/note,repeat,The continuous model and numerical targets are classroom examples.,Distinguish the classroom model from population records on each page.
+Earlier,Sorgenti/Modulo_03_en.tex,p91/note,repeat,The continuous model and numerical targets are classroom examples.,Distinguish the classroom model from population records on each page.
+Earlier,Sorgenti/Modulo_03_en.tex,p92/note,repeat,The continuous model and numerical targets are classroom examples.,Distinguish the classroom model from population records on each page.
+Earlier,Sorgenti/Modulo_03_en.tex,p93/note,repeat,The continuous model and numerical targets are classroom examples.,Distinguish the classroom model from population records on each page.
+Earlier,Sorgenti/Modulo_03_en.tex,p94/note,repeat,The continuous model and numerical targets are classroom examples.,Distinguish the classroom model from population records on each page.
+Earlier,Sorgenti/Modulo_03_en.tex,p95/note,repeat,The continuous model and numerical targets are classroom examples.,Distinguish the classroom model from population records on each page.
+Earlier,Sorgenti/Modulo_03_en.tex,p96/note,repeat,The continuous model and numerical targets are classroom examples.,Distinguish the classroom model from population records on each page.
+Earlier,Sorgenti/Modulo_04_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the source lecturer on every cover.
+Earlier,Sorgenti/Modulo_04_en.tex,p13/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth.",Preserve the title and year of the source on the pages where it is used.
+Earlier,Sorgenti/Modulo_04_en.tex,p14/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth.",Preserve the title and year of the source on the pages where it is used.
+Earlier,Sorgenti/Modulo_04_en.tex,p15/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth.",Preserve the title and year of the source on the pages where it is used.
+Earlier,Sorgenti/Modulo_04_en.tex,p16/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth.",Preserve the title and year of the source on the pages where it is used.
+Earlier,Sorgenti/Modulo_04_en.tex,p23/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use.",Credit the growth function on each relevant page.
+Earlier,Sorgenti/Modulo_04_en.tex,p24/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use.",Credit the growth function on each relevant page.
+Earlier,Sorgenti/Modulo_04_en.tex,p25/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use.",Credit the growth function on each relevant page.
+Earlier,Sorgenti/Modulo_04_en.tex,p4/note,repeat,Select a part title to open its first slide.,Give keyboard and mouse users the same starting point in each contents page.
+Earlier,Sorgenti/Modulo_04_en.tex,p4/note,repeat,The links on the right open the corresponding topic indexes.,Explain the separate index links on the contents page of each file.
+Earlier,Sorgenti/Modulo_04_en.tex,p40/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory.",Retain the complete title of the filtering paper on each relevant page.
+Earlier,Sorgenti/Modulo_04_en.tex,p41/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory.",Retain the complete title of the filtering paper on each relevant page.
+Earlier,Sorgenti/Modulo_04_en.tex,p42/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory.",Retain the complete title of the filtering paper on each relevant page.
+Earlier,Sorgenti/Modulo_04_en.tex,p43/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory.",Retain the complete title of the filtering paper on each relevant page.
+Earlier,Sorgenti/Modulo_04_en.tex,p44/note,repeat,"Bucy (1961), New Results in Linear Filtering and Prediction Theory.",Retain the complete title of the filtering paper on each relevant page.
+Earlier,Sorgenti/Modulo_04_en.tex,p77/body,repeat,Compare the original examples with the pages in this edition.,Distinguish the two columns of the comparison table in each lecture.
+Earlier,Sorgenti/Modulo_04_en.tex,p78/body,repeat,"Left column, pages in the original lecture.",Identify the pagination of the original in each concordance.
+Earlier,Sorgenti/Modulo_05_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the source lecturer on every cover.
+Earlier,Sorgenti/Modulo_05_en.tex,p102/body,usage,"Qualitative Behavior, Phase Portraits and the trace–determinant diagram",Keep the US spelling in the published title.
+Earlier,Sorgenti/Modulo_05_en.tex,p103/body,repeat,Compare the original examples with the pages in this edition.,Distinguish the two columns of the comparison table in each lecture.
+Earlier,Sorgenti/Modulo_05_en.tex,p104/body,repeat,"Left column, pages in the original lecture.",Identify the pagination of the original in each concordance.
+Earlier,Sorgenti/Modulo_05_en.tex,p21/note,repeat,The third component of the middle mode is negative.,The sign in the original eigenvector affects four successive calculations. State the corrected sign on each page.
+Earlier,Sorgenti/Modulo_05_en.tex,p22/note,repeat,The third component of the middle mode is negative.,The sign in the original eigenvector affects four successive calculations. State the corrected sign on each page.
+Earlier,Sorgenti/Modulo_05_en.tex,p27/note,repeat,The third component of the middle mode is negative.,The sign in the original eigenvector affects four successive calculations. State the corrected sign on each page.
+Earlier,Sorgenti/Modulo_05_en.tex,p28/note,repeat,The third component of the middle mode is negative.,The sign in the original eigenvector affects four successive calculations. State the corrected sign on each page.
+Earlier,Sorgenti/Modulo_05_en.tex,p4/note,repeat,Select a part title to open its first slide.,Give keyboard and mouse users the same starting point in each contents page.
+Earlier,Sorgenti/Modulo_05_en.tex,p4/note,repeat,The links on the right open the corresponding topic indexes.,Explain the separate index links on the contents page of each file.
+Earlier,Sorgenti/Modulo_05_en.tex,p83/note,repeat,"Closed SIR and SEIR balances, with counts and fractions distinguished.",Identify which epidemic variables are counts and which are proportions.
+Earlier,Sorgenti/Modulo_05_en.tex,p84/note,repeat,"Closed SIR and SEIR balances, with counts and fractions distinguished.",Identify which epidemic variables are counts and which are proportions.
+Earlier,Sorgenti/Modulo_05_en.tex,p85/note,repeat,"Closed SIR and SEIR balances, with counts and fractions distinguished.",Identify which epidemic variables are counts and which are proportions.
+Earlier,Sorgenti/Modulo_05_en.tex,p86/note,repeat,"Closed SIR and SEIR balances, with counts and fractions distinguished.",Identify which epidemic variables are counts and which are proportions.
+Earlier,Sorgenti/Modulo_06_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the source lecturer on every cover.
+Earlier,Sorgenti/Modulo_06_en.tex,p103/body,repeat,Compare the original examples with the pages in this edition.,Distinguish the two columns of the comparison table in each lecture.
+Earlier,Sorgenti/Modulo_06_en.tex,p104/body,repeat,"Left column, pages in the original lecture.",Identify the pagination of the original in each concordance.
+Earlier,Sorgenti/Modulo_06_en.tex,p4/note,repeat,Select a part title to open its first slide.,Give keyboard and mouse users the same starting point in each contents page.
+Earlier,Sorgenti/Modulo_06_en.tex,p4/note,repeat,The links on the right open the corresponding topic indexes.,Explain the separate index links on the contents page of each file.
+Earlier,Sorgenti/Modulo_06_en.tex,p72/body,repeat,The limit of $sU(s)$ is 25 fish per month.,The mathematical limit has a unit of fish per month.
+Earlier,Sorgenti/Modulo_07_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the source lecturer on every cover.
+Earlier,Sorgenti/Modulo_07_en.tex,p105/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p106/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p107/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p108/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p109/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p110/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p111/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p112/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p113/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p114/note,repeat,"Manning, Raghavan and Schütze, Introduction to Information Retrieval, The PageRank computation.",Credit the particular PageRank computation used in each note.
+Earlier,Sorgenti/Modulo_07_en.tex,p128/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p129/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p135/body,repeat,"Left column, pages in the original lecture.",Identify the pagination of the original in each concordance.
+Earlier,Sorgenti/Modulo_07_en.tex,p25/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p26/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p27/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p28/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p29/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p30/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p31/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p32/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p33/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p34/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p35/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p36/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p37/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p38/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p39/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p4/note,repeat,Select a part title to open its first slide.,Give keyboard and mouse users the same starting point in each contents page.
+Earlier,Sorgenti/Modulo_07_en.tex,p4/note,repeat,The links on the right open the corresponding topic indexes.,Explain the separate index links on the contents page of each file.
+Earlier,Sorgenti/Modulo_07_en.tex,p40/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p41/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p42/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p43/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p44/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p45/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p46/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p47/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p48/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p49/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p50/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p51/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p52/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p53/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p54/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p55/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p56/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p57/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p58/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p59/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p60/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p61/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p62/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p63/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p64/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p65/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p66/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p67/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p68/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p87/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p87/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Earlier,Sorgenti/Modulo_07_en.tex,p88/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p88/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Earlier,Sorgenti/Modulo_07_en.tex,p89/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p89/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Earlier,Sorgenti/Modulo_07_en.tex,p90/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p90/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Earlier,Sorgenti/Modulo_07_en.tex,p91/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p91/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Earlier,Sorgenti/Modulo_07_en.tex,p92/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p92/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Earlier,Sorgenti/Modulo_07_en.tex,p93/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p93/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Earlier,Sorgenti/Modulo_07_en.tex,p94/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p94/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Earlier,Sorgenti/Modulo_07_en.tex,p95/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p95/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Earlier,Sorgenti/Modulo_07_en.tex,p96/note,repeat,"MIT, Probabilistic Systems Analysis and Applied Probability.",Keep the lecture series title for readers who open an individual note.
+Earlier,Sorgenti/Modulo_07_en.tex,p96/note,repeat,"Peace, Continuous-Time Birth and Death Chains (2017), following L.",Identify the chapter author and the source of the model on each affected page.
+Portal,README.md,L1,usage,"<p align=""center""><img src=""sito/testata.svg"" width=""100%"" alt=""Ars Modellandi Mathematica · L",The HTML attribute uses the literal value center.
+Portal,README.md,L133,usage,"<p align=""center""><img src=""sito/anteprima.png"" width=""100%"" alt=""Four lecture slides showing ",The HTML attribute uses the literal value center.

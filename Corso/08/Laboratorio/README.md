@@ -55,7 +55,7 @@ Use `python3 Laboratorio/inverse.py --export tables` to create a new directory. 
 
 The full fit has its largest sampled absolute stock error at year 1.985 and its largest sampled absolute slope residual at year 2.555. Exercise 29 uses year two alone. Subtracting printed values gives 1.358223 fish. The stored coefficients give 1.358224 after rounding the difference. The 400 dates test a discrete grid.
 
-Lecture 13 reports 79.99737434 individuals at week four. The calculation in `inverse.py` rescales the printed fraction and evaluates the exact law at the printed rate. Repeating the original weekly optimisation would require the original experiment. For Essex, `capacity` returns the formal reciprocal solution so that the five-year sign failure can be inspected. The report suppresses predictions for a negative capacity. For the ten-year fit 1831 is a calibration date.
+Lecture 13 reports 79.99737434 individuals at week four. The calculation in `inverse.py` rescales the printed fraction and evaluates the exact law at the printed rate. The E15 replay of the lecture protocol evaluates the week-two observation separately from the training grid. It recovers 79.99737434 individuals at week four. The eight saved parameters are in the separate lecture archive. For Essex, `capacity` returns the formal reciprocal solution so that the five-year sign failure can be inspected. The report suppresses predictions for a negative capacity. For the ten-year fit 1831 is a calibration date.
 
 ## Browser investigations
 

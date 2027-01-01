@@ -65,7 +65,7 @@
     x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
   \begin{pgfinterruptboundingbox}
 }{\end{pgfinterruptboundingbox}\end{tikzpicture}}
-% \Scrivi[anchor]{x}{y}{size}{color}{text}
+% \Scrivi[anchor]{x}{y}{size}{colour}{text}
 \newcommand{\Scrivi}[6][west]{%
   \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
 \newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
@@ -200,12 +200,12 @@
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 06. Laplace transforms and differential equations},
   pdfsubject={Inversion, convolution and the timing of releases. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{06}
 \newcommand{\IndiceParte}{page3}
 \newcommand{\NomeParte}{Case 01}
-\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/LaplaceTransform/lapalce_mod.pdf}
-\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO}
+\newcommand{\SourceCourse}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md\#transforms}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones}
 \newcommand{\CourseFive}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_05/Modulo_05_en.pdf}
 \newcommand{\CourseThree}{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf}
 \newcommand{\IntegralURL}{https://dlmf.nist.gov/1.14}
@@ -247,12 +247,12 @@
 \end{frame}
 
 
-% SLIDE [m06:002] When should a hatchery release 600 fish?
+% SLIDE [m06:002] Two schedules for releasing 600 fish
 \renewcommand{\ParteCorrente}{TWO RELEASE SCHEDULES}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[1]{When should a hatchery release 600 fish?}{ammsix2}
-\begin{frame}{When should a hatchery release 600 fish?}
+\pdfbookmark[1]{Two schedules for releasing 600 fish}{ammsix2}
+\begin{frame}{Two schedules for releasing 600 fish}
 \hypertarget{page2}{}
 \Testata{2}{\insertframetitle}
 \Esempio{%
@@ -262,16 +262,16 @@ A hatchery has 600 juveniles. It can release them all today or release 300 per y
 The two schedules release the same number of fish. The ages of the fish at the census differ.}
 \TeachingNote{Use an empty lake and count time in years from the first release. Treat the two schedules as idealisations of a single batch and a continuous flow.}
 {Ask for a prediction at each date. An early release gives a fish longer to mature and longer to die. Keep both effects in view.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
-% SLIDE [m06:003] Which fish enter the census?
+% SLIDE [m06:003] Juveniles and adults at the census
 \renewcommand{\ParteCorrente}{TWO RELEASE SCHEDULES}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{Which fish enter the census?}{ammsix3}
-\begin{frame}{Which fish enter the census?}
+\pdfbookmark[2]{Juveniles and adults at the census}{ammsix3}
+\begin{frame}{Juveniles and adults at the census}
 \hypertarget{page3}{}
 \Testata{3}{\insertframetitle}
 \Esempio{%
@@ -281,7 +281,7 @@ Let $J$ count juveniles and $A$ count adults. Each year juveniles mature at rate
 The initial maturation rates are 240 fish per year for the batch and zero for the stream.}
 \TeachingNote{Write the input in fish per year. The two loss terms in the juvenile equation represent maturation and death. Only maturation supplies adults.}
 {Summing gives $(J+A)'=u-0.2(J+A)$. The model follows expected counts and ignores births, crowding and seasonal effects.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -304,12 +304,12 @@ The initial maturation rates are 240 fish per year for the batch and zero for th
 \end{frame}
 
 
-% SLIDE [m06:005] How much weight should a late observation carry?
+% SLIDE [m06:005] Exponential weights for a time record
 \renewcommand{\ParteCorrente}{WEIGHTING A TIME RECORD}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[1]{How much weight should a late observation carry?}{ammsix5}
-\begin{frame}{How much weight should a late observation carry?}
+\pdfbookmark[1]{Exponential weights for a time record}{ammsix5}
+\begin{frame}{Exponential weights for a time record}
 \hypertarget{page5}{}\hypertarget{parte1}{}
 \Testata{5}{\insertframetitle}
 \Esempio{%
@@ -343,12 +343,12 @@ At $s=0$ the area grows like $T$. The formula for the transform includes the res
 \end{frame}
 
 
-% SLIDE [m06:007] How fast may the signal grow?
+% SLIDE [m06:007] Convergence for exponential signals
 \renewcommand{\ParteCorrente}{CONVERGENCE AND GROWTH}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{How fast may the signal grow?}{ammsix7}
-\begin{frame}{How fast may the signal grow?}
+\pdfbookmark[2]{Convergence for exponential signals}{ammsix7}
+\begin{frame}{Convergence for exponential signals}
 \hypertarget{page7}{}
 \Testata{7}{\insertframetitle}
 \Esempio{%
@@ -358,7 +358,7 @@ For $f(t)=e^{at}$ with real $a$, combine the two exponentials before integrating
 }{\Grafico{7}}{%
 The integral converges for $\Re s>a$. On the boundary the integrand has constant magnitude.}
 \TeachingNote{For a purely imaginary exponent the primitive either grows linearly or oscillates without approaching a limit. This settles the boundary separately.}
-{Choose $a=2$. Explain why the pole at 2 separates a half-plane of convergence from points where the formula alone can mislead.}
+{Choose $a=2$. The boundary is the line $\Re s=2$. At $s=1$ the formula gives $-1$ although the integrand is $e^t$ and its integral diverges.}
 {\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 18–22.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.1.}
 \end{frame}
 
@@ -402,12 +402,12 @@ The constant contributes a pole at zero. The decaying term contributes a pole at
 \end{frame}
 
 
-% SLIDE [m06:010] What does the inverse recover?
+% SLIDE [m06:010] Inversion at a jump
 \renewcommand{\ParteCorrente}{LINEARITY AND INVERSION}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{What does the inverse recover?}{ammsix10}
-\begin{frame}{What does the inverse recover?}
+\pdfbookmark[2]{Inversion at a jump}{ammsix10}
+\begin{frame}{Inversion at a jump}
 \hypertarget{page10}{}
 \Testata{10}{\insertframetitle}
 \Esempio{%
@@ -421,12 +421,12 @@ We take switched inputs to be right-continuous. Their values at the switching in
 \end{frame}
 
 
-% SLIDE [m06:011] Why does a factorial appear?
+% SLIDE [m06:011] The gamma integral and the factorial
 \renewcommand{\ParteCorrente}{POWERS AND THE GAMMA INTEGRAL}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{Why does a factorial appear?}{ammsix11}
-\begin{frame}{Why does a factorial appear?}
+\pdfbookmark[2]{The gamma integral and the factorial}{ammsix11}
+\begin{frame}{The gamma integral and the factorial}
 \hypertarget{page11}{}
 \Testata{11}{\insertframetitle}
 \Esempio{%
@@ -480,12 +480,12 @@ The real and imaginary parts give two transforms from one integral.}
 \end{frame}
 
 
-% SLIDE [m06:014] Which numerator gives the sine?
+% SLIDE [m06:014] Sine and cosine numerators
 \renewcommand{\ParteCorrente}{SINE AND COSINE}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{Which numerator gives the sine?}{ammsix14}
-\begin{frame}{Which numerator gives the sine?}
+\pdfbookmark[2]{Sine and cosine numerators}{ammsix14}
+\begin{frame}{Sine and cosine numerators}
 \hypertarget{page14}{}
 \Testata{14}{\insertframetitle}
 \Esempio{%
@@ -500,12 +500,12 @@ Both integrals converge for $\Re s>0$. The numerator sets the phase and amplitud
 \end{frame}
 
 
-% SLIDE [m06:015] Where do the poles move?
+% SLIDE [m06:015] Pole shifts under exponential decay
 \renewcommand{\ParteCorrente}{EXPONENTIAL WEIGHTING}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{Where do the poles move?}{ammsix15}
-\begin{frame}{Where do the poles move?}
+\pdfbookmark[2]{Pole shifts under exponential decay}{ammsix15}
+\begin{frame}{Pole shifts under exponential decay}
 \hypertarget{page15}{}
 \Testata{15}{\insertframetitle}
 \Esempio{%
@@ -619,12 +619,12 @@ The pole at zero contributes 7. The initial gap of 4 decays with time constant 1
 \end{frame}
 
 
-% SLIDE [m06:021] Why keep both powers of a factor?
+% SLIDE [m06:021] Both terms at a repeated pole
 \renewcommand{\ParteCorrente}{REPEATED FACTORS AND DIVISION}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{Why keep both powers of a factor?}{ammsix21}
-\begin{frame}{Why keep both powers of a factor?}
+\pdfbookmark[2]{Both terms at a repeated pole}{ammsix21}
+\begin{frame}{Both terms at a repeated pole}
 \hypertarget{page21}{}
 \Testata{21}{\insertframetitle}
 \Esempio{%
@@ -670,7 +670,7 @@ Keep both numerator coefficients over the quadratic.
 \Equazione{\frac{s^2+s+2}{(s+1)(s^2+1)}=\frac A{s+1}+\frac{Bs+C}{s^2+1}.}At $s=-1$ the cleared identity gives $A=1$. The remaining numerator is $s+1$, so $B=0$ and $C=1$.%
 }{\Grafico{23}}{%
 The inverse $e^{-t}+\sin t$ retains an oscillation after the exponential has decayed.}
-\TeachingNote{Subtract $s^2+1$ from the target numerator. Dividing what remains by $s+1$ leaves the constant one.}
+\TeachingNote{After clearing the denominator, $(s^2+s+2)-(s^2+1)=s+1$. Thus $(Bs+C)(s+1)=s+1$ as polynomials.}
 {The graph separates the transient from the persistent oscillation. The presence of imaginary poles rules out a steady limit.}
 {\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 11–12.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.3.}
 \end{frame}
@@ -775,12 +775,12 @@ The value and slope of $R$ at $-1$ give the two coefficients at the repeated pol
 \end{frame}
 
 
-% SLIDE [m06:029] Where does the initial value enter?
+% SLIDE [m06:029] The boundary term at time zero
 \renewcommand{\ParteCorrente}{INITIAL CONDITIONS}
 \renewcommand{\IndiceParte}{indiceparte1}
 \renewcommand{\NomeParte}{Part I}
-\pdfbookmark[2]{Where does the initial value enter?}{ammsix29}
-\begin{frame}{Where does the initial value enter?}
+\pdfbookmark[2]{The boundary term at time zero}{ammsix29}
+\begin{frame}{The boundary term at time zero}
 \hypertarget{page29}{}
 \Testata{29}{\insertframetitle}
 \Esempio{%
@@ -869,7 +869,7 @@ Solve the original fourth example.
 }{\Grafico{33}}{%
 The same fraction appeared on slide 19. The numerator now records both the input and the initial value.}
 \TeachingNote{Separate the initial condition contribution $1/(s+2)$ and the driving contribution $4/[s(s+2)]$. They have different initial values.}
-{Ask what would happen if the initial condition were left out. The model would silently begin at zero.}
+{Dropping the initial term gives $2-2e^{-2t}$. This curve starts at zero and fails the prescribed condition $x(0)=1$.}
 {\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 16, 25 and 34.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4. \href{\IVPURL}{P. Dawkins, Solving IVPs with Laplace Transforms.}}
 \end{frame}
 
@@ -894,12 +894,12 @@ The solution approaches 2 from below. Changing the initial value changes the tra
 \end{frame}
 
 
-% SLIDE [m06:035] Can an initial decline persist?
+% SLIDE [m06:035] Initial decline with a growing mode
 \renewcommand{\ParteCorrente}{A GROWING MODE}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[1]{Can an initial decline persist?}{ammsix35}
-\begin{frame}{Can an initial decline persist?}
+\pdfbookmark[1]{Initial decline with a growing mode}{ammsix35}
+\begin{frame}{Initial decline with a growing mode}
 \hypertarget{page35}{}\hypertarget{parte2}{}
 \Testata{35}{\insertframetitle}
 \Esempio{%
@@ -914,12 +914,12 @@ The initial velocity is negative. The pole at 3 nevertheless allows exponential 
 \end{frame}
 
 
-% SLIDE [m06:036] When does the motion turn?
+% SLIDE [m06:036] Time of minimum displacement
 \renewcommand{\ParteCorrente}{A GROWING MODE}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{When does the motion turn?}{ammsix36}
-\begin{frame}{When does the motion turn?}
+\pdfbookmark[2]{Time of minimum displacement}{ammsix36}
+\begin{frame}{Time of minimum displacement}
 \hypertarget{page36}{}
 \Testata{36}{\insertframetitle}
 \Esempio{%
@@ -927,7 +927,7 @@ The coefficients at $3$ and $-2$ are $3/5$ and $7/5$.
 \Equazione{x(t)=\tfrac35e^{3t}+\tfrac75e^{-2t}.}Differentiate before comparing the two modes.
 \Equazione{x'=0\quad\Longleftrightarrow\quad e^{5t}=14/9.}%
 }{\Grafico{36}}{%
-The minimum occurs at $t=\log(14/9)/5$, about $0.088$. The growing mode then wins.}
+The minimum occurs at $t=\log(14/9)/5$, about $0.088$. After this time the velocity is positive.}
 \TeachingNote{Both coefficients are positive. Verify the initial velocity by computing $9/5-14/5$.}
 {The second derivative is positive throughout. This proves that the stationary point is the unique minimum.}
 {\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 27–28.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
@@ -1013,12 +1013,12 @@ The orbit runs clockwise when displacement is horizontal and velocity is vertica
 \end{frame}
 
 
-% SLIDE [m06:041] Where is the new equilibrium?
+% SLIDE [m06:041] Equilibrium under constant forcing
 \renewcommand{\ParteCorrente}{A CONSTANT FORCE}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{Where is the new equilibrium?}{ammsix41}
-\begin{frame}{Where is the new equilibrium?}
+\pdfbookmark[2]{Equilibrium under constant forcing}{ammsix41}
+\begin{frame}{Equilibrium under constant forcing}
 \hypertarget{page41}{}
 \Testata{41}{\insertframetitle}
 \Esempio{%
@@ -1033,12 +1033,12 @@ The constant term in time is the new equilibrium. The remaining term gives the m
 \end{frame}
 
 
-% SLIDE [m06:042] Does the motion settle?
+% SLIDE [m06:042] Oscillation about the new equilibrium
 \renewcommand{\ParteCorrente}{A CONSTANT FORCE}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{Does the motion settle?}{ammsix42}
-\begin{frame}{Does the motion settle?}
+\pdfbookmark[2]{Oscillation about the new equilibrium}{ammsix42}
+\begin{frame}{Oscillation about the new equilibrium}
 \hypertarget{page42}{}
 \Testata{42}{\insertframetitle}
 \Esempio{%
@@ -1112,12 +1112,12 @@ The inverse is $\tfrac23\sin t-\tfrac13\sin 2t$. The two initial velocities canc
 \end{frame}
 
 
-% SLIDE [m06:046] What if the frequencies approach each other?
+% SLIDE [m06:046] The limit at equal frequencies
 \renewcommand{\ParteCorrente}{A SECOND FORCED OSCILLATOR}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{What if the frequencies approach each other?}{ammsix46}
-\begin{frame}{What if the frequencies approach each other?}
+\pdfbookmark[2]{The limit at equal frequencies}{ammsix46}
+\begin{frame}{The limit at equal frequencies}
 \hypertarget{page46}{}
 \Testata{46}{\insertframetitle}
 \Esempio{%
@@ -1171,12 +1171,12 @@ At the times $\pi/2+2k\pi$ the displacement touches the upper envelope $t/2$.}
 \end{frame}
 
 
-% SLIDE [m06:049] What changes when the frequency doubles?
+% SLIDE [m06:049] Resonance at twice the frequency
 \renewcommand{\ParteCorrente}{RESONANCE AT FREQUENCY TWO}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{What changes when the frequency doubles?}{ammsix49}
-\begin{frame}{What changes when the frequency doubles?}
+\pdfbookmark[2]{Resonance at twice the frequency}{ammsix49}
+\begin{frame}{Resonance at twice the frequency}
 \hypertarget{page49}{}
 \Testata{49}{\insertframetitle}
 \Esempio{%
@@ -1205,7 +1205,7 @@ For a general frequency $a>0$, set $x=t\sin(at)/(2a)$. Then
 \Equazione{x''=\cos at-\frac{at}{2}\sin at.}Adding $a^2x$ cancels the last term.%
 }{\Grafico{50}}{%
 The displacement and velocity both vanish at zero. The residual force is precisely $\cos at$.}
-\TeachingNote{A useful check is to compute the residual before substituting a numerical frequency. It catches an incorrect factor of two.}
+\TeachingNote{For $x=Ct\sin(at)$, differentiation gives $x''+a^2x=2aC\cos(at)$. A unit forcing amplitude requires $C=1/(2a)$.}
 {Hold the amplitude of the driving force fixed. The two example envelopes differ because the natural frequencies differ.}
 {\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.2–7.4.}
 \end{frame}
@@ -1271,12 +1271,12 @@ The inverse $x=t-1+e^{-t}$ grows without bound, even though its transient vanish
 \end{frame}
 
 
-% SLIDE [m06:054] Does the tracking error grow without bound?
+% SLIDE [m06:054] The limiting gap behind a ramp
 \renewcommand{\ParteCorrente}{TRACKING A RAMP}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{Does the tracking error grow without bound?}{ammsix54}
-\begin{frame}{Does the tracking error grow without bound?}
+\pdfbookmark[2]{The limiting gap behind a ramp}{ammsix54}
+\begin{frame}{The limiting gap behind a ramp}
 \hypertarget{page54}{}
 \Testata{54}{\insertframetitle}
 \Esempio{%
@@ -1370,12 +1370,12 @@ Both displacements vanish at zero. The second initial velocity is $10+8-18=0$.}
 \end{frame}
 
 
-% SLIDE [m06:059] Which component carries the force?
+% SLIDE [m06:059] The applied force in the second balance
 \renewcommand{\ParteCorrente}{MODES AND THE RESOLVENT}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{Which component carries the force?}{ammsix59}
-\begin{frame}{Which component carries the force?}
+\pdfbookmark[2]{The applied force in the second balance}{ammsix59}
+\begin{frame}{The applied force in the second balance}
 \hypertarget{page59}{}
 \Testata{59}{\insertframetitle}
 \Esempio{%
@@ -1428,12 +1428,12 @@ The factor $e^{-as}$ records a delay of $a$. The denominator $s$ belongs to the 
 \end{frame}
 
 
-% SLIDE [m06:062] Which clock does the input use?
+% SLIDE [m06:062] Two time origins for a ramp
 \renewcommand{\ParteCorrente}{A DELAYED INPUT}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{Which clock does the input use?}{ammsix62}
-\begin{frame}{Which clock does the input use?}
+\pdfbookmark[2]{Two time origins for a ramp}{ammsix62}
+\begin{frame}{Two time origins for a ramp}
 \hypertarget{page62}{}
 \Testata{62}{\insertframetitle}
 \Esempio{%
@@ -1507,12 +1507,12 @@ The impulse represents a prescribed amount. Its defining property is its action 
 \end{frame}
 
 
-% SLIDE [m06:066] Which variable jumps?
+% SLIDE [m06:066] The jump caused by an impulse
 \renewcommand{\ParteCorrente}{AN IMPULSE AND A JUMP}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
-\pdfbookmark[2]{Which variable jumps?}{ammsix66}
-\begin{frame}{Which variable jumps?}
+\pdfbookmark[2]{The jump caused by an impulse}{ammsix66}
+\begin{frame}{The jump caused by an impulse}
 \hypertarget{page66}{}
 \Testata{66}{\insertframetitle}
 \Esempio{%
@@ -1527,16 +1527,16 @@ A direct impulse jumps the stock. In the hatchery model a juvenile release leave
 \end{frame}
 
 
-% SLIDE [m06:067] How old is each contribution?
+% SLIDE [m06:067] Age of an input at the census
 \renewcommand{\ParteCorrente}{ADDING RESPONSES OVER TIME}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[1]{How old is each contribution?}{ammsix67}
-\begin{frame}{How old is each contribution?}
+\pdfbookmark[1]{Age of an input at the census}{ammsix67}
+\begin{frame}{Age of an input at the census}
 \hypertarget{page67}{}\hypertarget{parte3}{}
 \Testata{67}{\insertframetitle}
 \Esempio{%
-A linear system starts at rest. Its response to a unit impulse depends only on elapsed time. Denote it by $h$. An input near time $\tau$ supplies $u(\tau)\,d\tau$ units.
+A linear time-invariant system starts at rest. Its impulse response depends only on elapsed time. Denote it by $h$. An input near time $\tau$ supplies $u(\tau)\,d\tau$ units.
 \Equazione{dx(t)=h(t-\tau)u(\tau)\,d\tau.}At time $t$ we add all contributions received so far.%
 }{\Grafico{67}}{%
 The integration variable $\tau$ gives the arrival time. The difference $t-\tau$ gives the age of the contribution.}
@@ -1546,12 +1546,12 @@ The integration variable $\tau$ gives the arrival time. The difference $t-\tau$ 
 \end{frame}
 
 
-% SLIDE [m06:068] Why does a product become a convolution?
+% SLIDE [m06:068] The transform of a convolution
 \renewcommand{\ParteCorrente}{ADDING RESPONSES OVER TIME}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{Why does a product become a convolution?}{ammsix68}
-\begin{frame}{Why does a product become a convolution?}
+\pdfbookmark[2]{The transform of a convolution}{ammsix68}
+\begin{frame}{The transform of a convolution}
 \hypertarget{page68}{}
 \Testata{68}{\insertframetitle}
 \Esempio{%
@@ -1637,7 +1637,7 @@ Supply 100 fish per month during the first month of every four-month period. The
 \Equazione{U(s)=\frac{100(1-e^{-s})}{s(1-e^{-4s})}.}For small positive $s$ the ratio of the two differences approaches $1/4$.%
 }{\Grafico{72}}{%
 The limit of $sU(s)$ is 25 fish per month. The input itself keeps switching between 0 and 100.}
-\TeachingNote{This example measures time in months. Ask what would change in the exponents if one unit represented a year.}
+\TeachingNote{In years the pulse lasts $1/12$ and recurs every $1/3$. Its height becomes 1,200 fish per year, so each pulse still supplies 100 fish.}
 {The limit gives the period average here. It cannot be the final value of a signal that continues switching.}
 {\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–50.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.5. Extension of the lecture example.}
 \end{frame}
@@ -1681,12 +1681,12 @@ At one time unit the model gives $p(1)\approx9.46$. The remaining gap is about $
 \end{frame}
 
 
-% SLIDE [m06:075] How quickly does capital adjust?
+% SLIDE [m06:075] Capital adjustment towards a target
 \renewcommand{\ParteCorrente}{CAPITAL ADJUSTMENT}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{How quickly does capital adjust?}{ammsix75}
-\begin{frame}{How quickly does capital adjust?}
+\pdfbookmark[2]{Capital adjustment towards a target}{ammsix75}
+\begin{frame}{Capital adjustment towards a target}
 \hypertarget{page75}{}
 \Testata{75}{\insertframetitle}
 \Esempio{%
@@ -1721,12 +1721,12 @@ With the same time unit, the capital gap takes four times as long to halve as th
 \end{frame}
 
 
-% SLIDE [m06:077] Can a fading shock produce a rising response?
+% SLIDE [m06:077] A delayed peak after a fading shock
 \renewcommand{\ParteCorrente}{A TEMPORARY INFLATION SHOCK}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{Can a fading shock produce a rising response?}{ammsix77}
-\begin{frame}{Can a fading shock produce a rising response?}
+\pdfbookmark[2]{A delayed peak after a fading shock}{ammsix77}
+\begin{frame}{A delayed peak after a fading shock}
 \hypertarget{page77}{}
 \Testata{77}{\insertframetitle}
 \Esempio{%
@@ -1799,12 +1799,12 @@ The initial gap is 6 units. Its half-time is $\log 2$, independent of the initia
 \end{frame}
 
 
-% SLIDE [m06:081] When does the final value exist?
+% SLIDE [m06:081] A pole test for the final value
 \renewcommand{\ParteCorrente}{TESTING A FINAL VALUE}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{When does the final value exist?}{ammsix81}
-\begin{frame}{When does the final value exist?}
+\pdfbookmark[2]{A pole test for the final value}{ammsix81}
+\begin{frame}{A pole test for the final value}
 \hypertarget{page81}{}
 \Testata{81}{\insertframetitle}
 \Esempio{%
@@ -1853,7 +1853,7 @@ Return to the hatchery. Release one juvenile at time zero with no later input. W
 The juvenile stage supplies adults at rate $0.4j$. A release into this stage cannot produce an adult immediately.}
 \TeachingNote{Interpret a fractional contribution as an expected count per released fish. In a survival model it is the probability of being alive and adult at the census.}
 {Add the balances. The probability of still being alive, in either group, is $e^{-0.2t}$. This gives an independent route to $h$.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -1873,7 +1873,7 @@ Eliminate the juvenile transform and split the two poles.
 At year two the model predicts about 221 adults. The remaining juveniles number about 181.}
 \TeachingNote{Check the sum against $600e^{-0.4}$. It gives 402.19 survivors in total. Rounding each group separately can introduce a discrepancy.}
 {The two exponentials reproduce the calculation in Module 03. Here the response to one juvenile will be used to compare entire schedules.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -1892,7 +1892,7 @@ Now begin with both groups empty. During the first two years the hatchery delive
 At year one the lake contains cohorts with ages between zero and one year. Their adult contributions differ.}
 \TeachingNote{Draw rectangles of width one quarter of a year. Each represents 75 incoming juveniles. Multiply by $h$ at the age of the midpoint cohort.}
 {The age variable runs backwards as the arrival time increases. Reversing the endpoints cancels the minus sign from the substitution.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -1912,7 +1912,7 @@ Define $G(t)$ for nonnegative $t$ by
 By year two all 600 juveniles have entered. The steady stream has produced about 145 adults by that date.}
 \TeachingNote{Here $G$ is measured in years. Multiplication by fish per year returns a count. The other fish are either juveniles or dead.}
 {A permanent stream would eventually sustain 1000 adults, since $G$ tends to $10/3$. The release in this problem stops after two years.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -1932,7 +1932,7 @@ For a stream lasting exactly two years,
 The product describes the same cohorts as the integral on slide 85. The delay removes all arrivals after year two.}
 \TeachingNote{Reserve $H_2(t)$ for the step and $H(s)$ for the transform of the adult response. The subscript on $A_2$ denotes a duration.}
 {The poles of the two stages describe ageing. The exponential in the input transform represents the closing date.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -1952,7 +1952,7 @@ Put $r=\max(0,t-2)$. Inverting the delayed term gives
 The count remains continuous when releases stop. Its slope is also continuous because $h(0)=0$.}
 \TeachingNote{Differentiate on both sides of year two. The new term on the right is $-300h(t-2)$, which vanishes at the switching instant.}
 {This explains why the adult population can still increase after the last release. Contrast the single stock on slide 64.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -1971,8 +1971,8 @@ With a single batch all surviving fish are three years old. The gradual schedule
 }{\Grafico{89}}{%
 At year three a single release gives about 17 more adults than a release spread over two years.}
 \TeachingNote{Keep unrounded values through subtraction. The difference is approximately 16.99 expected adults. The displayed counts are model means.}
-{Ask what happens if the survey is postponed. Follow each cohort through one additional year without adding more fish.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{Advance every cohort by one year and keep the total release fixed at 600. Compare the adult counts at the new date.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -1992,16 +1992,16 @@ The surviving members of the batch are now four years old. The gradual schedule 
 The advantage has changed sign. Continuity guarantees at least one crossing between years three and four.}
 \TeachingNote{The difference in favour of the gradual schedule is about 11.08. This comparison concerns adults, not the combined count of adults and juveniles.}
 {A graph can locate a crossing approximately. To establish uniqueness, simplify the difference after the last delivery.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
-% SLIDE [m06:091] When do the schedules give equal counts?
+% SLIDE [m06:091] The positive crossing time
 \renewcommand{\ParteCorrente}{THE CROSSOVER AND THE PEAKS}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{When do the schedules give equal counts?}{ammsix91}
-\begin{frame}{When do the schedules give equal counts?}
+\pdfbookmark[2]{The positive crossing time}{ammsix91}
+\begin{frame}{The positive crossing time}
 \hypertarget{page91}{}
 \Testata{91}{\insertframetitle}
 \Esempio{%
@@ -2011,7 +2011,7 @@ For $t\geq2$, averaging $e^{-at}$ over the preceding two years multiplies it by 
 This is the only positive crossing. Before year two the released fraction is smaller and $h$ is increasing.}
 \TeachingNote{The full difference divided by 600 is $(c_{0.2}-1)e^{-0.2t}-(c_{0.6}-1)e^{-0.6t}$. Both coefficients are positive.}
 {For $0<t\leq2$, the integral is strictly less than $t h(t)$ since $h$ increases up to $\log(3)/0.4$. Thus $A_2(t)<A_0(t)$ there. Both are zero at time zero.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -2031,16 +2031,16 @@ For the batch, $h'(t)=0$ gives $t_0=\log(3)/0.4$. After year two,
 The batch peaks at about 231 adults at year 2.75. The stream peaks at about 226 at year 3.88.}
 \TeachingNote{The adult response is positive for positive ages. The gradual count therefore increases until releases stop. The later derivative changes sign once from positive to negative.}
 {Each peak occurs when maturation balances adult mortality, $0.4J=0.2A$. The crossing of the two schedules involves no such balance.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
-% SLIDE [m06:093] What does the area under the curve measure?
+% SLIDE [m06:093] Expected adult-years
 \renewcommand{\ParteCorrente}{EXPECTED TIME AS AN ADULT}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{What does the area under the curve measure?}{ammsix93}
-\begin{frame}{What does the area under the curve measure?}
+\pdfbookmark[2]{Expected adult-years}{ammsix93}
+\begin{frame}{Expected adult-years}
 \hypertarget{page93}{}
 \Testata{93}{\insertframetitle}
 \Esempio{%
@@ -2050,7 +2050,7 @@ Integrating an adult count over time gives adult-years. One juvenile contributes
 Each schedule yields 2000 expected adult-years over an unlimited horizon. Their census counts can still differ.}
 \TeachingNote{The input transform has a removable singularity at zero. Evaluate it as the integral of the input or use the limit of the exponential difference.}
 {Integrating $J'$ over all time gives total expected juvenile exposure $600/0.6$. Multiplying by $0.4$ gives 400 expected maturations.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -2069,7 +2069,7 @@ Assume constant competing rates for maturation and juvenile death. The probabili
 Among 600 juveniles we expect 400 to mature. Their combined expected time as adults is $400\times5$ years.}
 \TeachingNote{The individual interpretation assumes constant transition hazards and no return to the juvenile state. A random lifetime is different from the smooth expected count.}
 {The mean adult lifetime follows by integrating the survival function $e^{-0.2t}$. This connects occupancy integrals to waiting times in a stochastic model.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -2088,16 +2088,16 @@ Split the two years into $n$ equal intervals. At each midpoint $\tau_k=(k-1/2)2/
 Doubling the number of batches tests the integration error. The limiting prediction still depends on the assumed rates.}
 \TeachingNote{Use the midpoint formula with 2, 4, 8 and 16 intervals. For a smooth integrand the leading error decreases approximately by a factor of four on doubling.}
 {The laboratory also solves the differential equations directly. Its integrator ends one time step exactly at the input switch before starting the next interval.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
-% SLIDE [m06:096] What changes if releases last one year?
+% SLIDE [m06:096] One-year and three-year releases
 \renewcommand{\ParteCorrente}{CHECKING THE PREDICTION}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{What changes if releases last one year?}{ammsix96}
-\begin{frame}{What changes if releases last one year?}
+\pdfbookmark[2]{One-year and three-year releases}{ammsix96}
+\begin{frame}{One-year and three-year releases}
 \hypertarget{page96}{}
 \Testata{96}{\insertframetitle}
 \Esempio{%
@@ -2107,16 +2107,16 @@ Spread the same 600 juveniles uniformly over $d>0$ years. The arrival rate becom
 Extending the release to three years reduces the year-four count to about $216.70$. A longer release need not help.}
 \TeachingNote{Keep the total amount fixed. Increasing the duration without reducing the rate would change two assumptions at once.}
 {As $d$ tends to zero the moving average tends to $600h(t)$ for positive $t$. This recovers the single batch as a limiting case.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
-% SLIDE [m06:097] Can a delayed batch do better?
+% SLIDE [m06:097] Timing one batch for a fixed census
 \renewcommand{\ParteCorrente}{CHOOSING A RELEASE DATE}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{Can a delayed batch do better?}{ammsix97}
-\begin{frame}{Can a delayed batch do better?}
+\pdfbookmark[2]{Timing one batch for a fixed census}{ammsix97}
+\begin{frame}{Timing one batch for a fixed census}
 \hypertarget{page97}{}
 \Testata{97}{\insertframetitle}
 \Esempio{%
@@ -2127,26 +2127,26 @@ Allow a single batch at time $\tau$ before the year-four census. Suppose the hat
 The delayed batch gives about 231 adults at year four. Its advantage depends on the holding assumptions.}
 \TeachingNote{Any schedule of 600 releases produces a weighted sum of per-fish contributions bounded above by the maximum of $h$. A single batch at the best age attains this bound.}
 {Holding losses, maturation before release, capacity limits or density dependence change this optimisation problem. The original two schedules were more restrictive.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
-% SLIDE [m06:098] Which schedule meets the objective?
+% SLIDE [m06:098] Release schedules by census date
 \renewcommand{\ParteCorrente}{CHOOSING A RELEASE DATE}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
-\pdfbookmark[2]{Which schedule meets the objective?}{ammsix98}
-\begin{frame}{Which schedule meets the objective?}
+\pdfbookmark[2]{Release schedules by census date}{ammsix98}
+\begin{frame}{Release schedules by census date}
 \hypertarget{page98}{}
 \Testata{98}{\insertframetitle}
 \Esempio{%
 Return to the two original options. A year-three survey favours the batch. A year-four survey favours the two-year stream. For positive times the two curves cross just once, at
 \Equazione{t_* \approx 3.507\ \text{years}.}Over the full lifetime both schedules yield the same expected adult-years.%
 }{\Grafico{98}}{%
-The choice depends on what the census measures and when it takes place. The total release alone cannot settle it.}
+For a year-four census the stream yields about 11 extra adults. Both plans yield 2,000 expected adult-years over all time.}
 \TeachingNote{Ask for a recommendation with the objective stated explicitly. A student who chooses the stream for year four should be able to explain why it loses at year three.}
 {The model is linear and time invariant. Seasonal survival could give two fish of the same age different prospects, invalidating a single age-dependent response.}
-{\href{\CourseFive}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
+{\href{\CourseFive\#page=9}{M. De Corato, Module 05, slides 9–12.} \href{\CourseThree\#page=42}{Module 03, slides 42–43.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S7.4–7.5. Illustrative release model.}
 \end{frame}
 
 
@@ -2177,7 +2177,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \VoceIndice{669}{588}{page33}{16}{A first initial value problem}{33}
 \end{PaginaACQ}
 \TeachingNote{Choose a rational function and ask which term of its inverse will dominate at large times.}
-{Select a topic to open its first slide. The website pairs each topic with a question and a worked solution. The notes follow the same page numbers.}
+{On slide 27 the coefficient of $(s+1)^{-2}$ is 2. Invert that term and explain why its contribution vanishes at $t=0$.}
 {\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 3–25 and 44–48.}}
 \end{frame}
 
@@ -2209,7 +2209,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \VoceIndice{669}{588}{page65}{32}{An impulse and a jump}{65}
 \end{PaginaACQ}
 \TeachingNote{Check one initial displacement and one initial velocity before inverting a forced response.}
-{Select a topic to open its first slide. The website pairs each topic with a question and a worked solution. The notes follow the same page numbers.}
+{Use slides 41 and 42 to compare the mean over a period with the displacement at $t=n\pi$. The mean is 2, whereas every one of these samples equals 1.}
 {\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 26–43.}}
 \end{frame}
 
@@ -2241,7 +2241,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \VoceIndice{669}{588}{page97}{48}{Choosing a release date}{97}
 \end{PaginaACQ}
 \TeachingNote{Compare the age intervals at the two censuses. Relate the integral over ages to the delayed step response.}
-{Select a topic to open its first slide. The website pairs each topic with a question and a worked solution. The notes follow the same page numbers.}
+{Compare slides 89 and 90. The age interval moves from $[1,3]$ to $[2,4]$. The number of juveniles released stays at 600.}
 {\href{\SourceCourse}{M. De Corato, \emph{Laplace transform applied to differential equations}, pp. 49–56.}}
 \end{frame}
 
@@ -2255,8 +2255,8 @@ The choice depends on what the census measures and when it takes place. The tota
 \hypertarget{page102}{}
 \Testata{102}{\insertframetitle}
 \begin{PaginaACQ}
-\SourceRow{186}{AMM 05}{\href{\CourseFive}{Juvenile and adult population balances}}{2}{p. 02}
-\SourceRow{240}{AMM 03}{\href{\CourseThree}{The age of a cohort at its peak}}{84}{p. 84}
+\SourceRow{186}{AMM 05}{\href{\CourseFive\#page=9}{Juvenile and adult population balances}}{2}{p. 02}
+\SourceRow{240}{AMM 03}{\href{\CourseThree\#page=42}{The age of a cohort at its peak}}{84}{p. 84}
 \SourceRow{294}{NIST}{\href{\IntegralURL}{Digital Library of Mathematical Functions, Integral Transforms}}{5}{p. 05}
 \SourceRow{348}{Lamar}{\href{\IVPURL}{Paul Dawkins, Solving IVPs with Laplace Transforms}}{33}{p. 33}
 \SourceRow{402}{Lamar}{\href{\StepURL}{Paul Dawkins, Step Functions}}{61}{p. 61}
@@ -2288,7 +2288,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \SourceRow{456}{7.5}{Periodic and piecewise continuous inputs, pp. 474–483}{71}{p. 71}
 \SourceRow{510}{7.6}{Impulses and delta functions, starting on p. 484}{65}{p. 65}
 \Scrivi{52}{575}{21}{secondario}{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., Chapter 7.}
-\Scrivi{52}{607}{20}{secondario}{The left column gives textbook sections. \hyperlink{page104}{Select here for the original lecture and its worked examples.}}
+\Scrivi{52}{607}{20}{secondario}{The left column gives textbook sections. \hyperlink{page104}{Compare the original examples with the pages in this edition.}}
 \end{PaginaACQ}
 \TeachingNote{Use the chapter sections to separate exponential weighting from a delay. The two operations lead to different transform rules.}
 {The textbook uses several conventions for the step function. At a single switching instant the integral remains unchanged.}
@@ -2312,7 +2312,7 @@ The choice depends on what the census measures and when it takes place. The tota
 \SourceRow{402}{34–43}{Examples 4 to 13, ordered here by the type of response}{33}{p. 33}
 \SourceRow{456}{44–48}{Five exercises on transform pairs and inversion}{12}{p. 12}
 \SourceRow{510}{49–56}{Adjustment models and five social and economic applications}{73}{p. 73}
-\Scrivi{52}{575}{21}{secondario}{\href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, 15 March 2026. Open the lecture.}}
+\Scrivi{52}{575}{21}{secondario}{\href{\SourceCourse}{M. De Corato, Laplace transform applied to differential equations, 15 March 2026. Source guide.}}
 \Scrivi{52}{607}{20}{secondario}{Left column, pages in the original lecture. Right column, pages in this edition. \hyperlink{page2}{Return to the hatchery.}}
 \end{PaginaACQ}
 \TeachingNote{The original file contains 56 PDF pages. The final printed denominator reads 57. This guide follows the physical page numbers.}

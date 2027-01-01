@@ -13,7 +13,7 @@ window.VERIFICHE = {
   ],
   "M1.04": [
     "Where does multiplication by i send 3 + 4i?",
-    "It gives 3i + 4i² = −4 + 3i, a quarter turn counterclockwise."
+    "It gives 3i + 4i² = −4 + 3i, a quarter turn anticlockwise."
   ],
   "M1.05": [
     "How can you find the modulus of 3 + 4i using its conjugate?",
@@ -45,7 +45,7 @@ window.VERIFICHE = {
   ],
   "M1.12": [
     "Give a polar representation of −1 + i.",
-    "The modulus is √2 and the point is in the second quadrant. One argument is 3π/4."
+    "The signs (−, +) put −1 + i in quadrant II. Its polar form is √2 exp(3πi/4)."
   ],
   "M1.13": [
     "How do you recover sin t from two complex exponentials?",
@@ -77,7 +77,7 @@ window.VERIFICHE = {
   ],
   "M1.20": [
     "Which circle is traced by the reciprocal of 1 + it for real t?",
-    "If w = 1/(1 + it), then the distance from w to 1/2 is 1/2. The point 0 is approached as the magnitude of t grows."
+    "If w = 1/(1 + it), then the distance from w to 1/2 is 1/2. The image omits 0, which it approaches as |t| grows."
   ],
   "M1.21": [
     "Why can a complex number have several logarithms?",
@@ -93,7 +93,7 @@ window.VERIFICHE = {
   ],
   "M1.24": [
     "If hue records argument, which points have the same hue as 1 + i in the identity map?",
-    "All positive real multiples of 1 + i have argument π/4 modulo 2π."
+    "With a continuous hue scale, precisely the points t(1 + i) for real t > 0 have argument π/4 modulo 2π."
   ],
   "M1.25": [
     "Why break the plotted image of a line at a pole of the reciprocal map?",
@@ -121,7 +121,7 @@ window.VERIFICHE = {
   ],
   "M1.31": [
     "Can 80 bounded iterates certify that the full orbit is bounded?",
-    "A finite sample alone leaves the later iterates undetermined. An escape test or an independent bound can settle a case."
+    "No. An orbit can cross the escape radius after step 80. To prove boundedness, find a bounded region that contains the current iterate and maps into itself."
   ],
   "M1.32": [
     "What is the filled Julia set for z ↦ z²?",
@@ -197,7 +197,7 @@ window.VERIFICHE = {
   ],
   "M2.11": [
     "Why does the waiting-time example allow more than one solution from zero?",
-    "For f(y) = 2√|y| the difference quotient from 0 to h is 2/√h for h positive. The Lipschitz bound fails, and each waiting time gives a distinct solution."
+    "For f(y) = 2√|y| the difference quotient from 0 to h is 2/√h for h positive. No local Lipschitz constant exists. For any a ≥ 0 take y = 0 up to time a and y = (t − a)² afterwards. Both pieces have derivative zero at the join and satisfy the equation."
   ],
   "M2.12": [
     "Starting with u₀ = 1, what is the second Picard iterate for y′ = y and y(0) = 1?",
@@ -252,11 +252,11 @@ window.VERIFICHE = {
     "Exponentiating the mean of the logarithms gives √(2.6 × 1.2), about 1.766."
   ],
   "M2.25": [
-    "What is the normalized gap at scaled time 1 for u′ = −u and u(0) = 1?",
-    "The normalized gap is exp(−1), about 0.368."
+    "What is the normalised gap at scaled time 1 for u′ = −u and u(0) = 1?",
+    "The normalised gap is exp(−1), about 0.368."
   ],
   "M2.26": [
-    "What changes when per capita growth falls from r to r − bP?",
+    "If the per capita rate is r − bP, at which positive population does growth cease?",
     "Total growth changes from rP to rP − bP². For positive r and b it vanishes at P = r/b."
   ],
   "M2.27": [
@@ -288,8 +288,8 @@ window.VERIFICHE = {
     "Solving P(1 − P/10) = 1.6 gives 2 and 8. The lower equilibrium repels and the upper one attracts."
   ],
   "M2.34": [
-    "What happens at a withdrawal of 2.5?",
-    "The two roots merge at P = 5. The net rate is −(P − 5)²/10, so the equilibrium attracts only from above."
+    "Which initial stocks approach equilibrium when the withdrawal is 2.5?",
+    "The two roots merge at P = 5. The net rate is −(P − 5)²/10, so stocks above 5 approach 5. A stock of 5 stays fixed. Smaller positive stocks decline to zero."
   ],
   "M2.35": [
     "Which equilibria occur for A′ = δA − A³ when δ is positive?",
@@ -300,8 +300,8 @@ window.VERIFICHE = {
     "Both A and −A give the same B. The initial sign determines which square root recovers the trajectory."
   ],
   "M2.37": [
-    "How does the linearized return time change when δ moves from −1 to −0.1?",
-    "The return time 1/|δ| grows from 1 to 10 in the scaled time units."
+    "In the linearised model, how long does the amplitude take to fall to 1/e of its initial value for δ = −1 and δ = −0.1?",
+    "The decay time 1/|δ| grows from 1 to 10 in the scaled time units."
   ],
   "M2.38": [
     "Why can the potential only decrease or stay constant along a trajectory?",
@@ -328,12 +328,12 @@ window.VERIFICHE = {
     "Integrate 2s from 1 to t and exponentiate. The factor is exp(t² − 1). The solution is 1/2 + (y(1) − 1/2) exp(1 − t²)."
   ],
   "M3.05": [
-    "How long does it take to close three quarters of the gap from equilibrium?",
+    "For N′ = 60 − 0.2N, with time in years, the colony starts below equilibrium. How long does it take to close three quarters of the initial gap from equilibrium?",
     "The remaining fraction is exp(−0.2t). Set it equal to 1/4 to obtain 5 ln 4, about 6.93 years."
   ],
   "M3.06": [
     "What proportion of birds alive in year five survives to year ten?",
-    "Cumulative hazard increases from 1 to 3. Conditional survival is exp(−2), about 13.5 percent."
+    "Cumulative hazard increases from 1 to 3. Conditional survival is exp(−2), about 13.5 per cent."
   ],
   "M3.07": [
     "Why is the annual multiplier independent of the starting month?",
@@ -372,7 +372,7 @@ window.VERIFICHE = {
     "At 500 per reserve, 30 move east and 20 move west per year. The west loses 10 per year. Balanced flows occur at 400 west and 600 east."
   ],
   "M3.16": [
-    "Can 12.5 be repaid with one unit per year at a continuous rate of 8 percent?",
+    "Can 12.5 be repaid with one unit per year at a continuous rate of 8 per cent?",
     "The initial interest charge is exactly 1 per year. The balance stays at 12.5, so this payment never clears the principal."
   ],
   "M3.17": [
@@ -380,7 +380,7 @@ window.VERIFICHE = {
     "Subtract the two one-sided derivatives at the common price. Only the target difference remains, multiplied by the adjustment speed. Here it gives 0.35 × 20 = 7 units per month."
   ],
   "M3.18": [
-    "What happens when the exponential trial is substituted in y″ − 4y = 0?",
+    "Find the characteristic roots of y″ − 4y = 0 using y = exp(rt).",
     "The common exponential cancels and leaves r² − 4 = 0. The independent modes are exp(2t) and exp(−2t)."
   ],
   "M3.19": [
@@ -480,12 +480,12 @@ window.VERIFICHE = {
     "Expanding T′ = k(Q − T) gives T′ + kT = kQ. Multiplication by k changes the amplitude of the rate input to 6k."
   ],
   "M3.43": [
-    "How do you check the sign of the fixed point for r = 0.03, φ = 0.05 and s₀ = 0.02?",
+    "Test both B = −1 and B = 1 in B′ = (r − φ)B − s₀ for r = 0.03, φ = 0.05 and s₀ = 0.02. Which is an equilibrium?",
     "The derivative is −0.02B − 0.02. Substituting B = −1 gives zero. At B = 1 the derivative is −0.04."
   ],
   "M3.44": [
-    "At a target of 60 percent of GDP and an interest-growth gap of 2 percentage points, what surplus balances the ratio?",
-    "The required annual surplus is 0.02 × 0.60 = 0.012 of GDP, or 1.2 percent. A feedback coefficient above 0.02 makes deviations decay."
+    "At a target of 60 per cent of GDP and an interest-growth gap of 2 percentage points, what surplus balances the ratio?",
+    "The required annual surplus is 0.02 × 0.60 = 0.012 of GDP, or 1.2 per cent. A feedback coefficient above 0.02 makes deviations decay."
   ],
   "M3.45": [
     "Why does the old rule fail to maintain the target when the gap rises to 0.04?",
@@ -493,7 +493,7 @@ window.VERIFICHE = {
   ],
   "M3.46": [
     "At a herd size of 800 and a capacity of 1,000, what fraction of the linear growth term is discarded?",
-    "In hundreds the displacement is −2. The quadratic term has magnitude 0.4 against a linear magnitude of 2. Their ratio is 20 percent."
+    "In hundreds the displacement is −2. The quadratic term has magnitude 0.4 against a linear magnitude of 2. Their ratio is 20 per cent."
   ],
   "M3.47": [
     "Why exclude 1811, 1821 and 1831 from the error comparison?",
@@ -512,7 +512,7 @@ window.VERIFICHE = {
     "Use v = y⁻² on a nonzero branch. Its derivative is −2y⁻³y′, giving v′ − 2pv = −2q. Check y = 0 separately."
   ],
   "M4.03": [
-    "What initial values at x = 1 give the same transformed solution as y(1) = 1?",
+    "For the substitution v = y², which initial values give v(1) = 1?",
     "The transform is v = y². Both 1 and −1 give v(1) = 1. Their original solutions have opposite signs throughout the common interval."
   ],
   "M4.04": [
@@ -560,7 +560,7 @@ window.VERIFICHE = {
     "Differentiating z = 1/N multiplies the catch term −h by −1/N². This gives hz², so the reciprocal equation remains nonlinear."
   ],
   "M4.15": [
-    "What happens when the initial value lies on the reference solution?",
+    "For a Riccati equation with continuous coefficients, which solution passes through a point on the known solution?",
     "The reciprocal difference is undefined. Uniqueness gives the reference solution itself."
   ],
   "M4.16": [
@@ -608,7 +608,7 @@ window.VERIFICHE = {
     "At 700, natural change is −70 fish per year. The annual inflow of 70 balances the loss at the new equilibrium."
   ],
   "M4.27": [
-    "What happens to 200 fish if the initial stock falls by one fish?",
+    "A lake in equilibrium at 200 fish loses one fish. Can it recover under the same fixed quota?",
     "A stock of 199 lies below the unstable threshold. The fixed catch then exceeds natural recruitment, so the deterministic path declines further."
   ],
   "M4.28": [
@@ -648,7 +648,7 @@ window.VERIFICHE = {
     "At v = 0 the integral H vanishes. Then x = exp(0) = 1 and y = vx = 0. The slope there is 1."
   ],
   "M4.37": [
-    "What is the positive right endpoint for y(1) = 1?",
+    "For y′ = y/x − x/y and y(1) = 1, where does the positive branch end on the right?",
     "The squared ratio 1 − 2 ln x vanishes at √e. The original slope contains x/y, so this endpoint cannot be included."
   ],
   "M4.38": [
@@ -780,7 +780,7 @@ window.VERIFICHE = {
     "The polynomial is λ² + 4λ + 3. The roots are −1 and −3, so the origin is a stable node."
   ],
   "M5.29": [
-    "What happens at a = 0 in the family with eigenvalues a ± 3i?",
+    "Classify the linear system with eigenvalues a ± 3i at a = 0.",
     "The trace vanishes and the determinant is nine. The linear motion is periodic with period 2π/3."
   ],
   "M5.30": [
@@ -824,7 +824,7 @@ window.VERIFICHE = {
     "Differentiate 2J + 3A. The coefficients of J and A both cancel. This conserved quantity fixes the final level."
   ],
   "M5.40": [
-    "If the mean arrival rate is 60 per year and the per capita exit rate is 0.5 per year, what is the long-run annual mean count?",
+    "For 60 arrivals per year on average and a per capita exit rate of 0.5 per year, find the mean count over one cycle of the periodic solution.",
     "Over one complete periodic year the net change vanishes. The mean count is 60/0.5 = 120."
   ],
   "M5.41": [
@@ -856,7 +856,7 @@ window.VERIFICHE = {
     "Expanding the two quadratic terms gives 2G(q) − 0.002d². At d = 50 the loss is five fish per year."
   ],
   "M5.48": [
-    "What does a total near 329 at year ten tell us about the linear prediction of 400?",
+    "At year ten the nonlinear model gives about 329 fish. Find the error in the linear prediction of 400.",
     "The linear model overestimates the total by about 71 fish. Its stable direction misses the loss of recruitment caused by the initial imbalance."
   ],
   "M6.01": [
@@ -972,7 +972,7 @@ window.VERIFICHE = {
     "At s² = −1, −4 and −9 multiply by 2, −1 and −6. This gives 10, 8 and −18. The constant terms cancel because 5 − 8 + 3 = 0."
   ],
   "M6.29": [
-    "Why does a pole of a system matrix sometimes disappear from an observed output?",
+    "Why can a pole of the resolvent (sI − M)⁻¹ be absent from an observed output?",
     "The input may fail to excite that mode, or the observation may cancel it. In either case its coefficient in the output is zero."
   ],
   "M6.30": [
@@ -980,7 +980,7 @@ window.VERIFICHE = {
     "It is zero before time three. From time three onwards it equals exp(−2(t − 3)). The exponential starts at one when the switch closes."
   ],
   "M6.31": [
-    "For x′ + x = 1 − H₂ and x(0) = 0, what happens at time two?",
+    "For x′ + x = 1 − H₂ and x(0) = 0, compare the state and its one-sided derivatives at time two.",
     "The state reaches 1 − exp(−2) and stays continuous. Its derivative decreases by one when the input stops. Thereafter the state decays exponentially."
   ],
   "M6.32": [
@@ -992,7 +992,7 @@ window.VERIFICHE = {
     "Integrate 2 exp(−(t − τ)) from τ = 0 to τ = t. The answer is 2(1 − exp(−t)). It starts at zero and tends to two."
   ],
   "M6.34": [
-    "What happens to the convolution of exp(−at) and exp(−bt) when the rates become equal?",
+    "Evaluate the convolution of exp(−at) and exp(−bt) when a = b.",
     "At a = b the integrand is exp(−at), independent of the integration variable. The integral is t exp(−at), the inverse of 1/(s + a)²."
   ],
   "M6.35": [
@@ -1032,7 +1032,7 @@ window.VERIFICHE = {
     "The oldest cohort is four and the youngest is two. Integrate h over ages two through four, then multiply by 300. Ages below two would include fish never released."
   ],
   "M6.44": [
-    "If the date is uncertain, is there one schedule that maximises the expected count at both year three and year four?",
+    "Of the batch at time zero and the two-year stream, does one give more expected adults at both censuses, in years three and four?",
     "No. At year three the batch gives about 230 adults against 213. At year four the gradual schedule gives about 226 against 215. The objective must specify a date or a weighting of dates."
   ],
   "M6.45": [
@@ -1056,7 +1056,7 @@ window.VERIFICHE = {
     "No. Every channel lies on a cycle. The remaining edges of that cycle still connect its endpoints."
   ],
   "M7.02": [
-    "What changes if a gate permits movement only from C to A?",
+    "A gate allows travel only from C to A on their shared channel. Which adjacency entry becomes zero?",
     "The single undirected channel becomes an arc from C to A. The adjacency entry in row A, column C becomes zero."
   ],
   "M7.03": [
@@ -1092,12 +1092,12 @@ window.VERIFICHE = {
     "Every vertex receives its prescribed degree, counting a loop twice. The construction may create loops or parallel edges."
   ],
   "M7.11": [
-    "What happens to the sum of pairwise distances if A–B closes?",
+    "Calculate the sum of the six pairwise distances after A–B closes.",
     "It rises from seven to eight. Only A and B acquire a longer shortest route."
   ],
   "M7.12": [
-    "Can the same receiver data answer two different probability questions?",
-    "Yes. Count arrivals to estimate the share of visits. Weight each visit by its duration to estimate the share of time."
+    "How can a time-stamped record give both the share of visits and the share of time at A?",
+    "Divide visits to A by all visits. For the time share, divide the hours in A by all observed hours, including any partial visits at the endpoints."
   ],
   "M7.13": [
     "Given an arrival at A, how likely is it that the fish came from C?",
@@ -1108,8 +1108,8 @@ window.VERIFICHE = {
     "The probability of two failures is one quarter. Its complement is three quarters."
   ],
   "M7.15": [
-    "What is the chance of three or more crossings when the first two end at D with probability one third and D is unreachable in one?",
-    "The complement has probability two thirds. Reaching D in two moves is the only way to finish earlier."
+    "From C a fish cannot reach D in one crossing and first reaches D in two with probability 1/3. Find the probability that it needs at least three crossings.",
+    "The only earlier arrival is at crossing two. Its complement has probability 1 − 1/3 = 2/3."
   ],
   "M7.16": [
     "What is the standard deviation of a fair zero-or-one observation?",
@@ -1136,8 +1136,8 @@ window.VERIFICHE = {
     "Yes. Unless D is made absorbing, the fish can leave it again. A census records its current position only."
   ],
   "M7.22": [
-    "Can crossing logs alone recover the mean time spent at each lake?",
-    "No. Multiplying every exit rate at one lake by the same factor preserves the destination choices but changes residence times."
+    "Given only the sequence of lakes, with no times or known rates, can we infer a mean visit duration?",
+    "No. Doubling every exit rate at one lake preserves the destination probabilities and halves the mean visit duration. Time stamps distinguish these models."
   ],
   "M7.23": [
     "Does the Markov property require successive locations to be independent?",
@@ -1244,12 +1244,12 @@ window.VERIFICHE = {
     "Two. A vector in the kernel can have one constant value on the connected triple and another on D."
   ],
   "M7.49": [
-    "Why do two initially different rows of the heat kernel become identical on this connected graph?",
-    "All nonconstant modes have positive eigenvalues, so their weights decay. Only the common constant component survives."
+    "Why do the rows of the heat kernel approach the same limit on this connected graph?",
+    "Every nonconstant mode has a positive Laplacian eigenvalue. Its weight tends to zero but stays positive at each finite time. Each row tends to the uniform law."
   ],
   "M7.50": [
-    "Is a large probability of returning to a starting lake sufficient to show that many fish reach other lakes?",
-    "No. A slow exit can make the return probability large while few fish travel far."
+    "Does a high probability of being at the starting lake after an hour imply frequent movement between lakes?",
+    "No. Some fish have yet to leave. A census at the starting lake includes these fish as well as those that left and returned."
   ],
   "M7.51": [
     "How many walks of length two start and end at A?",
@@ -1280,7 +1280,7 @@ window.VERIFICHE = {
     "Every live rating can reach the only absorbing state. The limiting distribution therefore puts all mass on default whatever the initial rating."
   ],
   "M7.58": [
-    "A period gains 3 per cent and the next loses 2 per cent. What happens to an index starting at 100?",
+    "An index starts at 100, rises by 3 per cent and then falls by 2 per cent. Find its final value.",
     "Multiplication gives 100 times 1.03 times 0.98, or 100.94. Adding the rates would give 101."
   ],
   "M7.59": [

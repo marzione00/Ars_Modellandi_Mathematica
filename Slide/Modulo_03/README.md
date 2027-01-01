@@ -2,7 +2,7 @@
 
 [Course](../../README.md) · [Study online](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#modulo/3) · [Slides](Modulo_03_en.pdf) · [Teaching notes](Modulo_03_notes_en.pdf) · [Beamer source](../../Sorgenti/Modulo_03_en.tex) · [Build guide](../../Sorgenti/README.md) · [TikZ figures](../../Sorgenti/comune/lineari.tex) · [Python lab](../../Laboratorio/linear.py)
 
-What can two annual counts tell us about migration? Start with [Italy in 2024](Modulo_03_en.pdf#page=2) and return to the question using the Essex registers.
+Use the births, deaths and population counts for [Italy in 2024](Modulo_03_en.pdf#page=2) to estimate the residual change. Compare the information available in the Essex registers.
 
 The [contents on page 4](Modulo_03_en.pdf#page=4) link to three parts. The 108 slides and the teaching notes share the same page numbers. Select one of the 48 topic codes to open a question and its worked solution.
 
@@ -94,13 +94,13 @@ Find the time at which the two groups are the same size. Then find the peak of t
 | [M3.45](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.45) | A change in equilibrium | [95–96](Modulo_03_en.pdf#page=95) | [95–96](Modulo_03_notes_en.pdf#page=95) |
 | [M3.46](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.46) | Near carrying capacity | [97–98](Modulo_03_en.pdf#page=97) | [97–98](Modulo_03_notes_en.pdf#page=97) |
 | [M3.47](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.47) | The Essex registers | [99–101](Modulo_03_en.pdf#page=99) | [99–101](Modulo_03_notes_en.pdf#page=99) |
-| [M3.48](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.48) | What counts can tell us | [102](Modulo_03_en.pdf#page=102) | [102](Modulo_03_notes_en.pdf#page=102) |
+| [M3.48](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.48) | Counts and migration | [102](Modulo_03_en.pdf#page=102) | [102](Modulo_03_notes_en.pdf#page=102) |
 
 ## Readings and reproducibility
 
 - [Data and historical readings](Modulo_03_en.pdf#page=106) include Istat, Verhulst, the Euler Archive, MIT OpenCourseWare and CORE Econ.
 - [Textbook guide](Modulo_03_en.pdf#page=107) maps Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, 5th ed., to the worked examples.
-- [Lecture concordance](Modulo_03_en.pdf#page=108) links to the [original lecture by Marzio De Corato](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Equazioni_differenziali_lineari/Rev2/Presentation_updated_v9.pdf).
+- [Lecture concordance](Modulo_03_en.pdf#page=108) links to the [original lecture by Marzio De Corato](../../archivio/README.md#linear).
 - [Numerical exercises](../../Laboratorio/linear.py) and [input tables](../../Laboratorio/README.md) reproduce the population calculations and check the nine equations, the economic models and resonance. The ten population cases between Italy and Essex use illustrative values.
 
 From the project root, run `bash build.sh 03`, then `python3 Laboratorio/linear.py` and `python3 Slide/Modulo_03/verify.py`. The PDF checks require PyMuPDF.

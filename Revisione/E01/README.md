@@ -1,5 +1,7 @@
 # E01 · Complex numbers and iteration
 
+**Source follow-up.** [E15](../E15/README.md) compares the subsequently recovered teaching files. Statements about access below describe the material available during this review.
+
 [Study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/01/index.html) · [PDFs](../../Corso/01/Slide/Modulo_01/README.md) · [First reading](../Modulo_01/README.md) · [E00](../E00/README.md) · [Edition before E01](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/83c51734b7126c7717b08af5f64c12912c35eb7f)
 
 ## Reading record

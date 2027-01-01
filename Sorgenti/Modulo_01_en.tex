@@ -65,7 +65,7 @@
     x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
   \begin{pgfinterruptboundingbox}
 }{\end{pgfinterruptboundingbox}\end{tikzpicture}}
-% \Scrivi[anchor]{x}{y}{size}{color}{text}
+% \Scrivi[anchor]{x}{y}{size}{colour}{text}
 \newcommand{\Scrivi}[6][west]{%
   \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
 \newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
@@ -199,12 +199,12 @@
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 01. Complex numbers},
   pdfsubject={Advanced Calculus and Stochastic Processes. Trigonometry, complex maps and fractals. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{01}
 \newcommand{\IndiceParte}{page2}
 \newcommand{\NomeParte}{Problem}
-\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO/blob/main/Sorgenti/Modulo_02_en.tex}
-\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Numeri_complessi/fractal_slides_python_figures_v4_complex_functions/Presentation_extended_fixed_v10.pdf}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones}
+\newcommand{\SourceCourse}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md\#numbers}
 \newcommand{\DynRef}[1]{\par\textbullet\enspace\href{https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf}{M. Lyubich, \emph{Six Lectures on Real and Complex Dynamics}, #1.}}
 \newcommand{\TeachingNote}[5][]{%
  \note{\textbf{Notes}\par\smallskip
@@ -236,7 +236,7 @@
   \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
 \end{PaginaACQ}
 \TeachingNote{Write $x^2-6x+25=0$ on the board. Leave room next to the equation for the graph of the polynomial.}
-{The example uses the number $3+4i$ from the course notes. The quadratic has this number and its conjugate as roots. Derive the factorization on slide 10. Return to this polynomial on slides 81 and 82.}{pp. 2--8 and 13--14}{pp. 1--4 and 11--17}
+{The example uses the number $3+4i$ from the course notes. The quadratic has this number and its conjugate as roots. Derive the factorisation on slide 10. Return to this polynomial on slides 81 and 82.}{pp. 2--8 and 13--14}{pp. 1--4 and 11--17}
 \end{frame}
 
 % SLIDE [m01:quadratic] A quadratic with no real roots
@@ -359,7 +359,7 @@ zw&=(3+4i)(1+2i)\\
 }{\Grafico{m01:product}}{%
 The term $8i^2$ contributes $-8$ to the real part. The point $(-5,10)$ lies in the second quadrant.}
 \TeachingNote{Check the two coordinates independently. The real part is $3\cdot1-4\cdot2=-5$. The imaginary part is $3\cdot2+4\cdot1=10$. The grid spacing on this slide is two units.}
-{Choose east and north as the map axes for a position sensor. Suppose one step along the first sensor axis moves a point $3$ meters east and $4$ meters north. The second axis has the same scale and points $90^\circ$ counterclockwise from the first. Keep the reading $(1,2)$ for slide 8.}{pp. 3--4 and 11}{p. 14}
+{Choose east and north as the map axes for a position sensor. Suppose one step along the first sensor axis moves a point $3$ metres east and $4$ metres north. The second axis has the same scale and points $90^\circ$ anticlockwise from the first. Keep the reading $(1,2)$ for slide 8.}{pp. 3--4 and 11}{p. 14}
 \end{frame}
 
 % SLIDE [m01:rotation] Multiplication by i as a rotation
@@ -370,7 +370,7 @@ The term $8i^2$ contributes $-8$ to the real part. The point $(-5,10)$ lies in t
 \Esempio{%
 For $z=a+bi$, multiplication by $i$ gives
 \Equazione{iz=ai+bi^2=-b+ai.}
-The map $(a,b)\mapsto(-b,a)$ rotates the vector $90^\circ$ counterclockwise about the origin.
+The map $(a,b)\mapsto(-b,a)$ rotates the vector $90^\circ$ anticlockwise about the origin.
 
 \textbf{Example.} For $z=3+4i$,
 \Equazione{i(3+4i)=3i+4i^2=-4+3i.}
@@ -379,7 +379,7 @@ Both vectors have the same squared length,
 }{\Grafico{m01:rotation}}{%
 Since $z(1+2i)=z+2iz$, the product on slide 7 has coordinates $(3,4)+2(-4,3)=(-5,10)$.}
 \TeachingNote{The coordinate rule sends $(1,0)$ to $(0,1)$ and $(0,1)$ to $(-1,0)$. A second multiplication by $i$ sends $(a,b)$ to $(-a,-b)$, in agreement with $i^2z=-z$.}
-{For the sensor on slide 7, assume both coordinate systems share an origin. One step along the second axis gives $(-4,3)$ meters. The reading $(1,2)$ gives $(3,4)+2(-4,3)=(-5,10)$ meters. The model predicts a position $5$ meters west and $10$ meters north of the origin.}{pp. 4 and 11}{p. 15}
+{For the sensor on slide 7, assume both coordinate systems share an origin. One step along the second axis gives $(-4,3)$ metres. The reading $(1,2)$ gives $(3,4)+2(-4,3)=(-5,10)$ metres. The model predicts a position $5$ metres west and $10$ metres north of the origin.}{pp. 4 and 11}{p. 15}
 \end{frame}
 
 % CAPITOLO 03. Conjugation and modulus
@@ -510,14 +510,14 @@ Both points have the same square, since $(2+i)^2=4+4i-1=3+4i$ and $(-w)^2=w^2$.}
 \hypertarget{page15}{}
 \Testata{15}{\insertframetitle}
 \Esempio{%
-One unit along a sensor's first axis corresponds to $3$ m east and $4$ m north. Its second axis has the same scale and points $90^\circ$ counterclockwise from the first.
+One unit along a sensor's first axis corresponds to $3$ m east and $4$ m north. Its second axis has the same scale and points $90^\circ$ anticlockwise from the first.
 \Equazione{e_1=3+4i,\qquad e_2=ie_1=-4+3i.}
 With a common origin, the reading $(1,2)$ gives
 \Equazione{e_1+2e_2=(3-8)+(4+6)i=-5+10i.}
 The position is $5$ m west and $10$ m north.%
 }{\Grafico{m01:sensor}}{%
 The inverse conversion recovers the reading, $(-5+10i)/(3+4i)=1+2i$.}
-\TeachingNote{The complex coefficients $e_1$ and $e_2$ are in meters per sensor unit. The input pair gives the number of units along each axis.}
+\TeachingNote{The complex coefficients $e_1$ and $e_2$ are in metres per sensor unit. The input pair gives the number of units along each axis.}
 {Multiply the inverse conversion by $(3-4i)/(3-4i)$. The numerator becomes $25+50i$ and the denominator is $25$. The calculation uses an ideal sensor with perpendicular axes.}{pp. 4, 11--12}{layout on pp. 11--17}
 \end{frame}
 
@@ -536,7 +536,7 @@ On the unit circle, the point at angle $\theta$ has coordinates
 Its distance from the origin is $1$, so
 \Equazione{\cos^2\theta+\sin^2\theta=1.}%
 }{\Grafico{m01:radians}}{%
-We measure positive angles counterclockwise from the positive real axis. A quarter turn is $\pi/2$.}
+We measure positive angles anticlockwise from the positive real axis. A quarter turn is $\pi/2$.}
 \TeachingNote{Walk along an arc whose length equals the radius. The angle swept out is one radian at every radius.}
 {The arc length formula uses a nonnegative angle. For clockwise rotation, attach a negative sign to the angle and keep the geometric length positive.}{pp. 7, 18, 21, 25}{layout on pp. 11--17}
 \end{frame}
@@ -588,7 +588,7 @@ Both coordinates repeat after $2\pi$ seconds. The vertical coordinate reaches it
 }{\Grafico{m01:waves}}{%
 At $t=\pi$ the point is $(-1,0)$. At $t=2\pi$ it returns to $(1,0)$.}
 \TeachingNote{Read the blue curve at $0,\pi/2,\pi,3\pi/2,2\pi$. Its values are $1,0,-1,0,1$.}
-{Read the second curve at the same times. The ordered pairs trace the unit circle counterclockwise.}{pp. 22--23, 25}{layout on pp. 11--17}
+{Read the second curve at the same times. The ordered pairs trace the unit circle anticlockwise.}{pp. 22--23, 25}{layout on pp. 11--17}
 \end{frame}
 
 % SLIDE [m01:tanwave] The poles and period of tangent
@@ -633,7 +633,7 @@ Replacing $\beta$ by $-\beta$ leaves its cosine unchanged and reverses the sign 
 \hypertarget{page22}{}
 \Testata{22}{\insertframetitle}
 \Esempio{%
-Divide the sine difference formula by the cosine difference formula. After canceling $\cos\alpha\cos\beta$ we obtain
+Divide the sine difference formula by the cosine difference formula. After cancelling $\cos\alpha\cos\beta$ we obtain
 \Equazione{\tan(\alpha-\beta)=\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}.}
 Taking $\alpha=\pi/4$ and $\beta=\pi/6$ gives
 \Equazione{\tan\frac{\pi}{12}=\frac{\sqrt3-1}{\sqrt3+1}=\frac{(\sqrt3-1)^2}{2}=2-\sqrt3.}%
@@ -729,7 +729,7 @@ Set $w=i\theta$. Since $i^2=-1$ and $i^4=1$, successive powers of $i$ repeat eve
 \Equazione{e^{i\theta}=1+i\theta-\frac{\theta^2}{2!}-i\frac{\theta^3}{3!}+\frac{\theta^4}{4!}+\cdots.}%
 }{\Grafico{m01:series}}{%
 The ratio of successive absolute terms is $|w|/(n+1)$. It tends to zero for fixed $w\ne0$.}
-\TeachingNote{Read the four unit vectors in counterclockwise order. They give the directions of the successive terms when $\theta>0$.}
+\TeachingNote{Read the four unit vectors in anticlockwise order. They give the directions of the successive terms when $\theta>0$.}
 {For $w=0$ the series equals $1$. Absolute convergence allows us to collect even and odd powers separately.}{pp. 28--29}{layout on pp. 11--17}
 \end{frame}
 
@@ -773,7 +773,7 @@ For $\theta=\pi/3$ the midpoint is $1/2$. The vertical displacement is $i\sqrt3$
 \hypertarget{page30}{}
 \Testata{30}{\insertframetitle}
 \Esempio{%
-Suppose a displacement in meters is given by
+Suppose a displacement in metres is given by
 \Equazione{x(t)=3\cos(2t)-4\sin(2t),}
 where $t$ is in seconds. Expanding $(3+4i)e^{2it}$ gives this displacement as its real part.
 \Equazione{3+4i=5e^{i\phi},\qquad \phi=\arctan(4/3).}
@@ -781,7 +781,7 @@ Thus $x(t)=5\cos(2t+\phi)$ has amplitude $5$ m and period $\pi$ s.%
 }{\Grafico{m01:phasor}}{%
 At $t=0$, the displacement is $3$ m and the velocity is $-8$ m/s. The displacement is decreasing.}
 \TeachingNote{The angular frequency is $2$ radians per second. The phase $\phi$ advances the cosine by $\phi/2$ seconds.}
-{Taking the derivative gives $-10\sin(2t+\phi)$ in meters per second. At zero this is $-10(4/5)=-8$.}{pp. 26--27}{layout on pp. 11--17}
+{Taking the derivative gives $-10\sin(2t+\phi)$ in metres per second. At zero this is $-10(4/5)=-8$.}{pp. 26--27}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 13. Products and quotients
@@ -817,7 +817,7 @@ Take $z=\sqrt3+i$ and $w=1+i$. Then
 \Equazione{q=\sqrt2\,e^{i(\pi/6-\pi/4)}=\sqrt2\,e^{-i\pi/12}.}%
 }{\Grafico{m01:polarquotient}}{%
 Multiplying by $1+i$ restores the length $2$ and adds $\pi/4$ to the angle $-\pi/12$.}
-\TeachingNote{Rationalizing gives $q=((\sqrt3+1)+(1-\sqrt3)i)/2$. The imaginary coordinate is negative, as the diagram indicates.}
+\TeachingNote{Rationalising gives $q=((\sqrt3+1)+(1-\sqrt3)i)/2$. The negative imaginary coordinate agrees with the angle $-\pi/12$.}
 {If $z=0$, the quotient is zero and there is no argument to subtract.}{pp. 12, 17}{layout on pp. 11--17}
 \end{frame}
 
@@ -1089,30 +1089,30 @@ It tends to zero with $|h|$.%
 }{\Grafico{m01:local}}{%
 A nonzero complex derivative preserves angles locally. At $z_0=0$ the square map doubles angles instead.}
 \TeachingNote{The figure uses the two unit basis vectors to show the derivative, with the image origin translated to zero. Their images are $(2,2)$ and $(-2,2)$.}
-{For $|h|=0.1$, the quadratic remainder is about $3.54$ percent of the linear term. Halving the step halves this ratio.}{pp. 43, 48}{layout on pp. 11--17}
+{For $|h|=0.1$, the quadratic remainder is about $3.54$ per cent of the linear term. Halving the step halves this ratio.}{pp. 43, 48}{layout on pp. 11--17}
 \end{frame}
 
-% CAPITOLO 22. Domain coloring
-\renewcommand{\ParteCorrente}{DOMAIN COLORING}
+% CAPITOLO 22. Domain colouring
+\renewcommand{\ParteCorrente}{DOMAIN COLOURING}
 
-% SLIDE [m01:phase] Color as a record of phase
-\pdfbookmark[2]{Color as a record of phase}{ammphase}
-\begin{frame}{Color as a record of phase}
+% SLIDE [m01:phase] Colour as a record of phase
+\pdfbookmark[2]{Colour as a record of phase}{ammphase}
+\begin{frame}{Colour as a record of phase}
 \hypertarget{page48}{}
 \Testata{48}{\insertframetitle}
 \Esempio{%
-In a domain coloring plot, each input point takes a color determined by its output. Here hue records phase and successive rings mark equal steps in modulus.
+In a domain colouring plot, each input point takes a colour determined by its output. Here hue records phase and successive rings mark equal steps in modulus.
 \Equazione{z=re^{i\theta}\quad\Longrightarrow\quad z^2=r^2e^{2i\theta}.}
-A single circuit around the origin produces two complete color cycles. Opposite points have the same color.%
+A single circuit around the origin produces two complete colour cycles. Opposite points have the same colour.%
 }{\Grafico{m01:phase}}{%
 For $f(z)=z^2$, an output circle of radius $s>0$ comes from an input circle of radius $\sqrt s$.}
-\TeachingNote{Start on the positive real axis and move counterclockwise. The positive imaginary axis maps to the negative real axis, halfway through the color scale.}
-{The rings mark output moduli $1/4,1/2,3/4,1$. The diagram uses discrete phase sectors. At zero the output phase is undefined. The center is marked separately.}{pp. 49--50}{layout on pp. 11--17}
+\TeachingNote{Start on the positive real axis and move anticlockwise. The positive imaginary axis maps to the negative real axis, halfway through the colour scale.}
+{The rings mark output moduli $1/4,1/2,3/4,1$. The diagram uses discrete phase sectors. At zero the output phase is undefined. The centre is marked separately.}{pp. 49--50}{layout on pp. 11--17}
 \end{frame}
 
-% SLIDE [m01:pole] A pole reverses the order of the colors
-\pdfbookmark[3]{A pole reverses the order of the colors}{ammpole}
-\begin{frame}{A pole reverses the order of the colors}
+% SLIDE [m01:pole] A pole reverses the order of the colours
+\pdfbookmark[3]{A pole reverses the order of the colours}{ammpole}
+\begin{frame}{A pole reverses the order of the colours}
 \hypertarget{page49}{}
 \Testata{49}{\insertframetitle}
 \Esempio{%
@@ -1124,7 +1124,7 @@ This identity identifies a simple pole at the origin.%
 }{\Grafico{m01:pole}}{%
 On a small circle, a zero of order two contributes two positive turns. A simple pole contributes one negative turn.}
 \TeachingNote{The rings correspond to output moduli $1,2,3,4$ and therefore to input radii $1,1/2,1/3,1/4$.}
-{The direction of phase winding differs from reflection of a small neighborhood. The reciprocal is holomorphic away from zero.}{pp. 44, 49--50}{layout on pp. 11--17}
+{At $z=1$ the derivative is $-1$. It rotates a small displacement through $\pi$ and preserves local orientation. The clockwise winding describes a circuit around the pole.}{pp. 44, 49--50}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 23. Sampling a map
@@ -1178,7 +1178,7 @@ Thus $\omega/4=\pi/2+2k\pi$, so
 \Equazione{\omega=2\pi+8k\pi\quad\text{rad/s}.}%
 }{\Grafico{m01:recover}}{%
 If $|\omega|<4\pi$ rad/s, only $\omega=2\pi$ rad/s remains. The next reading is $iz_1=-3-4i$.}
-\TeachingNote{The endpoint data determine the multiplier. An extra bound on the angular speed is needed to choose a unique continuous motion.}
+\TeachingNote{The quotient fixes the rotation between readings. For constant angular velocity the admissible values differ by $8\pi$ rad/s. Only $k=0$ satisfies the stated bound.}
 {With $z_{n+1}=iz_n$, every nonzero starting value returns after four steps. Replacing the multiplier by a nonlinear function changes the possible orbits.}{pp. 11--12, 27, 36}{layout on pp. 11--17}
 \end{frame}
 
@@ -1299,12 +1299,12 @@ Here $f_c^{\,n}$ means $n$ successive applications of $f_c$. The starting point 
 \hypertarget{page59}{}
 \Testata{59}{\insertframetitle}
 \Esempio{%
-Take a grid with spacing $h$ in each direction. For a cell with lower left corner $(a,b)$, sample its center
+Take a grid with spacing $h$ in each direction. For a cell with lower left corner $(a,b)$, sample its centre
 \Equazione{c=(a+h/2)+i(b+h/2).}
 Start at $z=0$ and compute $z\leftarrow z^2+c$. Record the first index $n$ with $|z|>2$. If the orbit stays inside through step $N$, leave the sample unclassified.%
 }{\Grafico{m01:pixels}}{%
 A smaller $h$ improves spatial resolution. A larger $N$ tests each orbit for a longer time.}
-\TeachingNote{With $a=-0.3$, $b=0.5$ and $h=0.2$, the center is $-0.2+0.6i$. It will be the first parameter in the comparison.}
+\TeachingNote{With $a=-0.3$, $b=0.5$ and $h=0.2$, the centre is $-0.2+0.6i$. It will be the first parameter in the comparison.}
 {A squared modulus test $x^2+y^2>4$ gives the same stopping rule without a square root.}{pp. 53, 59--60, 63, 72}{layout on pp. 11--17}
 \end{frame}
 
@@ -1314,13 +1314,13 @@ A smaller $h$ improves spatial resolution. A larger $N$ tests each orbit for a l
 \hypertarget{page60}{}
 \Testata{60}{\insertframetitle}
 \Esempio{%
-Each point in this diagram represents a parameter $c$. The first escape index determines its color.\par
+Each point in this diagram represents a parameter $c$. The first escape index determines its colour.\par
 Blue bands correspond to earlier escape. Green and amber bands correspond to later escape. The dark interior contains samples that stayed within radius $2$ through $80$ steps.\par
 The marked parameters share the same imaginary part, $0.6$.%
 }{\Grafico{m01:mandel}}{%
 The two marked points are $c_1=-0.2+0.6i$ and $c_2=0.3+0.6i$. Their critical orbits differ.}
 \TeachingNote{The sampling window is $[-2.275,1.075]$ by $[-1.35,1.35]$. The contour thresholds are $3,5,8,14,24,81$ for an iteration budget of $80$.}
-{The darkest region can include parameters that escape later. The calculations on slides 61 through 63 decide the two marked cases independently of the colors.}{pp. 59--64}{layout on pp. 11--17}
+{The darkest region can include parameters that escape later. The calculations on slides 61 through 63 decide the two marked cases independently of the colours.}{pp. 59--64}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 29. Two critical orbits
@@ -1391,7 +1391,7 @@ Its boundary is the \textbf{Julia set} $J_c=\partial K_c$. With $c=0$,
 }{\Grafico{m01:julia}}{%
 In a Mandelbrot plot each sample changes $c$. In a Julia plot each sample changes $z_0$.}
 \TeachingNote{At $c=0$ the open unit disk belongs to the interior of the filled set. The circle itself is the boundary.}
-{A point belongs to the boundary when every neighborhood contains both a point of the filled set and a point outside it.}{pp. 61, 66, 70}{layout on pp. 11--17}
+{A point belongs to the boundary when every neighbourhood contains both a point of the filled set and a point outside it.}{pp. 61, 66, 70}{layout on pp. 11--17}
 \end{frame}
 
 % SLIDE [m01:jone] Connectedness for the first parameter
@@ -1419,7 +1419,7 @@ For $c_2=0.3+0.6i$ the critical orbit escapes. The quadratic connectedness theor
 The filled Julia set equals its boundary and is a Cantor set. Each connected component consists of one point.
 \Equazione{K_{c_2}=J_{c_2}.}%
 }{\Grafico{m01:jtwo}}{%
-The colored bands trace successive escape times. Their visible thickness depends on the sampling grid.}
+The coloured bands trace successive escape times. Their visible thickness depends on the sampling grid.}
 \TeachingNote[\DynRef{Theorem 1.2}]{A finite plot of a Cantor set can show patches of adjacent samples. These patches should not be read as open subsets of the limiting set.}
 {Both the parameter and the orbit of zero changed between the two experiments. The starting points and the sampling window were held fixed across the two grids.}{pp. 67--70}{layout on pp. 11--17}
 \end{frame}
@@ -1525,12 +1525,12 @@ A basin of attraction consists of the starting points whose iterates approach a 
 \Esempio{%
 For $z\ne0$, the Newton map for the cubic is
 \Equazione{N(z)=z-\frac{z^3-1}{3z^2}=\frac{2z+z^{-2}}{3}.}
-The roots are $1$ and $-1/2\pm i\sqrt3/2$. Color each starting point by the root its iterates approach.\par
+The roots are $1$ and $-1/2\pm i\sqrt3/2$. Colour each starting point by the root its iterates approach.\par
 If $\omega^3=1$, then $N(\omega z)=\omega N(z)$.%
 }{\Grafico{m01:cube}}{%
 Rotation through $2\pi/3$ permutes the three basins. The white dots mark the roots.}
 \TeachingNote{The test allows $36$ updates. It assigns a root when the final distance to that root is below $10^{-6}$. The dark background marks unresolved samples.}
-{The rotational identity uses $\omega^{-2}=\omega$. It explains the symmetry of the basins independently of the colors.}{pp. 75--76}{layout on pp. 11--17}
+{The rotational identity uses $\omega^{-2}=\omega$. It explains the symmetry of the basins independently of the colours.}{pp. 75--76}{layout on pp. 11--17}
 \end{frame}
 
 % SLIDE [m01:quartic] Four basins for $z^4-1$
@@ -1574,7 +1574,7 @@ Starting at the origin, two applications of $T_2$ give $(0,1.6)$ and then $(0.06
 \hypertarget{page75}{}
 \Testata{75}{\insertframetitle}
 \Esempio{%
-Plot the successive positions after discarding the first $30$ updates. Each point is colored by the last map applied.\par
+Plot the successive positions after discarding the first $30$ updates. Each point is coloured by the last map applied.\par
 The main map multiplies every length by
 \Equazione{\sqrt{0.85^2+0.04^2}\approx0.851.}
 It produces the smaller copies near the tip. The two side maps place leaves to the left and right of the stem.%
@@ -1649,7 +1649,7 @@ Describe a branch by its endpoint $p$ and its displacement $d$. Two daughter bra
 Their tips are $p+d_\pm$. At generation $n$ the model has $2^n$ branches of length $0.68^n|d_0|$.\par
 For a vertical parent $d_0=i$, the two horizontal offsets are $\pm0.34$.%
 }{\Grafico{m01:tree}}{%
-The total modeled length of one generation grows by a factor of $2(0.68)=1.36$.}
+The total modelled length of one generation grows by a factor of $2(0.68)=1.36$.}
 \TeachingNote{Each daughter has vertical component $0.68\sqrt3/2$. The horizontal offsets have opposite signs because the two rotations are symmetric.}
 {The rule specifies geometry only. Predicting flow would also require branch radii, pressure conditions and a transport law.}{pp. 80--81}{layout on pp. 11--17}
 \end{frame}
@@ -1667,7 +1667,7 @@ In the simulated example, increasing the count from $18$ to $47$ gives $D_\varep
 }{\Grafico{m01:scales}}{%
 For a leaf or a river basin, report the range of scales used. A single ratio cannot establish a scaling law.}
 \TeachingNote{The counts are illustrative, with no field observations. Very large boxes hide fine branches. At very small scales the sampling resolution limits what can be seen.}
-{A useful comparison would repeat the count at several sizes and grid origins. A stable range of slopes is evidence for a finite scaling regime.}{pp. 79--81}{layout on pp. 11--17}
+{Repeat the count at several sizes and shift the grid origin. A stable range of slopes is evidence for a finite scaling regime.}{pp. 79--81}{layout on pp. 11--17}
 \end{frame}
 
 % CAPITOLO 37. The original quadratic
@@ -1731,7 +1731,7 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \VoceIndice{666}{510}{page29}{13}{Oscillations}{29}
 \end{PaginaACQ}
 \TeachingNote{Use the unit circle to connect the Cartesian representation on slide 5 with the oscillation on slide 30.}
-{A useful check is to recover the radius and the initial velocity from the coefficients of the sine and cosine.}{pp. 2--30}{topic index on p. 6}
+{Recover the amplitude $5$ m and the initial velocity $-8$ m/s from the coefficients of the sine and cosine.}{pp. 2--30}{topic index on p. 6}
 \end{frame}
 
 \renewcommand{\ParteCorrente}{TOPIC INDEX}
@@ -1752,7 +1752,7 @@ In the original plane the two basins lead to $3+4i$ and $3-4i$. The real axis se
 \VoceIndice{666}{195}{page44}{07}{The logarithm}{44}
 \VoceIndice{666}{258}{page45}{08}{Complex derivatives}{45}
 \VoceIndice{666}{321}{page47}{09}{Local geometry}{47}
-\VoceIndice{666}{384}{page48}{10}{Domain coloring}{48}
+\VoceIndice{666}{384}{page48}{10}{Domain colouring}{48}
 \VoceIndice{666}{447}{page50}{11}{Sampling a map}{50}
 \VoceIndice{666}{510}{page51}{12}{Sampled rotations}{51}
 \end{PaginaACQ}

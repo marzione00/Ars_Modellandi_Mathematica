@@ -98,8 +98,9 @@ function lessonView(l){
     (m.id===2 && ((r.page===49 && l.start===59) || (r.page===6 && l.start===36))) ||
     (m.id===3 && ((r.page===79 && l.start===81) || (r.page===90 && [93,95].includes(l.start)) ||
       ([2,99].includes(r.page) && l.start===102)))));
-  const sources=m.id===7 ? 'M. De Corato, Graph theory and stochastic process. '+link(pageURL(m.pdf,133),'Readings')+' · '+link(pageURL(m.pdf,135),'Original lecture guide') : m.id===6 ? 'Edwards, Penney and Calvis, Differential Equations and Boundary Value Problems, 5th ed., Chapter 7. '+link(pageURL(m.pdf,103),'Textbook guide') : m.id===1 ? (l.start>=61 && l.start<=67?'Lyubich, Six Lectures on Real and Complex Dynamics, Lecture 1.':'See the teaching notes for the original lecture pages.') :
+  const sources=m.id===7 ? 'M. De Corato, Graph theory and stochastic process. '+link(pageURL(m.pdf,133),'Readings')+' · '+link(pageURL(m.pdf,135),'Earlier concordance') : m.id===6 ? 'Edwards, Penney and Calvis, Differential Equations and Boundary Value Problems, 5th ed., Chapter 7. '+link(pageURL(m.pdf,103),'Textbook guide') : m.id===1 ? (l.start>=61 && l.start<=67?'Lyubich, Six Lectures on Real and Complex Dynamics, Lecture 1.':'See the teaching notes for the original lecture pages.') :
     (m.id===2&&l.start>=65&&l.start<=70?'Sornette, Critical Phenomena in Natural Sciences, Chapter 10, pp. 256–259.':'Edwards, Penney and Calvis, Differential Equations and Boundary Value Problems, 5th edition. See the notes for the relevant sections.');
+  const sourceId=l.id==='M2.33'?'withdrawal':['','numbers','rates','linear','substitutions','systems','transforms','chains'][m.id];
   const entry=l=>[lessonURL(l),l.name];
   const section=m.parts.findIndex(p=>p.name===l.part);
   main.innerHTML=`<article class="lesson">
@@ -116,6 +117,7 @@ function lessonView(l){
       ${m.titles.slice(l.start-1,l.end).map((t,j)=>item(pageURL(m.pdf,l.start+j),pad(l.start+j),t)).join('')}</section>
     </div><aside><section>
       <h2>Readings</h2><p class="cite">${sources}</p>
+      <p class="cite">${link('https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md#' + sourceId,m.id===7?'Source and limits of the page references':'Source and page guide')}</p>
       ${refs.map(r=>`<p class="cite">${link(r.url,r.title)}<span>${r.edition} · ${r.year}</span></p>`).join('')}
       <div class="links">${link('#archive-readings','Bibliography →')}<a download href="${m.lab}">Python lab</a></div>
     ${m.id===7?markovLinks(l.id):''}</section></aside></div>

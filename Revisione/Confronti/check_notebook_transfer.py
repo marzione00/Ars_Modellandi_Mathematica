@@ -38,6 +38,25 @@ def pick(p, raw):
     check(p.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),'file preview width')
 
 
+def prompts(p):
+    return p.evaluate('AMM_COMPARISONS.cases.map(item => item.question)')
+
+
+def expected_notes(text, old, new):
+    """Only the two revised experiment prompts may change in the E14 to E15 export."""
+    for i, (before, after) in enumerate(zip(old, new, strict=True), 1):
+        if before == after:
+            continue
+        check(i in (5, 14), 'unexpected prompt change', i)
+        marker = f'\nExperiment {i:02d}\n'
+        check(text.count(marker) == 1, 'experiment heading', i)
+        prefix, section = text.split(marker)
+        title, question, rest = section.split('\n', 2)
+        check(question == before, 'source prompt', i)
+        text = prefix + marker + title + '\n' + after + '\n' + rest
+    return text
+
+
 def transfer(source, destination):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
@@ -61,6 +80,7 @@ def transfer(source, destination):
         raw = take(p,'#save-progress')
         original = json.loads(raw)
         notes = take(p,'#save-notes').decode('utf-8-sig')
+        old = prompts(p)
         check(original['version']==3 and len(original['items'])==69,'full notebook')
         for k in range(1,16):
             check(f'Work ⟨{k}⟩' in notes and f'Predict ⟨{k}⟩' in notes,k)
@@ -74,7 +94,8 @@ def transfer(source, destination):
             if not blocked:
                 p.reload()
             check(json.loads(take(p,'#save-progress'))==original,'changed draft content')
-            check(take(p,'#save-notes').decode('utf-8-sig')==notes,'changed notes')
+            expected = expected_notes(notes, old, prompts(p))
+            check(take(p,'#save-notes').decode('utf-8-sig')==expected,'changed notes')
             # Keep current drafts by default. Import just one of the proposed replacements.
             alternate = json.loads(raw)
             for item in alternate['items']:

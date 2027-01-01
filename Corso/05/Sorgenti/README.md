@@ -31,7 +31,7 @@ If you reorder the lecture, update the indexes, the page references in both sour
 
 The supplied complete course contains Lecture 9 on PDF pages 339–359 and Lecture 10 on pages 360–390. Use these for the treatment of transforms, forcing and coupled systems. Lecture 10 has twelve exercises. Its numbering differs from the historical list below.
 
-The earlier English AMM pages in this table are available and were checked. The original page numbers are inherited from the earlier concordance. The original file could not be retrieved at the cited revision during E05 (Q09).
+E15 checked all thirteen examples against the recovered [56-page lecture](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md#transforms) and the earlier English AMM edition. The original footer gives 57 as the total. The table counts physical pages.
 
 The first thirteen exercise numbers follow Marzio De Corato’s original lecture (`95229f0fe9baa113973dedf54c30c4118c67eb3b/LaplaceTransform/lapalce_mod.pdf`, Advanced_calculus_and_stochastic_processes). Keep the numbers when moving from the lecture to the problem class. The page links below open the start of the corresponding calculation. Exercises 14–40 extend that sequence.
 

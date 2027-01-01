@@ -157,16 +157,16 @@ Each investigation starts with a prediction. Move the slider on the study page, 
 
 | Module | Interactive investigation | Lecture pages | Program |
 | ---: | --- | :---: | --- |
-| 01 | [Where does the point lie after a quarter turn?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.08) | [16–18](Slide/Modulo_01/Modulo_01_en.pdf#page=16) | [Complex numbers](Laboratorio/complex_numbers.py) |
-| 02 | [When will the probe reach 35 °C?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M2.01) | [2–3](Slide/Modulo_02/Modulo_02_en.pdf#page=2) | [Cooling and growth](Laboratorio/ode.py) |
-| 03 | [When does the adult population peak?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.20) | [42–43](Slide/Modulo_03/Modulo_03_en.pdf#page=42) | [Linear equations](Laboratorio/linear.py) |
-| 04 | [Which fishing rule allows the stock to reach 350 fish?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) | [71–72](Slide/Modulo_04/Modulo_04_en.pdf#page=71) | [Substitutions](Laboratorio/substitutions.py) |
-| 05 | [Do equal counts imply equal flows?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.03) | [7–8](Slide/Modulo_05/Modulo_05_en.pdf#page=7) | [Systems](Laboratorio/systems.py) |
-| 06 | [When should the hatchery release 600 fish?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M6.44) | [89–90](Slide/Modulo_06/Modulo_06_en.pdf#page=89) | [Laplace transforms](Laboratorio/laplace.py) |
-| 07 | [Which channel can we close?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.41) | [79–84](Slide/Modulo_07/Modulo_07_en.pdf#page=79) | [Python](Laboratorio/markov.py) · [R](Laboratorio/markov.R) |
-| 07 | [What is the risk of ruin?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.32) | [65–68](Slide/Modulo_07/Modulo_07_en.pdf#page=65) | [Capital paths](Laboratorio/markov.py) |
-| 07 | [Can a growing population die out?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.45) | [87–92](Slide/Modulo_07/Modulo_07_en.pdf#page=87) | [Birth and death](Laboratorio/markov.py) |
-| 07 | [Which page gains visits?](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.53) | [105–114](Slide/Modulo_07/Modulo_07_en.pdf#page=105) | [PageRank](Laboratorio/markov.R) |
+| 01 | [A point on the unit circle](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.08) | [16–18](Slide/Modulo_01/Modulo_01_en.pdf#page=16) | [Complex numbers](Laboratorio/complex_numbers.py) |
+| 02 | [Time for the probe to reach 35 °C](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M2.01) | [2–3](Slide/Modulo_02/Modulo_02_en.pdf#page=2) | [Cooling and growth](Laboratorio/ode.py) |
+| 03 | [Peak adult population](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M3.20) | [42–43](Slide/Modulo_03/Modulo_03_en.pdf#page=42) | [Linear equations](Laboratorio/linear.py) |
+| 04 | [Two fishing rules](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) | [71–72](Slide/Modulo_04/Modulo_04_en.pdf#page=71) | [Substitutions](Laboratorio/substitutions.py) |
+| 05 | [A corridor between two reserves](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M5.03) | [7–8](Slide/Modulo_05/Modulo_05_en.pdf#page=7) | [Systems](Laboratorio/systems.py) |
+| 06 | [Two release schedules for 600 fish](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M6.44) | [89–90](Slide/Modulo_06/Modulo_06_en.pdf#page=89) | [Laplace transforms](Laboratorio/laplace.py) |
+| 07 | [Closing a channel](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.41) | [79–84](Slide/Modulo_07/Modulo_07_en.pdf#page=79) | [Python](Laboratorio/markov.py) · [R](Laboratorio/markov.R) |
+| 07 | [Capital at risk](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.32) | [65–68](Slide/Modulo_07/Modulo_07_en.pdf#page=65) | [Capital paths](Laboratorio/markov.py) |
+| 07 | [Growth and extinction](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.45) | [87–92](Slide/Modulo_07/Modulo_07_en.pdf#page=87) | [Birth and death](Laboratorio/markov.py) |
+| 07 | [How a link changes PageRank](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.53) | [105–114](Slide/Modulo_07/Modulo_07_en.pdf#page=105) | [PageRank](Laboratorio/markov.R) |
 
 ### Population data
 

@@ -65,7 +65,7 @@
     x=\ACQu,y=-\ACQu,every node/.style={inner sep=0pt,outer sep=0pt}]
   \begin{pgfinterruptboundingbox}
 }{\end{pgfinterruptboundingbox}\end{tikzpicture}}
-% \Scrivi[anchor]{x}{y}{size}{color}{text}
+% \Scrivi[anchor]{x}{y}{size}{colour}{text}
 \newcommand{\Scrivi}[6][west]{%
   \node[anchor=#1,text=#5,font={\sffamily\Corpo{#4}},align=left] at (#2,#3) {#6};}
 \newcommand{\Paragrafo}[4][25.33]{\Scrivi{#2}{#3}{#1}{testo}{#4}}
@@ -199,12 +199,12 @@
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 02. Ordinary differential equations},
   pdfsubject={Advanced Calculus and Stochastic Processes. Initial values, separation and stability. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{02}
 \newcommand{\IndiceParte}{page2}
 \newcommand{\NomeParte}{Problem}
-\newcommand{\ACQsource}{https://github.com/marzione00/QuantumComputing_CORSO/blob/main/Sorgenti/Modulo_02_en.tex}
-\newcommand{\SourceCourse}{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Introduzione_eq_differenziali/ODE_presentation_final/Presentation.pdf}
+\newcommand{\ACQsource}{https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones}
+\newcommand{\SourceCourse}{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md\#rates}
 \newcommand{\TeachingNote}[5]{%
  \note{\textbf{Notes}\par\smallskip
  \textbullet\enspace #1\par\medskip
@@ -349,7 +349,7 @@ With $x(0)=h$ and $\dot x(0)=0$, integration gives $\dot x=-gt$ and $x=h-gt^2/2$
 \hypertarget{page8}{}
 \Testata{8}{\insertframetitle}
 \Esempio{%
-Recall the displacement $x(t)=3\cos(2t)-4\sin(2t)$ in meters, with $t$ in seconds. Differentiating twice gives
+Recall the displacement $x(t)=3\cos(2t)-4\sin(2t)$ in metres, with $t$ in seconds. Differentiating twice gives
 \Equazione{\begin{aligned}x'(t)&=-6\sin(2t)-8\cos(2t),\\x''(t)&=-12\cos(2t)+16\sin(2t).\end{aligned}}
 Hence $x''+4x=0$, with
 \Equazione{x(0)=3,\qquad x'(0)=-8.}%
@@ -464,7 +464,7 @@ Their sum is the planar Laplacian,
 A twice continuously differentiable function with zero Laplacian is \textbf{harmonic}.%
 }{\Grafico{m02:laplace-s-equation-and-complex-functions}}{%
 In 1851 Riemann used a variational principle in his dissertation on complex functions. Gauss examined the thesis.}
-\TeachingNote{In three dimensions the Newtonian gravitational potential is harmonic outside the mass distribution. Riemann used the Dirichlet principle, which relates harmonic functions to minimization of the integral of the squared gradient for prescribed boundary values.}
+\TeachingNote{In three dimensions the Newtonian gravitational potential is harmonic outside the mass distribution. Riemann used the Dirichlet principle, which relates harmonic functions to minimisation of the integral of the squared gradient for prescribed boundary values.}
 {In Module 01 the square map had imaginary part $2xy$. It also satisfies Laplace's equation. The diagram shows the level sets of the real part, including $y=\pm x$ for level zero.}{pp. 10–11}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.1.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Riemann/}{MacTutor, St Andrews, Bernhard Riemann}.\par \textbullet\enspace \href{https://encyclopediaofmath.org/wiki/Laplace_equation}{Encyclopedia of Mathematics, Laplace equation}.\par }
 \end{frame}
 
@@ -572,7 +572,7 @@ For $f(t,y)=t-y$ the bound holds with $L=1$.%
 }{\Grafico{m02:local-existence-and-uniqueness}}{%
 A continuous partial derivative $f_y$ on a closed rectangle gives a bound $L=\max |f_y|$ by the mean value theorem.}
 \TeachingNote{The constant must work uniformly in $t$ on the chosen rectangle. The diagram fixes $t=1$ and shows the vertical difference between $f(1,u)$ and $f(1,v)$.}
-{For $f=y^2$ on $|y|\le3$ we can take $L=6$. Existence on a neighborhood does not by itself guarantee existence for all time.}{p. 15}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.3.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk//Biographies/Lipschitz/}{MacTutor, St Andrews, Rudolf Lipschitz}.\par \textbullet\enspace \href{https://encyclopediaofmath.org/wiki/Cauchy-Lipschitz_theorem}{Encyclopedia of Mathematics, Cauchy-Lipschitz theorem}.\par }
+{For $f=y^2$ on $|y|\le3$ we can take $L=6$. Existence on a neighbourhood does not by itself guarantee existence for all time.}{p. 15}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.3.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Lipschitz/}{MacTutor, St Andrews, Rudolf Lipschitz}.\par \textbullet\enspace \href{https://encyclopediaofmath.org/wiki/Cauchy-Lipschitz_theorem}{Encyclopedia of Mathematics, Cauchy-Lipschitz theorem}.\par }
 \end{frame}
 
 % SLIDE [m02:peano-and-a-solution-that-can-wait] Peano and a solution that can wait
@@ -589,7 +589,7 @@ Each curve can remain at zero for a different length of time.%
 }{\Grafico{m02:peano-and-a-solution-that-can-wait}}{%
 At $t=a$ both one-sided derivatives are zero. The equation holds even at the joining point.}
 \TeachingNote{For $t>a$, the derivative is $2(t-a)$, which agrees with $2\sqrt{|y_a|}$. The identically zero function is also a solution.}
-{The difference quotient of $f$ from $0$ to $h>0$ is $2/\sqrt h$. It is unbounded as $h$ tends to zero, so the Lipschitz hypothesis fails.}{p. 15}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.3.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk//Biographies/Lipschitz/}{MacTutor, St Andrews, Rudolf Lipschitz}.\par \textbullet\enspace \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0037/PPN235181684_0037.pdf\#page=193}{G. Peano, Mathematische Annalen 37, 1890}.\par }
+{The difference quotient of $f$ from $0$ to $h>0$ is $2/\sqrt h$. It is unbounded as $h$ tends to zero, so the Lipschitz hypothesis fails.}{p. 15}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.3.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Lipschitz/}{MacTutor, St Andrews, Rudolf Lipschitz}.\par \textbullet\enspace \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0037/PPN235181684_0037.pdf\#page=193}{G. Peano, Mathematische Annalen 37, 1890}.\par }
 \end{frame}
 
 % CAPITOLO 11. Picard iteration
@@ -642,9 +642,9 @@ Take $n$ equal steps over $[0,1]$. For $y'=y$, each step multiplies the current 
 \Equazione{\begin{array}{c|ccc}n&2&4&8\\\hline y_n&2.2500&2.4414&2.5658\\ e-y_n&0.4683&0.2769&0.1525\end{array}}
 As $n$ grows, the endpoint approaches $e$.%
 }{\Grafico{m02:the-effect-of-a-smaller-step}}{%
-For this problem the leading error is $e/(2n)$. Halving the step approximately halves the error for large $n$.}
+The absolute error is asymptotic to $e/(2n)$. Halving the step approximately halves the error for large $n$.}
 \TeachingNote{Taking logarithms gives $n\ln(1+1/n)=1-1/(2n)+O(n^{-2})$. Exponentiation gives the stated leading term.}
-{All columns refer to the same final time. Changing the step size also changes the number of steps. This experiment checks numerical accuracy for a known solution.}{pp. 16–17}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.4–2.5.}{}
+{All columns refer to the same final time. The signed error, computed minus exact, is negative. The table gives its magnitude.}{pp. 16–17}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.4–2.5.}{}
 \end{frame}
 \renewcommand{\IndiceParte}{indiceparte2}
 \renewcommand{\NomeParte}{Part II}
@@ -919,8 +919,8 @@ Let $c(t)$ be the concentration in g/L. The salt mass is $100c$ grams, so
 Dividing by the volume gives $c'=0.8(3-c)$.%
 }{\Grafico{m02:a-mass-balance-for-a-mixing-tank}}{%
 The incoming and outgoing mass rates are in grams per minute. Equal volume flows keep the volume constant.}
-\TeachingNote{The assumption of perfect mixing gives the outflow the same concentration as the tank. The selected volume and flow realize the ratio $q/V=0.8$ used in the source plot.}
-{At $c=1$ the net inflow is $240-80=160$ g/min. Dividing by $100$ L gives an initial concentration rate of $1.6$ g/L per minute.}{pp. 38–39}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.5.}{}
+\TeachingNote{The assumption of perfect mixing gives the outflow the same concentration as the tank. The volume and flow give the ratio $q/V=0.8$ used in the source plot.}
+{If $c(0)=1$ g/L, the initial net inflow is $240-80=160$ g/min. Dividing by $100$ L gives an initial concentration rate of $1.6$ g/L per minute.}{pp. 38–39}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.5.}{}
 \end{frame}
 
 % SLIDE [m02:a-concentration-threshold] A concentration threshold
@@ -972,7 +972,7 @@ For $P_0=2.5$, the price falls to $1.15$ when
 After that interval every nonzero gap has fallen to one tenth of its initial magnitude.%
 }{\Grafico{m02:how-quickly-a-price-gap-closes}}{%
 The sign of $P(t)-1$ is constant along each trajectory. The model predicts no overshoot.}
-\TeachingNote{With $P_0=0.2$, the price is $0.92$ after the same interval. Both cases remove $90$ percent of the original gap.}
+\TeachingNote{With $P_0=0.2$, the price is $0.92$ after the same interval. Both cases remove $90$ per cent of the original gap.}
 {The time unit is a month. If the adjustment coefficient doubles, the same fractional reduction takes half as long.}{pp. 40–41}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.4.}{}
 \end{frame}
 
@@ -1025,11 +1025,11 @@ Cooling, mixing and price adjustment all give an equation of the form
 \Equazione{X'=-k(X-X^*),\qquad k>0.}
 When $X_0\ne X^*$, define $u=(X-X^*)/(X_0-X^*)$ and dimensionless time $\tau=kt$. Then
 \Equazione{\frac{du}{d\tau}=-u,\qquad u(0)=1.}
-All three normalized gaps follow $u=e^{-\tau}$.%
+All three normalised gaps follow $u=e^{-\tau}$.%
 }{\Grafico{m02:one-curve-for-three-adjustment-models}}{%
 The physical time needed for a gap to fall to $1/e$ of its initial value is $1/k$.}
 \TeachingNote{A time of one minute in the mixing tank corresponds to $\tau=0.8$. One month in the price model corresponds to $\tau=1$.}
-{For the exchange rate, normalize the log ratio instead of the quoted gap. The constant-equilibrium case must be kept separate because the denominator would vanish.}{pp. 36–43}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.4.}{}
+{For the exchange rate, normalise the log ratio instead of the quoted gap. The constant-equilibrium case must be kept separate because the denominator would vanish.}{pp. 36–43}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.4.}{}
 \end{frame}
 
 % SLIDE [m02:a-diagnostic-for-a-constant-rate] A diagnostic for a constant rate
@@ -1042,9 +1042,9 @@ For three equal time steps of length $\Delta$, the model predicts the same ratio
 \Equazione{\frac{U(t+\Delta)}{U(t)}=e^{-k\Delta}.}
 For the probe take $\Delta=2$ minutes. The first two gaps are $60$ and $30$ degrees. The next two predicted gaps are $15$ and $7.5$ degrees.%
 }{\Grafico{m02:a-diagnostic-for-a-constant-rate}}{%
-A graph of $\ln(U/U_0)$ against $t$ should have constant slope. A systematic bend calls for a different rate model.}
+A graph of $\ln(U/U_0)$ against $t$ should have constant slope. If the slope drifts, check the room temperature before estimating a new rate.}
 \TeachingNote{Each two-minute interval adds $\ln(1/2)$ to the logarithm of the relative excess. A constant additive change in that graph corresponds to a constant ratio in the original data.}
-{A changing ambient temperature can also bend the graph if the wrong reference level is used. We return to this issue at the end of the module.}{pp. 36–43}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.4.}{}
+{A changing ambient temperature can also bend the graph if the wrong reference level is used. On slide 72 the room warms at a constant rate.}{pp. 36–43}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.4.}{}
 \end{frame}
 \renewcommand{\IndiceParte}{indiceparte3}
 \renewcommand{\NomeParte}{Part III}
@@ -1064,7 +1064,7 @@ In a modern continuous model, $P'=rP$ implies
 For doubling in $25$ years, $r=\ln2/25\approx0.0277$ per year.%
 }{\Grafico{m02:malthus-and-geometric-growth}}{%
 The same multiplier applies over every interval of the same length. This is a testable restriction.}
-\TeachingNote{The historical statement concerns an idealized unchecked population. The differential equation is a continuous representation of the geometric progression.}
+\TeachingNote{The historical statement concerns an idealised unchecked population. The differential equation is a continuous representation of the geometric progression.}
 {Take $P(0)=1$ in relative units. Sampling the curve at $0,25,50,75$ years gives $1,2,4,8$. The constant in the differential equation is the logarithmic growth rate.}{pp. 12, 34, 44–45}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.1.}{\textbullet\enspace \href{https://math.uchicago.edu/~shmuel/Modeling/Malthus,\%20An\%20essay\%20on\%20the\%20principle\%20of\%20population.pdf}{T. R. Malthus, Essay on Population, 1798}.\par }
 \end{frame}
 
@@ -1258,7 +1258,7 @@ Therefore
 For $A=4$, $r=1$ and $q=0.9$, the time is $\ln36\approx3.584$.%
 }{\Grafico{m02:time-to-reach-a-specified-fraction}}{%
 At $q=1$ the required time diverges. Starting below capacity, the solution approaches $K$ asymptotically.}
-\TeachingNote{Compare the times for $50$ and $90$ percent of capacity. The difference is $\ln9/r$ regardless of the initial fraction, provided both targets are ahead.}
+\TeachingNote{Compare the times for $50$ and $90$ per cent of capacity. The difference is $\ln9/r$ regardless of the initial fraction, provided both targets are ahead.}
 {An adoption curve interpreted as a count can use the same threshold calculation when the pool of potential adopters is fixed.}{pp. 48–55}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.1.}{}
 \end{frame}
 
@@ -1293,7 +1293,7 @@ The reconstruction from slide 59 gives
 Its excess over the register count is about $1{,}783$ people, or $0.66\%$ of that count.%
 }{\Grafico{m02:an-intermediate-year-in-the-essex-table}}{%
 The error is the reconstructed count minus the register count. It vanishes in the three years used for the fit.}
-\TeachingNote{The table's own calculated entry exceeds the recorded count by $1830$. The small difference between that column and our fitted curve is retained and reported separately.}
+\TeachingNote{In 1816 the historical calculation exceeds the register count by $1{,}830$ people. Our reconstruction gives about $47$ fewer people than that calculation.}
 {The comparison is an interpolation check. It cannot establish the validity of an extrapolation beyond 1831 or the historical cause of growth.}{pp. 44–47, 54}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.1.}{\textbullet\enspace \href{https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf}{P.-F. Verhulst, Notice, 1838, trans. D. H. Delphenich}.\par }
 \end{frame}
 
@@ -1313,8 +1313,8 @@ Completing the square gives
 A positive equilibrium requires $h\le2.5$.%
 }{\Grafico{m02:a-fixed-withdrawal-from-a-growing-stock}}{%
 For $h>2.5$ the stock falls at a rate of at least $h-2.5$ until it reaches zero.}
-\TeachingNote{This example extends Exercise 36 in the course collection. For a finite physical stock, stop the constant withdrawal at depletion.}
-{On the graph the rate curve is intersected by three withdrawal levels. Count the intersections as the horizontal line rises.}{pp. 48–55}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.1–2.2.}{\textbullet\enspace \href{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Introduzione_eq_differenziali/separable_odes_set_v2_out/SeparableODEs_60_Exercises.tex}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
+\TeachingNote{In Exercise 36 write $y=P/10$. The original withdrawal is $h/10$ and $y(0)=0.9$ means $P(0)=9$. Stop the catch at depletion.}
+{Exercise 36 assumes $0<h/10<1/4$. Count how many intersections remain at $h=2.5$ and at $h=3$.}{pp. 48–55}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.1–2.2.}{\textbullet\enspace \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md\#withdrawal}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
 \end{frame}
 
 % SLIDE [m02:two-equilibria-for-the-same-withdrawal] Two equilibria for the same withdrawal
@@ -1331,7 +1331,7 @@ The rate is negative below $2$, positive between $2$ and $8$, and negative above
 }{\Grafico{m02:two-equilibria-for-the-same-withdrawal}}{%
 A stock just below $2$ falls toward depletion. A stock just above $2$ moves toward $8$.}
 \TeachingNote{At $P=1,5,9$ the rates are $-0.7,0.9,-0.7$. The arrows can be established with these three tests.}
-{Near $P=2$ the derivative of the rate is $0.6$. At $P=8$ it is $-0.6$. The lower equilibrium repels and the upper equilibrium attracts.}{pp. 48–55}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.2.}{\textbullet\enspace \href{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Introduzione_eq_differenziali/separable_odes_set_v2_out/SeparableODEs_60_Exercises.tex}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
+{Near $P=2$ the derivative of the rate is $0.6$. At $P=8$ it is $-0.6$. The lower equilibrium repels and the upper equilibrium attracts.}{pp. 48–55}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.2.}{\textbullet\enspace \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md\#withdrawal}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
 \end{frame}
 
 % CAPITOLO 33. The fold threshold
@@ -1351,7 +1351,7 @@ A positive displacement decays toward zero. A negative displacement moves farthe
 }{\Grafico{m02:at-the-withdrawal-threshold}}{%
 The equilibrium is semistable. It attracts from above and repels from below.}
 \TeachingNote{With $P_0=4$ we have $u_0=-1$. The physical stock reaches zero when $u=-5$, at $t=8$. End the trajectory there.}
-{With $P_0=6$, the displacement is $1/(1+t/10)$. Its slow decay is algebraic. The exactly stationary solution $P=5$ must be kept separately.}{pp. 48–55}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.2.}{\textbullet\enspace \href{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Introduzione_eq_differenziali/separable_odes_set_v2_out/SeparableODEs_60_Exercises.tex}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
+{With $P_0=6$, the displacement is $1/(1+t/10)$. Its slow decay is algebraic. The exactly stationary solution $P=5$ must be kept separately.}{pp. 48–55}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.2.}{\textbullet\enspace \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md\#withdrawal}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
 \end{frame}
 
 % SLIDE [m02:coalescing-equilibria] Coalescing equilibria
@@ -1367,7 +1367,7 @@ This change in the number of equilibria is a \textbf{fold bifurcation}.%
 }{\Grafico{m02:coalescing-equilibria}}{%
 The horizontal axis is the parameter $h$. The vertical coordinate gives the equilibrium stock.}
 \TeachingNote{On the upper branch $F'(P)=1-P/5<0$. On the lower branch it is positive. The solid and dashed lines distinguish their stability.}
-{This result comes directly from the quadratic equation. The next model has a different symmetry and a different pattern of equilibria.}{pp. 48–55}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.2.}{\textbullet\enspace \href{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Introduzione_eq_differenziali/separable_odes_set_v2_out/SeparableODEs_60_Exercises.tex}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
+{This result comes directly from the quadratic equation. The next model has a different symmetry and a different pattern of equilibria.}{pp. 48–55}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S2.2.}{\textbullet\enspace \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md\#withdrawal}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
 \end{frame}
 
 % CAPITOLO 34. A signed amplitude
@@ -1441,7 +1441,7 @@ The time to decay by a factor $e$ is approximately
 \Equazione{\tau=\frac1{|\delta|}.}
 As $\delta$ approaches zero from below, this time increases.%
 }{\Grafico{m02:a-longer-return-to-equilibrium}}{%
-The graph compares the linearized responses for $\delta=-1,-0.25,-0.1$. Their return times are $1,4,10$.}
+The graph compares the linearised responses for $\delta=-1,-0.25,-0.1$. The times to fall to $1/e$ of the initial magnitude are $1,4,10$.}
 \TeachingNote{This calculation concerns small deterministic perturbations. Sornette also discusses noisy fluctuations. The curves show the deterministic linear approximation only.}
 {The admissible amplitude range shrinks as $|\delta|$ decreases. A fixed nonzero disturbance eventually violates $A^2\ll|\delta|$.}{pp. 15, 48}{D. Sornette, \emph{Critical Phenomena in Natural Sciences}, 2nd ed., \S10.1–10.2, pp. 256–259.}{}
 \end{frame}
@@ -1570,7 +1570,7 @@ With a general ambient temperature the equation is $T'+kT=kT_a(t)$. This is the 
 \VoceIndice{666}{510}{page45}{12}{Dimensionless variables}{45}
 \end{PaginaACQ}
 \TeachingNote{Begin with the equilibria. For each nonconstant solution, specify the branch and its time interval.}
-{The three applications on slide 45 have a common equation for the normalized difference.}{pp. 23–43}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.4–1.5.}{}
+{The three applications on slide 45 have a common equation for the normalised difference.}{pp. 23–43}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.4–1.5.}{}
 \end{frame}
 \renewcommand{\ParteCorrente}{TOPIC INDEX}
 \renewcommand{\NomeParte}{Part III}
@@ -1637,7 +1637,7 @@ With a general ambient temperature the equation is $T'+kT=kT_a(t)$. This is the 
 \SourceRow{286}{1838}{\href{https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf}{Verhulst, Notice on population growth, Essex table}}{49}{Slide 49}
 \SourceRow{338}{1845}{\href{https://mathshistory.st-andrews.ac.uk/Biographies/Verhulst/}{Verhulst and the term logistic}}{48}{Slide 48}
 \SourceRow{390}{1851}{\href{https://mathshistory.st-andrews.ac.uk/Biographies/Riemann/}{Riemann and the Dirichlet principle}}{14}{Slide 14}
-\SourceRow{442}{19th c.}{\href{https://mathshistory.st-andrews.ac.uk//Biographies/Lipschitz/}{Lipschitz and the uniqueness condition}}{20}{Slide 20}
+\SourceRow{442}{19th c.}{\href{https://mathshistory.st-andrews.ac.uk/Biographies/Lipschitz/}{Lipschitz and the uniqueness condition}}{20}{Slide 20}
 \SourceRow{494}{1890}{\href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0037/PPN235181684_0037.pdf\#page=193}{Peano on existence for continuous systems}}{21}{Slide 21}
 \SourceRow{546}{1893}{\href{https://www.numdam.org/item/JMPA_1893_4_9__217_0/}{Picard on successive approximations}}{22}{Slide 22}
 \Scrivi{52}{610}{19.5}{secondario}{Select a title to open the reading or a slide number to return to the example.}
@@ -1664,6 +1664,6 @@ With a general ambient temperature the equation is $T'+kT=kT_a(t)$. This is the 
 \Scrivi{52}{595}{22}{azzurro}{\hyperlink{page76}{Historical readings I}\qquad\hyperlink{page77}{Historical readings II}\qquad\href{\ACQsource}{Beamer template by M. De Corato and D. Bruschi}}
 \end{PaginaACQ}
 \TeachingNote{The lecture follows the supplied fifth edition of Edwards, Penney and Calvis, especially Sections 1.1 to 1.5, 2.1, 2.2 and 2.4. The implicit cubic is on printed page 33.}
-{Slides 65 to 70 develop the deterministic equations from Sornette, Chapter 10. The Schaum volume is listed as further reading from the original course bibliography.}{pp. 2, 25–28}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.4.}{\textbullet\enspace \href{https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Introduzione_eq_differenziali/separable_odes_set_v2_out/SeparableODEs_60_Exercises.tex}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
+{Slides 65 to 70 develop the deterministic equations from Sornette, Chapter 10. The Schaum volume is listed as further reading from the original course bibliography.}{pp. 2, 25–28}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations}, 5th ed., \S1.4.}{\textbullet\enspace \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md\#withdrawal}{M. De Corato, Separable Differential Equations, Exercise 36}.\par }
 \end{frame}
 \end{document}
