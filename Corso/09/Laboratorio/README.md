@@ -29,10 +29,14 @@ An intermediate measurement acts differently from a gate. The function `after_me
 | [Three settings](../index.html#reconstruct) | Compare the fair mixture and the plus state. Use three contrasts to recover the pure column. | 33–36 |
 | [Stock](../index.html#stock) | Compare 2,700 and 3,600 preparations at quarter and half capacity. | 37–40 |
 
+In the [three samples](../index.html#three-settings) the counts 0, 47 and 48 out of 100 give the contrasts 1, 0.06 and 0.04. Their squared length is 1.0052. A physical state lies in the closed unit ball. The estimates fluctuate across samples. The exact probabilities in the table above the sliders describe the selected source.
+
 ## Numerical checks
 
 For each of five inputs the Python script enumerates all words of lengths zero through four on the six gates. It checks the norm, the contrasts, global phase invariance and several identities. It also checks the continuous interference curve at 361 integer angles, every integer stock from 0 to 600 and the [phase table](phase.csv) in steps of 15 degrees.
 
 For reproducible teaching samples both implementations multiply the previous seed by 16,807 and reduce modulo 2,147,483,647. Divide the new value by the modulus and record one when the quotient is below the target probability. With seed 19 at probability 1/4 the first 20, 100, 400, 1,600 and 10,000 bits contain 6, 29, 108, 417 and 2,470 ones respectively. The samples share prefixes. The probability model assumes independent fresh preparations.
 
-The stock estimate equals 600 times the fraction of ones. Its standard deviation describes the sampling of a simulated readout. A census and a growth model may each have additional errors. This exercise makes no claim about the performance of quantum hardware.
+At p = 1/4, `count_variances(.25,100)` returns 1,875 and 18.75. In the first experiment one bit determines every subsequent reading. In the second, each preparation contributes an independent bit. With seed 19, trials 101–400 contain 108 − 29 = 79 ones.
+
+The stock estimate equals 600 times the fraction of ones. Its standard deviation describes the sampling of a simulated readout. A census and a growth model may each have additional errors. For a target standard deviation of three fish at every stock, the largest required sample size is 10,000 at half capacity. A standard deviation gives no guarantee for a particular sample.

@@ -1,0 +1,92 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,pitfall,An observed fraction need not equal its expectation.,Counting every arrangement with two ones would give a different event from the specified string.
+1,3,drawing,s01,s82
+2,3,pitfall,The upper coordinate multiplies ket zero.,Reading the first entry as the amplitude for one would exchange the two predictions.
+2,3,drawing,s04,s83
+3,4,pitfall,The square of a complex number can have an imaginary part.,Squaring $2-i$ gives $3-4i$. A probability requires multiplication by the conjugate.
+3,4,drawing,s06,s84
+4,4,pitfall,"Probabilities determine magnitudes, leaving a sign choice even for real entries.",Assigning $0.36$ to the lower amplitude would give probability $0.1296$.
+4,4,drawing,s08,s85
+5,5,pitfall,Dividing by six would give a squared norm of $1/6$.,Dividing both entries by six would leave squared length $1/6$.
+5,5,drawing,s10,s86
+6,5,title,Which way does the angle run?,Exchanging two amplitudes
+6,5,pitfall,Always specify lower divided by upper.,Subtract the argument of the upper entry from that of the lower one after the exchange.
+6,5,drawing,s12,s87
+7,6,pitfall,Changing both signs is a common phase of $\pi$.,Counting all four as distinct would count each global sign twice.
+7,6,drawing,s14,s88
+8,6,pitfall,Apply the same multiplier to both entries.,Multiplying just the upper entry by $-i$ would change the relative phase.
+8,6,drawing,s15,s89
+9,7,prompt,"With $p_1=0.4$, find the probability of a second one given a first one, and the joint probability of 11 for an immediate repeat.",A preparation gives $P(1)=0.4$. Measure twice in the same basis without an intervening operation. Find $P(B_2=1\mid B_1=1)$ and $P(11)$.
+9,7,pitfall,A conditional probability and a joint probability answer different questions.,Using $0.4^2$ would assume that the second reading was independent of the first.
+9,7,drawing,s17,s90
+10,7,pitfall,The event of exactly one success excludes 11.,The second bit can be one in $01$ or $11$. Exactly one success occurs in $01$ or $10$.
+10,7,drawing,s20,s91
+11,8,title,Agreement without independence,Agreement under three protocols
+11,8,pitfall,Multiplying marginal probabilities assumes independence.,Using the same product rule in all three cases would ignore the conditional state after the first reading.
+12,8,prompt,"For three independent trials at $p=1/4$, find the probability of exactly one one. Then find the probability of at least one.",Each of three independent trials gives a one with probability $1/4$. Find the probability of exactly one success and the probability of at least one success.
+12,8,pitfall,At least one includes records with two or three successes.,Subtracting the probability of $000$ also includes records with two or three successes.
+12,8,drawing,s23,s92
+13,9,title,Count or fraction,Count and fraction
+13,9,pitfall,Dividing a standard deviation by 400 differs from dividing a variance by 400.,The variance of the fraction has denominator $400^2$. The standard deviation has denominator 400.
+14,9,prompt,The first 100 simulated trials have 29 ones and the first 400 have 108. Find the frequency in trials 101 through 400.,The first 100 simulated trials give 29 ones and the first 400 give 108. Find the fraction of ones in trials 101 to 400 inclusive.
+14,9,method,"Remove the shared prefix. It leaves $108-29=79$ ones in 300 observations, a fraction of about $0.2633$.",Trials 101 to 400 contain $108-29=79$ ones in 300 observations. Their observed fraction is $79/300\approx0.2633$.
+14,9,pitfall,The 400-trial total already includes the first 100 observations.,The two totals share the first 100 observations. Adding them would count these observations twice.
+14,9,drawing,s28,s93
+15,10,prompt,"At $p=1/4$, compare the count variances of 100 immediate observations of one preparation and 100 independent trials.","At $p=1/4$, compare the count variances for 100 immediate readings of one preparation and for 100 independent preparations measured once each."
+15,10,pitfall,Repeating a measurement does not automatically create independent trials.,Using the binomial variance in both cases would discard the dependence of every repeat on the first bit.
+15,10,drawing,s29,s94
+16,10,prompt,You observe 00111 on fresh preparations from either the plus or minus state. Compare the probabilities of the ordered record.,One source prepares $\kk+$ on every trial. A second prepares $\kk-$ on every trial. Compare the probabilities of the record $00111$ from five independent direct measurements.
+16,10,pitfall,An ordered record has no combinatorial multiplicity.,Multiplying by $\binom53$ would give the probability of three successes in any order.
+16,10,drawing,s32,s95
+17,11,pitfall,The basis images form columns in the stated order.,Using the two output columns as rows would transpose the matrix and reverse both off-diagonal signs.
+17,11,drawing,s34,s96
+18,11,prompt,Each column of $A$ equals $\kk0$. Find a unit input sent to zero. Can $A$ be a gate on an isolated qubit?,Both columns of $A$ equal $\kk0$. Find a unit input sent to the zero column. Can $A$ be a gate on an isolated qubit?
+18,11,pitfall,Testing column lengths alone misses this failure.,The zero column has length zero. The basis vector called ket zero has length one.
+19,12,pitfall,Conjugating the imaginary entry would describe a different operation.,Conjugating during the swap would change $4i/5$ to $-4i/5$.
+19,12,drawing,s38,s97
+20,12,title,Relative or global?,Global and relative signs
+20,12,pitfall,A sign on one entry can be global if the other entry vanishes.,With upper amplitude zero the ratio is undefined. Compare the full columns in that case.
+20,12,drawing,s40,s98
+21,13,pitfall,The minus sign remains in the lower amplitude until measurement.,A lower amplitude of $-1/(5\sqrt2)$ gives a positive probability after taking its squared modulus.
+21,13,drawing,s42,s99
+22,13,pitfall,A measurement between the gates invalidates the amplitude calculation.,Forgetting either normalising factor doubles the squared length of the result.
+23,14,prompt,Start at zero. Compare X then H with H then X. Append an H to each sequence and predict the two final bits.,Start at $\kk0$. Compare $X$ then $H$ with $H$ then $X$. Append one $H$ to each sequence and predict the two final bits.
+23,14,pitfall,Each matrix product acts on its input from the right.,Reading the laboratory word XH as the matrix $XH$ exchanges the two intermediate states.
+23,14,drawing,s46,s100
+24,14,pitfall,Inverting each gate in the original order generally fails.,Applying the adjoints in their original order would put $H$ first in the inverse circuit.
+24,14,drawing,s48,s101
+25,15,pitfall,Only the coherent sum describes the experiment without a meter.,Squaring each contribution first would discard the cross term that cancels both squares.
+26,15,pitfall,Changing the input switches the predictions in the original demonstration.,Reusing the first column of $H$ would silently change the input back to $\kk0$.
+26,15,drawing,s52,s102
+27,16,pitfall,Conjugation places a gate on each side of the matrix.,Cancelling only on the left gives $ZH=HX$. The second multiplication by $H$ is still needed.
+27,16,drawing,s53,s103
+28,16,prompt,"After an H, source A always gives zero and source B gives a fair bit. What is the smallest number of independent zeros whose probability under B is below $0.01$?","After $H$, source A always gives zero and source B gives a fair bit. How many independent trials are required for an all-zero record to have probability below $0.01$ under B?"
+28,16,pitfall,A posterior probability for B also requires prior probabilities.,The likelihood of this record under B alone cannot give the posterior probability of B.
+28,16,drawing,s56,s104
+29,17,prompt,A measurement returns zero with probability $0.8$. Starting from its postmeasurement state apply $H$ and read again. Find the probability of a final one.,"A computational measurement gives zero with probability $0.8$. Ignore the outcome, apply $H$ to the resulting state and read again. Find the probability of a final one."
+29,17,pitfall,The branch weights are probabilities after a measurement.,The first two alternatives are measured branches. Adding their amplitudes would describe a different experiment.
+29,17,drawing,s58,s105
+30,17,title,How often is a meter present?,A randomly inserted meter
+30,17,prompt,"Start at zero. A meter is inserted between two H gates with probability $q$, independently in each run. Its record is ignored. The exact final one-probability is $0.18$. Find $q$.","Start at $\kk0$. Independently on each run, insert a meter between two $H$ gates with probability $q$ and discard its reading. The final probability of one is $0.18$. Find $q$."
+30,17,pitfall,The random choice of apparatus requires an average of probabilities.,Using $q=0.18$ would assume that a run with a meter always ended in one.
+30,17,drawing,s60,s106
+31,18,pitfall,The argument of the sine in the squared-sine formula is half the phase.,Using the full phase in $\sin^2$ happens to give the same answer here. Test the rule at $\phi=\pi/2$.
+31,18,drawing,s63,s107
+32,18,prompt,"Two settings give $p_1=1/4$ and $p_1'=(2+\sqrt3)/4$ after an extra inverse quarter turn. Find the phase in $[0,2\pi)$.","In the two-Hadamard experiment, $p_1=1/4$. Inserting $S^\dagger$ before the last $H$ gives $p_1'=(2+\sqrt3)/4$. Find the phase in $[0,2\pi)$."
+32,18,pitfall,The cosine alone would leave another solution.,A positive quarter turn reverses the inferred sine. The stated gate subtracts a quarter turn.
+32,18,drawing,s65,s108
+33,19,prompt,"Suppose the one-probabilities are $0.5$ after $H$, $0.02$ after $HS^\dagger$ and $0.64$ directly. Compute all three contrasts.","On fresh copies measure a one with probabilities $0.5$ after $H$, $0.02$ after $S^\dagger$ followed by $H$, and $0.64$ directly. Compute all three contrasts."
+33,19,pitfall,Reversing the outcome subtraction changes every sign.,Reversing the subtraction gives the opposite point on the sphere and changes every nonzero contrast.
+33,19,drawing,s67,s109
+34,19,pitfall,Using $1-z$ would give the lower probability.,The number $(1-z)/2$ is the lower probability. Using it for the upper entry would interchange the two magnitudes.
+35,20,pitfall,The direct reading alone would also fit many pure preparations.,Coherently adding two weighted basis vectors would replace the random preparation by a pure state.
+35,20,drawing,s71,s110
+36,20,prompt,"For a fixed lower probability $p=0.36$, determine the smallest and largest one-probabilities attainable after H by varying the relative phase.","At a fixed lower probability $p=0.36$, find the smallest and largest probabilities of one after $H$ as the relative phase varies."
+36,20,pitfall,The phase changes the cross term while the direct probability stays fixed.,Taking both phases to be zero would identify just one endpoint of the range.
+36,20,drawing,s73,s111
+37,21,pitfall,Matching one readout does not imply matching output states.,Reading the first measurement before adding the last gate would disturb the state and change the experiment.
+37,21,drawing,s75,s112
+38,21,pitfall,Use the square root before taking the inverse sine.,Taking the inverse sine of $0.72$ would treat a probability as an amplitude.
+39,22,pitfall,The target standard deviation permits some individual errors above three fish.,At quarter capacity fewer runs suffice. The uniform target must also cover half capacity.
+39,22,drawing,s79,s113
+40,22,pitfall,The half-angle contributes a factor of one half to the derivative.,Differentiating with respect to the angle alone would omit the angular speed and lose the time unit.

@@ -8,8 +8,8 @@
     "figure": 3,
     "tag": "Worked example",
     "exercise": 1,
-    "question": "Can a detector return 0.25 on a single trial?",
-    "answer": "The detector records zero or one. A probability of 0.25 predicts the fraction of ones over many independent preparations.",
+    "question": "A detector has probability 0.25 of recording one. Which values can appear on the first trial?",
+    "answer": "It records zero or one. Over many independent preparations the fraction of ones tends to 0.25.",
     "keys": [
       "s01",
       "s02"
@@ -76,8 +76,8 @@
     "figure": 12,
     "tag": "Worked example",
     "exercise": 5,
-    "question": "What turns the column with entries 1 and i√3 into a unit column?",
-    "answer": "Its squared norm is four. Divide both entries by two. The lower probability is now 3/4.",
+    "question": "Normalise the column with entries 1 and i√3. What is P(1)?",
+    "answer": "Its squared norm is four. Divide both entries by two. The lower entry now has squared modulus 3/4.",
     "keys": [
       "s09",
       "s10"
@@ -144,8 +144,8 @@
     "figure": 19,
     "tag": "Worked example",
     "exercise": 9,
-    "question": "What information is needed to predict a second bit?",
-    "answer": "Specify the first outcome and the procedure between readings. Rereading, preparing afresh and swapping the basis states give different conditional probabilities.",
+    "question": "The first measurement gives one. When is a second one certain?",
+    "answer": "An immediate repeat in the same basis gives one again. A swap gives zero. An independent preparation restores the original probability of one.",
     "keys": [
       "s17",
       "s18"
@@ -155,14 +155,14 @@
   {
     "id": "Q9.10",
     "group": 2,
-    "title": "Repeat or restart",
+    "title": "Immediate and fresh readings",
     "page": 21,
     "end": 22,
     "figure": 21,
     "tag": "Worked example",
     "exercise": 10,
-    "question": "With a one-probability of 1/4, how often does 11 occur?",
-    "answer": "It occurs with probability 1/4 for an immediate repeat and 1/16 for two independent preparations.",
+    "question": "The initial P(1) is 1/4. Find P(11) for a repeat, a fresh preparation and a swap.",
+    "answer": "After the first one, the conditional probabilities are 1, 1/4 and 0 respectively. Multiply each by 1/4 to obtain 1/4, 1/16 and 0.",
     "keys": [
       "s19",
       "s20"
@@ -223,14 +223,14 @@
   {
     "id": "Q9.14",
     "group": 2,
-    "title": "A simulated record",
+    "title": "Simulated counts",
     "page": 29,
     "end": 30,
     "figure": 29,
     "tag": "Worked example",
     "exercise": 14,
-    "question": "Does the error necessarily shrink every time a new trial is added?",
-    "answer": "No. The sampling scale decreases as the inverse square root of the number of preparations. A particular running estimate can move away from its target.",
+    "question": "The first 100 trials contain 29 ones and the first 400 contain 108. How many ones occur in trials 101–400?",
+    "answer": "The records overlap, so subtract 29 from 108. The next 300 trials contain 79 ones. The two cumulative frequencies are 0.29 and 0.27.",
     "keys": [
       "s27",
       "s28"
@@ -246,8 +246,8 @@
     "figure": 32,
     "tag": "Worked example",
     "exercise": 15,
-    "question": "Why can 100 readings of one preparation have a much larger variance than 100 fresh trials?",
-    "answer": "The immediate repeats copy the first outcome. Their sum is 100 times one random bit, so the count variance is 10,000 times the single-bit variance.",
+    "question": "At p = 1/4, compare the count from 100 readings of one preparation with the count from 100 fresh preparations.",
+    "answer": "In both cases the mean is 25. Immediate repeats give either zero or 100 ones, with variance 100²p(1−p) = 1,875. Independent trials give variance 100p(1−p) = 18.75.",
     "keys": [
       "s29",
       "s30"
@@ -280,8 +280,8 @@
     "figure": 35,
     "tag": "Circuit",
     "exercise": 17,
-    "question": "Where does a gate matrix store the image of ket zero?",
-    "answer": "In its first column. Follow the wire from the input towards the detector to apply each transformation.",
+    "question": "Which column of a gate matrix gives the output on ket zero?",
+    "answer": "The first column. Multiplication by the input (1, 0) selects it.",
     "keys": [
       "s33",
       "s34"
@@ -331,7 +331,7 @@
     "figure": 41,
     "tag": "Circuit",
     "exercise": 20,
-    "question": "When does Z supply only a global minus sign?",
+    "question": "On which basis input does Z supply a global minus sign?",
     "answer": "On ket one. With two nonzero entries the sign changes only the lower term and shifts the relative phase by π.",
     "keys": [
       "s39",
@@ -382,8 +382,8 @@
     "figure": 47,
     "tag": "Circuit",
     "exercise": 23,
-    "question": "Starting at zero, what distinguishes X followed by H from H followed by X?",
-    "answer": "The first order prepares minus, the second plus. An additional H gives one in the first case and zero in the second.",
+    "question": "Start in ket zero. Compare X followed by H with H followed by X. Can a direct measurement distinguish the outputs?",
+    "answer": "The first order prepares minus and the second prepares plus. Both give a fair bit. An extra H gives one in the first case and zero in the second.",
     "keys": [
       "s45",
       "s46"
@@ -393,7 +393,7 @@
   {
     "id": "Q9.24",
     "group": 3,
-    "title": "The inverse phase gate",
+    "title": "Reversing a circuit",
     "page": 49,
     "end": 50,
     "figure": 50,
@@ -433,8 +433,8 @@
     "figure": 54,
     "tag": "Circuit",
     "exercise": 26,
-    "question": "What changes if Z is inserted between the Hadamards?",
-    "answer": "The sign of the lower contribution reverses. The upper sum now vanishes and one is certain.",
+    "question": "Start in ket zero. Insert Z between two Hadamard gates. Which detector output becomes certain?",
+    "answer": "Z reverses the sign of the lower amplitude. The upper output cancels and the detector records one with certainty.",
     "keys": [
       "s51",
       "s52"
@@ -450,8 +450,8 @@
     "figure": 55,
     "tag": "Circuit",
     "exercise": 27,
-    "question": "Why does checking HZH on zero alone fail to establish the matrix identity?",
-    "answer": "That test gives only the first column. Acting on one gives zero, which completes the matrix of X.",
+    "question": "You have computed HZH on ket zero. What else establishes the matrix identity HZH = X?",
+    "answer": "Compute the output on ket one as a column, including its phase. The two outputs (0, 1) and (1, 0) give the columns of X. Detector frequencies alone would miss a relative sign.",
     "keys": [
       "s53",
       "s54"
@@ -484,8 +484,8 @@
     "figure": 59,
     "tag": "Circuit",
     "exercise": 29,
-    "question": "What if the first measurement is performed but its bit is discarded?",
-    "answer": "The final bit is fair after the last H. The intervening measurement changes the state even when its outcome is forgotten.",
+    "question": "Start in ket zero and apply H. Measure in the computational basis, discard the bit and apply H again. Find P(1).",
+    "answer": "The meter leaves ket zero or ket one with equal probability. Each gives P(1) = 1/2 after H. Averaging the two branches gives 1/2.",
     "keys": [
       "s57",
       "s58"
@@ -501,8 +501,8 @@
     "figure": 62,
     "tag": "Circuit",
     "exercise": 30,
-    "question": "What are the one-probabilities for HH, HZH and HMH on zero?",
-    "answer": "They are zero, one and one half. M denotes a computational measurement with its result ignored.",
+    "question": "Starting in ket zero, find P(1) for HH, HZH and HMH. M is a measurement in the computational basis with its result ignored.",
+    "answer": "HH restores zero. HZH exchanges zero and one. HMH gives a fair bit. The probabilities are 0, 1 and 1/2 respectively.",
     "keys": [
       "s59",
       "s60"
@@ -518,8 +518,8 @@
     "figure": 65,
     "tag": "Circuit",
     "exercise": 31,
-    "question": "What is the chance of one for a phase φ between the Hadamards?",
-    "answer": "The lower amplitude is half of 1−exp(iφ). Its squared modulus gives (1−cos φ)/2.",
+    "question": "Starting in ket zero, apply H, a phase shift φ on the lower amplitude and H again. What is P(1)?",
+    "answer": "The lower amplitude is (1−exp(iφ))/2. Its squared modulus gives (1−cos φ)/2.",
     "keys": [
       "s61",
       "s62",
@@ -536,8 +536,8 @@
     "figure": 67,
     "tag": "Extension",
     "exercise": 32,
-    "question": "Which phases in a full turn give a one-probability of 1/4?",
-    "answer": "60° and 300°. An inverse quarter turn before the final Hadamard yields different probabilities for these phases.",
+    "question": "A phase φ between two Hadamards gives P(1) = 1/4 from ket zero. Which extra setting distinguishes the two possible angles in one turn?",
+    "answer": "The angles are 60° and 300°. Insert an inverse quarter turn before the final H. Then P(1) = (1−sin φ)/2, about 0.067 and 0.933 respectively.",
     "keys": [
       "s64",
       "s65"
@@ -553,8 +553,8 @@
     "figure": 69,
     "tag": "Worked example",
     "exercise": 33,
-    "question": "Which contrasts determine the real and imaginary parts of the amplitude product?",
-    "answer": "The differences of zero and one probabilities after H and after S dagger followed by H give twice the real and imaginary parts of the conjugate of the upper amplitude times the lower one.",
+    "question": "The upper and lower amplitudes are a and b. How can we measure the real and imaginary parts of the product of the conjugate of a with b?",
+    "answer": "Use independent preparations and compute P(0) − P(1) in each setting. H gives twice the real part. An inverse quarter turn followed by H gives twice the imaginary part.",
     "keys": [
       "s66",
       "s67"
@@ -598,14 +598,14 @@
   {
     "id": "Q9.36",
     "group": 5,
-    "title": "Finite observations",
+    "title": "Sampling and phase",
     "page": 74,
     "end": 75,
     "figure": 75,
     "tag": "Core",
     "exercise": 36,
-    "question": "Can measured contrasts lie outside the Bloch sphere?",
-    "answer": "Sample frequencies fluctuate. A squared length above one is possible for the estimates even though it cannot describe an exact physical state.",
+    "question": "In 100 trials per setting, the counts of ones for x, y and z are 0, 47 and 48. Are the resulting contrasts a physical state?",
+    "answer": "The estimates are 1, 0.06 and 0.04. Their squared length is 1.0052, outside the unit ball. Sampling fluctuations can produce such a record. Exact state contrasts have squared length at most one.",
     "keys": [
       "s72",
       "s73"
@@ -621,8 +621,8 @@
     "figure": 77,
     "tag": "Circuit",
     "exercise": 37,
-    "question": "How does a y rotation encode a probability?",
-    "answer": "On zero the lower amplitude is sin(θ/2). Squaring gives the output probability. A different circuit can give the same probability with another relative phase.",
+    "question": "From ket zero, a y rotation by π/3 and a phase of π/3 between two Hadamards both give P(1) = 1/4. Do they prepare the same state?",
+    "answer": "The y rotation gives two positive real entries. In the phase circuit the ratio of lower to upper amplitude is −i/√3. A common phase cannot remove that difference.",
     "keys": [
       "s74",
       "s75"
@@ -655,8 +655,8 @@
     "figure": 81,
     "tag": "Core",
     "exercise": 39,
-    "question": "How many trials give a sampling standard deviation at most five fish for any stock?",
-    "answer": "The worst case occurs at half capacity. Solving 300 divided by the square root of the trial count at most five gives 3,600 independent trials.",
+    "question": "With capacity 600 fish, how many fresh preparations give a sampling standard deviation of at most five fish at stock 150? How many cover every stock?",
+    "answer": "The variance is 600²p(1−p)/n. At p = 1/4 it takes 2,700 preparations. The maximum at p = 1/2 requires 3,600. These are limits on standard deviation.",
     "keys": [
       "s78",
       "s79"
@@ -672,8 +672,8 @@
     "figure": 82,
     "tag": "Extension",
     "exercise": 40,
-    "question": "What slope must the circuit reproduce at 150 fish for unit annual growth rate?",
-    "answer": "The fractional slope is 3/16 per year. Multiplying by 600 gives an initial gain of 112.5 fish per year.",
+    "question": "A logistic stock starts at 150 fish with capacity 600 and annual growth rate 1. Which initial slope must the circuit reproduce?",
+    "answer": "The fraction starts at 1/4 and grows at (1/4)(3/4) = 3/16 per year. Multiplying by 600 gives 112.5 fish per year.",
     "keys": [
       "s80",
       "s81"
@@ -721,7 +721,7 @@
     "figure": 86,
     "tag": "Problem class",
     "exercise": 7,
-    "question": "How many real pure states have a one-probability of 1/4?",
+    "question": "How many physically distinct states with real amplitudes give P(1) = 1/4?",
     "answer": "Four signed columns form two pairs related by a global minus sign. Two physically distinct states remain.",
     "keys": [
       "e7"
@@ -747,14 +747,14 @@
   {
     "id": "E9.11",
     "group": 6,
-    "title": "Agreement without independence",
+    "title": "Agreement under three protocols",
     "page": 88,
     "end": 88,
     "figure": 88,
     "tag": "Problem class",
     "exercise": 11,
-    "question": "Which protocol gives agreement with probability 5/8 at p = 1/4?",
-    "answer": "Fresh independent preparations. Immediate repetition gives certainty and an intervening swap makes agreement impossible.",
+    "question": "At p = 1/4, which gives agreement with probability 5/8 across two readings, a repeat, a fresh preparation or a swap?",
+    "answer": "Independent preparations give (3/4)² + (1/4)² = 5/8. A repeat gives agreement with certainty and a swap gives disagreement with certainty.",
     "keys": [
       "e11"
     ],
@@ -769,8 +769,8 @@
     "figure": 89,
     "tag": "Problem class",
     "exercise": 12,
-    "question": "What is the chance of exactly one success in three trials with p = 1/4?",
-    "answer": "Three records contribute 9/64 each. Their sum is 27/64.",
+    "question": "In three independent trials at p = 1/4, compare the probability of exactly one success with that of at least one.",
+    "answer": "Three records contribute 9/64 each, giving 27/64 for exactly one. Subtract the probability of no successes from one to obtain 1 − 27/64 = 37/64 for at least one.",
     "keys": [
       "e12"
     ],
@@ -785,8 +785,8 @@
     "figure": 90,
     "tag": "Problem class",
     "exercise": 15,
-    "question": "How much larger is the count variance for 100 immediate readings of just one qubit?",
-    "answer": "At probability 1/4 it is 1,875 compared with 18.75 for fresh preparations. The count variances differ by a factor of 100.",
+    "question": "At p = 1/4, by what factor does the count variance increase if 100 immediate readings of one preparation replace 100 independent trials?",
+    "answer": "The variance rises from 18.75 to 1,875. Repeating the same bit multiplies its variance by 100², while summing independent bits multiplies it by 100. The ratio is 100.",
     "keys": [
       "e15"
     ],
@@ -811,7 +811,7 @@
   {
     "id": "E9.20",
     "group": 6,
-    "title": "Relative or global?",
+    "title": "Global and relative signs",
     "page": 92,
     "end": 92,
     "figure": 92,
@@ -849,8 +849,8 @@
     "figure": 94,
     "tag": "Problem class",
     "exercise": 23,
-    "question": "What does a final H reveal about XH and HX in time order?",
-    "answer": "Starting at zero, XHH returns one and HXH returns zero. The first pair of gates had prepared different balanced states.",
+    "question": "Start in ket zero. With letters in time order, compare XHH and HXH.",
+    "answer": "XH prepares minus and HX prepares plus. The last H converts these into ket one and ket zero respectively.",
     "keys": [
       "e23"
     ],
@@ -881,7 +881,7 @@
     "figure": 96,
     "tag": "Problem class",
     "exercise": 29,
-    "question": "A first measurement has an 80 percent chance of zero. What does an H after that measurement give?",
+    "question": "The first measurement has P(0) = 0.8. Apply H to the recorded basis state and measure again. What is P(1)?",
     "answer": "The final bit is fair in each branch. The weighted average is 0.8/2 + 0.2/2 = 1/2.",
     "keys": [
       "e29"
@@ -913,8 +913,8 @@
     "figure": 98,
     "tag": "Problem class",
     "exercise": 34,
-    "question": "How do the contrasts 0, 0.96 and −0.28 fix a pure state?",
-    "answer": "Choose the upper entry 0.6. Divide 0.96i by 1.2 to recover 0.8i as the lower entry.",
+    "question": "The x, y and z contrasts are 0, 0.96 and −0.28. Recover a pure state with positive upper entry.",
+    "answer": "The upper entry is √((1−0.28)/2) = 0.6. Divide 0.96i by 1.2 to recover 0.8i as the lower entry.",
     "keys": [
       "e34"
     ],
@@ -929,8 +929,8 @@
     "figure": 99,
     "tag": "Problem class",
     "exercise": 40,
-    "question": "How fast must the angle change at the initial lake stock?",
-    "answer": "At angle π/3 the angular speed is √3/4 radians per year. The corresponding initial stock slope is 112.5 fish per year.",
+    "question": "The fraction sin²(θ/2) starts at 1/4 with slope 3/16 per year. Find the initial angular speed on the principal branch and the stock slope at capacity 600.",
+    "answer": "At θ = π/3 the derivative with respect to θ is √3/4. Dividing 3/16 by this derivative gives √3/4 radians per year. The stock slope is 600 × 3/16 = 112.5 fish per year.",
     "keys": [
       "e40"
     ],

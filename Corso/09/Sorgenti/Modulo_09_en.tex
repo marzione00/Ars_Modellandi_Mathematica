@@ -193,14 +193,14 @@
 
 
 \title{Quantum computing from first principles}
-\subtitle{What does a second Hadamard reveal?}
+\subtitle{Amplitudes, measurement and interference}
 \author{Based on lectures by Marzio De Corato}
 \institute{Differential Equations and Mathematical Modelling}
 \date{}
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 09. Quantum computing from first principles},
   pdfsubject={One qubit, measurement and interference. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{09}
 \newcommand{\IndiceParte}{page3}
 \newcommand{\NomeParte}{Case 01}
@@ -246,14 +246,14 @@
   \Linea[griglia]{54}{105}{1226}{105}{2}
   \Marchio{862}{181}{345}
   \Scrivi{51}{277}{53}{chiaro}{\TitoliACQ Quantum computing\\\TitoliACQ \textcolor{azzurro}{from first principles}}
-  \Scrivi{55}{459}{29}{testo}{What does a second Hadamard reveal?}
+  \Scrivi{55}{459}{29}{testo}{Amplitudes, measurement and interference}
   \Scrivi{55}{513}{23.33}{secondario}{Differential Equations and Mathematical Modelling}
   \Linea[griglia]{54}{613}{1226}{613}{2}
   \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
   \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
 \end{PaginaACQ}
-\LectureNote{Prepare two demonstrations. In the first put a phase flip between two Hadamards. In the second replace it with a computational measurement. Ask for the output before showing the calculations.}
-{The only prerequisites are the modulus of a complex number, two by two matrix multiplication and elementary probability. We use ideal gates on a single qubit.}
+\LectureNote{Start with $\kk0$. Compare two successive Hadamards, a phase flip between them and an intermediate measurement whose result is ignored. The respective probabilities of one are $0$, $1$ and $1/2$.}
+{Use the modulus from Module 01, multiplication of two by two matrices and conditional probability. Every circuit in this lecture acts on one qubit with ideal gates and readout.}
 {M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 3–21. Layout and notation adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica, Modules 02 and 03}.}
 \end{frame}
 % SLIDE [contents]
@@ -269,7 +269,7 @@
 \Scrivi[east]{1228}{181}{20}{azzurro}{\ttfamily\hyperlink{page100}{Index\quad 03–18}}
 \Linea[griglia]{52}{181+55}{1228}{181+55}{1.5}
 \Scrivi{52}{257}{24}{azzurro}{\ttfamily\hyperlink{page19}{II}}
-\Scrivi{145}{257}{29}{chiaro}{\hyperlink{page19}{\RubricheACQ What a measurement changes}}
+\Scrivi{145}{257}{29}{chiaro}{\hyperlink{page19}{\RubricheACQ Measurement and repeated trials}}
 \Scrivi{145}{257+32}{21}{secondario}{Compare immediate repetition with an independent preparation.}
 \Scrivi[east]{1228}{257}{20}{azzurro}{\ttfamily\hyperlink{page101}{Index\quad 19–34}}
 \Linea[griglia]{52}{257+55}{1228}{257+55}{1.5}
@@ -294,9 +294,9 @@
 \Scrivi[east]{1228}{561}{20}{azzurro}{\ttfamily\hyperlink{page105}{Index\quad 84–99}}
 \Linea[griglia]{52}{561+55}{1228}{561+55}{1.5}
 \end{PaginaACQ}
-\LectureNote{Use slide 20 as a menu for three groups. Each group works out the joint distribution of the first and second bits under a different protocol.}
+\LectureNote{On slide 20 let each group calculate the four joint probabilities under one protocol. Use the same initial probability of one throughout. Agreement distinguishes the protocols even when the marginal distributions coincide.}
 {For a shorter demonstration use slides 3–10, 17–24, 35–46, 51–54 and 57–65. End with slides 76–78 for the transition to population modelling.}
-{AMM course plan, pp. 13 and 21. Lecture 14, pp. 9–12 and 17–21. The sample counts in this module come from a deterministic simulation.}
+{M. De Corato, Lecture 14, pp. 9–12 and 17–21. The sample counts come from a deterministic simulation. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{AMM 09, qubit.py}.}
 \end{frame}
 
 % Q9.01 One recorded bit
@@ -307,16 +307,16 @@
 \pdfbookmark[1]{A detector with two readings}{topic3}
 \begin{frame}{A detector with two readings}
 \hypertarget{page3}{}\Testata{3}{\insertframetitle}
-\Esempio{A source prepares a system. A detector records either 0 or 1. Suppose the chance of a one is $1/4$. What could the next line of the record contain?}{\Grafico{s01}}{A single trial gives a bit. The fraction of ones requires a collection of trials.}
-\LectureNote{Draw two columns on the board, one for predictions and one for observations. Ask where to put 0.25 and where to put the first click.}{Exercise 1. Mark the positions of the ones before counting.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 3–5. \href{\ACQa}{ACQ 02, pp. 317–344, columns and state vectors.}}
+\Esempio{Each run of a detector produces a bit. The model gives $P(1)=1/4$. In eight independent runs the observed string is\Equazione{00101000.}The third and fifth bits are ones.}{\Grafico{s01}}{The observed fraction is $2/8$. Another eight runs may give a different fraction.}
+\LectureNote{At $p=1/4$ this particular ordered record has probability $(1/4)^2(3/4)^6$. The probability of two ones in any order is 28 times as large. Return to this distinction on slide 25.}{Exercise 1. A fair source can also generate this record. Each of the 256 possible eight-bit strings then has the same probability.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 3. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=397}{ACQ 02, slide 397}.}
 \end{frame}
 
 % SLIDE [s02] Two sources behind a fair bit
 \pdfbookmark[2]{Two sources behind a fair bit}{topic4}
 \begin{frame}{Two sources behind a fair bit}
 \hypertarget{page4}{}\Testata{4}{\insertframetitle}
-\Esempio{Source A prepares the same qubit state on every run. Source B uses a fair coin to choose between two definite states. Both detectors report ones half the time in the long run.}{\Grafico{s02}}{Can an operation placed before the detector distinguish the sources? We will test them on slide 57.}
-\LectureNote{Keep this as a question until the class can apply the Hadamard matrix. Equal frequencies alone give no evidence that the preparations agree.}{Exercise 1. The same record has probability $2^{-8}$ for a fair source.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 3–5. \href{\ACQa}{ACQ 02, pp. 317–344, columns and state vectors.}}
+\Esempio{Source A prepares a fixed state with equal, positive amplitudes. Source B tosses a fair coin to choose between the two basis states. A direct measurement gives\Equazione{P_A(1)=P_B(1)=1/2.}}{\Grafico{s02}}{Slide 57 compares the sources after a gate combines the two amplitudes.}
+\LectureNote{Source A has two equal real entries in the measurement basis. Normalisation fixes both at $1/\sqrt2$. Source B prepares just one basis state on any given trial. The order of averaging and squaring matters.}{Exercise 1. Both sources assign probability $2^{-8}$ to the record on slide 3 when each run begins with a fresh preparation.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=320}{ACQ 02, slide 320}.}
 \end{frame}
 
 % Q9.02 The basis columns
@@ -327,16 +327,16 @@
 \pdfbookmark[2]{The two basis columns}{topic5}
 \begin{frame}{The two basis columns}
 \hypertarget{page5}{}\Testata{5}{\insertframetitle}
-\Esempio{We label the possible readings by two perpendicular unit columns.\Equazione{\kk0=\vvv10,\qquad \kk1=\vvv01.}The symbol $\kk0$ is read as ket zero. Its upper entry is one.}{\Grafico{s03}}{The index on a ket labels the outcome. It need not equal the first entry of the column.}
-\LectureNote{Place the two columns side by side to form the identity matrix. Keep zero first in all later displays.}{Exercise 2. Write the two basis columns explicitly.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 3–5. \href{\ACQa}{ACQ 02, pp. 317–344, columns and state vectors.}}
+\Esempio{We label the possible readings by two perpendicular unit columns.\Equazione{\kk0=\vvv10,\qquad \kk1=\vvv01.}The symbol $\kk0$ is read as ket zero. Its upper entry is one.}{\Grafico{s03}}{The label in $\kk0$ names the outcome. Its first coordinate is one.}
+\LectureNote{Place the two columns side by side to form the identity matrix. Keep zero first in all later displays.}{Exercise 2. Interchanging the order of the columns would interchange the outcome labels in the probability calculation.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 4. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=319}{ACQ 02, slide 319}.}
 \end{frame}
 
 % SLIDE [s04] A column in this basis
 \pdfbookmark[2]{A column in this basis}{topic6}
 \begin{frame}{A column in this basis}
 \hypertarget{page6}{}\Testata{6}{\insertframetitle}
-\Esempio{Every complex column with two entries has a unique expansion.\Equazione{\vvv\alpha\beta=\alpha\kk0+\beta\kk1.}The coefficients $\alpha$ and $\beta$ are amplitudes. We will impose one condition on their sizes.}{\Grafico{s04}}{The upper amplitude belongs to outcome zero and the lower amplitude to outcome one.}
-\LectureNote{Expand the right side component by component. This is the same passage from coordinates to basis vectors used for linear systems.}{Exercise 2. The two squared moduli sum to one.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 3–5. \href{\ACQa}{ACQ 02, pp. 317–344, columns and state vectors.}}
+\Esempio{Every complex column has a unique expansion in this basis.\Equazione{\vvv\alpha\beta=\alpha\kk0+\beta\kk1.}The coefficients $\alpha$ and $\beta$ are the amplitudes of outcomes zero and one.}{\Grafico{s04}}{The upper amplitude belongs to outcome zero and the lower amplitude to outcome one.}
+\LectureNote{Expand the right side component by component. This is the same passage from coordinates to basis vectors used for linear systems.}{Exercise 2. The entries $i/3$ and $2\sqrt2/3$ have squared moduli $1/9$ and $8/9$. The second outcome is more likely.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 4. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=319}{ACQ 02, slide 319}.}
 \end{frame}
 
 % Q9.03 A pure state
@@ -348,7 +348,7 @@
 \begin{frame}{A pure state of one qubit}
 \hypertarget{page7}{}\Testata{7}{\insertframetitle}
 \Esempio{A qubit has two basis states. A pure preparation is represented by a unit column $\kk\psi$ in $\mathbb C^2$.\Equazione{\kk\psi=\alpha\kk0+\beta\kk1,\quad |\alpha|^2+|\beta|^2=1.}We call this linear combination a superposition.}{\Grafico{s05}}{Two complex entries specify amplitudes for a single system. One measurement still gives one bit.}
-\LectureNote{The term pure will distinguish this preparation from a random choice of different states. A common phase makes the column representation nonunique.}{Exercise 3. Draw the right triangle for the lower entry.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 3–5. \href{\ACQa}{ACQ 02, pp. 317–344, columns and state vectors.}}
+\LectureNote{A source can prepare one pure state repeatedly or make a random choice between different pure states. On slide 73 the resulting mixture cannot be described by a single unit column.}{Exercise 3. Draw the right triangle for the lower entry.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 5. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=320}{ACQ 02, slide 320}.}
 \end{frame}
 
 % SLIDE [s06] Squaring a complex amplitude
@@ -356,7 +356,7 @@
 \begin{frame}{Squaring a complex amplitude}
 \hypertarget{page8}{}\Testata{8}{\insertframetitle}
 \Esempio{For $z=a+ib$, multiply by the conjugate to obtain the squared length.\Equazione{|z|^2=\bar z z=(a-ib)(a+ib)=a^2+b^2.}For $z=i/2$ this gives $1/4$, although $z^2=-1/4$.}{\Grafico{s06}}{A probability must be real and nonnegative. Squaring the modulus guarantees both properties.}
-\LectureNote{Return to the complex plane in Module 01. The two legs in the diagram give the real part and the imaginary part, including their signs.}{Exercise 3. The squared magnitudes are $5/9$ and $4/9$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\LectureNote{Return to the complex plane in Module 01. The two legs in the diagram give the real part and the imaginary part, including their signs.}{Exercise 3. Multiplication by the conjugate removes the imaginary terms. Subtract $5/9$ from one before taking the square root to recover the other magnitude.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 5. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=321}{ACQ 02, slide 321}.}
 \end{frame}
 
 % Q9.04 The Born rule
@@ -368,27 +368,27 @@
 \begin{frame}{The Born rule}
 \hypertarget{page9}{}\Testata{9}{\insertframetitle}
 \Esempio{Measure in the computational basis $\{\kk0,\kk1\}$. The measurement rule assigns each outcome the squared modulus of its amplitude.\Equazione{p_0=|\alpha|^2,\qquad p_1=|\beta|^2.}Their sum is the squared length of the state.}{\Grafico{s07}}{This rule connects a complex column to probabilities for a specified measurement.}
-\LectureNote{Present the measurement rule as a physical postulate. Normalisation checks consistency once the rule has been stated.}{Exercise 4. Begin with the missing probability of zero.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\LectureNote{The Born rule specifies the measurement probabilities. Normalisation ensures that the probabilities it assigns add to one. The choice of basis fixes which amplitudes enter the calculation.}{Exercise 4. Begin with the missing probability of zero.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 6. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=396}{ACQ 02, slide 396}. \href{\IBMa}{Watrous, single systems.}}
 \end{frame}
 
-% SLIDE [s08] A quarter of the trials
-\pdfbookmark[2]{A quarter of the trials}{topic10}
-\begin{frame}{A quarter of the trials}
+% SLIDE [s08] A probability of one quarter
+\pdfbookmark[2]{A probability of one quarter}{topic10}
+\begin{frame}{A probability of one quarter}
 \hypertarget{page10}{}\Testata{10}{\insertframetitle}
-\Esempio{Choose $\alpha=\sqrt3/2$ and $\beta=i/2$. Then\Equazione{p_0=\tfrac34,\qquad p_1=\tfrac14.}A hundred fresh preparations give an expected count of 25 ones.}{\Grafico{s08}}{Would a record of 29 ones force us to reject this preparation?}
-\LectureNote{Distinguish a possible count from an expected count. Keep the question open until the count distribution on slide 25.}{Exercise 4. Both columns have squared length $0.64+0.36=1$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\Esempio{Choose $\alpha=\sqrt3/2$ and $\beta=i/2$. Then\Equazione{p_0=\tfrac34,\qquad p_1=\tfrac14.}A hundred fresh preparations give an expected count of 25 ones.}{\Grafico{s08}}{With 100 independent trials, 29 ones would be four above the mean. Slide 27 gives the standard deviation.}
+\LectureNote{Distinguish a possible count from an expected count. Keep the question open until the count distribution on slide 25.}{Exercise 4. A probability of $0.36$ determines the lower magnitude $0.6$. A positive real upper entry leaves two possible real columns.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 6. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=397}{ACQ 02, slide 397}.}
 \end{frame}
 
 % Q9.05 Normalisation
 \renewcommand{\ParteCorrente}{NORMALISATION}
 \renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
 
-% SLIDE [s09] A pair that is too long
-\pdfbookmark[2]{A pair that is too long}{topic11}
-\begin{frame}{A pair that is too long}
+% SLIDE [s09] A column of length two
+\pdfbookmark[2]{A column of length two}{topic11}
+\begin{frame}{A column of length two}
 \hypertarget{page11}{}\Testata{11}{\insertframetitle}
-\Esempio{Consider the proposed column $v=\vvv1{i\sqrt3}$. Its squared length is\Equazione{\|v\|^2=1+3=4.}The two squared entries would carry four units of total probability.}{\Grafico{s09}}{The direction can be kept if we divide the column by its length.}
-\LectureNote{Ask which scalar makes four times its squared modulus equal to one. Choose the positive real scalar for the normalisation.}{Exercise 5. Compute the squared norm before taking its square root.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\Esempio{For the proposed column $v=\vvv1{i\sqrt3}$, the sum of the squared moduli is\Equazione{\|v\|^2=1+3=4.}Dividing both entries by the same positive number preserves their ratio.}{\Grafico{s09}}{To obtain unit length, divide by $\sqrt4=2$.}
+\LectureNote{Ask which scalar makes four times its squared modulus equal to one. Choose the positive real scalar for the normalisation.}{Exercise 5. Compute the squared norm before taking its square root.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 8. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=321}{ACQ 02, slide 321}.}
 \end{frame}
 
 % SLIDE [s10] Dividing by the length
@@ -396,7 +396,7 @@
 \begin{frame}{Dividing by the length}
 \hypertarget{page12}{}\Testata{12}{\insertframetitle}
 \Esempio{The length of $v$ is two. The normalised state is\Equazione{\frac{v}{\|v\|}=\tfrac12\kk0+\tfrac{i\sqrt3}{2}\kk1.}Now $p_0=1/4$ and $p_1=3/4$.}{\Grafico{s10}}{The zero column has no direction and cannot be normalised.}
-\LectureNote{Compare the lower entry with slide 10. The probability of a one has changed because the larger magnitude now occupies the lower position.}{Exercise 5. The ratio of lower to upper probability remains two.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\LectureNote{Compare the lower entry with slide 10. The probability of a one has changed because the larger magnitude now occupies the lower position.}{Exercise 5. For $1+i$ and $2i$ the squared length is six. Dividing by $\sqrt6$ preserves the ratio of the two squared moduli.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 8. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=321}{ACQ 02, slide 321}.}
 \end{frame}
 
 % Q9.06 A complex pair
@@ -407,16 +407,16 @@
 \pdfbookmark[2]{Two complex entries}{topic13}
 \begin{frame}{Two complex entries}
 \hypertarget{page13}{}\Testata{13}{\insertframetitle}
-\Esempio{Take $\alpha=(1+i)/2$ and $\beta=(1-i)/2$. The upper probability is\Equazione{\bar\alpha\alpha=\frac{(1-i)(1+i)}4=\frac12.}The lower entry is its conjugate and has the same length.}{\Grafico{s11}}{The two arrows make angles $+\pi/4$ and $-\pi/4$ with the real axis.}
-\LectureNote{Use the picture to predict the sign of the angle from the upper amplitude to the lower one. We return to these entries on slide 70.}{Exercise 6. Track each argument before forming the ratio.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\Esempio{Take $\alpha=(1+i)/2$ and $\beta=(1-i)/2$. The upper probability is\Equazione{\bar\alpha\alpha=\frac{(1-i)(1+i)}4=\frac12.}The lower entry is its conjugate and has the same length.}{\Grafico{s11}}{The two amplitudes have arguments $+\pi/4$ and $-\pi/4$.}
+\LectureNote{Use the picture to predict the sign of the angle from the upper amplitude to the lower one. We return to these entries on slide 70.}{Exercise 6. Track each argument before forming the ratio.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 7. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=323}{ACQ 02, slide 323}.}
 \end{frame}
 
-% SLIDE [s12] The angle between the entries
-\pdfbookmark[2]{The angle between the entries}{topic14}
-\begin{frame}{The angle between the entries}
+% SLIDE [s12] Relative phase of two amplitudes
+\pdfbookmark[2]{Relative phase of two amplitudes}{topic14}
+\begin{frame}{Relative phase of two amplitudes}
 \hypertarget{page14}{}\Testata{14}{\insertframetitle}
 \Esempio{When both amplitudes are nonzero, divide the lower entry by the upper one.\Equazione{\frac{\beta}{\alpha}=\frac{1-i}{1+i}=-i.}Its argument is the relative phase, here $-\pi/2$ modulo $2\pi$.}{\Grafico{s12}}{The ratio retains the relative angle even when the two moduli coincide.}
-\LectureNote{Multiplying the numerator and denominator by the conjugate of the denominator gives a purely imaginary answer. Reverse the ratio to see the sign change.}{Exercise 6. The old and new ratios multiply to one.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\LectureNote{Multiplying the numerator and denominator by the conjugate of the denominator gives a purely imaginary answer. Reverse the ratio to see the sign change.}{Exercise 6. Interchanging the entries takes the reciprocal of $-i$. Its argument is $+\pi/2$ modulo $2\pi$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 7. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=323}{ACQ 02, slide 323}.}
 \end{frame}
 
 % Q9.07 The real circle
@@ -428,7 +428,7 @@
 \begin{frame}{Real amplitudes on a circle}
 \hypertarget{page15}{}\Testata{15}{\insertframetitle}
 \Esempio{For real entries write $\alpha=\cos u$ and $\beta=\sin u$. The identity\Equazione{\cos^2u+\sin^2u=1}puts the column on the unit circle in the plane of real amplitudes.}{\Grafico{s13}}{Here the axes are the two entries of a state. On slide 13 they were the real and imaginary parts of a single number.}
-\LectureNote{The real circle is a useful slice of the state space. Imaginary amplitudes require more coordinates. Avoid calling this circle the Bloch sphere.}{Exercise 7. Mark four points on the amplitude circle.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\LectureNote{Every point on this circle gives a normalised real column. Opposite points describe the same physical state since their columns differ by a factor $-1$. The sphere on slide 72 uses three measurement contrasts as coordinates.}{Exercise 7. Mark four points on the amplitude circle.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 5. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=320}{ACQ 02, slide 320}.}
 \end{frame}
 
 % SLIDE [s14] Two signs for the same probability
@@ -436,7 +436,7 @@
 \begin{frame}{Two signs for the same probability}
 \hypertarget{page16}{}\Testata{16}{\insertframetitle}
 \Esempio{Take $u=\pi/6$ or $u=-\pi/6$. The upper entry stays $\sqrt3/2$ while the lower entry changes sign.\Equazione{\sin^2(\pi/6)=\sin^2(-\pi/6)=1/4.}}{\Grafico{s14}}{The probability of one cannot distinguish these two real states in this basis.}
-\LectureNote{Draw the two lower projections on opposite sides of the axis. Squaring removes the sign. Later we mix the amplitudes before measuring.}{Exercise 7. The two ratios are $1/\sqrt3$ and $-1/\sqrt3$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\LectureNote{Draw the two lower projections on opposite sides of the axis. Squaring removes the sign. Later we mix the amplitudes before measuring.}{Exercise 7. A simultaneous sign change preserves the ratio. Changing only the lower sign changes it from $1/\sqrt3$ to $-1/\sqrt3$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 12. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=323}{ACQ 02, slide 323}.}
 \end{frame}
 
 % Q9.08 Global and relative phase
@@ -448,7 +448,7 @@
 \begin{frame}{A common phase}
 \hypertarget{page17}{}\Testata{17}{\insertframetitle}
 \Esempio{Multiply the entire state by $e^{i\gamma}$. Each squared modulus is unchanged. For any linear gate $U$,\Equazione{U(e^{i\gamma}\kk\psi)=e^{i\gamma}U\kk\psi.}The same common factor reaches both output entries.}{\Grafico{s15}}{A global phase cannot change the statistics of any subsequent gate sequence and measurement on this qubit.}
-\LectureNote{Trace a factor of $i$ through a matrix product. A common minus sign is the case $\gamma=\pi$. Keep the scope to the entire state.}{Exercise 8. Find the conjugate of the upper entry’s phase factor.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\LectureNote{The drawing uses $\alpha=\sqrt{0.68}$ and $\beta=0.4+0.4i$. Their squared moduli sum to one. Multiplying both by $i$ rotates each arrow through $\pi/2$ and preserves the angle between them.}{Exercise 8. Find the conjugate of the upper entry’s phase factor.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 11. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=322}{ACQ 02, slide 322}. \href{\IBMa}{Watrous, single systems.}}
 \end{frame}
 
 % SLIDE [s16] A family of preparations
@@ -456,7 +456,7 @@
 \begin{frame}{A family of preparations}
 \hypertarget{page18}{}\Testata{18}{\insertframetitle}
 \Esempio{Fix the probability $p$ of one. Choose a common phase so that the first entry is real and nonnegative.\Equazione{\kk\psi=\sqrt{1-p}\kk0+e^{i\phi}\sqrt p\kk1.}Every $\phi$ gives the same direct probabilities.}{\Grafico{s16}}{For $0<p<1$ the relative phase remains free. At either endpoint only one amplitude survives.}
-\LectureNote{If the first entry is zero, choose the phase of the surviving amplitude freely. The phase parameter then carries no information.}{Exercise 8. The lower-to-upper ratio is $i$ before and after the change.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 6–8 and 11–12. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 3.3, pp. 166–169. \href{\IBMa}{Watrous, single systems.}}
+\LectureNote{If the first entry is zero, choose the phase of the surviving amplitude freely. The phase parameter then carries no information.}{Exercise 8. Dividing both entries by the phase of the upper one preserves the ratio $i$. The upper entry becomes $1/\sqrt2$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 11. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=324}{ACQ 02, slide 324}.}
 \end{frame}
 
 % Q9.09 A second measurement
@@ -467,20 +467,20 @@
 \pdfbookmark[1]{The state after a measurement}{topic19}
 \begin{frame}{The state after a measurement}
 \hypertarget{page19}{}\Testata{19}{\insertframetitle}
-\Esempio{An ideal projective measurement with outcome $b$ leaves the qubit in $\kk b$, up to a common phase. For the quarter-probability source, the branches have weights $3/4$ and $1/4$.}{\Grafico{s17}}{All measurements here use the computational basis unless we explicitly change the apparatus.}
-\LectureNote{State the assumptions about the detector. We use ideal projective measurements, no evolution between immediate readings and no readout errors.}{Exercise 9. Condition on the first observation before averaging.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{\ACQa}{ACQ 02, pp. 396–423, the Born rule and conditional states.} The three protocols use the same initial probability.}
+\Esempio{An ideal measurement in the computational basis leaves the qubit in $\kk b$ when the recorded bit is $b$, up to a common phase. For the source on slide 10,\Equazione{P(0)=3/4,\qquad P(1)=1/4.}}{\Grafico{s17}}{All measurements here use the computational basis unless we explicitly change the apparatus.}
+\LectureNote{State the assumptions about the detector. We use ideal projective measurements, no evolution between immediate readings and no readout errors.}{Exercise 9. Change the initial probability of one to $0.4$. Given a first one, an immediate repeat gives a second one with certainty.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}.}
 \end{frame}
 
-% SLIDE [s18] What happens on the next trial?
-\pdfbookmark[2]{What happens on the next trial?}{topic20}
-\begin{frame}{What happens on the next trial?}
+% SLIDE [s18] Three protocols for a second reading
+\pdfbookmark[2]{Three protocols for a second reading}{topic20}
+\begin{frame}{Three protocols for a second reading}
 \hypertarget{page20}{}\Testata{20}{\insertframetitle}
-\Esempio{Start with $p_1=1/4$ and record a first bit. Choose what to do before the next reading.\Equazione{\hyperlink{page21}{\textcolor{azzurro}{\text{Repeat}}}\quad\hyperlink{page22}{\textcolor{azzurro}{\text{Restart}}}\quad\hyperlink{page23}{\textcolor{azzurro}{\text{Swap}}}\quad\hyperlink{page24}{\textcolor{azzurro}{\text{Compare}}}}}{\Grafico{s18}}{Which protocol can produce the record 11? Which can produce 10?}
-\LectureNote{Give the three protocols to different groups. Have each group fill a table of joint probabilities, with the first reading as the row index.}{Exercise 9. The only other possible pair is 00 with probability 0.6.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{\ACQa}{ACQ 02, pp. 396–423, the Born rule and conditional states.} The three protocols use the same initial probability.}
+\Esempio{Start with $p_1=1/4$ and record a first bit. Choose what to do before the next reading.\Equazione{\hyperlink{page21}{\textcolor{azzurro}{\text{Repeat}}}\quad\hyperlink{page22}{\textcolor{azzurro}{\text{Restart}}}\quad\hyperlink{page23}{\textcolor{azzurro}{\text{Swap}}}\quad\hyperlink{page24}{\textcolor{azzurro}{\text{Compare}}}}}{\Grafico{s18}}{Compare the probabilities of the records $11$ and $10$ under all three protocols.}
+\LectureNote{Give the three protocols to different groups. Have each group fill a table of joint probabilities, with the first reading as the row index.}{Exercise 9. With $p=0.4$ and an immediate repeat, the joint probabilities of $00$ and $11$ are $0.6$ and $0.4$. Neither mixed pair can occur.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}.}
 \end{frame}
 
-% Q9.10 Repeat or restart
-\renewcommand{\ParteCorrente}{REPEAT OR RESTART}
+% Q9.10 Immediate and fresh readings
+\renewcommand{\ParteCorrente}{IMMEDIATE AND FRESH READINGS}
 \renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
 
 % SLIDE [s19] Read the same qubit twice
@@ -488,7 +488,7 @@
 \begin{frame}{Read the same qubit twice}
 \hypertarget{page21}{}\Testata{21}{\insertframetitle}
 \Esempio{After a one the state is $\kk1$, so $P(1\mid 1)=1$. After zero it is $\kk0$. Thus\Equazione{P(00)=3/4,\qquad P(11)=1/4.}The other two records have probability zero.}{\Grafico{s19}}{The second result repeats the first. \hyperlink{page20}{\textcolor{azzurro}{Choose another protocol.}}}
-\LectureNote{The unconditional probability of a second one remains a quarter. Ask why this fact alone does not establish independence.}{Exercise 10. Use a two by two table of first and second readings.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{\ACQa}{ACQ 02, pp. 396–423, the Born rule and conditional states.} The three protocols use the same initial probability.}
+\LectureNote{The second bit alone still has probability $1/4$ of being one. Conditional on the first bit being one its probability is one. Independence would require these two probabilities to coincide.}{Exercise 10. Use a two by two table of first and second readings.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=411}{ACQ 02, slide 411}.}
 \end{frame}
 
 % SLIDE [s20] Prepare a fresh copy
@@ -496,7 +496,7 @@
 \begin{frame}{Prepare a fresh copy}
 \hypertarget{page22}{}\Testata{22}{\insertframetitle}
 \Esempio{Repeat the original preparation independently. The conditional probability of a second one is now $1/4$ after either first outcome.\Equazione{P(11)=\tfrac14\cdot\tfrac14=\tfrac1{16}.}Both mixed records have probability $3/16$.}{\Grafico{s20}}{Two fresh readings can disagree. \hyperlink{page20}{\textcolor{azzurro}{Choose another protocol.}}}
-\LectureNote{Multiply along branches of a probability tree. The first entry in the record always refers to the earlier detection.}{Exercise 10. The four probabilities $0.36,0.24,0.24,0.16$ sum to one.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{\ACQa}{ACQ 02, pp. 396–423, the Born rule and conditional states.} The three protocols use the same initial probability.}
+\LectureNote{Multiply along branches of a probability tree. The first entry in the record always refers to the earlier detection.}{Exercise 10. With $p=0.4$, the two mixed records each have probability $0.24$. Their sum is the probability of seeing exactly one success.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=416}{ACQ 02, slide 416}.}
 \end{frame}
 
 % Q9.11 Agreement
@@ -508,15 +508,15 @@
 \begin{frame}{Swap the two basis states}
 \hypertarget{page23}{}\Testata{23}{\insertframetitle}
 \Esempio{Measure once, interchange $\kk0$ and $\kk1$, then measure the same system. The first bit determines the second.\Equazione{P(01)=3/4,\qquad P(10)=1/4.}Here the readings always disagree.}{\Grafico{s21}}{The swap is the gate $X$ on slide 39. \hyperlink{page20}{\textcolor{azzurro}{Choose another protocol.}}}
-\LectureNote{Show that the operation happens after the measurement. Acting on the unmeasured input changes the first marginal instead.}{Exercise 11. List the two records that count as agreement.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{\ACQa}{ACQ 02, pp. 396–423, the Born rule and conditional states.} The three protocols use the same initial probability.}
+\LectureNote{The operation follows the first measurement. It reverses the conditional state, so the second bit has probability $3/4$ of being one. Swapping the input before the first measurement would change the first marginal.}{Exercise 11. List the two records that count as agreement.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=356}{ACQ 02, slide 356}.}
 \end{frame}
 
-% SLIDE [s22] How often do the readings agree?
-\pdfbookmark[2]{How often do the readings agree?}{topic24}
-\begin{frame}{How often do the readings agree?}
+% SLIDE [s22] Agreement of successive readings
+\pdfbookmark[2]{Agreement of successive readings}{topic24}
+\begin{frame}{Agreement of successive readings}
 \hypertarget{page24}{}\Testata{24}{\insertframetitle}
-\Esempio{Add the probabilities of 00 and 11. For two independent trials with one-probability $p$,\Equazione{P(\text{agree})=(1-p)^2+p^2.}At $p=1/4$ this is $10/16=5/8$.}{\Grafico{s22}}{The other protocols give one and zero. \hyperlink{page20}{\textcolor{azzurro}{Return to the choices.}}}
-\LectureNote{Check the complement by adding the two ways to disagree. At $p=1/2$ independent readings agree half the time.}{Exercise 11. The three probabilities of disagreement are $0$, $3/8$ and $1$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{\ACQa}{ACQ 02, pp. 396–423, the Born rule and conditional states.} The three protocols use the same initial probability.}
+\Esempio{Agreement means $00$ or $11$. If each fresh preparation gives a one with probability $p$, independence gives\Equazione{P(\mathrm{agree})=(1-p)^2+p^2.}For $p=1/4$ this is $10/16=5/8$.}{\Grafico{s22}}{The other protocols give one and zero. \hyperlink{page20}{\textcolor{azzurro}{Return to the choices.}}}
+\LectureNote{Check the complement by adding the two ways to disagree. At $p=1/2$ independent readings agree half the time.}{Exercise 11. The disagreement probabilities are $0$, $3/8$ and $1$. A single disagreement excludes an immediate ideal repeat.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}.}
 \end{frame}
 
 % Q9.12 Counting ones
@@ -528,27 +528,27 @@
 \begin{frame}{Counting ones in fresh trials}
 \hypertarget{page25}{}\Testata{25}{\insertframetitle}
 \Esempio{In $M$ independent preparations let $B_j$ be the bit from trial $j$. Their sum $K$ counts the ones. For a common success probability $p$,\Equazione{P(K=k)=\binom Mk p^k(1-p)^{M-k}.}}{\Grafico{s23}}{The binomial coefficient counts records with the same number of ones.}
-\LectureNote{Start with three trials and list the three records containing exactly one success. Independent preparation and a stable probability are both required.}{Exercise 12. List the records before using a binomial coefficient.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, Engineering Statistics Handbook, binomial distribution.} For the simulated prefixes use \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{qubit.py}, seed 19.}
+\LectureNote{Start with three trials and list the three records containing exactly one success. Independent preparation and a stable probability are both required.}{Exercise 12. For three trials at $p=1/4$, each record with one success has probability $9/64$. The three possible positions give $27/64$ in total.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, binomial distribution.}}
 \end{frame}
 
-% SLIDE [s24] The expected count need not appear
-\pdfbookmark[2]{The expected count need not appear}{topic26}
-\begin{frame}{The expected count need not appear}
+% SLIDE [s24] The probability of the mean count
+\pdfbookmark[2]{The probability of the mean count}{topic26}
+\begin{frame}{The probability of the mean count}
 \hypertarget{page26}{}\Testata{26}{\insertframetitle}
-\Esempio{With $M=100$ and $p=1/4$, the mean is $Mp=25$. The chance of exactly 25 ones is\Equazione{\binom{100}{25}(1/4)^{25}(3/4)^{75}\approx0.0918.}Most runs give a different count.}{\Grafico{s24}}{The mean describes repeated batches. It gives no guarantee for a particular batch.}
-\LectureNote{The displayed mass is the height of one bar. Do not equate it with the probability of observing a count at most 25.}{Exercise 12. Exactly two contributes $9/64$ and three contributes $1/64$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, Engineering Statistics Handbook, binomial distribution.} For the simulated prefixes use \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{qubit.py}, seed 19.}
+\Esempio{With $M=100$ and $p=1/4$, the mean is $Mp=25$. The chance of exactly 25 ones is\Equazione{\binom{100}{25}(1/4)^{25}(3/4)^{75}\approx0.0918.}Most runs give a different count.}{\Grafico{s24}}{The chance of a count other than 25 is about $0.9082$.}
+\LectureNote{The displayed mass is the height of one bar. Do not equate it with the probability of observing a count at most 25.}{Exercise 12. The masses for zero, one, two and three successes are $27/64$, $27/64$, $9/64$ and $1/64$. Their sum is one.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, binomial distribution.}}
 \end{frame}
 
 % Q9.13 Sampling uncertainty
 \renewcommand{\ParteCorrente}{SAMPLING UNCERTAINTY}
 \renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
 
-% SLIDE [s25] Why the count varies
-\pdfbookmark[2]{Why the count varies}{topic27}
-\begin{frame}{Why the count varies}
+% SLIDE [s25] Variance of the count
+\pdfbookmark[2]{Variance of the count}{topic27}
+\begin{frame}{Variance of the count}
 \hypertarget{page27}{}\Testata{27}{\insertframetitle}
 \Esempio{Since $B_j^2=B_j$, one bit has variance $p-p^2$. Independence lets us add the variances.\Equazione{\Var(K)=Mp(1-p).}At $M=100$ and $p=1/4$ the standard deviation is $\sqrt{18.75}\approx4.33$ ones.}{\Grafico{s25}}{A count of 29 lies less than one standard deviation above the mean of 25.}
-\LectureNote{Subtraction gives four counts. Divide by the count standard deviation before interpreting this as a discrepancy.}{Exercise 13. Label the units of both quantities.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, Engineering Statistics Handbook, binomial distribution.} For the simulated prefixes use \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{qubit.py}, seed 19.}
+\LectureNote{With 29 successes the standardised difference is $4/\sqrt{18.75}\approx0.924$. It locates the observation relative to the mean. To calculate a tail probability, sum the relevant binomial masses.}{Exercise 13. Label the units of both quantities.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, binomial distribution.}}
 \end{frame}
 
 % SLIDE [s26] The uncertainty of a fraction
@@ -556,11 +556,11 @@
 \begin{frame}{The uncertainty of a fraction}
 \hypertarget{page28}{}\Testata{28}{\insertframetitle}
 \Esempio{Divide $K$ by $M$ to estimate $p$. Standard deviation scales by the same factor.\Equazione{\operatorname{SD}(K/M)=\sqrt{\frac{p(1-p)}M}.}At $p=1/4$ this gives $0.0433$ for 100 trials and $0.0217$ for 400.}{\Grafico{s26}}{Halving this standard deviation requires four times as many independent preparations.}
-\LectureNote{Use proportions throughout, or convert both results to percentage points. The formula describes repeated samples under a fixed model.}{Exercise 13. The fraction varies half as much as for 100 runs.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, Engineering Statistics Handbook, binomial distribution.} For the simulated prefixes use \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{qubit.py}, seed 19.}
+\LectureNote{Use proportions throughout, or convert both results to percentage points. The formula describes repeated samples under a fixed model.}{Exercise 13. Increasing the sample size from 100 to 400 doubles the count standard deviation and halves the standard deviation of the fraction.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, binomial distribution.}}
 \end{frame}
 
-% Q9.14 A simulated record
-\renewcommand{\ParteCorrente}{A SIMULATED RECORD}
+% Q9.14 Simulated counts
+\renewcommand{\ParteCorrente}{SIMULATED COUNTS}
 \renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
 
 % SLIDE [s27] One simulated record
@@ -568,27 +568,27 @@
 \begin{frame}{One simulated record}
 \hypertarget{page29}{}\Testata{29}{\insertframetitle}
 \Esempio{The laboratory generates a repeatable sequence with seed 19. At $p=1/4$ the first 20 trials contain 6 ones. Extending the same record gives 29 in 100 and 108 in 400.}{\Grafico{s27}}{These are simulated detector readings. The three prefixes share observations.}
-\LectureNote{The generator supplies a uniform number for each fresh preparation. A number below the chosen probability gives outcome one. Changing the seed changes the sample.}{Exercise 14. Partition the longer record into two disjoint blocks.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, Engineering Statistics Handbook, binomial distribution.} For the simulated prefixes use \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{qubit.py}, seed 19.}
+\LectureNote{Seed 19 fixes a sequence of pseudorandom numbers. Thresholding at $1/4$ reproduces the simulated outcomes in both the browser and the Python laboratory. Changing the number of trials preserves the common prefix.}{Exercise 14. Partition the longer record into two disjoint blocks.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/results.txt}{AMM 09, results.txt}. Seed 19.}
 \end{frame}
 
-% SLIDE [s28] A longer record
-\pdfbookmark[2]{A longer record}{topic30}
-\begin{frame}{A longer record}
+% SLIDE [s28] Extending the same simulated record
+\pdfbookmark[2]{Extending the same simulated record}{topic30}
+\begin{frame}{Extending the same simulated record}
 \hypertarget{page30}{}\Testata{30}{\insertframetitle}
 \Esempio{At 1,600 trials the same sequence contains 417 ones. At 10,000 it contains 2,470.\Equazione{417/1600\approx0.2606,\qquad2470/10000=0.247.}}{\Grafico{s28}}{The sampling scale decreases with the number of trials. An individual running average can move away from its target.}
-\LectureNote{Change the seed and find two successive sample sizes for which the absolute error increases. Avoid a monotonic convergence claim.}{Exercise 14. The weighted mean of the two disjoint fractions is $108/400$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, Engineering Statistics Handbook, binomial distribution.} For the simulated prefixes use \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{qubit.py}, seed 19.}
+\LectureNote{Change the seed and find two successive sample sizes for which the absolute error increases. Avoid a monotonic convergence claim.}{Exercise 14. The last 300 of the first 400 trials contain 79 ones. Weighting the two fractions by 100 and 300 recovers $108/400$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/results.txt}{AMM 09, results.txt}. Seed 19.}
 \end{frame}
 
 % Q9.15 Dependence and precision
 \renewcommand{\ParteCorrente}{DEPENDENCE AND PRECISION}
 \renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
 
-% SLIDE [s29] What can repeated readings estimate?
-\pdfbookmark[2]{What can repeated readings estimate?}{topic31}
-\begin{frame}{What can repeated readings estimate?}
+% SLIDE [s29] One preparation measured 100 times
+\pdfbookmark[2]{One preparation measured 100 times}{topic31}
+\begin{frame}{One preparation measured 100 times}
 \hypertarget{page31}{}\Testata{31}{\insertframetitle}
 \Esempio{Suppose one qubit is prepared once and measured 100 times without intervention. Either every reading is zero or every reading is one.\Equazione{P(K=0)=3/4,\qquad P(K=100)=1/4.}}{\Grafico{s29}}{The expected count is still 25. Its variance is now $100^2(1/4)(3/4)$.}
-\LectureNote{The first measurement supplies all the randomness. Writing $K=100B_1$ makes the factor of 100 in the standard deviation transparent.}{Exercise 15. Express the repeated count using just the first bit.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, Engineering Statistics Handbook, binomial distribution.} For the simulated prefixes use \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{qubit.py}, seed 19.}
+\LectureNote{The first measurement supplies all the randomness. Writing $K=100B_1$ makes the factor of 100 in the standard deviation transparent.}{Exercise 15. With one preparation the standard deviation of the fraction is $\sqrt{3/16}$. With 100 independent preparations it falls to $\sqrt{3/16}/10$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 9–10. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}.}
 \end{frame}
 
 % SLIDE [s30] Planning the sample size
@@ -596,7 +596,7 @@
 \begin{frame}{Planning the sample size}
 \hypertarget{page32}{}\Testata{32}{\insertframetitle}
 \Esempio{For an unknown probability, the largest value of $p(1-p)$ is $1/4$. To keep the standard deviation of the fraction at most $0.02$, require\Equazione{\frac1{2\sqrt M}\leq0.02,\qquad M\geq625.}}{\Grafico{s30}}{This bound concerns the standard deviation. A single observed error may be larger.}
-\LectureNote{Complete the square to find the worst case. If the probability is known to be near a boundary, a smaller sample may meet a local design target.}{Exercise 15. The standard deviations differ by a factor of ten.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, Engineering Statistics Handbook, binomial distribution.} For the simulated prefixes use \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{qubit.py}, seed 19.}
+\LectureNote{Complete the square to find the worst case. If the probability is known to be near a boundary, a smaller sample may meet a local design target.}{Exercise 15. The sample-size calculation relies on independent preparation. Taking 625 immediate readings of one preparation would still give a fraction of zero or one.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 10. \href{\Binurl}{NIST, binomial distribution.}}
 \end{frame}
 
 % Q9.16 The two signs
@@ -607,16 +607,16 @@
 \pdfbookmark[2]{Two balanced states}{topic33}
 \begin{frame}{Two balanced states}
 \hypertarget{page33}{}\Testata{33}{\insertframetitle}
-\Esempio{Set $\kk+=\tfrac1{\sqrt2}(\kk0+\kk1)$ and $\kk-=\tfrac1{\sqrt2}(\kk0-\kk1)$. In both states the direct probabilities are\Equazione{(p_0,p_1)=(1/2,1/2).}}{\Grafico{s31}}{The ratio of lower to upper amplitude is $+1$ for one state and $-1$ for the other.}
-\LectureNote{Make the distinction between changing just the lower sign and multiplying both entries by minus one.}{Exercise 16. Start with one bit and extend the record a bit at a time.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 12. \href{\ACQb}{ACQ 03, pp. 36–46, relative phase.}}
+\Esempio{The two states differ by a relative sign.\Equazione{\kk+=\frac{\kk0+\kk1}{\sqrt2},\qquad\kk-=\frac{\kk0-\kk1}{\sqrt2}.}A direct measurement gives $p_0=p_1=1/2$ in either case.}{\Grafico{s31}}{The ratio of lower to upper amplitude is $+1$ for one state and $-1$ for the other.}
+\LectureNote{Make the distinction between changing just the lower sign and multiplying both entries by minus one.}{Exercise 16. The same probability $1/2$ applies to each bit, conditional on either source. Independence then gives the probability of an ordered record by multiplication.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 12. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=323}{ACQ 02, slide 323}.}
 \end{frame}
 
-% SLIDE [s32] What more data cannot reveal
-\pdfbookmark[2]{What more data cannot reveal}{topic34}
-\begin{frame}{What more data cannot reveal}
+% SLIDE [s32] Identical direct measurement statistics
+\pdfbookmark[2]{Identical direct measurement statistics}{topic34}
+\begin{frame}{Identical direct measurement statistics}
 \hypertarget{page34}{}\Testata{34}{\insertframetitle}
 \Esempio{Take any ordered record of $M$ fresh direct measurements. Under either balanced state its probability is\Equazione{(1/2)^M.}No sample size can distinguish these signs using this measurement alone.}{\Grafico{s32}}{We need a different operation before the detector. The next part builds one from two orthogonal columns.}
-\LectureNote{Compare with the identifiability question in Module 08. Equal likelihoods for every possible record are a structural obstruction, even with unlimited data.}{Exercise 16. Summing over 32 possible records gives total probability one.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 12. \href{\ACQb}{ACQ 03, pp. 36–46, relative phase.}}
+\LectureNote{Compare the two signs with the two possible capacities on slide 68 of Module 08. More runs of the same experiment cannot separate two models which give the same distribution for every possible record.}{Exercise 16. One particular five-bit string has probability $1/32$ under either sign. Counting successes without retaining the order combines several strings.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 12. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/08/Slide/Modulo_08/Modulo_08_en.pdf\#page=68}{AMM 08, slide 68}.}
 \end{frame}
 
 % Q9.17 The circuit wire
@@ -628,27 +628,27 @@
 \begin{frame}{Reading a wire}
 \hypertarget{page35}{}\Testata{35}{\insertframetitle}
 \Esempio{Follow the wire from left to right. The ket at the entrance specifies the input. Each box applies a linear transformation. The meter at the end produces a classical bit.}{\Grafico{s33}}{The wire describes one qubit at successive times. The boxes act on that same qubit.}
-\LectureNote{Trace the wire with a finger. Different horizontal positions describe stages of a calculation. We do not observe a state between boxes unless a meter is drawn.}{Exercise 17. Apply the transformation to each basis vector twice.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\LectureNote{The horizontal coordinate represents successive operations on one qubit. A drawn wire between gates carries the evolving state. A detector symbol specifies when an outcome is recorded.}{Exercise 17. Apply the transformation to each basis vector twice.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 13. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=4}{ACQ 03, slide 4}.}
 \end{frame}
 
 % SLIDE [s34] The columns of a gate
 \pdfbookmark[2]{The columns of a gate}{topic36}
 \begin{frame}{The columns of a gate}
 \hypertarget{page36}{}\Testata{36}{\insertframetitle}
-\Esempio{A linear gate $U$ is fixed by its action on the two basis states. If $U\kk0=u$ and $U\kk1=v$, then\Equazione{U\vvv\alpha\beta=\alpha u+\beta v.}Write $u$ first and $v$ second in the matrix.}{\Grafico{s34}}{To recover the first column of a gate, send in $\kk0$.}
-\LectureNote{The rule follows from linearity. Distinguish the ordered columns of a matrix from the sequence of boxes on a wire.}{Exercise 17. Four applications give $I$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\Esempio{A linear gate $U$ is fixed by its action on the two basis states. If $U\kk0=u$ and $U\kk1=v$, then\Equazione{U\vvv\alpha\beta=\alpha u+\beta v.}Write $u$ first and $v$ second in the matrix.}{\Grafico{s34}}{The vector $U\kk0$ is the first column. Determining it experimentally requires more than one detector reading.}
+\LectureNote{The rule follows from linearity. Distinguish the ordered columns of a matrix from the sequence of boxes on a wire.}{Exercise 17. Here the second column is $-\kk0$. Acting twice gives a common minus sign, so every direct probability is restored.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 13. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=355}{ACQ 02, slide 355}.}
 \end{frame}
 
 % Q9.18 Unitarity
 \renewcommand{\ParteCorrente}{UNITARITY}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
 
-% SLIDE [s35] Preserving probabilities
-\pdfbookmark[2]{Preserving probabilities}{topic37}
-\begin{frame}{Preserving probabilities}
+% SLIDE [s35] Preservation of the state norm
+\pdfbookmark[2]{Preservation of the state norm}{topic37}
+\begin{frame}{Preservation of the state norm}
 \hypertarget{page37}{}\Testata{37}{\insertframetitle}
 \Esempio{An ideal gate on an isolated qubit preserves the squared length of every state. Write $U^\dagger$ for the conjugate transpose. If $U^\dagger U=I$,\Equazione{(Uw)^\dagger Uw=w^\dagger w.}Such a gate is unitary.}{\Grafico{s35}}{Its columns have unit length and zero complex inner product.}
-\LectureNote{Ask which property keeps the cross terms from changing the norm of a superposition. Conjugation matters for imaginary entries.}{Exercise 18. Choose coefficients that cancel two identical vectors.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\LectureNote{For columns $u,v$, the cross term in the norm of $\alpha u+\beta v$ is $2\operatorname{Re}(\bar\alpha\beta\,u^\dagger v)$. Testing equal weights with relative phases zero and $\pi/2$ probes both parts of the inner product.}{Exercise 18. Choose coefficients that cancel two identical vectors.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 13. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=354}{ACQ 02, slide 354}. \href{\IBMa}{Watrous, single systems.}}
 \end{frame}
 
 % SLIDE [s36] A failed gate test
@@ -656,7 +656,7 @@
 \begin{frame}{A failed gate test}
 \hypertarget{page38}{}\Testata{38}{\insertframetitle}
 \Esempio{Take a matrix with two identical columns $\kk0$. Both columns have unit norm, yet\Equazione{\mq1100\kk+=\vvv{\sqrt2}0.}The squared length is two. On $\kk-$ the same matrix gives zero.}{\Grafico{s36}}{Checking each basis output separately misses the overlap between the columns.}
-\LectureNote{Ask whether an ideal isolated gate can erase the distinction between two orthogonal inputs. Computing the inner product of the columns locates the failure.}{Exercise 18. The columns have inner product one, whereas a unitary requires zero.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\LectureNote{Ask whether an ideal isolated gate can erase the distinction between two orthogonal inputs. Computing the inner product of the columns locates the failure.}{Exercise 18. The two identical columns have inner product one. Applying the matrix to $\kk-$ gives the zero column, which has no measurement probabilities.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 13. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=354}{ACQ 02, slide 354}.}
 \end{frame}
 
 % Q9.19 The bit flip
@@ -667,16 +667,16 @@
 \pdfbookmark[2]{The bit flip}{topic39}
 \begin{frame}{The bit flip}
 \hypertarget{page39}{}\Testata{39}{\insertframetitle}
-\Esempio{The gate $X$ interchanges the two basis states. Its columns are $\kk1$ and $\kk0$ in that order.\Equazione{X=\mq0110,\qquad X\vvv\alpha\beta=\vvv\beta\alpha.}The two outcome probabilities trade places.}{\Grafico{s37}}{Apply the same swap again to recover the input. Thus $X^2=I$.}
-\LectureNote{Return to the third protocol on slide 23. This is a reversible change of state before the next reading.}{Exercise 19. Write the two entries in opposite order.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\Esempio{The gate $X$ interchanges the two basis states. Its columns are $\kk1$ and $\kk0$ in that order.\Equazione{X=\mq0110,\qquad X\vvv\alpha\beta=\vvv\beta\alpha.}The two outcome probabilities trade places.}{\Grafico{s37}}{Swapping a second time restores both amplitudes, so $X^2=I$.}
+\LectureNote{Return to the third protocol on slide 23. This is a reversible change of state before the next reading.}{Exercise 19. Write the two entries in opposite order.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 14. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=356}{ACQ 02, slide 356}.}
 \end{frame}
 
 % SLIDE [s38] A flip on a superposition
 \pdfbookmark[2]{A flip on a superposition}{topic40}
 \begin{frame}{A flip on a superposition}
 \hypertarget{page40}{}\Testata{40}{\insertframetitle}
-\Esempio{For $\kk\psi=(\sqrt3\kk0+i\kk1)/2$,\Equazione{X\kk\psi=\tfrac i2\kk0+\tfrac{\sqrt3}2\kk1.}The probability of one rises from $1/4$ to $3/4$.}{\Grafico{s38}}{The imaginary entry moves intact. The swap makes no complex conjugation.}
-\LectureNote{Keep both entries complex until the measurement step. Check that the upper probability also changes by half, with the opposite sign.}{Exercise 19. The two successive one-probabilities are $9/25$ and $16/25$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\Esempio{For $\kk\psi=(\sqrt3\kk0+i\kk1)/2$,\Equazione{X\kk\psi=\tfrac i2\kk0+\tfrac{\sqrt3}2\kk1.}The probability of one rises from $1/4$ to $3/4$.}{\Grafico{s38}}{The factor $i$ moves with its amplitude. No conjugation occurs.}
+\LectureNote{Keep both entries complex until the measurement step. Check that the upper probability also changes by half, with the opposite sign.}{Exercise 19. The imaginary entry initially has squared modulus $16/25$. After one swap it is the upper entry, so the probability of one is $9/25$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 14. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=357}{ACQ 02, slide 357}.}
 \end{frame}
 
 % Q9.20 The phase flip
@@ -688,7 +688,7 @@
 \begin{frame}{The phase flip}
 \hypertarget{page41}{}\Testata{41}{\insertframetitle}
 \Esempio{The gate $Z$ fixes $\kk0$ and negates $\kk1$.\Equazione{Z=\mq100{-1},\qquad Z\vvv\alpha\beta=\vvv\alpha{-\beta}.}Both squared moduli stay the same.}{\Grafico{s39}}{On $\kk1$ the sign is global. With both entries present it changes their relative phase by $\pi$.}
-\LectureNote{Ask for two distinct statements about what is observable immediately and after a later gate. They will be tested separately.}{Exercise 20. Compare ratios only when the upper amplitude is nonzero.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\LectureNote{In the computational basis, the probabilities before and after $Z$ coincide. After a subsequent $H$, the sign affects the cross term in each probability. The next slide uses a state with equal amplitudes.}{Exercise 20. Compare ratios only when the upper amplitude is nonzero.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 15. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=356}{ACQ 02, slide 356}.}
 \end{frame}
 
 % SLIDE [s40] A sign that changes the state
@@ -696,7 +696,7 @@
 \begin{frame}{A sign that changes the state}
 \hypertarget{page42}{}\Testata{42}{\insertframetitle}
 \Esempio{Apply $Z$ to the balanced state with matching signs.\Equazione{Z\kk+=\frac{\kk0-\kk1}{\sqrt2}=\kk-.}The two possible direct readings still have equal weight.}{\Grafico{s40}}{The inner product of the two states is $(1-1)/2=0$.}
-\LectureNote{Compare with multiplying the entire plus state by minus one. Its inner product with the original then has magnitude one.}{Exercise 20. A final $H$ distinguishes the two balanced states with certainty.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\LectureNote{Compare with multiplying the entire plus state by minus one. Its inner product with the original then has magnitude one.}{Exercise 20. The columns for $\kk+$ and $\kk-$ are orthogonal. Slide 44 gives the two different basis states obtained by applying $H$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 15. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=359}{ACQ 02, slide 359}.}
 \end{frame}
 
 % Q9.21 Sum and difference
@@ -708,7 +708,7 @@
 \begin{frame}{The Hadamard matrix}
 \hypertarget{page43}{}\Testata{43}{\insertframetitle}
 \Esempio{Choose the two balanced states as the output columns.\Equazione{H=\frac1{\sqrt2}\mq111{-1}.}Then $H\kk0=\kk+$ and $H\kk1=\kk-$.}{\Grafico{s41}}{The columns are perpendicular unit vectors, so this matrix passes both gate tests.}
-\LectureNote{Read off the first row and then the second. Ask which output will vanish when the two input entries coincide.}{Exercise 21. Add and subtract the numerators first.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\LectureNote{When the input entries are equal, the second row gives zero. With opposite entries the first row gives zero. Both predictions follow directly from the two rows of the matrix.}{Exercise 21. Add and subtract the numerators first.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 16. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=362}{ACQ 02, slide 362}.}
 \end{frame}
 
 % SLIDE [s42] Adding and subtracting amplitudes
@@ -716,7 +716,7 @@
 \begin{frame}{Adding and subtracting amplitudes}
 \hypertarget{page44}{}\Testata{44}{\insertframetitle}
 \Esempio{For an arbitrary input, the upper output takes a sum and the lower output a difference.\Equazione{H\vvv\alpha\beta=\frac1{\sqrt2}\vvv{\alpha+\beta}{\alpha-\beta}.}With $\alpha=\beta$ the lower output vanishes.}{\Grafico{s42}}{A cancellation occurs before the detector assigns probabilities.}
-\LectureNote{Work through the case of opposite entries as well. A zero amplitude gives an outcome that is impossible under the stated model.}{Exercise 21. The two squared magnitudes sum to $50/50$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\LectureNote{Work through the case of opposite entries as well. A zero amplitude gives an outcome that is impossible under the stated model.}{Exercise 21. For the input $(3,4)^{\mathsf T}/5$, the sum and difference in the two numerators are seven and minus one. Their squared values add to fifty.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 16. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=363}{ACQ 02, slide 363}.}
 \end{frame}
 
 % Q9.22 The inverse of H
@@ -728,7 +728,7 @@
 \begin{frame}{A length check for complex entries}
 \hypertarget{page45}{}\Testata{45}{\insertframetitle}
 \Esempio{Add the two output probabilities after $H$.\Equazione{\frac{|\alpha+\beta|^2+|\alpha-\beta|^2}{2}=|\alpha|^2+|\beta|^2.}The cross terms cancel because they enter with opposite signs.}{\Grafico{s43}}{The coefficient $1/\sqrt2$ in $H$ supplies the factor $1/2$ in this calculation.}
-\LectureNote{Expand both modulus squares using conjugates. The cancellation concerns the sum over outcomes. Each separate probability can retain a cross term.}{Exercise 22. Keep both factors of $1/\sqrt2$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\LectureNote{Expand both modulus squares using conjugates. The cancellation concerns the sum over outcomes. Each separate probability can retain a cross term.}{Exercise 22. In the repeated product the two factors $1/\sqrt2$ give $1/2$. Each diagonal numerator is two and each off-diagonal numerator vanishes.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 16. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=362}{ACQ 02, slide 362}.}
 \end{frame}
 
 % SLIDE [s44] Undoing a Hadamard
@@ -736,7 +736,7 @@
 \begin{frame}{Undoing a Hadamard}
 \hypertarget{page46}{}\Testata{46}{\insertframetitle}
 \Esempio{The matrix $H$ is real and symmetric. Its conjugate transpose is $H$ itself, so $H^\dagger H=I$ becomes\Equazione{H^2=\tfrac12\mq2002=I.}}{\Grafico{s44}}{A second Hadamard restores any input if nothing acts between the two gates.}
-\LectureNote{Contrast this inverse with the adjoint of the phase gate introduced on slide 49. Unitarity alone does not imply that a gate is its own inverse.}{Exercise 22. The two basis columns also return to themselves.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 13–16. \href{\ACQa}{ACQ 02, pp. 354–368, single-qubit gates.} \href{\IBMa}{Watrous, unitary operations.}}
+\LectureNote{Symmetry and real entries imply $H^\dagger=H$. This is an extra property. For the phase gate on slide 49, $S^\dagger$ and $S$ act differently on the lower amplitude.}{Exercise 22. The two basis columns also return to themselves.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 16. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=363}{ACQ 02, slide 363}.}
 \end{frame}
 
 % Q9.23 Gate order
@@ -748,7 +748,7 @@
 \begin{frame}{Two gates in time order}
 \hypertarget{page47}{}\Testata{47}{\insertframetitle}
 \Esempio{Apply $X$ first and then $H$. Acting on a column $w$ gives\Equazione{w\longmapsto Xw\longmapsto H(Xw)=(HX)w.}For $\kk0$ the two stages give $\kk1$ and $\kk-$.}{\Grafico{s45}}{Read the circuit from left to right. In the matrix product the earliest gate touches the input column.}
-\LectureNote{Compare with the opening example of ACQ 03. Keep a separate column for each stage to avoid memorising an order rule without its reason.}{Exercise 23. Record the state after each box.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 19. \href{\ACQb}{ACQ 03, pp. 1–35, circuit order and inverses.}}
+\LectureNote{The laboratory word XH specifies the order of the two boxes. When both matrices multiply a column, the rightmost matrix acts first. The same circuit therefore has matrix $HX$.}{Exercise 23. Record the state after each box.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 19. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=28}{ACQ 03, slide 28}. \href{\IBMb}{Watrous, circuit diagrams.}}
 \end{frame}
 
 % SLIDE [s46] Reversing the boxes
@@ -756,11 +756,11 @@
 \begin{frame}{Reversing the boxes}
 \hypertarget{page48}{}\Testata{48}{\insertframetitle}
 \Esempio{Apply $H$ first and then $X$. Since the two entries of $\kk+$ coincide, swapping them changes nothing.\Equazione{XH\kk0=\kk+,\qquad HX\kk0=\kk-.}}{\Grafico{s46}}{Both orders yield a fair direct reading. One more $H$ distinguishes the outputs.}
-\LectureNote{Have the class check order with the other input too. Reversing two boxes is a different operation from reversing an entire computation with adjoints.}{Exercise 23. The first sequence simplifies to $HHX=X$. The second is $HXH=Z$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 19. \href{\ACQb}{ACQ 03, pp. 1–35, circuit order and inverses.}}
+\LectureNote{Have the class check order with the other input too. Reversing two boxes is a different operation from reversing an entire computation with adjoints.}{Exercise 23. In laboratory order XHH has matrix $HHX=X$, whereas HXH has matrix $HXH=Z$. Starting at $\kk0$, the extra Hadamard gives outcomes one and zero.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 19. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=29}{ACQ 03, slide 29}.}
 \end{frame}
 
-% Q9.24 The inverse phase gate
-\renewcommand{\ParteCorrente}{THE INVERSE PHASE GATE}
+% Q9.24 Reversing a circuit
+\renewcommand{\ParteCorrente}{REVERSING A CIRCUIT}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
 
 % SLIDE [s47] A quarter turn on one entry
@@ -768,15 +768,15 @@
 \begin{frame}{A quarter turn on one entry}
 \hypertarget{page49}{}\Testata{49}{\insertframetitle}
 \Esempio{The phase gate $S$ multiplies the lower amplitude by $i$.\Equazione{S=\mq100i,\qquad S^2=\mq100{-1}=Z.}It takes four quarter turns to restore the starting column.}{\Grafico{s47}}{The inverse is $S^\dagger=\operatorname{diag}(1,-i)$. In the laboratory the letter D denotes this inverse.}
-\LectureNote{Track the lower entry of the plus state around the complex plane. The upper entry stays fixed throughout.}{Exercise 24. Begin at the last box of the original circuit.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 19. \href{\ACQb}{ACQ 03, pp. 1–35, circuit order and inverses.}}
+\LectureNote{Track the lower entry of the plus state around the complex plane. The upper entry stays fixed throughout.}{Exercise 24. Undo the last box $X$ first. The other inverse gates in time order are $S^\dagger$ and $H$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 15. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=366}{ACQ 02, slide 366}.}
 \end{frame}
 
-% SLIDE [s48] How to reverse a sequence
-\pdfbookmark[2]{How to reverse a sequence}{topic50}
-\begin{frame}{How to reverse a sequence}
+% SLIDE [s48] Inverting a sequence of gates
+\pdfbookmark[2]{Inverting a sequence of gates}{topic50}
+\begin{frame}{Inverting a sequence of gates}
 \hypertarget{page50}{}\Testata{50}{\insertframetitle}
 \Esempio{To undo $H$ followed by $S$, first undo the last operation. Apply $S^\dagger$ and then $H$.\Equazione{(HS^\dagger)(SH)=H(S^\dagger S)H=I.}}{\Grafico{s48}}{The inverse of a product reverses the order of its factors.}
-\LectureNote{Try applying the two inverse gates in the wrong order. The laboratory accepts HSDH for the original sequence followed by the correct inverse.}{Exercise 24. The complete laboratory word HSXXDH returns zero from zero.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 19. \href{\ACQb}{ACQ 03, pp. 1–35, circuit order and inverses.}}
+\LectureNote{Try applying the two inverse gates in the wrong order. The laboratory accepts HSDH for the original sequence followed by the correct inverse.}{Exercise 24. The laboratory word HSXXDH has matrix $HS^\dagger XXSH=I$. Test it on both basis columns to verify the identity.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 19. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=32}{ACQ 03, slide 32}.}
 \end{frame}
 
 % Q9.25 Two paths
@@ -788,7 +788,7 @@
 \begin{frame}{Two paths to the same output}
 \hypertarget{page51}{}\Testata{51}{\insertframetitle}
 \Esempio{Start at $\kk0$ and apply two Hadamard gates. For output zero the two contributions are\Equazione{a_0=\tfrac1{\sqrt2}\tfrac1{\sqrt2}+\tfrac1{\sqrt2}\tfrac1{\sqrt2}=1.}Each factor is a matrix entry of a gate.}{\Grafico{s49}}{The intermediate basis index is summed over. No intermediate detector has recorded it.}
-\LectureNote{Use the two possible values of the matrix multiplication index. The branches of this diagram represent contributions to an amplitude.}{Exercise 25. Write one term for each value of the intermediate index.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 17–19. \href{\ACQb}{ACQ 03, pp. 11–25 and 36–46.} AMM course plan, p. 21, the two Hadamard paths.}
+\LectureNote{The summation index in the matrix product takes values zero and one. Each term contains the amplitude of reaching the intermediate basis component and the amplitude of reaching the chosen output from that component.}{Exercise 25. Write one term for each value of the intermediate index.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 17. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=39}{ACQ 03, slide 39}.}
 \end{frame}
 
 % SLIDE [s50] Cancellation at output one
@@ -796,7 +796,7 @@
 \begin{frame}{Cancellation at output one}
 \hypertarget{page52}{}\Testata{52}{\insertframetitle}
 \Esempio{For output one the second row of $H$ supplies a minus sign on the lower path.\Equazione{a_1=\tfrac12-\tfrac12=0.}The two-Hadamard experiment therefore gives zero with certainty.}{\Grafico{s50}}{Adding the two path probabilities separately would have given $1/2$ for this outcome.}
-\LectureNote{Write the incorrect sum on the board and leave it there until the experiment with an intermediate measurement.}{Exercise 25. The zero output has unit probability since $H^2=I$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 17–19. \href{\ACQb}{ACQ 03, pp. 11–25 and 36–46.} AMM course plan, p. 21, the two Hadamard paths.}
+\LectureNote{Write the incorrect sum on the board and leave it there until the experiment with an intermediate measurement.}{Exercise 25. For the upper output the contributions have equal positive sign. Squaring their sum gives one. Adding their separate squared magnitudes gives only a half.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 17. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=39}{ACQ 03, slide 39}.}
 \end{frame}
 
 % Q9.26 An inserted sign
@@ -808,15 +808,15 @@
 \begin{frame}{Inserting a phase flip}
 \hypertarget{page53}{}\Testata{53}{\insertframetitle}
 \Esempio{After the first $H$ the state is $\kk+$. Inserting $Z$ gives $\kk-$, so the final Hadamard acts on opposite signs.\Equazione{H\kk-=\tfrac12\vvv{1-1}{1+1}=\kk1.}}{\Grafico{s51}}{The direct probabilities just before the last gate are still one half each.}
-\LectureNote{Pause after the phase flip. A prediction based solely on the two intermediate probabilities cannot explain the change of final bit.}{Exercise 26. Use the second column of H for the first step.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 17–19. \href{\ACQb}{ACQ 03, pp. 11–25 and 36–46.} AMM course plan, p. 21, the two Hadamard paths.}
+\LectureNote{The plus and minus states have the same direct statistics. The last gate turns a relative phase of $\pi$ into a certain final one, and a relative phase of zero into a certain final zero.}{Exercise 26. Use the second column of H for the first step.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 18. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=40}{ACQ 03, slide 40}.}
 \end{frame}
 
-% SLIDE [s52] Which wire ends in one?
-\pdfbookmark[2]{Which wire ends in one?}{topic54}
-\begin{frame}{Which wire ends in one?}
+% SLIDE [s52] The outputs of two Hadamard circuits
+\pdfbookmark[2]{The outputs of two Hadamard circuits}{topic54}
+\begin{frame}{The outputs of two Hadamard circuits}
 \hypertarget{page54}{}\Testata{54}{\insertframetitle}
-\Esempio{The upper experiment inserts the identity $I$. The lower one inserts $Z$. Both start at zero.\Equazione{HIH\kk0=\kk0,\qquad HZH\kk0=\kk1.}}{\Grafico{s52}}{The diagram shows two separate experiments on a single qubit. Cover the outputs and predict both.}
-\LectureNote{This is the worked comparison on page 21 of the course plan. Ask for the two states immediately before the last box as well as both final bits.}{Exercise 26. The two matrices act as $I$ and $X$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 17–19. \href{\ACQb}{ACQ 03, pp. 11–25 and 36–46.} AMM course plan, p. 21, the two Hadamard paths.}
+\Esempio{The upper experiment inserts the identity $I$. The lower one inserts $Z$. Both start at zero.\Equazione{HIH\kk0=\kk0,\qquad HZH\kk0=\kk1.}}{\Grafico{s52}}{Both intermediate states have direct probabilities $1/2$ and $1/2$. Only the lower circuit reverses the relative sign.}
+\LectureNote{Between the second and third boxes the states are $\kk+$ and $\kk-$. In Lecture 14 the comparison occupies pages 17 and 18. Change the input to $\kk1$ to find the other column of each circuit.}{Exercise 26. The predictions reverse for input $\kk1$. The upper circuit returns one, while the lower returns zero.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 18. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=41}{ACQ 03, slide 41}. \href{\IBMb}{Watrous, circuit diagrams.}}
 \end{frame}
 
 % Q9.27 Conjugating a gate
@@ -827,8 +827,8 @@
 \pdfbookmark[2]{An identity for every input}{topic55}
 \begin{frame}{An identity for every input}
 \hypertarget{page55}{}\Testata{55}{\insertframetitle}
-\Esempio{What does $HZH$ do to $\kk1$? The successive states are $\kk-$, $\kk+$ and $\kk0$. We now know both columns.\Equazione{HZH=\mq0110=X.}}{\Grafico{s53}}{Conjugating a phase flip by Hadamards gives a bit flip.}
-\LectureNote{A calculation on a single basis input determines only one column. The second input is necessary to identify the operator by linearity.}{Exercise 27. Cancel adjacent Hadamards before evaluating the input.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 17–19. \href{\ACQb}{ACQ 03, pp. 11–25 and 36–46.} AMM course plan, p. 21, the two Hadamard paths.}
+\Esempio{Start with $\kk1$. Applying $H$, $Z$ and $H$ in turn gives $\kk-$, $\kk+$ and $\kk0$. Together with the result for $\kk0$, this determines both columns.\Equazione{HZH=\mq0110=X.}}{\Grafico{s53}}{Conjugating a phase flip by Hadamards gives a bit flip.}
+\LectureNote{Knowing the action on both basis columns gives the action on every linear combination. Knowing just two direct output probabilities would leave the phases of the columns undetermined.}{Exercise 27. Cancel adjacent Hadamards before evaluating the input.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 18. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=35}{ACQ 03, slide 35}.}
 \end{frame}
 
 % SLIDE [s54] Moving the phase flip
@@ -836,27 +836,27 @@
 \begin{frame}{Moving the phase flip}
 \hypertarget{page56}{}\Testata{56}{\insertframetitle}
 \Esempio{If $Z$ comes first, it acts on $\kk0$ and leaves it unchanged. The two remaining gates cancel.\Equazione{HHZ\kk0=\kk0,\qquad HZH\kk0=\kk1.}}{\Grafico{s54}}{The two sequences use the same boxes in a different order.}
-\LectureNote{Circle the state on which the phase gate acts. A relative sign can matter only when both branches are occupied.}{Exercise 27. Tracing the states gives zero, one and minus.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 17–19. \href{\ACQb}{ACQ 03, pp. 11–25 and 36–46.} AMM course plan, p. 21, the two Hadamard paths.}
+\LectureNote{Circle the state on which the phase gate acts. A relative sign can matter only when both branches are occupied.}{Exercise 27. The word HXH sends $\kk+$ through $\kk0$ and $\kk1$ to $\kk-$. This agrees with applying $Z$ directly.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 19. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=29}{ACQ 03, slide 29}.}
 \end{frame}
 
 % Q9.28 Two fair sources
 \renewcommand{\ParteCorrente}{TWO FAIR SOURCES}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
-% SLIDE [s55] The two sources revisited
-\pdfbookmark[2]{The two sources revisited}{topic57}
-\begin{frame}{The two sources revisited}
+% SLIDE [s55] Testing the two sources with a Hadamard
+\pdfbookmark[2]{Testing the two sources with a Hadamard}{topic57}
+\begin{frame}{Testing the two sources with a Hadamard}
 \hypertarget{page57}{}\Testata{57}{\insertframetitle}
 \Esempio{Source A prepares $\kk+$. Source B uses equal chances of $\kk0$ and $\kk1$. Put $H$ before the detector. A now gives zero every time. For B,\Equazione{P(0)=\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12.}}{\Grafico{s55}}{For a random choice of preparations, average the conditional probabilities.}
-\LectureNote{Return to slide 4. A single observed one after the Hadamard rules out A in this ideal model. A zero remains possible for both.}{Exercise 28. Bracket 100 between consecutive powers of two.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{\IBMb}{Watrous, quantum circuits.} The comparison of an inserted meter with an omitted meter follows the course plan, p. 21.}
+\LectureNote{Return to slide 4. A single observed one after the Hadamard rules out A in this ideal model. A zero remains possible for both.}{Exercise 28. Each further zero halves the likelihood under source B. The likelihood of the same sequence under source A remains one.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=19}{ACQ 03, slide 19}.}
 \end{frame}
 
-% SLIDE [s56] How convincing are ten zeros?
-\pdfbookmark[2]{How convincing are ten zeros?}{topic58}
-\begin{frame}{How convincing are ten zeros?}
+% SLIDE [s56] The likelihood of ten consecutive zeros
+\pdfbookmark[2]{The likelihood of ten consecutive zeros}{topic58}
+\begin{frame}{The likelihood of ten consecutive zeros}
 \hypertarget{page58}{}\Testata{58}{\insertframetitle}
 \Esempio{With ten fresh trials after the added $H$, source B yields ten zeros with probability\Equazione{(1/2)^{10}=1/1024.}Source A gives this record with certainty.}{\Grafico{s56}}{This is a probability of data given a source. Reversing the conditioning requires prior probabilities.}
-\LectureNote{Ask what would change if a detector sometimes reported the wrong bit. The certainty assigned to A relies on the ideal model.}{Exercise 28. The probability at seven is approximately $0.00781$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{\IBMb}{Watrous, quantum circuits.} The comparison of an inserted meter with an omitted meter follows the course plan, p. 21.}
+\LectureNote{With equal prior probabilities, Bayes' rule gives $P(B\mid 10\text{ zeros})=1/1025$. The value $1/1024$ on the slide conditions on B. A nonzero detector error would also change the likelihood under A.}{Exercise 28. Six zeros have probability $1/64$ under B and seven have probability $1/128$. The latter is the first below $0.01$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=19}{ACQ 03, slide 19}.}
 \end{frame}
 
 % Q9.29 An intermediate meter
@@ -868,7 +868,7 @@
 \begin{frame}{A meter between the gates}
 \hypertarget{page59}{}\Testata{59}{\insertframetitle}
 \Esempio{Apply $H$ to $\kk0$, then measure. Keep the bit for now. A zero leaves $\kk0$ and a one leaves $\kk1$. The last $H$ produces $\kk+$ or $\kk-$ accordingly.}{\Grafico{s57}}{Both conditional states give a fair final bit.}
-\LectureNote{Show both branches. A reader who knows the intermediate outcome can predict the state before the final measurement but cannot predict that final bit with certainty.}{Exercise 29. Write the conditional probabilities before using the branch weights.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{\IBMb}{Watrous, quantum circuits.} The comparison of an inserted meter with an omitted meter follows the course plan, p. 21.}
+\LectureNote{Show both branches. A reader who knows the intermediate outcome can predict the state before the final measurement but cannot predict that final bit with certainty.}{Exercise 29. Change the first branch probabilities to $0.8$ and $0.2$. Conditional on either branch the final probability of one is still $1/2$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. Here a meter is added to the circuit on p. 17 of Lecture 14.}
 \end{frame}
 
 % SLIDE [s58] Discarding the intermediate bit
@@ -876,7 +876,7 @@
 \begin{frame}{Discarding the intermediate bit}
 \hypertarget{page60}{}\Testata{60}{\insertframetitle}
 \Esempio{Let $B$ be the intermediate bit and $C$ the final one. Average over $B$.\Equazione{P(C=1)=\sum_{b=0}^1 P(C=1\mid B=b)P(B=b)=\tfrac12.}Deleting the record leaves these statistics unchanged.}{\Grafico{s58}}{Performing a measurement and forgetting its result changes the experiment compared with omitting the meter.}
-\LectureNote{The arithmetic of the incorrect path sum on slide 52 now applies to mutually exclusive measured alternatives. The detector has changed the state.}{Exercise 29. The answer stays the same even if the first bit is certain.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{\IBMb}{Watrous, quantum circuits.} The comparison of an inserted meter with an omitted meter follows the course plan, p. 21.}
+\LectureNote{The arithmetic of the incorrect path sum on slide 52 now applies to mutually exclusive measured alternatives. The detector has changed the state.}{Exercise 29. In the limiting case of a certain first zero the final Hadamard acts on $\kk0$ and again gives probability $1/2$ of one. No conditioning on a zero-probability event is needed.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. For the two conditional outputs use the columns of the matrix on p. 16 of Lecture 14.}
 \end{frame}
 
 % Q9.30 Three experiments
@@ -888,15 +888,15 @@
 \begin{frame}{A phase flip after the meter}
 \hypertarget{page61}{}\Testata{61}{\insertframetitle}
 \Esempio{On the zero branch $Z$ does nothing. On the one branch it supplies only a global minus sign. Thus\Equazione{P(C=1\mid B=0)=P(C=1\mid B=1)=1/2.}}{\Grafico{s59}}{Once the intermediate basis has been measured, this phase flip cannot restore the lost interference.}
-\LectureNote{Place the phase flip immediately before the meter instead. The direct branch weights stay equal, so both versions give the same final probabilities.}{Exercise 30. Condition on the presence of the meter.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{\IBMb}{Watrous, quantum circuits.} The comparison of an inserted meter with an omitted meter follows the course plan, p. 21.}
+\LectureNote{Place the phase flip immediately before the meter instead. The direct branch weights stay equal, so both versions give the same final probabilities.}{Exercise 30. A meter used on a fraction $q$ of runs gives a mixture of two experiments. The data are averaged over the choice of apparatus as well as over any intermediate bit.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. Compare the relative sign on p. 15 of Lecture 14 with the global sign on p. 11.}
 \end{frame}
 
 % SLIDE [s60] Three different predictions
 \pdfbookmark[2]{Three different predictions}{topic62}
 \begin{frame}{Three different predictions}
 \hypertarget{page62}{}\Testata{62}{\insertframetitle}
-\Esempio{No intermediate meter gives the circuit a coherent sum of amplitudes. With the meter, each recorded alternative contributes a probability.\Equazione{P_1(HH)=0,\quad P_1(HZH)=1,\quad P_1(HMH)=1/2.}}{\Grafico{s60}}{Here $M$ denotes a measurement whose outcome is ignored. The input is $\kk0$ throughout.}
-\LectureNote{The three words read the same in either direction. Revisit slide 47 to avoid learning an ambiguous order convention from palindromes.}{Exercise 30. The observed probability lies between zero and one half.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{\IBMb}{Watrous, quantum circuits.} The comparison of an inserted meter with an omitted meter follows the course plan, p. 21.}
+\Esempio{Starting at $\kk0$, the first two circuits combine amplitudes. In the third, average the conditional probabilities after the intermediate measurement.\Equazione{P_1(HH)=0,\quad P_1(HZH)=1,\quad P_1(HMH)=1/2.}}{\Grafico{s60}}{Here $M$ denotes a measurement whose outcome is ignored. In the sampling formula on slide 25 it counts trials.}
+\LectureNote{The three words read the same in either direction. Revisit slide 47 to avoid learning an ambiguous order convention from palindromes.}{Exercise 30. The final probability of one is $(1-q)0+q/2$. An exact probability above $1/2$ would contradict this model for any admissible $q$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 9. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=410}{ACQ 02, slide 410}. For the coherent cases see Lecture 14, pp. 17 and 18. The mixed experiment is developed in Exercise 30.}
 \end{frame}
 
 % Q9.31 An adjustable phase
@@ -908,7 +908,7 @@
 \begin{frame}{An adjustable phase}
 \hypertarget{page63}{}\Testata{63}{\insertframetitle}
 \Esempio{Replace $Z$ by a gate with a continuous parameter.\Equazione{P(\phi)=\mq100{e^{i\phi}}.}After the first Hadamard and this gate the state is $(\kk0+e^{i\phi}\kk1)/\sqrt2$.}{\Grafico{s61}}{At $\phi=0$ the gate is $I$. At $\phi=\pi$ it is $Z$.}
-\LectureNote{Angles in the formula are in radians. The web control uses degrees and converts them before evaluating sines and cosines.}{Exercise 31. Draw the two phasors and then use the cosine formula.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{\ACQb}{ACQ 03, pp. 36–46, relative phase and interference.} The extra setting resolves the cosine ambiguity.}
+\LectureNote{Angles in the formula are in radians. The web control uses degrees and converts them before evaluating sines and cosines.}{Exercise 31. At $2\pi/3$ the phase factor has real part $-1/2$ and imaginary part $\sqrt3/2$. These components determine the two output amplitudes.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=42}{ACQ 03, slide 42}.}
 \end{frame}
 
 % SLIDE [s62] The last Hadamard
@@ -916,7 +916,7 @@
 \begin{frame}{The last Hadamard}
 \hypertarget{page64}{}\Testata{64}{\insertframetitle}
 \Esempio{Apply the sum and difference rule to the two entries.\Equazione{a_0=\frac{1+e^{i\phi}}2,\qquad a_1=\frac{1-e^{i\phi}}2.}The distance from $1$ to $e^{i\phi}$ gives twice the magnitude of $a_1$.}{\Grafico{s62}}{The chord vanishes when the two endpoints coincide.}
-\LectureNote{Use the diagram at a right angle to get chord length $\sqrt2$. Dividing by two and squaring gives one half.}{Exercise 31. The chord from $1$ to $e^{2\pi i/3}$ has length $\sqrt3$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{\ACQb}{ACQ 03, pp. 36–46, relative phase and interference.} The extra setting resolves the cosine ambiguity.}
+\LectureNote{Use the diagram at a right angle to get chord length $\sqrt2$. Dividing by two and squaring gives one half.}{Exercise 31. At $2\pi/3$ the chord has squared length three. Divide the length by two before taking the squared modulus.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=42}{ACQ 03, slide 42}.}
 \end{frame}
 
 % SLIDE [s63] The interference curve
@@ -924,19 +924,19 @@
 \begin{frame}{The interference curve}
 \hypertarget{page65}{}\Testata{65}{\insertframetitle}
 \Esempio{Multiply the lower output by its conjugate.\Equazione{p_1=\frac{2-e^{i\phi}-e^{-i\phi}}4=\frac{1-\cos\phi}{2}.}Equivalently $p_1=\sin^2(\phi/2)$ and $p_0=\cos^2(\phi/2)$.}{\Grafico{s63}}{The two probabilities sum to one at every phase.}
-\LectureNote{Check the two endpoints of a half turn and the midpoint. The circuit with a meter would give a horizontal line at one half.}{Exercise 31. The chord from $1$ to $e^{2\pi i/3}$ has length $\sqrt3$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{\ACQb}{ACQ 03, pp. 36–46, relative phase and interference.} The extra setting resolves the cosine ambiguity.}
+\LectureNote{Check the two endpoints of a half turn and the midpoint. The circuit with a meter would give a horizontal line at one half.}{Exercise 31. Substitute $\cos(2\pi/3)=-1/2$. The lower output then has probability $3/4$, in agreement with the chord calculation.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=43}{ACQ 03, slide 43}.}
 \end{frame}
 
 % Q9.32 Phase ambiguity
 \renewcommand{\ParteCorrente}{PHASE AMBIGUITY}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
-% SLIDE [s64] Two phases fit one reading
-\pdfbookmark[2]{Two phases fit one reading}{topic66}
-\begin{frame}{Two phases fit one reading}
+% SLIDE [s64] Two phases for one probability
+\pdfbookmark[2]{Two phases for one probability}{topic66}
+\begin{frame}{Two phases for one probability}
 \hypertarget{page66}{}\Testata{66}{\insertframetitle}
 \Esempio{Suppose the exact output probability is $1/4$. Then $\cos\phi=1/2$, and on $[0,2\pi)$ the two answers are\Equazione{\phi=\pi/3\quad\text{or}\quad\phi=5\pi/3.}}{\Grafico{s64}}{An exact measurement probability can still leave the phase ambiguous.}
-\LectureNote{Connect the pair of solutions to the inverse questions in Module 08. More trials with this setting improve precision without choosing between the two branches.}{Exercise 32. Use the sign of the sine to choose a half-plane.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{\ACQb}{ACQ 03, pp. 36–46, relative phase and interference.} The extra setting resolves the cosine ambiguity.}
+\LectureNote{Changing $\phi$ to $2\pi-\phi$ preserves the cosine. This is a second example of the identifiability problem in Module 08. Sampling more often at this setting cannot determine the sign of the sine.}{Exercise 32. Use the sign of the sine to choose a half-plane.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=44}{ACQ 03, slide 44}.}
 \end{frame}
 
 % SLIDE [s65] A second measurement setting
@@ -944,7 +944,7 @@
 \begin{frame}{A second measurement setting}
 \hypertarget{page67}{}\Testata{67}{\insertframetitle}
 \Esempio{Insert $S^\dagger$ just before the last $H$. The effective phase becomes $\phi-\pi/2$.\Equazione{p_1'=\tfrac12(1-\sin\phi).}The two candidates now predict about $0.067$ and $0.933$.}{\Grafico{s65}}{Use fresh preparations for this setting. The two probabilities now determine both sine and cosine.}
-\LectureNote{Give the smaller probability to the positive sine. An accidental plus sign in the adjustment exchanges the predictions.}{Exercise 32. The squared sine and cosine sum to one.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{\ACQb}{ACQ 03, pp. 36–46, relative phase and interference.} The extra setting resolves the cosine ambiguity.}
+\LectureNote{Give the smaller probability to the positive sine. An accidental plus sign in the adjustment exchanges the predictions.}{Exercise 32. A probability above $1/2$ after the inverse quarter turn gives a negative sine. Combining it with a positive cosine selects the fourth quadrant.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=45}{ACQ 03, slide 45}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/phase.csv}{AMM 09, unshifted phase table}.}
 \end{frame}
 
 % Q9.33 Three settings
@@ -956,7 +956,7 @@
 \begin{frame}{Three ways to read the same source}
 \hypertarget{page68}{}\Testata{68}{\insertframetitle}
 \Esempio{Prepare a fresh copy for each setting. Record the difference between the probabilities of zero and one.\Equazione{d=p_0-p_1=1-2p_1.}Call the differences $z$ for direct detection, $x$ after $H$ and $y$ after $S^\dagger$ then $H$.}{\Grafico{s66}}{Each setting gives a number between $-1$ and $1$.}
-\LectureNote{Assign a different setting to each group. They must use the same source and agree on the order of subtraction.}{Exercise 33. Keep the readout settings in the order $x,y,z$.}{\href{\ACQa}{ACQ 02, pp. 331–344 and 369–388, Bloch coordinates.} The state reconstruction and sampling examples use the measurement conventions on slide 68.}
+\LectureNote{Assign a different setting to each group. They must use the same source and agree on the order of subtraction.}{Exercise 33. With the convention zero minus one, a probability of one above a half produces a negative contrast.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 6. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=401}{ACQ 02, slide 401}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{AMM 09, qubit.py}.}
 \end{frame}
 
 % SLIDE [s67] Where the phase enters
@@ -964,19 +964,19 @@
 \begin{frame}{Where the phase enters}
 \hypertarget{page69}{}\Testata{69}{\insertframetitle}
 \Esempio{Expanding the two squared moduli after $H$ gives $x=2\operatorname{Re}(\bar\alpha\beta)$. Multiplying $\beta$ by $-i$ first gives\Equazione{y=2\operatorname{Im}(\bar\alpha\beta),\qquad z=|\alpha|^2-|\beta|^2.}}{\Grafico{s67}}{The product $\bar\alpha\beta$ cancels a common phase and retains the relative one.}
-\LectureNote{Use the identity that the real part of $-iw$ equals the imaginary part of $w$. Reversing the conjugation reverses the sign of the second contrast.}{Exercise 33. The squared length is $0.96^2+0.28^2=1$.}{\href{\ACQa}{ACQ 02, pp. 331–344 and 369–388, Bloch coordinates.} The state reconstruction and sampling examples use the measurement conventions on slide 68.}
+\LectureNote{Use the identity that the real part of $-iw$ equals the imaginary part of $w$. Reversing the conjugation reverses the sign of the second contrast.}{Exercise 33. The readings give $(0,0.96,-0.28)$. Their squared length is one, consistent with a pure preparation.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 6. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=402}{ACQ 02, slide 402}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{AMM 09, qubit.py}.}
 \end{frame}
 
 % Q9.34 Reconstructing a state
 \renewcommand{\ParteCorrente}{RECONSTRUCTING A STATE}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
 
-% SLIDE [s68] Returning to the complex pair
-\pdfbookmark[2]{Returning to the complex pair}{topic70}
-\begin{frame}{Returning to the complex pair}
+% SLIDE [s68] Three measurements of the complex pair
+\pdfbookmark[2]{Three measurements of the complex pair}{topic70}
+\begin{frame}{Three measurements of the complex pair}
 \hypertarget{page70}{}\Testata{70}{\insertframetitle}
-\Esempio{For $\alpha=(1+i)/2$ and $\beta=(1-i)/2$ the direct reading is fair. So is the reading after $H$. Yet\Equazione{\bar\alpha\beta=-i/2,\qquad(x,y,z)=(0,-1,0).}The third setting gives one with certainty.}{\Grafico{s68}}{Which two settings would miss this sign entirely?}
-\LectureNote{Remove the upper phase to write the state as $(\kk0-i\kk1)/\sqrt2$. Applying the inverse phase gate gives the minus state.}{Exercise 34. Fix a global phase before solving for the entries.}{\href{\ACQa}{ACQ 02, pp. 331–344 and 369–388, Bloch coordinates.} The state reconstruction and sampling examples use the measurement conventions on slide 68.}
+\Esempio{For $\alpha=(1+i)/2$ and $\beta=(1-i)/2$ the direct reading is fair. So is the reading after $H$. Yet\Equazione{\bar\alpha\beta=-i/2,\qquad(x,y,z)=(0,-1,0).}The third setting gives one with certainty.}{\Grafico{s68}}{Direct detection and the $H$ setting both give fair bits. Applying $S^\dagger$ before $H$ gives $y=-1$.}
+\LectureNote{Remove the upper phase to write the state as $(\kk0-i\kk1)/\sqrt2$. Applying the inverse phase gate gives the minus state.}{Exercise 34. In the reconstruction problem $y$ is positive. Consequently the imaginary part of the lower amplitude must be positive once the upper component is positive and real.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 7. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=323}{ACQ 02, slide 323}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{AMM 09, qubit.py}.}
 \end{frame}
 
 % SLIDE [s69] Reconstructing a column
@@ -984,7 +984,7 @@
 \begin{frame}{Reconstructing a column}
 \hypertarget{page71}{}\Testata{71}{\insertframetitle}
 \Esempio{Suppose $z=-0.28$, $x=0$ and $y=0.96$. Choose a real positive upper amplitude.\Equazione{\alpha=\sqrt{(1+z)/2}=0.6,\qquad\beta=\frac{x+iy}{2\alpha}=0.8i.}}{\Grafico{s69}}{The state is determined up to a global phase. At $z=-1$ use $\kk1$ directly.}
-\LectureNote{This inversion assumes exact probabilities and a pure state. Measured frequencies can be inconsistent with those assumptions.}{Exercise 34. The product $2\bar\alpha\beta$ equals $0.96i$.}{\href{\ACQa}{ACQ 02, pp. 331–344 and 369–388, Bloch coordinates.} The state reconstruction and sampling examples use the measurement conventions on slide 68.}
+\LectureNote{This inversion assumes exact probabilities and a pure state. Measured frequencies can be inconsistent with those assumptions.}{Exercise 34. With $\alpha=0.6$ and $\beta=0.8i$, the three probabilities of one in the $x,y,z$ settings are $0.5$, $0.02$ and $0.64$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=326}{ACQ 02, slide 326}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{AMM 09, qubit.py}.}
 \end{frame}
 
 % Q9.35 The Bloch sphere
@@ -996,7 +996,7 @@
 \begin{frame}{A sphere for pure states}
 \hypertarget{page72}{}\Testata{72}{\insertframetitle}
 \Esempio{Write $a=|\alpha|^2$ and $b=|\beta|^2$. The three differences satisfy\Equazione{x^2+y^2+z^2=4ab+(a-b)^2=(a+b)^2=1.}They form the coordinates of a point on the Bloch sphere.}{\Grafico{s70}}{The north and south poles correspond to $\kk0$ and $\kk1$.}
-\LectureNote{Compare with the circle in the amplitude plane. Here the coordinates describe three experimental contrasts and ignore the global phase.}{Exercise 35. Compute the direct probabilities first.}{\href{\ACQa}{ACQ 02, pp. 331–344 and 369–388, Bloch coordinates.} The state reconstruction and sampling examples use the measurement conventions on slide 68.}
+\LectureNote{Compare with the circle in the amplitude plane. Here the coordinates describe three experimental contrasts and ignore the global phase.}{Exercise 35. A random choice of basis states gives vanishing $x$ and $y$. Its $z$ coordinate depends on the probability of choosing each pole.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=328}{ACQ 02, slide 328}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{AMM 09, qubit.py}.}
 \end{frame}
 
 % SLIDE [s71] A mixture at the centre
@@ -1004,27 +1004,27 @@
 \begin{frame}{A mixture at the centre}
 \hypertarget{page73}{}\Testata{73}{\insertframetitle}
 \Esempio{The fair coin source gives equal direct probabilities. Either basis state also gives equal probabilities in the other two settings. Its average is\Equazione{(x,y,z)=(0,0,0).}The plus state gives $(1,0,0)$.}{\Grafico{s71}}{A random mixture can lie inside the sphere. The centre has no pure column representative.}
-\LectureNote{Compute the average of the two pole vectors. The vanishing contrasts do not mean a zero state vector.}{Exercise 35. Averaging the two poles with weights $3/4$ and $1/4$ gives the same point.}{\href{\ACQa}{ACQ 02, pp. 331–344 and 369–388, Bloch coordinates.} The state reconstruction and sampling examples use the measurement conventions on slide 68.}
+\LectureNote{Compute the average of the two pole vectors. The vanishing contrasts do not mean a zero state vector.}{Exercise 35. With weights $3/4$ and $1/4$ the mean lies halfway between the centre and the north pole. Its squared length is $1/4$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=326}{ACQ 02, slide 326}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{AMM 09, qubit.py}.}
 \end{frame}
 
-% Q9.36 Finite observations
-\renewcommand{\ParteCorrente}{FINITE OBSERVATIONS}
+% Q9.36 Sampling and phase
+\renewcommand{\ParteCorrente}{SAMPLING AND PHASE}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
 
-% SLIDE [s72] Sampling can move a point outside
-\pdfbookmark[2]{Sampling can move a point outside}{topic74}
-\begin{frame}{Sampling can move a point outside}
+% SLIDE [s72] A sample outside the Bloch sphere
+\pdfbookmark[2]{A sample outside the Bloch sphere}{topic74}
+\begin{frame}{A sample outside the Bloch sphere}
 \hypertarget{page74}{}\Testata{74}{\insertframetitle}
 \Esempio{Suppose 100 trials per setting yield 0, 47 and 48 ones in the $x,y,z$ settings. Then\Equazione{\hat x^2+\hat y^2+\hat z^2=1^2+0.06^2+0.04^2=1.0052.}}{\Grafico{s72}}{The empirical triple lies outside the sphere. No exact qubit state gives this triple of probabilities.}
-\LectureNote{For a true plus state the first setting gives zero ones exactly. The other two counts fluctuate independently. A physical estimate requires a constrained fit.}{Exercise 36. Use the two possible extreme cosines.}{\href{\ACQa}{ACQ 02, pp. 331–344 and 369–388, Bloch coordinates.} The state reconstruction and sampling examples use the measurement conventions on slide 68.}
+\LectureNote{For a true plus state the first setting gives zero ones exactly. The other two counts fluctuate independently. A physical estimate requires a constrained fit.}{Exercise 36 uses exact probabilities. For an empirical triple outside the sphere, direct substitution in the pure-state reconstruction can produce a column of the wrong length.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 20. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=326}{ACQ 02, slide 326}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{AMM 09, qubit.py}.}
 \end{frame}
 
-% SLIDE [s73] How much can the phase change?
-\pdfbookmark[2]{How much can the phase change?}{topic75}
-\begin{frame}{How much can the phase change?}
+% SLIDE [s73] The range of the interference signal
+\pdfbookmark[2]{The range of the interference signal}{topic75}
+\begin{frame}{The range of the interference signal}
 \hypertarget{page75}{}\Testata{75}{\insertframetitle}
 \Esempio{With $p=|\beta|^2$, the probability of one after $H$ becomes\Equazione{q(\phi)=\tfrac12-\sqrt{p(1-p)}\cos\phi.}For $p=1/4$ it ranges from $0.0670$ to $0.9330$.}{\Grafico{s73}}{At $p=0$ or $p=1$ the phase has no effect.}
-\LectureNote{Use twice the geometric mean to compute the peak-to-peak variation. The full range from zero to one requires balanced input magnitudes.}{Exercise 36. Real pairs $(0.8,\pm0.6)$ attain both endpoints.}{\href{\ACQa}{ACQ 02, pp. 331–344 and 369–388, Bloch coordinates.} The state reconstruction and sampling examples use the measurement conventions on slide 68.}
+\LectureNote{Use twice the geometric mean to compute the peak-to-peak variation. The full range from zero to one requires balanced input magnitudes.}{Exercise 36. At $p=0.36$ the product of the magnitudes is $0.48$. Equal signs give the lower endpoint $0.02$ and opposite signs give $0.98$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{https://marzione00.github.io/Ars_Computandi_Quantica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf\#page=323}{ACQ 02, slide 323}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/qubit.py}{AMM 09, qubit.py}.}
 \end{frame}
 
 % Q9.37 A real rotation
@@ -1036,7 +1036,7 @@
 \begin{frame}{Choosing an angle for a probability}
 \hypertarget{page76}{}\Testata{76}{\insertframetitle}
 \Esempio{Define a real rotation by\Equazione{R_y(\theta)=\mq{\cos(\theta/2)}{-\sin(\theta/2)}{\sin(\theta/2)}{\cos(\theta/2)}.}Applied to $\kk0$ it gives $p_1=\sin^2(\theta/2)$.}{\Grafico{s74}}{The matrix rotates the real amplitude column through half the labelled angle.}
-\LectureNote{Use the first column to make the half-angle convention explicit. This gate acts directly on the real amplitudes.}{Exercise 37. Cancel adjacent gates in the longer circuit.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 21–22. \href{\RYurl}{IBM Quantum, RYGate.} AMM 08, slide 3, initial stock and censuses. AMM course plan, p. 22.}
+\LectureNote{With $\theta=\pi$ the first column becomes $\kk1$. A full turn of the labelled angle gives $-\kk0$, the same physical state as the input. The matrix itself has period $4\pi$.}{Exercise 37. Cancel adjacent gates in the longer circuit.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 22. \href{\RYurl}{IBM Quantum, RYGate.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/08/Slide/Modulo_08/Modulo_08_en.pdf\#page=3}{AMM 08, slide 3}.}
 \end{frame}
 
 % SLIDE [s75] Two circuits with one output law
@@ -1044,7 +1044,7 @@
 \begin{frame}{Two circuits with one output law}
 \hypertarget{page77}{}\Testata{77}{\insertframetitle}
 \Esempio{Both $R_y(\theta)$ and $HP(\theta)H$ on $\kk0$ give the same direct probability. At $\theta=\pi/2$ the first prepares $\kk+$, while the second gives the pair from slide 70.}{\Grafico{s75}}{An additional $H$ gives zero with certainty for the first circuit and a fair reading for the second.}
-\LectureNote{The first state has real relative phase zero. The second has relative phase minus a quarter turn. Equality of one output law does not identify a gate.}{Exercise 37. Before the extra H both circuits gave a fair direct bit.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 21–22. \href{\RYurl}{IBM Quantum, RYGate.} AMM 08, slide 3, initial stock and censuses. AMM course plan, p. 22.}
+\LectureNote{The first state has real relative phase zero. The second has relative phase minus a quarter turn. Equality of one output law does not identify a gate.}{Exercise 37. For the second circuit the extra $H$ cancels the last gate. The remaining state has amplitudes $1/\sqrt2$ and $i/\sqrt2$, which give a fair direct measurement.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 22. \href{\RYurl}{IBM Quantum, RYGate.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/08/Slide/Modulo_08/Modulo_08_en.pdf\#page=3}{AMM 08, slide 3}.}
 \end{frame}
 
 % Q9.38 Stock as a probability
@@ -1056,15 +1056,15 @@
 \begin{frame}{The initial stock in the lake}
 \hypertarget{page78}{}\Testata{78}{\insertframetitle}
 \Esempio{The lake starts at 150 fish with capacity 600. Represent the fraction $150/600$ by the probability of one.\Equazione{\sin^2(\theta/2)=1/4,\qquad \theta=\pi/3.}One convenient choice restricts $\theta$ to $[0,\pi]$.}{\Grafico{s76}}{The lower amplitude is $1/2$. Multiplying its squared modulus by 600 gives 150 fish.}
-\LectureNote{The circuit represents a fraction. It does not simulate the detection of individual fish. Keep the distinction between an observation in the lake and a simulated bit.}{Exercise 38. Mark the range $0\leq\theta\leq\pi$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 21–22. \href{\RYurl}{IBM Quantum, RYGate.} AMM 08, slide 3, initial stock and censuses. AMM course plan, p. 22.}
+\LectureNote{The annual example in Module 08 takes $N(0)=150$ and capacity 600. The circuit encodes $N/600$ as a probability. Each bit comes from one circuit run, so 600 sets the conversion to fish and says nothing about the sample size.}{Exercise 38. Mark the range $0\leq\theta\leq\pi$.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{\RYurl}{IBM Quantum, RYGate.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/08/Slide/Modulo_08/Modulo_08_en.pdf\#page=3}{AMM 08, slide 3}.}
 \end{frame}
 
 % SLIDE [s77] One angle for each census
 \pdfbookmark[2]{One angle for each census}{topic79}
 \begin{frame}{One angle for each census}
 \hypertarget{page79}{}\Testata{79}{\insertframetitle}
-\Esempio{For a recorded stock $N$, choose the principal angle\Equazione{\theta(N)=2\arcsin\sqrt{N/600}.}The second census gives $N=432$ and $\theta\approx2.02640$ radians.}{\Grafico{s77}}{A separate angle for each count reproduces those counts. It supplies no rule for an unobserved date.}
-\LectureNote{Use one row of the table as an inverse calculation. Return the rounded angle to the forward formula to see a small numerical discrepancy.}{Exercise 38. Substitution gives $600\sin^2(\theta/2)=432$ with the exact angle.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, pp. 21–22. \href{\RYurl}{IBM Quantum, RYGate.} AMM 08, slide 3, initial stock and censuses. AMM course plan, p. 22.}
+\Esempio{For a recorded stock $N$, choose the principal angle\Equazione{\theta(N)=2\arcsin\sqrt{N/600}.}At year two the census gives $N=432$ and $\theta\approx2.02640$ radians.}{\Grafico{s77}}{A separate angle for each count reproduces those counts. It supplies no rule for an unobserved date.}
+\LectureNote{Use one row of the table as an inverse calculation. Return the rounded angle to the forward formula to see a small numerical discrepancy.}{Exercise 38. At the exact angle the recovered stock is 432. With the displayed five-decimal angle it is about $432.00135$ fish.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{\RYurl}{IBM Quantum, RYGate.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/08/Slide/Modulo_08/Modulo_08_en.pdf\#page=3}{AMM 08, slide 3}.}
 \end{frame}
 
 % Q9.39 Precision in fish
@@ -1076,15 +1076,15 @@
 \begin{frame}{From bit counts to fish}
 \hypertarget{page80}{}\Testata{80}{\insertframetitle}
 \Esempio{If $K$ ones occur in $M$ independent runs, estimate $N$ by $600K/M$. Its sampling standard deviation is\Equazione{600\sqrt{p(1-p)/M}.}At $p=1/4$ and $M=100$ it is about 25.98 fish.}{\Grafico{s78}}{This is uncertainty from the circuit readout. The census has its own measurement errors.}
-\LectureNote{At 100 trials the estimate moves in increments of six fish. A finer grid alone does not determine the typical error.}{Exercise 39. Find the most variable stock first.}{AMM course plan, pp. 14 and 22–25. \href{\RYurl}{IBM Quantum, rotation about the y axis.} The sampling calculations assume independent ideal trials.}
+\LectureNote{At 100 trials the estimate moves in increments of six fish. A finer grid alone does not determine the typical error.}{Exercise 39. The variance factor $p(1-p)$ reaches its maximum at $p=1/2$. The stock of 300 therefore sets the uniform sample size.}{M. De Corato, Lecture 14, p. 10. \href{\Binurl}{NIST, binomial distribution.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/results.txt}{AMM 09, results.txt}.}
 \end{frame}
 
 % SLIDE [s79] A precision target
 \pdfbookmark[2]{A precision target}{topic81}
 \begin{frame}{A precision target}
 \hypertarget{page81}{}\Testata{81}{\insertframetitle}
-\Esempio{At the initial stock, how many preparations keep the sampling standard deviation at most five fish?\Equazione{M\geq\frac{600^2(1/4)(3/4)}{5^2}=2700.}At half capacity the corresponding requirement is 3600.}{\Grafico{s79}}{A bound valid throughout the growth curve must include the point of largest variance.}
-\LectureNote{For the entire trajectory use the worst case unless a smaller probability interval has been justified. Distinguish the target standard deviation from a high-probability bound.}{Exercise 39. The worst case is equality at half capacity.}{AMM course plan, pp. 14 and 22–25. \href{\RYurl}{IBM Quantum, rotation about the y axis.} The sampling calculations assume independent ideal trials.}
+\Esempio{At the initial stock the target standard deviation is five fish. The number of independent runs must satisfy\Equazione{M\geq\frac{600^2(1/4)(3/4)}{5^2}=2700.}At half capacity the same target requires 3600.}{\Grafico{s79}}{A bound valid throughout the growth curve must include the point of largest variance.}
+\LectureNote{For the entire trajectory use the worst case unless a smaller probability interval has been justified. Distinguish the target standard deviation from a high-probability bound.}{Exercise 39. A three-fish target requires 10000 runs in the worst case. The factor $(5/3)^2$ converts the previous uniform requirement of 3600 runs.}{M. De Corato, Lecture 14, p. 10. \href{\Binurl}{NIST, binomial distribution.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/results.txt}{AMM 09, results.txt}.}
 \end{frame}
 
 % Q9.40 A time-dependent angle
@@ -1096,15 +1096,15 @@
 \begin{frame}{A moving angle}
 \hypertarget{page82}{}\Testata{82}{\insertframetitle}
 \Esempio{Let the rotation depend on time. For $p(t)=\sin^2(\theta(t)/2)$ the chain rule gives\Equazione{p'(t)=\tfrac12\sin\theta(t)\,\theta'(t).}The logistic law requires $p'=rp(1-p)$.}{\Grafico{s80}}{On an interior principal angle, substituting $p(1-p)=\sin^2\theta/4$ gives $\theta'=(r/2)\sin\theta$.}
-\LectureNote{Do not divide by the sine at the poles. The interior expression extends continuously, while the original equation at an isolated endpoint requires separate care.}{Exercise 40. First solve for the slope of the probability.}{AMM course plan, pp. 14 and 22–25. \href{\RYurl}{IBM Quantum, rotation about the y axis.} The sampling calculations assume independent ideal trials.}
+\LectureNote{Do not divide by the sine at the poles. The interior expression extends continuously, while the original equation at an isolated endpoint requires separate care.}{Exercise 40. At $\theta=\pi/3$ the multiplier of $\theta'$ is $\sqrt3/4$. The required probability slope is $3/16$ per year.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/08/Slide/Modulo_08/Modulo_08_en.pdf\#page=19}{AMM 08, slide 19}. The time-dependent angle uses the logistic equation.}
 \end{frame}
 
-% SLIDE [s81] What the next circuit must predict
-\pdfbookmark[2]{What the next circuit must predict}{topic83}
-\begin{frame}{What the next circuit must predict}
+% SLIDE [s81] The initial slope for the circuit model
+\pdfbookmark[2]{The initial slope for the circuit model}{topic83}
+\begin{frame}{The initial slope for the circuit model}
 \hypertarget{page83}{}\Testata{83}{\insertframetitle}
 \Esempio{At time zero take $\theta=\pi/3$ and $r=1$ per year. The required initial slope is\Equazione{p'(0)=3/16,\qquad N'(0)=112.5\ \text{fish per year}.}An angle fixed at $\pi/3$ would predict zero growth.}{\Grafico{s81}}{Module 10 builds a time-dependent circuit and checks its slope against the same law as the neural network.}
-\LectureNote{Ask which evidence distinguishes a curve matching one value from one matching the equation. Reserve circuit fitting and comparisons with Euler for the next module.}{Exercise 40. The logistic formula gives $150(1-150/600)=112.5$.}{AMM course plan, pp. 14 and 22–25. \href{\RYurl}{IBM Quantum, rotation about the y axis.} The sampling calculations assume independent ideal trials.}
+\LectureNote{At the stated stock the angular speed is $\sqrt3/4$ radians per year. Matching one value and this slope still leaves the rest of the curve undetermined. Module 10 tests a time-dependent circuit at several dates.}{Exercise 40. Since $p'(0)=3/16$ per year, multiplying by 600 gives $112.5$ fish per year. The same result follows from $150(1-150/600)$ at unit growth rate.}{M. De Corato, \emph{From a Bit to a Qubit}, Lecture 14, p. 21. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/08/Slide/Modulo_08/Modulo_08_en.pdf\#page=19}{AMM 08, slide 19}. The time-dependent angle uses the logistic equation.}
 \end{frame}
 
 % E9.03 A conjugate product
@@ -1115,8 +1115,8 @@
 \pdfbookmark[1]{A conjugate product}{topic84}
 \begin{frame}{A conjugate product}
 \hypertarget{page84}{}\Testata{84}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 3.}} A lower amplitude is $(2-i)/3$. Find its probability and the required magnitude of the upper amplitude.\par\smallskip Multiplying by $(2+i)/3$ gives $5/9$. The other squared magnitude is $4/9$, so its magnitude is $2/3$.}{\Grafico{s06}}{The squared magnitudes are $5/9$ and $4/9$.}
-\BoardNote{Draw the right triangle for the lower entry.}{The square of a complex number can have an imaginary part.}{The squared magnitudes are $5/9$ and $4/9$.}{Exercise 3, lecture slide 8.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 3.}} A lower amplitude is $(2-i)/3$. Find its probability and the required magnitude of the upper amplitude.\par\smallskip Multiplying by $(2+i)/3$ gives $5/9$. The other squared magnitude is $4/9$, so its magnitude is $2/3$.}{\Grafico{s84}}{The squared magnitudes are $5/9$ and $4/9$.}
+\BoardNote{The lower amplitude gives a right triangle with legs $2/3$ and $1/3$. The hypotenuse is $\sqrt5/3$. The upper entry can have any phase with magnitude $2/3$.}{Squaring $2-i$ gives $3-4i$. A probability requires multiplication by the conjugate.}{The squared magnitudes are $5/9$ and $4/9$.}{Exercise 3, lecture slide 8.}
 \end{frame}
 
 % E9.05 Normalising a pair
@@ -1127,8 +1127,8 @@
 \pdfbookmark[2]{Normalising a pair}{topic85}
 \begin{frame}{Normalising a pair}
 \hypertarget{page85}{}\Testata{85}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 5.}} Normalise the column with entries $1+i$ and $2i$. Find both probabilities.\par\smallskip The squared length is $2+4=6$. Divide both entries by $\sqrt6$. The probabilities are $1/3$ and $2/3$.}{\Grafico{s10}}{The ratio of lower to upper probability remains two.}
-\BoardNote{Compute the squared norm before taking its square root.}{Dividing by six would give a squared norm of $1/6$.}{The ratio of lower to upper probability remains two.}{Exercise 5, lecture slide 12.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 5.}} Normalise the column with entries $1+i$ and $2i$. Find both probabilities.\par\smallskip The squared length is $2+4=6$. Divide both entries by $\sqrt6$. The probabilities are $1/3$ and $2/3$.}{\Grafico{s86}}{The ratio of lower to upper probability remains two.}
+\BoardNote{Before normalisation the squared lengths have ratio $2:4$. Dividing both entries by $\sqrt6$ preserves that ratio and changes their sum of squares to one.}{Dividing both entries by six would leave squared length $1/6$.}{The ratio of lower to upper probability remains two.}{Exercise 5, lecture slide 12.}
 \end{frame}
 
 % E9.07 Four real columns
@@ -1139,8 +1139,8 @@
 \pdfbookmark[2]{Four real columns}{topic86}
 \begin{frame}{Four real columns}
 \hypertarget{page86}{}\Testata{86}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 7.}} How many real normalised columns have $p_1=1/4$? How many physically distinct pure states do they represent?\par\smallskip Choose signs independently for $\sqrt3/2$ and $1/2$. Four columns remain. Pairing opposite columns gives two states.}{\Grafico{s14}}{The two ratios are $1/\sqrt3$ and $-1/\sqrt3$.}
-\BoardNote{Mark four points on the amplitude circle.}{Changing both signs is a common phase of $\pi$.}{The two ratios are $1/\sqrt3$ and $-1/\sqrt3$.}{Exercise 7, lecture slide 16.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 7.}} How many real normalised columns have $p_1=1/4$? How many physically distinct pure states do they represent?\par\smallskip Choose signs independently for $\sqrt3/2$ and $1/2$. Four columns remain. Pairing opposite columns gives two states.}{\Grafico{s88}}{The two ratios are $1/\sqrt3$ and $-1/\sqrt3$.}
+\BoardNote{The four points form two antipodal pairs. Each pair represents one state. Applying $H$ separates the two states through the sign of the product of the amplitudes.}{Counting all four as distinct would count each global sign twice.}{The two ratios are $1/\sqrt3$ and $-1/\sqrt3$.}{Exercise 7, lecture slide 16.}
 \end{frame}
 
 % E9.08 Removing a phase
@@ -1151,20 +1151,20 @@
 \pdfbookmark[2]{Removing a phase}{topic87}
 \begin{frame}{Removing a phase}
 \hypertarget{page87}{}\Testata{87}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 8.}} The entries are $i/\sqrt2$ and $-1/\sqrt2$. Choose a common phase that makes the upper entry positive and real.\par\smallskip Multiply by $-i$. This gives the pair $(1,i)/\sqrt2$ with relative phase $\pi/2$.}{\Grafico{s15}}{The lower-to-upper ratio is $i$ before and after the change.}
-\BoardNote{Find the conjugate of the upper entry’s phase factor.}{Apply the same multiplier to both entries.}{The lower-to-upper ratio is $i$ before and after the change.}{Exercise 8, lecture slide 17.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 8.}} The entries are $i/\sqrt2$ and $-1/\sqrt2$. Choose a common phase that makes the upper entry positive and real.\par\smallskip Multiply by $-i$. This gives the pair $(1,i)/\sqrt2$ with relative phase $\pi/2$.}{\Grafico{s89}}{The lower-to-upper ratio is $i$ before and after the change.}
+\BoardNote{A common factor cancels from the ratio. Changing the sign of only the lower entry would reverse the ratio and the contrast in the $y$ setting.}{Multiplying just the upper entry by $-i$ would change the relative phase.}{The lower-to-upper ratio is $i$ before and after the change.}{Exercise 8, lecture slide 17.}
 \end{frame}
 
-% E9.11 Agreement without independence
+% E9.11 Agreement under three protocols
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
 
-% SLIDE [e11] Agreement without independence
-\pdfbookmark[2]{Agreement without independence}{topic88}
-\begin{frame}{Agreement without independence}
+% SLIDE [e11] Agreement under three protocols
+\pdfbookmark[2]{Agreement under three protocols}{topic88}
+\begin{frame}{Agreement under three protocols}
 \hypertarget{page88}{}\Testata{88}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 11.}} At $p_1=1/4$, compare the chance of agreement for an immediate repeat, two fresh trials and a swap after the first reading.\par\smallskip A repeat always agrees. Fresh trials agree with probability $(3/4)^2+(1/4)^2=5/8$. The swap always disagrees.}{\Grafico{s22}}{The three probabilities of disagreement are $0$, $3/8$ and $1$.}
-\BoardNote{List the two records that count as agreement.}{Multiplying marginal probabilities assumes independence.}{The three probabilities of disagreement are $0$, $3/8$ and $1$.}{Exercise 11, lecture slide 24.}
+\BoardNote{The first two protocols have the same marginal probabilities at each reading. Their agreement probabilities differ because one protocol conditions on an earlier result and the other prepares afresh.}{Using the same product rule in all three cases would ignore the conditional state after the first reading.}{The three probabilities of disagreement are $0$, $3/8$ and $1$.}{Exercise 11, lecture slide 24.}
 \end{frame}
 
 % E9.12 Exactly one success
@@ -1175,8 +1175,8 @@
 \pdfbookmark[2]{Exactly one success}{topic89}
 \begin{frame}{Exactly one success}
 \hypertarget{page89}{}\Testata{89}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} For three independent trials at $p=1/4$, find the probability of exactly one one. Then find the probability of at least one.\par\smallskip There are three positions for the one, giving $3(1/4)(3/4)^2=27/64$. The complement of 000 has probability $1-27/64=37/64$.}{\Grafico{s23}}{Exactly two contributes $9/64$ and three contributes $1/64$.}
-\BoardNote{List the records before using a binomial coefficient.}{At least one includes records with two or three successes.}{Exactly two contributes $9/64$ and three contributes $1/64$.}{Exercise 12, lecture slide 25.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} Each of three independent trials gives a one with probability $1/4$. Find the probability of exactly one success and the probability of at least one success.\par\smallskip There are three positions for the one, giving $3(1/4)(3/4)^2=27/64$. The complement of 000 has probability $1-27/64=37/64$.}{\Grafico{s92}}{Exactly two contributes $9/64$ and three contributes $1/64$.}
+\BoardNote{Label the three possible positions of the success. The probability of any specified order is $9/64$. For the second question subtract the probability of $000$ from one.}{Subtracting the probability of $000$ also includes records with two or three successes.}{Exactly two contributes $9/64$ and three contributes $1/64$.}{Exercise 12, lecture slide 25.}
 \end{frame}
 
 % E9.15 One preparation read repeatedly
@@ -1187,8 +1187,8 @@
 \pdfbookmark[2]{One preparation read repeatedly}{topic90}
 \begin{frame}{One preparation read repeatedly}
 \hypertarget{page90}{}\Testata{90}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 15.}} At $p=1/4$, compare the count variances of 100 immediate observations of one preparation and 100 independent trials.\par\smallskip For immediate repeats $K=100B_1$, so $\Var(K)=1875$. With fresh states the variance is $100(3/16)=18.75$.}{\Grafico{s29}}{The standard deviations differ by a factor of ten.}
-\BoardNote{Express the repeated count using just the first bit.}{Repeating a measurement does not automatically create independent trials.}{The standard deviations differ by a factor of ten.}{Exercise 15, lecture slide 31.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 15.}} At $p=1/4$, compare the count variances for 100 immediate readings of one preparation and for 100 independent preparations measured once each.\par\smallskip For immediate repeats $K=100B_1$, so $\Var(K)=1875$. With fresh states the variance is $100(3/16)=18.75$.}{\Grafico{s94}}{The standard deviations differ by a factor of ten.}
+\BoardNote{In a sequence of immediate repeats every pair of readings has covariance $3/16$. Summing all 10000 covariance entries gives the same variance as multiplying the first bit by 100.}{Using the binomial variance in both cases would discard the dependence of every repeat on the first bit.}{The standard deviations differ by a factor of ten.}{Exercise 15, lecture slide 31.}
 \end{frame}
 
 % E9.18 Two unit columns
@@ -1199,20 +1199,20 @@
 \pdfbookmark[2]{Two unit columns}{topic91}
 \begin{frame}{Two unit columns}
 \hypertarget{page91}{}\Testata{91}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} Each column of $A$ equals $\kk0$. Find a unit input sent to zero. Can $A$ be a gate on an isolated qubit?\par\smallskip Use $\kk-$. The two identical columns subtract to give zero. This violates length preservation, so the matrix is inadmissible.}{\Grafico{s36}}{The columns have inner product one, whereas a unitary requires zero.}
-\BoardNote{Choose coefficients that cancel two identical vectors.}{Testing column lengths alone misses this failure.}{The columns have inner product one, whereas a unitary requires zero.}{Exercise 18, lecture slide 38.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} Both columns of $A$ equal $\kk0$. Find a unit input sent to the zero column. Can $A$ be a gate on an isolated qubit?\par\smallskip Use $\kk-$. The two identical columns subtract to give zero. This violates length preservation, so the matrix is inadmissible.}{\Grafico{s36}}{The columns have inner product one, whereas a unitary requires zero.}
+\BoardNote{The vector $\kk+$ gives a second witness. Its image has norm $\sqrt2$, while the image of $\kk-$ has norm zero. An ideal gate would preserve both lengths.}{The zero column has length zero. The basis vector called ket zero has length one.}{The columns have inner product one, whereas a unitary requires zero.}{Exercise 18, lecture slide 38.}
 \end{frame}
 
-% E9.20 Relative or global?
+% E9.20 Global and relative signs
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
 
-% SLIDE [e20] Relative or global?
-\pdfbookmark[2]{Relative or global?}{topic92}
-\begin{frame}{Relative or global?}
+% SLIDE [e20] Global and relative signs
+\pdfbookmark[2]{Global and relative signs}{topic92}
+\begin{frame}{Global and relative signs}
 \hypertarget{page92}{}\Testata{92}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 20.}} Apply $Z$ to $\kk1$ and to $\kk+$. In which case does it change the physical state?\par\smallskip On $\kk1$ the result is $-\kk1$, the same physical state. On $\kk+$ the result is $\kk-$, an orthogonal state.}{\Grafico{s40}}{A final $H$ distinguishes the two balanced states with certainty.}
-\BoardNote{Compare ratios only when the upper amplitude is nonzero.}{A sign on one entry can be global if the other entry vanishes.}{A final $H$ distinguishes the two balanced states with certainty.}{Exercise 20, lecture slide 42.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 20.}} Apply $Z$ to $\kk1$ and to $\kk+$. In which case does it change the physical state?\par\smallskip On $\kk1$ the result is $-\kk1$, the same physical state. On $\kk+$ the result is $\kk-$, an orthogonal state.}{\Grafico{s98}}{A final $H$ distinguishes the two balanced states with certainty.}
+\BoardNote{When a component vanishes, comparing amplitude ratios can fail. The inner product of the initial and final states has magnitude one for $\kk1$ and zero for $\kk+$.}{With upper amplitude zero the ratio is undefined. Compare the full columns in that case.}{A final $H$ distinguishes the two balanced states with certainty.}{Exercise 20, lecture slide 42.}
 \end{frame}
 
 % E9.21 Unequal amplitudes
@@ -1223,8 +1223,8 @@
 \pdfbookmark[2]{Unequal amplitudes}{topic93}
 \begin{frame}{Unequal amplitudes}
 \hypertarget{page93}{}\Testata{93}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 21.}} Apply $H$ to $(3\kk0+4\kk1)/5$. Compute both output probabilities.\par\smallskip The sum and difference give entries $7/(5\sqrt2)$ and $-1/(5\sqrt2)$. The probabilities are $49/50$ and $1/50$.}{\Grafico{s42}}{The two squared magnitudes sum to $50/50$.}
-\BoardNote{Add and subtract the numerators first.}{The minus sign remains in the lower amplitude until measurement.}{The two squared magnitudes sum to $50/50$.}{Exercise 21, lecture slide 44.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 21.}} Apply $H$ to $(3\kk0+4\kk1)/5$. Compute both output probabilities.\par\smallskip The sum and difference give entries $7/(5\sqrt2)$ and $-1/(5\sqrt2)$. The probabilities are $49/50$ and $1/50$.}{\Grafico{s99}}{The two squared magnitudes sum to $50/50$.}
+\BoardNote{For real entries the lower output probability is $(1-2\alpha\beta)/2$. Here $2\alpha\beta=24/25$, so the lower probability is $1/50$.}{A lower amplitude of $-1/(5\sqrt2)$ gives a positive probability after taking its squared modulus.}{The two squared magnitudes sum to $50/50$.}{Exercise 21, lecture slide 44.}
 \end{frame}
 
 % E9.23 Order visible at the detector
@@ -1235,8 +1235,8 @@
 \pdfbookmark[2]{Order visible at the detector}{topic94}
 \begin{frame}{Order visible at the detector}
 \hypertarget{page94}{}\Testata{94}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 23.}} Start at zero. Compare X then H with H then X. Append an H to each sequence and predict the two final bits.\par\smallskip The first pair prepares minus, the second plus. The extra Hadamard gives one and zero respectively.}{\Grafico{s46}}{The first sequence simplifies to $HHX=X$. The second is $HXH=Z$.}
-\BoardNote{Record the state after each box.}{Each matrix product acts on its input from the right.}{The first sequence simplifies to $HHX=X$. The second is $HXH=Z$.}{Exercise 23, lecture slide 48.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 23.}} Start at $\kk0$. Compare $X$ then $H$ with $H$ then $X$. Append one $H$ to each sequence and predict the two final bits.\par\smallskip The first pair prepares minus, the second plus. The extra Hadamard gives one and zero respectively.}{\Grafico{s100}}{The first sequence simplifies to $HHX=X$. The second is $HXH=Z$.}
+\BoardNote{In laboratory notation enter XHH and HXH. In matrix notation write $HHX$ and $HXH$. With input $\kk1$ the final bits reverse.}{Reading the laboratory word XH as the matrix $XH$ exchanges the two intermediate states.}{The first sequence simplifies to $HHX=X$. The second is $HXH=Z$.}{Exercise 23, lecture slide 48.}
 \end{frame}
 
 % E9.26 An inserted phase flip
@@ -1247,8 +1247,8 @@
 \pdfbookmark[2]{An inserted phase flip}{topic95}
 \begin{frame}{An inserted phase flip}
 \hypertarget{page95}{}\Testata{95}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 26.}} Start at $\kk1$ instead of $\kk0$. Compare $HIH$ and $HZH$ and give the final bits.\par\smallskip The first Hadamard gives minus. The identity keeps minus and the phase flip gives plus. The final readings are one and zero respectively.}{\Grafico{s52}}{The two matrices act as $I$ and $X$.}
-\BoardNote{Use the second column of H for the first step.}{Changing the input switches the predictions in the original demonstration.}{The two matrices act as $I$ and $X$.}{Exercise 26, lecture slide 54.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 26.}} Start at $\kk1$ instead of $\kk0$. Compare $HIH$ and $HZH$ and give the final bits.\par\smallskip The first Hadamard gives minus. The identity keeps minus and the phase flip gives plus. The final readings are one and zero respectively.}{\Grafico{s102}}{The two matrices act as $I$ and $X$.}
+\BoardNote{The input differs from slide 54. On $\kk1$ the first Hadamard prepares the minus state. The phase flip turns it into the plus state before the final gate.}{Reusing the first column of $H$ would silently change the input back to $\kk0$.}{The two matrices act as $I$ and $X$.}{Exercise 26, lecture slide 54.}
 \end{frame}
 
 % E9.29 An ignored measurement
@@ -1259,8 +1259,8 @@
 \pdfbookmark[2]{An ignored measurement}{topic96}
 \begin{frame}{An ignored measurement}
 \hypertarget{page96}{}\Testata{96}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 29.}} A measurement returns zero with probability $0.8$. Starting from its postmeasurement state apply $H$ and read again. Find the probability of a final one.\par\smallskip Each branch gives one with probability $1/2$. The weighted average is $0.8/2+0.2/2=1/2$.}{\Grafico{s58}}{The answer stays the same even if the first bit is certain.}
-\BoardNote{Write the conditional probabilities before using the branch weights.}{The branch weights are probabilities after a measurement.}{The answer stays the same even if the first bit is certain.}{Exercise 29, lecture slide 60.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 29.}} A computational measurement gives zero with probability $0.8$. Ignore the outcome, apply $H$ to the resulting state and read again. Find the probability of a final one.\par\smallskip Each branch gives one with probability $1/2$. The weighted average is $0.8/2+0.2/2=1/2$.}{\Grafico{s105}}{The answer stays the same even if the first bit is certain.}
+\BoardNote{A basis measurement followed by $H$ produces a fair final bit for any initial distribution. The intermediate statistics can still vary from one source to another.}{The first two alternatives are measured branches. Adding their amplitudes would describe a different experiment.}{The answer stays the same even if the first bit is certain.}{Exercise 29, lecture slide 60.}
 \end{frame}
 
 % E9.32 Resolving an ambiguous phase
@@ -1271,8 +1271,8 @@
 \pdfbookmark[2]{Resolving an ambiguous phase}{topic97}
 \begin{frame}{Resolving an ambiguous phase}
 \hypertarget{page97}{}\Testata{97}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 32.}} Two settings give $p_1=1/4$ and $p_1'=(2+\sqrt3)/4$ after an extra inverse quarter turn. Find the phase in $[0,2\pi)$.\par\smallskip The cosine is $1-2p_1=1/2$. The sine is $1-2p_1'=-\sqrt3/2$. This selects $5\pi/3$.}{\Grafico{s65}}{The squared sine and cosine sum to one.}
-\BoardNote{Use the sign of the sine to choose a half-plane.}{The cosine alone would leave another solution.}{The squared sine and cosine sum to one.}{Exercise 32, lecture slide 67.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 32.}} In the two-Hadamard experiment, $p_1=1/4$. Inserting $S^\dagger$ before the last $H$ gives $p_1'=(2+\sqrt3)/4$. Find the phase in $[0,2\pi)$.\par\smallskip The cosine is $1-2p_1=1/2$. The sine is $1-2p_1'=-\sqrt3/2$. This selects $5\pi/3$.}{\Grafico{s108}}{The squared sine and cosine sum to one.}
+\BoardNote{The larger probability in the second setting corresponds to a negative sine because $S^\dagger$ subtracts a quarter turn. Using $S$ would reverse that sign.}{A positive quarter turn reverses the inferred sine. The stated gate subtracts a quarter turn.}{The squared sine and cosine sum to one.}{Exercise 32, lecture slide 67.}
 \end{frame}
 
 % E9.34 A state from three differences
@@ -1284,7 +1284,7 @@
 \begin{frame}{A state from three differences}
 \hypertarget{page98}{}\Testata{98}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 34.}} For a pure state with $(x,y,z)=(0,0.96,-0.28)$, choose $\alpha>0$ and recover $\beta$.\par\smallskip The upper probability is $(1+z)/2=0.36$, so $\alpha=0.6$. Divide $0.96i$ by $2\alpha$ to get $\beta=0.8i$.}{\Grafico{s69}}{The product $2\bar\alpha\beta$ equals $0.96i$.}
-\BoardNote{Fix a global phase before solving for the entries.}{Using $1-z$ would give the lower probability.}{The product $2\bar\alpha\beta$ equals $0.96i$.}{Exercise 34, lecture slide 71.}
+\BoardNote{Check that the triple has unit length before using the inversion formula. For $z=-1$ the upper entry vanishes. The physical state is then $\kk1$ and the division is unnecessary.}{The number $(1-z)/2$ is the lower probability. Using it for the upper entry would interchange the two magnitudes.}{The product $2\bar\alpha\beta$ equals $0.96i$.}{Exercise 34, lecture slide 71.}
 \end{frame}
 
 % E9.40 Matching the initial slope
@@ -1296,7 +1296,7 @@
 \begin{frame}{Matching the initial slope}
 \hypertarget{page99}{}\Testata{99}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 40.}} Let $p=\sin^2(\theta/2)$ with $\theta(0)=\pi/3$. If $p'=p(1-p)$ with time in years, find $\theta'(0)$ and the initial stock slope at capacity 600.\par\smallskip The fraction starts at $1/4$, so $p'=3/16$. Divide by $\sin(\pi/3)/2$ to get $\theta'=\sqrt3/4$ radians per year. The stock gains $112.5$ fish per year.}{\Grafico{s81}}{The logistic formula gives $150(1-150/600)=112.5$.}
-\BoardNote{First solve for the slope of the probability.}{The half-angle contributes a factor of one half to the derivative.}{The logistic formula gives $150(1-150/600)=112.5$.}{Exercise 40, lecture slide 83.}
+\BoardNote{On the principal branch, $0<\theta<\pi$ makes $\sin\theta$ positive. A rising population requires a rising angle there. The same stock represented on the other branch has the opposite angular speed.}{Differentiating with respect to the angle alone would omit the angular speed and lose the time unit.}{The logistic formula gives $150(1-150/600)=112.5$.}{Exercise 40, lecture slide 83.}
 \end{frame}
 
 % SLIDE [index1]
@@ -1314,25 +1314,25 @@
 \VoceIndice{666}{331}{page15}{07}{The real circle}{15}
 \VoceIndice{666}{404}{page17}{08}{Global and relative phase}{17}
 \end{PaginaACQ}
-\LectureNote{How does the squared modulus of an amplitude become a probability?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 09, Part I, pages 3–18.}
+\LectureNote{Compare the two examples with purely imaginary lower amplitude. Slide 10 gives probability $1/4$ of one. After normalisation the example on slide 12 gives $3/4$.}{The proposed pair in exercise 5 has squared norm six. Keeping its direction divides the squared moduli by six.}{Module 09, Part I, pages 3–18.}
 \end{frame}
 
 % SLIDE [index2]
 \renewcommand{\ParteCorrente}{TOPIC INDEX}\renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page19}
 \pdfbookmark[1]{Index II}{idx2}
-\begin{frame}{What a measurement changes}
+\begin{frame}{Measurement and repeated trials}
 \hypertarget{page101}{}\Testata{101}{\insertframetitle}
 \begin{PaginaACQ}
 \VoceIndice{51}{185}{page19}{01}{A second measurement}{19}
-\VoceIndice{51}{258}{page21}{02}{Repeat or restart}{21}
+\VoceIndice{51}{258}{page21}{02}{Immediate and fresh readings}{21}
 \VoceIndice{51}{331}{page23}{03}{Agreement}{23}
 \VoceIndice{51}{404}{page25}{04}{Counting ones}{25}
 \VoceIndice{666}{185}{page27}{05}{Sampling uncertainty}{27}
-\VoceIndice{666}{258}{page29}{06}{A simulated record}{29}
+\VoceIndice{666}{258}{page29}{06}{Simulated counts}{29}
 \VoceIndice{666}{331}{page31}{07}{Dependence and precision}{31}
 \VoceIndice{666}{404}{page33}{08}{The two signs}{33}
 \end{PaginaACQ}
-\LectureNote{How can the same first outcome give different second readings?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 09, Part II, pages 19–34.}
+\LectureNote{A hundred independent preparations and a hundred immediate readings of one preparation both have mean count 25. The two variances are $18.75$ and $1875$.}{Use the three links on slide 20 to compare the joint probabilities of $11$. They are $1/4$, $1/16$ and zero.}{Module 09, Part II, pages 19–34.}
 \end{frame}
 
 % SLIDE [index3]
@@ -1348,9 +1348,9 @@
 \VoceIndice{666}{185}{page43}{05}{Sum and difference}{43}
 \VoceIndice{666}{258}{page45}{06}{The inverse of H}{45}
 \VoceIndice{666}{331}{page47}{07}{Gate order}{47}
-\VoceIndice{666}{404}{page49}{08}{The inverse phase gate}{49}
+\VoceIndice{666}{404}{page49}{08}{Reversing a circuit}{49}
 \end{PaginaACQ}
-\LectureNote{Which pair of gate columns preserves every norm?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 09, Part III, pages 35–50.}
+\LectureNote{The laboratory words XH and HX give the same direct probabilities from $\kk0$. Appending H distinguishes the two outputs.}{To reverse HSX, undo the final $X$ and then apply $S^\dagger$ and $H$. The laboratory word for the inverse is XDH.}{Module 09, Part III, pages 35–50.}
 \end{frame}
 
 % SLIDE [index4]
@@ -1368,7 +1368,7 @@
 \VoceIndice{666}{331}{page63}{07}{An adjustable phase}{63}
 \VoceIndice{666}{404}{page66}{08}{Phase ambiguity}{66}
 \end{PaginaACQ}
-\LectureNote{How does the meter change the rule for adding paths?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 09, Part IV, pages 51–67.}
+\LectureNote{For initial $\kk0$, the coherent circuits HH and HZH give final bits zero and one. Measuring between the Hadamards and ignoring the result gives a fair bit.}{The two candidate phases of slide 66 agree in cosine. Apply the inverse quarter turn to separate them by the sign of the sine.}{Module 09, Part IV, pages 51–67.}
 \end{frame}
 
 % SLIDE [index5]
@@ -1380,13 +1380,13 @@
 \VoceIndice{51}{185}{page68}{01}{Three settings}{68}
 \VoceIndice{51}{258}{page70}{02}{Reconstructing a state}{70}
 \VoceIndice{51}{331}{page72}{03}{The Bloch sphere}{72}
-\VoceIndice{51}{404}{page74}{04}{Finite observations}{74}
+\VoceIndice{51}{404}{page74}{04}{Sampling and phase}{74}
 \VoceIndice{666}{185}{page76}{05}{A real rotation}{76}
 \VoceIndice{666}{258}{page78}{06}{Stock as a probability}{78}
 \VoceIndice{666}{331}{page80}{07}{Precision in fish}{80}
 \VoceIndice{666}{404}{page82}{08}{A time-dependent angle}{82}
 \end{PaginaACQ}
-\LectureNote{How does an angle determine both the stock and its slope?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 09, Part V, pages 68–83.}
+\LectureNote{An angle of $\pi/3$ encodes 150 fish. It gives no growth if held fixed. The required initial angular speed on the principal branch is $\sqrt3/4$ radians per year.}{Compare 2700 runs for the local five-fish target with 3600 for a guarantee on standard deviation across all stocks.}{Module 09, Part V, pages 68–83.}
 \end{frame}
 
 % SLIDE [index6]
@@ -1399,11 +1399,11 @@
 \VoceIndice{51}{242}{page85}{02}{Normalising a pair}{85}
 \VoceIndice{51}{299}{page86}{03}{Four real columns}{86}
 \VoceIndice{51}{356}{page87}{04}{Removing a phase}{87}
-\VoceIndice{51}{413}{page88}{05}{Agreement without independence}{88}
+\VoceIndice{51}{413}{page88}{05}{Agreement under three protocols}{88}
 \VoceIndice{51}{470}{page89}{06}{Exactly one success}{89}
 \VoceIndice{51}{527}{page90}{07}{One preparation read repeatedly}{90}
 \VoceIndice{51}{584}{page91}{08}{Two unit columns}{91}
-\VoceIndice{666}{185}{page92}{09}{Relative or global?}{92}
+\VoceIndice{666}{185}{page92}{09}{Global and relative signs}{92}
 \VoceIndice{666}{242}{page93}{10}{Unequal amplitudes}{93}
 \VoceIndice{666}{299}{page94}{11}{Order visible at the detector}{94}
 \VoceIndice{666}{356}{page95}{12}{An inserted phase flip}{95}
@@ -1412,7 +1412,7 @@
 \VoceIndice{666}{527}{page98}{15}{A state from three differences}{98}
 \VoceIndice{666}{584}{page99}{16}{Matching the initial slope}{99}
 \end{PaginaACQ}
-\LectureNote{Which test catches a wrong phase or a reversed matrix product?}{Select a title to revisit the calculation. Ask for a prediction before opening the corresponding exercise.}{Module 09, Part VI, pages 84–99.}
+\LectureNote{The problems on slides 95 and 96 change different inputs of the lecture examples. The first changes the initial ket. The second changes the branch probabilities.}{Keep the matrix product and the wire order on separate lines in exercise 23. In exercise 32 distinguish $S$ from its inverse before interpreting the second reading.}{Module 09, Part VI, pages 84–99.}
 \end{frame}
 \renewcommand{\ParteCorrente}{READING GUIDE}\renewcommand{\NomeParte}{Bit}\renewcommand{\IndiceParte}{page3}
 \pdfbookmark[1]{Readings and source examples}{readings}
@@ -1426,8 +1426,8 @@
 \SourceRow{400}{IBM}{\href{\IBMb}{Watrous, circuit diagrams and operations}}{47}{Slide 47}
 \SourceRow{454}{Gate}{\href{\RYurl}{IBM Quantum, the y rotation and its half angle}}{76}{Slide 76}
 \SourceRow{508}{Lab}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/09/Laboratorio/README.md}{Module 09, single-qubit experiments and checks}}{54}{Slide 54}
-\SourceRow{562}{AMM 08}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/README.md}{De Corato, forward and inverse problems}}{78}{Slide 78}
-\Scrivi{52}{609}{19.5}{secondario}{Select a title for the source or a page number for the example. Further references appear in the teaching notes.}
+\SourceRow{562}{AMM 08}{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/08/Slide/Modulo_08/Modulo_08_en.pdf\#page=3}{De Corato, forward and inverse problems}}{78}{Slide 78}
+\Scrivi{52}{609}{19.5}{secondario}{Each title opens the source. The slide number returns to the corresponding example.}
 \end{PaginaACQ}
 \LectureNote{Lecture 14 provides the two complex pairs, the quarter-probability source and the baseline interference experiments. ACQ 02 and 03 develop the linear algebra and circuit conventions.}
 {The interactive experiments use ideal probabilities or explicitly simulated bits. No device calibration enters the numerical examples. The time-dependent model continues in Module 10.}

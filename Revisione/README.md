@@ -1,6 +1,6 @@
 # Course review
 
-The [second editorial reading](E00/README.md) starts from the edition after Module 07. The [Laplace pilot](E05/README.md), [complex numbers](E01/README.md), [first-order methods](E02/README.md), [Riccati equations and oscillations](E03/README.md), [linear systems](E04/README.md), [Euler’s method](E06/README.md), [physics-informed neural networks](E07/README.md) and [inverse problems](E08/README.md) give the current page pairs, answers and changes to the exercises. The registers below preserve the first reading.
+The [second editorial reading](E00/README.md) starts from the edition after Module 07. The [Laplace pilot](E05/README.md), [complex numbers](E01/README.md), [first-order methods](E02/README.md), [Riccati equations and oscillations](E03/README.md), [linear systems](E04/README.md), [Euler’s method](E06/README.md), [physics-informed neural networks](E07/README.md), [inverse problems](E08/README.md) and [single-qubit experiments](E09/README.md) give the current page pairs, answers and changes to the exercises. The registers below preserve the first reading.
 
 The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/7b505d50b97478c49a4127d2df0a8ea6dcb0ea69) is the reference for page numbers and findings. Keep the published course usable during the review. Each module has its own change set. Issues that affect more than one module stay visible here until the relevant material has been compared.
 
@@ -27,6 +27,7 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 - **07** · [Physics-informed neural networks](Modulo_07/README.md), with [128 page pairs](Modulo_07/pages.md), [56 study questions](Modulo_07/topics.md), meeting 12 and a repeat of all fifteen annual fits.
 
 - **08** · [Forward and inverse problems](E08/README.md), with [128 page pairs](E08/pages.md), [56 study questions](E08/topics.md), meeting 13, [four predictions](Confronti/inverse.md) and [checks between modules](Confronti/README.md).
+- **09** · [Quantum computing from first principles](E09/README.md), with [128 page pairs](E09/pages.md), [56 study questions](E09/topics.md), meeting 14, the three measurement protocols and the initial slope in the lake model.
 
 ## Reproducing the baseline
 

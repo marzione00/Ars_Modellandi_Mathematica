@@ -29,7 +29,7 @@
 \input{comune/grafici.tex}
 \input{comune/qubit.tex}
 \newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
-\hypersetup{pdftitle={AMM 09. Quantum computing from first principles. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\hypersetup{pdftitle={AMM 09. Quantum computing from first principles. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-GB},pdfstartview=FitH}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
@@ -108,7 +108,7 @@ In the ordered basis $\kk0,\kk1$ let $v=(a,b)^{\mathsf T}\ne0$ and $L=\sqrt{|a|^
  \kk\psi=\alpha\kk0+\beta\kk1,\qquad \alpha=a/L,\quad\beta=b/L,\qquad p_0=|\alpha|^2,\quad p_1=|\beta|^2.
 \]
 \lead{2\quad Name the sampling protocol}
-For $M$ independent preparations with $p=p_1$ and $K$ ones, the count is binomial. An immediate second measurement of the same system repeats its first result when no operation intervenes.
+For $M$ independent preparations with $p=p_1$, the count $K$ of ones is binomial. An ordered record with $k$ ones has probability $p^k(1-p)^{M-k}$. An immediate second measurement of the same system repeats its first result when no operation intervenes.
 \[
  \mathbb E[K]=Mp,\qquad \Var(K)=Mp(1-p),\qquad \operatorname{SD}(K/M)=\sqrt{p(1-p)/M}.
 \]
@@ -118,7 +118,7 @@ A wire with $X$ followed by $H$ acts by $HX$. The column vector sits to the righ
  X=\mq0110,\quad Z=\mq100{-1},\quad H=\frac1{\sqrt2}\mq111{-1},\quad S=\mq100i,\quad P(\phi)=\mq100{e^{i\phi}}.
 \]
 \lead{4\quad Identify the measurement}
-For $HP(\phi)H$ on zero, $p_1=(1-\cos\phi)/2$. For a general input define the contrasts as the probability of zero minus the probability of one after $H$, after $HS^\dagger$ and directly, respectively.
+For $HP(\phi)H$ on zero, $p_1=(1-\cos\phi)/2$. For a general input define the contrasts as the probability of zero minus the probability of one after $H$, after $S^\dagger$ followed by $H$ and directly, respectively.
 \[
  x+iy=2\bar\alpha\beta,\qquad z=|\alpha|^2-|\beta|^2,\qquad x^2+y^2+z^2=1\quad\text{for a pure state}.
 \]

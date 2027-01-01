@@ -52,3 +52,13 @@ button:disabled{opacity:.55;cursor:default}
 #laboratory select{max-width:100%}
 #trace td{font-size:clamp(9px,2.63vw,13px)}
 }
+
+#study.attempt .feature{grid-template-columns:1fr}
+#study.attempt article{max-width:49rem}
+#study figure[hidden]{display:none}
+#laboratory td,#laboratory th{font-variant-numeric:tabular-nums}
+@media(max-width:480px){
+ #laboratory table{width:100%;table-layout:fixed}
+ #laboratory :is(td,th){font-size:clamp(.65rem,2.85vw,.85rem);padding:7px 1px;overflow-wrap:anywhere}
+ #laboratory .controls label{max-width:100%}
+}

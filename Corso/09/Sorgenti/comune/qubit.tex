@@ -227,10 +227,10 @@
 \draw[secondario,->](100.000,148.000)--(100.000,24.000);
 \node[anchor=west,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (182.000,87.000) {Re};
 \node[anchor=east,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (94.000,24.000) {Im};
-\draw[azzurro,->,line width=1.35pt](100.000,87.000)--(138.220,87.000);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (144.220,80.000) {$\alpha$};
-\draw[ambra,->,line width=1.35pt](100.000,87.000)--(100.000,48.780);
-\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (106.000,41.780) {$i\alpha$};
+\draw[azzurro,->,line width=1.35pt](100.000,87.000)--(140.406,87.000);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (146.406,80.000) {$\alpha$};
+\draw[ambra,->,line width=1.35pt](100.000,87.000)--(100.000,46.594);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (106.000,39.594) {$i\alpha$};
 \draw[pianoTeorico,dashed](119.600,67.400)--(119.600,87.000);
 \draw[pianoTeorico,dashed](119.600,67.400)--(100.000,67.400);
 \draw[pianoTeorico,->,line width=1.35pt](100.000,87.000)--(119.600,67.400);
@@ -1374,6 +1374,7 @@
 \draw[secondario,line width=.65pt](28.000,22.000)--(28.000,125.000);
 \draw[azzurro,line width=1.5pt](28.000,73.500)--(29.400,76.195)--(30.800,78.883)--(32.200,81.556)--(33.600,84.207)--(35.000,86.829)--(36.400,89.414)--(37.800,91.956)--(39.200,94.447)--(40.600,96.881)--(42.000,99.250)--(43.400,101.549)--(44.800,103.771)--(46.200,105.910)--(47.600,107.960)--(49.000,109.916)--(50.400,111.772)--(51.800,113.523)--(53.200,115.164)--(54.600,116.692)--(56.000,118.100)--(57.400,119.387)--(58.800,120.548)--(60.200,121.579)--(61.600,122.479)--(63.000,123.245)--(64.400,123.875)--(65.800,124.366)--(67.200,124.718)--(68.600,124.929)--(70.000,125.000)--(71.400,124.929)--(72.800,124.718)--(74.200,124.366)--(75.600,123.875)--(77.000,123.245)--(78.400,122.479)--(79.800,121.579)--(81.200,120.548)--(82.600,119.387)--(84.000,118.100)--(85.400,116.692)--(86.800,115.164)--(88.200,113.523)--(89.600,111.772)--(91.000,109.916)--(92.400,107.960)--(93.800,105.910)--(95.200,103.771)--(96.600,101.549)--(98.000,99.250)--(99.400,96.881)--(100.800,94.447)--(102.200,91.956)--(103.600,89.414)--(105.000,86.829)--(106.400,84.207)--(107.800,81.556)--(109.200,78.883)--(110.600,76.195)--(112.000,73.500)--(113.400,70.805)--(114.800,68.117)--(116.200,65.444)--(117.600,62.793)--(119.000,60.171)--(120.400,57.586)--(121.800,55.044)--(123.200,52.553)--(124.600,50.119)--(126.000,47.750)--(127.400,45.451)--(128.800,43.229)--(130.200,41.090)--(131.600,39.040)--(133.000,37.084)--(134.400,35.228)--(135.800,33.477)--(137.200,31.836)--(138.600,30.308)--(140.000,28.900)--(141.400,27.613)--(142.800,26.452)--(144.200,25.421)--(145.600,24.521)--(147.000,23.755)--(148.400,23.125)--(149.800,22.634)--(151.200,22.282)--(152.600,22.071)--(154.000,22.000)--(155.400,22.071)--(156.800,22.282)--(158.200,22.634)--(159.600,23.125)--(161.000,23.755)--(162.400,24.521)--(163.800,25.421)--(165.200,26.452)--(166.600,27.613)--(168.000,28.900)--(169.400,30.308)--(170.800,31.836)--(172.200,33.477)--(173.600,35.228)--(175.000,37.084)--(176.400,39.040)--(177.800,41.090)--(179.200,43.229)--(180.600,45.451)--(182.000,47.750)--(183.400,50.119)--(184.800,52.553)--(186.200,55.044)--(187.600,57.586)--(189.000,60.171)--(190.400,62.793)--(191.800,65.444)--(193.200,68.117)--(194.600,70.805)--(196.000,73.500);
 \draw[secondario,dashed,line width=.8pt](28.000,118.100)--(196.000,118.100);
+\draw[secondario,dashed,line width=.8pt](28.000,28.900)--(196.000,28.900);
 \fill[ambra](56.000,118.100) circle[radius=2.25pt];
 \fill[ambra](168.000,28.900) circle[radius=2.25pt];
 \end{tikzpicture}}
@@ -1669,7 +1670,7 @@
 \expandafter\def\csname grafico@s79\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {SD in fish at quarter and half capacity};
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {SD in fish at 150 and 300 fish};
 \node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Number of fresh runs};
 \draw[griglia,line width=.6pt](28.000,22.000)--(28.000,125.000);
 \node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (28.000,134.000) {$1000$};
@@ -1741,4 +1742,632 @@
 \draw[azzurro,line width=1.5pt](28.000,110.286)--(29.400,109.732)--(30.800,109.173)--(32.200,108.610)--(33.600,108.042)--(35.000,107.470)--(36.400,106.893)--(37.800,106.312)--(39.200,105.726)--(40.600,105.136)--(42.000,104.542)--(43.400,103.943)--(44.800,103.340)--(46.200,102.733)--(47.600,102.121)--(49.000,101.506)--(50.400,100.886)--(51.800,100.262)--(53.200,99.634)--(54.600,99.003)--(56.000,98.367)--(57.400,97.727)--(58.800,97.084)--(60.200,96.437)--(61.600,95.786)--(63.000,95.131)--(64.400,94.473)--(65.800,93.811)--(67.200,93.146)--(68.600,92.477)--(70.000,91.806)--(71.400,91.130)--(72.800,90.452)--(74.200,89.771)--(75.600,89.086)--(77.000,88.398)--(78.400,87.708)--(79.800,87.015)--(81.200,86.319)--(82.600,85.620)--(84.000,84.919)--(85.400,84.215)--(86.800,83.509)--(88.200,82.801)--(89.600,82.090)--(91.000,81.378)--(92.400,80.663)--(93.800,79.946)--(95.200,79.227)--(96.600,78.507)--(98.000,77.785)--(99.400,77.061)--(100.800,76.336)--(102.200,75.609)--(103.600,74.881)--(105.000,74.152)--(106.400,73.422)--(107.800,72.691)--(109.200,71.959)--(110.600,71.226)--(112.000,70.492)--(113.400,69.758)--(114.800,69.023)--(116.200,68.288)--(117.600,67.553)--(119.000,66.817)--(120.400,66.082)--(121.800,65.346)--(123.200,64.610)--(124.600,63.875)--(126.000,63.140)--(127.400,62.405)--(128.800,61.671)--(130.200,60.938)--(131.600,60.205)--(133.000,59.473)--(134.400,58.742)--(135.800,58.012)--(137.200,57.283)--(138.600,56.555)--(140.000,55.829)--(141.400,55.104)--(142.800,54.381)--(144.200,53.659)--(145.600,52.939)--(147.000,52.220)--(148.400,51.504)--(149.800,50.789)--(151.200,50.077)--(152.600,49.367)--(154.000,48.659)--(155.400,47.953)--(156.800,47.250)--(158.200,46.549)--(159.600,45.851)--(161.000,45.155)--(162.400,44.462)--(163.800,43.773)--(165.200,43.086)--(166.600,42.402)--(168.000,41.721)--(169.400,41.043)--(170.800,40.368)--(172.200,39.697)--(173.600,39.029)--(175.000,38.364)--(176.400,37.703)--(177.800,37.045)--(179.200,36.391)--(180.600,35.741)--(182.000,35.094)--(183.400,34.452)--(184.800,33.813)--(186.200,33.178)--(187.600,32.546)--(189.000,31.919)--(190.400,31.296)--(191.800,30.677)--(193.200,30.062)--(194.600,29.451)--(196.000,28.845);
 \draw[ambra,line width=1.5pt,dashed](28.000,110.286)--(29.400,109.734)--(30.800,109.182)--(32.200,108.630)--(33.600,108.079)--(35.000,107.527)--(36.400,106.975)--(37.800,106.423)--(39.200,105.871)--(40.600,105.320)--(42.000,104.768)--(43.400,104.216)--(44.800,103.664)--(46.200,103.112)--(47.600,102.561)--(49.000,102.009)--(50.400,101.457)--(51.800,100.905)--(53.200,100.354)--(54.600,99.802)--(56.000,99.250)--(57.400,98.698)--(58.800,98.146)--(60.200,97.595)--(61.600,97.043)--(63.000,96.491)--(64.400,95.939)--(65.800,95.388)--(67.200,94.836)--(68.600,94.284)--(70.000,93.732)--(71.400,93.180)--(72.800,92.629)--(74.200,92.077)--(75.600,91.525)--(77.000,90.973)--(78.400,90.421)--(79.800,89.870)--(81.200,89.318)--(82.600,88.766)--(84.000,88.214)--(85.400,87.662)--(86.800,87.111)--(88.200,86.559)--(89.600,86.007)--(91.000,85.455)--(92.400,84.904)--(93.800,84.352)--(95.200,83.800)--(96.600,83.248)--(98.000,82.696)--(99.400,82.145)--(100.800,81.593)--(102.200,81.041)--(103.600,80.489)--(105.000,79.938)--(106.400,79.386)--(107.800,78.834)--(109.200,78.282)--(110.600,77.730)--(112.000,77.179)--(113.400,76.627)--(114.800,76.075)--(116.200,75.523)--(117.600,74.971)--(119.000,74.420)--(120.400,73.868)--(121.800,73.316)--(123.200,72.764)--(124.600,72.213)--(126.000,71.661)--(127.400,71.109)--(128.800,70.557)--(130.200,70.005)--(131.600,69.454)--(133.000,68.902)--(134.400,68.350)--(135.800,67.798)--(137.200,67.246)--(138.600,66.695)--(140.000,66.143)--(141.400,65.591)--(142.800,65.039)--(144.200,64.487)--(145.600,63.936)--(147.000,63.384)--(148.400,62.832)--(149.800,62.280)--(151.200,61.729)--(152.600,61.177)--(154.000,60.625)--(155.400,60.073)--(156.800,59.521)--(158.200,58.970)--(159.600,58.418)--(161.000,57.866)--(162.400,57.314)--(163.800,56.763)--(165.200,56.211)--(166.600,55.659)--(168.000,55.107)--(169.400,54.555)--(170.800,54.004)--(172.200,53.452)--(173.600,52.900)--(175.000,52.348)--(176.400,51.796)--(177.800,51.245)--(179.200,50.693)--(180.600,50.141)--(182.000,49.589)--(183.400,49.037)--(184.800,48.486)--(186.200,47.934)--(187.600,47.382)--(189.000,46.830)--(190.400,46.279)--(191.800,45.727)--(193.200,45.175)--(194.600,44.623)--(196.000,44.071);
 \fill[ambra](28.000,110.286) circle[radius=2.25pt];
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s82\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Eight recorded bits};
+\draw[griglia,line width=.75pt](2.000,27.167)--(202.000,27.167);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,46.833) {Trials 1 to 4};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,46.833) {0010};
+\draw[griglia,line width=.75pt](2.000,66.833)--(202.000,66.833);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,86.500) {Trials 5 to 8};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,86.500) {1000};
+\draw[griglia,line width=.75pt](2.000,106.500)--(202.000,106.500);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,126.167) {Number of trials};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,126.167) {8};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s83\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Measurement probabilities};
+\draw[griglia,line width=.7pt](28.000,129.000)--(199.000,129.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,129.000) {$0$};
+\draw[griglia,line width=.7pt](28.000,82.500)--(199.000,82.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,82.500) {$0.5$};
+\draw[griglia,line width=.7pt](28.000,36.000)--(199.000,36.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,36.000) {$1$};
+\fill[azzurro](51.800,118.667) rectangle (89.200,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (70.500,107.667) {$0.111$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (70.500,142.000) {Zero};
+\fill[ambra](136.800,46.333) rectangle (174.200,129.000);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (155.500,35.333) {$0.889$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (155.500,142.000) {One};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s84\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {The lower amplitude};
+\draw[griglia,line width=.8pt] (100,87) circle[radius=49pt];
+\draw[secondario,->](25.000,87.000)--(176.000,87.000);
+\draw[secondario,->](100.000,148.000)--(100.000,24.000);
+\node[anchor=west,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (182.000,87.000) {Re};
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (94.000,24.000) {Im};
+\draw[azzurro,dashed](132.667,103.333)--(132.667,87.000);
+\draw[azzurro,dashed](132.667,103.333)--(100.000,103.333);
+\draw[azzurro,->,line width=1.35pt](100.000,87.000)--(132.667,103.333);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (138.667,110.333) {$(2-i)/3$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s85\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Allowed real amplitudes};
+\draw[griglia,line width=.8pt] (100,87) circle[radius=49pt];
+\draw[secondario,->](25.000,87.000)--(176.000,87.000);
+\draw[secondario,->](100.000,148.000)--(100.000,24.000);
+\node[anchor=west,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (182.000,87.000) {$\alpha$};
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (94.000,24.000) {$\beta$};
+\draw[azzurro,dashed](139.200,57.600)--(139.200,87.000);
+\draw[azzurro,dashed](139.200,57.600)--(100.000,57.600);
+\draw[azzurro,->,line width=1.35pt](100.000,87.000)--(139.200,57.600);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (145.200,50.600) {$+$};
+\draw[ambra,dashed](139.200,116.400)--(139.200,87.000);
+\draw[ambra,dashed](139.200,116.400)--(100.000,116.400);
+\draw[ambra,->,line width=1.35pt](100.000,87.000)--(139.200,116.400);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (145.200,123.400) {$-$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s86\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {After normalisation};
+\draw[griglia,line width=.7pt](28.000,129.000)--(199.000,129.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,129.000) {$0$};
+\draw[griglia,line width=.7pt](28.000,82.500)--(199.000,82.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,82.500) {$0.5$};
+\draw[griglia,line width=.7pt](28.000,36.000)--(199.000,36.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,36.000) {$1$};
+\fill[azzurro](51.800,98.000) rectangle (89.200,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (70.500,87.000) {$0.333$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (70.500,142.000) {Upper};
+\fill[ambra](136.800,67.000) rectangle (174.200,129.000);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (155.500,56.000) {$0.667$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (155.500,142.000) {Lower};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s87\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Ratio before and after the swap};
+\draw[griglia,line width=.8pt] (100,87) circle[radius=49pt];
+\draw[secondario,->](25.000,87.000)--(176.000,87.000);
+\draw[secondario,->](100.000,148.000)--(100.000,24.000);
+\node[anchor=west,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (182.000,87.000) {Re};
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (94.000,24.000) {Im};
+\draw[azzurro,->,line width=1.35pt](100.000,87.000)--(100.000,136.000);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (106.000,143.000) {$-i$};
+\draw[ambra,->,line width=1.35pt](100.000,87.000)--(100.000,38.000);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (106.000,31.000) {$i$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s88\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Four normalised columns};
+\draw[griglia,line width=.8pt] (100,87) circle[radius=49pt];
+\draw[secondario,->](25.000,87.000)--(176.000,87.000);
+\draw[secondario,->](100.000,148.000)--(100.000,24.000);
+\node[anchor=west,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (182.000,87.000) {$\alpha$};
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (94.000,24.000) {$\beta$};
+\draw[azzurro,dashed](142.435,62.500)--(142.435,87.000);
+\draw[azzurro,dashed](142.435,62.500)--(100.000,62.500);
+\draw[azzurro,->,line width=1.35pt](100.000,87.000)--(142.435,62.500);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (148.435,55.500) {$A$};
+\draw[ambra,dashed](142.435,111.500)--(142.435,87.000);
+\draw[ambra,dashed](142.435,111.500)--(100.000,111.500);
+\draw[ambra,->,line width=1.35pt](100.000,87.000)--(142.435,111.500);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (148.435,118.500) {$B$};
+\draw[pianoTeorico,dashed](57.565,111.500)--(57.565,87.000);
+\draw[pianoTeorico,dashed](57.565,111.500)--(100.000,111.500);
+\draw[pianoTeorico,->,line width=1.35pt](100.000,87.000)--(57.565,111.500);
+\node[anchor=east,text=pianoTeorico,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (51.565,118.500) {$-A$};
+\draw[chiaro,dashed](57.565,62.500)--(57.565,87.000);
+\draw[chiaro,dashed](57.565,62.500)--(100.000,62.500);
+\draw[chiaro,->,line width=1.35pt](100.000,87.000)--(57.565,62.500);
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (51.565,55.500) {$-B$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s89\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Multiplication by $-i$};
+\draw[griglia,line width=.75pt](2.000,27.125)--(202.000,27.125);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,41.875) {Upper entry};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,41.875) {$i/\sqrt2$};
+\draw[griglia,line width=.75pt](2.000,56.875)--(202.000,56.875);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,71.625) {Lower entry};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,71.625) {$-1/\sqrt2$};
+\draw[griglia,line width=.75pt](2.000,86.625)--(202.000,86.625);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {New upper};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,101.375) {$1/\sqrt2$};
+\draw[griglia,line width=.75pt](2.000,116.375)--(202.000,116.375);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,131.125) {New lower};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,131.125) {$i/\sqrt2$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s90\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Immediate repeat};
+\draw[griglia,line width=.7pt](28.000,129.000)--(199.000,129.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,129.000) {$0$};
+\draw[griglia,line width=.7pt](28.000,82.500)--(199.000,82.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,82.500) {$0.5$};
+\draw[griglia,line width=.7pt](28.000,36.000)--(199.000,36.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,36.000) {$1$};
+\fill[azzurro](51.800,73.200) rectangle (89.200,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (70.500,62.200) {$0.6$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (70.500,142.000) {00};
+\fill[ambra](136.800,91.800) rectangle (174.200,129.000);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (155.500,80.800) {$0.4$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (155.500,142.000) {11};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s91\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Independent preparations};
+\draw[griglia,line width=.7pt](28.000,129.000)--(199.000,129.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,129.000) {$0$};
+\draw[griglia,line width=.7pt](28.000,82.500)--(199.000,82.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,82.500) {$0.5$};
+\draw[griglia,line width=.7pt](28.000,36.000)--(199.000,36.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,36.000) {$1$};
+\fill[azzurro](39.900,95.520) rectangle (58.600,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (49.250,84.520) {$0.36$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (49.250,142.000) {00};
+\fill[ambra](82.400,106.680) rectangle (101.100,129.000);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (91.750,95.680) {$0.24$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (91.750,142.000) {01};
+\fill[pianoTeorico](124.900,106.680) rectangle (143.600,129.000);
+\node[anchor=center,text=pianoTeorico,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (134.250,95.680) {$0.24$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (134.250,142.000) {10};
+\fill[azzurro](167.400,114.120) rectangle (186.100,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (176.750,103.120) {$0.16$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (176.750,142.000) {11};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s92\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Number of successes in three runs};
+\draw[griglia,line width=.7pt](28.000,129.000)--(199.000,129.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,129.000) {$0$};
+\draw[griglia,line width=.7pt](28.000,82.500)--(199.000,82.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,82.500) {$0.25$};
+\draw[griglia,line width=.7pt](28.000,36.000)--(199.000,36.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,36.000) {$0.5$};
+\fill[azzurro](39.900,50.531) rectangle (58.600,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (49.250,39.531) {$0.422$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (49.250,142.000) {0};
+\fill[ambra](82.400,50.531) rectangle (101.100,129.000);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (91.750,39.531) {$0.422$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (91.750,142.000) {1};
+\fill[pianoTeorico](124.900,102.844) rectangle (143.600,129.000);
+\node[anchor=center,text=pianoTeorico,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (134.250,91.844) {$0.141$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (134.250,142.000) {2};
+\fill[azzurro](167.400,126.094) rectangle (186.100,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (176.750,115.094) {$0.016$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (176.750,142.000) {3};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s93\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Non-overlapping blocks};
+\draw[griglia,line width=.75pt](2.000,27.167)--(202.000,27.167);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,46.833) {First 100};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,46.833) {29 ones};
+\draw[griglia,line width=.75pt](2.000,66.833)--(202.000,66.833);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,86.500) {First 400};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,86.500) {108 ones};
+\draw[griglia,line width=.75pt](2.000,106.500)--(202.000,106.500);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,126.167) {Trials 101 to 400};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,126.167) {79 ones};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s94\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {A hundred readings};
+\draw[griglia,line width=.75pt](2.000,27.167)--(202.000,27.167);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,46.833) {Protocol};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,46.833) {Count variance};
+\draw[griglia,line width=.75pt](2.000,66.833)--(202.000,66.833);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,86.500) {One preparation};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,86.500) {1875};
+\draw[griglia,line width=.75pt](2.000,106.500)--(202.000,106.500);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,126.167) {Fresh preparations};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,126.167) {18.75};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s95\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {An ordered record};
+\draw[griglia,line width=.75pt](2.000,27.167)--(202.000,27.167);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,46.833) {Readings};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,46.833) {00111};
+\draw[griglia,line width=.75pt](2.000,66.833)--(202.000,66.833);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,86.500) {Plus source};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,86.500) {$1/32$};
+\draw[griglia,line width=.75pt](2.000,106.500)--(202.000,106.500);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,126.167) {Minus source};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,126.167) {$1/32$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s96\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Repeated applications};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,49.500) {$\kk0$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,49.500) {$\kk1$};
+\draw[secondario,line width=.95pt](37.000,49.500)--(88.000,49.500);
+\draw[azzurro,line width=.95pt](88.000,37.500) rectangle (112.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,49.500) {$U$};
+\draw[secondario,->,line width=.95pt](112.000,49.500)--(163.000,49.500);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,100.500) {$\kk1$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,100.500) {$-\kk0$};
+\draw[secondario,line width=.95pt](37.000,100.500)--(88.000,100.500);
+\draw[azzurro,line width=.95pt](88.000,88.500) rectangle (112.000,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,100.500) {$U$};
+\draw[secondario,->,line width=.95pt](112.000,100.500)--(163.000,100.500);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9.1}{10.7}\selectfont}] at (102.000,146.000) {$U^2=-I$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s97\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Probability of one};
+\draw[griglia,line width=.7pt](28.000,129.000)--(199.000,129.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,129.000) {$0$};
+\draw[griglia,line width=.7pt](28.000,82.500)--(199.000,82.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,82.500) {$0.5$};
+\draw[griglia,line width=.7pt](28.000,36.000)--(199.000,36.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,36.000) {$1$};
+\fill[azzurro](43.867,69.480) rectangle (68.800,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (56.333,58.480) {$0.64$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (56.333,142.000) {Input};
+\fill[ambra](100.533,95.520) rectangle (125.467,129.000);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (113.000,84.520) {$0.36$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (113.000,142.000) {One X};
+\fill[pianoTeorico](157.200,69.480) rectangle (182.133,129.000);
+\node[anchor=center,text=pianoTeorico,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (169.667,58.480) {$0.64$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (169.667,142.000) {Two X};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s98\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Action on two inputs};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,49.500) {$\kk1$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,49.500) {$-\kk1$};
+\draw[secondario,line width=.95pt](37.000,49.500)--(88.000,49.500);
+\draw[ambra,line width=.95pt](88.000,37.500) rectangle (112.000,61.500);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,49.500) {$Z$};
+\draw[secondario,->,line width=.95pt](112.000,49.500)--(163.000,49.500);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,100.500) {$\kk+$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,100.500) {$\kk-$};
+\draw[secondario,line width=.95pt](37.000,100.500)--(88.000,100.500);
+\draw[ambra,line width=.95pt](88.000,88.500) rectangle (112.000,112.500);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,100.500) {$Z$};
+\draw[secondario,->,line width=.95pt](112.000,100.500)--(163.000,100.500);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9.1}{10.7}\selectfont}] at (102.000,146.000) {Only the second state changes};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s99\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Hadamard output probabilities};
+\draw[griglia,line width=.7pt](28.000,129.000)--(199.000,129.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,129.000) {$0$};
+\draw[griglia,line width=.7pt](28.000,82.500)--(199.000,82.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,82.500) {$0.5$};
+\draw[griglia,line width=.7pt](28.000,36.000)--(199.000,36.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,36.000) {$1$};
+\fill[azzurro](51.800,37.860) rectangle (89.200,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (70.500,26.860) {$0.98$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (70.500,142.000) {Zero};
+\fill[ambra](136.800,127.140) rectangle (174.200,129.000);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (155.500,116.140) {$0.02$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (155.500,142.000) {One};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s100\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {The extra Hadamard};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,49.500) {$\kk0$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,49.500) {$\kk1$};
+\draw[secondario,line width=.95pt](37.000,49.500)--(49.000,49.500);
+\draw[azzurro,line width=.95pt](49.000,37.500) rectangle (73.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (61.000,49.500) {$X$};
+\draw[secondario,line width=.95pt](73.000,49.500)--(88.000,49.500);
+\draw[azzurro,line width=.95pt](88.000,37.500) rectangle (112.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,49.500) {$H$};
+\draw[secondario,line width=.95pt](112.000,49.500)--(127.000,49.500);
+\draw[azzurro,line width=.95pt](127.000,37.500) rectangle (151.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (139.000,49.500) {$H$};
+\draw[secondario,->,line width=.95pt](151.000,49.500)--(163.000,49.500);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,100.500) {$\kk0$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,100.500) {$\kk0$};
+\draw[secondario,line width=.95pt](37.000,100.500)--(49.000,100.500);
+\draw[azzurro,line width=.95pt](49.000,88.500) rectangle (73.000,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (61.000,100.500) {$H$};
+\draw[secondario,line width=.95pt](73.000,100.500)--(88.000,100.500);
+\draw[azzurro,line width=.95pt](88.000,88.500) rectangle (112.000,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,100.500) {$X$};
+\draw[secondario,line width=.95pt](112.000,100.500)--(127.000,100.500);
+\draw[azzurro,line width=.95pt](127.000,88.500) rectangle (151.000,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (139.000,100.500) {$H$};
+\draw[secondario,->,line width=.95pt](151.000,100.500)--(163.000,100.500);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9.1}{10.7}\selectfont}] at (102.000,146.000) {Read from left to right};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s101\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Original and inverse sequences};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,49.500) {$\kk\psi$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,49.500) {$v$};
+\draw[secondario,line width=.95pt](37.000,49.500)--(49.000,49.500);
+\draw[azzurro,line width=.95pt](49.000,37.500) rectangle (73.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (61.000,49.500) {$H$};
+\draw[secondario,line width=.95pt](73.000,49.500)--(88.000,49.500);
+\draw[ambra,line width=.95pt](88.000,37.500) rectangle (112.000,61.500);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,49.500) {$S$};
+\draw[secondario,line width=.95pt](112.000,49.500)--(127.000,49.500);
+\draw[azzurro,line width=.95pt](127.000,37.500) rectangle (151.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (139.000,49.500) {$X$};
+\draw[secondario,->,line width=.95pt](151.000,49.500)--(163.000,49.500);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,100.500) {$v$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,100.500) {$\kk\psi$};
+\draw[secondario,line width=.95pt](37.000,100.500)--(49.000,100.500);
+\draw[azzurro,line width=.95pt](49.000,88.500) rectangle (73.000,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (61.000,100.500) {$X$};
+\draw[secondario,line width=.95pt](73.000,100.500)--(88.000,100.500);
+\draw[ambra,line width=.95pt](88.000,88.500) rectangle (112.000,112.500);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,100.500) {$S^\dagger$};
+\draw[secondario,line width=.95pt](112.000,100.500)--(127.000,100.500);
+\draw[azzurro,line width=.95pt](127.000,88.500) rectangle (151.000,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (139.000,100.500) {$H$};
+\draw[secondario,->,line width=.95pt](151.000,100.500)--(163.000,100.500);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9.1}{10.7}\selectfont}] at (102.000,146.000) {$D=S^\dagger$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s102\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Input ket one};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,49.500) {$\kk1$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,49.500) {$\kk1$};
+\draw[secondario,line width=.95pt](37.000,49.500)--(49.000,49.500);
+\draw[azzurro,line width=.95pt](49.000,37.500) rectangle (73.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (61.000,49.500) {$H$};
+\draw[secondario,line width=.95pt](73.000,49.500)--(88.000,49.500);
+\draw[azzurro,line width=.95pt](88.000,37.500) rectangle (112.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,49.500) {$I$};
+\draw[secondario,line width=.95pt](112.000,49.500)--(127.000,49.500);
+\draw[azzurro,line width=.95pt](127.000,37.500) rectangle (151.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (139.000,49.500) {$H$};
+\draw[secondario,->,line width=.95pt](151.000,49.500)--(163.000,49.500);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,100.500) {$\kk1$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,100.500) {$\kk0$};
+\draw[secondario,line width=.95pt](37.000,100.500)--(49.000,100.500);
+\draw[azzurro,line width=.95pt](49.000,88.500) rectangle (73.000,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (61.000,100.500) {$H$};
+\draw[secondario,line width=.95pt](73.000,100.500)--(88.000,100.500);
+\draw[ambra,line width=.95pt](88.000,88.500) rectangle (112.000,112.500);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,100.500) {$Z$};
+\draw[secondario,line width=.95pt](112.000,100.500)--(127.000,100.500);
+\draw[azzurro,line width=.95pt](127.000,88.500) rectangle (151.000,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (139.000,100.500) {$H$};
+\draw[secondario,->,line width=.95pt](151.000,100.500)--(163.000,100.500);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9.1}{10.7}\selectfont}] at (102.000,146.000) {Compare with slide 54};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s103\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {Interchanging X and Z};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,49.500) {$\kk+$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,49.500) {$\kk-$};
+\draw[secondario,line width=.95pt](37.000,49.500)--(49.000,49.500);
+\draw[azzurro,line width=.95pt](49.000,37.500) rectangle (73.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (61.000,49.500) {$H$};
+\draw[secondario,line width=.95pt](73.000,49.500)--(88.000,49.500);
+\draw[azzurro,line width=.95pt](88.000,37.500) rectangle (112.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,49.500) {$X$};
+\draw[secondario,line width=.95pt](112.000,49.500)--(127.000,49.500);
+\draw[azzurro,line width=.95pt](127.000,37.500) rectangle (151.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (139.000,49.500) {$H$};
+\draw[secondario,->,line width=.95pt](151.000,49.500)--(163.000,49.500);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,100.500) {$\kk+$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,100.500) {$\kk-$};
+\draw[secondario,line width=.95pt](37.000,100.500)--(88.000,100.500);
+\draw[ambra,line width=.95pt](88.000,88.500) rectangle (112.000,112.500);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (100.000,100.500) {$Z$};
+\draw[secondario,->,line width=.95pt](112.000,100.500)--(163.000,100.500);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9.1}{10.7}\selectfont}] at (102.000,146.000) {$HXH=Z$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s104\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {All zeros under source B};
+\draw[griglia,line width=.75pt](2.000,27.167)--(202.000,27.167);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,46.833) {Six trials};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,46.833) {$1/64$};
+\draw[griglia,line width=.75pt](2.000,66.833)--(202.000,66.833);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,86.500) {Threshold};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,86.500) {$1/100$};
+\draw[griglia,line width=.75pt](2.000,106.500)--(202.000,106.500);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,126.167) {Seven trials};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,126.167) {$1/128$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s105\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Probability of a final one};
+\draw[griglia,line width=.75pt](2.000,27.125)--(202.000,27.125);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,41.875) {First bit};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,41.875) {Weighted term};
+\draw[griglia,line width=.75pt](2.000,56.875)--(202.000,56.875);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,71.625) {Zero};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,71.625) {$0.8/2$};
+\draw[griglia,line width=.75pt](2.000,86.625)--(202.000,86.625);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {One};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,101.375) {$0.2/2$};
+\draw[griglia,line width=.75pt](2.000,116.375)--(202.000,116.375);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,131.125) {Total};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,131.125) {$1/2$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s106\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Probability of one};
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Probability of inserting a meter};
+\draw[griglia,line width=.6pt](28.000,22.000)--(28.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (28.000,134.000) {$0$};
+\draw[griglia,line width=.6pt](88.480,22.000)--(88.480,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (88.480,134.000) {$0.36$};
+\draw[griglia,line width=.6pt](196.000,22.000)--(196.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (196.000,134.000) {$1$};
+\draw[griglia,line width=.6pt](28.000,125.000)--(196.000,125.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,125.000) {$0$};
+\draw[griglia,line width=.6pt](28.000,87.920)--(196.000,87.920);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,87.920) {$0.18$};
+\draw[griglia,line width=.6pt](28.000,22.000)--(196.000,22.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,22.000) {$0.5$};
+\draw[secondario,line width=.65pt](28.000,125.000)--(196.000,125.000);
+\draw[secondario,line width=.65pt](28.000,22.000)--(28.000,125.000);
+\draw[azzurro,line width=1.5pt](28.000,125.000)--(29.400,124.142)--(30.800,123.283)--(32.200,122.425)--(33.600,121.567)--(35.000,120.708)--(36.400,119.850)--(37.800,118.992)--(39.200,118.133)--(40.600,117.275)--(42.000,116.417)--(43.400,115.558)--(44.800,114.700)--(46.200,113.842)--(47.600,112.983)--(49.000,112.125)--(50.400,111.267)--(51.800,110.408)--(53.200,109.550)--(54.600,108.692)--(56.000,107.833)--(57.400,106.975)--(58.800,106.117)--(60.200,105.258)--(61.600,104.400)--(63.000,103.542)--(64.400,102.683)--(65.800,101.825)--(67.200,100.967)--(68.600,100.108)--(70.000,99.250)--(71.400,98.392)--(72.800,97.533)--(74.200,96.675)--(75.600,95.817)--(77.000,94.958)--(78.400,94.100)--(79.800,93.242)--(81.200,92.383)--(82.600,91.525)--(84.000,90.667)--(85.400,89.808)--(86.800,88.950)--(88.200,88.092)--(89.600,87.233)--(91.000,86.375)--(92.400,85.517)--(93.800,84.658)--(95.200,83.800)--(96.600,82.942)--(98.000,82.083)--(99.400,81.225)--(100.800,80.367)--(102.200,79.508)--(103.600,78.650)--(105.000,77.792)--(106.400,76.933)--(107.800,76.075)--(109.200,75.217)--(110.600,74.358)--(112.000,73.500)--(113.400,72.642)--(114.800,71.783)--(116.200,70.925)--(117.600,70.067)--(119.000,69.208)--(120.400,68.350)--(121.800,67.492)--(123.200,66.633)--(124.600,65.775)--(126.000,64.917)--(127.400,64.058)--(128.800,63.200)--(130.200,62.342)--(131.600,61.483)--(133.000,60.625)--(134.400,59.767)--(135.800,58.908)--(137.200,58.050)--(138.600,57.192)--(140.000,56.333)--(141.400,55.475)--(142.800,54.617)--(144.200,53.758)--(145.600,52.900)--(147.000,52.042)--(148.400,51.183)--(149.800,50.325)--(151.200,49.467)--(152.600,48.608)--(154.000,47.750)--(155.400,46.892)--(156.800,46.033)--(158.200,45.175)--(159.600,44.317)--(161.000,43.458)--(162.400,42.600)--(163.800,41.742)--(165.200,40.883)--(166.600,40.025)--(168.000,39.167)--(169.400,38.308)--(170.800,37.450)--(172.200,36.592)--(173.600,35.733)--(175.000,34.875)--(176.400,34.017)--(177.800,33.158)--(179.200,32.300)--(180.600,31.442)--(182.000,30.583)--(183.400,29.725)--(184.800,28.867)--(186.200,28.008)--(187.600,27.150)--(189.000,26.292)--(190.400,25.433)--(191.800,24.575)--(193.200,23.717)--(194.600,22.858)--(196.000,22.000);
+\fill[ambra](88.480,87.920) circle[radius=2.25pt];
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s107\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {A phase of 120 degrees};
+\draw[griglia,line width=.7pt](28.000,129.000)--(199.000,129.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,129.000) {$0$};
+\draw[griglia,line width=.7pt](28.000,82.500)--(199.000,82.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,82.500) {$0.5$};
+\draw[griglia,line width=.7pt](28.000,36.000)--(199.000,36.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8}{9.6}\selectfont}] at (24.000,36.000) {$1$};
+\fill[azzurro](51.800,105.750) rectangle (89.200,129.000);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (70.500,94.750) {$0.25$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (70.500,142.000) {Zero};
+\fill[ambra](136.800,59.250) rectangle (174.200,129.000);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (155.500,48.250) {$0.75$};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.4}{11.0}\selectfont}] at (155.500,142.000) {One};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s108\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Two settings};
+\draw[griglia,line width=.75pt](2.000,27.125)--(202.000,27.125);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,41.875) {Original};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,41.875) {$1/4$};
+\draw[griglia,line width=.75pt](2.000,56.875)--(202.000,56.875);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,71.625) {With inverse turn};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,71.625) {$(2+\sqrt3)/4$};
+\draw[griglia,line width=.75pt](2.000,86.625)--(202.000,86.625);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {Cosine};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,101.375) {$1/2$};
+\draw[griglia,line width=.75pt](2.000,116.375)--(202.000,116.375);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,131.125) {Sine};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,131.125) {$-\sqrt3/2$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s109\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Probability and contrast};
+\draw[griglia,line width=.75pt](2.000,27.125)--(202.000,27.125);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,41.875) {Setting};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,41.875) {$p_1$ and $d$};
+\draw[griglia,line width=.75pt](2.000,56.875)--(202.000,56.875);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,71.625) {H};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,71.625) {$0.50,\ 0$};
+\draw[griglia,line width=.75pt](2.000,86.625)--(202.000,86.625);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {D then H};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,101.375) {$0.02,\ 0.96$};
+\draw[griglia,line width=.75pt](2.000,116.375)--(202.000,116.375);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,131.125) {Direct};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,131.125) {$0.64,\ -0.28$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s110\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Unequal weights at the poles};
+\draw[griglia,line width=.75pt](2.000,27.125)--(202.000,27.125);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,41.875) {North};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,41.875) {$3/4$};
+\draw[griglia,line width=.75pt](2.000,56.875)--(202.000,56.875);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,71.625) {South};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,71.625) {$1/4$};
+\draw[griglia,line width=.75pt](2.000,86.625)--(202.000,86.625);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {Mean height};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,101.375) {$1/2$};
+\draw[griglia,line width=.75pt](2.000,116.375)--(202.000,116.375);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,131.125) {Squared length};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,131.125) {$1/4$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s111\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Probability of one};
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Phase in degrees};
+\draw[griglia,line width=.6pt](28.000,22.000)--(28.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (28.000,134.000) {$0$};
+\draw[griglia,line width=.6pt](70.000,22.000)--(70.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (70.000,134.000) {$90$};
+\draw[griglia,line width=.6pt](112.000,22.000)--(112.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (112.000,134.000) {$180$};
+\draw[griglia,line width=.6pt](154.000,22.000)--(154.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (154.000,134.000) {$270$};
+\draw[griglia,line width=.6pt](196.000,22.000)--(196.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (196.000,134.000) {$360$};
+\draw[griglia,line width=.6pt](28.000,125.000)--(196.000,125.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,125.000) {$0$};
+\draw[griglia,line width=.6pt](28.000,73.500)--(196.000,73.500);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,73.500) {$0.5$};
+\draw[griglia,line width=.6pt](28.000,22.000)--(196.000,22.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,22.000) {$1$};
+\draw[secondario,line width=.65pt](28.000,125.000)--(196.000,125.000);
+\draw[secondario,line width=.65pt](28.000,22.000)--(28.000,125.000);
+\draw[azzurro,line width=1.5pt](28.000,122.940)--(29.400,122.872)--(30.800,122.669)--(32.200,122.331)--(33.600,121.860)--(35.000,121.255)--(36.400,120.520)--(37.800,119.656)--(39.200,118.666)--(40.600,117.551)--(42.000,116.316)--(43.400,114.964)--(44.800,113.498)--(46.200,111.922)--(47.600,110.241)--(49.000,108.459)--(50.400,106.582)--(51.800,104.614)--(53.200,102.560)--(54.600,100.427)--(56.000,98.220)--(57.400,95.945)--(58.800,93.609)--(60.200,91.218)--(61.600,88.778)--(63.000,86.296)--(64.400,83.779)--(65.800,81.234)--(67.200,78.668)--(68.600,76.087)--(70.000,73.500)--(71.400,70.913)--(72.800,68.332)--(74.200,65.766)--(75.600,63.221)--(77.000,60.704)--(78.400,58.222)--(79.800,55.782)--(81.200,53.391)--(82.600,51.055)--(84.000,48.780)--(85.400,46.573)--(86.800,44.440)--(88.200,42.386)--(89.600,40.418)--(91.000,38.541)--(92.400,36.759)--(93.800,35.078)--(95.200,33.502)--(96.600,32.036)--(98.000,30.684)--(99.400,29.449)--(100.800,28.334)--(102.200,27.344)--(103.600,26.480)--(105.000,25.745)--(106.400,25.140)--(107.800,24.669)--(109.200,24.331)--(110.600,24.128)--(112.000,24.060)--(113.400,24.128)--(114.800,24.331)--(116.200,24.669)--(117.600,25.140)--(119.000,25.745)--(120.400,26.480)--(121.800,27.344)--(123.200,28.334)--(124.600,29.449)--(126.000,30.684)--(127.400,32.036)--(128.800,33.502)--(130.200,35.078)--(131.600,36.759)--(133.000,38.541)--(134.400,40.418)--(135.800,42.386)--(137.200,44.440)--(138.600,46.573)--(140.000,48.780)--(141.400,51.055)--(142.800,53.391)--(144.200,55.782)--(145.600,58.222)--(147.000,60.704)--(148.400,63.221)--(149.800,65.766)--(151.200,68.332)--(152.600,70.913)--(154.000,73.500)--(155.400,76.087)--(156.800,78.668)--(158.200,81.234)--(159.600,83.779)--(161.000,86.296)--(162.400,88.778)--(163.800,91.218)--(165.200,93.609)--(166.600,95.945)--(168.000,98.220)--(169.400,100.427)--(170.800,102.560)--(172.200,104.614)--(173.600,106.582)--(175.000,108.459)--(176.400,110.241)--(177.800,111.922)--(179.200,113.498)--(180.600,114.964)--(182.000,116.316)--(183.400,117.551)--(184.800,118.666)--(186.200,119.656)--(187.600,120.520)--(189.000,121.255)--(190.400,121.860)--(191.800,122.331)--(193.200,122.669)--(194.600,122.872)--(196.000,122.940);
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s112\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,9.000) {An extra H at the output};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,49.500) {$\kk0$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,49.500) {$\kk0$};
+\draw[secondario,line width=.95pt](37.000,49.500)--(64.000,49.500);
+\draw[azzurro,line width=.95pt](64.000,37.500) rectangle (88.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (76.000,49.500) {$R_y$};
+\draw[secondario,line width=.95pt](88.000,49.500)--(112.000,49.500);
+\draw[azzurro,line width=.95pt](112.000,37.500) rectangle (136.000,61.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (124.000,49.500) {$H$};
+\draw[secondario,->,line width=.95pt](136.000,49.500)--(163.000,49.500);
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10.8}{12.4}\selectfont}] at (18.000,100.500) {$\kk0$};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{10.6}{12.2}\selectfont}] at (185.000,100.500) {$\kk\psi$};
+\draw[secondario,line width=.95pt](37.000,100.500)--(44.125,100.500);
+\draw[azzurro,line width=.95pt](44.125,88.500) rectangle (68.125,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (56.125,100.500) {$H$};
+\draw[secondario,line width=.95pt](68.125,100.500)--(73.375,100.500);
+\draw[ambra,line width=.95pt](73.375,88.500) rectangle (97.375,112.500);
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (85.375,100.500) {$P$};
+\draw[secondario,line width=.95pt](97.375,100.500)--(102.625,100.500);
+\draw[azzurro,line width=.95pt](102.625,88.500) rectangle (126.625,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (114.625,100.500) {$H$};
+\draw[secondario,line width=.95pt](126.625,100.500)--(131.875,100.500);
+\draw[azzurro,line width=.95pt](131.875,88.500) rectangle (155.875,112.500);
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{11}{12.6}\selectfont}] at (143.875,100.500) {$H$};
+\draw[secondario,->,line width=.95pt](155.875,100.500)--(163.000,100.500);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9.1}{10.7}\selectfont}] at (102.000,146.000) {Both angles are $\pi/2$};
+\end{tikzpicture}}
+\expandafter\def\csname grafico@s113\endcsname{%
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (204,158);
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Maximum SD in fish};
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Number of preparations};
+\draw[griglia,line width=.6pt](28.000,22.000)--(28.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (28.000,134.000) {$2500$};
+\draw[griglia,line width=.6pt](112.000,22.000)--(112.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (112.000,134.000) {$7500$};
+\draw[griglia,line width=.6pt](154.000,22.000)--(154.000,125.000);
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (154.000,134.000) {$10000$};
+\draw[griglia,line width=.6pt](28.000,125.000)--(196.000,125.000);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,125.000) {$0$};
+\draw[griglia,line width=.6pt](28.000,74.344)--(196.000,74.344);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,74.344) {$3$};
+\draw[griglia,line width=.6pt](28.000,23.689)--(196.000,23.689);
+\node[anchor=east,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (24.000,23.689) {$6$};
+\draw[secondario,line width=.65pt](28.000,125.000)--(196.000,125.000);
+\draw[secondario,line width=.65pt](28.000,22.000)--(28.000,125.000);
+\draw[secondario,dashed,line width=.8pt](28.000,74.344)--(196.000,74.344);
+\draw[azzurro,line width=1.5pt](28.000,23.689)--(29.400,25.336)--(30.800,26.906)--(32.200,28.403)--(33.600,29.834)--(35.000,31.204)--(36.400,32.516)--(37.800,33.774)--(39.200,34.982)--(40.600,36.144)--(42.000,37.262)--(43.400,38.338)--(44.800,39.376)--(46.200,40.378)--(47.600,41.345)--(49.000,42.280)--(50.400,43.184)--(51.800,44.059)--(53.200,44.906)--(54.600,45.728)--(56.000,46.524)--(57.400,47.298)--(58.800,48.048)--(60.200,48.778)--(61.600,49.487)--(63.000,50.177)--(64.400,50.848)--(65.800,51.501)--(67.200,52.137)--(68.600,52.757)--(70.000,53.362)--(71.400,53.952)--(72.800,54.527)--(74.200,55.088)--(75.600,55.637)--(77.000,56.172)--(78.400,56.696)--(79.800,57.207)--(81.200,57.708)--(82.600,58.197)--(84.000,58.676)--(85.400,59.145)--(86.800,59.604)--(88.200,60.053)--(89.600,60.494)--(91.000,60.925)--(92.400,61.348)--(93.800,61.763)--(95.200,62.169)--(96.600,62.568)--(98.000,62.960)--(99.400,63.344)--(100.800,63.721)--(102.200,64.091)--(103.600,64.455)--(105.000,64.812)--(106.400,65.163)--(107.800,65.508)--(109.200,65.847)--(110.600,66.180)--(112.000,66.508)--(113.400,66.830)--(114.800,67.147)--(116.200,67.459)--(117.600,67.766)--(119.000,68.068)--(120.400,68.365)--(121.800,68.658)--(123.200,68.946)--(124.600,69.230)--(126.000,69.509)--(127.400,69.785)--(128.800,70.056)--(130.200,70.324)--(131.600,70.587)--(133.000,70.847)--(134.400,71.103)--(135.800,71.355)--(137.200,71.604)--(138.600,71.850)--(140.000,72.092)--(141.400,72.331)--(142.800,72.566)--(144.200,72.799)--(145.600,73.028)--(147.000,73.255)--(148.400,73.478)--(149.800,73.699)--(151.200,73.917)--(152.600,74.132)--(154.000,74.344)--(155.400,74.554)--(156.800,74.761)--(158.200,74.966)--(159.600,75.168)--(161.000,75.368)--(162.400,75.565)--(163.800,75.760)--(165.200,75.953)--(166.600,76.143)--(168.000,76.332)--(169.400,76.518)--(170.800,76.702)--(172.200,76.884)--(173.600,77.063)--(175.000,77.241)--(176.400,77.417)--(177.800,77.591)--(179.200,77.763)--(180.600,77.934)--(182.000,78.102)--(183.400,78.269)--(184.800,78.433)--(186.200,78.596)--(187.600,78.758)--(189.000,78.918)--(190.400,79.076)--(191.800,79.232)--(193.200,79.387)--(194.600,79.540)--(196.000,79.692);
+\fill[ambra](154.000,74.344) circle[radius=2.25pt];
 \end{tikzpicture}}
