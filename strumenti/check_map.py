@@ -59,6 +59,24 @@ with sync_playwright() as pw:
         page.click('.find-more')
         assert page.locator('.find-row').count()==40
         page.click('#reset-search')
+        page.fill('#query','m4.41')
+        assert page.inner_text('#count')=='5 results'
+        assert page.locator('.find-main').first.get_attribute('href')=='Corso/03/index.html#lezione/M4.41'
+        assert page.locator('.find-links').first.get_by_text('Notes').get_attribute('href')==(
+            'Corso/03/Slide/Modulo_03/Modulo_03_notes_en.pdf#page=28')
+        fit()
+        page.select_option('#scope','earlier')
+        assert page.inner_text('#count')=='2 results'
+        assert page.locator('.find-links').first.get_by_text('Notes').get_attribute('href')==(
+            'Slide/Modulo_04/Modulo_04_notes_en.pdf#page=71')
+        fit()
+        page.locator('.find-links').first.get_by_text('Study').click()
+        page.wait_for_selector('main .legacy')
+        assert page.url.endswith('#lezione/M4.41')
+        assert page.locator('.lesson .actions a').nth(1).get_attribute('href')==(
+            'Slide/Modulo_04/Modulo_04_notes_en.pdf#page=71')
+        page.keyboard.press('/')
+        page.click('#reset-search')
         for q,prefix in [('ex 3:12','Corso/03/Slide/Modulo_03/AMM_03_Practice.pdf#page=8'),
                          ('10:66','Corso/10/Slide/Modulo_10/Modulo_10_en.pdf#page=66'),
                          ('W05','#workbook/5'),('A2','#assessment/A/2'),('lab 13','#lab/13'),

@@ -17,10 +17,10 @@ window.AMM_FIND=(()=>{
     'numerical methods','pinn pinns','inverse','quantum qubit','quantum circuit'];
   function catalogue(){
     const list=[];
-    function add(kind,n,num,code,title,href,more=[],words='',prompt=''){
+    function add(kind,n,num,code,title,href,more=[],words='',prompt='',topicId=''){
       const ids=Array.isArray(n)?n:[n];
       const context=ids.map(i=>kind==='earlier'?'':map.modules[i-1].title+' '+keywords[i-1]).join(' ');
-      list.push({kind,ids,num,code,title,href,more,prompt,
+      list.push({kind,ids,num,code,title,href,more,prompt,topicId,
         name:normal(title),body:normal([code,title,prompt,words].join(' ')),context:normal(context)});
     }
     for(const [j,p] of map.paths.entries()){
@@ -55,7 +55,7 @@ window.AMM_FIND=(()=>{
           actions.push(['Exercise '+t.exercise,exercise(m,t.exercise)]);
           if(!related.has(t.exercise))related.set(t.exercise,t);
         }
-        add('topic',m.id,t.page,label+t.tag,t.title,study(m,t.id),actions,t.id+' topic',t.question);
+        add('topic',m.id,t.page,label+t.tag,t.title,study(m,t.id),actions,t.id+' topic',t.question,t.id);
       }
       m.exercises.forEach((title,j)=>{
         const n=j+1, t=related.get(n), links=[['Solution',exercise(m,n,true)]];
@@ -66,7 +66,7 @@ window.AMM_FIND=(()=>{
         const [title,id,topic]=Array.isArray(s)?s:[s,'',''];
         const page=j+1, links=[['Notes',note(m,page)]];
         if(id)links.push(['Study',study(m,id)]);
-        add('slide',m.id,page,label+'Slide '+page,title,at(m.pdf,page),links,id+' '+topic);
+        add('slide',m.id,page,label+'Slide '+page,title,at(m.pdf,page),links,id+' '+topic,'',id);
       });
     }
     for(const m of window.CORSO.modules){
@@ -74,7 +74,8 @@ window.AMM_FIND=(()=>{
       m.titles.forEach((title,j)=>{
         const n=j+1, lesson=parts.find(l=>l.start<=n&&l.end>=n);
         add('earlier',m.id,n,'Earlier '+pad(m.id)+' · Slide '+n,title,at(m.pdf,n),
-          lesson?[['Study','#lezione/'+lesson.id]]:[],lesson?lesson.id+' '+lesson.name:'');
+          lesson?[['Study','#lezione/'+lesson.id],['Notes',at(m.notes,n)]]:[['Notes',at(m.notes,n)]],
+          lesson?lesson.id+' '+lesson.name:'','',lesson?.id);
       });
     }
     return list;
@@ -83,6 +84,8 @@ window.AMM_FIND=(()=>{
   function find(raw,kind='all',module=0){
     index ||= catalogue();
     const q=raw.trim(), key=normal(q), terms=key.split(' ');
+    // A code can lead to different modules and pages in the two editions.
+    const topicId=/^[a-z]\d{1,2}\.\d{2}$/i.test(q)?q.toUpperCase():'';
     const page=q.match(/^(?:(\d+)\s*:\s*)?(\d+)$/);
     const ex=q.match(/^(?:ex|exercise)\s*(\d+)\s*:\s*(\d+)$/i);
     const shortcut=q.match(/^(meeting|session|lab|experiment|worksheet|w|path)\s*0*(\d+)$/i);
@@ -100,6 +103,8 @@ window.AMM_FIND=(()=>{
       if(!q){
         if(!module && kind==='all' && r.kind!=='path')continue;
         if(module && kind==='all' && r.kind==='earlier')continue;
+      }else if(topicId){
+        if(r.topicId!==topicId)continue;
       }else if(target){
         if(r.code!==target)continue;
       }else if(ex||page){
@@ -137,7 +142,8 @@ window.AMM_FIND=(()=>{
         const row=element('div','','find-row');
         const primary=element('a','','find-main');
         primary.href=r.href;
-        primary.append(element('small',r.code),element('strong',r.title));
+        const label=r.topicId?r.code+' · '+r.topicId:r.code;
+        primary.append(element('small',label),element('strong',r.title));
         if(r.prompt)primary.append(element('span',r.prompt));
         row.append(primary);
         if(r.more.length){
