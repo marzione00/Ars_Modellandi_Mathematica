@@ -8,8 +8,8 @@
     "figure": 3,
     "tag": "Worked example",
     "exercise": 1,
-    "question": "At half a year, how many fish does 0.032 sin(πt) add to a fraction of capacity 600?",
-    "answer": "The perturbation adds 0.032 of capacity at half a year. With room for 600 fish that is 19.2 fish.",
+    "question": "The trial adds 0.032 sin(πt) to the reference fraction. At capacity 600, how far apart are the predictions at six and eighteen months?",
+    "answer": "The signed differences are +19.2 and −19.2 fish, since the sine changes from 1 to −1. The absolute gap is 19.2 fish on both dates.",
     "keys": [
       "s01",
       "s02"
@@ -59,8 +59,8 @@
     "figure": 9,
     "tag": "Core",
     "exercise": 4,
-    "question": "What does a residual of −0.125 mean if the required slope is 0.25?",
-    "answer": "The actual slope is 0.125. The curve is rising at half the prescribed rate.",
+    "question": "At a crossing the prescribed slope is 0.25 per year and the trial residual is −0.125 per year. Is the trial population decreasing?",
+    "answer": "Adding the residual to the required rate gives +0.125 per year. The trial fraction rises at half the prescribed rate.",
     "keys": [
       "s07",
       "s08"
@@ -76,8 +76,8 @@
     "figure": 12,
     "tag": "Worked example",
     "exercise": 5,
-    "question": "At an integer year, what does adding 0.032 sin(πt) do to the slope?",
-    "answer": "It is 0.032π times an alternating sign. The disturbance is zero in height at each annual census.",
+    "question": "The trial fraction adds 0.032 sin(πt) to an exact solution. At integer year n, what are the changes in height and slope?",
+    "answer": "The height change vanishes. The slope change is 0.032π cos(πn) per year, positive in even years and negative in odd years.",
     "keys": [
       "s09",
       "s10"
@@ -93,8 +93,8 @@
     "figure": 14,
     "tag": "Core",
     "exercise": 6,
-    "question": "Which transformation puts the output strictly between zero and one?",
-    "answer": "The logistic sigmoid does this for any finite real input. A shifted and scaled hyperbolic tangent gives the same function.",
+    "question": "Which input to the logistic sigmoid gives a stock of 20 at capacity 100?",
+    "answer": "The fraction is 1/5 and its odds are 1/4. The sigmoid input is the logarithm of these odds, −ln 4.",
     "keys": [
       "s11",
       "s12"
@@ -110,8 +110,8 @@
     "figure": 16,
     "tag": "Worked example",
     "exercise": 7,
-    "question": "Where does tanh(as+b) cross zero if s=t/2−1?",
-    "answer": "For nonzero a, solve as+b=0 with s=t/2−1. The time is 2(1−b/a) years. It may fall outside the four-year interval.",
+    "question": "With s=t/2−1, when does tanh(as+b) cross zero during the four years?",
+    "answer": "For a≠0 the crossing is at t=2(1−b/a). It lies in [0,4] if |b|≤|a|. For a=0 the unit is constant, identically zero only when b=0.",
     "keys": [
       "s13",
       "s14"
@@ -127,8 +127,8 @@
     "figure": 17,
     "tag": "Worked example",
     "exercise": 8,
-    "question": "Does a bounded tanh activation keep a linear output within capacity?",
-    "answer": "The outer weight and bias set the range. With bias 0.5 and weight 0.7 the upper limiting fraction can be 1.2.",
+    "question": "At year four take s=t/2−1 and g=0.5+0.7 tanh(2s). How far does the predicted fraction lie above capacity?",
+    "answer": "The predicted fraction is about 1.1748. This exceeds one by about 0.1748, or roughly 105 fish at capacity 600.",
     "keys": [
       "s15",
       "s16"
@@ -161,8 +161,8 @@
     "figure": 22,
     "tag": "Worked example",
     "exercise": 10,
-    "question": "At year two, s=t/2−1. Why does the hand network with zero hidden biases and output bias 0.5 give half capacity?",
-    "answer": "The scaled time and all three biases vanish. Each hidden value is zero and only the output bias 0.5 remains.",
+    "question": "With s=t/2−1, zero hidden biases and output bias 0.5, what do the fractions at years one and three sum to?",
+    "answer": "The inputs have opposite signs. Each weighted tanh term cancels with its value at the other date. The two copies of the output bias sum to one.",
     "keys": [
       "s19",
       "s20"
@@ -195,8 +195,8 @@
     "figure": 25,
     "tag": "Core",
     "exercise": 12,
-    "question": "Why compare several increments in a centred difference?",
-    "answer": "Centred truncation error normally falls quadratically. Subtracting nearly equal floating point numbers can spoil the smallest increments.",
+    "question": "A centred difference is less accurate with a step of 10⁻¹² than with 10⁻⁴. How can that happen for a smooth curve?",
+    "answer": "The two function values can agree to many digits. Dividing their small difference by twice the step magnifies the effect of rounding even as the truncation error falls.",
     "keys": [
       "s23",
       "s24"
@@ -212,8 +212,8 @@
     "figure": 27,
     "tag": "Worked example",
     "exercise": 13,
-    "question": "In forward differentiation, how do we obtain the time derivative with all weights held fixed?",
-    "answer": "Start with time derivative one. Each operation propagates its value and its local derivative by the chain rule.",
+    "question": "At year two, which pair of value and time derivative reaches tanh when z=2s and s=t/2−1?",
+    "answer": "Start with (2,1). Scaling the time gives (0,½). Multiplying both entries by two gives (0,1) at the input to tanh.",
     "keys": [
       "s25",
       "s26"
@@ -229,8 +229,8 @@
     "figure": 30,
     "tag": "Worked example",
     "exercise": 14,
-    "question": "Can changing an output weight affect the slope at a point while leaving the height there unchanged?",
-    "answer": "Yes. At zero activation, the output weight has zero influence on that height. Its influence on the slope equals the hidden slope.",
+    "question": "For the output term w tanh(s+b) with s=t/2−1, how does the sensitivity of the height to w differ from its sensitivity to b at s+b=0?",
+    "answer": "The derivative with respect to w vanishes. The derivative with respect to b is w because tanh has unit slope at zero.",
     "keys": [
       "s27",
       "s28"
@@ -240,14 +240,14 @@
   {
     "id": "N7.15",
     "group": 2,
-    "title": "Two clocks",
+    "title": "Scaled and physical time",
     "page": 31,
     "end": 32,
     "figure": 31,
     "tag": "Core",
     "exercise": 15,
-    "question": "If s=t/2−1, how does the annual derivative relate to the derivative in s?",
-    "answer": "The scaled time changes by half a unit per year. Multiply the scaled derivative by one half.",
+    "question": "A fit gives Gₛ=2G(1−G) in scaled time s=t/2−1. What is the rate coefficient per year?",
+    "answer": "Since ds/dt=½ per year, the coefficient in the annual equation is 2×½=1 per year.",
     "keys": [
       "s29",
       "s30"
@@ -280,8 +280,8 @@
     "figure": 36,
     "tag": "Core",
     "exercise": 17,
-    "question": "For a trial g and a law u′=u(1−u), which height enters the prescribed slope in the residual?",
-    "answer": "Use the height predicted by the trial curve at the chosen date. That height determines the prescribed slope.",
+    "question": "At year two the hand network predicts 300 fish and the exact model about 426.74. Which stock enters the rate law in the network residual?",
+    "answer": "Use the predicted 300. The required rate is 150 fish per year there. Subtract it from the network slope of 90 to get −60 fish per year.",
     "keys": [
       "s33",
       "s34"
@@ -297,8 +297,8 @@
     "figure": 37,
     "tag": "Worked example",
     "exercise": 18,
-    "question": "Why do the midpoint grids with 20 and 400 intervals over four years share no dates?",
-    "answer": "In units of 0.005 years the twenty fitting dates have even indices and the four hundred checking dates have odd indices.",
+    "question": "Are the 20 training midpoints still disjoint from the checks if the four-year interval is divided into 60 equal parts for testing?",
+    "answer": "No. Every third check starting with the second lands on a training date. The second check alone gives 1.5 × 4/60 = 0.1 years.",
     "keys": [
       "s35",
       "s36"
@@ -315,7 +315,7 @@
     "tag": "Core",
     "exercise": 19,
     "question": "The hand network gives g(0)=0.215606, Jᵣ=0.00620349 and initial target 0.25. What share of the loss comes from the initial value?",
-    "answer": "The initial term is about 0.001183 out of 0.007386, or roughly 16 percent.",
+    "answer": "The squared initial difference contributes about 0.001183 to a total of 0.007386. Its share is roughly 16 per cent.",
     "keys": [
       "s37",
       "s38"
@@ -331,8 +331,8 @@
     "figure": 41,
     "tag": "Worked example",
     "exercise": 20,
-    "question": "Which constant fractions solve g′=g(1−g)? Can either match 150 fish at capacity 600?",
-    "answer": "Both an empty lake and a full lake solve the equation. The initial count excludes both.",
+    "question": "The unit-rate logistic curves g=1/(1+Ce⁻ᵗ) have zero equation residual. Which one gives 150 fish at capacity 600?",
+    "answer": "At time zero the fraction is 1/(1+C). Setting this equal to ¼ gives C=3. The other curves fail the initial condition.",
     "keys": [
       "s39",
       "s40"
@@ -348,8 +348,8 @@
     "figure": 44,
     "tag": "Extension",
     "exercise": 21,
-    "question": "In a three-unit network with a linear output, how can the stock start at 150 of 600 fish for every choice of hidden weights?",
-    "answer": "Solve the initial condition for the output bias and recompute it after each change in the other nine coefficients.",
+    "question": "For g(t)=¼+t v(t), which value of v(0) makes the trial satisfy the unit-rate equation at zero?",
+    "answer": "The product rule gives g′(0)=v(0). The equation requires (¼)(¾)=3/16 per year. The initial height alone leaves v(0) free.",
     "keys": [
       "s41",
       "s42"
@@ -365,8 +365,8 @@
     "figure": 46,
     "tag": "Worked example",
     "exercise": 22,
-    "question": "At the training dates t=(j+½)/5, how can 0.02 sin²(10πt) escape a test of both height and slope?",
-    "answer": "Yes. A squared sine has a double zero at each selected time. Between the zeros its effect can reach twelve fish.",
+    "question": "At t=(j+½)/5 why does adding 0.02 sin²(10πt) to the exact fraction leave the equation residual zero?",
+    "answer": "The angle 10πt is an odd multiple of π. Both the added fraction and its derivative 0.2π sin(20πt) vanish. The trial has the exact height and the exact slope.",
     "keys": [
       "s43",
       "s44"
@@ -382,8 +382,8 @@
     "figure": 48,
     "tag": "Extension",
     "exercise": 23,
-    "question": "Why report a stock error and a differential equation residual separately?",
-    "answer": "A stock error records a difference in expected individuals. A residual measures a current mismatch in the rate equation.",
+    "question": "Two exact solutions have fractions 0.2 and 0.3. Can their difference grow even though both residuals vanish?",
+    "answer": "Their rates under the unit logistic law are 0.16 and 0.21 per year. The larger fraction is growing faster, so the gap increases by 0.05 per year at that instant.",
     "keys": [
       "s45",
       "s46"
@@ -416,8 +416,8 @@
     "figure": 51,
     "tag": "History",
     "exercise": 25,
-    "question": "How does the initial condition appear in the least-squares vector?",
-    "answer": "In the penalty formulation the last entry is the initial fractional mismatch. Its square is added once to the mean squared equation residual.",
+    "question": "The residual vector has twenty equation rows and one initial row. How many remain after imposing the initial value through the output bias?",
+    "answer": "Twenty equation rows remain. The initial discrepancy vanishes identically and its row can be removed. Nine parameters remain free.",
     "keys": [
       "s49",
       "s50"
@@ -433,8 +433,8 @@
     "figure": 54,
     "tag": "Worked example",
     "exercise": 26,
-    "question": "Why does the annual Jacobian for a free output bias have 21 rows and 10 columns?",
-    "answer": "There is one row for each of twenty scaled equation residuals and one for the initial condition. Each of ten columns represents a parameter.",
+    "question": "A Jacobian has 21 rows and 10 columns for the penalty fit. Which dimensions change when the output bias enforces the first count?",
+    "answer": "Removing the initial row leaves twenty equations. Computing the bias from the other coefficients leaves nine columns. The Jacobian is 20 by 9.",
     "keys": [
       "s51",
       "s52"
@@ -501,8 +501,8 @@
     "figure": 61,
     "tag": "Extension",
     "exercise": 30,
-    "question": "Why can one tanh unit with a linear output represent the constant-rate logistic solution exactly?",
-    "answer": "The log odds are affine in time. Rewriting the logistic sigmoid as a shifted hyperbolic tangent produces the required unit.",
+    "question": "For u=1/(1+3 exp(−t)), what input gives the exact curve in the form ½ + ½ tanh(input)?",
+    "answer": "The input is half the log odds, (t−ln 3)/2. With s=t/2−1 this becomes s+1−ln(3)/2.",
     "keys": [
       "s59",
       "s60"
@@ -512,14 +512,14 @@
   {
     "id": "N7.31",
     "group": 4,
-    "title": "Checking the forecast",
+    "title": "Euler and network errors",
     "page": 63,
     "end": 65,
     "figure": 65,
     "tag": "Extension",
     "exercise": 31,
-    "question": "How can Euler values at mesh nodes and a network defined at every time be compared fairly?",
-    "answer": "Interpolate successive Euler values linearly and evaluate both methods on the same 400 reserved dates. Computational costs differ.",
+    "question": "How can an Euler polygon with a quarter-year step be compared with the network at year 0.1?",
+    "answer": "Interpolate 40% of the way from the initial stock to the first Euler value. Test both predictions against the reference at year 0.1. This date belongs to the training grid. The reported maxima use the separate 400-date grid.",
     "keys": [
       "s61",
       "s62",
@@ -530,14 +530,14 @@
   {
     "id": "N7.32",
     "group": 4,
-    "title": "Other initial conditions",
+    "title": "Two validation protocols",
     "page": 66,
     "end": 67,
     "figure": 67,
     "tag": "Extension",
     "exercise": 32,
-    "question": "Why is the weekly forecast for week four an extrapolation? Can we recover the printed value from the printed weights?",
-    "answer": "Equation checks stop at week three. Substitution of the rounded coefficients gives 79.997573. Lecture 12 reports 79.997560, a difference of about 0.000013 individual.",
+    "question": "Lecture 12 gives 79.997560 at week four. The printed coefficients give 79.997573. Is the difference compatible with rounding?",
+    "answer": "Yes. Changing just the second bias from −0.794959 to −0.7949594 preserves its printed value and gives 79.997541. The reported forecast lies between the two results. The unrounded coefficients are unknown.",
     "keys": [
       "s64",
       "s65"
@@ -587,8 +587,8 @@
     "figure": 73,
     "tag": "Worked example",
     "exercise": 35,
-    "question": "What do the five stopping codes say about the seasonal fits? Which seed has the smallest training loss?",
-    "answer": "All five seasonal fits reached the 500-evaluation limit. Seed 59 gives the lowest recorded loss at this budget.",
+    "question": "All five seasonal runs stopped after 500 reported evaluations. On what basis was seed 59 selected?",
+    "answer": "It had the smallest recorded training loss, about 2.82 × 10⁻⁸. All five reached the evaluation limit. A different budget could change their ranking.",
     "keys": [
       "s70",
       "s71"
@@ -598,14 +598,14 @@
   {
     "id": "N7.36",
     "group": 5,
-    "title": "Independent errors",
+    "title": "Errors on reserved dates",
     "page": 74,
     "end": 75,
     "figure": 74,
     "tag": "Core",
     "exercise": 36,
-    "question": "For seasonal seed 59, which reserved dates give the largest absolute stock error and equation residual?",
-    "answer": "The stock error peaks in magnitude at year 1.175. The largest absolute equation residual occurs at year 0.005.",
+    "question": "For seasonal seed 59, do the peak absolute stock error and peak absolute residual occur at the same reserved date?",
+    "answer": "The stock error peaks at year 1.175. The largest absolute equation residual occurs at year 0.005. The stock error depends on the earlier residuals as well as the initial discrepancy.",
     "keys": [
       "s72",
       "s73"
@@ -621,8 +621,8 @@
     "figure": 77,
     "tag": "Core",
     "exercise": 37,
-    "question": "Does the seasonal network from seed 59 tend to 600 fish as time increases?",
-    "answer": "Its limiting weighted sum gives about 599.22 fish. The exact seasonal solution tends to 600.",
+    "question": "The selected seasonal network gives about 599.22 fish in the limit. Why must the exact population tend to 600?",
+    "answer": "The coefficient is at least 0.6 per year. Its integral grows without bound, so the odds tend to infinity and the exact fraction tends to one.",
     "keys": [
       "s74",
       "s75"
@@ -655,8 +655,8 @@
     "figure": 81,
     "tag": "Extension",
     "exercise": 39,
-    "question": "At year one the constant-rate law predicts 285.22 fish and a census gives 282. Does this discrepancy enter any of the fifteen fits?",
-    "answer": "No. Model minus observation is about +3.22 fish, or +0.00537 of capacity. The fits use the equation and the initial stock alone.",
+    "question": "The year-one count is 282. The reference gives 285.22 and the hand network 207.06. What is prediction minus observation for each curve?",
+    "answer": "The discrepancies are +3.22 and −74.94 fish. Neither enters the fifteen forward fits. To score a later count, divide the corresponding discrepancy by 600 before squaring.",
     "keys": [
       "s78",
       "s79"
@@ -672,8 +672,8 @@
     "figure": 83,
     "tag": "Core",
     "exercise": 40,
-    "question": "With 282, 432 and 518 fish at years 1, 2 and 3, how would you score a trial g for an unknown growth rate?",
-    "answer": "Divide the counts by 600. Average the squared differences between g and the three fractions to get J_D. Add λ_D J_D to J_R + J₀. A held-out count must be omitted from that average and tested afterwards.",
+    "question": "With capacity 600 and later counts 282, 432 and 518, how would you score a trial fraction g while reserving year two?",
+    "answer": "Use J_D = [(g(1)−282/600)² + (g(3)−518/600)²]/2. Add λ_D J_D to the equation loss and initial penalty. After fitting compare 600g(2) with the reserved count.",
     "keys": [
       "s80",
       "s81"
@@ -753,8 +753,8 @@
     "figure": 88,
     "tag": "Problem class",
     "exercise": 11,
-    "question": "At year two the network has height 0.5 and slope 0.15 per year. Increase the weight of tanh(t/2−1) from 0.30 to 0.32. What changes?",
-    "answer": "The hidden value is zero and its slope is 0.5. The fractional height stays at 0.5 while the time slope becomes 0.16.",
+    "question": "At year two the network has height 0.5 and slope 0.15 per year. Increase the weight of tanh(t/2−1) from 0.30 to 0.32. What are the new height and slope?",
+    "answer": "The hidden value is zero and its slope is 0.5 per year. The height stays at 0.5. The slope increases by 0.02 × 0.5 to 0.16 per year.",
     "keys": [
       "e11"
     ],
@@ -817,8 +817,8 @@
     "figure": 92,
     "tag": "Problem class",
     "exercise": 20,
-    "question": "For a constant fraction g, minimise [g(1−g)]²+(g−¼)² over 0, 1 and ¼. Which wins?",
-    "answer": "The respective losses are 16/256, 144/256 and 9/256. The quarter-full lake wins this limited comparison.",
+    "question": "For a constant fraction g, which of 0, 1 and ¼ gives the smallest value of [g(1−g)]²+(g−¼)²?",
+    "answer": "The three losses are 16/256, 144/256 and 9/256. The smallest is 9/256 at g=¼, where the initial error vanishes.",
     "keys": [
       "e20"
     ],
@@ -881,7 +881,7 @@
     "figure": 96,
     "tag": "Problem class",
     "exercise": 29,
-    "question": "The first channel adds 0.000358 to 0.499642. What is the effective bias? Add 0.5 tanh(1−ln(3)/2) for the year-two prediction.",
+    "question": "Add 0.000358 to 0.499642, then include the contribution 0.5 tanh(1−ln(3)/2). What fraction does the network predict at year two?",
     "answer": "The fixed part is 0.5 to six decimals. Adding the second channel gives about 0.711235 at year two.",
     "keys": [
       "e29"
@@ -913,7 +913,7 @@
     "figure": 98,
     "tag": "Problem class",
     "exercise": 34,
-    "question": "At 150 fish and capacity 600, do years one or two better distinguish r=1 from r=1+0.4 cos(πt/2)?",
+    "question": "Starting from 150 fish at capacity 600, which census better distinguishes r=1 from r=1+0.4 cos(πt/2), year one or year two?",
     "answer": "At year one the predictions differ by about 38.14 fish. At year two they coincide.",
     "keys": [
       "e34"
@@ -929,8 +929,8 @@
     "figure": 99,
     "tag": "Problem class",
     "exercise": 38,
-    "question": "What becomes of an annual equation loss of 0.0144 in monthly units?",
-    "answer": "The unweighted monthly term is 0.0001. Multiplying it by 144 restores the original balance with the initial term.",
+    "question": "The annual equation term is 0.0144. If the time unit changes to months, what weight preserves its contribution?",
+    "answer": "The monthly mean square is 0.0144/144=0.0001. Multiplying it by 144 restores the original balance with the initial term.",
     "keys": [
       "e38"
     ],

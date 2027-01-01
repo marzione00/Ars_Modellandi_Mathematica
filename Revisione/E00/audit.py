@@ -246,7 +246,7 @@ def verify_riccati(root):
     assert counts==16
 
 
-def verify_systems_and_euler(root, number, length, records, board_start):
+def verify_indexed_unit(root, number, length, records, board_start):
     module = root/f'Corso/{number:02}'
     src = (module/f'Sorgenti/Modulo_{number:02}_en.tex').read_text(encoding='utf-8')
     topics = json.loads((module/'sito/topics.json').read_text(encoding='utf-8'))
@@ -296,12 +296,13 @@ def main():
         verify_complex(args.root)
         verify_first_order(args.root)
         verify_riccati(args.root)
-        verify_systems_and_euler(args.root, 4, 155, 81, 132)
-        verify_systems_and_euler(args.root, 6, 106, 56, 83)
+        verify_indexed_unit(args.root, 4, 155, 81, 132)
+        verify_indexed_unit(args.root, 6, 106, 56, 83)
+        verify_indexed_unit(args.root, 7, 106, 56, 83)
         home=Path(__file__).resolve().parent
         with (home/'baseline.csv').open(encoding='utf-8') as f:
-            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0] not in ('M01','M02','M03','M04','M05','M06')}
-        for lot in ('E01','E02','E03','E04','E05','E06'):
+            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0] not in ('M01','M02','M03','M04','M05','M06','M07')}
+        for lot in ('E01','E02','E03','E04','E05','E06','E07'):
             with (home.parent/lot/'retained.csv').open(encoding='utf-8') as f:
                 for entry in csv.DictReader(f):
                     assert entry['decision'].strip()

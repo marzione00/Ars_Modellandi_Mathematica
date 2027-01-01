@@ -1,0 +1,54 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,task,"With $N'=N(1-N/600)$ from 150, what is the initial growth rate? How many would a tangent predict after half a year?","A lake holds 150 fish at $t=0$ and $N'=N(1-N/600)$, with time in years. Find the initial rate and use the tangent to estimate the stock six months later."
+1,3,pitfall,The slope describes one instant. The tangent only approximates a future count.,Using $112.5$ as the gain adds a full year of growth at the initial rate.
+2,3,pitfall,Odds can exceed one. Fractions cannot.,Odds of two give two occupied parts for every free part. The fraction is $2/3$.
+3,4,pitfall,Divide by the number of observations before extracting the square root.,Averaging only the nonzero discrepancy doubles the RMS error here.
+4,4,task,"For $q(t)=1/(1+e^{(3-t)/2})$ find the residual at $t=3$ under the unit logistic law. How large is the height error against a curve passing through $(3,1/2)$?","For $q(t)=1/(1+e^{(3-t)/2})$ compute $q'-q(1-q)$ at $t=3$. Compare the heights of $q$ and the unit-rate solution through $(3,1/2)$ at that date."
+4,4,pitfall,A negative residual can occur on a rising curve.,The minus sign describes a shortfall of $1/8$ in the slope. The curve still rises.
+5,5,task,At capacity 600 add $0.032\sin(\pi t)$ to the annual fraction. Which of the first five integer dates have an excess slope? Give its magnitude in fish per year.,"At capacity 600 add $0.032\sin(\pi t)$ to the annual fraction. At which years $0,1,2,3,4$ does this increase the slope? Give the increase in fish per year."
+5,5,pitfall,A zero sine value does not force the cosine to vanish.,Substitution before differentiation loses the factor $\pi\cos(\pi t)$.
+6,5,task,Show that $\sigma(z)=(1+\tanh(z/2))/2$ and evaluate both sides at $z=\ln3$.,"Starting from $\sigma(z)=1/(1+e^{-z})$, show that $\sigma(z)=(1+\tanh(z/2))/2$ and evaluate both sides at $z=\ln3$."
+6,5,pitfall,The argument of the hyperbolic tangent is half the log odds.,Using $\tanh z$ in the formula doubles the log odds.
+7,6,pitfall,The input scale of two is measured against scaled time.,A slope of two omits the conversion $ds/dt=1/2$.
+8,6,pitfall,The range on a finite interval can be smaller than the full range.,The bound $0.5$ for all real inputs is too restrictive for the given four years.
+9,7,pitfall,A computed hidden activation is a value at a date.,Counting a separate output bias for each unit adds three redundant entries.
+10,7,pitfall,The third unit has both negative scale and negative weight.,Ignoring the negative input scale gives $0.1\tanh s$ in place of $0.5\tanh s$.
+11,8,pitfall,A zero activation can have a nonzero derivative.,Multiplying the weight change by $h_1$ alone misses the slope change $0.02h_1'$.
+12,8,pitfall,Roundoff can dominate at very small increments.,Halving the error would correspond to a leading term proportional to $\delta$.
+13,9,pitfall,An additive constant has zero derivative.,The final constant $0.4$ enters only the value. Adding it to the slope gives $0.7$.
+14,9,pitfall,A hidden bias enters before the nonlinear activation.,The factor $1-\tanh^2s$ applies to the hidden bias alone.
+15,10,pitfall,Use elapsed time from the initial date. The initial scaled coordinate is $-1$.,Using $s(4)=1$ as elapsed time overlooks $s(0)=-1$.
+16,10,pitfall,The weighted input and the final fraction have different derivatives.,A result of $0.6$ per week is the slope at the input of the sigmoid.
+17,11,pitfall,Using the exact stock changes the question.,Using $426.74$ fish would evaluate the prescribed rate at a different stock.
+18,11,pitfall,Two grids of different sizes may still share points.,Different grid sizes alone do not rule out coincidence. The 20 and 60 midpoint grids share dates.
+19,12,title,How much weight?,A mean and a sum
+19,12,task,With twenty slope tests take $J_R=0.00620349$ and $J_0=0.00118297$. What happens if a sum replaces the mean in the equation term?,The twenty slope tests give $J_R=0.00620349$ and the initial penalty is $J_0=0.00118297$. Calculate the total with the mean and with the sum of squared residuals.
+19,12,pitfall,Only the equation term has been multiplied by twenty.,Multiplying the whole loss by twenty would also give the initial count twenty times its weight.
+20,12,pitfall,The best of three constants still fails the differential equation.,Excluding $1/4$ because its residual is nonzero would ignore the initial penalty.
+21,13,pitfall,The right side of the equation changes with the shifted height.,A vertical shift preserves the slope and changes the rate required at the new height.
+22,13,task,"At capacity 600 add $w=0.02\sin^2(10\pi t)$ to the exact fraction. Check zero, $(j+0.5)/5$ for $j=0,\ldots,19$ and year 0.05.","At capacity 600 add $w=0.02\sin^2(10\pi t)$ to the exact fraction. Find $w,w'$ at zero and at $(j+0.5)/5$ for $j=0,\ldots,19$. Find the excess stock at year $0.05$."
+22,13,pitfall,Agreement at a finite set of dates gives no uniform error bound.,A zero of $w$ alone would leave the slope discrepancy undetermined.
+23,14,pitfall,A zero residual can coexist with a growing state discrepancy.,Equal residuals mean both curves follow their own prescribed slopes. Those slopes differ by $0.05$.
+24,14,task,"Assume an exact initial value, fractions in $[0,1]$ and a uniform bound $\varepsilon$ on the annual residual. What sufficient bound gives at most one fish of error at year four?","At capacity 600 with unit annual growth, assume an exact initial value, fractions in $[0,1]$ and $|R(t)|\le\varepsilon$ for $0\le t\le4$. Find a sufficient limit on $\varepsilon$ for at most one fish of error at year four."
+24,14,pitfall,A sampled maximum does not establish a uniform bound.,A maximum over the twenty training dates could miss a larger residual between them.
+25,15,pitfall,Dividing the entries by twenty applies the square twice to the scale.,Dividing each residual by 20 gives a divisor of 400 after squaring.
+26,15,task,Apply the complex-step derivative formula to $f(x)=x^3$ at $x=2$. Give the result before taking the limit.,Use $\operatorname{Im} f(2+i\delta)/\delta$ with $f(x)=x^3$ and real $\delta\ne0$ to estimate $f'(2)$. Give the expression before taking the limit.
+26,15,pitfall,Using the magnitude removes the signed imaginary part.,The cubic term contributes $-\delta^3$ to the imaginary part because $i^3=-i$.
+27,16,pitfall,Evaluate the gradient at the current bias.,Reusing the first gradient $0.25$ would put the next bias at $0.5$.
+28,16,task,Seed 23 hits its limit at 500 calls with $J=1.62\times10^{-22}$. Seed 37 meets the gradient test at 57 with $J=7.64\times10^{-33}$. What can be concluded under a smallest-loss rule?,Seed 23 reaches 500 reported evaluations with $J=1.62\times10^{-22}$. Seed 37 meets the gradient test at 57 with $J=7.64\times10^{-33}$. Select by loss and identify both stopping reasons.
+28,16,pitfall,A small value alone says nothing about the stopping code.,The reported evaluation count excludes calls used to estimate the Jacobian.
+29,17,pitfall,The output bias alone omits the constant hidden contribution.,Omitting the first unit reduces the predicted fraction by $0.000358$.
+30,17,pitfall,Use the new initial odds when computing the bias.,Using $1/5$ as the odds would place half capacity at $\ln5$ years.
+31,18,task,The constant-rate Euler maximum errors at steps 0.25 and 0.125 are 5.648697 and 2.773319 fish. Estimate the observed order on the common test grid.,At 400 reserved dates the maximum absolute stock errors for Euler with steps $0.25$ and $0.125$ years are $5.648697$ and $2.773319$ fish. Estimate the observed order.
+31,18,pitfall,Both maxima must use the same reporting rule.,The year-four endpoint error in Module 06 measures a different quantity.
+32,18,task,At capacity 100 the weekly network predicts a fraction of 0.79997560 at week four. The reference is 0.8. Report the signed stock error and classify the prediction when the last training time was week three.,Lecture 12 reports a weekly fraction of $0.79997560$ at week four. The reference is $0.8$ and capacity is 100. Find predicted minus exact stock. Classify the forecast if tests ended at week three.
+32,18,pitfall,This example has capacity 100.,The printed coefficients give $79.997573$ individuals. Use the reported prediction for this subtraction.
+33,19,pitfall,The value at the endpoint is different from the average over the interval.,Using the minimum over both years would give $2(0.6)=1.2$ for the integral.
+34,19,pitfall,An instantaneous rate difference need not produce a stock difference at that date.,"The rates differ most at year two, when the two stocks agree."
+35,20,pitfall,The annual coefficient now depends on the date.,The constant coefficient would give zero residual at the initial date.
+36,20,method,At least one square equals the maximum squared. At most all 400 squares equal it. Thus the RMS is between $0.04251/20$ and $0.04251$ fish.,At least one square equals the maximum squared and none is larger. Thus the RMS lies between $0.04251/20$ and $0.04251$ fish.
+36,20,pitfall,The denominator for the lower bound is the square root of 400.,Dividing by 400 after taking the square root would give too small a lower bound.
+37,21,pitfall,Use the signs of the input scales when taking the activation limits.,A negative input scale gives a limiting activation of $-1$. The sign of its weight also matters.
+38,21,pitfall,The initial state is independent of the time unit.,Weighting the initial term by 144 would turn its contribution into $0.288$.
+39,22,pitfall,Divide by the capacity when comparing the state variables used here.,The divisor 600 converts a stock to a fraction. Dividing by 282 gives a relative error against the count.
+40,22,pitfall,The first observation fixes the initial odds but leaves the growth rate free.,Using $\ln2$ as the time to double the stock would assume exponential growth without saturation.

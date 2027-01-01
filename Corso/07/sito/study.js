@@ -410,7 +410,9 @@ byId('original').onclick=()=>{for(let [id,v] of Object.entries({clock:2,scale:1,
 const probe=sliders(['probe'],()=>{
  const t=val('probe'),w=.02*Math.sin(10*pi*t)**2,v=.2*pi*Math.sin(20*pi*t),y=exact(t);
  const where=t===0?'Initial date':t===.1?'Training date':Math.round(t*200)%2?'Reserved date':'Additional probe';
- say('seen',where+'. Excess stock '+fmt(600*w,4)+' fish. Equation residual '+fmt(law(y)+v-law(y+w),6)+' per year.');
+ const change=law(y+w)-law(y);
+ say('slopeGap','Added slope '+fmt(v,6)+' per year. Change in the prescribed rate '+fmt(change,6)+' per year. The residual is the added slope minus this change.');
+ say('seen',where+'. Excess stock '+fmt(600*w,4)+' fish. Equation residual '+fmt(v-change,6)+' per year.');
 });
 for(const button of document.querySelectorAll('[data-time]'))button.onclick=()=>{byId('probe').value=button.dataset.time;probe()};
 let historyRows=[],bias=1,gradient=0;
@@ -451,7 +453,7 @@ function audit(){
 }
 function choose(){
  const data=runs[byId('case').value];
- rows('ranking',data.map(r=>[r.seed,r.cost.toExponential(6),r.n,r.status===0?'Limit':'Gradient']));
+ rows('ranking',data.map(r=>[r.seed,r.cost.toExponential(6),r.n,r.status===0?'Limit':['','Gradient','Cost','Step','Cost and step'][r.status]]));
  byId('seed').replaceChildren(...data.map(r=>new Option(r.seed,r.seed)));
  say('status','Selected by training loss, seed '+data[0].seed+'. '+data.filter(r=>!r.status).length+' of five runs reached the limit of 500 reported evaluations.');
  audit();

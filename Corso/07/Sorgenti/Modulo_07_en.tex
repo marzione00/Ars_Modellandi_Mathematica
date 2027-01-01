@@ -193,7 +193,7 @@
 
 
 \title{Physics-informed neural networks}
-\subtitle{Can five counts determine a curve?}
+\subtitle{Population counts and the growth law}
 \author{Based on lectures by Marzio De Corato}
 \institute{Differential Equations and Mathematical Modelling}
 \date{}
@@ -243,14 +243,14 @@
   \Linea[griglia]{54}{105}{1226}{105}{2}
   \Marchio{862}{181}{345}
   \Scrivi{51}{277}{59}{chiaro}{\TitoliACQ Physics-informed\\\TitoliACQ \textcolor{azzurro}{neural networks}}
-  \Scrivi{55}{459}{29}{testo}{Can five counts determine a curve?}
+  \Scrivi{55}{459}{29}{testo}{Population counts and the growth law}
   \Scrivi{55}{513}{23.33}{secondario}{Differential Equations and Mathematical Modelling}
   \Linea[griglia]{54}{613}{1226}{613}{2}
   \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
   \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
 \end{PaginaACQ}
-\LectureNote{Begin with the five censuses from Module 06. Ask for the prediction halfway through the first year and for the slope at the initial date.}
-{The weekly experiment uses capacity 100 and an initial stock of 20. The annual experiment uses capacity 600 and an initial stock of 150. All counts are synthetic.}
+\LectureNote{Use the annual lake from Module 06, slides 78–79. Two curves agree at every census. At six months they predict about 212.80 and 232.00 fish. Before revealing the curves, ask for a date that would separate them.}
+{Time is in years for the lake with initial stock 150 and capacity 600. On slide 5 the example changes to weeks, an initial stock of 20 and capacity 100. All counts are synthetic.}
 {M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, and \href{\SourceCourse}{AMM 06, slides 78–83}. Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
 \end{frame}
 % SLIDE [contents]
@@ -261,7 +261,7 @@
 \Testata{2}{\insertframetitle}
 \begin{PaginaACQ}
 \Scrivi{52}{181}{24}{azzurro}{\ttfamily\hyperlink{page3}{I}}
-\Scrivi{145}{181}{29}{chiaro}{\hyperlink{page3}{\RubricheACQ What the counts tell us}}
+\Scrivi{145}{181}{29}{chiaro}{\hyperlink{page3}{\RubricheACQ Census dates and growth rates}}
 \Scrivi{145}{181+32}{21}{secondario}{Compare two curves at the census dates and between them.}
 \Scrivi[east]{1228}{181}{20}{azzurro}{\ttfamily\hyperlink{page100}{Index\quad 03–18}}
 \Linea[griglia]{52}{181+55}{1228}{181+55}{1.5}
@@ -287,11 +287,11 @@
 \Linea[griglia]{52}{485+55}{1228}{485+55}{1.5}
 \Scrivi{52}{561}{24}{azzurro}{\ttfamily\hyperlink{page84}{VI}}
 \Scrivi{145}{561}{29}{chiaro}{\hyperlink{page84}{\RubricheACQ Problem class}}
-\Scrivi{145}{561+32}{21}{secondario}{Sixteen calculations with an independent check for each.}
+\Scrivi{145}{561+32}{21}{secondario}{Compare a hand calculation with the fitted curves.}
 \Scrivi[east]{1228}{561}{20}{azzurro}{\ttfamily\hyperlink{page105}{Index\quad 84–99}}
 \Linea[griglia]{52}{561+55}{1228}{561+55}{1.5}
 \end{PaginaACQ}
-\LectureNote{Choose a part to begin or an index to open a particular example. The network on slide 20 links to four calculations.}
+\LectureNote{On slide 20 calculate the fraction and slope at the same time. Compare the slope with the model rate before changing any weight. The four links return to the same three-unit network.}
 {A short route follows slides 3–6, 19–24, 35–42, 55–56, 61–64 and 68–75. For a numerical laboratory compare the stored coefficients with one independent fit.}
 {M. De Corato, Lecture 12 and the AMM course plan, Module 07. The examples on seasonal growth extend the forward experiment.}
 \end{frame}
@@ -304,8 +304,8 @@
 \pdfbookmark[1]{Five censuses of the same lake}{topic3}
 \begin{frame}{Five censuses of the same lake}
 \hypertarget{page3}{}\Testata{3}{\insertframetitle}
-\Esempio{In Module 06 the lake started with 150 fish and had capacity 600. Two curves agree at years 0 to 4. At six months their predictions differ by 19.2 fish.}{\Grafico{s01}}{At six months the predictions differ by 19.2 fish. Which measurement would help us decide?}
-\LectureNote{Start with the dots. Ask for the two predictions at an integer date before tracing the curves halfway between dates. The five values are exact synthetic expectations, shown rounded only for display.}{Exercise 1. Mark the intercept before drawing the tangent.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual lake and two interpolants.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\Esempio{The annual lake in Module 06 starts with 150 fish and has capacity 600. Both curves pass through the five counts at years 0, 1, 2, 3 and 4.}{\Grafico{s01}}{Six months after the first census, the curves differ by 19.2 fish. A measurement then would distinguish the predictions.}
+\LectureNote{At six months the reference fraction is $1/(1+3e^{-1/2})$. The other curve adds $0.032$. The counts differ by $600(0.032)$, even though their discrepancies vanish at the annual dates.}{Exercise 1. The initial tangent supplies a third estimate, 206.25 fish. It has the correct starting slope and misses the first half-year stock.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual lake and two interpolants.}}
 \end{frame}
 
 % SLIDE [s02] The rate prescribed by the model
@@ -313,7 +313,7 @@
 \begin{frame}{The rate prescribed by the model}
 \hypertarget{page4}{}\Testata{4}{\insertframetitle}
 \Esempio{Write $u=N/600$ and measure $t$ in years. The model from Module 06 prescribes\Equazione{u'=u(1-u),\qquad u(0)=1/4.}The initial rate is $3/16$ of capacity per year.}{\Grafico{s02}}{At a stock of 150 the model predicts an initial gain of 112.5 fish per year.}
-\LectureNote{Multiply the fractional rate by 600. This is an instantaneous rate. Multiplying it by a whole year would freeze a changing quantity, as in the first Euler step.}{Exercise 1. The exact half-year stock is $600/(1+3e^{-1/2})\approx212.80$ fish.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual lake and two interpolants.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{Multiply the fractional rate by 600. This is an instantaneous rate. Multiplying it by a whole year would freeze a changing quantity, as in the first Euler step.}{Exercise 1. Freezing the initial rate for a year gives a gain of 112.5 fish. The exact gain is about 135.22 fish. On this interval the stock stays below half capacity and the rate increases.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual lake and two interpolants.}}
 \end{frame}
 
 % N7.02 The weekly record
@@ -325,27 +325,27 @@
 \begin{frame}{Three observations in four weeks}
 \hypertarget{page5}{}\Testata{5}{\insertframetitle}
 \Esempio{Switch to weeks. Let $p=N/100$ and $p'=(\ln 2)p(1-p)$. The stocks at weeks 0, 2 and 4 are 20, 50 and 80. The straight line through them is\Equazione{p_L(t)=0.2+0.15t.}}{\Grafico{s03}}{We use $p$ for the weekly fraction and $u$ for the annual lake model.}
-\LectureNote{The coefficient is per week. The annual model used $K=600$ and $u(0)=1/4$. Here $K=100$ and $p(0)=1/5$. The straight line gains 15 individuals per week.}{Exercise 2. Work with odds until the last step.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 3–4. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
+\LectureNote{The initial weekly fraction is $1/5$. Its odds are $1/4$. In the preceding annual example $1/4$ was the fraction and $1/3$ the odds. Keep the two scales separate.}{Exercise 2. Work with odds until the last step.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 3–4. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
 \end{frame}
 
-% SLIDE [s04] An alternative through all three points
-\pdfbookmark[2]{An alternative through all three points}{topic6}
-\begin{frame}{An alternative through all three points}
+% SLIDE [s04] Logistic growth through the same counts
+\pdfbookmark[2]{Logistic growth through the same counts}{topic6}
+\begin{frame}{Logistic growth through the same counts}
 \hypertarget{page6}{}\Testata{6}{\insertframetitle}
 \Esempio{The logistic curve with the same initial stock has odds that double every week.\Equazione{p_*(t)=\frac{1}{1+4\,2^{-t}}.}At week one its fraction is $1/3$. The line gives $0.35$.}{\Grafico{s04}}{Both curves match the census record. The line predicts about 1.67 extra individuals at week one.}
-\LectureNote{The odds $p/(1-p)$ start at $1/4$ and double each week because the derivative of their logarithm is $\ln2$. Convert back using $p=\text{odds}/(1+\text{odds})$.}{Exercise 2. Week one and week three sum to 100 for each curve.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 4. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
+\LectureNote{The odds $p/(1-p)$ start at $1/4$ and double each week because the derivative of their logarithm is $\ln2$. Convert back using $p=\text{odds}/(1+\text{odds})$.}{Exercise 2. At week three the line gives 65 individuals and the logistic model gives $200/3$. The discrepancy has changed sign since week one.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 4. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
 \end{frame}
 
 % N7.03 Regression loss
 \renewcommand{\ParteCorrente}{REGRESSION LOSS}
 \renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
 
-% SLIDE [s05] What a regression score measures
-\pdfbookmark[2]{What a regression score measures}{topic7}
-\begin{frame}{What a regression score measures}
+% SLIDE [s05] Mean squared error at observation times
+\pdfbookmark[2]{Mean squared error at observation times}{topic7}
+\begin{frame}{Mean squared error at observation times}
 \hypertarget{page7}{}\Testata{7}{\insertframetitle}
 \Esempio{For observed fractions $y_i$ at dates $t_i$, subtract each observation from the trial value and average the squares.\Equazione{J_D(g)=\frac1n\sum_{i=1}^{n}(g(t_i)-y_i)^2.}For the weekly record both candidates score zero.}{\Grafico{s05}}{Each term tests a height at a particular date. A derivative enters only if we add a slope test.}
-\LectureNote{These are deliberately exact observations. With noisy measurements, agreement at every date can mean that the curve reproduces measurement error.}{Exercise 3. Write out the three zeros alongside the single nonzero discrepancy.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 15. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
+\LectureNote{These are deliberately exact observations. With noisy measurements, agreement at every date can mean that the curve reproduces measurement error.}{Exercise 3. The current record has three entries. The next calculation adds week one, so the divisor changes to four.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 15. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
 \end{frame}
 
 % SLIDE [s06] One more census
@@ -353,7 +353,7 @@
 \begin{frame}{One more census}
 \hypertarget{page8}{}\Testata{8}{\insertframetitle}
 \Esempio{Include the exact fraction $1/3$ at week one. The line then has one nonzero error in four measurements.\Equazione{J_D(p_L)=\frac14(0.35-1/3)^2=\frac1{14400}.}}{\Grafico{s06}}{The root mean square discrepancy is $1/120$ of capacity, about 0.83 individuals.}
-\LectureNote{Compare a root mean square with the largest single discrepancy. The latter is twice as large here because only one of four errors is nonzero.}{Exercise 3. The one nonzero error is twice the RMS error for four observations.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 3–4. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
+\LectureNote{A discrepancy at week one of $1/60$ in fraction units is $5/3$ individuals. The root mean square over the four dates is half this size. The maximum is still $5/3$.}{Exercise 3. Averaging the four absolute errors gives $5/12$ of an individual. Squaring before averaging gives more weight to the one large discrepancy.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 3–4. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
 \end{frame}
 
 % N7.04 The required tangent
@@ -365,7 +365,7 @@
 \begin{frame}{A tangent through a measured point}
 \hypertarget{page9}{}\Testata{9}{\insertframetitle}
 \Esempio{On a separate time axis, the law is $y^{\prime}=y(1-y)$. Compare the trial curve\Equazione{q(t)=\frac1{1+e^{(3-t)/2}}}with that law at $t=3$. At height $q(3)=1/2$ the law requires slope $1/4$.}{\Grafico{s07}}{The observed height fixes a required tangent once the rate law is specified.}
-\LectureNote{Use a fresh time axis for this short calculation. The trial curve has a factor one half in its exponent. Ask where that factor appears after differentiation.}{Exercise 4. Draw the two tangents with a shared intercept.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 6. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
+\LectureNote{This calculation uses its own time variable. The fraction $1/2$ occurs at $t=3$ here, at week two in the weekly example and at year $\ln3$ in the annual lake.}{Exercise 4. Both tangents pass through $(3,1/2)$. Extending them one time unit gives $5/8$ for the trial tangent and $3/4$ for the tangent required by the equation.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 6. The crossing at $t=3$ uses a separate unit-rate example.}
 \end{frame}
 
 % SLIDE [s08] The signed slope discrepancy
@@ -373,7 +373,7 @@
 \begin{frame}{The signed slope discrepancy}
 \hypertarget{page10}{}\Testata{10}{\insertframetitle}
 \Esempio{Differentiating gives $q'=\tfrac12q(1-q)$. At the measured point,\Equazione{q'(3)-q(3)(1-q(3))=\tfrac18-\tfrac14=-\tfrac18.}}{\Grafico{s08}}{A negative residual means the trial curve rises more slowly than the law requires here.}
-\LectureNote{Draw both tangents through the same point. A negative slope discrepancy can occur even when the actual slope is positive.}{Exercise 4. The required slope is twice the calculated slope at this point.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 6. Edwards, Penney and Calvis, 5th ed., \S2.1, pp. 76–79.}
+\LectureNote{At the crossing, a small positive increment $\delta$ puts the trial curve below the exact solution through that point by $\delta/8+O(\delta^2)$. Both slopes are positive.}{Exercise 4. The required slope is twice the calculated slope at this point.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 6. The crossing at $t=3$ uses a separate unit-rate example.}
 \end{frame}
 
 % N7.05 Annual interpolation
@@ -384,8 +384,8 @@
 \pdfbookmark[2]{Return to the annual lake}{topic11}
 \begin{frame}{Return to the annual lake}
 \hypertarget{page11}{}\Testata{11}{\insertframetitle}
-\Esempio{The reference solution is $u(t)=1/(1+3e^{-t})$. Compare it with\Equazione{g(t)=u(t)+0.032\sin(\pi t).}The perturbation vanishes at all five annual censuses.}{\Grafico{s09}}{At a half-year the largest change in either direction is $600(0.032)=19.2$ fish.}
-\LectureNote{The reference curve helps us design a counterexample. Later we will hide this solution from the fitting routine and use it to test the result.}{Exercise 5. Ask for the sign before inserting the capacity.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual lake and two interpolants.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\Esempio{The reference solution is $u(t)=1/(1+3e^{-t})$. Compare it with\Equazione{g(t)=u(t)+0.032\sin(\pi t).}The perturbation vanishes at all five annual censuses.}{\Grafico{s09}}{The trial adds 19.2 fish at six months and subtracts 19.2 fish at eighteen months.}
+\LectureNote{For this example the reference curve supplies the exact heights at the census dates. In the annual fits only the first count and the differential equation enter the loss. The reference then serves to measure stock errors.}{Exercise 5. At each half-integer the added slope is zero. At each integer the added height is zero. The two sets of dates test different aspects of the curve.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual lake and two interpolants.}}
 \end{frame}
 
 % SLIDE [s10] Five correct heights, five wrong slopes
@@ -393,19 +393,19 @@
 \begin{frame}{Five correct heights, five wrong slopes}
 \hypertarget{page12}{}\Testata{12}{\insertframetitle}
 \Esempio{At an integer $k$ the prescribed rates coincide because $g(k)=u(k)$. Differentiation gives\Equazione{g'(k)-u'(k)=0.032\pi(-1)^k.}}{\Grafico{s10}}{The magnitude of the error is about 0.10053 per year, or 60.32 fish per year.}
-\LectureNote{The sign alternates with the date. Contrast this result with the zero height discrepancy. The calculation uses derivatives of a known illustrative curve.}{Exercise 5. At year one the excess has exactly the opposite sign.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual lake and two interpolants.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{A signed average can hide the slope discrepancy. At years zero and one the two discrepancies sum to zero. Their mean square is $(0.032\pi)^2$.}{Exercise 5. The signed difference at year one is $-19.2\pi$ fish per year. Divide by 600 to recover the fractional residual.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual lake and two interpolants.}}
 \end{frame}
 
 % N7.06 Two activations
 \renewcommand{\ParteCorrente}{TWO ACTIVATIONS}
 \renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
 
-% SLIDE [s11] A smooth building block
-\pdfbookmark[2]{A smooth building block}{topic13}
-\begin{frame}{A smooth building block}
+% SLIDE [s11] The hyperbolic tangent
+\pdfbookmark[2]{The hyperbolic tangent}{topic13}
+\begin{frame}{The hyperbolic tangent}
 \hypertarget{page13}{}\Testata{13}{\insertframetitle}
-\Esempio{A neuron forms a weighted input $z=ax+b$ and applies a function called its activation. Here we use\Equazione{h=\tanh z=\frac{e^z-e^{-z}}{e^z+e^{-z}}.}The output $h$ lies between $-1$ and 1.}{\Grafico{s11}}{At zero the output is zero and the slope is one.}
-\LectureNote{Use the identity $\tanh(-z)=-\tanh z$. Ask what happens to the output if both the input sign and the output weight are reversed.}{Exercise 6. Use a common denominator before simplifying.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\Esempio{A neuron forms a weighted input $z=ax+b$ and applies a function called its activation. Here we use\Equazione{h=\tanh z=\frac{e^z-e^{-z}}{e^z+e^{-z}}.}The output $h$ lies between $-1$ and 1.}{\Grafico{s11}}{At $z=0$, $dh/dz=1$. The slope with respect to the input $x$ is then $a$.}
+\LectureNote{The numerator changes sign under $z\mapsto-z$ and the denominator stays positive. Thus $\tanh(-z)=-\tanh z$. In slide 22 this identity lets us combine two units.}{Exercise 6. With $z=\ln3$ the exponential ratio in $\tanh(z/2)$ gives $(3-1)/(3+1)$. The final shift and scaling give $3/4$.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 7.}
 \end{frame}
 
 % SLIDE [s12] The logistic sigmoid
@@ -413,7 +413,7 @@
 \begin{frame}{The logistic sigmoid}
 \hypertarget{page14}{}\Testata{14}{\insertframetitle}
 \Esempio{A second useful function maps the real line into $(0,1)$.\Equazione{\sigma(z)=\frac1{1+e^{-z}}=\frac{1+\tanh(z/2)}2.}At $z=0$ it returns one half.}{\Grafico{s12}}{A sigmoid output keeps a predicted fraction inside the physical interval.}
-\LectureNote{For $0<p<1$, solving $\sigma(z)=p$ gives $z=\ln(p/(1-p))$. The weekly initial fraction $1/5$ therefore requires $z=-\ln4$. For the annual lake the corresponding input is $-\ln3$.}{Exercise 6. Odds of three correspond to three parts out of four.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{For $0<p<1$, solving $\sigma(z)=p$ gives $z=\ln(p/(1-p))$. The weekly initial fraction $1/5$ therefore requires $z=-\ln4$. For the annual lake the corresponding input is $-\ln3$.}{Exercise 6. Differentiating $1/(1+e^{-z})$ gives $\sigma(1-\sigma)$. Its largest slope is $1/4$ at $z=0$. We use this factor on slide 34.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 8–9.}
 \end{frame}
 
 % N7.07 Centre and width
@@ -425,7 +425,7 @@
 \begin{frame}{Centring the time axis}
 \hypertarget{page15}{}\Testata{15}{\insertframetitle}
 \Esempio{Map the annual interval $[0,4]$ to $[-1,1]$ by\Equazione{s(t)=t/2-1.}The hidden unit $h=\tanh(as+b)$ changes sign when its argument vanishes.}{\Grafico{s13}}{For $a\ne0$, its centre is at $t_c=2(1-b/a)$.}
-\LectureNote{A positive bias shifts the centre towards earlier times when $a$ is positive. For $a=0$ the unit is constant and the centre formula cannot be used.}{Exercise 7. Differentiate the argument in physical time first.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{A positive bias shifts the centre towards earlier times when $a$ is positive. For $a=0$ the unit is constant and the centre formula cannot be used.}{Exercise 7. The dashed curve here has $a=1$, $b=0.5$ and crosses zero at year one. Doubling $a$ with $b$ fixed moves the crossing to year 1.5.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.}}
 \end{frame}
 
 % SLIDE [s14] Changing the width
@@ -433,7 +433,7 @@
 \begin{frame}{Changing the width}
 \hypertarget{page16}{}\Testata{16}{\insertframetitle}
 \Esempio{Set $b=0$ and compare $a=1$ with $a=3$. Both units vanish at year two. Their slopes there are $1/2$ and $3/2$.}{\Grafico{s14}}{Larger $|a|$ concentrates the change near the centre. Negative $a$ reverses its direction.}
-\LectureNote{Find the two times at which the input argument is one. The smaller distance from the centre gives a direct measure of the narrowing transition.}{Exercise 7. The values a quarter-year to either side have opposite signs.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{The activation reaches $\tanh 1$ when $as=1$. For $a=1$ the date is year four. For $a=3$ it is year $8/3$. The distance from the centre falls from two years to two thirds of a year.}{Exercise 7. At a zero the slope is $a/2$ per year. The bias changes the date of the zero while leaving this slope unchanged.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.}}
 \end{frame}
 
 % N7.08 Output range
@@ -445,7 +445,7 @@
 \begin{frame}{A weight and a vertical shift}
 \hypertarget{page17}{}\Testata{17}{\insertframetitle}
 \Esempio{For one unit let $g=c+w\tanh(as+b)$. The output weight $w$ scales the activation. The output bias $c$ shifts the curve vertically. A negative $w$ reverses its varying part.}{\Grafico{s15}}{The range lies between $c-|w|$ and $c+|w|$.}
-\LectureNote{Compare $c=0.5,w=0.3$ and $c=0.5,w=-0.3$ with the other parameters fixed. Both give the same value at the centre.}{Exercise 8. Compare endpoint values with the limiting values at infinity.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{Compare $c=0.5,w=0.3$ and $c=0.5,w=-0.3$ with the other parameters fixed. Both give the same value at the centre.}{Exercise 8. For $a=1$ and $b=0$, $|s|\le1$ bounds the activation by $\tanh1$. The exercise changes the input scale to two.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.}}
 \end{frame}
 
 % SLIDE [s16] When a fraction leaves its range
@@ -453,7 +453,7 @@
 \begin{frame}{When a fraction leaves its range}
 \hypertarget{page18}{}\Testata{18}{\insertframetitle}
 \Esempio{Take $a=2,b=0,c=0.5,w=0.7$. At year four,\Equazione{g(4)=0.5+0.7\tanh2\approx1.1748.}This exceeds capacity.}{\Grafico{s16}}{A bounded hidden activation can still feed an output outside $[0,1]$.}
-\LectureNote{For the annual linear output, check the range. At year zero this example gives about $-0.1748$. The sigmoid in the weekly model enforces the range directly.}{Exercise 8. With $w=0.7$ the last prediction exceeds one.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{For the annual linear output, check the range. At year zero this example gives about $-0.1748$. The sigmoid in the weekly model enforces the range directly.}{Exercise 8. Bounding $|w|$ by $0.5$ works at all times. On the four-year interval the endpoint test permits a slightly larger value.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.}}
 \end{frame}
 
 % N7.09 Three hidden units
@@ -465,7 +465,7 @@
 \begin{frame}{Three units in parallel}
 \hypertarget{page19}{}\Testata{19}{\insertframetitle}
 \Esempio{Each unit sees the same scaled time $s$. For $j=1,2,3$ set\Equazione{z_j=a_js+b_j,\qquad h_j=\tanh z_j.}A single output combines the three values.\Equazione{g_\theta(t)=c+\sum_{j=1}^3w_jh_j.}}{\Grafico{s17}}{There are three input scales, three hidden biases, three weights and one output bias.}
-\LectureNote{Write $\theta=(a_1,b_1,w_1,a_2,b_2,w_2,a_3,b_3,w_3,c)$ in the order used in the annual CSV. The hidden values depend on these parameters and on the date.}{Exercise 9. List the three entries attached to one channel.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{Write $\theta=(a_1,b_1,w_1,a_2,b_2,w_2,a_3,b_3,w_3,c)$ in the order used in the annual CSV. The hidden values depend on these parameters and on the date.}{Exercise 9. Each extra unit adds one input scale, one hidden bias and one output weight. All units share the final bias.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 10.}
 \end{frame}
 
 % SLIDE [s18] A network to calculate by hand
@@ -473,7 +473,7 @@
 \begin{frame}{A network to calculate by hand}
 \hypertarget{page20}{}\Testata{20}{\insertframetitle}
 \Esempio{Set $a=(1,2,-1)$, $b=(0,0,0)$, $w=(0.3,-0.1,-0.2)$ and $c=0.5$. Choose a calculation.\Equazione{\hyperlink{page21}{\textcolor{azzurro}{\text{Height}}}\quad\hyperlink{page22}{\textcolor{azzurro}{\text{Shift}}}\quad\hyperlink{page23}{\textcolor{azzurro}{\text{Slope}}}\quad\hyperlink{page24}{\textcolor{azzurro}{\text{Check}}}}}{\Grafico{s18}}{At year two, predict which units have zero output and which have zero time derivative.}
-\LectureNote{Keep this parameter set on the board through the residual calculation. It was chosen to make the arithmetic transparent. The later optimiser starts from five different parameter vectors.}{Exercise 9. The three-unit model has ten free coefficients.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{The laboratory stores one triple per unit, followed by $c$. Enter $(1,0,0.3,2,0,-0.1,-1,0,-0.2,0.5)$. Grouping the three input scales first would feed the program a different network.}{Exercise 9. Hold this vector fixed until slide 40. The five starting vectors for the fitted models appear separately on slide 57.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.}}
 \end{frame}
 
 % N7.10 A forward pass
@@ -485,7 +485,7 @@
 \begin{frame}{The height at year two}
 \hypertarget{page21}{}\Testata{21}{\insertframetitle}
 \Esempio{At $t=2$ we have $s=0$. All three biases vanish, so all three hidden values are zero.\Equazione{g_\theta(2)=0.5.}The predicted stock is 300 fish.}{\Grafico{s19}}{The exact reference stock is about 426.74 fish. \hyperlink{page20}{\textcolor{azzurro}{Return to the network.}}}
-\LectureNote{The zero hidden activations simplify the value but leave all three local derivatives active. Save the predicted height for the slope test.}{Exercise 10. Group the two channels with opposite input signs.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{At year two $h_j=0$ gives $1-h_j^2=1$ for every unit. A change in one output weight has no effect on the predicted stock there. Slide 24 calculates the effect on its slope.}{Exercise 10. Group the two channels with opposite input signs.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.}}
 \end{frame}
 
 % SLIDE [s20] Moving the input back one year
@@ -493,7 +493,7 @@
 \begin{frame}{Moving the input back one year}
 \hypertarget{page22}{}\Testata{22}{\insertframetitle}
 \Esempio{At year one $s=-1/2$. Oddness of $\tanh$ combines the first and third units.\Equazione{g_\theta(1)=0.5-0.5\tanh(1/2)+0.1\tanh1.}The result is about 0.345101.}{\Grafico{s20}}{The predicted stock is 207.06 fish. \hyperlink{page20}{\textcolor{azzurro}{Return to the network.}}}
-\LectureNote{Write the three hidden values in order. The third is positive because its input scale is negative. Its output weight is negative.}{Exercise 10. The fractions at years one and three sum to one.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{Write the three hidden values in order. The third is positive because its input scale is negative. Its output weight is negative.}{Exercise 10. The varying part is odd in $s$, so $g(2+d)+g(2-d)=2c$. The two predictions one year either side of the centre sum to 600 fish.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.}}
 \end{frame}
 
 % N7.11 The time derivative
@@ -505,15 +505,15 @@
 \begin{frame}{One application of the chain rule}
 \hypertarget{page23}{}\Testata{23}{\insertframetitle}
 \Esempio{The time scale satisfies $s'=1/2$. Since $\tanh'(z)=1-\tanh^2 z$,\Equazione{h_j'=\tfrac12a_j(1-h_j^2).}At the centre the three hidden slopes are $0.5,1,-0.5$.}{\Grafico{s21}}{The factor $1/2$ converts the slope per scaled unit to a slope per year. \hyperlink{page20}{\textcolor{azzurro}{Return to the network.}}}
-\LectureNote{Derive the activation derivative by differentiating its exponential quotient. A large argument gives a nearly saturated activation with a small derivative.}{Exercise 11. Keep separate columns for the effect on height and slope.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{Write $\tanh z=\sinh z/\cosh z$. The quotient rule gives $(\cosh^2 z-\sinh^2 z)/\cosh^2 z=1-\tanh^2 z$. Multiply by $a_j$ and then by $ds/dt$.}{Exercise 11. Keep separate columns for the effect on height and slope.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 11–12.}
 \end{frame}
 
-% SLIDE [s22] Adding the three slopes
-\pdfbookmark[2]{Adding the three slopes}{topic24}
-\begin{frame}{Adding the three slopes}
+% SLIDE [s22] The slope at year two
+\pdfbookmark[2]{The slope at year two}{topic24}
+\begin{frame}{The slope at year two}
 \hypertarget{page24}{}\Testata{24}{\insertframetitle}
 \Esempio{Differentiate the linear output. At year two the three contributions are\Equazione{g_\theta'(2)=0.3(0.5)-0.1(1)-0.2(-0.5).}They sum to $0.15$ per year.}{\Grafico{s22}}{The output bias contributes no time derivative. \hyperlink{page20}{\textcolor{azzurro}{Return to the network.}}}
-\LectureNote{The negative input scale and output weight of the last unit give a positive contribution. Record $g(2)=0.5$ and $g^{\prime}(2)=0.15$ for the equation check on slide 35.}{Exercise 11 changes $w_1$ to 0.32. The slope becomes 0.16 and the residual becomes $-0.09$ per year. The original slope is 0.15.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{The negative input scale and output weight of the last unit give a positive contribution. Record $g(2)=0.5$ and $g^{\prime}(2)=0.15$ for the equation check on slide 35.}{Exercise 11 changes $w_1$ to 0.32. The slope becomes 0.16 and the residual becomes $-0.09$ per year. The original slope is 0.15.}{\href{\NetURL}{Goodfellow, Bengio and Courville, \emph{Deep Learning}, chapter 6, feedforward networks.}}
 \end{frame}
 
 % N7.12 A numerical check
@@ -525,15 +525,15 @@
 \begin{frame}{A numerical derivative check}
 \hypertarget{page25}{}\Testata{25}{\insertframetitle}
 \Esempio{Use the network output twice, at times $t+\delta$ and $t-\delta$.\Equazione{D_\delta g(t)=\frac{g(t+\delta)-g(t-\delta)}{2\delta}.}For $\delta=0.01$ this gives about 0.150001 at year two.}{\Grafico{s23}}{The figure uses $\delta=1$ year so that the two endpoints can be distinguished.}
-\LectureNote{Use the unreduced three-unit expression in the code and compare it with the formula computed at the board. The two routes should agree to the expected rounding and truncation accuracy.}{Exercise 12. Cancel the unknown constant by taking a ratio.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.} The centred differences are independent checks.}
+\LectureNote{With the wide spacing in the figure the two fractions are about $0.345101$ and $0.654899$. Their difference over two years gives $0.154899$ per year. The narrower interval in the text gives a closer estimate.}{Exercise 12. Compare both secants with $0.15$ per year. Round the result after dividing the difference by $2\delta$.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.}}
 \end{frame}
 
 % SLIDE [s24] Choosing the increment
 \pdfbookmark[2]{Choosing the increment}{topic26}
 \begin{frame}{Choosing the increment}
 \hypertarget{page26}{}\Testata{26}{\insertframetitle}
-\Esempio{For $g\in C^5$ near $t$, the even terms through degree four cancel in the centred numerator.\Equazione{D_\delta g(t)=g'(t)+\tfrac16g'''(t)\delta^2+O(\delta^4).}}{\Grafico{s24}}{Very small increments subtract nearly equal floating point numbers. Test several scales.}
-\LectureNote{This calculation concerns a diagnostic derivative. The fit itself uses the analytical time derivative. Near an endpoint a centred check can evaluate a network slightly outside the fitted interval.}{Exercise 12. The hand network gives about $0.1500003125$ at the smaller increment.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.} The centred differences are independent checks.}
+\Esempio{For $g\in C^5$ near $t$, the even terms through degree four cancel in the centred numerator.\Equazione{D_\delta g(t)=g'(t)+\tfrac16g'''(t)\delta^2+O(\delta^4).}}{\Grafico{s24}}{Very small increments subtract nearly equal floating-point numbers. Test several scales.}
+\LectureNote{This calculation concerns a diagnostic derivative. The fit itself uses the analytical time derivative. Near an endpoint a centred check can evaluate a network slightly outside the fitted interval.}{Exercise 12. Near year two the expansion is $g(2+x)=0.5+0.15x+x^3/80+O(x^5)$. The coefficient $1/80$ accounts for the observed error at $\delta=0.01$.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.}}
 \end{frame}
 
 % N7.13 Automatic differentiation
@@ -545,7 +545,7 @@
 \begin{frame}{Carrying a value and a derivative}
 \hypertarget{page27}{}\Testata{27}{\insertframetitle}
 \Esempio{Consider a single channel at year two. Send the pair $(t,1)$ through the operations $s=t/2-1$, $z=2s$ and $h=\tanh z$.}{\Grafico{s25}}{At each operation the second component gives the derivative of the first with respect to time.}
-\LectureNote{For an affine map multiply the incoming derivative by the slope. For the activation multiply it by $1-h^2$. No perturbation size is involved in this propagation.}{Exercise 13. Write the incoming time pair as $(2,1)$.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.} The centred differences are independent checks.}
+\LectureNote{For an affine map multiply the incoming derivative by the slope. For the activation multiply it by $1-h^2$. No perturbation size is involved in this propagation.}{Exercise 13. In the figure $z=2s$. The exercise replaces the factor two by $-3$, so the derivative entering the activation becomes $-3/2$.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.}}
 \end{frame}
 
 % SLIDE [s26] Two directions of differentiation
@@ -553,7 +553,7 @@
 \begin{frame}{Two directions of differentiation}
 \hypertarget{page28}{}\Testata{28}{\insertframetitle}
 \Esempio{Forward accumulation propagates one input direction to the outputs. Reverse accumulation sends sensitivities of one scalar result back to its inputs.}{\Grafico{s26}}{For a scalar time input the forward calculation gives every hidden time slope in one pass.}
-\LectureNote{Time differentiation gives $g^{\prime}(t)$. Parameter differentiation tells us how the loss changes as the weights move. The laboratory uses a formula for the first and a complex-step Jacobian for the second.}{Exercise 13. Direct differentiation gives $0.3(1-h^2)$ at any date.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.} The centred differences are independent checks.}
+\LectureNote{At fixed weights the laboratory evaluates $g'(t)$ by the chain rule. At fixed dates it uses complex increments to differentiate a vector of residuals with respect to the parameters. Slide 54 gives the formula.}{Exercise 13. The reverse calculation starts with $dg/dh=-0.2$. Multiplying by $(1-h^2)$, $-3$ and $1/2$ gives the same time derivative as the forward calculation.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.}}
 \end{frame}
 
 % N7.14 Weight sensitivity
@@ -565,7 +565,7 @@
 \begin{frame}{Moving one weight}
 \hypertarget{page29}{}\Testata{29}{\insertframetitle}
 \Esempio{Keep time fixed and change $w_j$. The hidden units do not depend on that output weight.\Equazione{\partial_{w_j}g=h_j,\qquad\partial_{w_j}g'=h'_j.}At $t=2$ all three height sensitivities vanish.}{\Grafico{s27}}{The slope remains sensitive to each weight even at a point where the height is insensitive.}
-\LectureNote{Change only $w_1$ by 0.02. The central height stays at one half while the central slope increases by 0.01 per year.}{Exercise 14. Keep all weights fixed and move only one bias.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.} The centred differences are independent checks.}
+\LectureNote{Change only $w_1$ by 0.02. The central height stays at one half while the central slope increases by 0.01 per year.}{Exercise 14. For a weight the derivative is $h_j$. For a hidden bias the activation itself changes, so the weight remains as a factor.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.}}
 \end{frame}
 
 % SLIDE [s28] Moving one bias
@@ -573,39 +573,39 @@
 \begin{frame}{Moving one bias}
 \hypertarget{page30}{}\Testata{30}{\insertframetitle}
 \Esempio{At fixed $t$, differentiate with respect to the hidden bias.\Equazione{\partial_{b_j}g=w_j(1-h_j^2).}For the output bias we obtain $\partial_c g=1$.}{\Grafico{s28}}{A change in $c$ affects all dates equally. The effect of $b_j$ depends on time.}
-\LectureNote{At the centre of the hand network, changing $b_1$ has leading effect $0.3\,\Delta b_1$. Far from the centre the sensitivity can be much smaller.}{Exercise 14. At year zero the hidden sensitivity equals its year-four value by symmetry.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.} The centred differences are independent checks.}
+\LectureNote{At the centre of the hand network, changing $b_1$ has leading effect $0.3\,\Delta b_1$. Far from the centre the sensitivity can be much smaller.}{Exercise 14. At the two endpoints $s=\pm1$ and $\tanh^2s$ takes the same value. The sensitivity to $b_1$ falls to about $42\%$ of its central value.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.}}
 \end{frame}
 
-% N7.15 Two clocks
-\renewcommand{\ParteCorrente}{TWO CLOCKS}
+% N7.15 Scaled and physical time
+\renewcommand{\ParteCorrente}{SCALED AND PHYSICAL TIME}
 \renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
 
-% SLIDE [s29] Two clocks inside the same equation
-\pdfbookmark[2]{Two clocks inside the same equation}{topic31}
-\begin{frame}{Two clocks inside the same equation}
+% SLIDE [s29] Growth in scaled time
+\pdfbookmark[2]{Growth in scaled time}{topic31}
+\begin{frame}{Growth in scaled time}
 \hypertarget{page31}{}\Testata{31}{\insertframetitle}
 \Esempio{If $g(t)=G(s(t))$, the annual equation becomes\Equazione{\tfrac12G_s=G(1-G).}Equivalently $G_s=2G(1-G)$.}{\Grafico{s29}}{Dropping the factor $1/2$ changes the growth rate expressed in years.}
-\LectureNote{The numerical interval is four years long and two scaled units long. Check the derivative units before introducing a variable coefficient.}{Exercise 15. Mark both time axes on the same line.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.} The centred differences are independent checks.}
+\LectureNote{A year advances $s$ by $1/2$. Integrating $G_s/[G(1-G)]=2$ from $s=-1$ to $s=0$ therefore increases the log odds by two in two years.}{Exercise 15. Mark both time axes on the same line.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.}}
 \end{frame}
 
-% SLIDE [s30] What the wrong clock predicts
-\pdfbookmark[2]{What the wrong clock predicts}{topic32}
-\begin{frame}{What the wrong clock predicts}
+% SLIDE [s30] Omitting the time scale halves the rate
+\pdfbookmark[2]{Omitting the time scale halves the rate}{topic32}
+\begin{frame}{Omitting the time scale halves the rate}
 \hypertarget{page32}{}\Testata{32}{\insertframetitle}
-\Esempio{Enforcing $G_s=G(1-G)$ makes the annual curve solve $g'=\tfrac12g(1-g)$. From $1/4$ this gives\Equazione{g(4)=\frac1{1+3e^{-2}}\approx0.711235.}}{\Grafico{s30}}{The wrong clock gives the correct year-two stock at year four.}
-\LectureNote{In an inverse calculation a free coefficient could compensate for the missing factor. The numerical fit could look satisfactory while the reported physical rate is wrong.}{Exercise 15. With the correct clock this is the stock at year two.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.} The centred differences are independent checks.}
+\Esempio{Enforcing $G_s=G(1-G)$ makes the annual curve solve $g'=\tfrac12g(1-g)$. From $1/4$ this gives\Equazione{g(4)=\frac1{1+3e^{-2}}\approx0.711235.}}{\Grafico{s30}}{The prediction after four years equals the reference stock after two years, about 426.74 fish.}
+\LectureNote{Suppose a fit uses $G_s=\rho G(1-G)$. Matching the unit annual rate requires $\rho=2$. Reporting this value per year would double the inferred rate even if the fitted curve agreed exactly.}{Exercise 15. Start at $s=-1$ and end at $s=1$. Substituting only the final coordinate as elapsed time loses one scaled unit.}{\href{\BayURL}{Baydin et al., \emph{Automatic Differentiation in Machine Learning}, sections 2–3.}}
 \end{frame}
 
 % N7.16 The weekly network
 \renewcommand{\ParteCorrente}{THE WEEKLY NETWORK}
 \renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
 
-% SLIDE [s31] The weekly network (source lecture 12)
-\pdfbookmark[2]{The weekly network (source lecture 12)}{topic33}
-\begin{frame}{The weekly network (source lecture 12)}
+% SLIDE [s31] Two weekly units and a sigmoid
+\pdfbookmark[2]{Two weekly units and a sigmoid}{topic33}
+\begin{frame}{Two weekly units and a sigmoid}
 \hypertarget{page33}{}\Testata{33}{\insertframetitle}
 \Esempio{The weekly example uses $x=t/4$ and two hidden units $h_j=\tanh(a_jx+b_j)$. Its output is\Equazione{p_\theta=\sigma(c+w_1h_1+w_2h_2).}This architecture has seven parameters.}{\Grafico{s31}}{The sigmoid keeps the weekly fraction in $(0,1)$. The annual experiment uses a linear output.}
-\LectureNote{The weekly order is $(a_1,a_2,b_1,b_2,w_1,w_2,c)$. The annual CSV groups coefficients by unit. Use the weekly order with $(-1,1,0.3,-0.6,0.8,1.2,-0.4)$.}{Exercise 16. Draw the final activation as a separate operation.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 10. AMM course plan, p. 5. The annual calculation uses the Module 06 lake.}
+\LectureNote{The weekly order is $(a_1,a_2,b_1,b_2,w_1,w_2,c)$. The annual CSV groups coefficients by unit. Use the weekly order with $(-1,1,0.3,-0.6,0.8,1.2,-0.4)$.}{Exercise 16. The weekly law uses $\ln 2$ per week. Here $dx/dt=1/4$ per week. The two factors enter different sides of the residual.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 10. AMM course plan, p. 5. The weekly coefficient bound is 6 in magnitude on p. 19.}
 \end{frame}
 
 % SLIDE [s32] A second chain rule for the output
@@ -613,7 +613,7 @@
 \begin{frame}{A second chain rule for the output}
 \hypertarget{page34}{}\Testata{34}{\insertframetitle}
 \Esempio{With a sigmoid output the slope gains a factor $p_\theta(1-p_\theta)$.\Equazione{p_\theta'=p_\theta(1-p_\theta)\sum_{j=1}^2\frac{w_ja_j}{4}(1-h_j^2).}}{\Grafico{s32}}{For the original starting coefficients the initial fraction is about 0.30759 and the slope is 0.00648 per week.}
-\LectureNote{For the initial coefficients the fraction at time zero is 0.30759. The law requires $(\ln2)p(1-p)\approx0.1476$ per week at this height. Subtract this from the network slope 0.00648.}{Exercise 16 uses a different, single-unit network at $p=1/2$. The required slope there is $(\ln2)/4$ per week.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 12 and 19. AMM course plan, p. 5. The annual calculation uses the Module 06 lake.}
+\LectureNote{For the initial coefficients the fraction at time zero is 0.30759. The law requires $(\ln2)p(1-p)\approx0.1476$ per week at this height. Subtract this from the network slope 0.00648.}{Exercise 16. Its single unit has weighted slope $0.6$ per week before the sigmoid. The output slope is largest for this input slope when $p=1/2$.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 12–13.}
 \end{frame}
 
 % N7.17 The equation residual
@@ -625,7 +625,7 @@
 \begin{frame}{A slope test at the predicted height}
 \hypertarget{page35}{}\Testata{35}{\insertframetitle}
 \Esempio{For a smooth trial curve $g$, define the equation residual by\Equazione{R(t)=g'(t)-g(t)(1-g(t)).}At year two the hand calculation gives $g=0.5$ and $g'=0.15$.}{\Grafico{s33}}{The residual is $0.15-0.25=-0.10$ per year. The stock grows 60 fish per year too slowly at that height.}
-\LectureNote{Use the annual hand network again. The exact height at year two is about 0.7112. Evaluating the law there would compare slopes at two different states. The residual uses the predicted height 0.5.}{Exercise 17. Cover the reference formula for this calculation.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 3–10. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 76–79.}
+\LectureNote{Use the annual hand network again. The exact height at year two is about 0.7112. Evaluating the law there would compare slopes at two different states. The residual uses the predicted height 0.5.}{Exercise 17. Dividing $90-150$ by 600 gives $-0.10$ per year. The stock error at the same date is about $300-426.74=-126.74$ fish.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 5–6.}
 \end{frame}
 
 % SLIDE [s34] A straight line under the same test
@@ -633,27 +633,27 @@
 \begin{frame}{A straight line under the same test}
 \hypertarget{page36}{}\Testata{36}{\insertframetitle}
 \Esempio{For $p_L=0.2+0.15t$ in weeks, let $R_L=0.15-(\ln2)p_L(1-p_L)$. At weeks zero and two the residuals are $+0.03910$ and $-0.02329$.\Equazione{\frac{R_L(0)^2+R_L(2)^2}{2}\approx0.0010354.}}{\Grafico{s34}}{Squaring each discrepancy prevents cancellation. The three original height errors are all zero.}
-\LectureNote{This score uses just two slope tests. The original seven-parameter weekly network starts with total loss 0.02963575 on a different protocol with thirteen times and an initial penalty.}{Exercise 17 returns to years and a unit growth rate. The annual residual is $0.15-0.25=-0.10$.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 16 and 18. AMM course plan, p. 5. The annual calculation uses the Module 06 lake.}
+\LectureNote{This score uses just two slope tests. The original seven-parameter weekly network starts with total loss 0.02963575 on a different protocol with thirteen times and an initial penalty.}{Exercise 17. The line rises by 15 individuals per week at both dates. At week two the prescribed rate is about 17.33 individuals per week.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 16 and 18. AMM course plan, p. 5.}
 \end{frame}
 
 % N7.18 Two sets of dates
 \renewcommand{\ParteCorrente}{TWO SETS OF DATES}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
 
-% SLIDE [s35] Where the equation is tested
-\pdfbookmark[2]{Where the equation is tested}{topic37}
-\begin{frame}{Where the equation is tested}
+% SLIDE [s35] Twenty dates for the equation residual
+\pdfbookmark[2]{Twenty dates for the equation residual}{topic37}
+\begin{frame}{Twenty dates for the equation residual}
 \hypertarget{page37}{}\Testata{37}{\insertframetitle}
-\Esempio{Return to the annual lake. Divide four years into twenty equal intervals and test the equation at their midpoints.\Equazione{t_j=(j+1/2)/5,\quad j=0,\ldots,19.}}{\Grafico{s35}}{A collocation point is a time at which we ask the trial curve to satisfy the equation.}
-\LectureNote{The first and last times are 0.1 and 3.9. The initial reading at zero enters separately. Year two is a hand check outside this list. A collocation point requires no observed fish count.}{Exercise 18. Convert both grids to integers before comparing them.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\Esempio{Return to the annual lake. Divide four years into twenty equal intervals and test the equation at their midpoints.\Equazione{t_j=(j+1/2)/5,\quad j=0,\ldots,19.}}{\Grafico{s35}}{Each midpoint is a collocation point. Evaluating the residual there requires the model and the trial curve.}
+\LectureNote{The first and last times are 0.1 and 3.9. The initial reading at zero enters separately. Year two is a hand check outside this list. A collocation point requires no observed fish count.}{Exercise 18. Convert both grids to integers before comparing them.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.}}
 \end{frame}
 
-% SLIDE [s36] Which dates remain unseen?
-\pdfbookmark[2]{Which dates remain unseen?}{topic38}
-\begin{frame}{Which dates remain unseen?}
+% SLIDE [s36] Four hundred reserved dates
+\pdfbookmark[2]{Four hundred reserved dates}{topic38}
+\begin{frame}{Four hundred reserved dates}
 \hypertarget{page38}{}\Testata{38}{\insertframetitle}
 \Esempio{Reserve a second set of times for checking the fitted curve.\Equazione{\tau_k=(k+1/2)/100,\quad k=0,\ldots,399.}These times run from 0.005 to 3.995 years.}{\Grafico{s36}}{In units of 0.005 years each test index is odd. The training dates and annual dates have even indices.}
-\LectureNote{The reserved times are disjoint from the training times. These deterministic grids provide no probabilistic independence. Choose the starting seed using training loss alone. Check the endpoints separately.}{Exercise 18. The closest checks to 0.1 are 0.095 and 0.105.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{The two grids are deterministic. Disjoint dates alone imply no statistical independence. Rank the starts using the training loss and then inspect the reserved dates. Neither grid includes the endpoints.}{Exercise 18. The first training index in units of $0.005$ years is 20. The next is 60. Each advance adds 40 and preserves parity.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.}}
 \end{frame}
 
 % N7.19 The two loss terms
@@ -665,15 +665,15 @@
 \begin{frame}{From slopes to a loss}
 \hypertarget{page39}{}\Testata{39}{\insertframetitle}
 \Esempio{Average the twenty squared residuals.\Equazione{J_R=\frac1{20}\sum_{j=0}^{19}R(t_j)^2.}At $t=2.1$ the hand network gives $g=0.515012$ and $g'=0.150369$.}{\Grafico{s37}}{The residual is about $-0.099405$ per year. This date contributes $0.00049407$ to the mean square.}
-\LectureNote{Use full precision to accumulate the terms. A simple sum gives twenty times the intended weight to the equation relative to a single initial reading.}{Exercise 19. Square the residual and divide by 20. The single entry at 2.1 contributes about 0.00049407.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 14–15. AMM course plan, p. 5. The annual calculation uses the Module 06 lake.}
+\LectureNote{Use full precision to accumulate the terms. A simple sum gives twenty times the intended weight to the equation relative to a single initial reading.}{Exercise 19. If all residuals were equal to the one at year 2.1, the mean square would be about $0.00988$. The actual mean also depends on the other nineteen values.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 14–15. AMM course plan, p. 5.}
 \end{frame}
 
 % SLIDE [s38] Including the first count
 \pdfbookmark[2]{Including the first count}{topic40}
 \begin{frame}{Including the first count}
 \hypertarget{page40}{}\Testata{40}{\insertframetitle}
-\Esempio{The annual fit uses the first count and the equation. Set $J_0=(g(0)-1/4)^2$.\Equazione{J=J_R+J_0.}For the hand network, $g(0)=0.215606$.}{\Grafico{s38}}{$J_R=0.00620349$ and $J_0=0.00118297$ give $J=0.00738646$. The later counts have zero weight.}
-\LectureNote{The data score $J_D$ on slide 7 is available when later observations enter a fit. Here we set its weight to zero. Numerical time is in years. Changing that unit changes the relative weight of the rate error.}{Exercise 19. Subtract the initial term from each total and take their ratio.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 15. AMM course plan, p. 5. The annual calculation uses the Module 06 lake.}
+\Esempio{In a physics-informed neural network (PINN) the equation contributes to the loss. Set $J_0=(g(0)-1/4)^2$.\Equazione{J=J_R+J_0.}For the hand network, $g(0)=0.215606$.}{\Grafico{s38}}{$J_R=0.00620349$ and $J_0=0.00118297$ give $J=0.00738646$. The later counts have zero weight.}
+\LectureNote{Here $J_0$ measures the initial discrepancy. Reserve $J_D$ for later observations in the annual model on slide 83. The regression example on slide 7 included every observed week, including week zero.}{Exercise 19. Changing a mean to a sum changes the relative weight of the two terms. Duplicating every training row leaves a mean unchanged.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 15. AMM course plan, p. 5.}
 \end{frame}
 
 % N7.20 An initial observation
@@ -684,16 +684,16 @@
 \pdfbookmark[2]{Two solutions with no growth}{topic41}
 \begin{frame}{Two solutions with no growth}
 \hypertarget{page41}{}\Testata{41}{\insertframetitle}
-\Esempio{Try the constant predictions $g=0$ and $g=1$. Both have zero derivative and both satisfy $g(1-g)=0$. Hence $J_R=0$ at any set of times.}{\Grafico{s39}}{The empty lake pays $1/16$ in initial loss. The full lake pays $9/16$.}
-\LectureNote{There are infinitely many further solutions of the equation. The constant equilibria are easy to represent by setting all output weights to zero.}{Exercise 20. Inspect the two parts of the objective separately.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\Esempio{Try the constant predictions $g=0$ and $g=1$. Both have zero derivative and both satisfy $g(1-g)=0$. Hence $J_R=0$ at any set of times.}{\Grafico{s39}}{The initial loss is $1/16$ for an empty lake and $9/16$ for a full lake.}
+\LectureNote{There are infinitely many further solutions of the equation. The constant equilibria are easy to represent by setting all output weights to zero.}{Exercise 20. A constant fraction $1/4$ gives $R=-3/16$ at every date. It matches the initial count exactly. Compare its total loss with both equilibria.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.}}
 \end{frame}
 
-% SLIDE [s40] Which curve belongs to this lake?
-\pdfbookmark[2]{Which curve belongs to this lake?}{topic42}
-\begin{frame}{Which curve belongs to this lake?}
+% SLIDE [s40] The initial count determines the constant
+\pdfbookmark[2]{The initial count determines the constant}{topic42}
+\begin{frame}{The initial count determines the constant}
 \hypertarget{page42}{}\Testata{42}{\insertframetitle}
-\Esempio{For any $C>0$, the curve $g_C(t)=1/(1+Ce^{-t})$ has zero residual everywhere. The observed initial fraction requires\Equazione{\frac{1}{1+C}=\frac14.}}{\Grafico{s40}}{The count of 150 selects $C=3$. The law fixes the family and the first census selects a member.}
-\LectureNote{The logistic vector field is locally Lipschitz. Uniqueness concerns a solution of the equation on the interval. A finite list of residual values gives a weaker condition.}{Exercise 20. Multiplying the totals by 256 gives 16, 144 and 9.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\Esempio{For any $C>0$, the curve $g_C(t)=1/(1+Ce^{-t})$ has zero residual everywhere. The observed initial fraction requires\Equazione{\frac{1}{1+C}=\frac14.}}{\Grafico{s40}}{With $C=3$ the solution passes through the first count of 150 fish.}
+\LectureNote{The logistic vector field is locally Lipschitz. Uniqueness concerns a solution of the equation on the interval. A finite list of residual values gives a weaker condition.}{Exercise 20. The constant $1/4$ and $g_3$ start at the same height. Their initial derivatives are zero and $3/16$ per year respectively.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.}}
 \end{frame}
 
 % N7.21 An exact constraint
@@ -705,7 +705,7 @@
 \begin{frame}{Imposing the first count exactly}
 \hypertarget{page43}{}\Testata{43}{\insertframetitle}
 \Esempio{Write a new trial function using any smooth network $v_\theta$.\Equazione{g(t)=\tfrac14+t\,v_\theta(t).}Then $g(0)=1/4$ for every choice of weights and $g'=v_\theta+t\,v_\theta'$.}{\Grafico{s41}}{The construction sets the height. The equation still requires $v_\theta(0)=3/16$.}
-\LectureNote{This construction changes the available shapes. The factor of time also scales the output away from the initial date. The laboratory uses a second construction that keeps the original form.}{Exercise 21 uses another construction. Write $g(t)=1/4+v(t)-v(0)$ and compare the two time derivatives.}{\href{\LagURL}{Lagaris, Likas and Fotiadis, neural trial functions, 1998.} \href{\LossURL}{Raissi, Perdikaris and Karniadakis, Part I, 2017} and \href{\PinnURL}{their 2019 journal article}.}
+\LectureNote{Differentiating the product at zero gives $g'(0)=v_\theta(0)$. The three lines use constant values $0.05$, $0.12$ and $0.18$ per year. All start at the right stock and all grow too slowly there.}{Exercise 21 uses another construction. Write $g(t)=1/4+v(t)-v(0)$ and compare the two time derivatives.}{\href{\LagURL}{Lagaris, Likas and Fotiadis, neural trial functions, 1998.} \href{\LossURL}{Raissi, Perdikaris and Karniadakis, Part I, 2017} and \href{\PinnURL}{their 2019 journal article}. M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 17.}
 \end{frame}
 
 % SLIDE [s42] Eliminating the output bias
@@ -713,7 +713,7 @@
 \begin{frame}{Eliminating the output bias}
 \hypertarget{page44}{}\Testata{44}{\insertframetitle}
 \Esempio{In the three-unit curve, $s(0)=-1$. Solve the initial condition for the constant term.\Equazione{c=\tfrac14-\sum_{j=1}^3w_j\tanh(b_j-a_j).}}{\Grafico{s42}}{Recompute $c$ after each change in the nine free parameters. Its time derivative remains zero.}
-\LectureNote{Write the anchored trial as $1/4+\sum_j w_j[h_j(t)-h_j(0)]$. Thus $\partial g/\partial w_j=h_j(t)-h_j(0)$. Bound only the nine free parameters. Recompute $c$ inside every evaluation.}{Exercise 21. Subtract the old output from the new one at two different dates. The difference is constant.}{\href{\LagURL}{Lagaris, Likas and Fotiadis, neural trial functions, 1998.} \href{\LossURL}{Raissi, Perdikaris and Karniadakis, Part I, 2017} and \href{\PinnURL}{their 2019 journal article}.}
+\LectureNote{Write the anchored trial as $1/4+\sum_j w_j[h_j(t)-h_j(0)]$. Thus $\partial g/\partial w_j=h_j(t)-h_j(0)$. Bound only the nine free parameters. Recompute $c$ inside every evaluation.}{Exercise 21. Replacing $c$ shifts the hand curve upwards by about 0.03439. At year two the slope stays fixed and the required rate falls by about $0.03439^2$ per year.}{\href{\LagURL}{Lagaris, Likas and Fotiadis, neural trial functions, 1998.} \href{\LossURL}{Raissi, Perdikaris and Karniadakis, Part I, 2017} and \href{\PinnURL}{their 2019 journal article}.}
 \end{frame}
 
 % N7.22 An unseen oscillation
@@ -724,16 +724,16 @@
 \pdfbookmark[2]{An error hidden at twenty dates}{topic45}
 \begin{frame}{An error hidden at twenty dates}
 \hypertarget{page45}{}\Testata{45}{\insertframetitle}
-\Esempio{Let $g=u+w$ with $w(t)=0.02\sin^2(10\pi t)$. At $t_j=(j+1/2)/5$,\Equazione{10\pi t_j=(2j+1)\pi.}Both $w$ and $w^{\prime}=0.2\pi\sin(20\pi t)$ vanish there.}{\Grafico{s43}}{The smooth curve passes all twenty equation checks and starts at $1/4$. Does it solve the equation between checks?}
-\LectureNote{The perturbation in M06 vanished at integer years. Here its frequency is chosen for the twenty midpoints. This example concerns smooth trials. It makes no claim that a three-unit network represents the oscillation.}{Exercise 22. Find a double zero before looking for a maximum.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual observation grid.} The frequency here is chosen to match the twenty collocation dates.}
+\Esempio{For the exact annual fraction $u$, set $g=u+w$ with $w(t)=0.02\sin^2(10\pi t)$. At $t_j=(j+1/2)/5$,\Equazione{10\pi t_j=(2j+1)\pi.}Both $w$ and $w^{\prime}=0.2\pi\sin(20\pi t)$ vanish there.}{\Grafico{s43}}{At each training date the trial has the exact height and slope. Its initial value is also exact.}
+\LectureNote{On slide 11 the added sine has a nonzero derivative at every integer date. Squaring a sine forces its derivative to vanish at each zero. The frequency here places those zeros at all twenty midpoints.}{Exercise 22. This counterexample applies to smooth trial curves. No representation of the oscillation by three hidden units is assumed.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual observation grid.} The new example has double zeros at the training dates.}
 \end{frame}
 
 % SLIDE [s44] A check inside the first interval
 \pdfbookmark[2]{A check inside the first interval}{topic46}
 \begin{frame}{A check inside the first interval}
 \hypertarget{page46}{}\Testata{46}{\insertframetitle}
-\Esempio{At $t=0.05$ the added fraction is 0.02. The predicted stock is too large by twelve fish. At $t=0.045$ the independent grid records\Equazione{600w(t)=12\sin^2(0.45\pi)\approx11.71.}}{\Grafico{s44}}{The peak at 0.05 is between the reserved dates 0.045 and 0.055. Their sampled values fall short of twelve fish.}
-\LectureNote{A denser grid can still miss a specially chosen oscillation. Shift the grid and vary the spacing when a smooth plot hides suspicious behaviour.}{Exercise 22. At the reserved date 0.045 the excess is about 11.71 fish.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual observation grid.} The frequency here is chosen to match the twenty collocation dates.}
+\Esempio{At $t=0.05$ the added fraction is 0.02. The predicted stock is too large by twelve fish. At $t=0.045$ the reserved grid records\Equazione{600w(t)=12\sin^2(0.45\pi)\approx11.71.}}{\Grafico{s44}}{The peak at 0.05 is between the reserved dates 0.045 and 0.055. Their sampled values fall short of twelve fish.}
+\LectureNote{The reserved spacing is $0.01$ years. The nearest check on either side of each peak is $0.005$ years away. Consequently the sampled maximum is $12\cos^2(0.05\pi)$ fish.}{Exercise 22. With forty equally spaced midpoints the first check lands on the peak. With eighty the first two checks give six fish each. Try both settings in the meeting 12 experiment.}{\href{\SourceCourse}{AMM 06, slides 78–83, the annual observation grid.}}
 \end{frame}
 
 % N7.23 Two kinds of error
@@ -745,7 +745,7 @@
 \begin{frame}{Three quantities to report}
 \hypertarget{page47}{}\Testata{47}{\insertframetitle}
 \Esempio{For the 400 reserved times put $d_k=600[g(\tau_k)-u(\tau_k)]$ in fish.\Equazione{E_{\max}=\max_k |d_k|.}\Equazione{E_{\rm rms}=\sqrt{\frac1{400}\sum_k d_k^2}.}}{\Grafico{s45}}{Compute the RMS residual from $R(\tau_k)$ in inverse years. The two stock errors need a reference trajectory.}
-\LectureNote{A reference trajectory is available in this controlled experiment. In field work, report measurement error and the equation residual separately and identify which data were withheld.}{Exercise 23. Write the difference of the two quadratics in factored form.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 21, the interval estimate. The squared sine example uses the annual training grid.}
+\LectureNote{A reference trajectory is available in this controlled experiment. In field work, report measurement error and the equation residual separately and identify which data were withheld.}{Exercise 23. Two solutions with different initial stocks can each give zero RMS residual. Their stock difference is measurable at every finite date.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 21, the interval estimate.}
 \end{frame}
 
 % SLIDE [s46] How the two errors are related
@@ -753,7 +753,7 @@
 \begin{frame}{How the two errors are related}
 \hypertarget{page48}{}\Testata{48}{\insertframetitle}
 \Esempio{Put $e=g-u$. Subtract the logistic equation from the definition of the residual.\Equazione{e'=g(1-g)-u(1-u)+R.}Factoring gives $e'=(1-g-u)e+R$.}{\Grafico{s46}}{A past state error can persist when the current residual is zero.}
-\LectureNote{Write $g^2-u^2=(g+u)(g-u)$. The plotted coefficient $1-g-u$ can change sign. It measures the instantaneous effect of a discrepancy on its rate of change.}{Exercise 23. Subtract the two prescribed rates to obtain $0.21-0.16=0.05$.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 21, the interval estimate. The squared sine example uses the annual training grid.}
+\LectureNote{Write $g^2-u^2=(g+u)(g-u)$. The plotted coefficient $1-g-u$ can change sign. It measures the instantaneous effect of a discrepancy on its rate of change.}{Exercise 23. The two fractions sum to $0.5$. The factor multiplying $e$ is positive, so their difference grows at that instant. It decreases when their sum exceeds one.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 21, the interval estimate.}
 \end{frame}
 
 % N7.24 An interval estimate
@@ -765,15 +765,15 @@
 \begin{frame}{An interval estimate}
 \hypertarget{page49}{}\Testata{49}{\insertframetitle}
 \Esempio{Suppose $0\le g,u\le1$ throughout the interval. Then $|1-g-u|\le1$. Variation of constants gives\Equazione{|e(t)|\le e^t|e(0)|+\int_0^t e^{t-s}|R(s)|\,ds.}}{\Grafico{s47}}{The first term carries the initial error. The integral collects later slope errors.}
-\LectureNote{Write $a=1-g-u$ and $A(t)=\int_0^t a(s)\,ds$. Then $(e^{-A}e)^{\prime}=e^{-A}R$. Integrate and use $A(t)-A(s)\le t-s$ for $s\le t$.}{Exercise 24. Keep the units in fractions until the last multiplication.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 21, the interval estimate. The squared sine example uses the annual training grid.}
+\LectureNote{Write $a=1-g-u$ and $A(t)=\int_0^t a(s)\,ds$. Then $(e^{-A}e)^{\prime}=e^{-A}R$. Integrate and use $A(t)-A(s)\le t-s$ for $s\le t$.}{Exercise 24. For a uniform residual limit $\varepsilon$, the integral is at most $\varepsilon(e^t-1)$. Multiplication by capacity converts this fraction into fish.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 21, the interval estimate.}
 \end{frame}
 
-% SLIDE [s48] What a uniform bound would buy
-\pdfbookmark[2]{What a uniform bound would buy}{topic50}
-\begin{frame}{What a uniform bound would buy}
+% SLIDE [s48] A uniform residual bound over four years
+\pdfbookmark[2]{A uniform residual bound over four years}{topic50}
+\begin{frame}{A uniform residual bound over four years}
 \hypertarget{page50}{}\Testata{50}{\insertframetitle}
 \Esempio{Keep both fractions in $[0,1]$. Assume $e(0)=0$ and $|R(t)|\le0.001$ per year throughout $[0,4]$. Integrating the bound gives\Equazione{600|e(4)|\le0.6(e^4-1)\approx32.16.}}{\Grafico{s48}}{Twenty sampled residuals alone cannot establish the uniform hypothesis.}
-\LectureNote{The estimate is conservative. Once both fractions are large, the actual coefficient in the error equation can be negative. Compare the estimate with the hidden oscillation.}{Exercise 24. Substituting the exact threshold gives one fish.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 21, the interval estimate. The squared sine example uses the annual training grid.}
+\LectureNote{At $t=0.025$, the added slope on slide 45 is $0.2\pi$ per year and the added fraction is $0.01$. The change in the prescribed rate is at most $0.01$ per year. Thus $R>0.61$ there despite twenty zero samples.}{Exercise 24. The estimate gives a sufficient tolerance. A curve can stay within one fish even if its residual exceeds that tolerance for a short time.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 21, the interval estimate.}
 \end{frame}
 
 % N7.25 Neural trial functions
@@ -784,16 +784,16 @@
 \pdfbookmark[1]{Neural trial functions}{topic51}
 \begin{frame}{Neural trial functions}
 \hypertarget{page51}{}\Testata{51}{\insertframetitle}
-\Esempio{In 1998 Lagaris, Likas and Fotiadis described neural trial functions built to satisfy prescribed conditions. Raissi, Perdikaris and Karniadakis later used the name physics-informed neural networks for learning with differential equations.}{\Grafico{s49}}{In a physics-informed neural network (PINN) the growth equation contributes a residual term to the loss.}
-\LectureNote{Use the two constructions from Part III to explain the role of the initial condition. The 2017 preprint and the 2019 journal article are distinct publications.}{Exercise 25. Square one scaled entry before adding twenty copies.}{\href{\LagURL}{Lagaris, Likas and Fotiadis, neural trial functions, 1998.} \href{\LossURL}{Raissi, Perdikaris and Karniadakis, Part I, 2017} and \href{\PinnURL}{their 2019 journal article}.}
+\Esempio{In 1998 Lagaris, Likas and Fotiadis described neural trial functions built to satisfy prescribed conditions. Raissi, Perdikaris and Karniadakis later used the name physics-informed neural networks for learning with differential equations.}{\Grafico{s49}}{In a physics-informed neural network (PINN) the trial function can impose the initial count exactly or the loss can penalise its discrepancy.}
+\LectureNote{In $g=1/4+t v_\theta$ the first reading enters the formula for $g$. In the hand network it enters the loss through $J_0$. Either construction can use the same twenty dates to test the equation.}{Exercise 25. Each of the twenty terms contributes one twentieth of its squared residual. The initial reading contributes its full squared error.}{\href{\LagURL}{Lagaris, Likas and Fotiadis, neural trial functions, 1998.} \href{\LossURL}{Raissi, Perdikaris and Karniadakis, Part I, 2017} and \href{\PinnURL}{their 2019 journal article}.}
 \end{frame}
 
-% SLIDE [s50] What the optimiser receives
-\pdfbookmark[2]{What the optimiser receives}{topic52}
-\begin{frame}{What the optimiser receives}
+% SLIDE [s50] The least-squares residual vector
+\pdfbookmark[2]{The least-squares residual vector}{topic52}
+\begin{frame}{The least-squares residual vector}
 \hypertarget{page52}{}\Testata{52}{\insertframetitle}
 \Esempio{Collect the residuals into one column.\Equazione{F(\theta)=\left(\frac{R_0}{\sqrt{20}},\ldots,\frac{R_{19}}{\sqrt{20}},g(0)-\tfrac14\right)^{\!T}.}The squared length is $J$.}{\Grafico{s50}}{The least-squares routine reports half the squared length. The laboratory lists twice that cost.}
-\LectureNote{Here $R_j=R(t_j)$. Squaring the entries divides the residual sum by 20. The initial-value row is separate. Eliminating the output bias removes that row and leaves nine free parameters.}{Exercise 25. Doubling the reported cost recovers the sum of the mean square and the penalty.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.} M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. }
+\LectureNote{Here $R_j=R(t_j)$. Squaring the entries divides the residual sum by 20. The initial-value row is separate. Eliminating the output bias removes that row and leaves nine free parameters.}{Exercise 25. If all residuals are $0.1$, the equation rows together contribute $0.01$ to $J$. Dividing each row by 20 would reduce that contribution to $0.0005$.}{\href{\PinnURL}{Raissi, Perdikaris and Karniadakis, \emph{Physics-informed neural networks}, 2019.} \href{\SciURL}{SciPy, linear loss and the reported cost.}}
 \end{frame}
 
 % N7.26 A parameter Jacobian
@@ -805,15 +805,15 @@
 \begin{frame}{From time slopes to a gradient}
 \hypertarget{page53}{}\Testata{53}{\insertframetitle}
 \Esempio{Let $D_{ij}=\partial F_i/\partial\theta_j$. A small weight change gives $\Delta F\approx D\,\Delta\theta$. Differentiating $J=F^TF$ yields\Equazione{\nabla_\theta J=2D^TF.}}{\Grafico{s51}}{With the initial penalty, $D$ has 21 rows and 10 columns. The gradient has ten entries.}
-\LectureNote{For unit growth, $\partial_{w_j}R=h_j^{\prime}-(1-2g)h_j$ in the unconstrained network. Divide by $\sqrt{20}$ to obtain the corresponding Jacobian entry. The final row uses $h_j(0)$.}{Exercise 26. Separate even and odd powers of the imaginary increment.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.} The single bias update is a separate classroom calculation.}
+\LectureNote{For unit growth, $\partial_{w_j}R=h_j^{\prime}-(1-2g)h_j$ in the unconstrained network. Divide by $\sqrt{20}$ to obtain the corresponding Jacobian entry. The final row uses $h_j(0)$.}{Exercise 26. A column of $D$ describes the effect of one parameter on all entries of $F$. One complex perturbation gives the entire column when each entry extends analytically.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.}}
 \end{frame}
 
-% SLIDE [s52] A parameter derivative from Module 01
-\pdfbookmark[2]{A parameter derivative from Module 01}{topic54}
-\begin{frame}{A parameter derivative from Module 01}
+% SLIDE [s52] The complex-step derivative
+\pdfbookmark[2]{The complex-step derivative}{topic54}
+\begin{frame}{The complex-step derivative}
 \hypertarget{page54}{}\Testata{54}{\insertframetitle}
 \Esempio{For an analytic extension of a real function $f$, Taylor expansion along the imaginary direction gives\Equazione{\frac{\operatorname{Im} f(x+i\delta)}{\delta}=f'(x)+O(\delta^2).}}{\Grafico{s52}}{The laboratory perturbs one parameter at a time to obtain columns of the Jacobian of $F$.}
-\LectureNote{This complex-step calculation needs an analytic extension near the real input. Taking an absolute value or silently discarding an imaginary component can invalidate the result. The time slope is still analytical.}{Exercise 26. Ordinary differentiation gives $3(2)^2=12$ in the limit.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.} The single bias update is a separate classroom calculation.}
+\LectureNote{For real $x$, the imaginary part starts with $\delta f'(x)-\delta^3 f'''(x)/6$. An absolute value or conversion to real numbers can remove the imaginary part. Apply the step to $F$ before taking its squared norm.}{Exercise 26. At $x=2$ and $\delta=0.1$ the estimate is $11.99$. Halving the step reduces the error to $0.0025$.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.} The laboratory differentiates each residual before squaring.}
 \end{frame}
 
 % N7.27 One gradient step
@@ -824,8 +824,8 @@
 \pdfbookmark[2]{Training one bias by hand}{topic55}
 \begin{frame}{Training one bias by hand}
 \hypertarget{page55}{}\Testata{55}{\insertframetitle}
-\Esempio{Take $g_b(t)=\tfrac12+\tfrac12\tanh(s+b)$. Every $b$ satisfies the annual equation. Write $y=g_b(0)$.\Equazione{J(b)=(y-\tfrac14)^2,\quad \frac{dy}{db}=2y(1-y).}}{\Grafico{s53}}{The derivative is $J'(b)=4(y-1/4)y(1-y)$. The entire learning signal comes from the initial count.}
-\LectureNote{Since $s^{\prime}=1/2$, the slope is $(1-\tanh^2(s+b))/4=g_b(1-g_b)$. Thus the equation term vanishes for every bias. The initial count determines the direction of descent.}{Exercise 27. Use the unrounded initial fraction in the product.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.} The single bias update is a separate classroom calculation.}
+\Esempio{Take $g_b(t)=\tfrac12+\tfrac12\tanh(s+b)$. Every $b$ satisfies the annual equation. Write $y=g_b(0)$.\Equazione{J(b)=(y-\tfrac14)^2,\quad \frac{dy}{db}=2y(1-y).}}{\Grafico{s53}}{The derivative is $J'(b)=4(y-1/4)y(1-y)$. Its sign tells us whether the starting fraction is too high or too low.}
+\LectureNote{Since $s^{\prime}=1/2$, the slope is $(1-\tanh^2(s+b))/4=g_b(1-g_b)$. Thus the equation term vanishes for every bias. The initial count determines the direction of descent.}{Exercise 27. For every finite bias $0<y<1$, so $J'$ vanishes only at $y=1/4$. Solving $e^{2(b-1)}=1/3$ gives the minimising bias.}{AMM 07, laboratory experiment 5. The single bias follows gradient descent. The fits on slides 57–60 use nonlinear least squares.}
 \end{frame}
 
 % SLIDE [s54] One step of gradient descent
@@ -833,7 +833,7 @@
 \begin{frame}{One step of gradient descent}
 \hypertarget{page56}{}\Testata{56}{\insertframetitle}
 \Esempio{Start at $b=1$. Then $y=1/2$, $J=1/16$ and $J'=1/4$. With learning rate one the update is\Equazione{b_{\rm new}=b-J'(b)=0.75.}}{\Grafico{s54}}{The new initial fraction is 0.377541 and the loss falls to about 0.01627.}
-\LectureNote{Ask for the direction before displaying the number. The second update gives about 0.6301. The ten-parameter calculation uses bounded nonlinear least squares.}{Exercise 27. The new bias lies between 0.75 and the exact minimiser $1-\ln(3)/2$.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.} The single bias update is a separate classroom calculation.}
+\LectureNote{At $b=1$ the network starts at 300 fish. One step lowers the prediction to about 226.52. Recalculate the gradient at the new bias before taking another step.}{Exercise 27. A learning rate of four would take the first bias directly to zero. The initial prediction then falls below 150 fish. Compare the next two gradients in the laboratory.}{AMM 07, laboratory experiment 5. The single bias follows gradient descent. The fits on slides 57–60 use nonlinear least squares.}
 \end{frame}
 
 % N7.28 Five starts
@@ -844,8 +844,8 @@
 \pdfbookmark[2]{Five initial networks}{topic57}
 \begin{frame}{Five initial networks}
 \hypertarget{page57}{}\Testata{57}{\insertframetitle}
-\Esempio{Draw nine numbers independently from a normal distribution with mean zero and standard deviation 0.6. Set $c=0.5$. Repeat for seeds 11, 23, 37, 47 and 59.}{\Grafico{s55}}{Each run uses the same equation, first count and twenty collocation dates.}
-\LectureNote{A seed identifies an initial draw within the stated implementation. Save the actual fitted coefficients as well. Numerical libraries can terminate at slightly different values.}{Exercise 28. Each seed fixes a starting vector. Use the recorded training loss to rank the runs before evaluating the reserved dates.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.} The single bias update is a separate classroom calculation.}
+\Esempio{Draw nine numbers independently from a normal distribution with mean zero and standard deviation 0.6. With a free bias set $c=0.5$. Repeat for seeds 11, 23, 37, 47 and 59.}{\Grafico{s55}}{Each run uses the same equation, first count and twenty collocation dates.}
+\LectureNote{Each seed supplies the same nine starting coefficients for the constant and seasonal laws. In the constrained case the output bias already depends on those nine entries at the first evaluation.}{Exercise 28. Each seed fixes a starting vector. Use the recorded training loss to rank the runs before evaluating the reserved dates.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.}}
 \end{frame}
 
 % SLIDE [s56] Stopping a numerical fit
@@ -853,19 +853,19 @@
 \begin{frame}{Stopping a numerical fit}
 \hypertarget{page58}{}\Testata{58}{\insertframetitle}
 \Esempio{Use bounded nonlinear least squares. The free coefficients lie in $[-8,8]$. Set all three tolerances to $10^{-12}$ and allow 500 reported evaluations per start.}{\Grafico{s56}}{Record the stopping reason with the loss. A run can reach its evaluation limit with a small residual.}
-\LectureNote{The reported evaluation count excludes calls used for numerical Jacobian estimation in this implementation. A gradient test at a bound must account for the feasible directions.}{Exercise 28. The ratio of evaluation counts is about 8.77. This measures a different quantity from accuracy.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.} The single bias update is a separate classroom calculation.}
+\LectureNote{The reported evaluation count excludes calls used for numerical Jacobian estimation in this implementation. A gradient test at a bound must account for the feasible directions.}{Exercise 28. The archive uses status zero for the evaluation limit and status one for the gradient test. A small final loss occurs with both codes.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.}}
 \end{frame}
 
 % N7.29 The selected fit
 \renewcommand{\ParteCorrente}{THE SELECTED FIT}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
-% SLIDE [s57] Which start should we keep?
-\pdfbookmark[2]{Which start should we keep?}{topic59}
-\begin{frame}{Which start should we keep?}
+% SLIDE [s57] Selecting a run by training loss
+\pdfbookmark[2]{Selecting a run by training loss}{topic59}
+\begin{frame}{Selecting a run by training loss}
 \hypertarget{page59}{}\Testata{59}{\insertframetitle}
-\Esempio{Order the five constant-rate runs by training loss before inspecting the independent dates. Seed 37 gives the smallest recorded value,\Equazione{J\approx7.64\times10^{-33}.}}{\Grafico{s57}}{Seed 37 stops after 57 reported evaluations. Seed 23 reaches the limit of 500.}
-\LectureNote{The ranking uses the recorded values of $2\,\mathrm{cost}$. The losses are sums of squares. Near roundoff, a smaller recorded loss need not imply a more accurate physical prediction.}{Exercise 29. Set aside the changing term and collect the two constants.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.} The single bias update is a separate classroom calculation.}
+\Esempio{Order the five constant-rate runs by training loss before inspecting the reserved dates. Seed 37 gives the smallest recorded value,\Equazione{J\approx7.64\times10^{-33}.}}{\Grafico{s57}}{Seed 37 stops after 57 reported evaluations. Seed 23 reaches the limit of 500.}
+\LectureNote{The ranking uses the recorded values of $2\,\mathrm{cost}$. The losses are sums of squares. Near roundoff, a smaller recorded loss need not imply a more accurate physical prediction.}{Exercise 29. Read the ten coefficients from the row labelled constant, seed 37. The first input scale and third output weight are both below $10^{-14}$ in magnitude.}{\href{\SciURL}{SciPy, nonlinear least squares, complex-step Jacobian, bounds and termination status.}}
 \end{frame}
 
 % SLIDE [s58] Reading the fitted coefficients
@@ -873,19 +873,19 @@
 \begin{frame}{Reading the fitted coefficients}
 \hypertarget{page60}{}\Testata{60}{\insertframetitle}
 \Esempio{For seed 37 the second unit has $a_2\approx1$, $b_2\approx0.450694$ and $w_2\approx0.5$. The first unit is nearly constant and the third has negligible weight.}{\Grafico{s58}}{The first contribution and $c$ sum to about 0.5. One changing unit accounts for almost the entire curve.}
-\LectureNote{The first input scale is about $2.4\times10^{-15}$. Its contribution is approximately 0.000358. Sum it with 0.499642 before comparing with the next formula.}{Exercise 29. The exact expression $1/(1+3e^{-2})$ agrees to the displayed precision.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} The comparison uses the assigned growth law and the initial fraction $1/4$.}
+\LectureNote{The first input scale is about $2.4\times10^{-15}$. Its contribution is approximately 0.000358. Sum it with 0.499642 before comparing with the next formula.}{Exercise 29. The first activation varies by at most $2|a_1|$ on $-1\le s\le1$ because $|\tanh'|\le1$. The absolute contribution of the third unit is bounded by $|w_3|$.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.}}
 \end{frame}
 
 % N7.30 An exact representation
 \renewcommand{\ParteCorrente}{AN EXACT REPRESENTATION}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
-% SLIDE [s59] Why one unit suffices
-\pdfbookmark[2]{Why one unit suffices}{topic61}
-\begin{frame}{Why one unit suffices}
+% SLIDE [s59] An exact one-unit representation
+\pdfbookmark[2]{An exact one-unit representation}{topic61}
+\begin{frame}{An exact one-unit representation}
 \hypertarget{page61}{}\Testata{61}{\insertframetitle}
-\Esempio{The annual solution is $\sigma(t-\ln3)$. Substitute the identity for the sigmoid and use $s=t/2-1$.\Equazione{u(t)=\tfrac12+\tfrac12\tanh(s+1-\tfrac12\ln3).}}{\Grafico{s59}}{The exact bias is $1-\tfrac12\ln3\approx0.450694$. The network family contains the answer.}
-\LectureNote{The odds are $e^t/3$. Take the logarithm and halve it to get $(t-\ln3)/2=s+1-\ln3/2$. This gives one exact unit without fitting. Ask which step would change for a seasonal growth rate.}{Exercise 30. Identify the time at half capacity first.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} The comparison uses the assigned growth law and the initial fraction $1/4$.}
+\Esempio{The annual solution is $\sigma(t-\ln3)$. Substitute the identity for the sigmoid and use $s=t/2-1$.\Equazione{u(t)=\tfrac12+\tfrac12\tanh(s+1-\tfrac12\ln3).}}{\Grafico{s59}}{The bias $1-\tfrac12\ln3\approx0.450694$ agrees with the fitted value for the second unit.}
+\LectureNote{The odds are $e^t/3$. Take the logarithm and halve it to get $(t-\ln3)/2=s+1-\ln3/2$. This gives one exact unit without fitting. Ask which step would change for a seasonal growth rate.}{Exercise 30. For initial odds $1/C$, replace $\ln3$ by $\ln C$. With a seasonal rate the log odds involve a sine term, so this affine input no longer suffices.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.}}
 \end{frame}
 
 % SLIDE [s60] Different weights, identical curves
@@ -893,19 +893,19 @@
 \begin{frame}{Different weights, identical curves}
 \hypertarget{page62}{}\Testata{62}{\insertframetitle}
 \Esempio{Replace $(a,b,w)$ by $(-a,-b,-w)$ in any one channel. Since the hyperbolic tangent is odd, its contribution is unchanged at every date.}{\Grafico{s60}}{Permuting the three channels also preserves both the prediction and its time derivative.}
-\LectureNote{Distinguish uniqueness of the solution of an initial value problem from uniqueness of the weights that represent it. An inactive channel supplies further degrees of freedom.}{Exercise 30 changes the initial count to 120. With these odds the centre is $t=\ln4$ instead of $\ln3$.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} The comparison uses the assigned growth law and the initial fraction $1/4$.}
+\LectureNote{Two lists of coefficients can describe the same solution of an initial value problem. For an additional example, put $w_3=0$ and vary $a_3$ and $b_3$ independently.}{Exercise 30 changes the initial count to 120. With these odds the centre is $t=\ln4$ instead of $\ln3$.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.}}
 \end{frame}
 
-% N7.31 Checking the forecast
-\renewcommand{\ParteCorrente}{CHECKING THE FORECAST}
+% N7.31 Euler and network errors
+\renewcommand{\ParteCorrente}{EULER AND NETWORK ERRORS}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
-% SLIDE [s61] Opening the independent grid
-\pdfbookmark[2]{Opening the independent grid}{topic63}
-\begin{frame}{Opening the independent grid}
+% SLIDE [s61] Stock errors on the reserved grid
+\pdfbookmark[2]{Stock errors on the reserved grid}{topic63}
+\begin{frame}{Stock errors on the reserved grid}
 \hypertarget{page63}{}\Testata{63}{\insertframetitle}
-\Esempio{Evaluate the selected constant-rate network at all 400 reserved dates. The largest absolute stock discrepancy in this run is about $1.33\times10^{-13}$ fish.}{\Grafico{s61}}{At this scale the final digits depend on floating point arithmetic. The exact identity explains the agreement.}
-\LectureNote{Use the stored coefficients at full precision. A six-decimal transcription of the bias gives a much larger discrepancy. The fish counts are expectations in a synthetic model.}{Exercise 31. Evaluate the Euler polygons at the same 400 dates. Compute both errors in fish.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} The comparison uses the assigned growth law and the initial fraction $1/4$.}
+\Esempio{Evaluate the selected constant-rate network at all 400 reserved dates. The largest absolute stock discrepancy in this run is about $1.33\times10^{-13}$ fish.}{\Grafico{s61}}{At this scale the final digits depend on floating-point arithmetic. The exact identity explains the agreement.}
+\LectureNote{Keep the exact one-unit formula but round its bias to $0.450694$. The change is about $1.44\times10^{-7}$. Near half capacity a bias change of this size moves the predicted stock by roughly $0.000043$ fish.}{Exercise 31. Evaluate the Euler polygons at the same 400 dates. Compute both errors in fish.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.}}
 \end{frame}
 
 % SLIDE [s62] A comparison with Euler
@@ -913,7 +913,7 @@
 \begin{frame}{A comparison with Euler}
 \hypertarget{page64}{}\Testata{64}{\insertframetitle}
 \Esempio{Start Euler at the same stock and join successive predictions by straight segments. Measure both curves at the same 400 dates. A quarter-year step gives a maximum error of about 5.65 fish.}{\Grafico{s62}}{Halving the step reduces the sampled maximum to 2.77 fish. The number of steps doubles.}
-\LectureNote{This comparison fixes the reporting dates. It does not equalise computational work. Euler uses one evaluation of the growth law per step and requires no optimisation.}{Exercise 31. A first-order method should give a ratio tending to two as the step is halved in this smooth example.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/06/Slide/Modulo_06/Modulo_06_en.pdf\#page=73}{AMM 06, slide 73, year-four endpoint.} The table here uses interpolated errors at 400 dates.}
+\LectureNote{A quarter-year step gives 16 Euler steps. The other column of the comparison requires a fitted network. The common dates make the stock errors comparable. A cost comparison would also need the work of fitting.}{Exercise 31. Slide 73 of Module 06 measures the discrepancy at year four. Here the last check is at year $3.995$ and the largest discrepancy may occur much earlier.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/06/Slide/Modulo_06/Modulo_06_en.pdf\#page=73}{AMM 06, slide 73, year-four endpoint.} The table here uses interpolated errors at 400 dates.}
 \end{frame}
 
 % SLIDE [s63] An independent derivative check
@@ -921,19 +921,19 @@
 \begin{frame}{An independent derivative check}
 \hypertarget{page65}{}\Testata{65}{\insertframetitle}
 \Esempio{At each reserved date compare the analytical network slope with a centred difference using $\delta=10^{-5}$ years. The maximum absolute difference is below $10^{-7}$ per year.}{\Grafico{s63}}{This test checks the implementation of the derivative. The reference solution checks the population prediction.}
-\LectureNote{For a deliberate coding error, drop the time-scale factor and rerun the difference test. It should detect a discrepancy even when the network heights have not changed.}{Exercise 31 concerns Euler step size. Here $\delta$ is a derivative check. Varying it leaves the fitted weights unchanged.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} The comparison uses the assigned growth law and the initial fraction $1/4$.}
+\LectureNote{At year two in the hand calculation, omitting $1/2$ doubles the reported slope to $0.30$ per year. The centred difference still gives about $0.15$. The error persists as the increment shrinks.}{Exercise 31 concerns Euler step size. Here $\delta$ is a derivative check. Varying it leaves the fitted weights unchanged.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.}}
 \end{frame}
 
-% N7.32 Other initial conditions
-\renewcommand{\ParteCorrente}{OTHER INITIAL CONDITIONS}
+% N7.32 Two validation protocols
+\renewcommand{\ParteCorrente}{TWO VALIDATION PROTOCOLS}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
 % SLIDE [s64] The constrained run
 \pdfbookmark[2]{The constrained run}{topic66}
 \begin{frame}{The constrained run}
 \hypertarget{page66}{}\Testata{66}{\insertframetitle}
-\Esempio{Eliminating $c$ leaves nine free parameters and twenty equation terms. Seed 59 gives the smallest recorded loss for the constant-rate constrained problem.}{\Grafico{s64}}{All five runs satisfy the initial value to rounding accuracy. The selected curve again matches the reference to rounding accuracy.}
-\LectureNote{Compare archived rows for the two formulations. The initial condition is an identity during every iteration of the constrained fit. A penalty can be nonzero at intermediate iterations.}{Exercise 21. Compare a vertical shift at fixed weights with refitting all nine free parameters.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} The comparison uses the assigned growth law and the initial fraction $1/4$.}
+\Esempio{Eliminating $c$ leaves nine free parameters and twenty equation terms. Seed 59 gives the smallest recorded loss for the constant-rate constrained problem.}{\Grafico{s64}}{All five runs impose the initial value at every step. The largest sampled stock error for seed 59 is about $2.66\times10^{-13}$ fish.}
+\LectureNote{The constrained residual vector has 20 entries and its Jacobian has 9 columns. All five starts satisfy the initial equation by construction. One start, seed 47, still reaches the evaluation limit.}{Exercise 21. Compare a vertical shift at fixed weights with refitting all nine free parameters.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.}}
 \end{frame}
 
 % SLIDE [s65] A prediction beyond week three
@@ -941,7 +941,7 @@
 \begin{frame}{A prediction beyond week three}
 \hypertarget{page67}{}\Testata{67}{\insertframetitle}
 \Esempio{Return to the weekly population with capacity 100. Thirteen equation tests at $j/4$, $j=0,\ldots,12$, end at week three. Lecture 12 reports 79.997560 individuals at week four.}{\Grafico{s65}}{The signed error is $79.997560-80=-0.002440$ individuals. Week four is an extrapolation.}
-\LectureNote{The weekly fit bounded seven coefficients by 6 in magnitude. The printed coefficients are rounded. They give 79.997573 on substitution. The published forecast uses the original full precision. The annual fits use different bounds.}{Exercise 32. Adding the signed error to 80 gives the reported prediction of 79.997560.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 18–20. AMM course plan, p. 5. The annual calculation uses the Module 06 lake.}
+\LectureNote{The six-decimal coefficients on p. 19 of Lecture 12 give 79.997573 at week four. Hold the other entries fixed and set $b_2=-0.7949594$. It still rounds to the printed value $-0.794959$, yet the forecast falls to 79.997541.}{Exercise 32. The reported 79.997560 lies between the two results. Continuity makes it compatible with the printed precision. The original unrounded vector remains unknown.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, pp. 18–20. AMM course plan, p. 5.}
 \end{frame}
 
 % N7.33 A seasonal coefficient
@@ -952,16 +952,16 @@
 \pdfbookmark[1]{Growth with a seasonal rate}{topic68}
 \begin{frame}{Growth with a seasonal rate}
 \hypertarget{page68}{}\Testata{68}{\insertframetitle}
-\Esempio{Return to years, $K=600$ and $N(0)=150$. Vary the prescribed coefficient.\Equazione{r(t)=1+0.4\cos(\pi t/2).}Now $u^{\prime}=r(t)u(1-u)$. A cycle lasts four years.}{\Grafico{s66}}{A complete cycle lasts four years. The annual rate ranges from 0.6 to 1.4.}
-\LectureNote{The coefficient remains positive. Ask whether the population itself should oscillate. A varying positive growth rate can produce a strictly increasing stock.}{Exercise 33. Sketch the first positive and negative lobes about the mean.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\Esempio{Return to years, $K=600$ and $N(0)=150$. Vary the prescribed coefficient.\Equazione{r(t)=1+0.4\cos(\pi t/2).}Now $u^{\prime}=r(t)u(1-u)$. A cycle lasts four years.}{\Grafico{s66}}{The annual growth coefficient ranges from 0.6 to 1.4. For a fraction strictly between zero and one, the stock increases throughout the cycle.}
+\LectureNote{At year two $r=0.6$ per year. The population still increases, since $0<u<1$. The equilibria $u=0$ and $u=1$ remain constant at all phases of the cycle.}{Exercise 33. At year two the coefficient is smallest. Its value then gives the instantaneous growth law. The stock at that date depends on the entire preceding half-cycle.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} The seasonal rate is prescribed in the AMM experiment. \href{\LogURL}{Emmert-Streib et al., section 4.2, constant-rate example.}}
 \end{frame}
 
-% SLIDE [s67] How much growth has accumulated?
-\pdfbookmark[2]{How much growth has accumulated?}{topic69}
-\begin{frame}{How much growth has accumulated?}
+% SLIDE [s67] The integrated growth coefficient
+\pdfbookmark[2]{The integrated growth coefficient}{topic69}
+\begin{frame}{The integrated growth coefficient}
 \hypertarget{page69}{}\Testata{69}{\insertframetitle}
 \Esempio{The integral of the rate from zero to $t$ is\Equazione{A(t)=t+\frac{0.8}{\pi}\sin(\pi t/2).}At years two and four the seasonal contribution to this integral is zero.}{\Grafico{s67}}{The cumulative rate can equal the constant-rate value at a date where the instantaneous rates differ.}
-\LectureNote{Differentiate the proposed primitive to check both the frequency and the factor of two. At year two the annual rate is at its minimum.}{Exercise 33. The cosine integrates to zero over this half-period starting at a maximum.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{Differentiate the proposed primitive to check both the frequency and the factor of two. At year two the annual rate is at its minimum.}{Exercise 33. At year one $A(1)=1+0.8/\pi$ while $r(1)=1$. This gives the reverse situation to year two, where the accumulated rates agree and the current rates differ.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} Integrate the seasonal rate from slide 68.}
 \end{frame}
 
 % N7.34 Cumulative growth
@@ -973,15 +973,15 @@
 \begin{frame}{Solving by the odds}
 \hypertarget{page70}{}\Testata{70}{\insertframetitle}
 \Esempio{For $0<u<1$ the derivative of the log odds equals $u'/[u(1-u)]$. Integration gives\Equazione{\log\frac{u(t)}{1-u(t)}=-\ln3+A(t).}}{\Grafico{s68}}{The seasonal reference is $u(t)=1/(1+3e^{-A(t)})$. It is used only for checking the fit.}
-\LectureNote{The initial odds are $1/3$. Integrate $u^{\prime}/[u(1-u)]=r(t)$ to obtain the displayed identity. The seasonal term makes the log odds nonlinear in time.}{Exercise 34. Evaluate the two integrated rates before converting to fish.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{The initial odds are $1/3$. Integrate $u^{\prime}/[u(1-u)]=r(t)$ to obtain the displayed identity. The seasonal term makes the log odds nonlinear in time.}{Exercise 34. Exponentiating gives odds $e^{A(t)}/3$. Multiplying odds by capacity would overstate the stock. First divide the odds by one plus the odds.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} The reference uses the primitive on slide 69.}
 \end{frame}
 
-% SLIDE [s69] Two dates that hide the season
-\pdfbookmark[2]{Two dates that hide the season}{topic71}
-\begin{frame}{Two dates that hide the season}
+% SLIDE [s69] Census dates that distinguish two laws
+\pdfbookmark[2]{Census dates that distinguish two laws}{topic71}
+\begin{frame}{Census dates that distinguish two laws}
 \hypertarget{page71}{}\Testata{71}{\insertframetitle}
 \Esempio{At years two and four both laws predict the same stock. At year one the seasonal law gives about 323.36 fish, compared with 285.22 under constant growth.}{\Grafico{s69}}{A census at year one distinguishes these two laws in the synthetic model. A census at year two cannot.}
-\LectureNote{The difference reverses at year three. The two time-integrated rates determine the two predicted states. Which date would be useful if the only observation could be made in the second half?}{Exercise 34. The year-one difference is about 38.14 fish.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{At year three $A(3)=3-0.8/\pi$. The seasonal prediction is about $503.07$ fish and the constant-rate prediction is $522.03$. A second-half census at that date distinguishes the two curves.}{Exercise 34. In the graph the seasonal prediction comes first in the subtraction. Reversing the order changes the sign of the difference and leaves its zeros at years zero, two and four.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} The two predictions start with the same odds.}
 \end{frame}
 
 % N7.35 Seasonal fitting
@@ -993,27 +993,27 @@
 \begin{frame}{Training with the seasonal coefficient}
 \hypertarget{page72}{}\Testata{72}{\insertframetitle}
 \Esempio{For each time $t_j$ use the known factor $r(t_j)$ in\Equazione{R_j=g'(t_j)-r(t_j)g(t_j)(1-g(t_j)).}Keep the three units, the penalty and the original five starting networks.}{\Grafico{s70}}{The coefficient is supplied to the residual. The annual population counts after time zero stay outside the fit.}
-\LectureNote{When changing the law, change the validation residual as well. A curve can follow the new equation closely and score poorly under the old one.}{Exercise 35. Replace the coefficient inside the rate law at the chosen date.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{At year two both exact solutions have fraction $u\approx0.711235$. Testing the seasonal solution against the constant law would give $R=-0.4u(1-u)$ at that date. Use the same law for fitting and checking.}{Exercise 35. Replace the coefficient inside the rate law at the chosen date.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} The training function uses twenty seasonal coefficients.}
 \end{frame}
 
-% SLIDE [s71] When every start reaches the limit
-\pdfbookmark[2]{When every start reaches the limit}{topic73}
-\begin{frame}{When every start reaches the limit}
+% SLIDE [s71] Five stops at the evaluation limit
+\pdfbookmark[2]{Five stops at the evaluation limit}{topic73}
+\begin{frame}{Five stops at the evaluation limit}
 \hypertarget{page73}{}\Testata{73}{\insertframetitle}
 \Esempio{All five seasonal runs use 500 reported evaluations. Seed 59 has the smallest recorded training loss, about $2.82\times10^{-8}$.}{\Grafico{s71}}{This is the best of five recorded outcomes at the chosen budget. The stopping status gives no certificate of optimality.}
-\LectureNote{Read the status column before comparing decimals. A larger budget would define a new experiment. Preserve the present results so the comparison can be repeated.}{Exercise 35. The seasonal residual at the starting date is $-0.075$ per year, or $-45$ fish per year. The fit uses the seasonal law at every training date.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{Seeds 59 and 23 both stopped after 500 reported evaluations. Their losses differ by about $2.44\times10^{-12}$. Increasing the budget could change their order.}{Exercise 35. The seasonal residual at the starting date is $-0.075$ per year, or $-45$ fish per year. The fit uses the seasonal law at every training date.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} Five starts with a free output bias.}
 \end{frame}
 
-% N7.36 Independent errors
-\renewcommand{\ParteCorrente}{INDEPENDENT ERRORS}
+% N7.36 Errors on reserved dates
+\renewcommand{\ParteCorrente}{ERRORS ON RESERVED DATES}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
 
-% SLIDE [s72] Where the largest error occurs
-\pdfbookmark[2]{Where the largest error occurs}{topic74}
-\begin{frame}{Where the largest error occurs}
+% SLIDE [s72] Peak stock error and peak residual
+\pdfbookmark[2]{Peak stock error and peak residual}{topic74}
+\begin{frame}{Peak stock error and peak residual}
 \hypertarget{page74}{}\Testata{74}{\insertframetitle}
 \Esempio{On the 400 reserved dates, the largest absolute stock error is about 0.04251 fish at $t=1.175$. The root mean square error is about 0.01883 fish.}{\Grafico{s72}}{The largest absolute residual occurs at $t=0.005$. Both maxima refer to the 400 reserved dates.}
-\LectureNote{Read both axes carefully. The stock error is a signed difference in expected individuals. The slope discrepancy uses fractional units per year. A peak in one need not coincide with a peak in the other.}{Exercise 36. Try one nonzero error and then 400 equal errors.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{At year $0.005$ little time has elapsed for a slope discrepancy to accumulate. By year $1.175$ the stock difference reflects the initial error and the earlier residuals, as in the error equation on slide 48.}{Exercise 36. Try one nonzero error and then 400 equal errors.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} Stock and rate errors use the same 400 dates.}
 \end{frame}
 
 % SLIDE [s73] A second Euler comparison
@@ -1021,7 +1021,7 @@
 \begin{frame}{A second Euler comparison}
 \hypertarget{page75}{}\Testata{75}{\insertframetitle}
 \Esempio{Use the rate at the left endpoint of each Euler step. For $h=1/4$ year, interpolation gives a maximum absolute error of 8.22 fish on the reserved grid.}{\Grafico{s73}}{The network gives 0.04251 fish on the same error measure. Its RMS residual is $1.81\times10^{-4}$ per year.}
-\LectureNote{An adaptive numerical solver would provide another point of comparison. Report the step size, interpolation rule and evaluation budget before discussing efficiency.}{Exercise 36. The reported RMS of 0.01883 fish lies within the interval.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{An adaptive numerical solver would provide another point of comparison. Report the step size, interpolation rule and evaluation budget before discussing efficiency.}{Exercise 36. If only one of the 400 errors had magnitude $0.04251$ and the others were zero, the RMS would be about $0.00213$ fish. The measured value is much larger.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} The Euler values use straight segments between successive steps.}
 \end{frame}
 
 % N7.37 Extrapolation
@@ -1032,8 +1032,8 @@
 \pdfbookmark[2]{After the fitted interval}{topic76}
 \begin{frame}{After the fitted interval}
 \hypertarget{page76}{}\Testata{76}{\insertframetitle}
-\Esempio{Continue the same seasonal rate beyond year four. Evaluate the fitted network without changing any weights. Its absolute stock errors at years five and six are about 1.03 and 1.88 fish.}{\Grafico{s74}}{The small errors within four years did not persist at the same scale outside that interval.}
-\LectureNote{Here the future rate is given exactly. With an unknown future environment the uncertainty would also include the rate model. The four-year check cannot quantify either extrapolation error.}{Exercise 37. Take the limit of each channel before adding them.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\Esempio{Continue the same seasonal rate beyond year four. Evaluate the fitted network without changing any weights. Its absolute stock errors at years five and six are about 1.03 and 1.88 fish.}{\Grafico{s74}}{At year four the network overestimates the stock by about $0.00534$ fish. The signed error stays positive at years five and six.}
+\LectureNote{Here the future rate is given exactly. With an unknown future environment the uncertainty would also include the rate model. The four-year check cannot quantify either extrapolation error.}{Exercise 37. Take the limit of each channel before adding them.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} The forecast continues the same four-year cycle.}
 \end{frame}
 
 % SLIDE [s75] A capacity check at long times
@@ -1041,7 +1041,7 @@
 \begin{frame}{A capacity check at long times}
 \hypertarget{page77}{}\Testata{77}{\insertframetitle}
 \Esempio{As $t$ increases, a channel with nonzero $a_j$ approaches $\operatorname{sign}(a_j)$. Its weighted contribution tends to $w_j\operatorname{sign}(a_j)$.}{\Grafico{s75}}{Adding the limiting contributions and the bias gives about 599.22 fish. The exact stock tends to 600.}
-\LectureNote{For a channel with zero input scale use its constant value instead. A model can fit four years well while giving the wrong limiting population.}{Exercise 37. The exact integrated seasonal rate grows without bound, so the exact stock tends to 600.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{A channel with $a_j=0$ contributes $w_j\tanh b_j$ at every date. For seed 59 all three input scales are nonzero. Its four-year accuracy leaves a limiting shortfall of about $0.78$ fish.}{Exercise 37. The exact integrated seasonal rate grows without bound, so the exact stock tends to 600.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} Take the limits with the stored signs of the input scales.}
 \end{frame}
 
 % N7.38 Changing units
@@ -1053,7 +1053,7 @@
 \begin{frame}{Changing years to months}
 \hypertarget{page78}{}\Testata{78}{\insertframetitle}
 \Esempio{Let $m=12t$ and $G(m)=g(m/12)$. In monthly units the rate is $r(m/12)/12$. The new residual satisfies\Equazione{R_m(m)=R_t(m/12)/12.}}{\Grafico{s76}}{The mean squared equation term falls by a factor of 144. The initial discrepancy stays fixed.}
-\LectureNote{Use the same physical dates in years and months. Replacing the growth coefficient alone and leaving the derivative unchanged would compare rates measured with two different clocks.}{Exercise 38. Rescale the residual first and square the conversion factor once.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{Use the same physical dates in years and months. Replacing the growth coefficient alone and leaving the derivative unchanged would compare rates measured with two different clocks.}{Exercise 38. A term of $0.0144$ in annual units becomes $0.0001$ in monthly units. Its square root changes by a factor of twelve.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} Only the unit of time changes.}
 \end{frame}
 
 % SLIDE [s77] Keeping the same objective
@@ -1061,47 +1061,47 @@
 \begin{frame}{Keeping the same objective}
 \hypertarget{page79}{}\Testata{79}{\insertframetitle}
 \Esempio{To reproduce the annual loss with a monthly residual, write\Equazione{J=144\,\operatorname{mean}(R_m^2)+J_0.}Equivalently, rescale each equation entry in the residual vector by twelve.}{\Grafico{s77}}{A single factor of twelve in front of the mean square would leave the equation underweighted.}
-\LectureNote{The weight depends on the chosen time scale. Converting both sides of the equation to consistent units is a separate step from preserving the optimisation objective.}{Exercise 38. The corrected monthly value equals the original annual total.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\LectureNote{The weight depends on the chosen time scale. Converting both sides of the equation to consistent units is a separate step from preserving the optimisation objective.}{Exercise 38. Multiplying the whole unweighted monthly loss by 144 would give $0.3024$ because it also multiplies the initial penalty. Apply the weight to the equation rows alone.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/pinn.py}{AMM 07, annual laboratory.} The initial and equation terms are defined on slide 40.}
 \end{frame}
 
 % N7.39 A reproducible record
 \renewcommand{\ParteCorrente}{A REPRODUCIBLE RECORD}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
 
-% SLIDE [s78] A record another class can check
-\pdfbookmark[2]{A record another class can check}{topic80}
-\begin{frame}{A record another class can check}
+% SLIDE [s78] Comparing the fifteen archived fits
+\pdfbookmark[2]{Comparing the fifteen archived fits}{topic80}
+\begin{frame}{Comparing the fifteen archived fits}
 \hypertarget{page80}{}\Testata{80}{\insertframetitle}
-\Esempio{Save the model, starting seeds, fitted coefficients, stopping status and the dates used for each calculation. Choose the run by its training loss. Then open the independent grid.}{\Grafico{s78}}{The laboratory reads fifteen archived fits. It can also repeat the optimisation and write a separate file.}
-\LectureNote{The checks use all fifteen archived parameter vectors. A new fit writes a separate file. Compare the predicted curves and stopping codes before comparing the individual weights.}{Exercise 39. State the subtraction order explicitly.}{M. De Corato, AMM logistic experiment, forward calculation. The laboratory records all five starts. \href{\LogURL}{Emmert-Streib et al., section 4.2, for related logistic examples.} The displayed numerical results come from the AMM experiment.}
+\Esempio{The archive records five starts for each of three fits. Rank the runs within each case by training loss. Compare their predictions at the reserved dates after selecting a run.}{\Grafico{s78}}{The constant-rate fits differ in how they impose the initial value. The seasonal fit changes the equation and retains the initial penalty.}
+\LectureNote{The checks use all fifteen archived parameter vectors. A new fit writes a separate file. Compare the predicted curves and stopping codes before comparing the individual weights.}{Exercise 39. The fifteen fits exclude the later counts. The laboratory lets you score those counts on the unchanged hand network.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/runs.csv}{AMM 07, archived coefficients.} Read one group of five rows for each model.}
 \end{frame}
 
-% SLIDE [s79] If a census is noisy
-\pdfbookmark[2]{If a census is noisy}{topic81}
-\begin{frame}{If a census is noisy}
+% SLIDE [s79] Observed and predicted stocks at year one
+\pdfbookmark[2]{Observed and predicted stocks at year one}{topic81}
+\begin{frame}{Observed and predicted stocks at year one}
 \hypertarget{page81}{}\Testata{81}{\insertframetitle}
 \Esempio{At year one a synthetic count gives 282 fish. The constant-rate reference predicts 285.22. The observed count is lower by about 3.22 fish.}{\Grafico{s79}}{The data term uses model minus observation. In fractions this gives $(285.22-282)/600\approx+0.00537$.}
-\LectureNote{Keep three quantities distinct. A state error compares a prediction with the reference. A data discrepancy compares it with a count. An equation residual tests the derivative at the predicted height.}{Exercise 39. The fractional error multiplied by 600 must recover $-3.22$ fish.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 15. AMM course plan, p. 5. The annual calculation uses the Module 06 lake.}
+\LectureNote{The sign depends on the order of subtraction. The size also depends on the curve. Slide 22 gives $207.06$ fish for the hand network, so its prediction minus the same observation is about $-74.94$ fish.}{Exercise 39. With the reference as predictor, count minus prediction is $-3.22$ fish. The data term reverses this sign before squaring. A squared discrepancy alone gives no direction.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 15. AMM course plan, p. 5.}
 \end{frame}
 
 % N7.40 An unknown rate
 \renewcommand{\ParteCorrente}{AN UNKNOWN RATE}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
 
-% SLIDE [s80] What the first count can identify
-\pdfbookmark[2]{What the first count can identify}{topic82}
-\begin{frame}{What the first count can identify}
+% SLIDE [s80] The initial count leaves the rate free
+\pdfbookmark[2]{The initial count leaves the rate free}{topic82}
+\begin{frame}{The initial count leaves the rate free}
 \hypertarget{page82}{}\Testata{82}{\insertframetitle}
 \Esempio{Let a constant rate $r$ be unknown. From $u(0)=1/4$, the log odds obey\Equazione{\log\frac{u(t)}{1-u(t)}=-\ln3+rt.}Every rate gives the same initial stock.}{\Grafico{s80}}{The first count selects a curve for a specified rate. It cannot determine that rate on its own.}
-\LectureNote{Keep the distinction between an initial value and a later observation explicit. If the capacity were unknown too, the conversion to fractions would also enter the inference.}{Exercise 40. Keep the initial reading fixed while changing only the rate.}{M. De Corato, AMM course plan, Module 08, synthetic counts at years one to three. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems.}}
+\LectureNote{With $K=600$, an exact later fraction $0<y<1$ at $t>0$ would give $r=\ln(3y/(1-y))/t$. The same expression at time zero would require division by zero.}{Exercise 40. Keep the initial reading fixed while changing only the rate.}{M. De Corato, AMM course plan, Module 08, synthetic counts at years one to three. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems.}}
 \end{frame}
 
-% SLIDE [s81] Which quantity will we learn next?
-\pdfbookmark[2]{Which quantity will we learn next?}{topic83}
-\begin{frame}{Which quantity will we learn next?}
+% SLIDE [s81] Estimating a rate from later counts
+\pdfbookmark[2]{Estimating a rate from later counts}{topic83}
+\begin{frame}{Estimating a rate from later counts}
 \hypertarget{page83}{}\Testata{83}{\insertframetitle}
-\Esempio{For years 1, 2 and 3 set $y_i=N_i/600$ using counts 282, 432 and 518. For an unknown rate $r$ consider\Equazione{J=J_R+J_0+\lambda_D J_D,}\Equazione{J_D=\tfrac13\sum_{i=1}^{3}(g(i)-y_i)^2.}}{\Grafico{s81}}{The forward fits used $\lambda_D=0$. In Module 08, what can the later counts tell us about $r$?}
-\LectureNote{For the full three-count fit include all three squared errors. For a held-out check, set aside one date before fitting, average only over the two remaining observations and score the withheld prediction afterwards.}{Exercise 40. Changing $r$ leaves the initial stock unchanged. Only the later observations help select the rate.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 15. AMM course plan, p. 5. The annual calculation uses the Module 06 lake.}
+\Esempio{For years 1, 2 and 3 set $y_i=N_i/600$ using counts 282, 432 and 518. With $R=g'-rg(1-g)$ use\Equazione{J=J_R+J_0+\lambda_D J_D,}\Equazione{J_D=\tfrac13\sum_{i=1}^{3}(g(i)-y_i)^2.}}{\Grafico{s81}}{All fifteen forward fits used $\lambda_D=0$. Module 08 uses later counts to estimate $r$.}
+\LectureNote{In the browser, restore the hand network. With all three dates $J_D\approx0.03581487$. Reserving year one leaves two squared discrepancies and gives $J_D\approx0.04592240$. The weights of the network remain fixed.}{Exercise 40. When fitting a rate, set aside the test count before estimation. Using it to choose the rate would also use it to shape the prediction under test.}{M. De Corato, \emph{Physics-Informed Neural Networks}, Lecture 12, p. 15. AMM course plan, p. 5. AMM 08, three later counts for the inverse problem.}
 \end{frame}
 
 % E7.03 One more observation
@@ -1113,7 +1113,7 @@
 \begin{frame}{One more observation}
 \hypertarget{page84}{}\Testata{84}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 3.}} At weeks 0, 1, 2 and 4 the observed fractions are $0.2,1/3,0.5,0.8$. Find the RMS error in individuals for the line $p=0.2+0.15t$ at capacity 100.\par\smallskip Only week one contributes. The fractional error is $1/60$. Divide its square by four and take the square root to obtain $1/120$. This gives $5/6$ of an individual.}{\Grafico{s06}}{The one nonzero error is twice the RMS error for four observations.}
-\BoardNote{Write out the three zeros alongside the single nonzero discrepancy.}{Divide by the number of observations before extracting the square root.}{The one nonzero error is twice the RMS error for four observations.}{Exercise 3, lecture slide 8.}
+\BoardNote{The four errors in individuals are $0$, $5/3$, $0$ and $0$. Ask for the mean absolute error first. It is $5/12$ of an individual, half the RMS error.}{Averaging only the nonzero discrepancy doubles the RMS error here.}{The one nonzero error is twice the RMS error for four observations.}{Exercise 3, lecture slide 8.}
 \end{frame}
 
 % E7.05 The wrong tangent
@@ -1124,8 +1124,8 @@
 \pdfbookmark[2]{The wrong tangent}{topic85}
 \begin{frame}{The wrong tangent}
 \hypertarget{page85}{}\Testata{85}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 5.}} At capacity 600 add $0.032\sin(\pi t)$ to the annual fraction. Which of the first five integer dates have an excess slope? Give its magnitude in fish per year.\par\smallskip The added derivative is $0.032\pi\cos(\pi t)$. At years 0, 2 and 4 it is positive. Its magnitude is $19.2\pi\approx60.32$ fish per year.}{\Grafico{s10}}{At year one the excess has exactly the opposite sign.}
-\BoardNote{Ask for the sign before inserting the capacity.}{A zero sine value does not force the cosine to vanish.}{At year one the excess has exactly the opposite sign.}{Exercise 5, lecture slide 12.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 5.}} At capacity 600 add $0.032\sin(\pi t)$ to the annual fraction. At which years $0,1,2,3,4$ does this increase the slope? Give the increase in fish per year.\par\smallskip The added derivative is $0.032\pi\cos(\pi t)$. At years 0, 2 and 4 it is positive. Its magnitude is $19.2\pi\approx60.32$ fish per year.}{\Grafico{s10}}{At year one the excess has exactly the opposite sign.}
+\BoardNote{At years zero and one the height errors both vanish. Draw the two added tangents, with slopes of opposite sign. Averaging the signed slope errors at these two dates would give zero.}{Substitution before differentiation loses the factor $\pi\cos(\pi t)$.}{At year one the excess has exactly the opposite sign.}{Exercise 5, lecture slide 12.}
 \end{frame}
 
 % E7.07 Moving the centre
@@ -1137,7 +1137,7 @@
 \begin{frame}{Moving the centre}
 \hypertarget{page86}{}\Testata{86}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 7.}} For $h=\tanh(2s+0.5)$ with $s=t/2-1$, find the zero and the time slope there.\par\smallskip The argument is $t-1.5$. The zero is at year 1.5 and the derivative is $1-\tanh^2(0)=1$ per year.}{\Grafico{s83}}{The values a quarter-year to either side have opposite signs.}
-\BoardNote{Differentiate the argument in physical time first.}{The input scale of two is measured against scaled time.}{The values a quarter-year to either side have opposite signs.}{Exercise 7, lecture slide 15.}
+\BoardNote{The crossing moves from year two to year 1.5 when $b$ increases from zero to $0.5$. The time derivative of $2s+0.5$ remains one per year throughout.}{A slope of two omits the conversion $ds/dt=1/2$.}{The values a quarter-year to either side have opposite signs.}{Exercise 7, lecture slide 15.}
 \end{frame}
 
 % E7.08 Respecting capacity
@@ -1149,7 +1149,7 @@
 \begin{frame}{Respecting capacity}
 \hypertarget{page87}{}\Testata{87}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 8.}} For $g=0.5+w\tanh(2s)$ find the largest $|w|$ allowed on $-1\le s\le1$ if $0\le g\le1$. What if the rule must hold for every real $s$?\par\smallskip On this interval the largest absolute activation is $\tanh2$, so $|w|\le0.5/\tanh2\approx0.51866$. On the whole line the bound becomes $0.5$.}{\Grafico{s16}}{With $w=0.7$ the last prediction exceeds one.}
-\BoardNote{Compare endpoint values with the limiting values at infinity.}{The range on a finite interval can be smaller than the full range.}{With $w=0.7$ the last prediction exceeds one.}{Exercise 8, lecture slide 18.}
+\BoardNote{Choose $w=0.51$. The prediction stays in range for four years, yet tends to $1.01$ as $t$ increases. Locate the first point beyond year four at which it reaches one.}{The bound $0.5$ for all real inputs is too restrictive for the given four years.}{With $w=0.7$ the last prediction exceeds one.}{Exercise 8, lecture slide 18.}
 \end{frame}
 
 % E7.11 A changed weight
@@ -1161,7 +1161,7 @@
 \begin{frame}{A changed weight}
 \hypertarget{page88}{}\Testata{88}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 11.}} At year two the hand network has $(g,g')=(0.5,0.15)$, $h_1=0$ and $h'_1=0.5$. Change $w_1$ from 0.30 to 0.32. Find the new pair.\par\smallskip At the centre $h_1=0$ and $h'_1=1/2$. The height stays at 0.5. The slope rises by $0.02/2$ from 0.15 to 0.16 per year.}{\Grafico{s85}}{The new residual is $0.16-0.25=-0.09$ per year.}
-\BoardNote{Keep separate columns for the effect on height and slope.}{A zero activation can have a nonzero derivative.}{The new residual is $0.16-0.25=-0.09$ per year.}{Exercise 11, lecture slide 24.}
+\BoardNote{The extra contribution to the stock is $600(0.02)h_1$. At year two this vanishes, but its time derivative is six fish per year. Compare the residuals before and after the change.}{Multiplying the weight change by $h_1$ alone misses the slope change $0.02h_1'$.}{The new residual is $0.16-0.25=-0.09$ per year.}{Exercise 11, lecture slide 24.}
 \end{frame}
 
 % E7.12 Halving the increment
@@ -1173,7 +1173,7 @@
 \begin{frame}{Halving the increment}
 \hypertarget{page89}{}\Testata{89}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} A centred difference has error $C\delta^2+O(\delta^4)$ with $C\ne0$. At $\delta=0.01$ the observed error is $1.25\times10^{-6}$. Predict it at 0.005.\par\smallskip With the leading term dominant, halving the increment quarters its error. The prediction is $3.125\times10^{-7}$.}{\Grafico{s24}}{The hand network gives about $0.1500003125$ at the smaller increment.}
-\BoardNote{Cancel the unknown constant by taking a ratio.}{Roundoff can dominate at very small increments.}{The hand network gives about $0.1500003125$ at the smaller increment.}{Exercise 12, lecture slide 26.}
+\BoardNote{For a fourth-order leading error, halving the increment would divide its magnitude by sixteen. The stated nonzero quadratic term makes four the appropriate divisor here.}{Halving the error would correspond to a leading term proportional to $\delta$.}{The hand network gives about $0.1500003125$ at the smaller increment.}{Exercise 12, lecture slide 26.}
 \end{frame}
 
 % E7.16 A sigmoid output
@@ -1185,7 +1185,7 @@
 \begin{frame}{A sigmoid output}
 \hypertarget{page90}{}\Testata{90}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 16.}} A weekly model uses $p=\sigma(z)$, $z=c+w\tanh(at/4+b)$. At a date with $p=1/2$ and zero hidden activation, take $w=1.2$ and $a=2$. Find $p'$.\par\smallskip The hidden slope is $2/4$. The weighted slope is 0.6. Multiplication by $p(1-p)=1/4$ gives 0.15 per week.}{\Grafico{s87}}{At this height the logistic law requires $(\ln2)/4\approx0.17329$ per week.}
-\BoardNote{Draw the final activation as a separate operation.}{The weighted input and the final fraction have different derivatives.}{At this height the logistic law requires $(\ln2)/4\approx0.17329$ per week.}{Exercise 16, lecture slide 34.}
+\BoardNote{Trace the two factors of one quarter separately. Changing weeks to network input gives the first. The logistic activation at half capacity gives the second.}{A result of $0.6$ per week is the slope at the input of the sigmoid.}{At this height the logistic law requires $(\ln2)/4\approx0.17329$ per week.}{Exercise 16, lecture slide 34.}
 \end{frame}
 
 % E7.18 Disjoint dates
@@ -1197,7 +1197,7 @@
 \begin{frame}{Disjoint dates}
 \hypertarget{page91}{}\Testata{91}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} The training times are $(j+0.5)/5$ for $0\le j<20$. The checks are $(k+0.5)/100$ for $0\le k<400$. Prove they cannot coincide.\par\smallskip Multiplying a proposed equality by 200 gives $40j+20=2k+1$. An even integer cannot equal an odd integer.}{\Grafico{s36}}{The closest checks to 0.1 are 0.095 and 0.105.}
-\BoardNote{Convert both grids to integers before comparing them.}{Two grids of different sizes may still share points.}{The closest checks to 0.1 are 0.095 and 0.105.}{Exercise 18, lecture slide 38.}
+\BoardNote{Compare with 60 midpoint checks over four years. The second check then falls at year $0.1$, exactly the first training date. The parity argument depends on the ratio of the two grid sizes.}{Different grid sizes alone do not rule out coincidence. The 20 and 60 midpoint grids share dates.}{The closest checks to 0.1 are 0.095 and 0.105.}{Exercise 18, lecture slide 38.}
 \end{frame}
 
 % E7.20 An empty lake
@@ -1209,7 +1209,7 @@
 \begin{frame}{An empty lake}
 \hypertarget{page92}{}\Testata{92}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 20.}} Compare $g=0$, $g=1$ and $g=1/4$ under $g'=g(1-g)$ with penalty $(g(0)-1/4)^2$. Which constant has the smallest total loss among the three?\par\smallskip Both equilibria have zero equation loss. Their totals are $1/16$ and $9/16$. The quarter-full lake has zero initial loss and total $(3/16)^2=9/256$, the smallest of these three.}{\Grafico{s88}}{Multiplying the totals by 256 gives 16, 144 and 9.}
-\BoardNote{Inspect the two parts of the objective separately.}{The best of three constants still fails the differential equation.}{Multiplying the totals by 256 gives 16, 144 and 9.}{Exercise 20, lecture slide 41.}
+\BoardNote{With an initial weight $\alpha$ the empty lake has loss $\alpha/16$. It ties the quarter-full lake when $\alpha=9/16$. Below that value the empty lake gives the smaller loss.}{Excluding $1/4$ because its residual is nonzero would ignore the initial penalty.}{Multiplying the totals by 256 gives 16, 144 and 9.}{Exercise 20, lecture slide 41.}
 \end{frame}
 
 % E7.22 Twelve hidden fish
@@ -1220,8 +1220,8 @@
 \pdfbookmark[2]{Twelve hidden fish}{topic93}
 \begin{frame}{Twelve hidden fish}
 \hypertarget{page93}{}\Testata{93}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 22.}} At capacity 600 add $w=0.02\sin^2(10\pi t)$ to the exact fraction. Check zero, $(j+0.5)/5$ for $j=0,\ldots,19$ and year 0.05.\par\smallskip At zero and each training time $10\pi t$ is an integer multiple of $\pi$. Both $w$ and $w'=0.2\pi\sin(20\pi t)$ vanish there. At 0.05 the excess is twelve fish.}{\Grafico{s44}}{At the reserved date 0.045 the excess is about 11.71 fish.}
-\BoardNote{Find a double zero before looking for a maximum.}{Agreement at a finite set of dates gives no uniform error bound.}{At the reserved date 0.045 the excess is about 11.71 fish.}{Exercise 22, lecture slide 46.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 22.}} At capacity 600 add $w=0.02\sin^2(10\pi t)$ to the exact fraction. Find $w,w'$ at zero and at $(j+0.5)/5$ for $j=0,\ldots,19$. Find the excess stock at year $0.05$.\par\smallskip At zero and each training time $10\pi t$ is an integer multiple of $\pi$. Both $w$ and $w'=0.2\pi\sin(20\pi t)$ vanish there. At 0.05 the excess is twelve fish.}{\Grafico{s44}}{At the reserved date 0.045 the excess is about 11.71 fish.}
+\BoardNote{Differentiate $w$ before inserting a date. At year $0.05$ the added derivative vanishes. The extra twelve fish still change the rate required by the equation.}{A zero of $w$ alone would leave the slope discrepancy undetermined.}{At the reserved date 0.045 the excess is about 11.71 fish.}{Exercise 22, lecture slide 46.}
 \end{frame}
 
 % E7.25 Scaling a column
@@ -1233,7 +1233,7 @@
 \begin{frame}{Scaling a column}
 \hypertarget{page94}{}\Testata{94}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 25.}} Suppose each of twenty residuals is 0.1 and the initial error is 0.02. What should the least-squares routine report as half the squared length?\par\smallskip Use entries $0.1/\sqrt{20}$ and final entry 0.02. The loss is $0.01+0.0004=0.0104$. The reported cost is 0.0052.}{\Grafico{s50}}{Doubling the reported cost recovers the sum of the mean square and the penalty.}
-\BoardNote{Square one scaled entry before adding twenty copies.}{Dividing the entries by twenty applies the square twice to the scale.}{Doubling the reported cost recovers the sum of the mean square and the penalty.}{Exercise 25, lecture slide 52.}
+\BoardNote{If each residual were divided by 20 the cost would be $(0.0005+0.0004)/2=0.00045$. Compare this with the intended $0.0052$.}{Dividing each residual by 20 gives a divisor of 400 after squaring.}{Doubling the reported cost recovers the sum of the mean square and the penalty.}{Exercise 25, lecture slide 52.}
 \end{frame}
 
 % E7.28 A stopping decision
@@ -1244,8 +1244,8 @@
 \pdfbookmark[2]{A stopping decision}{topic95}
 \begin{frame}{A stopping decision}
 \hypertarget{page95}{}\Testata{95}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 28.}} Seed 23 hits its limit at 500 calls with $J=1.62\times10^{-22}$. Seed 37 meets the gradient test at 57 with $J=7.64\times10^{-33}$. What can be concluded under a smallest-loss rule?\par\smallskip Keep seed 37. Its recorded loss is smaller and it met the gradient criterion. Seed 23 reached the evaluation limit. Neither report proves global optimality.}{\Grafico{s56}}{The ratio of evaluation counts is about 8.77. This measures a different quantity from accuracy.}
-\BoardNote{Read the two columns independently before choosing a run.}{A small value alone says nothing about the stopping code.}{The ratio of evaluation counts is about 8.77. This measures a different quantity from accuracy.}{Exercise 28, lecture slide 58.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 28.}} Seed 23 reaches 500 reported evaluations with $J=1.62\times10^{-22}$. Seed 37 meets the gradient test at 57 with $J=7.64\times10^{-33}$. Select by loss and identify both stopping reasons.\par\smallskip Keep seed 37. Its recorded loss is smaller and it met the gradient criterion. Seed 23 reached the evaluation limit. Neither report proves global optimality.}{\Grafico{s56}}{The ratio of evaluation counts is about 8.77. This measures a different quantity from accuracy.}
+\BoardNote{The 57 reported evaluations exclude calls used to form numerical derivatives. Compare stopping codes and training losses separately. The record gives no elapsed time.}{The reported evaluation count excludes calls used to estimate the Jacobian.}{The ratio of evaluation counts is about 8.77. This measures a different quantity from accuracy.}{Exercise 28, lecture slide 58.}
 \end{frame}
 
 % E7.29 An effective bias
@@ -1257,7 +1257,7 @@
 \begin{frame}{An effective bias}
 \hypertarget{page96}{}\Testata{96}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 29.}} A nearly constant channel contributes 0.000358. The output bias is 0.499642. A second channel gives $0.5\tanh(s+0.450694)$ and a third is negligible. Estimate the year-two fraction.\par\smallskip The constant terms sum to 0.5. At year two $s=0$, giving $0.5+0.5\tanh(0.450694)\approx0.711235$.}{\Grafico{s58}}{The exact expression $1/(1+3e^{-2})$ agrees to the displayed precision.}
-\BoardNote{Set aside the changing term and collect the two constants.}{The output bias alone omits the constant hidden contribution.}{The exact expression $1/(1+3e^{-2})$ agrees to the displayed precision.}{Exercise 29, lecture slide 60.}
+\BoardNote{At $s=0$, omitting the first unit reduces the expected count by about $600(0.000358)=0.215$ fish. Compare this with the numerical error of the complete stored fit.}{Omitting the first unit reduces the predicted fraction by $0.000358$.}{The exact expression $1/(1+3e^{-2})$ agrees to the displayed precision.}{Exercise 29, lecture slide 60.}
 \end{frame}
 
 % E7.31 Comparing numerical grids
@@ -1268,8 +1268,8 @@
 \pdfbookmark[2]{Comparing numerical grids}{topic97}
 \begin{frame}{Comparing numerical grids}
 \hypertarget{page97}{}\Testata{97}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 31.}} The constant-rate Euler maximum errors at steps 0.25 and 0.125 are 5.648697 and 2.773319 fish. Estimate the observed order on the common test grid.\par\smallskip The ratio is about 2.0368. Taking its base-two logarithm gives an observed order of about 1.026.}{\Grafico{s62}}{A first-order method should give a ratio tending to two as the step is halved in this smooth example.}
-\BoardNote{Recall the step-refinement argument in Module 06.}{Both maxima must use the same reporting rule.}{A first-order method should give a ratio tending to two as the step is halved in this smooth example.}{Exercise 31, lecture slide 64.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 31.}} At 400 reserved dates the maximum absolute stock errors for Euler with steps $0.25$ and $0.125$ years are $5.648697$ and $2.773319$ fish. Estimate the observed order.\par\smallskip The ratio is about 2.0368. Taking its base-two logarithm gives an observed order of about 1.026.}{\Grafico{s62}}{A first-order method should give a ratio tending to two as the step is halved in this smooth example.}
+\BoardNote{The quoted maxima use the same 400 dates. Estimating the order with the two year-four errors from Module 06 is a separate calculation.}{The year-four endpoint error in Module 06 measures a different quantity.}{A first-order method should give a ratio tending to two as the step is halved in this smooth example.}{Exercise 31, lecture slide 64.}
 \end{frame}
 
 % E7.34 A useful census
@@ -1281,7 +1281,7 @@
 \begin{frame}{A useful census}
 \hypertarget{page98}{}\Testata{98}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 34.}} With $K=600$ and initial odds $1/3$, compare $r=1+0.4\cos(\pi t/2)$ and $r=1$ at years one and two. Which count separates them?\par\smallskip At year one the cumulative rates are $1+0.8/\pi$ and 1. The stocks are about 323.36 and 285.22. At year two both give 426.74. Choose year one.}{\Grafico{s69}}{The year-one difference is about 38.14 fish.}
-\BoardNote{Evaluate the two integrated rates before converting to fish.}{An instantaneous rate difference need not produce a stock difference at that date.}{The year-one difference is about 38.14 fish.}{Exercise 34, lecture slide 71.}
+\BoardNote{At year one both instantaneous coefficients are one per year, while the accumulated seasonal rate is larger. At year two the accumulated rates agree. A census records the stock.}{The rates differ most at year two, when the two stocks agree.}{The year-one difference is about 38.14 fish.}{Exercise 34, lecture slide 71.}
 \end{frame}
 
 % E7.38 A change of time unit
@@ -1293,13 +1293,13 @@
 \begin{frame}{A change of time unit}
 \hypertarget{page99}{}\Testata{99}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 38.}} In annual units the equation term is 0.0144 and the initial penalty is 0.002. What are the unweighted and corrected monthly totals?\par\smallskip Divide the equation term by 144 to get 0.0001. The unweighted total is 0.0021. Restoring weight 144 gives $0.0144+0.002=0.0164$.}{\Grafico{s77}}{The corrected monthly value equals the original annual total.}
-\BoardNote{Rescale the residual first and square the conversion factor once.}{The initial state is independent of the time unit.}{The corrected monthly value equals the original annual total.}{Exercise 38, lecture slide 79.}
+\BoardNote{Check one residual before summing the squares. A slope mismatch of $0.12$ per year is $0.01$ per month. Squaring these two numbers gives the conversion in the problem.}{Weighting the initial term by 144 would turn its contribution into $0.288$.}{The corrected monthly value equals the original annual total.}{Exercise 38, lecture slide 79.}
 \end{frame}
 
 % SLIDE [index1]
 \renewcommand{\ParteCorrente}{TOPIC INDEX}\renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page3}
 \pdfbookmark[1]{Index I}{idx1}
-\begin{frame}{What the counts tell us}
+\begin{frame}{Census dates and growth rates}
 \hypertarget{page100}{}\Testata{100}{\insertframetitle}
 \begin{PaginaACQ}
 \VoceIndice{51}{185}{page3}{01}{Five censuses}{03}
@@ -1311,7 +1311,7 @@
 \VoceIndice{666}{331}{page15}{07}{Centre and width}{15}
 \VoceIndice{666}{404}{page17}{08}{Output range}{17}
 \end{PaginaACQ}
-\LectureNote{How could a measurement between two dates test a model?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 07, Part I, pages 3–18.}
+\LectureNote{At week one compare the two predictions on slide 6. At week three repeat the calculation with Exercise 2. Identify the curve that gives the larger stock on each date.}{The line exceeds the logistic prediction by $5/3$ individuals at week one. At week three it falls short by the same amount. The two signed errors cancel.}{Module 07, Part I, pages 3–18.}
 \end{frame}
 
 % SLIDE [index2]
@@ -1326,10 +1326,10 @@
 \VoceIndice{51}{404}{page25}{04}{A numerical check}{25}
 \VoceIndice{666}{185}{page27}{05}{Automatic differentiation}{27}
 \VoceIndice{666}{258}{page29}{06}{Weight sensitivity}{29}
-\VoceIndice{666}{331}{page31}{07}{Two clocks}{31}
+\VoceIndice{666}{331}{page31}{07}{Scaled and physical time}{31}
 \VoceIndice{666}{404}{page33}{08}{The weekly network}{33}
 \end{PaginaACQ}
-\LectureNote{How does the time input affect the output slope?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 07, Part II, pages 19–34.}
+\LectureNote{Set $w_1=0.32$ on slide 20. At year two the three hidden values still vanish. Calculate the change in stock and in stock per year before opening Exercise 11.}{The additional weight contributes zero fish and six fish per year. Compare this change with that of an output bias, which shifts every height and leaves every time derivative unchanged.}{Module 07, Part II, pages 19–34.}
 \end{frame}
 
 % SLIDE [index3]
@@ -1347,7 +1347,7 @@
 \VoceIndice{666}{331}{page47}{07}{Two kinds of error}{47}
 \VoceIndice{666}{404}{page49}{08}{An interval estimate}{49}
 \end{PaginaACQ}
-\LectureNote{What does a zero equation loss establish?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 07, Part III, pages 35–50.}
+\LectureNote{At year $0.05$ the two slopes in slide 45 agree. Evaluate the prescribed rate at each height and decide whether the trial satisfies the equation there.}{With $w=0.02$ and $w'=0$, the residual is $-w(1-2u-w)$. The exact fraction is below $0.49$, so the residual is negative.}{Module 07, Part III, pages 35–50.}
 \end{frame}
 
 % SLIDE [index4]
@@ -1362,10 +1362,10 @@
 \VoceIndice{51}{404}{page57}{04}{Five starts}{57}
 \VoceIndice{666}{185}{page59}{05}{The selected fit}{59}
 \VoceIndice{666}{258}{page61}{06}{An exact representation}{61}
-\VoceIndice{666}{331}{page63}{07}{Checking the forecast}{63}
-\VoceIndice{666}{404}{page66}{08}{Other initial conditions}{66}
+\VoceIndice{666}{331}{page63}{07}{Euler and network errors}{63}
+\VoceIndice{666}{404}{page66}{08}{Two validation protocols}{66}
 \end{PaginaACQ}
-\LectureNote{Why did one changing channel suffice?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 07, Part IV, pages 51–67.}
+\LectureNote{Start with the one-unit formula on slide 61. Replace the initial 150 fish by 120 and keep the annual growth coefficient fixed. Calculate the new time of half capacity.}{The initial odds fall from $1/3$ to $1/4$. Their logarithm takes an additional $\ln(4/3)$ years to reach zero. Exercise 30 gives the new bias.}{Module 07, Part IV, pages 51–67.}
 \end{frame}
 
 % SLIDE [index5]
@@ -1377,13 +1377,13 @@
 \VoceIndice{51}{185}{page68}{01}{A seasonal coefficient}{68}
 \VoceIndice{51}{258}{page70}{02}{Cumulative growth}{70}
 \VoceIndice{51}{331}{page72}{03}{Seasonal fitting}{72}
-\VoceIndice{51}{404}{page74}{04}{Independent errors}{74}
+\VoceIndice{51}{404}{page74}{04}{Errors on reserved dates}{74}
 \VoceIndice{666}{185}{page76}{05}{Extrapolation}{76}
 \VoceIndice{666}{258}{page78}{06}{Changing units}{78}
 \VoceIndice{666}{331}{page80}{07}{A reproducible record}{80}
 \VoceIndice{666}{404}{page82}{08}{An unknown rate}{82}
 \end{PaginaACQ}
-\LectureNote{Which date could distinguish the two rates?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 07, Part V, pages 68–83.}
+\LectureNote{Compare a year-three census with a year-four census for the seasonal and constant laws. Which would give a larger difference in stock if both predictions were exact?}{At year three the integrated rates differ by $0.8/\pi$, corresponding to about 19 fish. Over four years the cosine integrates to zero, so both stocks agree.}{Module 07, Part V, pages 68–83.}
 \end{frame}
 
 % SLIDE [index6]
@@ -1409,7 +1409,7 @@
 \VoceIndice{666}{527}{page98}{15}{A useful census}{98}
 \VoceIndice{666}{584}{page99}{16}{A change of time unit}{99}
 \end{PaginaACQ}
-\LectureNote{Can another calculation check this prediction?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 07, Part VI, pages 84–99.}
+\LectureNote{Exercises 18 and 22 concern the same test dates. Check whether doubling the number of training midpoints to forty would preserve the zero height errors.}{The new first midpoint is at year $0.05$. Each of the forty new dates is a peak with twelve extra fish. The original twenty midpoints are absent from this grid.}{Module 07, Part VI, pages 84–99.}
 \end{frame}
 \renewcommand{\ParteCorrente}{READING GUIDE}\renewcommand{\NomeParte}{Lake}\renewcommand{\IndiceParte}{page3}
 \pdfbookmark[1]{Readings and source examples}{readings}
@@ -1426,8 +1426,8 @@
 \SourceRow{562}{Lab}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/07/Laboratorio/README.md}{Module 07, stored coefficients and numerical experiments}}{74}{Slide 74}
 \Scrivi{52}{609}{19.5}{secondario}{Select a title for the source or a page number for the example. Further references appear in the teaching notes.}
 \end{PaginaACQ}
-\LectureNote{The weekly comparison and seven-parameter example come from Lecture 12. The reference forecast at week four is quoted from page 20 of that lecture.}
-{The annual experiment uses the supplied logistic program. The exact initial value experiment eliminates the output bias. The website reproduces the selected runs from their stored coefficients.}
+\LectureNote{Lecture 12 gives the seven weekly coefficients on p. 19 and reports the forecast on p. 20. To compare the printed precision with the forecast, run the weekly calculation in the laboratory.}
+{The annual archive contains five starts for each of three cases. Compare the two constant-rate cases to isolate the initial condition, then use the two cases with an initial penalty to isolate the growth law.}
 {Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, sections 2.1 and 2.4. The exercise numbers refer to the present booklet.}
 \end{frame}
 \end{document}

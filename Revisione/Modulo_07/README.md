@@ -4,7 +4,7 @@
 
 ## Scope and sequence
 
-The review covers 106 slides with their 106 teaching notes, 22 student pages with 22 corresponding solution pages, 40 exercises, 16 board examples, 56 study questions, the seven browser experiments, the Python laboratory and meeting 12. The comparison starts at [the published edition following lot 06](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/f0528fc8188d2c3f5634fef898894c3ada69bff2/Corso/07). The page numbers and topic identifiers are stable. The rendered differences cover 49 lecture pages, 51 note pages, 20 practice pages and 20 solution pages.
+The [second reading](../E07/README.md) gives the current page and question registers. This report preserves the findings of the first reading. The review covers 106 slides with their 106 teaching notes, 22 student pages with 22 corresponding solution pages, 40 exercises, 16 board examples, 56 study questions, the seven browser experiments, the Python laboratory and meeting 12. The comparison starts at [the published edition following lot 06](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/f0528fc8188d2c3f5634fef898894c3ada69bff2/Corso/07). The page numbers and topic identifiers are stable. The rendered differences cover 49 lecture pages, 51 note pages, 20 practice pages and 20 solution pages.
 
 The course plan on p. 5 asks for a neuron, the chain rule, an equation residual, separate initial and observation terms and a transition to estimating a parameter. Meeting 12 now starts from the five censuses in M06. Students compute the slope of a hand network, find an error missed by every training date, take one gradient step and ask what a later observation could identify. The four blocks retain 40, 45, 45 and 50 minutes.
 

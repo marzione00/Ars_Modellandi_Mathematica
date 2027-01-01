@@ -19,14 +19,14 @@ Open the [study page](index.html) or the [numerical laboratory](index.html#labor
 
 ## Teaching sequence
 
-| Part | Slides | Question | Board exercises |
+| Part | Slides | Calculation | Board exercises |
 | --- | --- | --- | --- |
-| I | [3–18](Slide/Modulo_07/Modulo_07_en.pdf#page=3) | What does a census measure? | 3, 5, 7, 8 |
-| II | [19–34](Slide/Modulo_07/Modulo_07_en.pdf#page=19) | How does a weight change the slope? | 11, 12, 16 |
-| III | [35–50](Slide/Modulo_07/Modulo_07_en.pdf#page=35) | What can twenty tests miss? | 18, 20, 22 |
-| IV | [51–67](Slide/Modulo_07/Modulo_07_en.pdf#page=51) | Why did a single unit suffice? | 25, 28, 29, 31 |
-| V | [68–83](Slide/Modulo_07/Modulo_07_en.pdf#page=68) | What changes when the annual rate varies? | 34, 38 |
-| Problem class | [84–99](Slide/Modulo_07/Modulo_07_en.pdf#page=84) | How can we check each calculation? | Sixteen worked examples |
+| I | [3–18](Slide/Modulo_07/Modulo_07_en.pdf#page=3) | Compare the stocks and tangents of two interpolants. | 3, 5, 7, 8 |
+| II | [19–34](Slide/Modulo_07/Modulo_07_en.pdf#page=19) | Raise the first weight to 0.32 at year two. | 11, 12, 16 |
+| III | [35–50](Slide/Modulo_07/Modulo_07_en.pdf#page=35) | Find an error of twelve fish between test dates. | 18, 20, 22 |
+| IV | [51–67](Slide/Modulo_07/Modulo_07_en.pdf#page=51) | Write the exact solution with one tanh unit. | 25, 28, 29, 31 |
+| V | [68–83](Slide/Modulo_07/Modulo_07_en.pdf#page=68) | Compare integrated rates at years one and two. | 34, 38 |
+| Problem class | [84–99](Slide/Modulo_07/Modulo_07_en.pdf#page=84) | Vary a parameter and check its units and sign. | Sixteen worked examples |
 
 For a shorter lecture, begin with slides 3–6. On [slide 20](Slide/Modulo_07/Modulo_07_en.pdf#page=20), follow the four calculations, then build the loss on 35–42. Try one update on 55–56. Explain the exact representation on 61 before comparing it with the seasonal problem on 68–75.
 
@@ -36,7 +36,7 @@ For a population seminar, contrast the weekly trajectory in Lecture 12 with the 
 
 ## Reading
 
-The [source map](Sorgenti/README.md#finding-an-earlier-example) locates the course plan, Marzio De Corato’s Lecture 12 and the supplied logistic experiment. The complete course places Lecture 12 on PDF pages 411–433. The weekly fit uses 13 equation checks through week three and an initial count. The fifteen new fits use the annual clock. For the reference model see Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, fifth edition, section 2.1, pp. 76–79. The counts are synthetic.
+The [source map](Sorgenti/README.md#finding-an-earlier-example) locates the course plan, Marzio De Corato’s Lecture 12 and the supplied logistic experiment. The complete course places Lecture 12 on PDF pages 411–433. The weekly fit uses 13 equation checks through week three and an initial count. All fifteen annual fits use the equation and the initial stock. The [later counts](index.html#observations) score a fixed trial curve. The [laboratory protocol](Laboratorio/README.md#weekly-reconstruction) explains the rounding of the weekly coefficients. For the reference model see Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, fifth edition, section 2.1, pp. 76–79. The counts are synthetic.
 
 For feedforward networks see [Goodfellow, Bengio and Courville, chapter 6](https://www.deeplearningbook.org/contents/mlp.html). For differentiation see [Baydin et al.](https://jmlr.org/papers/v18/17-468.html). Compare the [trial functions of Lagaris, Likas and Fotiadis](https://arxiv.org/abs/physics/9705023) with the [2017 preprint](https://arxiv.org/abs/1711.10561) and [2019 paper](https://doi.org/10.1016/j.jcp.2018.10.045) of Raissi, Perdikaris and Karniadakis. For a related logistic problem see [Emmert-Streib et al., section 4.2](https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1717117/full). Their example uses a constant rate of 0.5 and capacity 100. The seasonal law and the five starts here are AMM experiments.
 

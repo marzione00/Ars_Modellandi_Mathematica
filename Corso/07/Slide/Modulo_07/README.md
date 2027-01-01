@@ -4,7 +4,7 @@
 
 N7 identifies a lecture topic and E7 a board problem. The left column opens the study question. The two booklets share the same page numbers.
 
-## What the counts tell us
+## Census dates and growth rates
 
 | Question | Topic | Role | Slides | Notes | Exercise | Solution |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ N7 identifies a lecture topic and E7 a board problem. The left column opens the 
 | [N7.12](../../index.html#lezione/N7.12) | A numerical check | Core | [25–26](Modulo_07_en.pdf#page=25) | [25](Modulo_07_notes_en.pdf#page=25) | [12](AMM_07_Practice.pdf#page=8) | [12](AMM_07_Solutions.pdf#page=8) |
 | [N7.13](../../index.html#lezione/N7.13) | Automatic differentiation | Worked example | [27–28](Modulo_07_en.pdf#page=27) | [27](Modulo_07_notes_en.pdf#page=27) | [13](AMM_07_Practice.pdf#page=9) | [13](AMM_07_Solutions.pdf#page=9) |
 | [N7.14](../../index.html#lezione/N7.14) | Weight sensitivity | Worked example | [29–30](Modulo_07_en.pdf#page=29) | [29](Modulo_07_notes_en.pdf#page=29) | [14](AMM_07_Practice.pdf#page=9) | [14](AMM_07_Solutions.pdf#page=9) |
-| [N7.15](../../index.html#lezione/N7.15) | Two clocks | Core | [31–32](Modulo_07_en.pdf#page=31) | [31](Modulo_07_notes_en.pdf#page=31) | [15](AMM_07_Practice.pdf#page=10) | [15](AMM_07_Solutions.pdf#page=10) |
+| [N7.15](../../index.html#lezione/N7.15) | Scaled and physical time | Core | [31–32](Modulo_07_en.pdf#page=31) | [31](Modulo_07_notes_en.pdf#page=31) | [15](AMM_07_Practice.pdf#page=10) | [15](AMM_07_Solutions.pdf#page=10) |
 | [N7.16](../../index.html#lezione/N7.16) | The weekly network | Extension | [33–34](Modulo_07_en.pdf#page=33) | [33](Modulo_07_notes_en.pdf#page=33) | [16](AMM_07_Practice.pdf#page=10) | [16](AMM_07_Solutions.pdf#page=10) |
 
 ## Testing a differential equation
@@ -53,8 +53,8 @@ N7 identifies a lecture topic and E7 a board problem. The left column opens the 
 | [N7.28](../../index.html#lezione/N7.28) | Five starts | Extension | [57–58](Modulo_07_en.pdf#page=57) | [57](Modulo_07_notes_en.pdf#page=57) | [28](AMM_07_Practice.pdf#page=16) | [28](AMM_07_Solutions.pdf#page=16) |
 | [N7.29](../../index.html#lezione/N7.29) | The selected fit | Worked example | [59–60](Modulo_07_en.pdf#page=59) | [59](Modulo_07_notes_en.pdf#page=59) | [29](AMM_07_Practice.pdf#page=17) | [29](AMM_07_Solutions.pdf#page=17) |
 | [N7.30](../../index.html#lezione/N7.30) | An exact representation | Extension | [61–62](Modulo_07_en.pdf#page=61) | [61](Modulo_07_notes_en.pdf#page=61) | [30](AMM_07_Practice.pdf#page=17) | [30](AMM_07_Solutions.pdf#page=17) |
-| [N7.31](../../index.html#lezione/N7.31) | Checking the forecast | Extension | [63–65](Modulo_07_en.pdf#page=63) | [63](Modulo_07_notes_en.pdf#page=63) | [31](AMM_07_Practice.pdf#page=18) | [31](AMM_07_Solutions.pdf#page=18) |
-| [N7.32](../../index.html#lezione/N7.32) | Other initial conditions | Extension | [66–67](Modulo_07_en.pdf#page=66) | [66](Modulo_07_notes_en.pdf#page=66) | [32](AMM_07_Practice.pdf#page=18) | [32](AMM_07_Solutions.pdf#page=18) |
+| [N7.31](../../index.html#lezione/N7.31) | Euler and network errors | Extension | [63–65](Modulo_07_en.pdf#page=63) | [63](Modulo_07_notes_en.pdf#page=63) | [31](AMM_07_Practice.pdf#page=18) | [31](AMM_07_Solutions.pdf#page=18) |
+| [N7.32](../../index.html#lezione/N7.32) | Two validation protocols | Extension | [66–67](Modulo_07_en.pdf#page=66) | [66](Modulo_07_notes_en.pdf#page=66) | [32](AMM_07_Practice.pdf#page=18) | [32](AMM_07_Solutions.pdf#page=18) |
 
 ## A seasonal population
 
@@ -63,7 +63,7 @@ N7 identifies a lecture topic and E7 a board problem. The left column opens the 
 | [N7.33](../../index.html#lezione/N7.33) | A seasonal coefficient | Worked example | [68–69](Modulo_07_en.pdf#page=68) | [68](Modulo_07_notes_en.pdf#page=68) | [33](AMM_07_Practice.pdf#page=19) | [33](AMM_07_Solutions.pdf#page=19) |
 | [N7.34](../../index.html#lezione/N7.34) | Cumulative growth | Extension | [70–71](Modulo_07_en.pdf#page=70) | [70](Modulo_07_notes_en.pdf#page=70) | [34](AMM_07_Practice.pdf#page=19) | [34](AMM_07_Solutions.pdf#page=19) |
 | [N7.35](../../index.html#lezione/N7.35) | Seasonal fitting | Worked example | [72–73](Modulo_07_en.pdf#page=72) | [72](Modulo_07_notes_en.pdf#page=72) | [35](AMM_07_Practice.pdf#page=20) | [35](AMM_07_Solutions.pdf#page=20) |
-| [N7.36](../../index.html#lezione/N7.36) | Independent errors | Core | [74–75](Modulo_07_en.pdf#page=74) | [74](Modulo_07_notes_en.pdf#page=74) | [36](AMM_07_Practice.pdf#page=20) | [36](AMM_07_Solutions.pdf#page=20) |
+| [N7.36](../../index.html#lezione/N7.36) | Errors on reserved dates | Core | [74–75](Modulo_07_en.pdf#page=74) | [74](Modulo_07_notes_en.pdf#page=74) | [36](AMM_07_Practice.pdf#page=20) | [36](AMM_07_Solutions.pdf#page=20) |
 | [N7.37](../../index.html#lezione/N7.37) | Extrapolation | Core | [76–77](Modulo_07_en.pdf#page=76) | [76](Modulo_07_notes_en.pdf#page=76) | [37](AMM_07_Practice.pdf#page=21) | [37](AMM_07_Solutions.pdf#page=21) |
 | [N7.38](../../index.html#lezione/N7.38) | Changing units | Worked example | [78–79](Modulo_07_en.pdf#page=78) | [78](Modulo_07_notes_en.pdf#page=78) | [38](AMM_07_Practice.pdf#page=21) | [38](AMM_07_Solutions.pdf#page=21) |
 | [N7.39](../../index.html#lezione/N7.39) | A reproducible record | Extension | [80–81](Modulo_07_en.pdf#page=80) | [80](Modulo_07_notes_en.pdf#page=80) | [39](AMM_07_Practice.pdf#page=22) | [39](AMM_07_Solutions.pdf#page=22) |

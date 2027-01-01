@@ -119,6 +119,36 @@ def classroom():
     near(sum(errors)/13+(pinn.weekly(0)[0]-.2)**2,.02963575,5e-9)
     near(100*pinn.weekly(4,pinn.WEEKLY_PRINTED)[0],79.997573,5e-7)
     near(79.997560-80,-.00244)
+    # A rounding interval for the second bias is sufficient to bracket the forecast.
+    def substitute(b):
+        z=6*m.tanh(.347803+.528126)+6*m.tanh(.347798+b)-.322726
+        return 100/(1+m.exp(-z))
+    assert round(-.7949594,6)==-.794959
+    near(substitute(-.7949594),79.997541,5e-7)
+    assert substitute(-.7949594)<79.997560<substitute(-.794959)
+    # Distinguish the perturbation slope from the equation residual.
+    for j in range(41):
+        t=j/200
+        w=excess(t)/600
+        a=logistic(t)/600
+        diff=.2*m.pi*m.sin(20*m.pi*t)-w*(1-2*a-w)
+        v=lambda x:(logistic(x)+excess(x))/600
+        near(central(v,t,1e-6)-v(t)*(1-v(t)),diff,2e-9)
+        if j==5: assert diff>.61
+        if j==10: assert diff<0
+    near(600*hand(1)-282,-74.94,.005)
+    near(logistic(3,True),503.07,.005)
+    near(logistic(3),522.03,.005)
+    near(central(hand,2,.005),.1500003125,5e-11)
+    near((.1**2/20+.02**2)/2,.00045)
+    near(144*(.0144/144+.002),.3024)
+    for j in range(20):
+        near((j+.5)/5,(3*j+1.5)/15)
+    for j in range(40):
+        near(excess((j+.5)/10),12)
+    # Initial stock after the first gradient step.
+    near(600*(.5+.5*m.tanh(-.25)),226.52,.005)
+
 
     # 33–40. Seasonal law, units and the inverse problem.
     near(pinn.speed(2,'seasonal'),.6)

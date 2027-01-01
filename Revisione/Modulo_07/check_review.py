@@ -25,14 +25,14 @@ def addresses(page):
 
 
 def coverage():
-    pages=(here/'pages.md').read_text(encoding='utf-8')
+    pages=(here.parent/'E07/pages.md').read_text(encoding='utf-8')
     claims=re.findall(r'^\| (\d+) \|',pages,re.M)
     assert list(map(int,claims))==list(range(1,107))+list(range(1,23))
     catalogue=read(root/'Corso/catalogo.js')[6]
     topics=json.loads((unit/'sito/topics.json').read_text())
     export=(unit/'sito/topics.js').read_text().split(' = ',1)[1]
     assert json.JSONDecoder().raw_decode(export)[0]==topics and len(topics)==56
-    register=(here/'topics.md').read_text()
+    register=(here.parent/'E07/topics.md').read_text()
     directory=(docs/'README.md').read_text()
     for i,slide in enumerate(catalogue['slides'],1):
         title=slide if isinstance(slide,str) else slide[0]
@@ -71,6 +71,10 @@ def sources():
                 assert d[target-1].get_text().strip()
                 assert public+path+f'#page={target}' in addresses(notes[page-1]),page
         assert '79.997573' in notes[66].get_text()
+        assert '79.997541' in notes[66].get_text()
+        assert '0.04592240' in notes[82].get_text()
+        assert 'Select a title to revisit' not in tex
+        assert 'Half the gradient' in (unit/'Sorgenti/comune/networks.tex').read_text()
     with fitz.open(docs/'Modulo_07_en.pdf') as d:
         assert '79.997560' in d[66].get_text()
         assert '282, 432 and 518' in ' '.join(d[82].get_text().split())

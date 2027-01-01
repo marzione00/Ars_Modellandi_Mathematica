@@ -81,9 +81,9 @@
 \headrow{NEURAL NETWORKS}
 \SectionTitle{\kind}
 {\large Physics-informed neural networks\par}\vspace{14pt}
-\ifanswers Use the same page as the student edition. Each solution includes a calculation, a likely error and a separate check. Ask which observations are available to the model before discussing its predictions.
+\ifanswers Use the same page as the student edition. Each solution includes a calculation, a likely error and a separate check. Identify the observations used in each fit before scoring its predictions.
 \else
-Write the time unit beside each calculation. Distinguish a fraction from a population count. Label both axes if you sketch a trajectory. Keep the signs of the slope discrepancies until the last step.
+Write the time unit beside each calculation. Distinguish a fraction from a population count. Label both axes if you sketch a trajectory. For the residual subtract the prescribed slope from the trial slope.
 \fi\par
 \vspace{19pt}\lead{Problem class}
 Calculate a regression score in \E{3} and test a tangent in \E{5}. Move the centre in \E{7} and check the range in \E{8}. Differentiate the network in \E{11}, check the increment in \E{12} and change the output in \E{16}.\par\medskip
@@ -92,7 +92,7 @@ Separate the two sets of dates in \E{18}. Compare three constants in \E{20} and 
 \entry{1}{01–08}{Observations, tangents and hidden units}
 \entry{9}{09–16}{Network outputs and their derivatives}
 \entry{17}{17–24}{Equation residuals, initial values and error bounds}
-\entry{25}{25–32}{Training and independent checks}
+\entry{25}{25–32}{Training and reserved dates}
 \entry{33}{33–40}{Seasonal growth, units and model choice}
 \vspace{12pt}\lead{Two populations}
 The annual lake starts at 150 fish with capacity 600 and unit annual growth coefficient unless specified. The weekly population starts at 20 with capacity 100 and weekly coefficient $\ln2$. All counts are synthetic.
@@ -100,7 +100,7 @@ The annual lake starts at 150 fish with capacity 600 and unit annual growth coef
 \footrow
 \hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
 \headrow{REFERENCE SHEET}
-\SectionTitle{Five checks}
+\SectionTitle{The two population models}
 \lead{1\quad Choose a time unit and a capacity}
 Write $u=N/K$. For the annual experiment, $u'=r(t)u(1-u)$ and $u(0)=1/4$. The reference and the two rate laws are
 \[
@@ -114,17 +114,17 @@ Take $s=t/2-1$, $a=(1,2,-1)$, $b=(0,0,0)$, $w=(0.3,-0.1,-0.2)$ and $c=0.5$. The 
  g'=\tfrac12\sum_{j=1}^3w_ja_j(1-h_j^2).
 \]
 \lead{3\quad Compare two slopes at one height}
-Evaluate the trial network at time $t$ before using the prescribed law. Use years. The forward fit uses no later counts. For the twenty training dates $t_j=(j+1/2)/5$ with $j=0,\ldots,19$ use
+Evaluate the trial network at time $t$ before using the prescribed law. Use years. The forward fits give later counts zero weight. For the twenty training dates $t_j=(j+1/2)/5$ with $j=0,\ldots,19$ use
 \[
  R=g'-r(t)g(1-g),\qquad J=\frac1{20}\sum_{j=0}^{19}R(t_j)^2+(g(0)-1/4)^2.
 \]
-\lead{4\quad Check predictions independently}
+\lead{4\quad Measure errors on reserved dates}
 The 400 reserved dates are $\tau_k=(k+1/2)/100$ for $k=0,\ldots,399$. Write $d_k=600[g(\tau_k)-u(\tau_k)]$. A positive $d_k$ means an overestimate in fish.
 \[
  E_{\max}=\max_k |d_k|,\qquad E_{\rm rms}=\sqrt{\frac1{400}\sum_{k=0}^{399}d_k^2}.
 \]
 \lead{5\quad Specify the interval}
-For the constant unit rate and fractions in $[0,1]$, a uniform bound $|R|\le\varepsilon$ throughout the interval gives $|g(t)-u(t)|\le e^t|g(0)-u(0)|+\varepsilon(e^t-1)$. A sample maximum alone cannot justify this bound. For later observations $y_i$ in fractions, use a separate data term $J_D=\sum_{i=1}^{n}(g(t_i)-y_i)^2/n$.\par
+For the constant unit rate and fractions in $[0,1]$, a uniform bound $|R|\le\varepsilon$ throughout the interval gives $|g(t)-u(t)|\le e^t|g(0)-u(0)|+\varepsilon(e^t-1)$. A sample maximum alone cannot justify this bound. For $n$ later counts included in a data score, convert each count to a fraction $y_i$ and use $J_D=\sum_{i=1}^{n}(g(t_i)-y_i)^2/n$.\par
 \vfill\ruleline\vspace{10pt}{\small\color{dimline}For the weekly population use $p(t)=1/(1+4\,2^{-t})$ and $N=100p$. The competing line is $p_L(t)=0.2+0.15t$.}\par
 \footrow
 \input{comune/problems.tex}
