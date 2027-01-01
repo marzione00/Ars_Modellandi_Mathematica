@@ -8,9 +8,10 @@ const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
+ const numbered=/^exercise\s+(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
-   &&[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question,t.answer].join(' ').toLowerCase().includes(q));
+   &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
@@ -28,13 +29,22 @@ function refresh(){
  byId('next').href=route(order[(i+1)%order.length]);
  byId('prev').href=route(order[(i+order.length-1)%order.length]);
 }
+function problemFigure(){
+ const problem=active.group===6;
+ const reveal=byId('reveal');
+ const hide=problem&&!reveal.open;
+ byId('figure').parentElement.hidden=hide;
+ reveal.querySelector('summary').textContent=problem?'Worked answer and diagram':'Worked answer';
+ byId('study').classList.toggle('attempt',hide);
+}
+byId('reveal').addEventListener('toggle',problemFigure);
 function show(scroll){
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  active=topics.find(t=>t.id===key)||topics[0];
  const t=active;
  byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
- byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('question').textContent=t.question;byId('reveal').open=false;problemFigure();
  byId('answer').textContent=t.answer;
  byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
  byId('caption').textContent=t.title+' · '+t.figure;
@@ -89,11 +99,13 @@ function sample(){
    if(i<20)first.push(bit);
  }
  say('sample',sum+' ones in '+n+' fresh trials. Observed fraction '+fmt(sum/n,4)+'. Expected count '+fmt(n*p,2)+'. Standard deviation of the fraction '+fmt(Math.sqrt(p*q/n),6)+'.');
+ say('variance','Count variance for '+n+' readings of one preparation '+fmt(n*n*p*q,4)+'. For '+n+' independent preparations '+fmt(n*p*q,4)+'. Both counts have mean '+fmt(n*p,2)+'.');
  say('bits','First twenty bits · '+first.join('').match(/.{5}/g).join(' '));
 }
 function step([a,b,c,d],op){
  const r=Math.SQRT1_2;
  switch(op){
+ case 'I':return [a,b,c,d];
  case 'H':return [(a+c)*r,(b+d)*r,(a-c)*r,(b-d)*r];
  case 'S':return [a,b,-d,c];
  case 'D':return [a,b,d,-c];
@@ -116,7 +128,7 @@ function phase(){
  const phi=val('phi')*Math.PI/180,r=Math.SQRT1_2;
  const v=[r,0,r*Math.cos(phi),r*Math.sin(phi)];
  const q=pOne(step(v,'H')),u=pOne(step(step(v,'D'),'H'));
- rows('interference',[['Coherent',q],['Meter',.5],['Quarter turn',u]].map(([s,p])=>[s,fmt(1-p,6),fmt(p,6)]));
+ rows('interference',[['Coherent',q],['Meter',.5],['Inverse turn',u]].map(([s,p])=>[s,fmt(1-p,6),fmt(p,6)]));
  say('angleAnswer','Cosine from the first row '+fmt(1-2*q,6)+'. Sine from the last row '+fmt(1-2*u,6)+'. The meter gives a fair bit at every phase.');
 }
 function state(){
@@ -130,13 +142,23 @@ function state(){
  const a=z<0?Math.hypot(x,y)/Math.sqrt(2*(1-z)):Math.sqrt((1+z)/2);
  say('recovery','Squared length '+fmt(x*x+y*y+z*z,6)+'. '+(choice==='mix'?'The centre describes a mixture. No pure column has these contrasts.':a<=8*Number.EPSILON?'The state is ket one up to global phase.':'After removing the common phase, the upper entry is '+fmt(a,4)+' and the lower entry is '+polar(x/(2*a),y/(2*a))+'.'));
 }
+function counts(){
+ const numerators=['cx','cy','cz'].map(id=>100-2*val(id));
+ const total=numerators.reduce((s,u)=>s+u*u,0);
+ const status=total>10000?'Outside the unit ball. Sampling fluctuations can produce this estimate. No state has these exact contrasts.':
+   total===10000?'On the sphere. These exact values describe a pure state.':
+   'Inside the sphere. These exact values describe a mixed state.';
+ say('estimate','Estimated contrasts ('+numerators.map(u=>fmt(u/100,2)).join(', ')+'). Squared length '+fmt(total/10000,4)+'. '+status+' The counts alone cannot establish purity.');
+}
 function lake(){
  const p=val('fish')/600,n=val('fishN'),s=600*Math.sqrt(p*(1-p)/n);
+ const k=val('fish'),required=Math.max(1,Math.ceil(k*(600-k)/25));
+ say('target','Minimum independent preparations for this stock '+required+'. At half capacity the minimum reaches 3,600. The bound concerns the standard deviation. An individual estimate can miss by more than five fish.');
  say('lake','P(1) = '+fmt(p,6)+'. Principal angle '+fmt(2*Math.asin(Math.sqrt(p)),6)+' radians. Sampling standard deviation '+fmt(s,4)+' fish. '+(s<=5+1e-9?'The target is met.':'Increase the number of trials to meet the target.'));
 }
 function updateLab(){
  document.querySelectorAll('#laboratory input[type=range]').forEach(e=>say(e.id+'Val',e.value));
- preparation();sample();circuit();phase();state();lake();
+ preparation();sample();circuit();phase();state();counts();lake();
 }
 function buttons(name,fn){document.querySelectorAll('[data-'+name+']').forEach(b=>b.addEventListener('click',()=>{fn(b.dataset[name]);updateLab()}))}
 buttons('angle',x=>byId('phi').value=x);

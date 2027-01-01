@@ -1,0 +1,23 @@
+area,file,location,code,excerpt,decision
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the source lecturer.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p106/note,repeat,The exercise numbers refer to the present booklet.,Specify the local exercise numbering in the source list.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.,The menu identifies the sixteen board calculations.
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p85/body,repeat,The ratio of lower to upper probability remains two.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p85/note,repeat,The ratio of lower to upper probability remains two.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p87/body,repeat,The lower-to-upper ratio is $i$ before and after the change.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p87/note,repeat,The lower-to-upper ratio is $i$ before and after the change.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p90/body,repeat,The standard deviations differ by a factor of ten.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p90/note,repeat,The standard deviations differ by a factor of ten.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p91/body,repeat,"The columns have inner product one, whereas a unitary requires zero.","Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p91/note,repeat,"The columns have inner product one, whereas a unitary requires zero.","Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p92/body,repeat,A final $H$ distinguishes the two balanced states with certainty.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p92/note,repeat,A final $H$ distinguishes the two balanced states with certainty.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p96/body,repeat,The answer stays the same even if the first bit is certain.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/Modulo_09_en.tex,p96/note,repeat,The answer stays the same even if the first bit is certain.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato,Credit the source lecturer.
+M09,Corso/09/Sorgenti/comune/problems.tex,L12,repeat,The ratio of lower to upper probability remains two.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/comune/problems.tex,L19,repeat,The lower-to-upper ratio is $i$ before and after the change.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/comune/problems.tex,L37,repeat,The standard deviations differ by a factor of ten.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/comune/problems.tex,L44,repeat,"The columns have inner product one, whereas a unitary requires zero.","Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/comune/problems.tex,L49,repeat,A final $H$ distinguishes the two balanced states with certainty.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M09,Corso/09/Sorgenti/comune/problems.tex,L72,repeat,The answer stays the same even if the first bit is certain.,"Keep the numerical check identical in the board example, instructor note and exercise key."

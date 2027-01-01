@@ -18,11 +18,11 @@
 <figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
 <nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
 <noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
-<section id="route"><div class="over">TEACHING ROUTE</div><h2>What does a second Hadamard reveal?</h2>
-<p>Two sources can give the same proportion of zeros and ones. Put a gate before the detector and measure again. Follow the amplitudes to predict which source will keep giving a fair bit.</p>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>Two sources and one detector</h2>
+<p>Source A prepares the plus state on every trial. Source B chooses ket zero or ket one with equal probabilities. Both give a fair bit in a direct measurement. On fresh trials, insert a Hadamard gate before the detector. Predict the fraction of ones from each source.</p>
 <div class="steps">
 <a href="#lezione/Q9.01"><b>09.1</b><span>A bit and a state vector</span><em>3–18</em></a>
-<a href="#lezione/Q9.09"><b>09.2</b><span>What a measurement changes</span><em>19–34</em></a>
+<a href="#lezione/Q9.09"><b>09.2</b><span>Measurement and repeated trials</span><em>19–34</em></a>
 <a href="#lezione/Q9.17"><b>09.3</b><span>Gates and their order</span><em>35–50</em></a>
 <a href="#lezione/Q9.25"><b>09.4</b><span>Interference in a circuit</span><em>51–67</em></a>
 <a href="#lezione/Q9.33"><b>09.5</b><span>From phase to population</span><em>68–83</em></a>
@@ -33,9 +33,9 @@
 <div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="Circuit">Circuit</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
 <input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
 <p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
-<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Which gate changes the final bit?</h2>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Single-qubit experiments</h2>
 <nav class="small" aria-label="Class experiments"><a href="../../index.html#lab/14">Experiment 14 · Occasional measurements</a></nav>
-<p>All seven experiments run locally. The first six use the same ideal measurement rule. The last turns a probability into a stock estimate. All counts are simulated. No hardware connection is needed.</p>
+<p>All seven experiments run locally. The first six use ideal gates and measurements. The last converts a probability into a stock estimate. You can simulate a record or enter counts from a separate experiment.</p>
 <nav class="small"><a href="#normalise">State</a><a href="#protocol">Two readings</a><a href="#sampling">Samples</a><a href="#gates">Gate order</a><a href="#phase">Interference</a><a href="#reconstruct">Three settings</a><a href="#stock">Lake</a></nav>
 <h3 id="normalise">1 · Build a unit column</h3>
 <p>Choose real and imaginary parts for the upper and lower entries. The calculation divides both by the length of the proposed vector.</p>
@@ -53,11 +53,11 @@
 <h3 id="sampling">3 · Count a batch of simulated bits</h3>
 <p>Use the probability above. Increasing the number of trials keeps the first part of the same record. Change the seed for a new sequence.</p>
 <div class="controls"><label>Trials <select id="trials"><option>20</option><option selected>100</option><option>400</option><option>1600</option><option>10000</option></select></label><label>Seed <select id="seed"><option selected>19</option><option>47</option><option>8317</option><option>104729</option></select></label><button id="quarter">Restore p = 0.25</button></div>
-<p id="sample" aria-live="polite"></p><p id="bits" class="muted"></p>
+<p id="sample" aria-live="polite"></p><p id="variance"></p><p id="bits" class="muted"></p>
 <h3 id="gates">4 · Follow a circuit one gate at a time</h3>
-<p>Choose a basis input. Append gates in time order and inspect the amplitudes after each step. D is the inverse of S. Each row predicts a measurement at that stage without inserting a meter.</p>
+<p>Choose a basis input. Append gates in time order and inspect the amplitudes after each step. I leaves the column unchanged. D is the inverse of S. Each row predicts a measurement at that stage without inserting a meter.</p>
 <div class="controls"><label>Input <select id="initial"><option>0</option><option>1</option></select></label><button data-word="HH">HH</button><button data-word="HZH">HZH</button><button data-word="XHH">XHH</button><button data-word="HXH">HXH</button><button data-word="HSDH">HSDH</button></div>
-<nav class="small" aria-label="Append or remove gates"><button data-gate="H">+ H</button><button data-gate="X">+ X</button><button data-gate="Z">+ Z</button><button data-gate="S">+ S</button><button data-gate="D">+ D</button><button id="undo">Undo</button><button id="clear">Clear</button></nav>
+<nav class="small" aria-label="Append or remove gates"><button data-gate="I">+ I</button><button data-gate="H">+ H</button><button data-gate="X">+ X</button><button data-gate="Z">+ Z</button><button data-gate="S">+ S</button><button data-gate="D">+ D</button><button id="undo">Undo</button><button id="clear">Clear</button></nav>
 <p id="sequence" aria-live="polite"></p><table><thead><tr><th>Step</th><th>Upper</th><th>Lower</th><th>P(1)</th></tr></thead><tbody id="trace"></tbody></table>
 <h3 id="phase">5 · Insert a phase or an intermediate meter</h3>
 <p>Begin at zero. Apply H, a phase shift and H again. Compare the coherent run with an intervening measurement whose bit is discarded. The third row adds an inverse quarter turn to the coherent run before its final H.</p>
@@ -69,12 +69,16 @@
 <p>Use the column in experiment 1 or choose a defined source. Each setting uses fresh preparations. Contrast means P(0) minus P(1).</p>
 <div class="controls"><label>Source <select id="state"><option value="own">Experiment 1</option><option value="plus">Plus state</option><option value="mix">Fair mixture</option><option value="given">3 and 4i</option></select></label></div>
 <table><thead><tr><th>Setting</th><th>P(1)</th><th>Contrast</th></tr></thead><tbody id="contrasts"></tbody></table><p id="recovery" aria-live="polite"></p>
+<h4 id="three-settings">Counts from three independent samples</h4>
+<p>Enter the number of ones in 100 fresh trials per setting. The initial counts are those on slide 74. Compare the estimated contrasts with the exact prediction above. Try changing the last two counts to 50.</p>
+<div class="controls inputs"><label>x setting <output id="cxVal" for="cx"></output><input id="cx" type="range" min="0" max="100" value="0"></label><label>y setting <output id="cyVal" for="cy"></output><input id="cy" type="range" min="0" max="100" value="47"></label><label>z setting <output id="czVal" for="cz"></output><input id="cz" type="range" min="0" max="100" value="48"></label></div>
+<p id="estimate" aria-live="polite"></p>
 <h3 id="stock">7 · From an angle to a lake population</h3>
 <p>The carrying capacity is 600 fish. Find the principal rotation angle for a stock, then change the number of independent preparations. Compare the sampling standard deviation with an error target of five fish.</p>
 <div class="controls inputs"><label>Stock in fish <output id="fishVal" for="fish"></output><input id="fish" type="range" min="0" max="600" value="150"></label></div>
 <nav class="small"><button data-fish="150">Initial 150</button><button data-fish="282">Year 1</button><button data-fish="432">Year 2</button><button data-fish="518">Year 3</button><button data-fish="300">Half capacity</button></nav>
-<div class="controls"><label>Trials <select id="fishN"><option>100</option><option>400</option><option>2700</option><option>3600</option><option>10000</option></select></label></div><p id="lake" aria-live="polite"></p>
-<nav class="small"><a href="Laboratorio/qubit.py" download>Python</a><a href="Laboratorio/phase.csv" download>Phase table</a><a href="Laboratorio/results.txt">Reference results</a><a href="#lezione/Q9.40">The initial slope</a></nav><p>Source lecture 14 refers to the original material by Marzio De Corato. Revisit the relative phase in module 01, slides 104–105, before predicting the second measurement.</p><nav class="small"><a href="../../index.html#interference">Change the phase</a><a href="../../index.html#libri">Course readings</a></nav></section>
+<div class="controls"><label>Trials <select id="fishN"><option>100</option><option>400</option><option>2700</option><option>3600</option><option>10000</option></select></label></div><p id="lake" aria-live="polite"></p><p id="target"></p>
+<nav class="small"><a href="Laboratorio/qubit.py" download>Python</a><a href="Laboratorio/phase.csv" download>Phase table</a><a href="Laboratorio/results.txt">Reference results</a><a href="#lezione/Q9.40">The initial slope</a></nav><p>Marzio De Corato introduces the measurement rule in Lecture 14, <em>From a Bit to a Qubit</em>. Use <a href="../01/Slide/Modulo_01/Modulo_01_en.pdf#page=104">Module 01, slides 104–105</a> to review relative phase before predicting the output of the final gate.</p><nav class="small"><a href="../../index.html#interference">Change the phase</a><a href="../../index.html#libri">Course readings</a></nav></section>
 </main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 09</div>
 <nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information">Single systems</a><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits">Quantum circuits</a><a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.circuit.library.RYGate">Y rotations</a></nav>
 </footer></body></html>

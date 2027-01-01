@@ -4884,12 +4884,12 @@ window.AMM_EDITION = [
     "The Born rule"
    ],
    [
-    "A quarter of the trials",
+    "A probability of one quarter",
     "Q9.04",
     "The Born rule"
    ],
    [
-    "A pair that is too long",
+    "A column of length two",
     "Q9.05",
     "Normalisation"
    ],
@@ -4904,7 +4904,7 @@ window.AMM_EDITION = [
     "A complex pair"
    ],
    [
-    "The angle between the entries",
+    "Relative phase of two amplitudes",
     "Q9.06",
     "A complex pair"
    ],
@@ -4934,19 +4934,19 @@ window.AMM_EDITION = [
     "A second measurement"
    ],
    [
-    "What happens on the next trial?",
+    "Three protocols for a second reading",
     "Q9.09",
     "A second measurement"
    ],
    [
     "Read the same qubit twice",
     "Q9.10",
-    "Repeat or restart"
+    "Immediate and fresh readings"
    ],
    [
     "Prepare a fresh copy",
     "Q9.10",
-    "Repeat or restart"
+    "Immediate and fresh readings"
    ],
    [
     "Swap the two basis states",
@@ -4954,7 +4954,7 @@ window.AMM_EDITION = [
     "Agreement"
    ],
    [
-    "How often do the readings agree?",
+    "Agreement of successive readings",
     "Q9.11",
     "Agreement"
    ],
@@ -4964,12 +4964,12 @@ window.AMM_EDITION = [
     "Counting ones"
    ],
    [
-    "The expected count need not appear",
+    "The probability of the mean count",
     "Q9.12",
     "Counting ones"
    ],
    [
-    "Why the count varies",
+    "Variance of the count",
     "Q9.13",
     "Sampling uncertainty"
    ],
@@ -4981,15 +4981,15 @@ window.AMM_EDITION = [
    [
     "One simulated record",
     "Q9.14",
-    "A simulated record"
+    "Simulated counts"
    ],
    [
-    "A longer record",
+    "Extending the same simulated record",
     "Q9.14",
-    "A simulated record"
+    "Simulated counts"
    ],
    [
-    "What can repeated readings estimate?",
+    "One preparation measured 100 times",
     "Q9.15",
     "Dependence and precision"
    ],
@@ -5004,7 +5004,7 @@ window.AMM_EDITION = [
     "The two signs"
    ],
    [
-    "What more data cannot reveal",
+    "Identical direct measurement statistics",
     "Q9.16",
     "The two signs"
    ],
@@ -5019,7 +5019,7 @@ window.AMM_EDITION = [
     "The circuit wire"
    ],
    [
-    "Preserving probabilities",
+    "Preservation of the state norm",
     "Q9.18",
     "Unitarity"
    ],
@@ -5081,12 +5081,12 @@ window.AMM_EDITION = [
    [
     "A quarter turn on one entry",
     "Q9.24",
-    "The inverse phase gate"
+    "Reversing a circuit"
    ],
    [
-    "How to reverse a sequence",
+    "Inverting a sequence of gates",
     "Q9.24",
-    "The inverse phase gate"
+    "Reversing a circuit"
    ],
    [
     "Two paths to the same output",
@@ -5104,7 +5104,7 @@ window.AMM_EDITION = [
     "An inserted sign"
    ],
    [
-    "Which wire ends in one?",
+    "The outputs of two Hadamard circuits",
     "Q9.26",
     "An inserted sign"
    ],
@@ -5119,12 +5119,12 @@ window.AMM_EDITION = [
     "Conjugating a gate"
    ],
    [
-    "The two sources revisited",
+    "Testing the two sources with a Hadamard",
     "Q9.28",
     "Two fair sources"
    ],
    [
-    "How convincing are ten zeros?",
+    "The likelihood of ten consecutive zeros",
     "Q9.28",
     "Two fair sources"
    ],
@@ -5164,7 +5164,7 @@ window.AMM_EDITION = [
     "An adjustable phase"
    ],
    [
-    "Two phases fit one reading",
+    "Two phases for one probability",
     "Q9.32",
     "Phase ambiguity"
    ],
@@ -5184,7 +5184,7 @@ window.AMM_EDITION = [
     "Three settings"
    ],
    [
-    "Returning to the complex pair",
+    "Three measurements of the complex pair",
     "Q9.34",
     "Reconstructing a state"
    ],
@@ -5204,14 +5204,14 @@ window.AMM_EDITION = [
     "The Bloch sphere"
    ],
    [
-    "Sampling can move a point outside",
+    "A sample outside the Bloch sphere",
     "Q9.36",
-    "Finite observations"
+    "Sampling and phase"
    ],
    [
-    "How much can the phase change?",
+    "The range of the interference signal",
     "Q9.36",
-    "Finite observations"
+    "Sampling and phase"
    ],
    [
     "Choosing an angle for a probability",
@@ -5249,7 +5249,7 @@ window.AMM_EDITION = [
     "A time-dependent angle"
    ],
    [
-    "What the next circuit must predict",
+    "The initial slope for the circuit model",
     "Q9.40",
     "A time-dependent angle"
    ],
@@ -5274,9 +5274,9 @@ window.AMM_EDITION = [
     "Removing a phase"
    ],
    [
-    "Agreement without independence",
+    "Agreement under three protocols",
     "E9.11",
-    "Agreement without independence"
+    "Agreement under three protocols"
    ],
    [
     "Exactly one success",
@@ -5294,9 +5294,9 @@ window.AMM_EDITION = [
     "Two unit columns"
    ],
    [
-    "Relative or global?",
+    "Global and relative signs",
     "E9.20",
-    "Relative or global?"
+    "Global and relative signs"
    ],
    [
     "Unequal amplitudes",

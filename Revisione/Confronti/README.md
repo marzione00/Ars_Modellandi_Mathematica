@@ -16,6 +16,8 @@ Take the linear model $N'=120-0.4N$ from 100. The Euler value at step $j$ is $30
 
 ## Q04 · The sign in the last gate
 
+The [source comparison](quantum-sources.md) gives the English ACQ pages for gate order, the two phase outputs, measurements and mixtures. It also checks the links in the Module 09 notes.
+
 [Try the phase comparison](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#interference). Starting from the equal pair and inserting a relative phase gives $(1,e^{i\phi})/\sqrt{2}$. The lower rows of the two final gates take a difference or a sum. Multiplying both entries by a common phase leaves every probability in this table unchanged.
 
 | Probability of one | 0° | 90° | 180° | 270° |

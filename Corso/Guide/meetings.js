@@ -93,13 +93,13 @@ window.AMM_MEETINGS = [
 "check":"Does the smallest error on all three observed counts identify the best predictor?",
 "answer":"The PINN has the smallest error on the three fitted counts and the largest RMS error across the three omissions. All 15 omission runs reached the evaluation limit. At year 2 the free and fixed intercepts give 421.79 and 421.87 fish against 432.",
 "more":[33,67],"bridge":"Two qubit states can give the same outcome probabilities. Which measurement distinguishes them?"},
-{"m":9,"date":"23 Mar","title":"Between two Hadamard gates","question":"If two preparations give identical frequencies in one basis, how could you distinguish them?","blocks":[
-[60,"Recall module 01, slides 104–105. Contrast a bit with a normalised pair of amplitudes. Separate global from relative phase.",[9,17],[]],
-[60,"Measure a freshly prepared state on every trial. Compare a gate with a measurement and track the state after each operation.",[21,27,43],[]],
-[60,"Start in state zero. Compare HH, HZH and an intermediate computational-basis measurement whose result is ignored.",[51,52,53,54,59],[]]],
-"check":"What are the three final probabilities of observing one?",
-"answer":"HH restores zero. Z reverses the relative sign, so HZH gives one with certainty. After an intermediate measurement the last H acts on either basis state and gives probability 1/2. Ignoring the recorded outcome does not restore interference.",
-"more":[57,61],"bridge":"Use a rotation to encode a fraction. State how many fresh preparations a probability estimate requires."},
+{"m":9,"date":"23 Mar","title":"Between two Hadamard gates","question":"A plus state and a fair mixture of the basis states both give a fair bit. Which gate distinguishes them?","blocks":[
+[60,"Recall module 01, slides 104–105. Normalise a pair of amplitudes and compare a common phase with a relative sign.",[4,9,12,16,17],[]],
+[60,"Compare a repeat with a fresh trial. Compute the variance of 100 readings in both cases. Apply H to each basis state.",[20,21,22,24,27,31,43],[]],
+[60,"Test the two sources with H. Start in ket zero and compare HH, HZH and HMH. M measures in the computational basis and discards the bit.",[51,54,57,59,62,67],[]]],
+"check":"Find P(1) for HH, HZH and HMH on ket zero. Which source stays fair after H?",
+"answer":"The probabilities are 0, 1 and 1/2. H maps plus to zero. Either basis state gives a fair bit after H, so the mixture stays fair. The intermediate meter produces this same mixture.",
+"more":[78,81,83],"bridge":"Encode 150 fish at capacity 600. Find the initial angular speed for a logistic rate of one per year."},
 {"m":10,"date":"30 Mar","title":"Choose the next census","question":"Two growth laws agree at years 0, 2 and 4. Will the lake reach 450 fish by year 2.25?","blocks":[
 [40,"Map a fraction to one rotation. Introduce the second axis and track the effect of a changing angle.",[5,27],[]],
 [45,"Compute the two shifted probabilities for an angle of π/3. Multiply the half-difference by its angular speed.",[35,39,45],[]],

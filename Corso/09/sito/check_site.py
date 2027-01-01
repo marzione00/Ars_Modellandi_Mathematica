@@ -22,6 +22,8 @@ with sync_playwright() as pw:
  for m in ['Core','Worked example','Circuit','Problem class','Extension','All']:
   page.locator('[data-mode="'+m+'"]').click()
   assert page.locator('#catalogue a').count()==sum(t['tag']==m or m=='All' for t in topics)
+ page.fill('#search','Exercise 3')
+ assert page.evaluate('list().map(t=>t.id)')==['Q9.03','E9.03']
  page.fill('#search','phase')
  assert page.locator('#catalogue a').count()>=3
  page.fill('#search','Hadamard')
@@ -29,7 +31,9 @@ with sync_playwright() as pw:
  page.fill('#search','')
  page.locator('#route .steps a').last.click()
  page.wait_for_function("document.querySelector('#code').innerText.startsWith('E9.03')")
+ assert not page.is_visible('#figure')
  page.click('#reveal summary')
+ assert page.is_visible('#figure')
  assert page.is_visible('#answer')
  page.click('#next')
  page.wait_for_function("document.querySelector('#code').innerText.startsWith('E9.05')")
@@ -53,6 +57,14 @@ with sync_playwright() as pw:
  def cell(i,r,c):
   return page.locator('#'+i+' tr').nth(r).locator('td').nth(c).text_content()
  capture('lab')
+ assert '1875.0000' in read('variance') and '18.7500' in read('variance')
+ assert '1.0052' in read('estimate') and 'Outside' in read('estimate')
+ setval('cy',50)
+ setval('cz',50)
+ assert 'On the sphere' in read('estimate')
+ setval('cx',50)
+ assert 'Inside' in read('estimate') and '0.0000' in read('estimate')
+ assert '2700' in read('target')
  assert '0.50000' in read('unit') and cell('contrasts',1,2)=='-1.00000'
  page.click('[data-pair="0,0,0,0"]')
  assert 'no direction' in read('unit') and 'nonzero' in read('recovery')
