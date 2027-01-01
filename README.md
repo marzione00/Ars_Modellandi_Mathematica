@@ -181,9 +181,13 @@ Each investigation starts with a prediction. Move the slider on the study page, 
 
 Press **/** or **Ctrl + K** to search by title or page. Enter `10:66` for predictions beyond year four. Results marked **Earlier** use the original seven-module numbering. The archive retains the earlier lesson bookmarks.
 
-## Previous TeX sources
+## Building from source
 
-[Download the source archive](Sorgenti.zip) or browse the [Beamer documents and TikZ drawings](Sorgenti/README.md). To compile the seventh lecture with XeLaTeX, run the following commands from the extracted archive.
+In an empty directory, extract [Sorgenti.zip](Sorgenti.zip) and run `bash build.sh corso 01` for the current Module 01 or `bash build.sh corso all` for all ten modules. Run `python3 Corso/Guide/print.py` to generate the eight guide PDFs. The [build guide](Sorgenti/README.md) lists the dependencies and explains the two reference PDFs in the package.
+
+### Earlier TeX sources
+
+Browse the [Beamer documents and TikZ drawings](Sorgenti/README.md). To compile the seventh lecture with XeLaTeX, run the following commands from the extracted archive.
 
 ```sh
 cd Sorgenti

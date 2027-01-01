@@ -1,6 +1,6 @@
 # Questions spanning more than one module
 
-These are review items. Two conventions can both be valid.
+The [final reading](E16/README.md) revisited Q01–Q10 in teaching order. The evidence for Q06–Q09 concerns recovered copies identified by the historical inventory. Q11 is deferred until the graph lecture becomes available.
 
 | ID | Evidence | Risk | Acceptance test | Follow-up |
 | --- | --- | --- | --- | --- |
@@ -14,4 +14,4 @@ These are review items. Two conventions can both be valid.
 | Q08 | [Original systems lecture](../archivio/README.md#systems), pp. 11–13 and 26–46. | The sign of a component and tank volumes affect the examples. | Multiply both vectors by the matrix and distinguish the open and closed systems. | [15 checked](E15/README.md) |
 | Q09 | [Original transforms lecture](../archivio/README.md#transforms), physical pp. 27–43. | The printed footer gives 57 pages. | Locate all 13 examples in the 56-page file and follow the four English destinations in each row. | [15 checked](E15/README.md) |
 | Q10 | [Lecture 11](Modulo_06/README.md#sources-and-limits) recovered in the complete course, PDF pp. 391–410. | P2. The archive, course plan and earlier English edition have separate pagination. | Compared relaxation, local sign convention and weekly logistic examples on internal pp. 7–19. The local sign on p. 13 is reversed in M06. | Closed in [07](Modulo_07/README.md#sources-and-limits) |
-| Q11 | [Graph theory and stochastic process](../archivio/README.md#chains) is cited as 91 pages. | P2. The original page labels may differ. | Compare the inherited map on pp. 135–136 and references in the 136 English notes with the original if it becomes available. | Deferred in [E15](E15/README.md) |
+| Q11 | [Graph theory and stochastic process](../archivio/README.md#chains) is cited as 91 pages. | P2. The original page labels may differ. | Compare the inherited map on pp. 135–136 and references in the 136 English notes with the original if it becomes available. | Deferred in [E15](E15/README.md) and [E16](E16/README.md#limits) |

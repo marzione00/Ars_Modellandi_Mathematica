@@ -125,3 +125,28 @@ Run `python3 -B Revisione/Confronti/check_notebook_transfer.py`. The [offline tr
 ## Q06–Q09 · Page numbers in the source files
 
 [Locating a page in the right edition](editions.md) gives the inventory measurements for the historical teaching files and the page offsets for all fifteen separate lectures in the collected volume. The seven earlier English modules and the ten teaching modules have independent catalogues.
+
+## E16 · Can readers reproduce the distributed books?
+
+Run the [distribution comparison](check_distribution.py) with Python 3.10 or later, PyMuPDF and Poppler’s `pdftoppm` on the command path. Prepare the public files in a clean directory, unpack the source archive into a different empty directory and follow the [build guide](../../Sorgenti/README.md). Build the earlier lectures first. The Module 01 verifier follows a link to the earlier English lecture. The E16 archive also contains the two reference PDFs needed to start with Module 01 or 09 on its own. Run the following from the repository root with `PAGES` and `REBUILD` set to absolute paths for the two directories.
+
+```sh
+set -e
+python3 -B strumenti/prepara_sito.py "$PAGES"
+python3 -m zipfile -e "$PAGES/Sorgenti.zip" "$REBUILD"
+(
+    cd "$REBUILD"
+    bash build.sh
+    python3 -B Corso/Guide/print.py
+    bash build.sh corso all
+)
+python3 -B Revisione/Confronti/check_distribution.py "$PAGES" "$REBUILD"
+```
+
+The comparison expects 14 earlier books, 40 teaching books and eight course guides. It checks the dimensions, rotation, extracted text and drawing instructions on each page. It compares all rendered pixels at 96 dpi by hashing the complete RGB output of Poppler. It also checks the bookmark tree and the rectangles and destinations of internal and external links. PDF creation dates and object numbers can differ after a fresh build. The [online comparison](../E16/public.py) separately checks the actual bytes of every file served by Pages.
+
+E16 matched 4,355 pages, 18,615 link annotations and 4,355 bookmarks. A separate PyMuPDF rendering initially showed a difference in the Module 04 teaching notes. The page drawing instructions and embedded font data agreed. Changing only the six-letter font subset prefix in memory made all 155 page images agree in that renderer as well. The Poppler check uses each unmodified PDF.
+
+### Return to the student workbook after a reload
+
+Run `python3 -B Revisione/Confronti/check_reload.py` with the prepared directory as the optional argument. Chromium loads the course at its usual URL with every request answered from local files. The [reload check](check_reload.py) follows the calendar in order, opens each of the 15 meeting plans and completes two written fields and a choice on each worksheet. It checks feedback, returns to the calendar and reloads the same tab. On a second pass all 30 responses and 15 choices must still be present. This exercises the 320-pixel layout and ordinary tab storage. The separate notebook transfer check covers blocked storage and deliberate replacement.

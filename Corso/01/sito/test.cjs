@@ -8,7 +8,8 @@ class Element {
  append(...el){this.children.push(...el)}
  addEventListener(type,fn){this[type]=fn}
  setAttribute(k,v){this[k]=v}
- scrollIntoView(){}
+ focus(options){document.activeElement=this;this.preventScroll=options.preventScroll}
+ scrollIntoView(){this.visible=true}
 }
 const html=local('../index.html');
 const elements=Object.fromEntries(Array.from(html.matchAll(/ id="(.*?)"/g),m=>[m[1],new Element()]));
@@ -23,7 +24,11 @@ assert.equal(elements.catalogue.children.length,49);
 assert.equal(elements.figure.src,'sito/figures/M1.01.svg');
 for(const t of topics){
  location.hash='#lezione/'+t.id;
+ document.activeElement=null;elements.study.visible=false;
  window.hashchange();
+ assert.equal(document.activeElement,elements.study);
+ assert.equal(elements.study.preventScroll,true);
+ assert.equal(elements.study.visible,true);
  assert.equal(elements.question.textContent,t.question);
  assert.equal(elements.drawing.hidden,t.group==='Class');
  elements.reveal.open=true;
@@ -46,9 +51,16 @@ for(const btn of buttons){
  if(btn.dataset.mode==='Extension')assert(filtered>1&&filtered<49);
 }
 buttons[0].onclick();
-for(const query of ['E1','Exercise 13','exercise 63','E0','E61']){
+for(const query of ['E1','Exercise 13','exercise 63','E0','E61','E64','E65']){
  elements.search.value=query;elements.search.input();
  const n=Number(query.match(/\d+/)[0]);
+ const rows=elements['exercise-links'].children;
+ assert.equal(rows.length,Number(n>=1&&n<=64));
+ if(rows.length){
+  const p=3+Math.floor((n-1)/2);
+  assert.deepEqual(rows[0].children.map(a=>a.href),
+    ['Practice','Solutions'].map(k=>'Slide/Modulo_01/AMM_01_'+k+'.pdf#page='+p));
+ }
  assert.equal(elements.catalogue.children.length,topics.filter(t=>n>0 && t.exercise===n).length);
 }
 elements.search.value='M1.43';elements.search.input();

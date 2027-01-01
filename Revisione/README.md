@@ -1,5 +1,7 @@
 # Course review
 
+[Final reading in teaching order](E16/README.md) · [Publication inventory](E16/release.csv) · [Earlier lectures](E15/README.md) · [Limits of the historical comparison](questions.md)
+
 The [second editorial reading](E00/README.md) starts from the edition after Module 07. The [Laplace pilot](E05/README.md), [complex numbers](E01/README.md), [first-order methods](E02/README.md), [Riccati equations and oscillations](E03/README.md), [linear systems](E04/README.md), [Euler’s method](E06/README.md), [physics-informed neural networks](E07/README.md), [inverse problems](E08/README.md), [single-qubit experiments](E09/README.md) and [the logistic circuit](E10/README.md) give the current page pairs, answers and changes to the exercises. The registers below preserve the first reading.
 
 The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/7b505d50b97478c49a4127d2df0a8ea6dcb0ea69) is the reference for page numbers and findings. Keep the published course usable during the review. Each module has its own change set. Issues that affect more than one module stay visible here until the relevant material has been compared.
@@ -35,6 +37,8 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 - **14** · [Portal, search, study paths and exports](E14/README.md), covering the two catalogues, 57 printed indexes and the 44 exercises without a separate study topic.
 
 - **15** · [Earlier lectures and historical references](E15/README.md), covering 693 slide and note pairs, 325 topics, the [historical page guide](../archivio/README.md) and the original weekly fits.
+
+- **16** · [Final reading and distribution](E16/README.md), covering the fifteen meetings in order, builds from the source ZIP, the 62 printed documents and the public inventory.
 
 ## Reproducing the baseline
 

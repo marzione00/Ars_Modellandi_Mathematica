@@ -20,6 +20,6 @@ At the [baseline](baseline.csv), the current course has 2,902 module pages and 6
 | 13 | Eight guide PDFs, 67 pages and their web counterparts | | | | | [E13](E13/README.md) · all eight handouts and the assessment criteria |
 | 14 | Portal, search, seven paths and exports | | | | | [E14](E14/README.md) · all 726 codes and 424 exercise pairs |
 | 15 | Earlier edition | 1,386 | | 325 | | [E15](E15/README.md) · [693 pairs](E15/pages.csv) and seven laboratories |
-| 16 | Final reading and publication | | | | | Pending |
+| 16 | Final reading and publication | | | | | [E16](E16/README.md) · 15 meetings, 62 PDFs and [970 public files](E16/release.csv) |
 
-The website, shared source files, assessments and earlier edition may be consulted during any module review. A local check of one example does not close the later lot. Each report must identify the pages, tests and unresolved dependencies.
+The final total is 4,355 teaching pages. See [Q11](questions.md) for the deferred historical pagination and [E16](E16/README.md#limits) for the limits of the checks.

@@ -25,6 +25,6 @@ The [complex dynamics](contours.py), [linear equations](lineari.py), [substituti
 
 ## Publication
 
-The [checks](controlla.py) use the Python standard library. The optional `--pdf` tests require PyMuPDF. The [site builder](prepara_sito.py) expects a new output directory. To preview that directory locally, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory _sito`.
+The [checks](controlla.py) use the Python standard library and run the offline Module 01 test when Node.js is installed. They require every cross-module reference from a module home page to be present in the source ZIP. See the [release checks](../Revisione/E16/README.md) for a clean build and an independent comparison with the public files. The optional `--pdf` tests require PyMuPDF. The [site builder](prepara_sito.py) expects a new output directory. To preview that directory locally, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory _sito`.
 
 GitHub Actions runs the checks on pushes to `main`, prepares the site and publishes it to [GitHub Pages](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/). The PDF files come from the release committed to the repository. The workflow does not compile TeX.
