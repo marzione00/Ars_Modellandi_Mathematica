@@ -22,6 +22,8 @@ with sync_playwright() as pw:
  for m in ['Core','Worked example','Circuit','Problem class','Extension','All']:
   page.locator('[data-mode="'+m+'"]').click()
   assert page.locator('#catalogue a').count()==sum(t['tag']==m or m=='All' for t in topics)
+ page.fill('#search','Exercise 2')
+ assert page.locator('#catalogue a b').all_text_contents()==['C10.02','E10.02']
  page.fill('#search','angle')
  assert page.locator('#catalogue a').count()>=3
  page.fill('#search','circuit')
@@ -29,7 +31,9 @@ with sync_playwright() as pw:
  page.fill('#search','')
  page.locator('#route .steps a').last.click()
  page.wait_for_function("document.querySelector('#code').innerText.startsWith('E10.02')")
+ assert not page.is_visible('#figure')
  page.click('#reveal summary')
+ page.wait_for_selector('#figure')
  assert page.is_visible('#answer')
  page.click('#next')
  page.wait_for_function("document.querySelector('#code').innerText.startsWith('E10.04')")

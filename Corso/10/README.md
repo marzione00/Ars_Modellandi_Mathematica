@@ -2,7 +2,7 @@
 
 ## A circuit for the logistic curve
 
-A population starts at 20, reaches 50 after two weeks and reaches 80 after four. One rotation with an angle linear in time gets all three counts right. At the middle date it predicts a gain of 16.09 individuals per week. The logistic equation requires 17.33. How would we fit a circuit if the only count available were the initial one?
+A population starts at 20, reaches 50 after two weeks and reaches 80 after four. One rotation with an angle linear in time gets all three counts right. At the middle date it predicts a gain of 16.09 individuals per week. The logistic equation requires 17.33. The second experiment fits the circuit using only the initial count and the differential equation. The count at week four then tests the prediction.
 
 Open the [study page](index.html) or the [numerical laboratory](index.html#laboratory). To study offline, extract the archive first. The four PDFs and the seven browser experiments run locally.
 

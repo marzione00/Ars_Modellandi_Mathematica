@@ -14,6 +14,22 @@ Take the linear model $N'=120-0.4N$ from 100. The Euler value at step $j$ is $30
 
 [Four estimates at year two](inverse.md) separates interpolation, two choices of least-squares objective and a network prediction. Run `python3 Revisione/Confronti/check_inverse.py` with Python and Node.js. The test compares the guide and the actual classroom control with independent calculations.
 
+## Q03 · The same date on two clocks
+
+At time two the [weekly population](../../Corso/06/index.html#weekly) reaches 50 out of 100. The [annual lake](../../Corso/02/index.html#laboratory) reaches 426.740757 out of 600. Changing the time unit of either problem leaves its initial fraction unchanged. The two initial fractions here are 0.20 and 0.25.
+
+| Calculation | Initial fraction | Rate | Euler stock at time two with step 0.25 |
+| --- | ---: | --- | ---: |
+| Weekly | 0.20 | ln 2 per week | 49.011027 |
+| Annual, constant | 0.25 | 1 per year | 424.738929 |
+| Annual, seasonal | 0.25 | 1 + 0.4 cos(πt/2) per year | 434.968774 |
+
+The two annual **exact** stocks coincide at year two because both accumulated rates equal two. Their Euler approximations use different rates at intermediate dates. A direct call to the [M10 Euler routine](../../Corso/10/Laboratorio/circuit.py) with the weekly label formerly gave the annual constant-rate trajectory. The corrected routine agrees with M06 at weeks two and four for six step sizes. The annual export is unchanged.
+
+A genuine change of units is available in [M07](../../Corso/07/index.html#penalty). Give the same dates in months and divide the rate and derivative by 12. The squared equation residual falls by a factor of 144. The initial penalty is unchanged. Restoring the original objective requires multiplying only the equation term by 144.
+
+Run [the browser comparison](check_lakes.py) with `python3 -B Revisione/Confronti/check_lakes.py`. It checks M02 and M07 against the annual reference, all 3,200 M07 and M10 Euler interpolations, the 79 [M08 inverse forecasts](../../Corso/08/index.html#weeks) and the 161 [M10 weekly dates](../../Corso/10/index.html#weekly). The last comparison uses the M07 neural network and the M09 gate matrices. It checks stock, gain per week and signed stock error separately.
+
 ## Q04 · The sign in the last gate
 
 The [source comparison](quantum-sources.md) gives the English ACQ pages for gate order, the two phase outputs, measurements and mixtures. It also checks the links in the Module 09 notes.
@@ -29,6 +45,10 @@ The [source comparison](quantum-sources.md) gives the English ACQ pages for gate
 M01 p. 105 starts with **output zero**. Its sum of amplitudes gives the same probability as output one of the second circuit here. On M09 p. 78 a single rotation through 60° gives a lower amplitude of 1/2. Squaring before multiplying by 600 gives 150 fish. The sign of a real amplitude and the sign of a stock error describe different quantities.
 
 The browser test checks the portal with and without the intermediate measurement, the 25 rows in the phase table, 525 partial measurement settings in meeting 14, and all 361 integer angles in each of M09 and M10. The last comparison also checks the derivative with respect to phase in radians.
+
+## A measured stock and a measured slope
+
+[From the M09 measurement to the M10 slope](readout.md) follows all eight shifted settings and the unshifted readout. At year 0.935 a standard deviation below one fish can coexist with a root mean squared error above one fish. [The independent check](check_readout.py) uses the M09 matrices to reproduce 250 pairs of budgets from the M10 fits.
 
 ## Weeks and years in M07, M08 and M10
 

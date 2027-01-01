@@ -101,11 +101,11 @@ window.AMM_MEETINGS = [
 "answer":"The probabilities are 0, 1 and 1/2. H maps plus to zero. Either basis state gives a fair bit after H, so the mixture stays fair. The intermediate meter produces this same mixture.",
 "more":[78,81,83],"bridge":"Encode 150 fish at capacity 600. Find the initial angular speed for a logistic rate of one per year."},
 {"m":10,"date":"30 Mar","title":"Choose the next census","question":"Two growth laws agree at years 0, 2 and 4. Will the lake reach 450 fish by year 2.25?","blocks":[
-[40,"Map a fraction to one rotation. Introduce the second axis and track the effect of a changing angle.",[5,27],[]],
-[45,"Compute the two shifted probabilities for an angle of π/3. Multiply the half-difference by its angular speed.",[35,39,45],[]],
-[45,"Describe how the classical optimiser selects a start. Compare the constant and seasonal laws on 400 test dates and again at year 6.",[51,61,66,67],[]],
-[50,"Return to the opening deadline. Compare the two crossing times. Choose a census at year 1 or 3 and specify the required precision.",[83],[]]],
+[40,"Encode 150 fish with one rotation. Compare two weekly slopes. Insert a phase between rotations, then build the annual circuit.",[5,7,9,10,13,17,19,27],[]],
+[45,"Shift one angle at π/3. Convert the half-difference into a slope per week. For the lake, compare the four terms with a centred difference.",[35,38,39,41,45],[]],
+[45,"Fit the weekly residuals and predict week four. Rank five annual runs by training loss, compare the selected curves on 400 dates and test year six.",[47,50,51,54,59,61,64,66,67],[]],
+[50,"Integrate the seasonal rate and solve A(t) = ln 9 for each law. Compare the 450-fish dates with year 2.25. Choose a census and state the error bound.",[68,70,71,72,80,83],[]]],
 "check":"With an absolute counting error of at most 15 fish, which census can separate the two proposed laws?",
-"answer":"At year 1 the gap is 38.14 fish, larger than twice the error bound. At year 3 the gap is 18.96. At the deadline the constant model gives 455.86 and the seasonal model 444.92. The original three censuses alone cannot settle the decision.",
-"more":[66,97,99],"bridge":"Transfer the same reasoning to a price report. Separate the continuous law, the numerical step and what the observations identify."}
+"answer":"Choose year 1. The gap is 38.14 fish, larger than twice the error bound. At year 3 the gap is 18.96. The stocks reach 450 at years 2.197 and 2.320 respectively under the constant and seasonal laws. Only the constant law meets the deadline.",
+"more":[57,63,75,97,99],"bridge":"Transfer the same reasoning to a price report. Separate the continuous law, the numerical step and what the observations identify."}
 ];
