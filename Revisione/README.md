@@ -31,6 +31,7 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 - **10** · [A circuit for the logistic curve](E10/README.md), with [128 page pairs](E10/pages.md), [56 study questions](E10/topics.md), meeting 15, the weekly forecast and the annual census.
 - **11** · [Models and notation across modules](E11/README.md), covering the [spring and the tanks](Confronti/balances.md), nine transitions, all 28 steps on the seven paths and the signed differences in Q01.
 - **12** · [Laboratory calculations and exports](E12/README.md), covering the ten programs, the Python and R comparison, 62 fresh fits, the four predictions and the signed error tables.
+- **13** · [Timetable, exercises and assessment](E13/README.md), covering all 67 pages of the eight guides, 15 worksheets, 12 written questions and the separate variations.
 
 ## Reproducing the baseline
 

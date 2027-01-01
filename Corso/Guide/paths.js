@@ -19,7 +19,7 @@ window.AMM_PATHS = [
     "figure":3,"keywords":"hatchery two stages population juveniles adult mortality maturation peak stocking birds",
     "steps":[
       [3,58,5,"Use J′ = −0.6J and A′ = 0.4J − 0.2A to compute the adult share of the surviving cohort when A peaks."],
-      [4,11,7,"Add the stage equations. Explain why maturation increases the adult count while leaving the total unchanged."],
+      [4,11,7,"Add the stage equations. Show why maturation cancels from the total and identify the remaining losses."],
       [5,112,9,"For fish, express the expected adult contribution of one juvenile in terms of time since release."],
       [5,118,10,"Compare a single batch with gradual release. Move the census from year three to year four and check which schedule leads."]
     ],
@@ -75,7 +75,7 @@ window.AMM_PATHS = [
     "figure":3,"keywords":"lake population dynamics logistic equation PINN physics informed neural networks residual collocation seasonal growth forecast",
     "steps":[
       [2,45,4,"For 0 < N₀ < K, separate the logistic equation. Express the log odds as a function of time and identify the intercept."],
-      [6,79,11,"Add a sine that vanishes at the observation dates. Compare the initial slopes of the two curves."],
+      [6,79,11,"Add 0.032 sin(πt) to the stock fraction. Compare values at integer years and slopes at year zero."],
       [7,45,12,"Now add 0.02 sin²(10πt) to the fraction. Show that both the change and its derivative vanish at all 20 test dates."],
       [10,71,15,"Compare integrated growth under the constant and seasonal laws. Choose an extra date using the gap between the predicted counts."]
     ],

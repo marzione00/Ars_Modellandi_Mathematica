@@ -18,13 +18,17 @@ def check():
     meetings = read('meetings.js')
     modules = read('../catalogo.js')
     assert [s['m'] for s in meetings] == [1,1,2,2,3,3,4,4,5,5,6,7,8,9,10]
-    assert len(set(m['date'] for m in meetings)) == 15
+    assert [m['date'] for m in meetings] == [
+        '8 Feb','9 Feb','15 Feb','16 Feb','22 Feb','23 Feb','1 Mar','2 Mar',
+        '8 Mar','9 Mar','15 Mar','16 Mar','22 Mar','23 Mar','30 Mar']
     minutes = 0
     exercise_count = 0
     for i, session in enumerate(meetings,1):
         m = modules[session['m']-1]
         assert all(session[k] for k in ('title','question','check','answer','bridge'))
         module_html = (ROOT / m['root'] / 'index.html').read_text(encoding='utf-8')
+        kind = 'Demonstration' if i>11 else 'Lecture' if i%2 else 'Problem class'
+        assert f'#session/{i}">{kind} {i:02}<' in module_html, (m['id'],i,kind)
         for area in ('session','workbook','lab'):
             assert f'../../index.html#{area}/{i}"' in module_html, (m['id'],area,i)
         duration = sum(b[0] for b in session['blocks'])
@@ -100,6 +104,7 @@ def check():
         assert 1 <= w['page'] <= len(modules[meeting['m']-1]['slides'])
         assert len(w['tasks']) == 2 and len(w['options']) == 3
         assert all(len(pair) == 2 and all(pair) for pair in w['tasks']+w['options'])
+        assert sorted(w['order']) == [0,1,2], w['meeting']
         assert len(set(q for q,r in w['options'])) == 3 and w['correct'] in range(3)
     # The hidden count must stay out of every prompt on worksheet 13.
     blind=worksheets[12]
@@ -116,6 +121,11 @@ def check():
             for i,session in enumerate(meetings,1):
                 links=paper[i].get_links()
                 mod=modules[session['m']-1]
+                expected = [n for block in session['blocks'] for n in block[3]]
+                for book in ('Practice','Solutions'):
+                    pages = [int(a['uri'].split('#page=')[1]) for a in links
+                             if f"/AMM_{session['m']:02}_{book}.pdf#page=" in a['uri']]
+                    assert pages == [3+(n-1)//2 for n in expected], (i,book,pages)
                 for n in session['more']:
                     assert any(a.get('uri','').endswith(mod['pdf']+'#page='+str(n)) for a in links),(i,n)
                 lab,=[a for a in links if a.get('uri','').endswith('#laboratory')]

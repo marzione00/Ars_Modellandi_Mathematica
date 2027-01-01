@@ -28,7 +28,7 @@ window.AMM_REVISION_TASKS = {
         "quantity": "Step",
         "value": 3,
         "hint": "Check whether the condition is strict. Compare the second and third updates.",
-        "solution": "The orbit starts 0, 1, 2, 5. Only the third update gives a modulus strictly greater than 2."
+        "solution": "The orbit starts 0, 1, 2, 5. The second update reaches the boundary. The third is the first outside it."
       },
       {
         "question": "Now take c = −1. What is the smallest positive number of steps needed to return to zero?",
@@ -81,7 +81,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W05": {
     "title": "Recovery after a harvest",
-    "setup": "For u′ = u(1 − u) − h, use the scaled quota 0.16 from Module 02, slide 111. W05 used 3/16.",
+    "setup": "For u′ = u(1 − u) − h, take h = 96/600 = 0.16 as on Module 02, slide 111. Worksheet 05 used 3/16.",
     "parts": [
       {
         "question": "With h = 0.16, find the smaller equilibrium.",
@@ -121,7 +121,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W07": {
     "title": "Two modes of a saddle",
-    "setup": "Keep x′ = x + 2y and y′ = 2x + y from W07. Change the start to (1.01, −0.99).",
+    "setup": "Let x′ = x + 2y and y′ = 2x + y. Start at (1.01, −0.99).",
     "parts": [
       {
         "question": "Find x + y at t = ln 2.",
@@ -201,7 +201,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W11": {
     "title": "Convergence with overshoot",
-    "setup": "Keep the start at 100 fish and the four-year step from W11. Change the balance to N′ = 90 − 0.3N as in Exercise 12. The equilibrium remains 300.",
+    "setup": "Starting with 100 fish, apply forward Euler with a four-year step to N′ = 90 − 0.3N. The equilibrium is 300 fish.",
     "parts": [
       {
         "question": "What stock does the first update predict?",
@@ -215,13 +215,13 @@ window.AMM_REVISION_TASKS = {
         "quantity": "Fish",
         "value": 292,
         "hint": "Recompute the slope at the updated stock, or multiply the gap from 300 by 1 − 0.3h.",
-        "solution": "The multiplier is now −0.2. The deviation changes from +40 to −8, giving 292 fish. With the original rates in W11 the second estimate was 228."
+        "solution": "The multiplier is now −0.2. The deviation changes from +40 to −8, giving 292 fish. For comparison, two such steps with 120 − 0.4N give 228 fish."
       }
     ]
   },
   "W12": {
     "title": "A residual that misses the peaks",
-    "setup": "Change the lake to 500 fish and add w(t) = 0.03 sin²(4πt) to its exact fraction. Use years and radians.",
+    "setup": "Set the capacity to 500 fish and add w(t) = 0.03 sin²(4πt) to the exact stock fraction. Use years and radians.",
     "parts": [
       {
         "question": "How many excess fish does the trial curve predict at t = 1/8?",
@@ -274,7 +274,7 @@ window.AMM_REVISION_TASKS = {
         "question": "Now take φ = 2π/3 and multiply both amplitudes by −1 before the final H. What is the probability of one?",
         "quantity": "Probability",
         "value": 0.75,
-        "hint": "A common sign changes the outgoing amplitudes by the same sign.",
+        "hint": "Use linearity to move the factor −1 through the last gate.",
         "solution": "The common sign disappears on taking squared moduli. With cos(2π/3) = −1/2 the probability is 3/4."
       }
     ]
@@ -444,7 +444,7 @@ window.AMM_REVISION_TASKS = {
     "setup": "A model fitted to years 0 and 4 predicts 315 fish at year 2. Two independent counts at year 2 give 308 and 318.",
     "parts": [
       {
-        "question": "Find the signed prediction error relative to the first count.",
+        "question": "Subtract the first count from the prediction.",
         "quantity": "Fish",
         "value": 7,
         "hint": "Use prediction minus observation.",

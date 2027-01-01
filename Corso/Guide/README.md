@@ -2,7 +2,7 @@
 
 [Calendar](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#calendar) · [Teaching guide](Teaching_guide.pdf) · [Student problems](Problems.pdf) · [Worked solutions and marking criteria](Marking_guide.pdf)
 
-The schedule follows the 38-hour course calendar. Meetings 01–10 alternate lectures with problem classes. Meetings 11–15 are instructor demonstrations. Students can use all ten practice books independently. Page selections are independent of topic tags. The two optional ten-point cases extend the ten-point price exercise. The solutions are public, so use fresh data for a closed assessment.
+The schedule follows the 38-hour course calendar. Meetings 01–10 alternate lectures with problem classes. The Euler lecture on 15 March closes the differential equations sequence. In meetings 12–15 the lecturer works through the machine learning and quantum examples. The timetable assigns the two-hour meetings to G.052 and the three-hour meetings to SA.115 Paolo VI. Students can use all ten practice books independently. Page selections are independent of topic tags. The two optional ten-point cases extend the ten-point price exercise. The solutions are public, so use fresh data for a closed assessment.
 
 ## Student workbook
 
@@ -12,7 +12,7 @@ Each worksheet number equals its calendar meeting and its student PDF page. Thre
 
 [My work](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#notebook) collects all 15 worksheets and the corresponding experiments. Ask students to save a JSON progress file before closing the tab. When the class resumes, they can open the file, compare drafts and select which entries to import. A checked choice records the outcome of that question alone. Students can revisit the relevant slide before trying again.
 
-Edit [workbook.js](workbook.js) to change a task, option or explanation. Each option pairs the displayed answer with its feedback. The correct index starts at zero. Regenerate both PDFs and run `python3 strumenti/check_guide.py --pdf` after an edit.
+Edit [workbook.js](workbook.js) to change a task, option or explanation. Each option pairs the displayed answer with its feedback. Each choice has a stable zero-based index in `options`. The field `correct` gives the index of the answer and `order` lists the indices to display as A, B and C. Change `order` to move an option. Keep the underlying indices fixed so a saved choice retains its meaning. Regenerate both PDFs and run `python3 strumenti/check_guide.py --pdf` after an edit.
 
 ## Written practice
 

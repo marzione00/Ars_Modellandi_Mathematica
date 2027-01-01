@@ -16,7 +16,7 @@ window.showCourse = function(route) {
   const chapter = (title,body,k='') => `<section class="chapter"><div>${k?'<div class="kicker">'+k+'</div>':''}<h3>${title}</h3></div><div>${body}</div></section>`;
   const reveal = (title,body) => `<details class="answer"><summary>${title}</summary>${body}</details>`;
   const time = i => [1,3,5,7,9,11,13].includes(i)?'13:30–15:30':'11:30–14:30';
-  const kind = i => i>10?'Demonstration':i%2?'Lecture':'Problem class';
+  const kind = i => i>11?'Demonstration':i%2?'Lecture':'Problem class';
   const modeNames = {'moduli':'Lecture','problems':'Problem class','further':'Further developments','esercizi':'Computational laboratory'};
   const modes = () => '<nav class="modes" aria-label="Study modes">'+Object.entries(modeNames).map(([id,k])=>link('#'+id,k)).join('')+'</nav>';
   const sessionLinks = n => meetings.map((s,i)=>s.m===n?link('#session/'+(i+1),kind(i+1)+' '+pad(i+1)):'').join('');
@@ -50,7 +50,8 @@ window.showCourse = function(route) {
     const w=workbookData[i-1],s=meetings[i-1];
     const fields=w.tasks.map(([q],j)=>chapter('Calculation '+(j+1),
       `<label for="work-${j}">${q}</label><textarea rows="4" id="work-${j}" class="working" spellcheck="false" aria-describedby="draft-status"></textarea>`)).join('');
-    const choices=w.options.map(([name],j)=>`<label class="choice"><input required type="radio" name="choice" value="${j}"><b>${'ABC'[j]}</b><span>${name}</span></label>`).join('');
+    // The stored choice identifies an option. Its letter depends on the printed order.
+    const choices=w.order.map((id,j)=>`<label class="choice"><input required type="radio" name="choice" value="${id}"><b>${'ABC'[j]}</b><span>${w.options[id][0]}</span></label>`).join('');
     const check=`<form id="self-check"><fieldset><legend>${w.check}</legend>${choices}</fieldset><button type="submit" class="btn">Check answer</button><p role="status" id="reason"></p></form>`;
     const before=i===1?link('#workbook','← All worksheets'):link(worksheetPath(i-1),'← Previous');
     const after=i===15?link('#assessment','Final problems →','btn'):link(worksheetPath(i+1),'Next worksheet →','btn');
@@ -109,8 +110,8 @@ window.showCourse = function(route) {
     main.querySelector('#save-work').onclick=()=>{
       const lines=['Ars Modellandi Mathematica · Worksheet '+pad(i),w.title,w.given];
       w.tasks.forEach(([q],j)=>lines.push(q,state.notes[j]));
-      lines.push(w.check,...w.options.map(([label],j)=>'ABC'[j]+'   '+label));
-      if(state.choice!==null)lines.push('My choice   '+'ABC'[state.choice]);
+      lines.push(w.check,...w.order.map((id,j)=>'ABC'[j]+'   '+w.options[id][0]));
+      if(state.choice!==null)lines.push('My choice   '+'ABC'[w.order.indexOf(state.choice)]);
       saveText('AMM_Worksheet_'+pad(i)+'.txt',lines.join('\n\n')+'\n');
     };
     feedback();
@@ -274,7 +275,8 @@ window.showCourse = function(route) {
     toggle(false);
   }
   function calendar(){
-    return hero('February & March · 38 hours','15 meetings','Five lectures with problem classes, followed by five instructor-led demonstrations. Choose a meeting for the board plan, slides, exercises and a final check.')+
+    return hero('February & March · 38 hours','15 meetings','Each of the first five lectures has a problem class. The Euler lecture on 15 March concludes the differential equations sequence. The last four meetings cover machine learning and quantum computing through worked examples.')+
+      '<p class="note">Two-hour meetings take place in G.052 and three-hour meetings in SA.115 Paolo VI.</p>'+
       links(link('#map','Course map'),myWork,link('#workbook','Student workbook'),link('#lab','Class experiments'),link(workbookPDF,'Student PDF'),pdfGuide,link('#session/1','Start at meeting 01 →'),link('#assessment','Final problems'))+
       meetings.map((s,i)=>([0,6,10].includes(i)?'<div class="section"><h2>'+({0:'Complex numbers and scalar equations',6:'Systems and transforms',10:'Numerical methods, PINNs and circuits'})[i]+'</h2></div>':'')+entry(s,i+1)).join('');
   }
@@ -292,11 +294,11 @@ window.showCourse = function(route) {
     const next=i<15?link('#session/'+(i+1),'Next meeting →','btn'):link('#assessment','Final problems →','btn');
     const before=i>1?link('#session/'+(i-1),'← Previous meeting'):link('#corso','← Course');
     const extra=i===14?links(slide(1,104,'M01 · Phase'),slide(1,105,'M01 · Interference')):i===13?links(slide(2,105,'M02 · Essex')):'';
-    return hero('Meeting '+pad(i)+' / 15 · '+s.date+' · '+time(i)+' · '+kind(i),s.title,s.question)+
+    return hero('Meeting '+pad(i)+' / 15 · '+s.date+' · '+time(i)+' · '+kind(i)+' · '+(elapsed===120?'G.052':'SA.115 Paolo VI'),s.title,s.question)+
       links(myWork,taskLink(i),link('#calendar','15 meetings'),link(homeURL(n),'Module '+pad(n)),labLink(i),link(pageURL(guide+'Teaching_guide.pdf',i+1),'Print this plan'))+extra+
-      (i>10?'<p class="note">Write a prediction before the demonstration. The practice booklet is available for independent work.</p>':'')+
+      (i===11?'<p class="note">Use the same starting stock for both step sizes. Compare each year-four estimate with the equilibrium and with the exact stock.</p>':i>11?'<p class="note">Write a prediction before the demonstration. The practice booklet is available for independent work.</p>':'')+
       '<div class="section"><h2>At the board</h2></div>'+plan+
-      chapter('One last question','<p>'+s.check+'</p>'+reveal('Check your reasoning','<p>'+s.answer+'</p>'),'Check')+
+      chapter('Final check','<p>'+s.check+'</p>'+reveal('Check your reasoning','<p>'+s.answer+'</p>'),'Check')+
       (pathLinks.length?chapter('Across modules',links(...pathLinks),'Course map'):'')+
       (writtenLinks.length?chapter('Written practice',links(...writtenLinks),'Final problems'):'')+
       chapter('Further reading','<p>'+s.bridge+'</p>'+links(...s.more.map(p=>slide(n,p)),link(homeURL(n)+'#laboratory','Module lab'),link('#economics','Economics')))+
@@ -331,7 +333,7 @@ window.showCourse = function(route) {
       modes()+revised()+chapter('Across the course','<p>Follow one oscillator through four modules, test a price adjustment model or compare two explanations of the same census.</p>'+links(link('#workbook','Student workbook'),link('#lab','15 experiments'),link('#revision','Revision'),link('#oscillator','Oscillator'),link('#economics','Economics'),link('#inverse','Withheld census'),link('#assessment','Final problems'),pdfGuide))+related();
   }
   function directoryView(){
-    const intro={moduli:'Open a module or follow its meeting plan. Teaching notes use the same page numbers as the slides.',problems:'Try the exercises before opening the solutions. The five problem classes select exercises in teaching order. The later booklets accompany demonstrations.',further:'Work beyond the classroom sequence. Each link opens a question with a diagram and a worked answer. A meeting can also draw on these pages.',esercizi:'Begin with a prediction. Run the interactive cases here or open a module for Python code, reference output and data.'};
+    const intro={moduli:'Open a module or follow its meeting plan. Teaching notes use the same page numbers as the slides.',problems:'Try the exercises before opening the solutions. The five problem classes select exercises in teaching order. From Euler’s method onwards, use the booklets for independent work.',further:'Work beyond the classroom sequence. Each link opens a question with a diagram and a worked answer. A meeting can also draw on these pages.',esercizi:'Begin with a prediction. Run the interactive cases here or open a module for Python code, reference output and data.'};
     const cards=edition.map(m=>{
       const n=m.id;
       let body='';

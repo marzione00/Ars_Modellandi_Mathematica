@@ -17,7 +17,7 @@ At the [baseline](baseline.csv), the current course has 2,902 module pages and 6
 | 10 | A circuit for the logistic curve | 212 | 44 | 56 | 40 | [Combined first and second readings](E10/README.md) |
 | 11 | Models, transitions and notation | | | | | [E11](E11/README.md) · nine transitions and seven paths |
 | 12 | Laboratory code, data and numerical results | | | | | [E12](E12/README.md) · ten reports and 62 fit records |
-| 13 | Eight guide PDFs, 67 pages and their web counterparts | | | | | Pending |
+| 13 | Eight guide PDFs, 67 pages and their web counterparts | | | | | [E13](E13/README.md) · all eight handouts and the assessment criteria |
 | 14 | Portal, search, seven paths and exports | | | | | Pending |
 | 15 | Earlier edition | 1,386 | | 325 | | Pending |
 | 16 | Final reading and publication | | | | | Pending |

@@ -102,7 +102,7 @@ def new(title):
 
 
 def kind(i):
-    return 'Demonstration' if i>10 else 'Lecture' if i%2 else 'Problem class'
+    return 'Demonstration' if i>11 else 'Lecture' if i%2 else 'Problem class'
 
 
 def time(i):
@@ -112,7 +112,7 @@ def time(i):
 plans=read('meetings.js')
 new('Differential Equations and Mathematical Modelling | Teaching guide')
 y=heading('TEACHING GUIDE   /   38 HOURS','Differential Equations and Mathematical Modelling',1,'#calendar')
-y=para(y,'Fifteen meetings. Start each session with the question above the plan. Let the class commit to an answer before opening the worked calculation. Blue text links to the course materials.',11,15)+24
+y=para(y,'Ask for a prediction before working through each plan. Blue text links to the course materials. Two-hour meetings take place in G.052 and three-hour meetings in SA.115 Paolo VI.',11,15)+24
 for i,s in enumerate(plans,1):
     line(y-12)
     text(L,y+3,f'{i:02}',9,'M',amber)
@@ -123,7 +123,7 @@ for i,s in enumerate(plans,1):
     assert x < R-77, (s['title'],x)
     text(R-75,y+3,kind(i),9,'P',muted)
     y+=32
-y=para(y,'The first ten meetings alternate lectures with problem classes. From meeting 11 the instructor demonstrates the calculations. Practice books remain available for independent work.',10.6,14,color=muted)
+y=para(y,'Five lectures each have a problem class. The Euler lecture closes the differential equations course on 15 March. Four lectures with worked examples follow.',10.6,14,color=muted)
 text(L,y+25,'OPENING PROBLEM',9,'M',blue,'#lake')
 text(L+145,y+25,'ECONOMIC APPLICATIONS',9,'M',blue,'#economics')
 text(L+333,y+25,'FINAL PROBLEMS',9,'M',blue,'#assessment')
@@ -150,7 +150,11 @@ for i,s in enumerate(plans,1):
             for number in ex:
                 path=base+f'AMM_{n:02d}_Practice.pdf#page={3+(number-1)//2}'
                 x=text(x,y,number,9,'M',blue,path)+12
-            text(x+10,y,'SOLUTIONS',8.4,'M',blue,'#session/'+str(i))
+            x=text(x+10,y,'SOLUTIONS',8.4,'M',muted)+10
+            for number in ex:
+                path=base+f'AMM_{n:02d}_Solutions.pdf#page={3+(number-1)//2}'
+                x=text(x,y,number,9,'M',blue,path)+12
+            assert x-12 < R, (i,ex,x)
         y+=22
     text(L,y+7,'FINAL CHECK',9,'M',amber)
     y=para(y+16,s['check'],11.5,15,font='B')
@@ -214,7 +218,8 @@ for a,s in zip(worksheets,plans):
         y+=17
     text(L,y+6,'CHECK    /    CHOOSE ONE ANSWER AND JUSTIFY IT',9,'M',amber)
     y=para(y+13,a['check'],11.4,15.2,font='B')+7
-    for j,(option,_) in enumerate(a['options']):
+    for j,option_id in enumerate(a['order']):
+        option = a['options'][option_id][0]
         text(L+4,y+11,chr(65+j),10,'M',blue)
         y=para(y,option,10.8,14.4,L+26,width-26)+4
     for _ in range(2):
@@ -245,7 +250,7 @@ for group in range(5):
             y=para(y,solution,10.8,14.2,L+33,width-33)+5
         j=a['correct']
         y=para(y+1,a['check'],10.8,14.2,L+33,width-33,'B')+4
-        text(L+4,y+10,chr(65+j),10,'M',amber)
+        text(L+4,y+10,chr(65+a['order'].index(j)),10,'M',amber)
         y=para(y,a['options'][j][1],10.8,14.2,L+33,width-33,'P',muted)+18
     finish(y)
 save('Workbook_key')

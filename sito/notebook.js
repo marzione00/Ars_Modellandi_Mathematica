@@ -101,7 +101,7 @@ window.AMM_NOTEBOOK = (()=>{
     if(kind==='worksheet'){
       const w=sheets[i-1];
       const lines=w.tasks.flatMap(([task],j)=>[task,v.notes[j]||'—','']);
-      const choice=v.choice===null?'—':'ABC'[v.choice]+' · '+w.options[v.choice][0];
+      const choice=v.choice===null?'—':'ABC'[w.order.indexOf(v.choice)]+' · '+w.options[v.choice][0];
       return [w.title,w.given,'',...lines,w.check,'My choice  '+choice,v.checked?'Answer checked':'Answer unchecked'].join('\n');
     }
     const lab=labs[i-1];
