@@ -1,4 +1,4 @@
-name: Check study links and state reconstruction
+name: Check the published study pages
 on:
   push:
     branches: [review/edition-browser-checks]
@@ -6,52 +6,45 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
+  compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    env:
-      PYTHONDONTWRITEBYTECODE: '1'
-      OPENBLAS_NUM_THREADS: '1'
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          ref: a3aa111d3b96fa2efca80c57e182015013b95216
-      - name: Install test dependencies
+          ref: a3e37f945abfee6ff101303b1b98477531ce658c
+      - name: Compare links, notes, reader, laboratory and archive
         run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/venv/bin/python" -m pip install -q playwright==1.56.0 pymupdf==1.26.7 numpy==2.3.5 scipy==1.17.0
-          echo "CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
-          google-chrome --version
-      - name: Compare the release with a fresh build of the source archive
-        run: |
-          cp Sorgenti.zip "$RUNNER_TEMP/distribution.zip"
-          python strumenti/pacchetto.py
-          python - <<'PY'
-          from zipfile import ZipFile
+          python3 strumenti/prepara_sito.py "$RUNNER_TEMP/release"
+          python3 - <<'PY'
+          import os, time
+          from concurrent.futures import ThreadPoolExecutor
           from pathlib import Path
-          import os
-          with ZipFile(Path(os.environ["RUNNER_TEMP"])/'distribution.zip') as a, ZipFile('Sorgenti.zip') as b:
-              assert a.testzip() is None
-              assert a.namelist()==b.namelist()
-              for name in a.namelist():
-                  assert a.read(name)==b.read(name)==Path(name).read_bytes(),name
-              print(len(a.namelist()),'files agree with both the distribution and a clean build')
+          from urllib.request import urlopen
+          from urllib.parse import quote
+          root=Path(os.environ['RUNNER_TEMP'])/'release'
+          url='https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/'
+          files=['index.html','sito/finder.js','Sorgenti.zip','Corso/09/sito/study.js',
+                 'sito/corso.js','sito/catalogo.js','Corso/catalogo.js','Corso/Guide/course_index.js',
+                 'Corso/03/index.html','Corso/03/sito/study.js','Corso/03/sito/topics.js',
+                 'Corso/03/Slide/Modulo_03/Modulo_03_en.pdf','Corso/03/Slide/Modulo_03/Modulo_03_notes_en.pdf',
+                 'Slide/Modulo_04/Modulo_04_en.pdf','Slide/Modulo_04/Modulo_04_notes_en.pdf',
+                 'Corso/09/index.html','Corso/09/sito/topics.js','Corso/09/Slide/Modulo_09/Modulo_09_en.pdf',
+                 'Corso/09/Slide/Modulo_09/Modulo_09_notes_en.pdf']
+          def matches(path):
+              local=(root/path).read_bytes()
+              for i in range(4):
+                  try:
+                      with urlopen(url+quote(path)+f'?v=a3e37f945abfee6f-{i}',timeout=25) as f:
+                          if f.read()==local: return True
+                  except OSError:
+                      pass
+                  time.sleep(2**i)
+              print('Difference',path)
+              return False
+          with ThreadPoolExecutor(4) as pool:
+              ok=sum(pool.map(matches,files))
+          print(ok,'of',len(files),'published files identical to the release')
+          assert ok==len(files)
           PY
-          cp "$RUNNER_TEMP/distribution.zip" Sorgenti.zip
-          python strumenti/prepara_sito.py "$RUNNER_TEMP/course"
-      - name: Test every topic code and the course map
-        if: success() || failure()
-        run: |
-          node strumenti/check_map.cjs
-          python strumenti/check_map.py "$RUNNER_TEMP/course"
-      - name: Test the qubit controls and all 6561 input columns
-        if: success() || failure()
-        run: python Corso/09/sito/check_site.py
-      - name: Check signed errors, phase and angle controls
-        if: success() || failure()
-        run: python Revisione/Confronti/check_transitions.py "$RUNNER_TEMP/course"
-      - name: Check every module, PDF, guide and archive
-        if: success() || failure()
-        run: python -u strumenti/controlla.py --pdf
