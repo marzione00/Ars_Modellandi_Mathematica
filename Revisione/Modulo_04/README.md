@@ -2,7 +2,7 @@
 
 [Course unit](../../Corso/04/README.md) · [Paired page register](pages.md) · [Study questions](topics.md) · [Edition before this review](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/ec5b7eaa28b0b82e1a40d942931c4987cd8ed0d9/Corso/04)
 
-**Verified for the current teaching edition.** The review covers 155 lecture pages and their notes, 22 student pages and their worked counterparts, 40 exercises, 81 study questions, five interactive experiments and the Python laboratory. The comparison with the historical systems file remains **Deferred** under [Q08](../questions.md).
+**First reading.** See [E04](../E04/README.md) for the current page pairs, laboratory and tests. The figures below describe the first review. The review covers 155 lecture pages and their notes, 22 student pages and their worked counterparts, 40 exercises, 81 study questions, five interactive experiments and the Python laboratory. The comparison with the historical systems file remains **Deferred** under [Q08](../questions.md).
 
 The opening experiment asks what can be learned from a single measurement. At the end of the unit students can identify a pump setting from one mass, explain how a local increase can accompany a decline in the total, and predict what a displacement sensor will miss. Each argument specifies the known initial state and the observation time.
 

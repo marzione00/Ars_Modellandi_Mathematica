@@ -118,9 +118,14 @@ c=chart((0,10),(0,10),[0,2,4,6,8,10],[0,2,4,6,8,10],'Mass in A (g)','Mass in B (
 c.curve(lambda x:10-x).curve(lambda x:2*x,B,hi=5,dash=True).point(10/3,20/3).point(8,2,A).label(6.9,8.9,'$y=2x$',B).label(6.12,1.53,'$x+y=10$')
 arc(c,6,4,5,5);c.done('unequal')
 ctime(40,'Dye mass in grams').curve(lambda t:(10+14*exp(-.15*t))/3).curve(lambda t:(20-14*exp(-.15*t))/3,B).guide(0,10/3,40,10/3).guide(0,20/3,40,20/3).label(28,2.21,'A').label(28,7.88,'B',B).done('infer')
-c=ctime(20,'Measured mass in grams')
-for k,col in [(.05,A),(.1,B),(.3,G)]:c.curve(lambda t:5+3*exp(-2*k*t),col)
-c.guide(0,10,20,10).label(10,9,'Total','chiaro').label(11,3.25,'Three readings in A','chiaro').done('hidden')
+c=ctime(20,'Dye mass in grams')
+c.curve(lambda t:10,'chiaro',dash=True).label(15,9,'Total','chiaro')
+c.guide(5,4.6,5,8.5)
+for k,col in [(.05,A),(.1,B),(.3,G)]:
+ c.curve(lambda t:5+3*exp(-2*k*t),col,dash=(k==.1))
+ c.point(5,5+3*exp(-10*k),col,1.8)
+c.label(4.5,2.7,'$k=0.05$').label(14.5,2.7,'$k=0.10$',B)
+c.label(9.5,1.15,'$k=0.30$',G).done('hidden')
 c=ctime(20,'Total mass in grams')
 l,m=(-5+sqrt(17))/40,(-5-sqrt(17))/40
 a=(-.1-10*m)/(l-m)

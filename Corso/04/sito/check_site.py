@@ -51,6 +51,14 @@ with sync_playwright() as pw:
  def setval(i,value):
   page.eval_on_selector('#'+i,"(e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))}",value)
  assert read('xa')=='6.1036' and read('xb')=='3.8964'
+ page.click('[data-pump="30"]')
+ assert read('xa')=='5.1494'
+ page.click('[data-pump="10"]')
+ assert '8.6643 L/min' in read('inferred')
+ setval('commonVolume','200')
+ assert '17.3287 L/min' in read('inferred')
+ assert read('openTotal')=='395.398' and read('shut')=='393.219'
+ assert read('netGain')=='2.179' and read('shortGain')=='2.000'
  capture('lab')
  setval('pump',0)
  assert read('xa')=='8.0000' and read('va')=='0.0000'

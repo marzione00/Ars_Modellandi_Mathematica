@@ -1,6 +1,6 @@
 # Course review
 
-The [second editorial reading](E00/README.md) starts from the edition after Module 07. The [Laplace pilot](E05/README.md), [complex numbers](E01/README.md), [first-order methods](E02/README.md) and [Riccati equations and oscillations](E03/README.md) give the current page pairs, answers and changes to the exercises. The registers below preserve the first reading.
+The [second editorial reading](E00/README.md) starts from the edition after Module 07. The [Laplace pilot](E05/README.md), [complex numbers](E01/README.md), [first-order methods](E02/README.md), [Riccati equations and oscillations](E03/README.md) and [linear systems](E04/README.md) give the current page pairs, answers and changes to the exercises. The registers below preserve the first reading.
 
 The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/7b505d50b97478c49a4127d2df0a8ea6dcb0ea69) is the reference for page numbers and findings. Keep the published course usable during the review. Each module has its own change set. Issues that affect more than one module stay visible here until the relevant material has been compared.
 

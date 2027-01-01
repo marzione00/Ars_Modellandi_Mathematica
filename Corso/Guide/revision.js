@@ -121,7 +121,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W07": {
     "title": "Two modes of a saddle",
-    "setup": "For x′ = x + 2y and y′ = 2x + y, start at x = 1.01 and y = −0.99.",
+    "setup": "Keep x′ = x + 2y and y′ = 2x + y from W07. Change the start to (1.01, −0.99).",
     "parts": [
       {
         "question": "Find x + y at t = ln 2.",
@@ -141,7 +141,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W08": {
     "title": "The sign of a growth rate",
-    "setup": "In a closed SIR model, i′ = i(0.5s − 0.15), with time in days and i positive.",
+    "setup": "Change both rates from W08. Use i′ = i(0.5s − 0.15) per day in a closed SIR model with i positive.",
     "parts": [
       {
         "question": "At what susceptible fraction does the sign of i′ change?",

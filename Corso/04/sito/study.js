@@ -8,7 +8,7 @@ const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
- const numbered=/^exercise\s+(\d+)$/.exec(q);
+ const numbered=/^(?:exercise|e)\s*(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
    &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
@@ -76,6 +76,14 @@ function tanks(){
  say('tanknote',q===0?'The pumps are off. Both masses stay at their initial values.':
  'The total stays at 10 g. Tank A approaches '+fmt(eq)+' g. Its deviation from equilibrium halves every '+fmt(Math.LN2/(a+b))+' minutes.');
 }
+for(const el of document.querySelectorAll('button[data-pump]')){
+ el.onclick=()=>{byId('pump').value=el.dataset.pump;byId('volume').value=100;byId('minutes').value=5;tanks()};
+}
+function inferFlow(){
+ const H=val('halfLife'),V=val('commonVolume'),k=Math.LN2/(2*H);
+ say('observedHalf',fmt(H,1));
+ say('inferred','The observation gives q/V = '+fmt(k,5)+' per minute. At '+V+' litres the flow is '+fmt(V*k,4)+' L/min in each direction.');
+}
 function sensor(){
  const index=val('index'),shift=val('shift'),body=byId('record');body.replaceChildren();say('n',index);
  for(let j=index;j<index+5;j++){
@@ -106,10 +114,23 @@ function advance(f,z,limit,event){
  }
  return [limit,z,false];
 }
-function lakes(){
- const m=val('move'),T=val('years'),net=x=>.001*(x-200)*(400-x);
+function lakePair(m,T){
+ const net=x=>.001*(x-200)*(400-x);
  const f=([x,y])=>[net(x)+m*(y-x),net(y)+m*(x-y)];
- const [t,[x,y],done]=advance(f,[150,250],T,z=>-Math.min(...z));
+ return advance(f,[150,250],T,z=>-Math.min(...z));
+}
+function compareLakes(){
+ const t=val('earlyYear');
+ const total=m=>{const [a,b]=lakePair(m,t)[1];return a+b};
+ const shut=total(0),open=total(.2),gain=open-shut;
+ say('earlyDate',fmt(t,1));
+ for(const [id,value] of Object.entries({shut,openTotal:open,netGain:gain,shortGain:2*t*t}))say(id,fmt(value));
+ say('comparison',t===0?'Both totals start at 400 fish. The two initial slopes agree.':
+     'All entries are in fish. The short-time estimate differs from the computed gain by '+fmt(Math.abs(gain-2*t*t))+' fish.');
+}
+function lakes(){
+ const m=val('move'),T=val('years');
+ const [t,[x,y],done]=lakePair(m,T);
  say('date',fmt(T,1));say('stop',fmt(t));say('fishA',fmt(x,2));say('fishB',fmt(y,2));say('sumFish',fmt(x+y,2));
  const d=50*Math.exp((.2-2*m)*t);
  say('linearA',fmt(200-d,2));say('linearB',fmt(200+d,2));
@@ -117,7 +138,7 @@ function lakes(){
  say('meanLoss',fmt(.001*((y-x)/2)**2,3));
  say('verdict',done?'The calculation stops at the first empty lake. Fishing cannot continue under this rule.':
   t===0?'The initial total is 400 fish. Move the time slider to see the two local counts.':
-  x>150&&x+y<400?'Lake A has gained fish, yet the combined stock has fallen.':'The total has fallen by '+fmt(400-x-y,2)+' fish since the initial survey.');
+  x>150&&x+y<400?'Lake A has gained '+fmt(x-150,2)+' fish. The total has fallen by '+fmt(400-x-y,2)+'.':'The total has fallen by '+fmt(400-x-y,2)+' fish since the initial survey.');
 }
 function fisheries(){
  const h=val('harvest'),T=val('length'),f=([x,y])=>[x*(1-h-y),y*(x-1),x,y];
@@ -134,7 +155,7 @@ function peak(){
  say('s0',fmt(s,2));say('where',interior?'Interior':'Start');say('sp',fmt(p,4));say('ip',fmt(i,4));say('rp',fmt(1-p-i,4));
  say('explain',interior?'The susceptible fraction decreases through 0.5. At that crossing the infectious fraction stops rising.':s===c?'The initial slope is zero. The infectious fraction falls immediately afterwards.':'The susceptible fraction starts below 0.5 and cannot increase. The maximum is at the start.');
 }
-for(const [fn,inputs] of [[tanks,['volume','pump','minutes']],[sensor,['shift','index']],[lakes,['move','years']],[fisheries,['harvest','length']],[peak,['sus']]]){
+for(const [fn,inputs] of [[inferFlow,['commonVolume','halfLife']],[compareLakes,['earlyYear']],[tanks,['volume','pump','minutes']],[sensor,['shift','index']],[lakes,['move','years']],[fisheries,['harvest','length']],[peak,['sus']]]){
  for(const id of inputs)byId(id).addEventListener('input',fn);
  fn();
 }

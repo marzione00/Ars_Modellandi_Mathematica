@@ -32,6 +32,14 @@ def tanks(t, rate_a=.1, rate_b=.1, x0=8., y0=2.):
             y0*remaining + moved*(rate_a/k))
 
 
+def pump_from_half_life(minutes, litres):
+    """Common flow in L/min for two equal well-mixed tanks and a nonzero initial gap."""
+    nonnegative(minutes, litres)
+    if minutes == 0 or litres == 0:
+        raise ValueError("Both the half-life and tank volume must be positive.")
+    return litres*(log(2)/2)/minutes
+
+
 def response(t):
     """Position, velocity and energy for x''+4x=cos(2t) from rest."""
     nonnegative(t)
@@ -149,6 +157,15 @@ def lake_state(years, move=.2, dt=.01):
     return t, a, b, (a+b)/2, (b-a)/2, 200-gap, 200+gap, stopped
 
 
+def lake_comparison(years, dt=.01):
+    """Closed and open totals, difference and short-time estimate at a common date."""
+    runs = [lake_run(years,move=m,dt=dt) for m in (0.,.2)]
+    if any(stop for t,stocks,peak,stop in runs):
+        raise ValueError("Compare the stocks before either lake empties.")
+    closed, opened = (sum(run[1]) for run in runs)
+    return closed, opened, opened-closed, 2*years**2
+
+
 def lakes(dt=.01):
     """Peak time and stock A, total at ten and first depletion for m=0.2."""
     ten = lake_run(10.,dt=dt)
@@ -183,6 +200,17 @@ def check():
         close(x+y,10)
         close(x-y,6*exp(-.2*t))
         print(f"{t:10.5f} {x:10.5f} {y:10.5f}")
+    print("\nFLOW TRIALS    /    litres per minute, mass in A after five minutes")
+    for q in (5,10,30):
+        x,y = tanks(5,q/100,q/100)
+        close(x,5+3*exp(-q/10))
+        print(f"{q:4} {x:12.6f}")
+    print("FOUR-MINUTE HALF-LIFE    /    litres per tank, fitted litres per minute")
+    for volume in (100,200):
+        q = pump_from_half_life(4,volume)
+        x,y = tanks(4,q/volume,q/volume)
+        close(x-y,3)
+        print(f"{volume:4} {q:12.6f}")
     close(tanks(5*log(6))[0],5.5)
     close(tanks(300,.1,.05)[0],10/3)
     assert tanks(5,0,0) == (8,2)
@@ -204,6 +232,10 @@ def check():
         print(f"{dt:.3f}",*(f"{v:.6f}" for v in vals))
         for value,target in zip(vals,(5.59,170,328.53,15.85)):
             assert abs(value-target) < (.6 if target == 170 else .01)
+    print("\nCHANNEL    /    year, closed, open, increase, short-time estimate")
+    for t in (0,.1,.5,1,2,4):
+        closed,opened,gain,estimate = lake_comparison(t)
+        print(f"{t:4.1f}",*(f"{v:11.6f}" for v in (closed,opened,gain,estimate)))
     print("\nSAME DATE    /    m, year, A, B, mean, half-gap, linear A, linear B, stopped")
     for move in (0.,.2,.4):
         for years in (0.,5.,10.,25.):

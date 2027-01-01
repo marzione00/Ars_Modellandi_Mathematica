@@ -54,21 +54,21 @@ window.AMM_WORKBOOK = [
  "options":[["Position vanishes at the sampling dates.","At each sample sin(nπ) vanishes. The speed nπ/4 grows at these same instants."],["The spring has remained at rest.","A continuous trajectory can leave zero and return between readings. Evaluate the displacement halfway through one interval."],["The spring has lost all its energy.","Kinetic energy depends on velocity. The position readings contain no direct velocity measurement."]],"correct":0
 },
 {
- "meeting":7,"title":"Which initial state approaches the saddle?","page":41,
- "given":"Change the matrix on slide 41. Use x′ = x + 2y and y′ = 2x + y. Set s = x + y and d = x − y.",
+ "meeting":7,"title":"The stable line for a second saddle","page":41,
+ "given":"Change the matrix from slides 41–42. Here x′ = x + 2y and y′ = 2x + y. Set s = x + y and d = x − y.",
  "tasks":[
   ["Find the scalar equations for s and d. Use them to draw the stable and unstable lines through the origin.","Adding gives s′ = 3s and subtracting gives d′ = −d. Suppressing the growing sum requires y = −x, the stable line. The line y = x has d = 0 and is unstable."],
-  ["Compare the initial states (1, −1) and (1, −0.99). Write each sum at time t. When does the second sum reach 1?","The first sum stays zero. The second equals 0.01 exp(3t) and reaches 1 at ln(100)/3, about 1.535. A small initial error excites the growing mode."] ],
+  ["Compare the initial states (1, −1) and (1, −0.99). Write each sum at time t. When does the second sum reach 1?","The first sum stays zero. The second equals 0.01 exp(3t) and reaches 1 at ln(100)/3, about 1.535. At this time the first sum is still zero."] ],
  "check":"Which measurement detects the growing mode directly?",
  "options":[["x − y","The difference satisfies d′ = −d. It decays for either initial state."],["x + y","The sum projects onto the growing mode and evolves independently as exp(3t) times its initial value."],["The sign of x at the initial instant","Both initial states have a positive first coordinate. Its sign cannot distinguish these two cases."]],"correct":1
 },
 {
- "meeting":8,"title":"The turning point of an outbreak","page":125,
- "given":"In a closed SIR model the fractions satisfy s′ = −βsi, i′ = βsi − γi and r′ = γi. Use a different ratio from slide 127. Use β = 0.6 and γ = 0.2 per day. Initially s = 0.98, i = 0.02 and r = 0.",
+ "meeting":8,"title":"An interior peak and an endpoint maximum","page":125,
+ "given":"In a closed SIR model the fractions satisfy s′ = −βsi, i′ = βsi − γi and r′ = γi. Set β = 0.6 and γ = 0.2 per day. Slide 127 uses a different rate ratio. Initially s = 0.98, i = 0.02 and r = 0.",
  "tasks":[
   ["Calculate all three initial derivatives and check their sum. How does the sign of i′ depend on s when i is positive?","The initial derivatives are −0.01176, 0.00776 and 0.004 per day. Their sum is zero. For positive i, the sign of i′ is the sign of βs − γ."],
   ["Find the susceptible fraction at an interior infection peak. Verify the direction in which s crosses this value.","At the peak s = γ/β = 1/3. Here s′ = −γi is negative. As s crosses downward, i′ changes from positive to negative."] ],
- "check":"A second outbreak starts with s = 0.30 and i = 0.02. When is i largest?",
+ "check":"Keep the two rates and start at s = 0.30 and i = 0.02. When is i largest?",
  "options":[["At a later crossing of s = 1/3","The susceptible fraction starts below the threshold and cannot rise to it in this closed model."],["When r first equals i","That equality does not set the derivative of i to zero. Inspect the two flows into and out of i."],["At the initial instant","The susceptible fraction starts below 1/3 and decreases. The infectious fraction therefore decreases from the start."]],"correct":2
 },
 {
