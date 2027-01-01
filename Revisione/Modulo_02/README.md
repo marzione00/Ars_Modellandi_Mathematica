@@ -1,6 +1,8 @@
 # Lot 02 · Initial values and first-order methods
 
-**Local review complete.** The [page register](pages.md) records 134 lecture and note pairs and 22 practice and solution pairs. The [study register](topics.md) covers 54 lecture topics and 16 board questions. All local mathematical and teaching issues below have been checked. The location of three historical originals remains open under Q07.
+The [E02 reading](../E02/README.md) gives the current page and topic registers. The checks here run against that edition.
+
+**First reading.** The [page register](pages.md) records 134 lecture and note pairs and 22 practice and solution pairs. The [study register](topics.md) covers 54 lecture topics and 16 board questions. All local mathematical and teaching issues below have been checked. The location of three historical originals remains open under Q07.
 
 [Study module](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/index.html) · [Lecture and notes](../../Corso/02/Slide/Modulo_02/README.md) · [Laboratory](../../Corso/02/Laboratorio/README.md) · [Meeting plans](../../Corso/Guide/meetings.js)
 

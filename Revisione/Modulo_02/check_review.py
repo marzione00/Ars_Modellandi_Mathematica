@@ -25,14 +25,14 @@ def addresses(page):
 
 
 def coverage():
-    pages=(here/'pages.md').read_text(encoding='utf-8')
+    pages=(here.parent/'E02/pages.md').read_text(encoding='utf-8')
     claims=re.findall(r'^\| (\d+) \|',pages,re.M)
     assert list(map(int,claims))==list(range(1,135))+list(range(1,23))
     catalogue=read(root/'Corso/catalogo.js')[1]
     topics=json.loads((unit/'sito/topics.json').read_text())
     export=(unit/'sito/topics.js').read_text().split(' = ',1)[1]
     assert json.JSONDecoder().raw_decode(export)[0]==topics and len(topics)==70
-    register=(here/'topics.md').read_text()
+    register=(here.parent/'E02/topics.md').read_text()
     directory=(docs/'README.md').read_text()
     for i,slide in enumerate(catalogue['slides'],1):
         title=slide if isinstance(slide,str) else slide[0]
@@ -44,6 +44,7 @@ def coverage():
         assert t['question'].endswith('?') and t['question'].count('|')%2==0,key
         assert f"{public}Corso/02/index.html#lezione/{key}) | {t['range']} | {t['figure']} | E{n} |" in register
         assert t['question'].replace('|',r'\|') in register
+        assert t['answer'].replace('|',r'\|') in register
         for slide in catalogue['slides'][t['page']-1:t['end']]:
             assert slide[1:]==[t['id'],t['title']],(key,slide)
         line=next(s for s in directory.splitlines() if s.startswith('| ['+key+']'))
@@ -81,6 +82,10 @@ def sources():
             assert j>0 and sources[m][j-1] in addresses(notes[p-1]),p
             checked+=1
     assert checked==90
+    assert tex.count('Lecture 03, p')==35 and tex.count('Lecture 04, p')==11
+    for suffix in ('en','notes_en'):
+        with fitz.open(docs/f'Modulo_02_{suffix}.pdf') as pdf:
+            assert 'Growth laws and the timing of a second census' in pdf.metadata['subject']
     with fitz.open(docs/'Modulo_02_en.pdf') as d:
         assert any(l.endswith('/Corso/02/Laboratorio/essex.csv') for l in addresses(d[-1]))
     graphs=[]

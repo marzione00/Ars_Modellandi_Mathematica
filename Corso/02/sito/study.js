@@ -7,7 +7,7 @@ function link(text,href){const a=document.createElement('a');a.textContent=text;
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
- const numbered=/^exercise\s+(\d+)$/.exec(q);
+ const numbered=/^(?:e|exercise)\s*(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
    &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
@@ -83,7 +83,6 @@ function lake(){
  let result;
  if(n===0||n===600)result='The starting stock is an equilibrium for both laws. It remains at '+n+' fish.';
  else if(!t)result='The initial values and tangents coincide. Move time forward to compare the forecasts.';
- else if(n===150&&r===1&&t===1)result='The gap is 32.33 fish. Only the logistic forecast lies in the test interval [283, 293] for a count of 288 ± 5.';
  else if(expo-logi<0.005)result='The exponential forecast is higher by less than 0.005 fish.';
  else result='At this time the exponential forecast exceeds the logistic forecast by '+format(expo-logi)+' fish.';
  write('verdict',result);
@@ -93,6 +92,27 @@ byId('reset').onclick=()=>{
  byId('stock').value=150;byId('rate').value=1;byId('time').value=1;lake();
 };
 lake();
+function assessSurvey(count,bound){
+ const {logi,expo}=forecast(150,1,1);
+ return {logistic:Math.abs(logi-count)<=bound,exponential:Math.abs(expo-count)<=bound,
+         disjoint:expo-logi>2*bound,dl:logi-count,de:expo-count};
+}
+function survey(){
+ const count=+byId('survey').value,bound=+byId('tolerance').value;
+ const {logistic,exponential,disjoint,dl,de}=assessSurvey(count,bound);
+ const signed=x=>(x>0?'+':'')+format(x);
+ write('observed',count);write('margin',bound);
+ const fit=logistic?(exponential?'Both forecasts lie':'Only the logistic forecast lies'):
+                    (exponential?'Only the exponential forecast lies':'Neither forecast lies');
+ write('compatible',`${fit} in [${count-bound}, ${count+bound}]. Forecast minus count in fish is ${signed(dl)} for logistic growth and ${signed(de)} for exponential growth.`);
+ write('separation',`The forecast gap is 32.33 fish. With an interval of width ${2*bound} fish, `+
+       (disjoint?'at most one forecast can fit any reading.':'some readings can accommodate both forecasts.'));
+}
+for(const k of ['survey','tolerance'])byId(k).addEventListener('input',survey);
+for(const [id,count,bound] of [['lectureSurvey',288,5],['worksheetSurvey',300,16]]){
+ byId(id).onclick=()=>{byId('survey').value=count;byId('tolerance').value=bound;survey();};
+}
+survey();
 function essex(){
  const step=+byId('interval').value,y=+byId('census').value;
  const years=[1811,1811+step,1811+step*2];

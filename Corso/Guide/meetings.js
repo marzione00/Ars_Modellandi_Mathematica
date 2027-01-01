@@ -14,22 +14,22 @@ window.AMM_MEETINGS = [
 "check":"Start at 0 with c = −1. What certifies boundedness here?",
 "answer":"The first two updates give −1 and 0. Reapplying the same rule repeats the pair indefinitely. Reaching the starting value in a rounded display alone would be insufficient.",
 "more":[51,104,105],"bridge":"For a stock of 150 fish, distinguish a predicted count next year from an initial rate measured in fish per year."},
-{"m":2,"date":"15 Feb","title":"What does the first slope determine?","question":"Two laws fit the same stock and initial growth rate in one lake. Must they predict the same count a year later?","blocks":[
+{"m":2,"date":"15 Feb","title":"Two growth laws for one lake","question":"Two laws give 150 fish and an initial gain of 112.5 fish per year. Which forecast agrees with a count of 288 ± 5 one year later?","blocks":[
 [25,"Match the initial tangents. Distinguish the count from the rate estimate and identify which law is linear.",[3,4,9,10],[]],
-[35,"Read a slope field. Test local uniqueness and verify a delayed solution at the join.",[12,15,16,17,18],[]],
-[35,"Separate the logistic equation and restore both constant solutions. Start the annual lake at 150 with capacity 600 and rate 1 per year.",[21,43,45,47,52,53],[]],
-[25,"Find the time to 450. Compare both forecasts with 288 ± 5 at year one. Explain the gap using the initial curvatures.",[54,95,96],[]]],
-"check":"How long does the annual lake need to reach 450 without harvesting?",
-"answer":"The odds N/(600 − N) start at 1/3 and grow by a factor exp(t). At 450 the odds are 3. Thus t = ln 9, about 2.197 years. Uniqueness concerns a specified law. Equal initial slopes can belong to different laws.",
+[35,"Read a slope field. Check a delayed solution at the join. Compare a residual with the error in the value.",[12,15,16,17,18,20],[]],
+[35,"Separate the logistic equation. Restore the equilibria. Use 150 fish, capacity 600 and intrinsic rate 1 per year to find the initial odds.",[21,23,43,45,47,51,52,53],[]],
+[25,"Find both times to 450 fish. Use the curvatures to estimate the early gap. Test the year-one forecasts against the survey interval.",[54,95,96],[]]],
+"check":"Find the first annual census at or above 450 fish under each law. Start at year zero.",
+"answer":"Exponential growth triples the stock in (ln 3)/0.75 ≈ 1.465 years. Logistic growth raises the odds from 1/3 to 3 in ln 9 ≈ 2.197 years. Annual counts first reach the target in years 2 and 3 respectively.",
 "more":[100,101,102,103,104,105],"bridge":"Repeat the calculation using a reciprocal. Record which solutions each division removes."},
-{"m":2,"date":"16 Feb","title":"Choose a first-order method","question":"Which solutions can disappear during a change of variable?","blocks":[
+{"m":2,"date":"16 Feb","title":"Choose a first-order method","question":"Compare division by u(1 − u) with the substitution v = 1/u. Which constant solutions does each calculation omit?","blocks":[
 [30,"Read a field and decide whether the initial value lies in a region of uniqueness.",[12,16,18],[4,6]],
-[60,"Solve a growth problem. For the lake, compare exponential and logistic forecasts at one fixed date.",[45,47,53,54,96],[1,35,36,37]],
-[45,"Find an integrating factor and differentiate the product to check its sign.",[58,59,61,62,63],[17,18,19]],
+[60,"Match both initial slopes. Test each forecast against 300 ± 16 fish after one year. Keep the fitted rates fixed.",[45,47,53,54,96],[1,35,36,37]],
+[45,"Check the product derivative. Apply the same factor method to the error equation on slide 20.",[58,59,20,61,62,63],[17,18,19]],
 [45,"Reduce a Bernoulli equation. Redo exercise 35 with the reciprocal and list the exceptional cases.",[77,78,79,81,82,83,92,93,94],[26,27,28,35]]],
 "check":"For u′ = u(1 − u), which equilibria survive the substitution v = 1/u?",
 "answer":"The reciprocal excludes u = 0. It keeps u = 1 as v = 1 in v′ + v = 1. Separation by division through u(1 − u) requires recovering both constant solutions.",
-"more":[110,111],"bridge":"The Riccati substitution also divides by a difference. Locate its excluded solution before integrating."},
+"more":[110,111],"bridge":"On slide 110, write w = 1/(N − 200). Check the excluded stock in the harvest equation before solving for w."},
 {"m":3,"date":"22 Feb","title":"Three clues for choosing a method","question":"When does the word homogeneous tell us to use y/x?","blocks":[
 [35,"Scale the catch. Subtract a known solution and invert the gap. Find the quota where the two equilibria merge.",[6,7,8,22,26],[]],
 [30,"If y′ depends only on y/x, put y = xv on an interval away from zero. Check for invariant straight lines.",[30,31,35,45],[]],

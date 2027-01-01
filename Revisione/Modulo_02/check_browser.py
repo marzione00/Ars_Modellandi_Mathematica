@@ -31,21 +31,30 @@ with sync_playwright() as pw:
     page.fill('#search','632')
     assert page.evaluate('list().length===0')
     page.fill('#search','')
-    board=page.evaluate("""async () => {
-      let n=0;
-      for(const t of topics){
-        history.replaceState(null,'',route(t));show(false);
-        const fig=byId('figure'),details=byId('reveal');
-        await fig.decode();
-        if(fig.naturalWidth!==184 || fig.naturalHeight!==151 || details.open ||
-           fig.parentElement.hidden!==(t.group===6))throw Error(t.id);
-        details.open=true; problemFigure();
-        if(!fig.offsetWidth || document.documentElement.scrollWidth>320)throw Error(t.id+' overflow');
-        if(t.group===6)n++;
-      }
-      return n;
-    }""")
-    assert board==16
+    page.fill('#search','E1')
+    assert page.evaluate('list().length>0 && list().every(t=>t.exercise===1)')
+    page.fill('#search','')
+    for width in (320,360,768,1280):
+        page.set_viewport_size(dict(width=width,height=820))
+        board=page.evaluate("""async () => {
+          let n=0;
+          for(const t of topics){
+            history.replaceState(null,'',route(t));show(false);
+            const fig=byId('figure'),details=byId('reveal');
+            await fig.decode();
+            if(fig.naturalWidth!==184 || fig.naturalHeight!==151 || details.open ||
+               fig.parentElement.hidden!==(t.group===6))throw Error(t.id);
+            await new Promise(resolve=>{
+              details.addEventListener('toggle',resolve,{once:true});
+              details.open=true;
+            });
+            if(!fig.offsetWidth || document.documentElement.scrollWidth>innerWidth)throw Error(t.id+' overflow');
+            if(t.group===6)n++;
+          }
+          return n;
+        }""")
+        assert board==16
+    page.set_viewport_size(dict(width=320,height=820))
     cases=page.evaluate("""() => {
       let checked=0;
       for(let n=0;n<=600;n+=10){
@@ -74,7 +83,30 @@ with sync_playwright() as pw:
       return checked;
     }""")
     assert cases==635986
-    assert '[283, 293]' in page.inner_text('#verdict')
+    assert '[283, 293]' in page.inner_text('#compatible')
+    page.click('#worksheetSurvey')
+    assert '[284, 316]' in page.inner_text('#compatible')
+    assert 'at most one' in page.inner_text('#separation')
+    for count,bound,expected in [(300,17,'Only the logistic'),(301,17,'Both'),
+                                 (318,1,'Only the exponential'),(300,0,'Neither')]:
+        page.locator('#tolerance').fill(str(bound))
+        page.locator('#survey').fill(str(count))
+        assert page.inner_text('#compatible').startswith(expected)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.click('#lectureSurvey')
+    assert '[283, 293]' in page.inner_text('#compatible')
+    surveys=page.evaluate("""() => {
+      const l=600*Math.E/(Math.E+3),x=150*Math.pow(Math.E,.75);
+      let tests=0;
+      for(let n=250;n<=350;n++)for(let b=0;b<=40;b++){
+        const s=assessSurvey(n,b);
+        if(s.logistic!==(l>=n-b && l<=n+b) || s.exponential!==(x>=n-b && x<=n+b) ||
+           s.disjoint!==(l+b<x-b))throw Error([n,b]);
+        tests++;
+      }
+      return tests;
+    }""")
+    assert surveys==4141
     for step in (10,5):
         page.select_option('#interval',str(step))
         for row in history:
@@ -88,4 +120,4 @@ with sync_playwright() as pw:
             assert page.evaluate('document.documentElement.scrollWidth<=320')
     assert not errors,errors
     browser.close()
-    print(f'70 routes at 320 px, {board} initially hidden diagrams, {cases:,} forecast pairs, 1,586 thresholds per law and 42 historical comparisons passed.')
+    print(f'70 routes at four widths, {surveys:,} surveys, {board} initially hidden diagrams, {cases:,} forecast pairs, 1,586 thresholds per law and 42 historical comparisons passed.')

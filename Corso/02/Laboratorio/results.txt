@@ -10,6 +10,14 @@ Time       Logistic   Matched exponential
  3.000      522.029     1423.160
 First arrival at 450  2.197225 years for logistic growth, 1.464816 years for exponential growth
 First gap above 30 fish on a 0.01-year grid  0.98 years
+Year-one count and bound    Logistic fits    Exponential fits    Disjoint reading intervals
+288 +/-  5                  True             False               True
+300 +/- 16                  True             False               True
+300 +/- 17                  True             False               False
+301 +/- 17                  True             True                False
+288 +/- 30                  True             True                False
+318 +/-  1                  False            True                True
+300 +/-  0                  False            False               True
 
 THE PROBLEM CLASS
 Cooling at 4 minutes 35.0
@@ -24,6 +32,8 @@ ESSEX  /  REGISTER COUNTS
 Dates [1811, 1821, 1831] q 0.598957156  K 370383.514  r 0.051256521/year
   Interpolation check in 1816  272052.89   error +1782.89
   Largest held-out absolute error in 1815 signed error +2163.65
+  Fit minus register in time order on unused dates
+  1812 +1143.80  1813 +2161.81  1814 +1768.25  1815 +2163.65  1816 +1782.89  1817 +1622.15  1818 +763.94  1819 +520.07  1820 +337.62  1822 -465.15  1823 -713.91  1824 -435.12  1825 -655.41  1826 -12.16  1827 +727.42  1828 +965.30  1829 +586.64  1830 +550.73
 Dates [1811, 1816, 1821] q 0.938843236  K -3290657.881  r 0.012621352/year
   Reject negative capacity. Formal 1831 value 332290.20  error +15057.20
 All checks passed.

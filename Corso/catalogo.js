@@ -526,7 +526,7 @@ window.AMM_EDITION = [
    "Initial values and first-order methods",
    "Contents",
    [
-    "Which model predicts 450 fish first?",
+    "A lake with 150 fish",
     "M2.40",
     "Two models for one lake"
    ],
@@ -546,12 +546,12 @@ window.AMM_EDITION = [
     "Newton and Leibniz"
    ],
    [
-    "The unknown is a function",
+    "Order and initial data for free fall",
     "M2.03",
     "Order and initial data"
    ],
    [
-    "An oscillation from the first module",
+    "Displacement and velocity in harmonic motion",
     "M2.03",
     "Order and initial data"
    ],
@@ -561,7 +561,7 @@ window.AMM_EDITION = [
     "Linearity and autonomy"
    ],
    [
-    "Does the clock change the slope?",
+    "Autonomous and time-dependent slopes",
     "M2.04",
     "Linearity and autonomy"
    ],
@@ -586,7 +586,7 @@ window.AMM_EDITION = [
     "Direction fields"
    ],
    [
-    "A moving line of zero slope",
+    "Horizontal tangents along the diagonal",
     "M2.10",
     "Zero slopes"
    ],
@@ -596,12 +596,12 @@ window.AMM_EDITION = [
     "Existence and uniqueness"
    ],
    [
-    "Why two solutions cannot cross",
+    "Uniqueness and the order of solutions",
     "M2.11",
     "Existence and uniqueness"
    ],
    [
-    "Peano and a solution that can wait",
+    "Peano's existence theorem and delayed solutions",
     "M2.11",
     "Existence and uniqueness"
    ],
@@ -611,7 +611,7 @@ window.AMM_EDITION = [
     "Picard iteration"
    ],
    [
-    "How accurate is the third approximation?",
+    "Residual and error of the cubic Picard iterate",
     "M2.12",
     "Picard iteration"
    ],
@@ -661,7 +661,7 @@ window.AMM_EDITION = [
     "Selecting a branch"
    ],
    [
-    "Where the upper solution ends",
+    "Endpoints of the upper branch",
     "M2.19",
     "Selecting a branch"
    ],
@@ -786,7 +786,7 @@ window.AMM_EDITION = [
     "The lake by separation"
    ],
    [
-    "What makes an equation linear?",
+    "Linearity in a population balance",
     "M3.02",
     "Linear equations"
    ],
@@ -796,12 +796,12 @@ window.AMM_EDITION = [
     "Linear equations"
    ],
    [
-    "Adding solutions",
+    "Superposition and a common input",
     "M3.03",
     "Superposition and the product rule"
    ],
    [
-    "A factor that produces a derivative",
+    "The product rule and the integrating factor",
     "M3.03",
     "Superposition and the product rule"
    ],
@@ -811,7 +811,7 @@ window.AMM_EDITION = [
     "The integrating factor"
    ],
    [
-    "How long does an input persist?",
+    "Weight of an earlier input",
     "M3.04",
     "The integrating factor"
    ],
@@ -821,12 +821,12 @@ window.AMM_EDITION = [
     "The integrating factor"
    ],
    [
-    "Can immigration sustain an island colony?",
+    "Immigration and local losses on an island",
     "M3.05",
     "An island colony"
    ],
    [
-    "When will the colony reach 200 birds?",
+    "Time for the colony to reach 200 birds",
     "M3.05",
     "An island colony"
    ],
@@ -856,7 +856,7 @@ window.AMM_EDITION = [
     "A changing direction field"
    ],
    [
-    "The solution through a given point",
+    "A stationary inflection",
     "M3.08",
     "A changing direction field"
    ],
@@ -866,22 +866,22 @@ window.AMM_EDITION = [
     "A logarithmic solution"
    ],
    [
-    "Where does the solution turn?",
+    "The maximum of the logarithmic solution",
     "M3.09",
     "A logarithmic solution"
    ],
    [
-    "The same factor with a new input",
+    "A constant input with the same integrating factor",
     "M3.10",
     "A singular coefficient"
    ],
    [
-    "Which curve can pass through zero?",
+    "A differentiable extension through zero",
     "M3.10",
     "A singular coefficient"
    ],
    [
-    "When the room temperature changes",
+    "A linearly rising ambient temperature",
     "M3.11",
     "A warming room"
    ],
@@ -896,7 +896,7 @@ window.AMM_EDITION = [
     "A warming room"
    ],
    [
-    "A power of the unknown",
+    "Bernoulli's equation",
     "M4.02",
     "The Bernoulli substitution"
    ],
@@ -911,12 +911,12 @@ window.AMM_EDITION = [
     "A reciprocal term"
    ],
    [
-    "An integrating factor of inverse cube",
+    "The integrating factor for the squared variable",
     "M4.03",
     "A reciprocal term"
    ],
    [
-    "Where does the upper branch end?",
+    "The endpoint of the positive branch",
     "M4.04",
     "An endpoint at zero"
    ],
@@ -946,12 +946,12 @@ window.AMM_EDITION = [
     "Capital per worker"
    ],
    [
-    "Which gap halves first?",
+    "Half-lives of two capital gaps",
     "M4.08",
     "Waiting to leave zero"
    ],
    [
-    "Can growth start from zero?",
+    "Delayed growth from zero capital",
     "M4.08",
     "Waiting to leave zero"
    ],
@@ -976,12 +976,12 @@ window.AMM_EDITION = [
     "The lake by substitution"
    ],
    [
-    "One linear equation for the same lake",
+    "Recovering the lake population from its reciprocal",
     "M2.42",
     "The lake by substitution"
    ],
    [
-    "What each substitution excludes",
+    "Equilibria under the two substitutions",
     "M2.42",
     "The lake by substitution"
    ],
@@ -991,12 +991,12 @@ window.AMM_EDITION = [
     "The lake by substitution"
    ],
    [
-    "Which census would distinguish the laws?",
+    "Testing the forecasts with a second survey",
     "M2.42",
     "The lake by substitution"
    ],
    [
-    "A different law for crowding",
+    "A power law for crowding",
     "M4.13",
     "Alternative crowding laws"
    ],
@@ -1006,7 +1006,7 @@ window.AMM_EDITION = [
     "Alternative crowding laws"
    ],
    [
-    "At which stock is recruitment greatest?",
+    "Stock at peak recruitment",
     "M4.14",
     "Peak recruitment"
    ],
@@ -1026,17 +1026,17 @@ window.AMM_EDITION = [
     "Fitting three counts"
    ],
    [
-    "Three observations can give an impossible capacity",
+    "A negative estimate of carrying capacity",
     "M2.43",
     "An inadmissible capacity"
    ],
    [
-    "What did the first three counts predict?",
+    "Extrapolating the five-year fit to 1831",
     "M2.43",
     "An inadmissible capacity"
    ],
    [
-    "What do the other eighteen years show?",
+    "Errors in the eighteen intervening years",
     "M2.43",
     "An inadmissible capacity"
    ],
@@ -1061,12 +1061,12 @@ window.AMM_EDITION = [
     "The threshold"
    ],
    [
-    "Why the reciprocal stops working",
+    "A fixed catch and the Riccati equation",
     "M2.44",
     "From Bernoulli to Riccati"
    ],
    [
-    "What happens when the lake is empty?",
+    "Depletion and the end of fishing",
     "M2.44",
     "From Bernoulli to Riccati"
    ],
@@ -1081,14 +1081,14 @@ window.AMM_EDITION = [
     "Constructing a slope field"
    ],
    [
-    "A moving zero of the slope",
+    "The minimum of a solution",
     "E2.05",
-    "A moving zero of the slope"
+    "The minimum of a solution"
    ],
    [
-    "When can a solution wait?",
+    "A delayed departure from zero",
     "E2.06",
-    "When can a solution wait?"
+    "A delayed departure from zero"
    ],
    [
     "The solution lost by division",
@@ -1096,9 +1096,9 @@ window.AMM_EDITION = [
     "The solution lost by division"
    ],
    [
-    "Which side of the pole?",
+    "The interval through zero",
     "E2.11",
-    "Which side of the pole?"
+    "The interval through zero"
    ],
    [
     "Cooling to a target",
@@ -1126,9 +1126,9 @@ window.AMM_EDITION = [
     "The leading coefficient vanishes"
    ],
    [
-    "When a square root reaches zero",
+    "The endpoint of a square-root branch",
     "E2.27",
-    "When a square root reaches zero"
+    "The endpoint of a square-root branch"
    ],
    [
     "Inverting a fractional power",

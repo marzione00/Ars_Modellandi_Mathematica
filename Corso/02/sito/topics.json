@@ -8,8 +8,8 @@
     "figure": 4,
     "tag": "Core",
     "exercise": 1,
-    "question": "What can a slope tell us about next year?",
-    "answer": "Both laws start at 150 fish and add 112.5 fish per year at that instant. An independent count later can separate their predictions.",
+    "question": "A lake holds 150 fish and gains 112.5 fish per year at the first survey. Can this information alone determine next year’s count?",
+    "answer": "The data fix the initial tangent, N = 150 + 112.5t. Both N′ = 0.75N and N′ = N(1 − N/600) have that tangent. After one year they predict about 318 and 285 fish respectively.",
     "keys": [
       "start",
       "match"
@@ -25,8 +25,8 @@
     "figure": 6,
     "tag": "History",
     "exercise": 14,
-    "question": "Does a cooling body lose the same number of degrees each minute?",
-    "answer": "For a fixed room temperature, compare successive temperature excesses at equally spaced times. Constant ratios indicate a fixed fractional loss. A fixed fall in degrees would give constant differences.",
+    "question": "A probe in a room at 20 °C reads 80 °C and then 50 °C two minutes later. If the temperature excess halves every two minutes, what is the next reading?",
+    "answer": "The excesses are 60, 30 and 15 degrees. The third reading is 20 + 15 = 35 °C. A constant fall of 30 degrees every two minutes would give 20 °C.",
     "keys": [
       "205",
       "206"
@@ -42,8 +42,8 @@
     "figure": 8,
     "tag": "Core",
     "exercise": 2,
-    "question": "Why give a velocity as well as an initial height?",
-    "answer": "A prescribed acceleration leaves two constants after integration. The initial velocity sets one and the height sets the other.",
+    "question": "Two bodies start at height h with velocities 0 and v. Both have acceleration −g. How far apart are they vertically at time t before impact?",
+    "answer": "Their heights are h − gt²/2 and h + vt − gt²/2. Their vertical separation is |v|t. Specifying the initial height alone leaves the term vt undetermined.",
     "keys": [
       "207",
       "208"
@@ -59,8 +59,8 @@
     "figure": 10,
     "tag": "Core",
     "exercise": 1,
-    "question": "Can a linear equation depend explicitly on time?",
-    "answer": "Yes. The equation y′ + y = t is linear in y. At a fixed y the slope changes with t, so the equation is nonautonomous.",
+    "question": "For y′ = t − y, compare the slopes at (0, 1) and (2, 1). Is the equation linear, autonomous or both?",
+    "answer": "The slopes are −1 and 1 at the same height. The field depends on time. Writing y′ + y = t shows that the equation is linear.",
     "keys": [
       "209",
       "autonomy"
@@ -76,8 +76,8 @@
     "figure": 11,
     "tag": "Core",
     "exercise": 3,
-    "question": "Which constant does the initial value determine?",
-    "answer": "For y′ = 2t the curves have the form t² + C. A point (a,b) fixes C = b − a².",
+    "question": "For y′ = 2t, which solution passes through (1, 3), and why is it unique?",
+    "answer": "Integration gives y = t² + C. The datum fixes C = 2. Two solutions differ by a constant and agreement at one point makes that constant zero.",
     "keys": [
       "215"
     ],
@@ -92,8 +92,8 @@
     "figure": 12,
     "tag": "Core",
     "exercise": 4,
-    "question": "What does a short segment represent?",
-    "answer": "At (t, y) the segment has slope t − y. Move up the line t = 1 from y = 0 to y = 2. The slopes are 1, 0 and −1.",
+    "question": "For y′ = t − y, what slopes should the three segments at t = 1 have at heights 0, 1 and 2?",
+    "answer": "The slopes are 1, 0 and −1 respectively. Each unit increase in height reduces the slope by one.",
     "keys": [
       "216",
       "217",
@@ -110,8 +110,8 @@
     "figure": 15,
     "tag": "Worked example",
     "exercise": 5,
-    "question": "Is the line of zero slope a trajectory?",
-    "answer": "Here y = t has slope one while the field assigns zero along that line. Solutions can have a turning point on the line.",
+    "question": "For y′ = t − y, can a trajectory follow the line y = t for a whole interval?",
+    "answer": "On that line the equation prescribes a horizontal tangent. The line itself has derivative 1. At a meeting with the line a solution has y′ = 0 and y″ = 1 − y′ = 1, hence a local minimum.",
     "keys": [
       "219"
     ],
@@ -126,8 +126,8 @@
     "figure": 18,
     "tag": "Core",
     "exercise": 6,
-    "question": "Can two distinct solutions through the same point separate later?",
-    "answer": "Local uniqueness at every point of the common interval prevents separation. If a Lipschitz test fails, the question remains open. For y′ = 2√|y|, the zero solution and a solution that leaves zero after a delay give a counterexample to uniqueness.",
+    "question": "The exponential and logistic forecasts start together. Why does their later separation agree with the uniqueness theorem?",
+    "answer": "The two laws use different functions of stock. Local uniqueness compares solutions of one equation with the same initial data. At 300 fish the two laws prescribe 225 and 150 fish per year.",
     "keys": [
       "220",
       "order",
@@ -144,8 +144,8 @@
     "figure": 20,
     "tag": "Extension",
     "exercise": 7,
-    "question": "How can an integral generate the next approximation?",
-    "answer": "Insert the previous curve in the integrand and keep the initial value outside the integral. For y′ = y each pass adds a Taylor term.",
+    "question": "From u₂ = 1 + t + t²/2 for y′ = y, y(0) = 1, what residual and value error does the next Picard iterate give at t = 1?",
+    "answer": "Integrating u₂ from 0 to t and adding 1 gives u₃ = u₂ + t³/6. The residual u₃′ − u₃ equals −1/6 at t = 1. The error u₃ − exp(t) there is 8/3 − e ≈ −0.0516.",
     "keys": [
       "222",
       "picard"
@@ -161,8 +161,8 @@
     "figure": 21,
     "tag": "Core",
     "exercise": 9,
-    "question": "When does separation apply?",
-    "answer": "For y′ = a(t)b(y) integrate only along an interval where division by b(y) is legal. Check its zeros in the original equation first.",
+    "question": "If y′ = a(t)b(y) and b(c) = 0, which solution disappears on division by b(y)?",
+    "answer": "The constant solution y = c. On an interval avoiding every zero of b, an antiderivative B of 1/b gives dB(y(t))/dt = a(t).",
     "keys": [
       "225"
     ],
@@ -177,8 +177,8 @@
     "figure": 22,
     "tag": "Core",
     "exercise": 9,
-    "question": "What is lost by dividing by y − 1?",
-    "answer": "The constant solution y = 1. Once the nonconstant family has been obtained, substitution restores the excluded case.",
+    "question": "For y′ = 2t(y − 1), which solution has y(0) = 0? Can it reach 1?",
+    "answer": "The solution is 1 − exp(t²). Its difference from 1 is strictly negative. Keeping only the positive sign after exponentiating ln|y − 1| would lose this branch.",
     "keys": [
       "226"
     ],
@@ -193,8 +193,8 @@
     "figure": 24,
     "tag": "Core",
     "exercise": 10,
-    "question": "How long does doubling take?",
-    "answer": "For positive initial stock and k > 0, divide the new stock by the initial one. The multiplier exp(kt) reaches 2 when t = ln(2)/k. A zero stock stays at zero.",
+    "question": "A population grows continuously at 0.1 per year per individual. Starting from 50 or 100, how long does doubling take?",
+    "answer": "Both gains take ln(2)/0.1 ≈ 6.93 years. The multiplier exp(0.1t) equals 2 at the same time for every positive initial stock.",
     "keys": [
       "227",
       "228"
@@ -210,8 +210,8 @@
     "figure": 26,
     "tag": "Core",
     "exercise": 11,
-    "question": "Why is the expression on the other side of a pole a different solution?",
-    "answer": "An initial value problem calls for one connected interval containing the initial time. The pole prevents a continuation across it.",
+    "question": "For y′ = y² and y(0) = 1, the formula 1/(1 − t) gives −1 at t = 2. Why is that value outside the solution of the initial value problem?",
+    "answer": "The solution ends at the pole t = 1. Its maximal interval through zero is (−∞, 1). The negative branch on (1, ∞) has a separate interval of existence.",
     "keys": [
       "229",
       "interval"
@@ -227,8 +227,8 @@
     "figure": 28,
     "tag": "Extension",
     "exercise": 12,
-    "question": "Where can we solve the implicit cubic locally for y?",
-    "answer": "The derivative with respect to y is 3y² − 5. Where it is nonzero the implicit function theorem gives a local graph. On the two lines y = ±√(5/3) the stated differential equation is undefined.",
+    "question": "For y³ − 5y = 13 − (x − 2)², what makes (1, 3) a regular point of the upper branch?",
+    "answer": "The derivative with respect to y is 3y² − 5, which equals 22 there. The implicit function theorem gives a local graph. Its slope at (1, 3) is 2/22 = 1/11.",
     "keys": [
       "230",
       "231"
@@ -244,8 +244,8 @@
     "figure": 30,
     "tag": "Extension",
     "exercise": 12,
-    "question": "Which root of the cubic satisfies the datum?",
-    "answer": "The branch through (1,3) lies above the positive singular line. Its valid interval ends at the two contacts with that line.",
+    "question": "How can the branch through (1, 3) of y³ − 5y = 13 − (x − 2)² end at finite height?",
+    "answer": "On y > s = √(5/3) the cubic increases strictly. At y = s its derivative vanishes. The endpoints x = 2 ± √(13 + 10s/3) give a nonzero numerator in y′ = (4 − 2x)/(3y² − 5), so the slope diverges.",
     "keys": [
       "232",
       "233"
@@ -261,8 +261,8 @@
     "figure": 32,
     "tag": "Worked example",
     "exercise": 13,
-    "question": "How can a factor introduce a spurious curve?",
-    "answer": "Multiplication by a vanishing factor enlarges the zero set. Substitute the added line into the original slope equation.",
+    "question": "Multiplying x² + y² − 4 by y − 2x adds a line to the zero set. Does that line solve y′ = −x/y?",
+    "answer": "At x ≠ 0 on the line y = 2x, the field prescribes −1/2. The line has slope 2. At the origin the field is undefined.",
     "keys": [
       "234",
       "235"
@@ -278,8 +278,8 @@
     "figure": 34,
     "tag": "Worked example",
     "exercise": 14,
-    "question": "Do two readings fix the law of cooling?",
-    "answer": "Both a line and an exponential excess pass through the readings. They give different arrival times for 35 degrees.",
+    "question": "A probe falls from 80 °C to 50 °C in two minutes in a room at 20 °C. When do linear cooling and Newton’s law each predict 35 °C?",
+    "answer": "At 15 degrees per minute the fall takes three minutes. Under Newton’s law the excess halves every two minutes. Two halvings take four minutes.",
     "keys": [
       "202",
       "203"
@@ -295,8 +295,8 @@
     "figure": 37,
     "tag": "Core",
     "exercise": 14,
-    "question": "Which ratio estimates the decay rate?",
-    "answer": "Divide the temperature excess at two minutes by its starting value. The ratio is one half, so k = log(2)/2 per minute.",
+    "question": "With a room at 20 °C and readings 80 °C and 50 °C two minutes apart, which ratio gives the rate constant in Newton’s law?",
+    "answer": "The excess ratio (50 − 20)/(80 − 20) = 1/2 equals exp(−2k). Hence k = ln(2)/2 ≈ 0.3466 per minute.",
     "keys": [
       "236",
       "237",
@@ -313,8 +313,8 @@
     "figure": 38,
     "tag": "Worked example",
     "exercise": 15,
-    "question": "How can a third reading test the rate?",
-    "answer": "Fit with the first two readings. The model predicts 35 °C, one degree below the separate four-minute reading.",
+    "question": "The probe reads 36 °C after four minutes. What are the signed errors of the linear prediction of 20 °C and Newton’s prediction of 35 °C?",
+    "answer": "Subtract the observation from each prediction. The errors are −16 °C and −1 °C. A one-degree error bound on this last reading would include 35 °C at the lower endpoint.",
     "keys": [
       "271"
     ],
@@ -329,8 +329,8 @@
     "figure": 40,
     "tag": "Worked example",
     "exercise": 16,
-    "question": "Why is the time constant 1.25 minutes?",
-    "answer": "The volume is 100 litres and the flow is 80 litres per minute. Their ratio is the time constant in the well-mixed balance.",
+    "question": "A well-mixed 100 L tank receives and loses 80 L/min. What fraction of the initial concentration gap remains after 1.25 minutes?",
+    "answer": "The gap decays as exp(−0.8t), since 80/100 = 0.8 per minute. At t = 1.25 the fraction remaining is exp(−1) ≈ 0.368.",
     "keys": [
       "239",
       "240"
@@ -346,8 +346,8 @@
     "figure": 42,
     "tag": "History",
     "exercise": 33,
-    "question": "What changes with crowding?",
-    "answer": "A loss term proportional to the square of population makes the per capita rate fall linearly with population.",
+    "question": "For P′ = rP − bP² with r, b > 0, how does doubling a positive stock P affect the rate per individual?",
+    "answer": "The per capita rate falls from r − bP to r − 2bP, a decrease of bP. With b = 0 the per capita rate would stay constant.",
     "keys": [
       "247",
       "248"
@@ -363,8 +363,8 @@
     "figure": 44,
     "tag": "Core",
     "exercise": 34,
-    "question": "How do we infer stability without solving?",
-    "answer": "Inspect the sign of growth on both sides. A small positive population moves away from zero and toward the carrying capacity.",
+    "question": "For P′ = P(1 − P/10), which way does a population of 2 move? What about one of 12?",
+    "answer": "The rates are 1.6 and −2.4. The first population rises and the second falls. Both approach 10. Uniqueness prevents crossing the equilibrium.",
     "keys": [
       "250",
       "251"
@@ -398,8 +398,8 @@
     "figure": 49,
     "tag": "Core",
     "exercise": 35,
-    "question": "What happens above capacity?",
-    "answer": "With a positive initial count above K the model gives negative growth. The population decreases toward K without crossing it.",
+    "question": "For P′ = P(1 − P/10) and P(0) = 12, what sign must the constant A have in P = 10/(1 + A exp(−t))?",
+    "answer": "A = 10/12 − 1 = −1/6. For t ≥ 0 the denominator increases from 5/6 towards 1. The stock decreases to 10 from above.",
     "keys": [
       "255",
       "256"
@@ -415,8 +415,8 @@
     "figure": 51,
     "tag": "Core",
     "exercise": 36,
-    "question": "When is the increase fastest?",
-    "answer": "The growth parabola peaks at K/2. A trajectory starting below that value passes through the peak once.",
+    "question": "A logistic population starts at 0.6K. When is its growth rate greatest for t ≥ 0?",
+    "answer": "The stock already exceeds K/2 and continues to rise. Since P″ = r(1 − 2P/K)P′ is negative, the largest future rate occurs at t = 0. The inflection lies in the past.",
     "keys": [
       "257",
       "258"
@@ -432,8 +432,8 @@
     "figure": 54,
     "tag": "Worked example",
     "exercise": 36,
-    "question": "When will the lake first reach 450 fish?",
-    "answer": "At 150 fish the odds are 1/3. At 450 they are 3. Multiplication by nine takes log(9) years when the intrinsic rate is one per year.",
+    "question": "Starting from 150 fish, when do E′ = 0.75E and N′ = N(1 − N/600) first give 450 fish?",
+    "answer": "The exponential stock triples in ln(3)/0.75 ≈ 1.465 years. The logistic odds rise from 1/3 to 3 in ln(9) ≈ 2.197 years. Annual surveys first record at least 450 in years 2 and 3 respectively.",
     "keys": [
       "scale",
       "odds",
@@ -450,8 +450,8 @@
     "figure": 56,
     "tag": "Core",
     "exercise": 17,
-    "question": "Where can we divide by the leading coefficient?",
-    "answer": "Choose an interval on which it is nonzero. Any zero of the coefficient requires a separate check in the unnormalised equation.",
+    "question": "Can a differentiable solution of t²y′ + ty = 1 include t = 0?",
+    "answer": "At t = 0 the original equation would require 0 = 1. Division by t² is valid on either open half-line.",
     "keys": [
       "305",
       "306"
@@ -467,8 +467,8 @@
     "figure": 58,
     "tag": "Core",
     "exercise": 17,
-    "question": "How do we choose a multiplier?",
-    "answer": "Expand the derivative of μy and compare coefficients. For y′ + py = g the multiplier must satisfy μ′ = pμ.",
+    "question": "Two functions solve y′ + y = 1. Which of their sum, mean and difference solves the same equation?",
+    "answer": "The mean does. Applying the operator to the sum gives 2 and applying it to the difference gives 0. Every linear combination whose coefficients sum to 1 preserves this input.",
     "keys": [
       "307",
       "308"
@@ -484,8 +484,8 @@
     "figure": 61,
     "tag": "Core",
     "exercise": 18,
-    "question": "What fixes the integration constant?",
-    "answer": "Anchor the integral at the initial time. With μ equal to one there, the constant in the product μy is exactly the initial value.",
+    "question": "For y′ + 2y = 6 and y(1) = 5, which integrating factor has value 1 at the initial time?",
+    "answer": "Integrating 2 from 1 to t gives μ(t) = exp(2(t − 1)). The product starts at 5. Integrating its derivative 6μ yields y = 3 + 2 exp(−2(t − 1)).",
     "keys": [
       "309",
       "310",
@@ -502,8 +502,8 @@
     "figure": 63,
     "tag": "Worked example",
     "exercise": 19,
-    "question": "Can immigration sustain a population with local losses?",
-    "answer": "An input of 60 birds per year balances a loss of 0.2N at 300 birds. A colony starting at 100 reaches 200 after 5 log(2) years.",
+    "question": "An island colony follows N′ = 60 − 0.2N. At N = 300 immigration stops. What population does the model predict five years later?",
+    "answer": "After immigration stops the equation is N′ = −0.2N. The stock falls to 300 exp(−1) ≈ 110 birds. The original equilibrium depended on the inflow.",
     "keys": [
       "311",
       "312"
@@ -519,8 +519,8 @@
     "figure": 65,
     "tag": "Worked example",
     "exercise": 20,
-    "question": "Does a higher mortality hazard imply more birds die in the second five years?",
-    "answer": "The fractions surviving each period are exp(−1) and exp(−2). The second period loses a larger fraction of its starting cohort, but it begins with only about 368 birds. About 632 die in the first period and 318 in the second.",
+    "question": "Of 1,000 marked birds, about 368 survive to year five and 50 to year ten. In which period is the loss fraction greater, and in which do more birds die?",
+    "answer": "The losses are about 632 and 318. Their respective denominators are 1,000 and 368, giving loss fractions of about 63% and 86%. More birds die in the first interval and a larger fraction dies in the second.",
     "keys": [
       "313",
       "314"
@@ -536,8 +536,8 @@
     "figure": 67,
     "tag": "Extension",
     "exercise": 21,
-    "question": "Can spring growth coexist with yearly decline?",
-    "answer": "The cosine contributes zero over twelve months. The annual multiplier is exp(−0.24), below one.",
+    "question": "A seasonal rate differs from its mean by 0.08 cos(πt/6) per month. Can counts at months 0, 6 and 12 distinguish this law from constant growth at the mean rate?",
+    "answer": "The extra log growth is (0.48/π) sin(πt/6), zero at all three dates. A count at month 3 would test a predicted ratio of exp(0.48/π) ≈ 1.165 between the two curves.",
     "keys": [
       "315",
       "316"
@@ -553,8 +553,8 @@
     "figure": 69,
     "tag": "Worked example",
     "exercise": 22,
-    "question": "Why can a constant solve an explicitly time-dependent equation?",
-    "answer": "In y′ = 3x²(2 − y) the level y = 2 gives zero for every x. Other solutions approach it as x grows.",
+    "question": "In y′ = 3x²(2 − y), every solution has a horizontal tangent at x = 0. Which height gives a horizontal solution for all x?",
+    "answer": "Only y = 2 makes 3x²(2 − y) vanish for every x. The solution through (0, 1) increases on both sides of zero.",
     "keys": [
       "317",
       "318"
@@ -570,8 +570,8 @@
     "figure": 71,
     "tag": "Worked example",
     "exercise": 23,
-    "question": "When does log(x)/x turn?",
-    "answer": "Its derivative has the sign of 1 − log(x). The maximum occurs at x = e.",
+    "question": "Where does y = ln(x)/x reach its maximum, and how does the slope field confirm the height?",
+    "answer": "The sign of y′ is the sign of 1 − ln(x). It changes from positive to negative at e. The zero-slope curve y = 1/x also gives height 1/e there.",
     "keys": [
       "319",
       "320"
@@ -587,8 +587,8 @@
     "figure": 73,
     "tag": "Extension",
     "exercise": 24,
-    "question": "Which member extends through zero?",
-    "answer": "Only C = 0 in y = x + C/x gives a finite limit. The extension y = x solves xy′ + y = 2x at zero as well. The divided equation y′ + y/x = 2 remains undefined there.",
+    "question": "For xy′ + y = 2x the solutions on x > 0 have the form y = x + C/x. Which of them extends through zero?",
+    "answer": "A finite limit forces C = 0. The extension y = x solves the original equation everywhere. The divided form y′ + y/x = 2 remains undefined at zero.",
     "keys": [
       "321",
       "322"
@@ -604,8 +604,8 @@
     "figure": 76,
     "tag": "Worked example",
     "exercise": 25,
-    "question": "When does the probe stop cooling?",
-    "answer": "The minimum occurs when probe and room temperatures coincide. With k = 0.6 and a one-degree rise per minute it occurs after log(37)/0.6 minutes.",
+    "question": "A probe starts at 80 °C and obeys T′ = 0.6(20 + t − T) with time in minutes. At what temperature does it stop cooling?",
+    "answer": "The excess above the room is (60 + 1/0.6) exp(−0.6t) − 1/0.6. It vanishes after ln(37)/0.6 ≈ 6.02 minutes. The minimum reading is then 20 + 6.02 = 26.02 °C.",
     "keys": [
       "272",
       "323",
@@ -622,8 +622,8 @@
     "figure": 78,
     "tag": "Core",
     "exercise": 26,
-    "question": "Why use the power 1 − n?",
-    "answer": "Its derivative contains the factor y to the power −n. Multiplying by that factor turns the nonlinear forcing into a function of the independent variable.",
+    "question": "For y′ + py = qyⁿ with y > 0 and n ≠ 1, which multiplier produces the derivative of v = y^(1−n)?",
+    "answer": "Multiply every term by (1 − n)y^(−n). The derivative becomes v′, the coefficient of v is (1 − n)p and the input becomes (1 − n)q.",
     "keys": [
       "405",
       "406"
@@ -639,8 +639,8 @@
     "figure": 80,
     "tag": "Worked example",
     "exercise": 27,
-    "question": "Which equation follows from v = y²?",
-    "answer": "Multiplication by 2y yields v′ − 3v/x = 4x. The integrating factor on x > 0 is x to the power −3.",
+    "question": "For y′ − 3y/(2x) = 2x/y with x > 0, which linear equation does v = y² satisfy?",
+    "answer": "Multiplication by 2y gives v′ − 3v/x = 4x. The integrating factor is 1/x³. The two data y(1) = ±1 give the same v(1) = 1.",
     "keys": [
       "407",
       "408"
@@ -656,8 +656,8 @@
     "figure": 81,
     "tag": "Core",
     "exercise": 27,
-    "question": "Can a continuous limiting value be admitted?",
-    "answer": "Here y tends to zero at 4/5. The original right side contains 1/y and excludes that endpoint.",
+    "question": "The branch y = x√(5x − 4) tends to zero as x decreases to 4/5. Can it solve y′ − 3y/(2x) = 2x/y at the endpoint?",
+    "answer": "The term 2x/y is undefined there. The derivative of the positive branch tends to positive infinity. The maximal interval through 1 is (4/5, ∞).",
     "keys": [
       "409"
     ],
@@ -672,8 +672,8 @@
     "figure": 83,
     "tag": "Worked example",
     "exercise": 28,
-    "question": "What does a zero of the new variable mean?",
-    "answer": "With v equal to the inverse cube root of y, inversion gives y = 1/v³. A zero of v gives a pole.",
+    "question": "With v = y^(−1/3) and v = x − x²/2, what happens to y as x approaches 2 from below?",
+    "answer": "The factorisation v = x(2 − x)/2 gives v → 0 from above. Hence y = 1/v³ tends to positive infinity. The negative values for x > 2 belong to another branch.",
     "keys": [
       "410",
       "411"
@@ -689,8 +689,8 @@
     "figure": 84,
     "tag": "Core",
     "exercise": 28,
-    "question": "How can we recover y = 0?",
-    "answer": "Test zero directly before dividing. It solves the original equation independently of the transformed family.",
+    "question": "Does xy′ + 6y = 3xy^(4/3) admit a solution through (1, 0) even though v = y^(−1/3) is singular there?",
+    "answer": "The zero function satisfies the original equation. For x > 0 the derivative of the rate with respect to y is continuous near y = 0. Local uniqueness excludes a delayed departure.",
     "keys": [
       "412"
     ],
@@ -705,8 +705,8 @@
     "figure": 86,
     "tag": "Extension",
     "exercise": 29,
-    "question": "How does a power law become linear?",
-    "answer": "For positive capital the power 1 − α turns the equation into a linear relaxation. Its positive steady state gives the long-run capital level.",
+    "question": "For k′ = 0.6√k − 0.2k on a positive branch, how do the equilibria of the transformed and original equations compare?",
+    "answer": "With v = √k, the equation is v′ = 0.3 − 0.1v. Its equilibrium v = 3 gives k = 9. The original equation also admits k = 0, lost on division by √k.",
     "keys": [
       "413",
       "414"
@@ -722,8 +722,8 @@
     "figure": 88,
     "tag": "Extension",
     "exercise": 29,
-    "question": "Why can growth start after a delay?",
-    "answer": "Failure of the Lipschitz test at zero leaves uniqueness undecided. Join the zero solution to a time shift of the positive branch. Both values and both derivatives agree at the join, so each delay gives a solution.",
+    "question": "Why can a solution of k′ = 0.6√k − 0.2k with k(0) = 0 start growing after a wait of two years?",
+    "answer": "Take k = 0 until year 2 and k = 9[1 − exp(−0.1(t − 2))]² thereafter. The two values and both derivatives agree at year 2. Shifting the departure time gives further solutions.",
     "keys": [
       "415",
       "416"
@@ -739,8 +739,8 @@
     "figure": 90,
     "tag": "Worked example",
     "exercise": 30,
-    "question": "How is the sign recovered?",
-    "answer": "The transformed variable y to the power −2 cannot encode the sign. Use the original initial value on the selected interval.",
+    "question": "If v = y⁻² = x³(2 − x), which sign and interval give the solution with y(1) = 1?",
+    "answer": "Use y = 1/√v on (0, 2). The negative sign would give −1 at x = 1. At both ends v tends to zero and the magnitude of y diverges.",
     "keys": [
       "417",
       "418"
@@ -756,8 +756,8 @@
     "figure": 91,
     "tag": "Worked example",
     "exercise": 30,
-    "question": "How can the field check the minimum?",
-    "answer": "On the positive solution the slope changes from negative to positive at x = 3/2. The same point maximises the denominator in the explicit solution.",
+    "question": "On the positive branch y = 1/√(x³(2 − x)), where does the slope change sign?",
+    "answer": "The derivative of the expression under the square root is 2x²(3 − 2x). Its maximum at x = 3/2 gives a minimum of y there. The slope changes from negative to positive and the minimum is 4/√27.",
     "keys": [
       "419"
     ],
@@ -772,8 +772,8 @@
     "figure": 96,
     "tag": "Core",
     "exercise": 37,
-    "question": "With both laws fixed in advance, what would a year-one count of 288 ± 5 tell us?",
-    "answer": "The interval [283, 293] contains the logistic prediction 285.22 and excludes the exponential prediction 317.55. This comparison assumes the initial stock and rates are known. A different measurement error could change the decision.",
+    "question": "With N(0) = 150 and N′ = N(1 − N/600), which equation does v = 600/N satisfy? What year-one count follows?",
+    "answer": "The chain rule gives v′ = 1 − v and v(0) = 4. Thus v = 1 + 3 exp(−t) and N(1) = 600/(1 + 3/e) ≈ 285.22 fish. At N = 600 the transformed variable remains finite and equals 1.",
     "keys": [
       "recip",
       "solve",
@@ -792,8 +792,8 @@
     "figure": 98,
     "tag": "Extension",
     "exercise": 31,
-    "question": "What changes when the crowding power doubles?",
-    "answer": "Below capacity, the squared fraction is smaller than the fraction itself. Population grows faster at the same stock.",
+    "question": "At half capacity, how do the per capita rates r[1 − (N/K)^ν] compare for ν = 1 and ν = 2 with the same r?",
+    "answer": "The rates are r/2 and 3r/4. The second is 50% larger. At K both are zero. Above K the squared fraction gives the more negative rate.",
     "keys": [
       "423",
       "424"
@@ -809,8 +809,8 @@
     "figure": 99,
     "tag": "Extension",
     "exercise": 31,
-    "question": "Which stock maximises annual recruitment?",
-    "answer": "For quadratic crowding the peak moves from K/2 to K divided by the square root of three.",
+    "question": "For N′ = 0.3N[1 − (N/600)²], which stock gives the largest recruitment, and what is that rate?",
+    "answer": "Differentiation gives 0.3[1 − 3(N/600)²]. Its positive zero is 600/√3 ≈ 346.41 fish. Recruitment there is about 69.28 fish per year.",
     "keys": [
       "425"
     ],
@@ -825,8 +825,8 @@
     "figure": 100,
     "tag": "History",
     "exercise": 38,
-    "question": "Which column contains observations?",
-    "answer": "Use the register column. The historical formula column contains calculations that must stay separate from the observations.",
+    "question": "In the Essex table for 1816, which count should be used to test a prediction made from the registers for 1811, 1821 and 1831?",
+    "answer": "Use the register count of 270,270. The entry 272,100 is a value from the formula published in 1838. Comparing two model values alone would leave the observation out.",
     "keys": [
       "249"
     ],
@@ -841,8 +841,8 @@
     "figure": 102,
     "tag": "Worked example",
     "exercise": 38,
-    "question": "How does a value omitted from the fit test the curve?",
-    "answer": "The reconstruction predicts about 272,053 people in 1816. The register gives 270,270. This is a check between fitted dates.",
+    "question": "The reconstructed Essex count for 1816 is 272,052.89. How far is it from the register count of 270,270 and the published formula value of 272,100?",
+    "answer": "The reconstruction is 1,782.89 people above the register and 47.11 below the published formula value. Only the first difference measures error against an observation.",
     "keys": [
       "259",
       "260"
@@ -858,8 +858,8 @@
     "figure": 105,
     "tag": "Extension",
     "exercise": 39,
-    "question": "What warning do the Essex counts for 1811, 1816 and 1821 give before we fit a curve?",
-    "answer": "The successive five-year growth factors rise from 1.07049 to 1.07087. Below a positive capacity, logistic growth would give decreasing factors. The reciprocal calculation confirms the problem. It gives q ≈ 0.938843 and a negative capacity.",
+    "question": "For the Essex counts 252,473, 270,270 and 289,424 at five-year intervals, which inequality must hold for growth below a fixed logistic capacity?",
+    "answer": "The second growth factor must be smaller because the per capita rate decreases. The factors instead rise from 1.07049 to 1.07087. Fitting the reciprocals gives a negative capacity.",
     "keys": [
       "shortfit",
       "forecast",
@@ -876,8 +876,8 @@
     "figure": 107,
     "tag": "Extension",
     "exercise": 32,
-    "question": "Can the same catch allow survival and decline?",
-    "answer": "At a catch of 1.6 in the scaled model the lower equilibrium is 2. A stock below it declines. A stock just above it moves toward 8.",
+    "question": "For P′ = P(1 − P/10) − 1.6 while P > 0, how do initial stocks of 1 and 3 evolve?",
+    "answer": "The net rate is −(P − 2)(P − 8)/10. Starting at 1 the stock falls to zero in finite time and withdrawal stops. Starting at 3 the stock rises towards 8.",
     "keys": [
       "261",
       "262"
@@ -893,8 +893,8 @@
     "figure": 109,
     "tag": "Extension",
     "exercise": 32,
-    "question": "How do the two equilibria disappear?",
-    "answer": "The two roots approach 5 and meet at a removal rate of 2.5. Above that value the net rate is negative at every positive stock.",
+    "question": "At the critical withdrawal of 2.5, how do stocks starting at 4 and 6 differ under P′ = −(P − 5)²/10?",
+    "answer": "Writing u = P − 5 gives u = u₀/(1 + u₀t/10). Starting at 4 the stock reaches zero at t = 8. Starting at 6 it approaches 5 from above.",
     "keys": [
       "263",
       "264"
@@ -910,8 +910,8 @@
     "figure": 111,
     "tag": "Core",
     "exercise": 40,
-    "question": "What changes when the catch is fixed, even at very low stocks?",
-    "answer": "With z = 1/N the quota contributes Hz². For r = 0.6 and H = 80 the equilibria are 200 and 400 fish. For r = 1 and H = 96 they are 120 and 480. Below the lower threshold the stock falls. At depletion we stop fishing and hold N at zero.",
+    "question": "For N′ = 0.6N − 0.001N² − 80, why does shifting by 200 before taking a reciprocal give a linear equation?",
+    "answer": "At N = 200 the net rate vanishes. Thus D = N − 200 satisfies D′ = 0.2D − 0.001D². For D ≠ 0, w = 1/D gives w′ + 0.2w = 0.001. Keep N = 200 separately.",
     "keys": [
       "426",
       "empty"
@@ -927,8 +927,8 @@
     "figure": 112,
     "tag": "Problem class",
     "exercise": 1,
-    "question": "Why do the two lake models agree on the slope at 150 fish and disagree at 300?",
-    "answer": "The exponential rate is 0.75 per year. The logistic rate per fish is 1 − N/600. It equals 0.75 at 150 and falls to 0.5 at 300. The two slopes there are 225 and 150 fish per year.",
+    "question": "For E′ = 0.75E and N′ = N(1 − N/600), at which stocks are the total rates equal? Which law gives the larger rate at 300 fish?",
+    "answer": "At the same stock P, the exponential rate minus the logistic rate is P(P − 150)/600. The two rates coincide at 0 and 150. At 300 the rates are 225 and 150 fish per year.",
     "keys": [
       "e1"
     ],
@@ -953,7 +953,7 @@
   {
     "id": "E2.05",
     "group": 6,
-    "title": "A moving zero of the slope",
+    "title": "The minimum of a solution",
     "page": 114,
     "end": 114,
     "figure": 114,
@@ -969,7 +969,7 @@
   {
     "id": "E2.06",
     "group": 6,
-    "title": "When can a solution wait?",
+    "title": "A delayed departure from zero",
     "page": 115,
     "end": 115,
     "figure": 115,
@@ -1001,7 +1001,7 @@
   {
     "id": "E2.11",
     "group": 6,
-    "title": "Which side of the pole?",
+    "title": "The interval through zero",
     "page": 117,
     "end": 117,
     "figure": 117,
@@ -1023,8 +1023,8 @@
     "figure": 118,
     "tag": "Problem class",
     "exercise": 14,
-    "question": "A probe cools from 80 °C to 50 °C in two minutes in a room at 20 °C. When will it reach 35 °C?",
-    "answer": "The excess above room temperature drops from 60 to 30 degrees. Under Newton cooling each halving takes two minutes. The next halving gives an excess of 15 degrees at four minutes.",
+    "question": "A probe cools from 80 °C to 50 °C in two minutes in a room at 20 °C. Under Newton’s law, when will it reach 35 °C?",
+    "answer": "The excess falls from 60 to 30 degrees. Each halving takes two minutes, so the excess reaches 15 degrees at four minutes.",
     "keys": [
       "e14"
     ],
@@ -1039,8 +1039,8 @@
     "figure": 119,
     "tag": "Problem class",
     "exercise": 16,
-    "question": "Fresh water fills a 100 L tank. Brine at 3 g/L enters at 80 L/min and the mixture leaves at the same rate. When is the concentration 2.7 g/L?",
-    "answer": "The balance gives c′ = 0.8(3 − c). The gap 3 − c decays to one tenth of its initial value after ln(10)/0.8 minutes, about 2.88 minutes.",
+    "question": "A well-mixed 100 L tank starts with fresh water. Brine at 3 g/L enters at 80 L/min and the mixture leaves at the same rate. When is the concentration 2.7 g/L?",
+    "answer": "The balance gives c′ = 0.8(3 − c). The gap 3 − c falls to one tenth of its initial value after ln(10)/0.8 minutes, about 2.88 minutes.",
     "keys": [
       "e16"
     ],
@@ -1055,8 +1055,8 @@
     "figure": 120,
     "tag": "Problem class",
     "exercise": 18,
-    "question": "For y′ + 2y = 6 with y(1) = 5, what does the initial slope tell us?",
-    "answer": "The slope is 6 − 10 = −4. The solution y = 3 + 2 exp(−2(t − 1)) begins above equilibrium and falls toward 3.",
+    "question": "For y′ + 2y = 6 with y(1) = 5, which of 3 + 2 exp(−2t) and 3 + 2 exp(−2(t − 1)) satisfies the datum?",
+    "answer": "Both functions solve the equation. At time 1 the first gives 3 + 2 exp(−2), whereas the second gives 5. The initial slope is 6 − 10 = −4.",
     "keys": [
       "e18"
     ],
@@ -1071,8 +1071,8 @@
     "figure": 121,
     "tag": "Problem class",
     "exercise": 19,
-    "question": "A colony starts at 100 birds and follows N′ = 60 − 0.2N. When does it reach 200?",
-    "answer": "The distance to equilibrium falls from 200 to 100. Its half-life is ln(2)/0.2, about 3.47 years.",
+    "question": "A colony starts with 100 birds and follows N′ = 60 − 0.2N with time in years. When does it reach 200 birds?",
+    "answer": "The equilibrium is 300. The gap falls from 200 to 100 in ln(2)/0.2 ≈ 3.47 years.",
     "keys": [
       "e19"
     ],
@@ -1097,7 +1097,7 @@
   {
     "id": "E2.27",
     "group": 6,
-    "title": "When a square root reaches zero",
+    "title": "The endpoint of a square-root branch",
     "page": 123,
     "end": 123,
     "figure": 123,
@@ -1119,7 +1119,7 @@
     "figure": 124,
     "tag": "Problem class",
     "exercise": 28,
-    "question": "What interval contains x = 1 for the solution of xy′ + 6y = 3xy^(4/3) with y(1) = 8?",
+    "question": "On x > 0, what is the maximal interval through x = 1 for the solution of xy′ + 6y = 3xy^(4/3) with y(1) = 8?",
     "answer": "Setting v = y^(−1/3) gives v = x − x²/2. Its zeros bound the interval (0, 2). The original equation also admits y = 0, which fails this initial condition.",
     "keys": [
       "e28"
@@ -1151,8 +1151,8 @@
     "figure": 126,
     "tag": "Problem class",
     "exercise": 37,
-    "question": "A new count gives 288 ± 5 fish after one year. Which forecast lies in that interval?",
-    "answer": "The logistic estimate of 285.22 lies between 283 and 293. The exponential forecast of 317.55 lies outside. A single check cannot establish a unique growth law.",
+    "question": "A census gives 288 ± 5 fish at year one. The two forecasts are 285.22 and 317.55. How large must the error bound be for both to be compatible with the count?",
+    "answer": "At five fish only 285.22 lies in [283, 293]. The distances to 288 are 2.78 and 29.55. With the displayed forecasts the bound must be at least 29.55 fish, or 30 fish if a whole number is required.",
     "keys": [
       "e37"
     ],
@@ -1167,8 +1167,8 @@
     "figure": 127,
     "tag": "Problem class",
     "exercise": 39,
-    "question": "Can a positive-capacity logistic law reproduce the Essex counts for 1811, 1816 and 1821 exactly?",
-    "answer": "Successive differences of reciprocal counts have ratio 0.938843. The implied reciprocal capacity is negative, giving K near −3.29 million. The interpolating expression has no interpretation as a positive carrying capacity.",
+    "question": "Can a logistic law with positive growth rate and capacity fit the Essex counts of 252,473, 270,270 and 289,424 at five-year intervals?",
+    "answer": "Successive differences of reciprocal counts have ratio q ≈ 0.938843. For vⱼ = 1/Nⱼ the value (v₁ − qv₀)/(1 − q) is negative, giving K near −3.29 million. A positive capacity is impossible for this exact fit.",
     "keys": [
       "e39"
     ],

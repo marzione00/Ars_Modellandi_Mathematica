@@ -1,0 +1,71 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,task,Classify $E'=0.75E$ and $N'=N(1-N/600)$. Compare their slopes at 150 and at 300.,Let time be in years and stock in fish. Classify $E'=0.75E$ and $N'=N(1-N/600)$. Compare the rates at stocks of 150 and 300.
+1,3,pitfall,An autonomous equation may contain powers of the state.,A law can be autonomous and nonlinear. The term $N^2$ depends on stock alone.
+1,3,check,At 600 the logistic slope vanishes while the exponential slope is 450.,At 600 fish the logistic rate is zero and the exponential rate is 450 fish per year.
+2,3,title,Two initial data,Initial displacement and velocity
+2,3,pitfall,Each derivative introduces the angular frequency 2.,Omitting the factor 2 in the first derivative would give the initial velocity $-4$.
+3,4,task,"Find the solution through $(1,3)$ of $y'=2t$. Can another member of this family pass through the same point?","Solve $y'=2t$ through $(1,3)$. Prove that the datum selects a unique solution."
+3,4,pitfall,The datum belongs to time one.,"Setting $C=3$ would put the point $(0,3)$ on the curve and give $y(1)=4$."
+4,4,pitfall,The vertical coordinate gives the function value. The segment gives its derivative.,On $y=t$ the segments are horizontal. The diagonal itself has slope 1.
+5,5,title,A moving zero of the slope,The minimum of a solution
+5,5,task,"Find the minimum of the solution of $y'=t-y$, $y(0)=1$.","Solve $y'=t-y$, $y(0)=1$. Give both coordinates of the minimum."
+5,5,pitfall,The line $y=t$ marks zero slopes and has slope one itself.,Solving $y'=0$ locates a candidate. The sign change distinguishes a minimum from a maximum.
+6,5,title,When can a solution wait?,A delayed departure from zero
+6,5,pitfall,Continuity alone guarantees local existence. Uniqueness needs an additional argument.,The failure of a Lipschitz bound alone cannot prove nonuniqueness. Two distinct solutions with the same datum can.
+6,5,check,At $y>0$ the ratio $|f(y)-f(0)|/y=2/\sqrt y$ is unbounded near zero.,For $a=1$ the solution has value 1 at $t=2$. For $a=3$ it still has value zero there.
+7,6,task,"For $y'=y$, $y(0)=1$, start at $u_0=1$ and compute $u_3$ by successive integration. Evaluate its residual at 1.","For $y'=y$, $y(0)=1$, start at $u_0=1$ and compute $u_3$ by Picard iteration. At $t=1$ find $u_3'-u_3$ and $u_3-e^t$."
+7,6,pitfall,"The residual measures failure of the equation, while the value error compares two curves.",Reversing the subtraction gives $+1/6$ for the residual.
+8,6,pitfall,A limit of zero as time tends to infinity need never be attained.,The curves get arbitrarily close. A crossing would require $e^{-t}=0$ at a finite time.
+9,7,check,When $a=1$ the final formula recovers the constant solution exactly.,At $a=1$ the coefficient of $e^{t^2}$ vanishes. At $a=0$ the solution stays below 1.
+10,7,task,For $P_0>0$ take $P^\prime=kP$ with $k=0.1$ per year. Find the doubling time. Find the half-life for $k=-0.1$ per year.,A positive population follows $P'=kP$. Find the doubling time for $k=0.1$ per year and the half-life for $k=-0.1$ per year.
+10,7,pitfall,A continuous per capita rate differs from an annual percentage increment.,Multiplying by $1.1$ each year would give $\ln2/\ln(1.1)$ years with exponential interpolation.
+11,8,title,Which side of the pole?,The interval through zero
+11,8,pitfall,A formula on both sides of a pole does not provide continuation across it.,The branch to the left of $-1$ is positive and its interval excludes the initial time.
+12,8,pitfall,A finite height need not give a finite derivative.,At either endpoint the height is finite and the tangent is vertical.
+13,9,pitfall,The original field excludes $y=0$.,Squaring removes the sign fixed by $y(0)=-2$. The positive square root fails that condition.
+14,9,task,"A room stays at $20^\circ$C. A probe falls from $80^\circ$C to $50^\circ$C in two minutes. Under Newton cooling, when does it reach $35^\circ$C?","A probe in a room at $20^\circ$C cools from $80^\circ$C to $50^\circ$C in two minutes. Under Newton's law, when does it reach $35^\circ$C?"
+14,9,pitfall,Using $50/80$ ignores the ambient temperature.,The ratio $50/80$ uses the readings themselves. The excess ratio is $30/60$.
+15,10,title,An observation outside the fit,A third temperature reading
+15,10,pitfall,Including the last observation in the first fit would change the question.,Using the last reading to estimate the first rate would remove the independent test at four minutes.
+16,10,pitfall,Write a balance for total salt before converting to concentration.,The net inflow $240-80c$ is in grams per minute. A concentration rate requires division by 100 litres.
+17,11,task,Assume $p$ and $g$ continuous. Derive a multiplier for $y'+py=g$ with $\mu(t_0)=1$.,Let $p$ and $g$ be continuous on an interval containing $t_0$. Find the integrating factor for $y'+py=g$ with $\mu(t_0)=1$.
+17,11,pitfall,The sign of $p$ is the sign after moving the state term to the left.,Using $-\int p$ in the exponent produces the coefficient $-p$ in the product derivative.
+18,11,pitfall,Measure the elapsed time from the supplied initial point.,Replacing $t-1$ by $t$ gives $y(1)=3+2e^{-2}$ and violates the initial condition.
+19,12,task,"A colony starts at 100 birds, gains 60 immigrants per year and loses $0.2N$ birds per year locally. When does it reach 200?",A colony of 100 birds gains 60 immigrants per year and loses $0.2N$ birds per year locally. Treat both flows as continuous. When does it reach 200 birds?
+19,12,pitfall,"The initial net increase is 40 birds per year, since local losses begin immediately.",Dividing the increase of 100 by the initial rate of 40 assumes that the rate stays constant.
+20,12,title,The second five years,Survival conditional on reaching year five
+20,12,pitfall,The denominator for conditional survival is the cohort alive at year five.,The ratio $S(10)/S(0)=e^{-3}$ includes deaths in the first five years.
+21,13,pitfall,An instantaneous spring rate need not equal the annual mean.,Extrapolating the spring rate would give $500e^{0.72}$ after twelve months and miss the annual decline.
+21,13,check,The initial rate per month is $0.06$ and the rate at month six is $-0.10$.,The per capita rates at months zero and six are $0.06$ and $-0.10$ per month.
+22,13,pitfall,A horizontal tangent can occur without a local extremum.,The derivative vanishes at zero and keeps the same sign on either side.
+23,14,task,"Solve $x^2y'+xy=1$, $y(1)=0$. Find the maximum and the interval containing the datum.","Solve $x^2y'+xy=1$, $y(1)=0$. Find the maximum and the maximal interval through $x=1$."
+24,14,pitfall,The divided equation itself still has no meaning at zero.,The extension solves $xy'+y=2x$. The term $y/x$ in the divided equation is undefined at zero.
+25,15,task,In minutes let $T'=0.6(20+t-T)$ and $T(0)=80$. Find the first minimum.,A probe follows $T'=0.6(20+t-T)$ with $T(0)=80$. Time is in minutes and temperature in $^\circ$C. Find the time and value of its first minimum.
+25,15,pitfall,The derivative of the moving reference contributes $-1$.,"Omitting the derivative of $20+t$ would give $u'=-0.6u$, which predicts no crossing."
+26,15,title,Why the power is one minus n,The Bernoulli substitution
+26,15,pitfall,The multiplier acts on the entire equation.,Dropping $1-n$ changes the sign of the input when $n>1$ and $q\ne0$.
+27,16,title,When a square root reaches zero,The endpoint of a square-root branch
+27,16,pitfall,At the left endpoint the original right side has a zero denominator.,Including $x=4/5$ would put $y=0$ in the denominator of $2x/y$.
+28,16,pitfall,Take the real cube root before raising to the fourth power.,The inverse cube is singular at $x=2$. The formula to its right belongs to a separate interval.
+29,17,task,"For $k'=0.6\sqrt{k}-0.2k$, $k(0)=0$, exhibit two solutions and find the positive steady level.","For $k'=0.6\sqrt{k}-0.2k$, $k(0)=0$, exhibit two solutions for $t\ge0$ and find the positive steady level."
+29,17,pitfall,Dividing by $\sqrt{k}$ excludes the initial zero and requires a separate check there.,Dividing by $\sqrt{k}$ removes the stationary solution through the given datum.
+30,17,title,A sign after inversion,A minimum after inversion
+30,17,pitfall,The initial value chooses the positive sign.,Taking the negative inverse square root gives $y(1)=-1$ and changes the minimum to a maximum.
+31,18,pitfall,The peak of total growth differs from the peak of growth per individual.,"For $N>0$, $G(N)/N$ decreases throughout. Its limiting value at zero is $r$."
+32,18,task,"For $P'=P(1-P/10)-1.6$ at positive stock, classify the equilibria. What happens from $P_0=1$ and from $P_0=3$?","For $P'=P(1-P/10)-1.6$ at positive stock, classify the equilibria. Determine the fate of stocks starting at 1 and 3. Stop the catch at depletion."
+32,18,pitfall,Stop removal at depletion to avoid negative counts.,A quota below the maximum recruitment can still deplete a stock below the unstable equilibrium.
+33,19,pitfall,The per capita quotient is undefined at zero.,Cancelling $P$ removes the empty state from the equilibrium calculation.
+34,19,pitfall,The horizontal coordinate on a phase line measures stock.,A rightward arrow means increasing stock. The horizontal axis measures population.
+35,20,pitfall,The integral of $1/(1-u)$ has a minus sign.,Differentiating $+\ln(1-u)$ gives $-1/(1-u)$. The antiderivative requires the opposite sign.
+36,20,task,A lake follows $N'=N(1-N/600)$ and starts at 150. When does it pass 300 and 450? At which stock does recruitment peak?,Time is measured in years. A lake follows $N'=N(1-N/600)$ from 150 fish. Find the first times at 300 and 450 fish and the stock at peak recruitment.
+36,20,pitfall,Equal gains need not take equal times in general. These endpoints are symmetric about half capacity.,Equal gains in fish can take unequal times. Here the odds triple in each interval.
+37,21,task,Compare $E'=0.75E$ and $N'=N(1-N/600)$ from 150. Which prediction agrees with an independent count of $288\pm5$ at year one?,"Starting from 150 fish, compare $E'=0.75E$ and $N'=N(1-N/600)$. At year one a survey gives $288\pm5$ fish. Which forecasts lie within these bounds?"
+37,21,pitfall,The tolerance is illustrative. A single compatible count cannot establish the true mechanism.,A compatible count at one date cannot establish a unique growth law.
+37,21,check,"Both models give the initial slope 112.5, so the first slope alone cannot make this choice.","Prediction minus observation gives $+29.55$ and $-2.78$ fish, respectively."
+38,21,pitfall,Use the register counts and preserve precision in their reciprocals.,Rounding each reciprocal to six decimal places before subtraction can make a difference vanish.
+38,21,check,"The fitted count in 1816 is about 272,053, roughly 1,783 above the register.","The fit gives about 272,053 people in 1816. The register gives 270,270, an excess of 1,783 in the fit."
+39,22,task,"Fit a logistic curve to $252473,270270,289424$ in 1811, 1816 and 1821. Can $r$ and $K$ both be positive?","The Essex registers give 252473, 270270 and 289424 people in 1811, 1816 and 1821. Can a logistic curve with $r,K>0$ pass through all three counts?"
+39,22,pitfall,A ratio between zero and one alone is insufficient.,The inequality $0<q<1$ gives $r>0$. The intercept $a=1/K$ needs its own sign check.
+40,22,task,"With $N'=N(1-N/600)-96$ while $N>0$, derive the equation for $z=1/N$. Find the equilibria and discuss depletion.","For $N'=N(1-N/600)-96$ while $N>0$, derive the equation for $z=1/N$. Stop fishing at depletion and keep the stock at zero. Classify the positive equilibria and describe the fate of every initial stock $N_0\ge0$."
+40,22,method,"The chain rule gives $z'=-z+1/600+96z^2$. Solving $N^2-600N+57600=0$ gives 120 and 480. For $0<N_0<120$, the loss is at least $96-N_0(1-N_0/600)>0$ until depletion. For $N_0>120$, the stock tends to 480.",The chain rule gives $z'=-z+1/600+96z^2$. The rate factors as $(N-120)(480-N)/600$. The roots 120 and 480 repel and attract respectively. Below 120 a positive stock loses at least $96-N_0(1-N_0/600)>0$ fish per year until depletion. Above 120 it tends to 480. The empty state stays empty.
+40,22,pitfall,The reciprocal transformation fails at zero. The prescribed catch must stop when the stock runs out.,The stopped path has a corner at depletion. The reciprocal is defined only before the stock runs out.

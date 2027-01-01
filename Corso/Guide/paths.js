@@ -74,7 +74,7 @@ window.AMM_PATHS = [
     "question":"Two growth laws agree at every scheduled census. Where would one extra observation separate them?",
     "figure":3,"keywords":"lake population dynamics logistic equation PINN physics informed neural networks residual collocation seasonal growth forecast",
     "steps":[
-      [2,45,4,"Separate the logistic equation and write the log odds as a function of time. Identify where the initial stock enters."],
+      [2,45,4,"For 0 < N₀ < K, separate the logistic equation. Express the log odds as a function of time and identify the intercept."],
       [6,79,11,"Add a sine that vanishes at the observation dates. Compare the initial slopes of the two curves."],
       [7,45,12,"Replace the sine by a squared sine. Find dates where both the value and the derivative of the added term vanish."],
       [10,71,15,"Compare integrated growth under the constant and seasonal laws. Choose an extra date using the gap between the predicted counts."]
