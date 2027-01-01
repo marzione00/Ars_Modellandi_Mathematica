@@ -6,6 +6,8 @@ Parameter (-0.2+0.6j) first escape None last modulus 0.47276
 Parameter (0.3+0.6j) first escape 15 last modulus 3.49763
 Parameter (-0.4+0.6j) first escape 26 last modulus 4.14224
 Parameter (0.285+0.01j) first escape 19 last modulus 2.00903
+Slide 62   |z_38 - p| < 0.038, |2p| < 0.95 by outward bounds
+           |z_(38+k) - p| <= 0.04 * 0.99**k for k >= 0
 Newton trajectory [(3-8j), (3-5j), (3-4.1j), (3-4.0012195j), (3-4.0000002j), (3-4j)]
 Newton trajectory [(3+8j), (3+5j), (3+4.1j), (3+4.0012195j), (3+4.0000002j), (3+4j)]
 

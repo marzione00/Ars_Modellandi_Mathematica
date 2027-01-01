@@ -7,10 +7,11 @@ function link(text,href){const a=document.createElement('a');a.textContent=text;
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
+ const exercise=q.match(/^(?:e|exercise)\s*(\d+)$/);
  return topics.filter(t=>(
    mode==='All'||mode==='Core'&&t.group!=='Class'&&t.tag!=='Extension'||
    mode==='Class'&&t.group==='Class'||mode==='Extension'&&t.tag==='Extension')
-   &&[t.title,t.id,t.group,t.question].join(' ').toLowerCase().includes(q));
+   &&(exercise ? t.exercise>0 && t.exercise===Number(exercise[1]) : [t.title,t.id,t.group,t.question].join(' ').toLowerCase().includes(q)));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
@@ -28,6 +29,10 @@ function refresh(){
  byId('next').href=route(order[(i+1)%order.length]);
  byId('prev').href=route(order[(i+order.length-1)%order.length]);
 }
+function revealFigure(){
+ byId('drawing').hidden=active.group==='Class' && !byId('reveal').open;
+}
+byId('reveal').addEventListener('toggle',revealFigure);
 function show(scroll){
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
@@ -35,7 +40,7 @@ function show(scroll){
  active=topics.find(t=>t.id===key)||topics[part[location.hash]??0];
  const t=active;
  byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
- byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('question').textContent=t.question;byId('reveal').open=false;revealFigure();
  byId('answer').textContent=t.answer;
  byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
  byId('caption').textContent=t.title+' · '+t.figure;
@@ -59,7 +64,7 @@ function simulate(cx,cy,x,y,n){
  const R=(x===0&&y===0)?2:Math.max(2,Math.hypot(cx,cy));
  const samples=[],seen=new Map();
  const exact=[cx,cy,x,y].every(Number.isSafeInteger) && R<=6;
- let status='No escape detected by step '+n+'. The test is inconclusive.',reason='open';
+ let status='No crossing through step '+n+'. The radius test alone is inconclusive.',reason='open';
  for(let j=0;j<=n;j++){
   const r=Math.hypot(x,y),key=x+','+y;
   samples.push([j,x,y,r]);
@@ -80,6 +85,15 @@ function lab(){
  const z=[[0,0],[1,0],[0,1],[3,0]][byId('start').selectedIndex];
  const n=Number(byId('budget').value);byId('steps').textContent=n;
  const o=simulate(...c,...z,n);byId('verdict').textContent=o.status;
+ const critical=c[0]===-.2 && c[1]===.6 && z[0]===0 && z[1]===0;
+ byId('bound').hidden=!critical;
+ if(critical){
+  const [,x,y]=o.samples.at(-1);
+  const delta=Math.hypot(x-(.5-Math.sqrt(.6)),y-Math.sqrt(.15));
+  byId('estimate').textContent='At step '+n+' the computed distance is '+delta.toFixed(6)+'. '+
+   (n<38?'Set the step limit to 38 to compare with the independent interval calculation.':
+   'Rounding outwards in the Python laboratory gives |z₃₈ − p| < 0.038. All later iterates stay in the disk and converge to p.');
+ }
  const tb=byId('trail');tb.replaceChildren();
  for(const row of o.samples){
   const tr=document.createElement('tr');

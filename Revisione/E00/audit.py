@@ -19,6 +19,7 @@ PATTERNS = {
 RULES = {k: re.compile(v, re.I) for k, v in PATTERNS.items()}
 FRAME = re.compile(r'\\begin\{frame\}(.*?)\\end\{frame\}', re.S)
 NOTE = re.compile(r'\\(?:[A-Za-z]*Note|note)\s*\{')
+COMPLEX_NOTE = re.compile(r'\\(?:TeachingNote|WorkshopNote)(?:\[[^\]]*\])?\s*\{')
 SPLIT = re.compile(r'(?<=[.!?])\s+|[{}]|\n')
 WORD = re.compile(r"[^\W\d_]+(?:[’'-][^\W\d_]+)?", re.UNICODE)
 
@@ -41,7 +42,8 @@ def records(p):
             title, _, tail = part.strip().partition('\n')
             raw = title.strip().strip('{}')
             yield f'p{i}/title', raw
-            chunks = NOTE.split(tail, 1)
+            pattern = COMPLEX_NOTE if p.name=='Modulo_01_en.tex' else NOTE
+            chunks = pattern.split(tail, 1)
             yield f'p{i}/body', chunks[0]
             if len(chunks) == 2:
                 yield f'p{i}/note', chunks[1]
@@ -143,6 +145,39 @@ def verify_pilot(root):
     assert paired==16
 
 
+def verify_complex(root):
+    module = root/'Corso/01'
+    src = (module/'Sorgenti/Modulo_01_en.tex').read_text(encoding='utf-8')
+    topics = json.loads((module/'sito/topics.json').read_text(encoding='utf-8'))
+    data = (root/'Corso/catalogo.js').read_text(encoding='utf-8').split(' = ',1)[1]
+    slides = json.loads(data.strip().rstrip(';'))[0]['slides']
+    frames = FRAME.findall(src)
+    assert len(frames)==len(slides)==106 and len(topics)==49
+    markers = re.findall(r'\\pdfbookmark\[\d+\]\{(.*?)\}\{',src)
+    assert markers==[s if isinstance(s,str) else s[0] for s in slides]
+    index = [line for line in src.splitlines() if line.startswith(r'\VoceIndice{')]
+    assert len(index)==48
+    for topic in topics:
+        start, *rest = map(int,topic['range'].split('–'))
+        end = rest[0] if rest else start
+        assert topic['page']==start and start<=end<=len(slides)
+        for slide in slides[start-1:end]:
+            assert slide[1:]==[topic['id'],topic['title']], topic['id']
+        if start>2:
+            assert any('{page'+str(start)+'}' in line and '{'+topic['title']+'}' in line
+                       for line in index),topic['id']
+    problems = (module/'Sorgenti/comune/problems.tex').read_text(encoding='utf-8')
+    numbered = re.findall(r'\\Problem\{(\d+)\}(.+)',problems)
+    assert [int(n) for n,_ in numbered]==list(range(1,65))
+    assigned = {int(n):int(re.search(r'\{(\d+)\}\{(?:CLASS|PRACTICE|EXTENSION)\}',body)[1])
+                for n,body in numbered}
+    # Seven practice or extension drawings supplement the ten class problems.
+    board = {int(n):i for i,f in enumerate(frames[85:105],86)
+             for n in re.findall(r'\\AMMdiagram\{(\d+)\}',f) if int(n)<=64}
+    assert len(board)==17 and all(assigned[n]==i for n,i in board.items())
+    assert all(int(n) in board for n,body in numbered if '{CLASS}' in body)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=DEFAULT)
@@ -159,13 +194,15 @@ def main():
             writer.writerows(rows)
     if args.check:
         verify_pilot(args.root)
+        verify_complex(args.root)
         home=Path(__file__).resolve().parent
         with (home/'baseline.csv').open(encoding='utf-8') as f:
-            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0]!='M05'}
-        with (home.parent/'E05/retained.csv').open(encoding='utf-8') as f:
-            for entry in csv.DictReader(f):
-                assert entry['decision'].strip()
-                history.add(tuple(entry[k] for k in FIELDS))
+            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0] not in ('M01','M05')}
+        for lot in ('E01','E05'):
+            with (home.parent/lot/'retained.csv').open(encoding='utf-8') as f:
+                for entry in csv.DictReader(f):
+                    assert entry['decision'].strip()
+                    history.add(tuple(entry[k] for k in FIELDS))
         added = sorted(set(rows)-history)
         for area,name,loc,tag,s in added[:20]:
             print(f'::warning file={name}::{area} {loc} [{tag}] {s}')

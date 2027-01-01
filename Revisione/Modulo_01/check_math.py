@@ -119,6 +119,8 @@ def book():
     check(56,*(near(rect(1,k*pi/6)**2,z) for k,z in enumerate([(1+u*i)/2,(-1+u*i)/2,-1],1)))
     z=2+u*i
     check(59,near(abs(z-1),2),near(phase(z-1),pi/3))
+    check(13,near(rect(1,3*pi/4)**4,-1))
+    check(60,phase(-2)==pi,complex(-2).conjugate()==-2)
     check(60,(2+i).conjugate()==2-i,near(phase(2+i),-phase(2-i)),abs(2-i)==abs(2+i))
     cube=[1+u*i,-2,1-u*i]
     check(61,root_set(-8,3,cube),near(sum(cube),0))
@@ -184,7 +186,9 @@ def lecture():
     rx,ry=math.isqrt(3*s*s//5),math.isqrt(3*s*s//20)
     dx=max(abs(j-u) for j in x for u in (s//2-rx-1,s//2-rx))
     dy=max(abs(j-u) for j in y for u in (ry,ry+1))
-    assert (dx*dx+dy*dy)*625<s*s
+    assert (dx*dx+dy*dy)*1000**2<38**2*s*s
+    assert (x,y,s)==lab.fixed_point_bound()
+    assert round(abs(complex(x[0]/s,y[0]/s)-(.5-math.sqrt(.6)+1j*math.sqrt(.15))),5)==.03755
     assert 4*((rx+1-s//2)**2+(ry+1)**2)*400<361*s*s
     p=.5-math.sqrt(.6)+1j*math.sqrt(.15)
     assert near(p*p-.2+.6j,p) and round(abs(2*p),5)==.94953
@@ -204,6 +208,15 @@ def lecture():
         assert near(q((u-1/u)/2),q(u)**2)
     assert lab.roots(complex(-1,-0.),2)==lab.roots(-1,2)
     assert lab.orbit(-6,3)[1] is None
+    assert lab.orbit(2,n=3)==([0j,2,6],2)
+    assert lab.orbit(-1,start=1,n=3)==([1,0,-1,0],None)
+    assert (1-1j)**2==(-1+1j)**2==-2j
+    assert near((2*rect(1,-pi/4))**4,-16)
+    assert lab.newton(7,lambda z:(z-3)**2+16,lambda z:2*(z-3))==([7,3.0],'singular')
+    for num in (0,-1,1+2j,3+4j):
+        for den in (-1j,3-4j,-1):
+            assert near(abs(num*den),abs(num)*abs(den))
+            assert near((num*den).conjugate(),num.conjugate()*den.conjugate())
     f=lambda z:z*z+1
     assert lab.newton(0,f,lambda z:2*z)[1]=='singular'
     assert lab.newton(2j,f,lambda z:2*z,budget=0)[1]=='unresolved'

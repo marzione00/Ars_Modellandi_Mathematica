@@ -34,7 +34,7 @@ def grid_lines(f, offsets=(-1,0,1), steps=100):
     return vertical, horizontal
 
 def orbit(c, start=0j, n=80, power=2, fold=False):
-    """Slides 54–70. Return samples and the first certified escape index.
+    """Slides 54–70. Return samples and the first computed strict crossing.
     A return value of None for the index means no escape detected by step n.
     """
     if type(n) is not int or n < 0 or type(power) is not int or power < 2:
@@ -65,6 +65,36 @@ def newton(z, f, derivative, budget=36, tol=1e-12):
             z -= f(z)/derivative(z)
             seq.append(z)
     return seq, 'unresolved'
+
+def fixed_point_bound():
+    """Slide 62. Enclose z_38 and the fixed point for c = -1/5 + 3i/5.
+
+    Each endpoint is an integer times 10^-32. Round the two endpoints
+    outwards on every product. Integer isqrt brackets both radicals in p.
+    """
+    from math import isqrt
+    scale = 10**32
+
+    def product(a, b):
+        products = [u*v for u in a for v in b]
+        return min(products)//scale, -(-max(products)//scale)
+
+    x = y = (0, 0)
+    for step in range(38):
+        xx, yy, xy = product(x, x), product(y, y), product(x, y)
+        x = xx[0]-yy[1]-scale//5, xx[1]-yy[0]-scale//5
+        y = 2*xy[0]+3*scale//5, 2*xy[1]+3*scale//5
+    a = isqrt(3*scale**2//5)
+    b = isqrt(3*scale**2//20)
+    px = (scale//2-a-1, scale//2-a)
+    py = (b, b+1)
+    dx = max(abs(u-v) for u in x for v in px)
+    dy = max(abs(u-v) for u in y for v in py)
+    # No rounding of the distance or the multiplier in these comparisons.
+    assert 1000**2*(dx**2+dy**2) < 38**2*scale**2
+    assert 4*(px[0]**2+py[1]**2)*100**2 < 95**2*scale**2
+    return x, y, scale
+
 
 def exercises():
     # 1. Recover the sensor reading from a position 5 m west and 10 m north.
@@ -100,6 +130,11 @@ def exercises():
     assert orbit(1,power=3)[1]==3
     assert orbit(0,1-1j,1,fold=True)[0][-1]==2j
 
+    # A finite orbit inside radius two alone cannot prove convergence.
+    fixed_point_bound()
+    print('Slide 62   |z_38 - p| < 0.038, |2p| < 0.95 by outward bounds')
+    print('           |z_(38+k) - p| <= 0.04 * 0.99**k for k >= 0')
+
     # 6. Locate the Newton limit for two conjugate starting points.
     f = lambda z: (z-3)**2+16
     df = lambda z: 2*(z-3)
@@ -108,6 +143,7 @@ def exercises():
         assert status=='converged' and abs(path[-1]-(3+4j*sign))<1e-10
         print("Newton trajectory", [complex(round(p.real,7),round(p.imag,7)) for p in path])
     assert newton(3,f,df)[1]=='singular'
+    assert newton(7,f,df)==([7,3.0],'singular')
 
 def phase_outputs(phi):
     """Slide 105. Combine amplitudes before computing probabilities."""

@@ -1,6 +1,6 @@
 # E00 · Second editorial reading
 
-[Reference edition](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/1cd90fbd3c7d7733e95f3eaf7dc85f009690e19d) · [File inventory](files.csv) · [Passages to read](baseline.csv) · [Scanner](audit.py) · [Laplace pilot](../E05/README.md)
+[Reference edition](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/1cd90fbd3c7d7733e95f3eaf7dc85f009690e19d) · [File inventory](files.csv) · [Passages to read](baseline.csv) · [Scanner](audit.py) · [Laplace pilot](../E05/README.md) · [Complex numbers](../E01/README.md)
 
 The first reading covered Modules 01–07. It found errors in the mathematics and brought the printed and online editions closer together. This reading also examines what happens when the same topic is encountered several times. A student who moves from a slide to the notes, the exercise and the laboratory should meet a definition, a reason, a calculation and a test. Remove a repetition if it supplies none of these.
 
@@ -8,11 +8,11 @@ The first reading covered Modules 01–07. It found errors in the mathematics an
 
 The inventory freezes 1,224 files at the commit above. It records SHA-256 digests, roles and lengths. The 4,355 teaching pages comprise 1,219 slides, 1,219 matching notes, 464 pages in exercise and solution books, 67 pages in eight guide documents and 1,386 pages in the earlier edition. The eleven emblem PDFs are assets. The two editions have separate numbering systems. The current course also contains 424 exercise pairs, 636 study topics, 15 meetings and their laboratory and revision material. The earlier edition contains 325 study questions.
 
-The scan covers 254 source files. It gives a list of passages for a reader to inspect. Only the [pilot](../E05/README.md) has had the second reading in full. The question columns below count projected frame titles ending in a question mark, excluding the questions students answer online.
+The scan covers 254 source files. It gives a list of passages for a reader to inspect. The second reading now covers [E05](../E05/README.md) and [E01](../E01/README.md). The question columns below count projected frame titles ending in a question mark, excluding the questions students answer online.
 
-| Lot | Subject | Slides | Questions in titles at E00 | After E05 | Second reading |
+| Lot | Subject | Slides | Questions in titles at E00 | Current | Second reading |
 | --- | --- | ---: | ---: | ---: | --- |
-| E01 | Complex numbers and iteration | 106 | 4 | 4 | Reopen after first reading |
+| E01 | Complex numbers and iteration | 106 | 4 | 0 | [Completed](../E01/README.md). Historical source Q06 outstanding |
 | E02 | Initial values and first-order methods | 134 | 19 | 19 | Reopen after first reading |
 | E03 | Riccati equations and oscillations | 141 | 22 | 22 | Reopen after first reading |
 | E04 | Linear systems and the phase plane | 155 | 37 | 37 | Reopen after first reading |
@@ -22,7 +22,7 @@ The scan covers 254 source files. It gives a list of passages for a reader to in
 | E08 | Forward and inverse problems | 106 | 9 | 9 | Combine first and second readings |
 | E09 | Quantum computing from first principles | 106 | 7 | 7 | Combine first and second readings |
 | E10 | A circuit for the logistic curve | 106 | 5 | 5 | Combine first and second readings |
-| **Current course** | | **1,219** | **160** | **113** | |
+| **Current course** | | **1,219** | **160** | **109** | |
 
 ## Editorial decisions
 
@@ -77,4 +77,4 @@ python3 Revisione/E00/audit.py --check --write /tmp/amm-current.csv
 
 The scanner reads TeX frames, notes, exercise and figure sources, topic JSON, guide records, Markdown, HTML and selected strings in scripts. It skips generated search and topic mirrors. It locates question headings, stock openings, empty summaries, emphasis, rhetorical contrasts, usage variants and repeated wording. Exact repetitions in teaching records are reported from nine words at three addresses or seven words at five addresses. A passage can have more than one flag. Source fields, citations and technical terms need a reader’s judgement. Code strings and LaTeX fragments are only approximations of the rendered text. The scan cannot establish authorship, correctness or complete coverage.
 
-The reference file contains 1,282 flags. E05 leaves 1,193 across both editions and the guide. The 100 retained pilot flags are all repetitions with [recorded reasons](../E05/retained.csv). The standard course check reports new passages as warnings. It fails on disagreement between the pilot’s topic titles and printed index or between board and booklet records. Extend the reviewed set with the next module’s decisions. Preserve the reference file.
+The reference file contains 1,282 flags. The count fell to 1,193 after E05 and 1,178 after E01 across both editions and the guide. E01 retains the two [cover credits](../E01/retained.csv). The 100 retained pilot flags are all repetitions with [recorded reasons](../E05/retained.csv). The standard course check reports new passages as warnings. It checks the pilot’s topic titles, printed index and class exercises. In E01 it compares the 106 PDF bookmark declarations with the catalogue, all 49 study ranges with the indexed pages and 17 shared exercise drawings with their slide links. Extend the reviewed set with the next module’s decisions. Preserve the reference file.

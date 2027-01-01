@@ -2,7 +2,7 @@
 
 ## Complex numbers and iteration
 
-What do two anticlockwise quarter turns do to a point? Follow the image of 3 + 4i, find the roots of a quadratic and compare two experiments with the map z ↦ z² + c.
+The quadratic x² − 6x + 25 has roots 3 ± 4i. Use the first root to rotate and scale a square. Compare two orbits of z ↦ z² + c. Newton’s method returns to the opening equation on slides 81–82.
 
 Extract the course repository and open [index.html](index.html) in a browser. All questions, figures, worked answers, lecture files and the orbit experiment run locally. External readings need a connection.
 
@@ -18,7 +18,7 @@ Extract the course repository and open [index.html](index.html) in a browser. Al
 
 ## Teaching sequence
 
-Students need Cartesian coordinates, the Pythagorean theorem, real polynomials and the ability to complete a square. The optional treatment of complex derivatives assumes real differentiation. A geometric bound justifies the exponential series. Students who have not yet studied Taylor series can use Euler’s formula as a stated identity on the first reading. The connectedness and critical point theorems are quoted in the dynamics section.
+Students need Cartesian coordinates, the Pythagorean theorem, real polynomials and the ability to complete a square. The optional treatment of complex derivatives assumes real differentiation. A geometric bound justifies the exponential series. Students who have not yet studied Taylor series can use Euler’s formula as a stated identity on the first reading. The connectedness theorem is quoted. The proof on slide 62 uses a bound on the error at step 38. The notes give the critical point theorem as an alternative.
 
 | Unit | Lecture | Problem class | Exercises |
 | --- | --- | --- | --- |
@@ -28,11 +28,13 @@ Students need Cartesian coordinates, the Pythagorean theorem, real polynomials a
 | 01.4 · Quadratic iteration | 54–66 | 100–103 | 62 or 63 |
 | Relative phase · return in Module 09 | 9, 28 | 104–105 | 64 |
 
-The class plan selects a subset of the listed exercises. For an optional board calculation on slide 93, first ask how many roots the equation z³ = −8 can have. Compare exercise 16 with exercise 61. Check the three roots by cubing and then by factorisation. For the last discussion, write 1 on the board and ask whether it escapes. The answer depends on whether 1 is the parameter or the initial point.
+The units above follow the meeting plan. The lecture indexes on pages 83–85 and 106 follow the four parts of the full PDF. For an optional board calculation on slide 93, first ask how many roots the equation z³ = −8 can have. Compare exercise 16 with exercise 61. Check the three roots by cubing and then by factorisation. For the last discussion, write 1 on the board and ask whether it escapes. The answer depends on whether 1 is the parameter or the initial point.
 
-The detachable sections cover differentiation (23–24), oscillations (29–30), complex functions and sampling (40–52), scaling (53), related maps and fractal models (67–80), and a return to the opening polynomial by Newton iteration (81–82). Each subject retains its original slide numbers. The problem class follows the legacy indexes so that previous links still work.
+Additional sections cover differentiation (23–24), oscillations (29–30), complex functions and sampling (40–52), scaling (53), related maps and fractal models (67–80), and a return to the opening polynomial by Newton iteration (81–82). Each subject retains its original slide numbers. The problem class follows the legacy indexes so that previous links still work.
 
 ## Sources and edition
+
+The [source map](Sorgenti/README.md#editions-and-page-numbers) distinguishes the supplied course, the earlier English edition and the historical page numbers.
 
 The English lecture adapts [AMM Module 01](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones) by Marzio De Corato. The lecture sources identify the original references and the ACQ layout by Marzio De Corato and Danilo Bruschi. The source lecture credits CC BY-NC-SA 4.0. The supplied exercise booklet is credited separately. Exercises 1–60 retain its numbering. This edition supplies new diagrams, worked explanations and checks. In problem 12 the quotient is +2i. In problem 53 the directed angle selects only the upper semicircle without its endpoints. Exercises 61–64 are new.
 
