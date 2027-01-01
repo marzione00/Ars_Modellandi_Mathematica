@@ -1,0 +1,47 @@
+name: Check the published course files
+on:
+  push:
+    branches: [review/e09-build-checks]
+    paths: ['.github/workflows/check-published-course.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: 42e6e45b3ae9f5a9ff6466a5018d14e7812c125f
+      - name: Compare release files with the staged copies
+        run: |
+          python3 strumenti/prepara_sito.py _course
+          python3 - <<'PY'
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.request import urlopen
+          from urllib.parse import quote
+          import time
+          base = 'https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/'
+          root = Path('_course')
+          paths = {f.relative_to(root).as_posix() for f in (root/'Corso/08/sito/figures').glob('*.svg')}
+          paths.update(x for x in ["Corso/07/Laboratorio/README.md","Corso/08/Laboratorio/README.md","Corso/08/Laboratorio/inverse.py","Corso/08/Laboratorio/results.txt","Corso/08/README.md","Corso/08/Slide/Modulo_08/AMM_08_Practice.pdf","Corso/08/Slide/Modulo_08/AMM_08_Solutions.pdf","Corso/08/Slide/Modulo_08/Modulo_08_en.pdf","Corso/08/Slide/Modulo_08/Modulo_08_notes_en.pdf","Corso/08/Slide/Modulo_08/README.md","Corso/08/Sorgenti/Modulo_08_en.tex","Corso/08/Sorgenti/README.md","Corso/08/Sorgenti/comune/book.tex","Corso/08/Sorgenti/comune/inverse.tex","Corso/08/Sorgenti/comune/problems.tex","Corso/08/Sorgenti/inverse_figures.py","Corso/08/index.html","Corso/08/sito/README.md","Corso/08/sito/check_site.py","Corso/08/sito/figures/E8.05.svg","Corso/08/sito/figures/E8.07.svg","Corso/08/sito/figures/E8.12.svg","Corso/08/sito/figures/E8.16.svg","Corso/08/sito/figures/E8.18.svg","Corso/08/sito/figures/E8.20.svg","Corso/08/sito/figures/E8.22.svg","Corso/08/sito/figures/E8.25.svg","Corso/08/sito/figures/E8.28.svg","Corso/08/sito/figures/E8.29.svg","Corso/08/sito/figures/E8.31.svg","Corso/08/sito/figures/I8.01.svg","Corso/08/sito/figures/I8.02.svg","Corso/08/sito/figures/I8.03.svg","Corso/08/sito/figures/I8.06.svg","Corso/08/sito/figures/I8.09.svg","Corso/08/sito/figures/I8.11.svg","Corso/08/sito/figures/I8.13.svg","Corso/08/sito/figures/I8.15.svg","Corso/08/sito/figures/I8.16.svg","Corso/08/sito/figures/I8.17.svg","Corso/08/sito/figures/I8.19.svg","Corso/08/sito/figures/I8.25.svg","Corso/08/sito/figures/I8.26.svg","Corso/08/sito/figures/I8.27.svg","Corso/08/sito/figures/I8.28.svg","Corso/08/sito/figures/I8.29.svg","Corso/08/sito/figures/I8.30.svg","Corso/08/sito/figures/I8.31.svg","Corso/08/sito/figures/I8.32.svg","Corso/08/sito/figures/I8.35.svg","Corso/08/sito/figures/I8.37.svg","Corso/08/sito/figures/I8.38.svg","Corso/08/sito/figures/I8.39.svg","Corso/08/sito/figures/I8.40.svg","Corso/08/sito/study.js","Corso/08/sito/style.css","Corso/08/sito/topics.js","Corso/08/sito/topics.json","Corso/Guide/Marking_guide.pdf","Corso/Guide/Student_workbook.pdf","Corso/Guide/Teaching_guide.pdf","Corso/Guide/Workbook_key.pdf","Corso/Guide/course_index.js","Corso/Guide/meetings.js","Corso/Guide/problems.js","Corso/Guide/workbook.js","Corso/catalogo.js","Sorgenti.zip","sito/teaching.css","sito/teaching.js"] if (root/x).is_file())
+          paths.add('index.html')
+          def same(name):
+              for attempt in range(3):
+                  try:
+                      with urlopen(base+quote(name)+'?v=42e6e45b3ae9f5a9-'+str(attempt), timeout=20) as r:
+                          if r.read()==(root/name).read_bytes():
+                              return True
+                  except OSError:
+                      pass
+                  time.sleep(2**attempt)
+              print('Check',name)
+              return False
+          with ThreadPoolExecutor(4) as executor:
+              matches=sum(executor.map(same,sorted(paths)))
+          print(matches,'of',len(paths),'files identical to the published course')
+          if matches != len(paths):
+              raise SystemExit(1)
+          PY
