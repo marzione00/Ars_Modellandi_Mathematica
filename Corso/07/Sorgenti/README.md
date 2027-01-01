@@ -17,7 +17,7 @@ The build copies the source tree to a temporary directory, runs three lecture pa
 | [Modulo_07_en.tex](Modulo_07_en.tex) | Lecture and instructor notes. Edit both in the same frame. |
 | [comune/grafici.tex](comune/grafici.tex) | Shared command for placing a named TikZ diagram. |
 | [comune/networks.tex](comune/networks.tex) | 93 TikZ figures and tables, including twelve specific to exercises. |
-| [network_figures.py](network_figures.py) | Optional source for the new diagrams. Running this overwrites the preceding file. |
+| [network_figures.py](network_figures.py) | Generator for the 93 diagrams and tables. Running this overwrites the preceding file. |
 | [comune/marchio.tex](comune/marchio.tex) | TikZ source for the AMM mark. Its compiled PDF is included. |
 | [comune/problems.tex](comune/problems.tex) | Prompts, methods, errors, checks and cross-references shared by both booklets. |
 | [comune/book.tex](comune/book.tex) | A4 page layout, contents, reference sheet and answer switch. |
@@ -41,4 +41,4 @@ If you reorder the lecture, update the indexes, the page references in both sour
 
 Slide 20 contains four internal links to slides 21–24. Each target has a return link. Run `python3 Sorgenti/network_figures.py` from the module directory to regenerate the diagrams from the [stored fits](../Laboratorio/runs.csv). This requires the sibling [laboratory program](../Laboratorio/pinn.py). All original diagram sources are TikZ. The web previews come from the compiled pages.
 
-Lecture 12 occupies PDF pages 411–433 in the complete course. Its slide numbers run from 1 to 23. The plan calls the lesson *From Population Data to a PINN*. The weekly fourth-week prediction comes from slide 20, after the rounded coefficients on slide 19. The laboratory recalculates the starting loss of that example. The fifteen new fits all use the annual clock. See the [experiment protocol](../Laboratorio/README.md) for the distinction between the equations, the initial datum and the validation values.
+Lecture 12 occupies PDF pages 411–433 in the complete course. Its slide numbers run from 1 to 23. The plan calls the lesson *From Population Data to a PINN*. The weekly fourth-week prediction comes from slide 20, after the rounded coefficients on slide 19. The laboratory recalculates the starting loss and tests the effect of rounding one bias. The unrounded weekly vector remains unavailable. All fifteen archived fits use years. See the [experiment protocol](../Laboratorio/README.md) for the distinction between the equations, the initial datum and the validation values.

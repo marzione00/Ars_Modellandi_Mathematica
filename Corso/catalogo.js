@@ -3856,12 +3856,12 @@ window.AMM_EDITION = [
     "The weekly record"
    ],
    [
-    "An alternative through all three points",
+    "Logistic growth through the same counts",
     "N7.02",
     "The weekly record"
    ],
    [
-    "What a regression score measures",
+    "Mean squared error at observation times",
     "N7.03",
     "Regression loss"
    ],
@@ -3891,7 +3891,7 @@ window.AMM_EDITION = [
     "Annual interpolation"
    ],
    [
-    "A smooth building block",
+    "The hyperbolic tangent",
     "N7.06",
     "Two activations"
    ],
@@ -3946,7 +3946,7 @@ window.AMM_EDITION = [
     "The time derivative"
    ],
    [
-    "Adding the three slopes",
+    "The slope at year two",
     "N7.11",
     "The time derivative"
    ],
@@ -3981,17 +3981,17 @@ window.AMM_EDITION = [
     "Weight sensitivity"
    ],
    [
-    "Two clocks inside the same equation",
+    "Growth in scaled time",
     "N7.15",
-    "Two clocks"
+    "Scaled and physical time"
    ],
    [
-    "What the wrong clock predicts",
+    "Omitting the time scale halves the rate",
     "N7.15",
-    "Two clocks"
+    "Scaled and physical time"
    ],
    [
-    "The weekly network (source lecture 12)",
+    "Two weekly units and a sigmoid",
     "N7.16",
     "The weekly network"
    ],
@@ -4011,12 +4011,12 @@ window.AMM_EDITION = [
     "The equation residual"
    ],
    [
-    "Where the equation is tested",
+    "Twenty dates for the equation residual",
     "N7.18",
     "Two sets of dates"
    ],
    [
-    "Which dates remain unseen?",
+    "Four hundred reserved dates",
     "N7.18",
     "Two sets of dates"
    ],
@@ -4036,7 +4036,7 @@ window.AMM_EDITION = [
     "An initial observation"
    ],
    [
-    "Which curve belongs to this lake?",
+    "The initial count determines the constant",
     "N7.20",
     "An initial observation"
    ],
@@ -4076,7 +4076,7 @@ window.AMM_EDITION = [
     "An interval estimate"
    ],
    [
-    "What a uniform bound would buy",
+    "A uniform residual bound over four years",
     "N7.24",
     "An interval estimate"
    ],
@@ -4086,7 +4086,7 @@ window.AMM_EDITION = [
     "Neural trial functions"
    ],
    [
-    "What the optimiser receives",
+    "The least-squares residual vector",
     "N7.25",
     "Neural trial functions"
    ],
@@ -4096,7 +4096,7 @@ window.AMM_EDITION = [
     "A parameter Jacobian"
    ],
    [
-    "A parameter derivative from Module 01",
+    "The complex-step derivative",
     "N7.26",
     "A parameter Jacobian"
    ],
@@ -4121,7 +4121,7 @@ window.AMM_EDITION = [
     "Five starts"
    ],
    [
-    "Which start should we keep?",
+    "Selecting a run by training loss",
     "N7.29",
     "The selected fit"
    ],
@@ -4131,7 +4131,7 @@ window.AMM_EDITION = [
     "The selected fit"
    ],
    [
-    "Why one unit suffices",
+    "An exact one-unit representation",
     "N7.30",
     "An exact representation"
    ],
@@ -4141,29 +4141,29 @@ window.AMM_EDITION = [
     "An exact representation"
    ],
    [
-    "Opening the independent grid",
+    "Stock errors on the reserved grid",
     "N7.31",
-    "Checking the forecast"
+    "Euler and network errors"
    ],
    [
     "A comparison with Euler",
     "N7.31",
-    "Checking the forecast"
+    "Euler and network errors"
    ],
    [
     "An independent derivative check",
     "N7.31",
-    "Checking the forecast"
+    "Euler and network errors"
    ],
    [
     "The constrained run",
     "N7.32",
-    "Other initial conditions"
+    "Two validation protocols"
    ],
    [
     "A prediction beyond week three",
     "N7.32",
-    "Other initial conditions"
+    "Two validation protocols"
    ],
    [
     "Growth with a seasonal rate",
@@ -4171,7 +4171,7 @@ window.AMM_EDITION = [
     "A seasonal coefficient"
    ],
    [
-    "How much growth has accumulated?",
+    "The integrated growth coefficient",
     "N7.33",
     "A seasonal coefficient"
    ],
@@ -4181,7 +4181,7 @@ window.AMM_EDITION = [
     "Cumulative growth"
    ],
    [
-    "Two dates that hide the season",
+    "Census dates that distinguish two laws",
     "N7.34",
     "Cumulative growth"
    ],
@@ -4191,19 +4191,19 @@ window.AMM_EDITION = [
     "Seasonal fitting"
    ],
    [
-    "When every start reaches the limit",
+    "Five stops at the evaluation limit",
     "N7.35",
     "Seasonal fitting"
    ],
    [
-    "Where the largest error occurs",
+    "Peak stock error and peak residual",
     "N7.36",
-    "Independent errors"
+    "Errors on reserved dates"
    ],
    [
     "A second Euler comparison",
     "N7.36",
-    "Independent errors"
+    "Errors on reserved dates"
    ],
    [
     "After the fitted interval",
@@ -4226,22 +4226,22 @@ window.AMM_EDITION = [
     "Changing units"
    ],
    [
-    "A record another class can check",
+    "Comparing the fifteen archived fits",
     "N7.39",
     "A reproducible record"
    ],
    [
-    "If a census is noisy",
+    "Observed and predicted stocks at year one",
     "N7.39",
     "A reproducible record"
    ],
    [
-    "What the first count can identify",
+    "The initial count leaves the rate free",
     "N7.40",
     "An unknown rate"
    ],
    [
-    "Which quantity will we learn next?",
+    "Estimating a rate from later counts",
     "N7.40",
     "An unknown rate"
    ],

@@ -61,6 +61,21 @@ with sync_playwright() as pw:
       return out;
     }""")
     assert len(scores)==12 and len(set(scores[:4]))==1
+    assert page.evaluate('''() => {
+      for(let j=0;j<=40;j++){
+        const t=j/200;
+        byId('probe').value=t;probe();
+        const u=1/(1+3*Math.exp(-t)),w=.02*Math.sin(10*Math.PI*t)**2;
+        const v=.2*Math.PI*Math.sin(20*Math.PI*t),k=w*(1-2*u-w);
+        const info=byId('slopeGap').textContent,res=byId('seen').textContent;
+        const numbers=s=>s.match(/-?[0-9]+[.][0-9]+/g).map(Number);
+        const [slope,change]=numbers(info),[fish,r]=numbers(res);
+        if(![fish,r,slope,change].every(Number.isFinite) || Math.abs(fish-600*w)>.0000501 ||
+           Math.max(Math.abs(slope-v),Math.abs(change-k),Math.abs(r-v+k))>5.01e-7 ||
+           document.documentElement.scrollWidth>320) throw Error(t+info+res);
+      }
+      return true;
+    }''')
     page.goto((root/'index.html').as_uri()+'#session/12')
     page.wait_for_function("document.body.innerText.includes('Keep the initial penalty separate')")
     for name in ['workbook','lab']:
@@ -69,4 +84,4 @@ with sync_playwright() as pw:
         page.wait_for_function('t=>document.body.innerText.includes(t)',arg=phrase)
     assert not errors,errors
     browser.close()
-    print('56 diagrams, 16 delayed answers, 12 scores at 320 px and all three meeting 12 routes passed.')
+    print('56 diagrams, 16 delayed answers, 12 scores and 41 slope checks at 320 px and all three meeting 12 routes passed.')

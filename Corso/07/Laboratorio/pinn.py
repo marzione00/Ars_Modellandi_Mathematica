@@ -171,6 +171,13 @@ def check():
     print(f'Weekly experiment, initial loss {loss:.8f}')
     from_print=100*weekly(4,WEEKLY_PRINTED)[0]
     print(f'Week four, rounded coefficients {from_print:.6f}, reported 79.997560, exact 80')
+    # Change just the second bias within its last printed decimal.
+    alternate=list(WEEKLY_PRINTED)
+    alternate[3]=-.7949594
+    assert round(alternate[3],6)==WEEKLY_PRINTED[3]
+    nearby=100*weekly(4,alternate)[0]
+    assert nearby < 79.997560 < from_print
+    print(f'Week four with b2 = {alternate[3]:.7f} and other entries fixed, {nearby:.6f}')
     a=.15-.16*m.log(2)
     b=.15-.25*m.log(2)
     print(f'Weekly straight line, two residuals {a:.8f} {b:.8f}, loss {(a*a+b*b)/2:.9f}')

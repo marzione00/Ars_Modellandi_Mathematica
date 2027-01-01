@@ -100,10 +100,10 @@ window.AMM_WORKBOOK = [
 },
 {
  "meeting":12,"title":"A curve that passes every training check","page":45,
- "given":"The exact stock fraction satisfies u′ = u(1 − u), u(0) = 1/4. Form v = u + w with w(t) = 0.02 sin²(10πt). Check the equation at t = (j + 0.5)/5 for j from 0 to 19. Capacity is 600 fish.",
+ "given":"The exact stock fraction satisfies u′ = u(1 − u), u(0) = 1/4. Form v = u + w with w(t) = 0.02 sin²(10πt). Check the equation at t = (j + 0.5)/5 for j from 0 to 19. Capacity is 600 fish. The reserved dates are (k + 0.5)/100 years for k = 0,…,399.",
  "tasks":[
   ["Find w(0) and differentiate w. Show exactly what a test of v′ − v(1 − v) returns at all twenty dates.","At zero w vanishes. Its derivative is 0.2π sin(20πt). The sampled angles 10πt are odd multiples of π, so both w and w′ vanish. The sampled residual therefore vanishes too."],
-  ["Find trial minus exact in fish at years 0.045, 0.05 and 0.10. Does the reserved date capture the peak?","At 0.045 the excess is 12 sin²(0.45π) ≈ 11.7063 fish. At 0.05 it reaches 12 fish. At the training date 0.10 it vanishes. The reserved date detects the error but misses the peak."] ],
+  ["Find trial minus exact in fish at years 0.045, 0.05 and 0.10. Which date belongs to each grid?","At 0.045 the excess is 12 sin²(0.45π) ≈ 11.7063 fish. At 0.05 it reaches 12 fish. At the training date 0.10 it vanishes. Only 0.045 is reserved. The peak at 0.05 lies between checks."] ],
  "check":"Which additional test would reveal the discrepancy in stock?",
  "options":[["An independent stock measurement at year 0.15","The added term reaches its maximum at that date. A sufficiently precise count detects the discrepancy."],["A further residual check at year 0.20","The added term and its derivative vanish again at that time. Try shifting by a quarter of the sine period."],["A second evaluation at each original date","Repeating the same exact evaluations provides no information between the dates."]],"correct":0
 },

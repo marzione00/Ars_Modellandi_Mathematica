@@ -34,7 +34,7 @@ The constant-rate reference lies in the one-unit family. All five seasonal runs 
 
 Lecture 12, pp. 18–20 uses weeks, capacity 100 and an initial fraction of 0.2. The two hidden units take x = t/4. The sigmoid receives c + w₁ tanh(a₁x+b₁) + w₂ tanh(a₂x+b₂). Here the order is a₁, a₂, b₁, b₂, w₁, w₂, c. Bound each coefficient by 6 in magnitude. Test the equation at j/4 for j = 0,…,12 and add the initial penalty. The initial loss is 0.02963575. Week four lies outside the fit.
 
-Slide 67 quotes the original forecast 79.997560. Substitution of the printed six-decimal coefficients gives 79.997573. The original unrounded vector is unavailable. The exact stock is 80. The script prints all three figures separately.
+Slide 67 quotes the original forecast 79.997560. Substitution of the printed six-decimal coefficients gives 79.997573. The original unrounded vector is unavailable. The exact stock is 80. The script reports all three figures. It then changes just the second bias from −0.794959 to −0.7949594. Both round to the same six decimals. The modified prediction is 79.997541. The forecast printed in Lecture 12 falls between the two calculated values. The network varies continuously with the bias, so rounding can account for the difference. This check cannot identify the original coefficients or establish how the solver stopped.
 
 ## Check the scores before fitting
 

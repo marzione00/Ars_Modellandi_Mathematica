@@ -271,7 +271,7 @@
 \expandafter\def\csname grafico@s10\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Difference in slopes, fish per year};
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Trial minus reference, fish per year};
 \node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Years};
 \draw[griglia,line width=.6pt](28.000,22.000)--(28.000,125.000);
 \node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (28.000,134.000) {$0$};
@@ -701,22 +701,22 @@
 \node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Centred differences at year two};
 \draw[griglia,line width=.75pt](2.000,27.083)--(202.000,27.083);
 \node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,36.917) {$\delta$};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,36.917) {Slope};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,36.917) {Slope per year};
 \draw[griglia,line width=.75pt](2.000,46.917)--(202.000,46.917);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,56.750) {$10^{-1}$};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,56.750) {0.150123880};
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,56.750) {0.1};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,56.750) {0.1501238802};
 \draw[griglia,line width=.75pt](2.000,66.750)--(202.000,66.750);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,76.583) {$10^{-2}$};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,76.583) {0.150001250};
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,76.583) {0.01};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,76.583) {0.1500012499};
 \draw[griglia,line width=.75pt](2.000,86.583)--(202.000,86.583);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,96.417) {$10^{-3}$};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,96.417) {0.150000012};
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,96.417) {0.005};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,96.417) {0.1500003125};
 \draw[griglia,line width=.75pt](2.000,106.417)--(202.000,106.417);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,116.250) {$10^{-4}$};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,116.250) {0.150000000};
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,116.250) {0.001};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,116.250) {0.1500000125};
 \draw[griglia,line width=.75pt](2.000,126.250)--(202.000,126.250);
 \node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,136.083) {$10^{-12}$};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,136.083) {0.149991131};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,136.083) {0.1499911306};
 \end{tikzpicture}}
 \expandafter\def\csname grafico@s25\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
@@ -821,7 +821,7 @@
 \expandafter\def\csname grafico@s29\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Two clocks};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Scaled and physical time};
 \draw[griglia,line width=.75pt](2.000,27.083)--(202.000,27.083);
 \node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,36.917) {Year $t$};
 \node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,36.917) {Scaled time $s$};
@@ -982,7 +982,7 @@
 \expandafter\def\csname grafico@s35\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Twenty equation tests};
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Hand network at the training dates};
 \node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Years};
 \draw[griglia,line width=.6pt](28.000,22.000)--(28.000,125.000);
 \node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (28.000,134.000) {$0$};
@@ -1028,6 +1028,8 @@
 \fill[ambra](183.400,47.545) circle[radius=1.85pt];
 \fill[ambra](191.800,45.250) circle[radius=1.85pt];
 \fill[pianoTeorico](28.000,99.250) circle[radius=2.25pt];
+\node[anchor=center,text=pianoTeorico,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (67.900,39.510) {Initial target};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (156.100,104.400) {Collocation};
 \end{tikzpicture}}
 \expandafter\def\csname grafico@s36\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
@@ -1112,7 +1114,7 @@
 \expandafter\def\csname grafico@s38\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Loss for the hand network};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Annual hand network};
 \draw[griglia,line width=.75pt](2.000,27.125)--(202.000,27.125);
 \node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,41.875) {Initial fraction};
 \node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,41.875) {0.215606};
@@ -1120,7 +1122,7 @@
 \node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,71.625) {Equation};
 \node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,71.625) {0.00620349};
 \draw[griglia,line width=.75pt](2.000,86.625)--(202.000,86.625);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {Initial value};
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {Initial penalty};
 \node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,101.375) {0.00118297};
 \draw[griglia,line width=.75pt](2.000,116.375)--(202.000,116.375);
 \node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,131.125) {Total};
@@ -1189,7 +1191,9 @@
 \fill[ambra](28.000,73.500) circle[radius=2.25pt];
 \fill[azzurro](28.000,99.250) circle[radius=2.25pt];
 \fill[pianoTeorico](28.000,114.700) circle[radius=2.25pt];
-\node[anchor=center,text=azzurro,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (146.440,109.550) {$C=3$ in blue};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (48.160,38.480) {$C=1$};
+\node[anchor=center,text=azzurro,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (140.560,86.890) {$C=3$};
+\node[anchor=center,text=pianoTeorico,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (146.440,109.550) {$C=9$};
 \end{tikzpicture}}
 \expandafter\def\csname grafico@s41\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
@@ -1331,7 +1335,7 @@
 \expandafter\def\csname grafico@s46\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Coefficient $1-g-u$ in the error ODE};
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Hand network, coefficient $1-g-u$};
 \node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Years};
 \draw[griglia,line width=.6pt](28.000,22.000)--(28.000,125.000);
 \node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (28.000,134.000) {$0$};
@@ -1361,8 +1365,8 @@
 \expandafter\def\csname grafico@s47\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Upper bound for propagation to year 4};
-\node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Error first introduced at year s};
+\node[anchor=west,text=chiaro,font={\sffamily\fontsize{9.6}{11.2}\selectfont}] at (3.000,8.000) {Propagation factor bound $e^{4-s}$};
+\node[anchor=center,text=secondario,font={\sffamily\fontsize{9}{10.6}\selectfont}] at (112.000,152.000) {Time $s$ in years};
 \draw[griglia,line width=.6pt](28.000,22.000)--(28.000,125.000);
 \node[anchor=center,text=secondario,font={\sffamily\fontsize{8.2}{9.799999999999999}\selectfont}] at (28.000,134.000) {$0$};
 \draw[griglia,line width=.6pt](70.000,22.000)--(70.000,125.000);
@@ -1449,7 +1453,7 @@
 \expandafter\def\csname grafico@s51\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.2}{10.799999999999999}\selectfont}] at (102.000,9.000) {Gradient of a sum of squares};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{9.2}{10.799999999999999}\selectfont}] at (102.000,9.000) {Half the gradient of $J$};
 \fill[azzurro](9.000,54.000) rectangle (106.000,100.000);
 \node[anchor=center,text=azzurro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (57.500,142.000) {$D^T$};
 \fill[ambra](117.000,28.500) rectangle (126.000,125.500);
@@ -1758,18 +1762,21 @@
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
 \node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {A fourth week};
-\draw[griglia,line width=.75pt](2.000,27.125)--(202.000,27.125);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,41.875) {Last fitted date};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,41.875) {Week 3};
-\draw[griglia,line width=.75pt](2.000,56.875)--(202.000,56.875);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,71.625) {Prediction};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,71.625) {79.997560};
-\draw[griglia,line width=.75pt](2.000,86.625)--(202.000,86.625);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {Reference};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,101.375) {80.000000};
-\draw[griglia,line width=.75pt](2.000,116.375)--(202.000,116.375);
-\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,131.125) {Shortfall};
-\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,131.125) {0.002440};
+\draw[griglia,line width=.75pt](2.000,27.100)--(202.000,27.100);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,38.900) {Last fitted date};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,38.900) {Week 3};
+\draw[griglia,line width=.75pt](2.000,50.900)--(202.000,50.900);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,62.700) {Lecture 12};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,62.700) {79.997560};
+\draw[griglia,line width=.75pt](2.000,74.700)--(202.000,74.700);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,86.500) {Reference};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,86.500) {80.000000};
+\draw[griglia,line width=.75pt](2.000,98.500)--(202.000,98.500);
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,110.300) {Printed weights};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,110.300) {79.997573};
+\draw[griglia,line width=.75pt](2.000,122.300)--(202.000,122.300);
+\node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,134.100) {Reported error};
+\node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,134.100) {$-0.002440$};
 \end{tikzpicture}}
 \expandafter\def\csname grafico@s66\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
@@ -2061,7 +2068,7 @@
 \expandafter\def\csname grafico@s76\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {The same event on two clocks};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Annual and monthly units};
 \draw[griglia,line width=.75pt](2.000,27.100)--(202.000,27.100);
 \node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,38.900) {Quantity};
 \node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,38.900) {Years / months};
@@ -2115,7 +2122,7 @@
 \expandafter\def\csname grafico@s79\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
 \path[use as bounding box] (0,0) rectangle (204,158);
-\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {First year, fish};
+\node[anchor=center,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (102.000,10.000) {Year one, fish};
 \draw[griglia,line width=.75pt](2.000,27.125)--(202.000,27.125);
 \node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,41.875) {Observed};
 \node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,41.875) {282};
@@ -2123,7 +2130,7 @@
 \node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,71.625) {Reference};
 \node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,71.625) {285.220};
 \draw[griglia,line width=.75pt](2.000,86.625)--(202.000,86.625);
-\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {Count minus model};
+\node[anchor=west,text=azzurro,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,101.375) {Count minus reference};
 \node[anchor=east,text=chiaro,font={\sffamily\fontsize{10}{11.6}\selectfont}] at (199.000,101.375) {$-3.220$};
 \draw[griglia,line width=.75pt](2.000,116.375)--(202.000,116.375);
 \node[anchor=west,text=ambra,font={\sffamily\fontsize{9.3}{10.9}\selectfont}] at (5.000,131.125) {Capacity};
@@ -2230,7 +2237,7 @@
 \fill[azzurro](154.000,56.333) circle[radius=2.25pt];
 \fill[ambra](154.000,58.050) circle[radius=2.25pt];
 \node[anchor=center,text=azzurro,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (70.000,47.750) {Logistic};
-\node[anchor=center,text=ambra,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (154.000,96.160) {Line};
+\node[anchor=center,text=ambra,font={\sffamily\fontsize{8.8}{10.4}\selectfont}] at (172.060,96.160) {Line};
 \end{tikzpicture}}
 \expandafter\def\csname grafico@s83\endcsname{%
 \begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,line join=round,>=Latex,every node/.style={inner sep=0pt,outer sep=0pt}]
