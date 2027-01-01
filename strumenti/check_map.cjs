@@ -52,6 +52,37 @@ for(const m of map.modules){
     assert.deepEqual(find('ex '+n+':'+ex.num),[ex]);
   }
 }
+// A shared topic code can point to different pages and even different modules.
+const byTopic=new Map();
+function addPage(id,href){
+  if(!byTopic.has(id))byTopic.set(id,[]);
+  byTopic.get(id).push(href);
+}
+for(const m of map.modules){
+  for(const t of m.topics)addPage(t.id,m.root+'index.html#lezione/'+t.id);
+  m.slides.forEach((s,i)=>{
+    if(Array.isArray(s) && s[1])addPage(s[1],m.pdf+'#page='+(i+1));
+  });
+}
+let shared=0;
+for(const m of window.CORSO.modules){
+  for(const t of m.parts.flatMap(p=>p.lessons)){
+    if(byTopic.has(t.id))shared++;
+    for(let n=t.start;n<=t.end;n++)addPage(t.id,m.pdf+'#page='+n);
+  }
+  for(const r of find('','earlier',m.id)){
+    assert(r.more.some(([label,url])=>label==='Notes' && url===m.notes+'#page='+r.num));
+  }
+}
+assert.equal(shared,235);
+assert.equal(byTopic.size,726);
+for(const [id,pages] of byTopic){
+  assert.deepEqual(find(id).map(r=>r.href),pages,id);
+}
+assert.deepEqual(find(' m4.41 ','slide',3).map(r=>r.num),[28,29]);
+assert.deepEqual(find('M4.41','earlier',4).map(r=>r.num),[71,72]);
+assert.deepEqual(find('M4.41','earlier',3),[]);
+assert.deepEqual(find('M4.99'),[]);
 assert.deepEqual(find('2:60').map(r=>r.kind),['slide','earlier']);
 assert.equal(find('60','slide').length,10);
 assert.equal(find('3:101','earlier')[0].ids[0],3);
@@ -76,4 +107,4 @@ for(const [i,p] of map.paths.entries()){
     assert(map.forMeeting(step[2]).includes(p));
   }
 }
-console.log('Verified seven paths, public search, 1,219 slide addresses and 424 exercise pairs.');
+console.log('Verified seven paths, 726 topic codes, 1,219 slide addresses and 424 exercise pairs.');
