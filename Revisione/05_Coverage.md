@@ -12,7 +12,7 @@ At the [baseline](baseline.csv), the current course has 2,902 module pages and 6
 | 05 | Laplace transforms | 306 | 44 | 80 | 40 | [First reading](Modulo_05/README.md) · [E05](E05/README.md) · Q09 deferred |
 | 06 | Euler’s method, error and stability | 212 | 44 | 56 | 40 | [First reading](Modulo_06/README.md) · [E06](E06/README.md) · Q10 closed |
 | 07 | Physics-informed neural networks | 212 | 44 | 56 | 40 | [First reading](Modulo_07/README.md) · [E07](E07/README.md) |
-| 08 | Forward and inverse problems | 212 | 44 | 56 | 40 | Pending |
+| 08 | Forward and inverse problems | 212 | 44 | 56 | 40 | [Combined first and second readings](E08/README.md) |
 | 09 | Quantum computing from first principles | 212 | 44 | 56 | 40 | Pending |
 | 10 | A circuit for the logistic curve | 212 | 44 | 56 | 40 | Pending |
 | 11 | Models, transitions and notation | | | | | Pending |

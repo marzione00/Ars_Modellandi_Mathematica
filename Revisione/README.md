@@ -1,6 +1,6 @@
 # Course review
 
-The [second editorial reading](E00/README.md) starts from the edition after Module 07. The [Laplace pilot](E05/README.md), [complex numbers](E01/README.md), [first-order methods](E02/README.md), [Riccati equations and oscillations](E03/README.md), [linear systems](E04/README.md), [Euler’s method](E06/README.md) and [physics-informed neural networks](E07/README.md) give the current page pairs, answers and changes to the exercises. The registers below preserve the first reading.
+The [second editorial reading](E00/README.md) starts from the edition after Module 07. The [Laplace pilot](E05/README.md), [complex numbers](E01/README.md), [first-order methods](E02/README.md), [Riccati equations and oscillations](E03/README.md), [linear systems](E04/README.md), [Euler’s method](E06/README.md), [physics-informed neural networks](E07/README.md) and [inverse problems](E08/README.md) give the current page pairs, answers and changes to the exercises. The registers below preserve the first reading.
 
 The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/7b505d50b97478c49a4127d2df0a8ea6dcb0ea69) is the reference for page numbers and findings. Keep the published course usable during the review. Each module has its own change set. Issues that affect more than one module stay visible here until the relevant material has been compared.
 
@@ -25,6 +25,8 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 - **05** · [Laplace transforms](Modulo_05/README.md), with [paired pages](Modulo_05/pages.md), [80 questions](Modulo_05/topics.md) and meetings 9–10. The historical example pagination remains under Q09.
 - **06** · [Euler’s method, error and stability](Modulo_06/README.md), with [128 paired pages](Modulo_06/pages.md), [56 questions](Modulo_06/topics.md) and meeting 11. The original Lecture 11 pages were recovered in lot 07.
 - **07** · [Physics-informed neural networks](Modulo_07/README.md), with [128 page pairs](Modulo_07/pages.md), [56 study questions](Modulo_07/topics.md), meeting 12 and a repeat of all fifteen annual fits.
+
+- **08** · [Forward and inverse problems](E08/README.md), with [128 page pairs](E08/pages.md), [56 study questions](E08/topics.md), meeting 13, [four predictions](Confronti/inverse.md) and [checks between modules](Confronti/README.md).
 
 ## Reproducing the baseline
 
