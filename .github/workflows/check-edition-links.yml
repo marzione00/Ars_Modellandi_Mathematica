@@ -1,0 +1,57 @@
+name: Check study links and state reconstruction
+on:
+  push:
+    branches: [review/edition-browser-checks]
+    paths: ['.github/workflows/check-edition-links.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: a3aa111d3b96fa2efca80c57e182015013b95216
+      - name: Install test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install -q playwright==1.56.0 pymupdf==1.26.7 numpy==2.3.5 scipy==1.17.0
+          echo "CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          google-chrome --version
+      - name: Compare the release with a fresh build of the source archive
+        run: |
+          cp Sorgenti.zip "$RUNNER_TEMP/distribution.zip"
+          python strumenti/pacchetto.py
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import os
+          with ZipFile(Path(os.environ["RUNNER_TEMP"])/'distribution.zip') as a, ZipFile('Sorgenti.zip') as b:
+              assert a.testzip() is None
+              assert a.namelist()==b.namelist()
+              for name in a.namelist():
+                  assert a.read(name)==b.read(name)==Path(name).read_bytes(),name
+              print(len(a.namelist()),'files agree with both the distribution and a clean build')
+          PY
+          cp "$RUNNER_TEMP/distribution.zip" Sorgenti.zip
+          python strumenti/prepara_sito.py "$RUNNER_TEMP/course"
+      - name: Test every topic code and the course map
+        if: success() || failure()
+        run: |
+          node strumenti/check_map.cjs
+          python strumenti/check_map.py "$RUNNER_TEMP/course"
+      - name: Test the qubit controls and all 6561 input columns
+        if: success() || failure()
+        run: python Corso/09/sito/check_site.py
+      - name: Check signed errors, phase and angle controls
+        if: success() || failure()
+        run: python Revisione/Confronti/check_transitions.py "$RUNNER_TEMP/course"
+      - name: Check every module, PDF, guide and archive
+        if: success() || failure()
+        run: python -u strumenti/controlla.py --pdf
