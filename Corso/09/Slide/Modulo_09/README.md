@@ -22,11 +22,11 @@ Q9 identifies a lecture topic and E9 a board problem. The left column opens the 
 | Question | Topic | Role | Slides | Notes | Exercise | Solution |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Q9.09](../../index.html#lezione/Q9.09) | A second measurement | Worked example | [19–20](Modulo_09_en.pdf#page=19) | [19](Modulo_09_notes_en.pdf#page=19) | [9](AMM_09_Practice.pdf#page=7) | [9](AMM_09_Solutions.pdf#page=7) |
-| [Q9.10](../../index.html#lezione/Q9.10) | Repeat or restart | Worked example | [21–22](Modulo_09_en.pdf#page=21) | [21](Modulo_09_notes_en.pdf#page=21) | [10](AMM_09_Practice.pdf#page=7) | [10](AMM_09_Solutions.pdf#page=7) |
+| [Q9.10](../../index.html#lezione/Q9.10) | Immediate and fresh readings | Worked example | [21–22](Modulo_09_en.pdf#page=21) | [21](Modulo_09_notes_en.pdf#page=21) | [10](AMM_09_Practice.pdf#page=7) | [10](AMM_09_Solutions.pdf#page=7) |
 | [Q9.11](../../index.html#lezione/Q9.11) | Agreement | Worked example | [23–24](Modulo_09_en.pdf#page=23) | [23](Modulo_09_notes_en.pdf#page=23) | [11](AMM_09_Practice.pdf#page=8) | [11](AMM_09_Solutions.pdf#page=8) |
 | [Q9.12](../../index.html#lezione/Q9.12) | Counting ones | Worked example | [25–26](Modulo_09_en.pdf#page=25) | [25](Modulo_09_notes_en.pdf#page=25) | [12](AMM_09_Practice.pdf#page=8) | [12](AMM_09_Solutions.pdf#page=8) |
 | [Q9.13](../../index.html#lezione/Q9.13) | Sampling uncertainty | Core | [27–28](Modulo_09_en.pdf#page=27) | [27](Modulo_09_notes_en.pdf#page=27) | [13](AMM_09_Practice.pdf#page=9) | [13](AMM_09_Solutions.pdf#page=9) |
-| [Q9.14](../../index.html#lezione/Q9.14) | A simulated record | Worked example | [29–30](Modulo_09_en.pdf#page=29) | [29](Modulo_09_notes_en.pdf#page=29) | [14](AMM_09_Practice.pdf#page=9) | [14](AMM_09_Solutions.pdf#page=9) |
+| [Q9.14](../../index.html#lezione/Q9.14) | Simulated counts | Worked example | [29–30](Modulo_09_en.pdf#page=29) | [29](Modulo_09_notes_en.pdf#page=29) | [14](AMM_09_Practice.pdf#page=9) | [14](AMM_09_Solutions.pdf#page=9) |
 | [Q9.15](../../index.html#lezione/Q9.15) | Dependence and precision | Worked example | [31–32](Modulo_09_en.pdf#page=31) | [31](Modulo_09_notes_en.pdf#page=31) | [15](AMM_09_Practice.pdf#page=10) | [15](AMM_09_Solutions.pdf#page=10) |
 | [Q9.16](../../index.html#lezione/Q9.16) | The two signs | Extension | [33–34](Modulo_09_en.pdf#page=33) | [33](Modulo_09_notes_en.pdf#page=33) | [16](AMM_09_Practice.pdf#page=10) | [16](AMM_09_Solutions.pdf#page=10) |
 
@@ -41,7 +41,7 @@ Q9 identifies a lecture topic and E9 a board problem. The left column opens the 
 | [Q9.21](../../index.html#lezione/Q9.21) | Sum and difference | Circuit | [43–44](Modulo_09_en.pdf#page=43) | [43](Modulo_09_notes_en.pdf#page=43) | [21](AMM_09_Practice.pdf#page=13) | [21](AMM_09_Solutions.pdf#page=13) |
 | [Q9.22](../../index.html#lezione/Q9.22) | The inverse of H | Worked example | [45–46](Modulo_09_en.pdf#page=45) | [45](Modulo_09_notes_en.pdf#page=45) | [22](AMM_09_Practice.pdf#page=13) | [22](AMM_09_Solutions.pdf#page=13) |
 | [Q9.23](../../index.html#lezione/Q9.23) | Gate order | Circuit | [47–48](Modulo_09_en.pdf#page=47) | [47](Modulo_09_notes_en.pdf#page=47) | [23](AMM_09_Practice.pdf#page=14) | [23](AMM_09_Solutions.pdf#page=14) |
-| [Q9.24](../../index.html#lezione/Q9.24) | The inverse phase gate | Circuit | [49–50](Modulo_09_en.pdf#page=49) | [49](Modulo_09_notes_en.pdf#page=49) | [24](AMM_09_Practice.pdf#page=14) | [24](AMM_09_Solutions.pdf#page=14) |
+| [Q9.24](../../index.html#lezione/Q9.24) | Reversing a circuit | Circuit | [49–50](Modulo_09_en.pdf#page=49) | [49](Modulo_09_notes_en.pdf#page=49) | [24](AMM_09_Practice.pdf#page=14) | [24](AMM_09_Solutions.pdf#page=14) |
 
 ## Interference in a circuit
 
@@ -63,7 +63,7 @@ Q9 identifies a lecture topic and E9 a board problem. The left column opens the 
 | [Q9.33](../../index.html#lezione/Q9.33) | Three settings | Worked example | [68–69](Modulo_09_en.pdf#page=68) | [68](Modulo_09_notes_en.pdf#page=68) | [33](AMM_09_Practice.pdf#page=19) | [33](AMM_09_Solutions.pdf#page=19) |
 | [Q9.34](../../index.html#lezione/Q9.34) | Reconstructing a state | Extension | [70–71](Modulo_09_en.pdf#page=70) | [70](Modulo_09_notes_en.pdf#page=70) | [34](AMM_09_Practice.pdf#page=19) | [34](AMM_09_Solutions.pdf#page=19) |
 | [Q9.35](../../index.html#lezione/Q9.35) | The Bloch sphere | Worked example | [72–73](Modulo_09_en.pdf#page=72) | [72](Modulo_09_notes_en.pdf#page=72) | [35](AMM_09_Practice.pdf#page=20) | [35](AMM_09_Solutions.pdf#page=20) |
-| [Q9.36](../../index.html#lezione/Q9.36) | Finite observations | Core | [74–75](Modulo_09_en.pdf#page=74) | [74](Modulo_09_notes_en.pdf#page=74) | [36](AMM_09_Practice.pdf#page=20) | [36](AMM_09_Solutions.pdf#page=20) |
+| [Q9.36](../../index.html#lezione/Q9.36) | Sampling and phase | Core | [74–75](Modulo_09_en.pdf#page=74) | [74](Modulo_09_notes_en.pdf#page=74) | [36](AMM_09_Practice.pdf#page=20) | [36](AMM_09_Solutions.pdf#page=20) |
 | [Q9.37](../../index.html#lezione/Q9.37) | A real rotation | Circuit | [76–77](Modulo_09_en.pdf#page=76) | [76](Modulo_09_notes_en.pdf#page=76) | [37](AMM_09_Practice.pdf#page=21) | [37](AMM_09_Solutions.pdf#page=21) |
 | [Q9.38](../../index.html#lezione/Q9.38) | Stock as a probability | Core | [78–79](Modulo_09_en.pdf#page=78) | [78](Modulo_09_notes_en.pdf#page=78) | [38](AMM_09_Practice.pdf#page=21) | [38](AMM_09_Solutions.pdf#page=21) |
 | [Q9.39](../../index.html#lezione/Q9.39) | Precision in fish | Core | [80–81](Modulo_09_en.pdf#page=80) | [80](Modulo_09_notes_en.pdf#page=80) | [39](AMM_09_Practice.pdf#page=22) | [39](AMM_09_Solutions.pdf#page=22) |
@@ -77,11 +77,11 @@ Q9 identifies a lecture topic and E9 a board problem. The left column opens the 
 | [E9.05](../../index.html#lezione/E9.05) | Normalising a pair | Problem class | [85](Modulo_09_en.pdf#page=85) | [85](Modulo_09_notes_en.pdf#page=85) | [5](AMM_09_Practice.pdf#page=5) | [5](AMM_09_Solutions.pdf#page=5) |
 | [E9.07](../../index.html#lezione/E9.07) | Four real columns | Problem class | [86](Modulo_09_en.pdf#page=86) | [86](Modulo_09_notes_en.pdf#page=86) | [7](AMM_09_Practice.pdf#page=6) | [7](AMM_09_Solutions.pdf#page=6) |
 | [E9.08](../../index.html#lezione/E9.08) | Removing a phase | Problem class | [87](Modulo_09_en.pdf#page=87) | [87](Modulo_09_notes_en.pdf#page=87) | [8](AMM_09_Practice.pdf#page=6) | [8](AMM_09_Solutions.pdf#page=6) |
-| [E9.11](../../index.html#lezione/E9.11) | Agreement without independence | Problem class | [88](Modulo_09_en.pdf#page=88) | [88](Modulo_09_notes_en.pdf#page=88) | [11](AMM_09_Practice.pdf#page=8) | [11](AMM_09_Solutions.pdf#page=8) |
+| [E9.11](../../index.html#lezione/E9.11) | Agreement under three protocols | Problem class | [88](Modulo_09_en.pdf#page=88) | [88](Modulo_09_notes_en.pdf#page=88) | [11](AMM_09_Practice.pdf#page=8) | [11](AMM_09_Solutions.pdf#page=8) |
 | [E9.12](../../index.html#lezione/E9.12) | Exactly one success | Problem class | [89](Modulo_09_en.pdf#page=89) | [89](Modulo_09_notes_en.pdf#page=89) | [12](AMM_09_Practice.pdf#page=8) | [12](AMM_09_Solutions.pdf#page=8) |
 | [E9.15](../../index.html#lezione/E9.15) | One preparation read repeatedly | Problem class | [90](Modulo_09_en.pdf#page=90) | [90](Modulo_09_notes_en.pdf#page=90) | [15](AMM_09_Practice.pdf#page=10) | [15](AMM_09_Solutions.pdf#page=10) |
 | [E9.18](../../index.html#lezione/E9.18) | Two unit columns | Problem class | [91](Modulo_09_en.pdf#page=91) | [91](Modulo_09_notes_en.pdf#page=91) | [18](AMM_09_Practice.pdf#page=11) | [18](AMM_09_Solutions.pdf#page=11) |
-| [E9.20](../../index.html#lezione/E9.20) | Relative or global? | Problem class | [92](Modulo_09_en.pdf#page=92) | [92](Modulo_09_notes_en.pdf#page=92) | [20](AMM_09_Practice.pdf#page=12) | [20](AMM_09_Solutions.pdf#page=12) |
+| [E9.20](../../index.html#lezione/E9.20) | Global and relative signs | Problem class | [92](Modulo_09_en.pdf#page=92) | [92](Modulo_09_notes_en.pdf#page=92) | [20](AMM_09_Practice.pdf#page=12) | [20](AMM_09_Solutions.pdf#page=12) |
 | [E9.21](../../index.html#lezione/E9.21) | Unequal amplitudes | Problem class | [93](Modulo_09_en.pdf#page=93) | [93](Modulo_09_notes_en.pdf#page=93) | [21](AMM_09_Practice.pdf#page=13) | [21](AMM_09_Solutions.pdf#page=13) |
 | [E9.23](../../index.html#lezione/E9.23) | Order visible at the detector | Problem class | [94](Modulo_09_en.pdf#page=94) | [94](Modulo_09_notes_en.pdf#page=94) | [23](AMM_09_Practice.pdf#page=14) | [23](AMM_09_Solutions.pdf#page=14) |
 | [E9.26](../../index.html#lezione/E9.26) | An inserted phase flip | Problem class | [95](Modulo_09_en.pdf#page=95) | [95](Modulo_09_notes_en.pdf#page=95) | [26](AMM_09_Practice.pdf#page=15) | [26](AMM_09_Solutions.pdf#page=15) |

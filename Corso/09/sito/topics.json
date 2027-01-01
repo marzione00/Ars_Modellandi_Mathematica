@@ -155,7 +155,7 @@
   {
     "id": "Q9.10",
     "group": 2,
-    "title": "Repeat or restart",
+    "title": "Immediate and fresh readings",
     "page": 21,
     "end": 22,
     "figure": 21,
@@ -223,7 +223,7 @@
   {
     "id": "Q9.14",
     "group": 2,
-    "title": "A simulated record",
+    "title": "Simulated counts",
     "page": 29,
     "end": 30,
     "figure": 29,
@@ -393,7 +393,7 @@
   {
     "id": "Q9.24",
     "group": 3,
-    "title": "The inverse phase gate",
+    "title": "Reversing a circuit",
     "page": 49,
     "end": 50,
     "figure": 50,
@@ -598,7 +598,7 @@
   {
     "id": "Q9.36",
     "group": 5,
-    "title": "Finite observations",
+    "title": "Sampling and phase",
     "page": 74,
     "end": 75,
     "figure": 75,
@@ -747,7 +747,7 @@
   {
     "id": "E9.11",
     "group": 6,
-    "title": "Agreement without independence",
+    "title": "Agreement under three protocols",
     "page": 88,
     "end": 88,
     "figure": 88,
@@ -811,7 +811,7 @@
   {
     "id": "E9.20",
     "group": 6,
-    "title": "Relative or global?",
+    "title": "Global and relative signs",
     "page": 92,
     "end": 92,
     "figure": 92,
