@@ -18,8 +18,8 @@
 <figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
 <nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
 <noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
-<section id="route"><div class="over">TEACHING ROUTE</div><h2>When does the choice of variable matter?</h2>
-<p>Two lakes have the same carrying capacity and supply the same catch. A known equilibrium helps us predict the date of recovery or depletion. In the oscillator, the free modes tell us which trial functions will fail.</p>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>From a stock threshold to a sampling problem</h2>
+<p>A quota of 80 fish per year puts the two lakes on opposite sides of a threshold. Use the equilibrium at 200 fish to calculate both trajectories. In the oscillator experiment a position sensor repeatedly records zero. Compare its readings with the velocity at the same instants.</p>
 <div class="steps">
 <a href="#lezione/M4.01"><b>03.1</b><span>Riccati equations and fishing quotas</span><em>3–29</em></a>
 <a href="#lezione/M4.29"><b>03.2</b><span>Homogeneous equations and scale</span><em>30–51</em></a>
@@ -31,9 +31,9 @@
 <nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
 <section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
 <div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
-<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<input type="search" placeholder="Topic, code or E6" id="search" aria-label="Topic, code or E6"></div>
 <p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
-<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Quotas, beats and damping</h2>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Fishing quotas, oscillations and seedling counts</h2>
 <nav class="small" aria-label="Class experiments"><a href="../../index.html#lab/5">Experiment 05 · Harvest thresholds</a><a href="../../index.html#lab/6">Experiment 06 · Sampling resonance</a><a href="../../index.html#oscillator">The oscillator across modules</a></nav>
 <h3>1. Two fishing policies</h3>
 <p>For a stock N the lake produces 0.6N − 0.001N² fish per year. Compare a quota of 80 fish per year with a catch of 0.32N per year. The catches agree at 250 fish. Try 199 and 201 next. The calculation stops fishing as soon as the stock reaches zero.</p>
@@ -48,24 +48,40 @@
 <p id="verdict" aria-live="polite"></p>
 <details><summary>Derive the time to depletion</summary><p>The ratio (N − 200)/(400 − N) grows in magnitude by exp(0.2t). For 0 &lt; N₀ &lt; 200 it reaches −1/2 at t = 5 ln[(400 − N₀)/(2(200 − N₀))]. As the starting stock tends to 200 from below, the depletion time tends to infinity.</p></details>
 <nav class="small"><a href="#lezione/M4.27">Threshold</a><a href="#lezione/E3.09">Recovery</a><a href="#lezione/E3.10">Depletion</a></nav>
-<h3>2. Which measurement reveals resonance?</h3>
+<h3>A survey at year five</h3>
+<p>For this separate test, fix the starting stock at 250 fish. The two policies predict 295.07 and 271.95 fish after five years. Adjust the survey reading and its absolute error bound. The comparison uses the unrounded forecasts.</p>
+<div class="controls inputs"><label>Fish counted <input id="counted" type="range" min="250" max="315" step="1" value="280"><output id="observed" for="counted"></output></label>
+<label>Error bound in fish <input id="tolerance" type="range" min="0" max="30" step="1" value="10"><output id="margin" for="tolerance"></output></label></div>
+<nav class="small" aria-label="Survey readings"><button id="sample">Slide 29 · 280 ± 10</button><button id="narrow">284 ± 12</button><button id="wide">284 ± 13</button></nav>
+<p id="fit" aria-live="polite"></p>
+<details><summary>Rounding near the lower bound</summary><p>For 284 ± 12 the interval starts at 272. The proportional model predicts about 271.9525 fish. Rounding to 272 before comparison would admit a forecast outside the interval. With a bound of 13 the lower endpoint becomes 271 and both predictions fit.</p></details>
+<h3>2. Position and velocity near resonance</h3>
 <p>Both motions solve x″ + 4x = cos(νt) from x = v = 0. The natural period is π. One drive has frequency 2. Choose the other frequency and the number of natural periods. At ten periods compare displacement, velocity and energy.</p>
 <div class="controls inputs"><label>Drive ν <input type="range" id="nu" min="1" max="3" step="0.01" value="1.8"><output id="frequency" for="nu"></output></label>
 <label>Periods <input type="range" id="periods" min="0" max="20" step="0.05" value="10"><output id="cycles" for="periods"></output></label></div>
-<nav class="small"><button id="early">Short record · 1.9π</button><button id="half">Half period</button><button id="shift">Shift by π/4</button><button id="beat">Ten periods</button><button id="tune">Exact resonance</button></nav>
+<nav class="small"><button id="early">Short record · 1.9π</button><button id="half">Half period</button><button id="shift">W06 · 3π/4</button><button id="beat">Ten periods</button><button id="later">Ten periods + π/4</button><button id="tune">Exact resonance</button></nav>
 <p id="clock"></p>
 <table><thead><tr><th>Drive</th><th>Position</th><th>Velocity</th><th>Energy</th></tr></thead>
 <tbody><tr><td id="dr"></td><td id="x1"></td><td id="v1"></td><td id="e1"></td></tr><tr><td>2.00</td><td id="x2"></td><td id="v2"></td><td id="e2"></td></tr></tbody></table>
 <p id="comparison" aria-live="polite"></p>
-<details><summary>Why the calculation works at ν = 2</summary><p>For a = (ν + 2)/2 and b = (ν − 2)/2, write the displacement as t sin(at) sinc(bt)/(ν + 2). Here sinc(z) = sin(z)/z with sinc(0) = 1. This expression has a finite value at resonance and avoids subtracting two nearly equal cosines.</p></details>
+<details><summary>The limit at ν = 2</summary><p>For a = (ν + 2)/2 and b = (ν − 2)/2, write the displacement as t sin(at) sinc(bt)/(ν + 2). Here sinc(z) = sin(z)/z with sinc(0) = 1. This expression has a finite value at resonance and avoids subtracting two nearly equal cosines.</p></details>
 <nav class="small"><a href="#lezione/M3.39">Pure resonance</a><a href="#lezione/M3.55">Work per cycle</a><a href="#lezione/E3.36">Exercise 36</a></nav>
-<h3>3. Where is the peak response?</h3>
+<h3>3. Peak frequency and free oscillation</h3>
 <p>Introduce damping in x″ + 2γx′ + 4x = cos(νt). Compare the frequency of free oscillation with the driving frequency that maximises the periodic displacement.</p>
 <div class="controls inputs"><label>Damping γ <input type="range" id="gamma" min="0.05" max="2.5" step="0.05" value="1"><output id="damping" for="gamma"></output></label></div>
 <table><thead><tr><th>Undamped</th><th>Free damped</th><th>Peak frequency</th><th>Peak amplitude</th></tr></thead>
 <tbody><tr><td>2.000</td><td id="free"></td><td id="peak"></td><td id="gain"></td></tr></tbody></table>
 <p id="decision" aria-live="polite"></p>
-<nav class="small"><a href="#lezione/M3.57">Derivation</a><a href="Laboratorio/oscillations.py" download>Python laboratory</a><a href="Laboratorio/results.txt">Sample output</a></nav></section>
+<nav class="small"><a href="#lezione/M3.57">Peak frequency</a></nav>
+<h3>4. Seedling counts and monthly flows</h3>
+<p>At sowing the seedling count is zero. Germination supplies 300 exp(−0.4t) seedlings per month. Choose the monthly exit rate k and find the peak by balancing arrivals and exits. On slide 75, locate the intersection of each exit curve with the arrival curve.</p>
+<div class="controls inputs"><label>Exit rate per month <input id="exitRate" type="range" min="0" max="1" step="0.01" value="0.40"><output id="rateValue" for="exitRate"></output></label></div>
+<nav class="small" aria-label="Seedling exit rates"><button data-rate="0">No exits</button><button data-rate="0.4">Equal rates · 0.4</button><button data-rate="0.6">Faster exits · 0.6</button></nav>
+<table aria-label="Peak seedling count"><thead><tr><th>Months to peak</th><th>Seedlings</th><th>Arrivals per month</th><th>Exits per month</th></tr></thead>
+<tbody><tr><td id="peakTime"></td><td id="seedCount"></td><td id="arrivals"></td><td id="exits"></td></tr></tbody></table>
+<p id="balance" aria-live="polite"></p>
+<details><summary>Peak time from the balance equation</summary><p>At a stationary point kL = 300 exp(−0.4t). For k positive and different from 0.4 this gives t = ln(k/0.4)/(k − 0.4). At equal rates L = 300t exp(−0.4t), so the maximum occurs at 2.5 months. The derivative of the input is negative, hence the second derivative of L is negative at a stationary point.</p></details>
+<nav class="small"><a href="#lezione/M3.53">Seedling peaks</a><a href="Laboratorio/oscillations.py" download>Python laboratory</a><a href="Laboratorio/results.txt">Sample output</a></nav></section>
 </main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 03</div>
 <nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/archivio/README.md">Source history</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://encyclopediaofmath.org/wiki/Riccati_equation">Riccati equations</a><a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-ii-second-order-constant-coefficient-linear-equations/pure-resonance/">MIT, Pure Resonance</a></nav>
 </footer></body></html>

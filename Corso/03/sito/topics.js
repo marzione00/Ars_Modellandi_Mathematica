@@ -8,8 +8,8 @@ const topics = [
   "figure": 4,
   "tag": "Worked example",
   "exercise": 1,
-  "question": "At what stocks does 0.6N − 0.001N² equal a quota of 80 fish per year?",
-  "answer": "The net rate is 0.001(N − 200)(400 − N). Recruitment exactly meets the quota at 200 and 400 fish. Between those stocks the lake gains fish.",
+  "question": "With recruitment G(N) = 0.6N − 0.001N² and annual catch 80, which lake initially gains fish if the stocks are 150 and 250?",
+  "answer": "The net rate is 0.001(N − 200)(400 − N). The lake with 150 loses 12.5 fish per year initially. The one with 250 gains 7.5. The equilibrium at 200 separates these two behaviours.",
   "keys": [
    "402",
    "403"
@@ -25,8 +25,8 @@ const topics = [
   "figure": 6,
   "tag": "Core",
   "exercise": 2,
-  "question": "Why do two lakes with K = 600 have different fishing thresholds?",
-  "answer": "The scaled quota h = H/(rK) is 0.16 for r = 1 and H = 96, but 2/9 for r = 0.6 and H = 80. The fraction of peak recruitment removed is 4h. The lower equilibria are 120 and 200 fish respectively.",
+  "question": "For G(N) = rN(1 − N/600), what fractions of peak recruitment do (r,H) = (1,96) and (0.6,80) remove?",
+  "answer": "Peak recruitment is 150r fish per year. The fractions are 96/150 = 0.64 and 80/90 = 8/9. In the scaled equation the quotas are one quarter of those fractions.",
   "keys": [
    "calibration",
    "divide"
@@ -42,8 +42,8 @@ const topics = [
   "figure": 8,
   "tag": "Core",
   "exercise": 3,
-  "question": "What happens when the initial value lies on the reference solution?",
-  "answer": "The reciprocal difference is undefined. Uniqueness gives the reference solution itself.",
+  "question": "For the Riccati equation y′ = ay² + by + c with continuous coefficients, which solution is lost in setting u = 1/(y − p) for a known solution p?",
+  "answer": "At y = p the denominator is zero. If the two initial values agree, local uniqueness gives y = p throughout their common interval. A different solution cannot cross p there.",
   "keys": [
    "427",
    "428"
@@ -59,8 +59,8 @@ const topics = [
   "figure": 10,
   "tag": "Worked example",
   "exercise": 4,
-  "question": "Which constant solution corresponds to u = −1/3 when y = 1 + 1/u?",
-  "answer": "It gives y = −2. The other constant solution y = 1 must be included separately.",
+  "question": "For xy′ = (y − 1)(y + 2) on x > 0, which equilibrium has a finite value of u = 1/(y − 1)?",
+  "answer": "The equilibrium y = −2 gives u = −1/3 and satisfies xu′ + 3u = −1. The equilibrium y = 1 must be included separately.",
   "keys": [
    "429",
    "430"
@@ -92,8 +92,8 @@ const topics = [
   "figure": 13,
   "tag": "Worked example",
   "exercise": 5,
-  "question": "When does the solution starting at 3 diverge for y′ = (y − 1)²?",
-  "answer": "The reciprocal difference starts at 1/2 and declines at unit speed. It reaches zero at t = 1/2.",
+  "question": "When does the solution of y′ = (y − 1)² with y(0) = 3 become unbounded?",
+  "answer": "The reciprocal difference 1/(y − 1) starts at 1/2 and falls at unit speed. It reaches zero at t = 1/2. The maximal interval through zero ends there.",
   "keys": [
    "432",
    "433"
@@ -109,8 +109,8 @@ const topics = [
   "figure": 15,
   "tag": "Worked example",
   "exercise": 6,
-  "question": "For y′ = y² + 2y/x + 2/x², why is the integrating factor one after subtracting −1/x?",
-  "answer": "With the reference −1/x the coefficient is 2(−1/x) + 2/x = 0. Hence u′ = −1, so u = C − x.",
+  "question": "For y′ = y² + 2y/x + 2/x² and p = −1/x, what equation does u = 1/(y − p) satisfy on x > 0?",
+  "answer": "The coefficient 2p + 2/x vanishes. For z = y − p, subtraction leaves z′ = z². Thus u′ = −1 and u = C − x.",
   "keys": [
    "434",
    "435"
@@ -126,8 +126,8 @@ const topics = [
   "figure": 16,
   "tag": "Worked example",
   "exercise": 6,
-  "question": "What slope does y = −1/x + 1/(2 − x) have at (1, 0)?",
-  "answer": "The derivative is 1/x² + 1/(2 − x)². At 1 it equals 2. Substituting y = 0 into the original rate gives the same value.",
+  "question": "Does y = −1/x + 1/(2 − x) have the slope required by y′ = y² + 2y/x + 2/x² at (1, 0)?",
+  "answer": "Differentiation gives 1/x² + 1/(2 − x)². At x = 1 this is 2. Substitution of x = 1 and y = 0 into the field gives 2 as well.",
   "keys": [
    "436"
   ],
@@ -159,8 +159,8 @@ const topics = [
   "figure": 19,
   "tag": "Extension",
   "exercise": 7,
-  "question": "For y′ = y² − 1, how long does the solution starting at 2 last?",
-  "answer": "The transformed solution is −1/2 + 3 exp(−2t)/2. Its first zero gives t = ln(3)/2, about 0.549.",
+  "question": "For y′ = y² − 1 with y(0) = 2, when does the solution first diverge?",
+  "answer": "The reciprocal 1/(y − 1) equals −1/2 + 3 exp(−2t)/2. Its first zero occurs at (ln 3)/2 ≈ 0.549.",
   "keys": [
    "439"
   ],
@@ -175,8 +175,8 @@ const topics = [
   "figure": 21,
   "tag": "Extension",
   "exercise": 8,
-  "question": "Why can a lake support 700 fish with a natural capacity of 600?",
-  "answer": "At 700, natural change is −70 fish per year. The annual inflow of 70 balances the loss at the new equilibrium.",
+  "question": "With natural growth G(N) = 0.6N(1 − N/600) fish per year and no catch, what annual inflow sustains 700 fish?",
+  "answer": "At 700 fish the natural change is −70 fish per year. An inflow of 70 balances this loss. The carrying capacity of 600 describes the population in the absence of an external supply.",
   "keys": [
    "445",
    "446"
@@ -192,8 +192,8 @@ const topics = [
   "figure": 23,
   "tag": "Worked example",
   "exercise": 9,
-  "question": "With N′ = 0.001(N − 200)(400 − N), what changes if a census counts 199 fish instead of 200?",
-  "answer": "A stock of 199 lies below the unstable threshold. The fixed catch then exceeds natural recruitment, so the deterministic path declines further.",
+  "question": "For N′ = 0.001(N − 200)(400 − N), can a reading of 200 ± 1 fish determine whether the stock will recover?",
+  "answer": "At 199 the stock declines, at 200 it remains constant and at 201 it grows towards 400. The reading permits all three cases.",
   "keys": [
    "447",
    "448"
@@ -209,8 +209,8 @@ const topics = [
   "figure": 25,
   "tag": "Worked example",
   "exercise": 10,
-  "question": "For N′ = 0.6N − 0.001N² − 80 starting at 150 fish, why is the tangent estimate of 12 years too long?",
-  "answer": "Recruitment falls as the stock falls, increasing the net loss. The exact depletion time is 5 ln(5/2), about 4.58 years.",
+  "question": "Starting at 150 fish with N′ = 0.6N − 0.001N² − 80, why does extrapolating the initial loss overestimate the time to depletion?",
+  "answer": "At 150 the loss is 12.5 fish per year. As the stock falls, recruitment decreases and the loss grows. The tangent reaches zero at 12 years. The actual stock reaches zero after 5 ln(5/2) ≈ 4.58 years.",
   "keys": [
    "449",
    "450"
@@ -226,8 +226,8 @@ const topics = [
   "figure": 27,
   "tag": "Extension",
   "exercise": 11,
-  "question": "How long does a fall from 350 to 250 fish take when N′ = −ε − 0.001(N − 300)² and ε > 0?",
-  "answer": "With a quota 90 + ε and a positive excess ε, the passage from 350 down to 250 takes 2 arctan(50√(0.001/ε))/√(0.001ε) years. The time diverges as ε approaches zero.",
+  "question": "In N′ = −ε − 0.001(N − 300)², what is the leading dependence of the time from 350 down to 250 fish on small positive ε?",
+  "answer": "The integral gives 2 arctan(50√(0.001/ε))/√(0.001ε) years. As ε tends to zero the arctangent tends to π/2. Dividing a small excess quota by four approximately doubles the passage time.",
   "keys": [
    "critical",
    "bottleneck"
@@ -243,8 +243,8 @@ const topics = [
   "figure": 29,
   "tag": "Worked example",
   "exercise": 12,
-  "question": "At 250 fish both a fixed quota of 80 and a catch of 0.32N remove 80 fish per year. What would a survey five years later show?",
-  "answer": "With annual recruitment 0.6N − 0.001N² the initial net rate is 7.5 under both rules. Five years later the stocks are about 295 and 272. The catches are 80 and about 87 fish per year.",
+  "question": "From 250 fish the five-year forecasts are 295.07 under a fixed quota and 271.95 under proportional harvesting. Which forecast fits 280 ± 10 fish?",
+  "answer": "The interval [270, 290] contains only 271.95. At 284 ± 12 the interval becomes [272, 296]. The proportional forecast falls just below the lower endpoint. Compare the unrounded forecasts with the bounds.",
   "keys": [
    "471",
    "472"
@@ -288,14 +288,14 @@ const topics = [
  {
   "id": "M4.31",
   "group": 2,
-  "title": "What a square loses",
+  "title": "Sign of the reconstructed solution",
   "page": 34,
   "end": 34,
   "figure": 34,
   "tag": "Worked example",
   "exercise": 14,
-  "question": "Can transformed observations of 4 + (y/x)² identify the sign of y?",
-  "answer": "The sign disappears in the square. A signed original observation or initial value is needed to choose the branch.",
+  "question": "Both y = x√(5x − 4) and its negative give 4 + (y/x)² = 5x for x > 4/5. Which measurement selects a branch?",
+  "answer": "Measure the sign of y at one point. At x = 1 the two values are +1 and −1. A solution cannot cross zero because the original equation 2xyy′ = 4x² + 3y² fails there.",
   "keys": [
    "455"
   ],
@@ -310,8 +310,8 @@ const topics = [
   "figure": 36,
   "tag": "Worked example",
   "exercise": 15,
-  "question": "Where does the solution of y′ = y/x + (y/x)² through (1, 1) cease to exist on the right?",
-  "answer": "Its denominator is 1 − ln x. The first positive zero to the right of 1 is e. The original coefficients remain regular there.",
+  "question": "For y′ = y/x + (y/x)² with y(1) = 1, does the first pole to the right coincide with a singular coefficient?",
+  "answer": "The pole at x = e comes from the zero of 1 − ln x in y = x/(1 − ln x). The field is defined there for every finite value of y.",
   "keys": [
    "456",
    "457"
@@ -327,8 +327,8 @@ const topics = [
   "figure": 38,
   "tag": "Core",
   "exercise": 16,
-  "question": "Where is the pole of y′ = y/x + (y/x)² when y(1) = −1?",
-  "answer": "With x₀ = 1 and v₀ = −1 the reciprocal is −1 − ln x. The pole lies at 1/e. The maximal interval containing one extends from 1/e to infinity.",
+  "question": "For y′ = y/x + (y/x)² with y(1) = −1, on which side of the starting point is the pole?",
+  "answer": "The reciprocal ratio x/y = −1 − ln x vanishes at x = 1/e. The maximal interval containing 1 is (1/e, ∞).",
   "keys": [
    "logtime",
    "ray"
@@ -344,8 +344,8 @@ const topics = [
   "figure": 40,
   "tag": "Worked example",
   "exercise": 17,
-  "question": "Why is the line y = −x excluded from y′ = y/(x + y)?",
-  "answer": "The denominator vanishes. In ratio coordinates this is v = −1. It is not a stationary ratio.",
+  "question": "For y′ = y/(x + y), can the curve x = y(1 + ln y) pass through x = 0 even though y/x is undefined there?",
+  "answer": "At x = 0 this positive branch has y = exp(−1). The field is defined and gives slope 1. Its singular line is x + y = 0, reached at the excluded endpoint (−exp(−2), exp(−2)).",
   "keys": [
    "458",
    "459"
@@ -361,8 +361,8 @@ const topics = [
   "figure": 41,
   "tag": "Extension",
   "exercise": 17,
-  "question": "Where does x = y(1 + ln(−y)) have a vertical tangent for negative y?",
-  "answer": "Set dx/dy = 2 + ln(−y) equal to zero. This gives y = −exp(−2) and x = exp(−2), on the forbidden diagonal.",
+  "question": "For y < 0, where does the curve x = y(1 + ln(−y)) have a vertical tangent in the (x,y) plane?",
+  "answer": "The derivative dx/dy = 2 + ln(−y) vanishes at y = −exp(−2). There x = exp(−2), so the slope y/(x + y) is undefined.",
   "keys": [
    "460"
   ],
@@ -377,8 +377,8 @@ const topics = [
   "figure": 43,
   "tag": "Extension",
   "exercise": 18,
-  "question": "Why does y′ = √(1 + (y/x)²) have no invariant ray?",
-  "answer": "The required equality √(1 + v²) = v would imply 1 = 0 after squaring. The ratio increases throughout its domain.",
+  "question": "For x > 0, can a ray y = mx solve y′ = √(1 + (y/x)²)?",
+  "answer": "A ray requires m = √(1 + m²). The square root exceeds the absolute value of every finite real m. The ratio increases along every solution for x > 0.",
   "keys": [
    "461",
    "462"
@@ -394,8 +394,8 @@ const topics = [
   "figure": 44,
   "tag": "Extension",
   "exercise": 18,
-  "question": "For y′ = √(1 + (y/x)²), how does the parameter v = y/x recover (1, 0)?",
-  "answer": "At v = 0 the integral H vanishes. Then x = exp(0) = 1 and y = vx = 0. The slope there is 1.",
+  "question": "Let H(0) = 0 and H′(v) = √(1 + v²) + v. For x = exp(H(v)) and y = vx, what is the slope at v = 0?",
+  "answer": "At zero, x = 1 and y = 0. Since dx/dv = xH′(v) and dy/dv = x + v dx/dv, both derivatives equal 1 there. Their ratio gives dy/dx = 1.",
   "keys": [
    "463"
   ],
@@ -427,8 +427,8 @@ const topics = [
   "figure": 47,
   "tag": "Extension",
   "exercise": 19,
-  "question": "On y = x√(1 − 2 ln x), can y increase while y/x decreases?",
-  "answer": "Yes. For 0 < x < 1 on this branch the ratio exceeds one and is falling, while y′ = v − 1/v is positive.",
+  "question": "For y = x√(1 − 2 ln x), where does y increase while v = y/x falls?",
+  "answer": "For 0 < x < 1, v exceeds one. Thus y′ = v − 1/v > 0 while v′ = −1/(xv) < 0. At x = 1 the height reaches its maximum.",
   "keys": [
    "466"
   ],
@@ -443,8 +443,8 @@ const topics = [
   "figure": 49,
   "tag": "Worked example",
   "exercise": 20,
-  "question": "For X′ = aX and Y′ = bY, what does a doubling of X and a rise of Y by a factor √2 identify?",
-  "answer": "The ratio of logarithmic changes is 1/2. This determines b/a but does not fix a or b without elapsed time.",
+  "question": "Two positive populations obey X′ = aX and Y′ = bY. Over one interval X doubles and Y grows by a factor √2. Which rate ratio follows?",
+  "answer": "The ratio b/a is ln(√2)/ln 2 = 1/2. Doubling both rates and halving the elapsed time would produce the same endpoints.",
   "keys": [
    "467",
    "468"
@@ -460,8 +460,8 @@ const topics = [
   "figure": 51,
   "tag": "Core",
   "exercise": 13,
-  "question": "For y′ = y/x + (y/x)², how are the two transformed variables related?",
-  "answer": "If z = 1/y and v = y/x then xz = 1/v. Both methods give the same derivative −1/x for this expression.",
+  "question": "For y′ = y/x + (y/x)² with x > 0 and y ≠ 0, how are z = 1/y and v = y/x related?",
+  "answer": "The expression xz = 1/v has derivative −1/x by either substitution. The separate solution y = 0 is lost when taking the reciprocal.",
   "keys": [
    "469",
    "470"
@@ -477,8 +477,8 @@ const topics = [
   "figure": 53,
   "tag": "History",
   "exercise": 21,
-  "question": "What happens when the exponential trial is substituted in y″ − 4y = 0?",
-  "answer": "The common exponential cancels and leaves r² − 4 = 0. The independent modes are exp(2t) and exp(−2t).",
+  "question": "Which real values of r make exp(rt) a solution of y″ − 4y = 0?",
+  "answer": "Substitution gives (r² − 4)exp(rt) = 0. The exponential is positive. Hence r = 2 or −2 and the two modes have different initial slopes.",
   "keys": [
    "337",
    "338"
@@ -494,8 +494,8 @@ const topics = [
   "figure": 56,
   "tag": "Core",
   "exercise": 21,
-  "question": "What is the Wronskian of exp(−t) and exp(−3t) at zero?",
-  "answer": "The two state columns are (1, −1) and (1, −3). Their determinant is −2, so every pair of initial values determines unique coefficients.",
+  "question": "For the modes exp(−t) and exp(−3t), why can any initial position and velocity be fitted at zero?",
+  "answer": "The state columns are (1, −1) and (1, −3). Their determinant is −2, so the two coefficients are uniquely determined.",
   "keys": [
    "339",
    "340",
@@ -512,8 +512,8 @@ const topics = [
   "figure": 58,
   "tag": "Worked example",
   "exercise": 23,
-  "question": "If A′ = 0.4J − 0.2A, what fraction of the surviving cohort are adults at the adult peak?",
-  "answer": "The peak condition is 0.4J = 0.2A, hence A = 2J. Adults form two thirds of the surviving cohort.",
+  "question": "In one cohort J′ = −0.6J and A′ = 0.4J − 0.2A. At the adult maximum what fraction of the survivors are adults?",
+  "answer": "Setting A′ = 0 gives A = 2J. Adults comprise A/(A + J) = 2/3. The total continues to fall because its derivative is −0.2(A + J).",
   "keys": [
    "342",
    "343"
@@ -529,8 +529,8 @@ const topics = [
   "figure": 60,
   "tag": "Worked example",
   "exercise": 24,
-  "question": "How does doubling the seed supply change the peak time when L′ + 0.4L = 300 exp(−0.4t) and L(0) = 0?",
-  "answer": "It doubles the seedling curve to 600t exp(−0.4t). The derivative still changes sign at 2.5 months, so peak height doubles at the same time.",
+  "question": "In L′ + 0.4L = 300 exp(−0.4t) with L(0) = 0, how does doubling the input affect the time and height of the peak?",
+  "answer": "The new count is 600t exp(−0.4t). It peaks at 2.5 months, as before. The height doubles from 750/e to 1,500/e seedlings.",
   "keys": [
    "344",
    "345"
@@ -546,8 +546,8 @@ const topics = [
   "figure": 62,
   "tag": "Core",
   "exercise": 27,
-  "question": "For a double characteristic root r, which solution starts at zero with slope one?",
-  "answer": "The function t exp(rt) has the required data. Applying D − r once gives exp(rt) and applying it again gives zero.",
+  "question": "For (D − r)²y = 0, which solution starts at zero with slope one?",
+  "answer": "The function t exp(rt) has those initial data. Applying D − r once gives exp(rt) and applying it again gives zero.",
   "keys": [
    "346",
    "347"
@@ -597,8 +597,8 @@ const topics = [
   "figure": 68,
   "tag": "Extension",
   "exercise": 25,
-  "question": "Does the motion with roots 3 ± 2i repeat after π time units?",
-  "answer": "The sine and cosine repeat, but the exponential multiplies the position and velocity by exp(3π). Only the zero solution returns to its initial state.",
+  "question": "For roots 3 ± 2i, what factor relates the states at t and t + π?",
+  "answer": "Both trigonometric factors repeat after π. Position and velocity are each multiplied by exp(3π). Only the zero state returns to its starting point.",
   "keys": [
    "352",
    "353"
@@ -631,8 +631,8 @@ const topics = [
   "figure": 71,
   "tag": "Core",
   "exercise": 26,
-  "question": "Are two roots with zero real part enough to guarantee bounded motion?",
-  "answer": "No. A double zero root gives y = A + Bt, which grows without bound for nonzero B. Distinct purely imaginary roots give bounded oscillations.",
+  "question": "Can two characteristic roots with zero real part produce an unbounded free motion?",
+  "answer": "A double zero root gives y = A + Bt, unbounded for B ≠ 0. Distinct purely imaginary roots give bounded oscillations.",
   "keys": [
    "356"
   ],
@@ -647,8 +647,8 @@ const topics = [
   "figure": 73,
   "tag": "Core",
   "exercise": 28,
-  "question": "Which initial data for x″ + 4x = 0 select a cosine with no sine term?",
-  "answer": "For x″ + 4x = 0 the sine coefficient is half the initial velocity. Zero initial velocity removes the sine term. Both initial data determine the energy.",
+  "question": "For x″ + 4x = 0, compare the energies and initial phases for (x,v) = (1,0) and (0,2). When does each first attain its maximum at or after zero?",
+  "answer": "Both have energy 2. The first is cos(2t) and peaks at zero. The second is sin(2t) and first peaks at π/4. The phase difference is π/2.",
   "keys": [
    "sine",
    "energy"
@@ -664,8 +664,8 @@ const topics = [
   "figure": 74,
   "tag": "Worked example",
   "exercise": 24,
-  "question": "What happens to the seedling peak when the loss rate rises from 0.4 to 0.6 per month?",
-  "answer": "For input 300 exp(−0.4t) and initially no seedlings, the equal-rate peak is at 2.5 months. Raising the loss rate by δ gives a peak at ln(1 + δ/0.4)/δ. At δ = 0.2 it comes earlier, after 2.03 months.",
+  "question": "Starting with no seedlings and input 300 exp(−0.4t) per month, how does raising the exit rate from 0.4 to 0.6 per month affect the peak?",
+  "answer": "At rate 0.4 the peak is 750/e ≈ 276 seedlings at 2.5 months. At rate 0.6, solve exp(0.2t) = 1.5. The peak comes at about 2.03 months and has height 2,000/9 ≈ 222.",
   "keys": [
    "cohort",
    "peak"
@@ -681,8 +681,8 @@ const topics = [
   "figure": 76,
   "tag": "Core",
   "exercise": 29,
-  "question": "Why can one particular solution be replaced by another?",
-  "answer": "The difference solves the homogeneous equation. Its two constants can be absorbed into the homogeneous correction.",
+  "question": "If u and v solve the same forced equation L[y] = g with L linear, which equation does u − v solve?",
+  "answer": "Linearity gives L[u − v] = g − g = 0. Replacing one particular solution by the other changes the free correction by their difference.",
   "keys": [
    "365"
   ],
@@ -714,8 +714,8 @@ const topics = [
   "figure": 80,
   "tag": "Extension",
   "exercise": 29,
-  "question": "Why does the quadratic trial for y″ + y′ − 2y = t² include a constant?",
-  "answer": "Differentiation of the quadratic and linear terms produces constants. Matching the constant coefficient requires 2A + B − 2C = 0, giving C = −3/4.",
+  "question": "For y″ + y′ − 2y = t², why does the trial At² + Bt + C require a constant term?",
+  "answer": "The constant coefficient is 2A + B − 2C. With A = B = −1/2 it vanishes only for C = −3/4.",
   "keys": [
    "368",
    "369"
@@ -731,8 +731,8 @@ const topics = [
   "figure": 82,
   "tag": "Extension",
   "exercise": 29,
-  "question": "For y″ + y′ − 2y = t², how does the vector field at (0, 0) depend on the clock?",
-  "answer": "For the input t², the state derivative at (0,0) is (0,t²). It vanishes at time zero and equals (0,4) at time two.",
+  "question": "For y″ + y′ − 2y = t², compare the state derivatives at (0,0) at times 0 and 2. Are they equal?",
+  "answer": "The field at that point is (0,t²). It gives (0,0) and (0,4). These are evaluations at the same state, regardless of which states the trajectory visits.",
   "keys": [
    "370",
    "371"
@@ -748,8 +748,8 @@ const topics = [
   "figure": 85,
   "tag": "Worked example",
   "exercise": 31,
-  "question": "Why does y″ + 4y = exp(3t) give unbounded motion despite purely imaginary roots?",
-  "answer": "The input exp(3t) generates exp(3t)/13. Every homogeneous correction remains bounded, so the growing term is forced.",
+  "question": "In y″ + 4y = exp(3t), which term causes every solution to grow without bound?",
+  "answer": "The particular term exp(3t)/13 grows. Any free correction is a bounded combination of cos(2t) and sin(2t).",
   "keys": [
    "372",
    "373",
@@ -766,8 +766,8 @@ const topics = [
   "figure": 87,
   "tag": "Worked example",
   "exercise": 32,
-  "question": "Why does t exp(−t) fail as a trial for (D + 1)²y = exp(−t)?",
-  "answer": "It already belongs to the free solution. Write y = u exp(−t) to obtain u″ = 1. Choosing u = t²/2 gives a particular solution that starts from rest.",
+  "question": "For (D + 1)²y = exp(−t), what residual does the trial t exp(−t) leave if we subtract the input from the left side?",
+  "answer": "The trial is a free mode. Its residual is −exp(−t). Multiplying by exp(t) gives −1 at every time. The trial t² exp(−t)/2 has zero residual.",
   "keys": [
    "double",
    "defect"
@@ -783,8 +783,8 @@ const topics = [
   "figure": 89,
   "tag": "Extension",
   "exercise": 33,
-  "question": "What is the amplitude of the periodic part of y″ + y′ − 2y = sin t?",
-  "answer": "The cosine and sine coefficients are −1/10 and −3/10. Their Euclidean length is √10/10.",
+  "question": "For y″ + y′ − 2y = sin t, what amplitude follows from the periodic trial A cos t + B sin t?",
+  "answer": "Matching gives −3A + B = 0 and −A − 3B = 1. The coefficients are −1/10 and −3/10, so the amplitude is √10/10.",
   "keys": [
    "375",
    "376"
@@ -800,8 +800,8 @@ const topics = [
   "figure": 91,
   "tag": "Extension",
   "exercise": 33,
-  "question": "For y″ + y′ − 2y = sin t with y(0) = 0, which velocity gives a bounded response?",
-  "answer": "Cancel the growing mode. A decaying coefficient of 0.1 cancels the initial position of the periodic part. The initial slope is −0.3 − 0.2 = −0.5.",
+  "question": "For y″ + y′ − 2y = sin t with y(0) = 0, which velocity gives a bounded response for t ≥ 0?",
+  "answer": "The periodic term starts at −0.1 with slope −0.3. Add 0.1 exp(−2t) to enforce zero position without a growing mode. The required initial velocity is −0.3 − 0.2 = −0.5.",
   "keys": [
    "377",
    "378"
@@ -817,8 +817,8 @@ const topics = [
   "figure": 93,
   "tag": "Core",
   "exercise": 34,
-  "question": "How do the responses from rest at zero to cos t and cos 2t differ when the natural frequency is 2?",
-  "answer": "The first is bounded by 2/3. The second is t sin(2t)/4 and attains successively larger magnitudes because the input matches the natural frequency.",
+  "question": "Compare x″ + 4x = cos t with x″ + 4x = cos(2t), both starting from rest at the origin. Which displacement remains bounded?",
+  "answer": "The first displacement is (cos t − cos(2t))/3, bounded by 2/3. The second is t sin(2t)/4 and attains successively larger magnitudes at t = π/4 + nπ/2.",
   "keys": [
    "379",
    "380"
@@ -851,8 +851,8 @@ const topics = [
   "figure": 98,
   "tag": "Worked example",
   "exercise": 36,
-  "question": "For angular frequencies 1.8 and 2, when does the slow modulation first vanish after zero?",
-  "answer": "The half-difference is 0.1. The first positive zero of sin(0.1t) is at 10π.",
+  "question": "For x″ + 4x = cos(1.8t) from rest at zero, when does the slow modulation first return to zero?",
+  "answer": "The factor sin(0.1t) first returns to zero at 10π. Its argument uses half the difference between the two angular frequencies.",
   "keys": [
    "381",
    "382",
@@ -869,8 +869,8 @@ const topics = [
   "figure": 100,
   "tag": "Extension",
   "exercise": 36,
-  "question": "Why might six time units of displacement data at ν = 1.98 look resonant when the natural frequency is 2?",
-  "answer": "The driving phases differ by just 0.12 radians at t = 6. The first envelope zero after the start is at 100π. For ν = 1.8 it comes at 10π. At that time the two drives at 1.8 and 2 give equal positions but different velocities.",
+  "question": "How long does the first beat take for x″ + 4x = cos(νt) from rest at zero when ν is 1.98 rather than 1.8?",
+  "answer": "The time is 2π divided by the absolute frequency gap. The return takes 100π at 1.98 and 10π at 1.8. Six units of time cover less than 2% of the longer interval.",
   "keys": [
    "window",
    "detune"
@@ -886,8 +886,8 @@ const topics = [
   "figure": 102,
   "tag": "Core",
   "exercise": 37,
-  "question": "At unit frequency, which damping ratio gives a repeated root?",
-  "answer": "The discriminant is 4(ζ² − 1). For positive damping the repeated root occurs at ζ = 1 and equals −1.",
+  "question": "In x″ + 2ζx′ + x = 0 with ζ > 0, which damping ratio gives a repeated root?",
+  "answer": "The discriminant 4(ζ² − 1) vanishes at ζ = 1. The root is −1 and the two independent modes are exp(−t) and t exp(−t).",
   "keys": [
    "357",
    "358"
@@ -920,8 +920,8 @@ const topics = [
   "figure": 106,
   "tag": "Extension",
   "exercise": 37,
-  "question": "For ωd = √15/4, how long after the deepest shortage does the next positive maximum occur?",
-  "answer": "Adjacent extrema are separated by π/ωd. With ωd = √15/4 this is 4π/√15, about 3.24 time units.",
+  "question": "In an underdamped inventory model with angular frequency √15/4, how long after a minimum does the next maximum occur?",
+  "answer": "Adjacent extrema are separated by half a cycle. The time is 4π/√15 ≈ 3.24.",
   "keys": [
    "361",
    "362"
@@ -937,8 +937,8 @@ const topics = [
   "figure": 108,
   "tag": "Extension",
   "exercise": 38,
-  "question": "In free underdamped motion, what does a ratio of 0.197 between consecutive positive peaks imply?",
-  "answer": "The logarithmic decrement is ln(1/0.197) ≈ 1.625. Dividing by √(4π² + 1.625²) gives a damping ratio near 0.25.",
+  "question": "In a freely decaying oscillation the second positive peak is 0.197 times the first. What damping ratio follows?",
+  "answer": "The logarithmic decrement is ln(1/0.197) ≈ 1.625. Dividing by √(4π² + 1.625²) gives a damping ratio near 0.25. Using adjacent extrema of opposite sign would halve the time interval.",
   "keys": [
    "363",
    "364"
@@ -948,14 +948,14 @@ const topics = [
  {
   "id": "M3.57",
   "group": 5,
-  "title": "Which frequency maximises displacement?",
+  "title": "Peak frequency and free oscillation",
   "page": 109,
   "end": 110,
   "figure": 110,
   "tag": "Core",
   "exercise": 39,
-  "question": "For x″ + 2γx′ + 4x = cos(νt) with γ > 0, where is the largest steady displacement?",
-  "answer": "For 0 < γ < √2 the peak frequency is √(4 − 2γ²). For γ ≥ √2 it is zero, including equality. Free oscillations persist for γ < 2. At γ = 1 the undamped, free damped and peak frequencies are 2, √3 and √2.",
+  "question": "For x″ + 2γx′ + 4x = cos(νt), γ > 0, when is the steady displacement largest at ν = 0?",
+  "answer": "The derivative of the inverse squared amplitude is 4ν(ν² − 4 + 2γ²). For γ ≥ √2 this is positive at all positive frequencies. Free oscillations still occur for √2 ≤ γ < 2.",
   "keys": [
    "response",
    "shift"
@@ -971,8 +971,8 @@ const topics = [
   "figure": 113,
   "tag": "Worked example",
   "exercise": 40,
-  "question": "Why does the largest flock occur after the arrival rate has peaked?",
-  "answer": "At peak arrivals the flock is still gaining birds. The maximum comes when arrivals fall to equal departures, about 1.54 months later in the settled cycle.",
+  "question": "On the settled cycle of N′ + 0.5N = 60 + 30 cos(πt/6), how long after peak arrivals does the wetland flock reach its maximum?",
+  "answer": "The angular frequency is π/6 radians per month. The phase lag is arctan(π/3). Dividing by π/6 gives about 1.54 months. At that time arrivals equal departures.",
   "keys": [
    "384",
    "385",
@@ -989,8 +989,8 @@ const topics = [
   "figure": 116,
   "tag": "Extension",
   "exercise": 40,
-  "question": "Why is the forcing amplitude 6k when the outdoor swing is six degrees?",
-  "answer": "Expanding T′ = k(Q − T) gives T′ + kT = kQ. Multiplication by k changes the amplitude of the rate input to 6k.",
+  "question": "Outdoors Q = 20 + 6 cos(πt/12) and T′ = k(Q − T). Why does the indoor equation have input amplitude 6k?",
+  "answer": "In T′ + kT = kQ, multiplying the outdoor temperature by k converts the swing of six degrees into a rate amplitude of 6k degrees per hour.",
   "keys": [
    "387",
    "388",
@@ -1007,8 +1007,8 @@ const topics = [
   "figure": 117,
   "tag": "Core",
   "exercise": 28,
-  "question": "For x″ + 4x = 0 starting at (1, 0), what is the state each time x crosses zero?",
-  "answer": "The two crossings per period are (0, −2) and (0, 2). The energy stays at 2, so the orbit never passes through (0, 0). With an external periodic force, the acceleration also depends on the phase of the drive.",
+  "question": "For x″ + 4x = cos(2t) from rest at the origin, which state does the oscillator occupy at t = π/2?",
+  "answer": "The position t sin(2t)/4 is zero then. The velocity is −π/4. The acceleration at the hypothetical state (0,0) at that time would be −1. The actual state is (0,−π/4).",
   "keys": [
    "portrait",
    "transfer"
@@ -1018,14 +1018,14 @@ const topics = [
  {
   "id": "E3.01",
   "group": 6,
-  "title": "Two surveys and one quota",
+  "title": "Initial estimates for the two lakes",
   "page": 119,
   "end": 119,
   "figure": 119,
   "tag": "Problem class",
   "exercise": 1,
   "question": "For N′ = 0.6N − 0.001N² − 80, what ten-year changes would the initial tangents at 150 and 250 fish predict?",
-  "answer": "The stocks begin at 150 and 250 fish. Subtract the quota of 80 from 67.5 and 87.5. Extending those slopes for ten years gives changes of −125 and +75 fish. The exact law updates the slope with the stock. The stopped model gives about 0 and 342 fish at year ten.",
+  "answer": "The rates are −12.5 and +7.5 fish per year. The predicted changes are −125 and +75, giving stocks of 25 and 325. Under the full model the first stock is zero by year ten and the second is about 342.",
   "keys": [
    "e1"
   ],
@@ -1040,8 +1040,8 @@ const topics = [
   "figure": 120,
   "tag": "Problem class",
   "exercise": 3,
-  "question": "How does the reciprocal of the difference from a known solution become linear?",
-  "answer": "For y′ = ay² + by + c write z = y − p, where p is a solution. Subtraction gives z′ = (2ap + b)z + az². On z ≠ 0, v = 1/z satisfies v′ + (2ap + b)v = −a.",
+  "question": "For y′ = ay² + by + c with a known solution p, which linear equation does v = 1/(y − p) satisfy?",
+  "answer": "Subtract the equation for p. With z = y − p the difference satisfies z′ = (2ap + b)z + az². Since v′ = −z′/z², obtain v′ + (2ap + b)v = −a wherever z ≠ 0.",
   "keys": [
    "e3"
   ],
@@ -1056,8 +1056,8 @@ const topics = [
   "figure": 121,
   "tag": "Problem class",
   "exercise": 5,
-  "question": "Which solution is lost from y′ = (y − 1)² by division? Where does the solution from 2 stop?",
-  "answer": "The missing equilibrium is y = 1. From y(0) = 2 the solution is 1 + 1/(1 − t) on the interval t < 1.",
+  "question": "For y′ = (y − 1)², which branch disappears on division and where does the branch from y(0) = 2 end?",
+  "answer": "Dividing by (y − 1)² removes the constant y = 1. The branch from 2 is 1 + 1/(1 − t) for t < 1 and has a pole at 1.",
   "keys": [
    "e5"
   ],
@@ -1072,8 +1072,8 @@ const topics = [
   "figure": 122,
   "tag": "Problem class",
   "exercise": 6,
-  "question": "How far can we follow y′ = y² + 2y/x + 2/x² through (1, 0)?",
-  "answer": "Use p = −1/x. The reciprocal difference has derivative −1 and starts at one. Thus y = −1/x + 1/(2 − x) on (0, 2). The left endpoint comes from the coefficients and the right from a pole.",
+  "question": "Which two obstructions bound the interval for y′ = y² + 2y/x + 2/x² through (1,0)?",
+  "answer": "Using p = −1/x gives 1/(y − p) = 2 − x. In y = −1/x + 1/(2 − x) the coefficients are singular at zero and the reciprocal difference vanishes at 2. The interval is (0,2).",
   "keys": [
    "e6"
   ],
@@ -1088,8 +1088,8 @@ const topics = [
   "figure": 123,
   "tag": "Problem class",
   "exercise": 9,
-  "question": "For N′ = 0.001(N − 200)(400 − N), how many years does recovery from 250 to 350 fish take?",
-  "answer": "The ratio (N − 200)/(400 − N) grows from 1/3 to 3 at an exponential rate of 0.2 per year. The time is 5 ln 9, about 10.99 years.",
+  "question": "From 250 fish, how many years does N′ = 0.001(N − 200)(400 − N) take to reach 350, and how long is spent below 300?",
+  "answer": "The ratio (N − 200)/(400 − N) grows at rate 0.2 per year from 1/3 through 1 to 3. Each tripling takes 5 ln 3 years. The full rise takes 5 ln 9 ≈ 10.99 years.",
   "keys": [
    "e9"
   ],
@@ -1104,8 +1104,8 @@ const topics = [
   "figure": 124,
   "tag": "Problem class",
   "exercise": 10,
-  "question": "For N′ = 0.001(N − 200)(400 − N), when must fishing stop if N(0) = 150?",
-  "answer": "The ratio (N − 200)/(400 − N) falls from −1/5 to −1/2. Its magnitude increases by a factor 2.5. Fishing must stop after 5 ln(2.5), about 4.58 years.",
+  "question": "Starting at 150 fish with N′ = 0.001(N − 200)(400 − N), does depletion coincide with the pole of the formula?",
+  "answer": "The ratio z = (N − 200)/(400 − N) starts at −1/5. It reaches −1/2 at 5 ln(5/2) years, when fishing stops. The formal pole at z = −1 would occur at 5 ln 5 years.",
   "keys": [
    "e10"
   ],
@@ -1120,8 +1120,8 @@ const topics = [
   "figure": 125,
   "tag": "Problem class",
   "exercise": 13,
-  "question": "How can we test whether the ray y = mx solves y′ = F(y/x)?",
-  "answer": "The slope along the ray is m. The field assigns F(m). Check that m belongs to the domain and that F(m) = m.",
+  "question": "For y′ = y/x + (y/x)² on x > 0, the slopes along y = 0 and y = −x are both zero. Which ray is a solution?",
+  "answer": "Only y = 0 has tangent slope zero. The line y = −x has tangent slope −1. A solution ray of slope m must satisfy m = m + m².",
   "keys": [
    "e13"
   ],
@@ -1130,14 +1130,14 @@ const topics = [
  {
   "id": "E3.15",
   "group": 6,
-  "title": "A pole at a predictable scale",
+  "title": "The positive branch and its pole",
   "page": 126,
   "end": 126,
   "figure": 126,
   "tag": "Problem class",
   "exercise": 15,
-  "question": "Solve y′ = y/x + (y/x)² through (1, 1). Where is the pole?",
-  "answer": "Setting v = y/x gives xv′ = v². The reciprocal is 1 − ln x, so y = x/(1 − ln x) on (0, e). The separate solution y = 0 does not pass through the given point.",
+  "question": "For y′ = y/x + (y/x)² with y(1) = 1, which interval contains the initial point and what solution disappears during separation?",
+  "answer": "For v = y/x, the equation xv′ = v² gives 1/v = 1 − ln x on this branch. Thus y = x/(1 − ln x) for 0 < x < e. Dividing by v² removes the separate solution y = 0.",
   "keys": [
    "e15"
   ],
@@ -1152,8 +1152,8 @@ const topics = [
   "figure": 127,
   "tag": "Problem class",
   "exercise": 16,
-  "question": "For y′ = y/x + (y/x)² through (1, −1), where are the pole and the maximum?",
-  "answer": "The reciprocal ratio is −1 − ln x. The pole moves to 1/e. The branch through the starting point has a maximum at x = 1 and extends indefinitely to the right.",
+  "question": "For y′ = y/x + (y/x)² with y(1) = −1, where are the pole and the maximum?",
+  "answer": "The reciprocal ratio is −1 − ln x, so the pole is at 1/e. The derivative −ln x/(1 + ln x)² changes from positive to negative at 1. The maximum is −1.",
   "keys": [
    "e16"
   ],
@@ -1168,8 +1168,8 @@ const topics = [
   "figure": 128,
   "tag": "Problem class",
   "exercise": 22,
-  "question": "How can two decaying modes produce an initial rise?",
-  "answer": "Take y = exp(−t) − exp(−3t). At zero the two terms cancel but the derivative is 2. The maximum occurs at ln(3)/2.",
+  "question": "For y = exp(−t) − exp(−3t), why does the solution initially rise and when does it peak?",
+  "answer": "The faster decay enters with a minus sign. At zero the slope is −1 + 3 = 2. The derivative vanishes when exp(2t) = 3 and then becomes negative. The peak time is (ln 3)/2.",
   "keys": [
    "e22"
   ],
@@ -1184,8 +1184,8 @@ const topics = [
   "figure": 129,
   "tag": "Problem class",
   "exercise": 24,
-  "question": "When does L = 300t exp(−0.4t) reach its maximum?",
-  "answer": "The derivative changes sign at 2.5 months, when both recruitment and loss equal 300/e seedlings per month. The peak count is 750/e.",
+  "question": "When does L = 300t exp(−0.4t) reach its maximum, and how large is the inflow 300 exp(−0.4t) then?",
+  "answer": "For t in months, L′ has the sign of 1 − 0.4t. At 2.5 months L = 750/e seedlings. The inflow and loss rates are both 300/e seedlings per month.",
   "keys": [
    "e24"
   ],
@@ -1194,14 +1194,14 @@ const topics = [
  {
   "id": "E3.25",
   "group": 6,
-  "title": "A complex pair",
+  "title": "A growing oscillation",
   "page": 130,
   "end": 130,
   "figure": 130,
   "tag": "Problem class",
   "exercise": 25,
-  "question": "For the roots 3 ± 2i, how does the amplitude change over one half-turn?",
-  "answer": "The envelope grows as exp(3t) and a half-turn takes π/2. The amplitude grows by a factor exp(3π/2).",
+  "question": "Given y″ − 6y′ + 13y = 0, y(0) = 1 and y′(0) = 3, what value does y take half an oscillation later?",
+  "answer": "The roots are 3 ± 2i. The data give y = exp(3t) cos(2t). At t = π/2 the cosine is −1, so y = −exp(3π/2).",
   "keys": [
    "e25"
   ],
@@ -1216,8 +1216,8 @@ const topics = [
   "figure": 131,
   "tag": "Problem class",
   "exercise": 31,
-  "question": "Why is exp(3t)/13 only part of the solution of y″ + 4y = exp(3t) from rest?",
-  "answer": "At zero the exponential term has displacement 1/13 and velocity 3/13. Subtract cos(2t)/13 and 3 sin(2t)/26 to cancel both.",
+  "question": "Which free correction makes exp(3t)/13 solve y″ + 4y = exp(3t) with both initial values zero?",
+  "answer": "The exponential starts with position 1/13 and velocity 3/13. Add −cos(2t)/13 − 3 sin(2t)/26 to cancel both.",
   "keys": [
    "e31"
   ],
@@ -1226,14 +1226,14 @@ const topics = [
  {
   "id": "E3.32",
   "group": 6,
-  "title": "Twice in the kernel",
+  "title": "Forcing at a double root",
   "page": 132,
   "end": 132,
   "figure": 132,
   "tag": "Problem class",
   "exercise": 32,
-  "question": "How do we solve y″ + 2y′ + y = exp(−t) from rest?",
-  "answer": "Substitute y = exp(−t)u. Then u″ = 1. The initial data give u = t²/2 and the maximum displacement occurs at t = 2.",
+  "question": "For y″ + 2y′ + y = exp(−t) with both initial values zero, at what time is the response largest?",
+  "answer": "Putting y = exp(−t)u gives u″ = 1 and u = t²/2. Then y′ = t exp(−t)(1 − t/2) changes from positive to negative at 2. The peak is 2 exp(−2).",
   "keys": [
    "e32"
   ],
@@ -1248,8 +1248,8 @@ const topics = [
   "figure": 133,
   "tag": "Problem class",
   "exercise": 34,
-  "question": "Which sinusoidal trial solves x″ + 4x = cos(2t) with x(0) = x′(0) = 0?",
-  "answer": "For x″ + 4x = cos(2t) try At sin(2t). The free operator gives 4A cos(2t), so A = 1/4. The trial already satisfies both zero initial data.",
+  "question": "For x″ + 4x = cos(2t) from rest at zero, what coefficient makes x = At sin(2t) a solution?",
+  "answer": "The second derivative is 4A cos(2t) − 4At sin(2t). Adding 4x cancels the last term. Thus A = 1/4. Both x and its derivative vanish at zero.",
   "keys": [
    "e34"
   ],
@@ -1258,14 +1258,14 @@ const topics = [
  {
   "id": "E3.36",
   "group": 6,
-  "title": "A misleading snapshot",
+  "title": "Equal displacements and unequal velocities",
   "page": 134,
   "end": 134,
   "figure": 134,
   "tag": "Problem class",
   "exercise": 36,
-  "question": "For x″ + 4x = cos(νt) starting at (0, 0), how can we distinguish ν = 1.8 and ν = 2 after ten natural periods?",
-  "answer": "At 10π both displacements vanish. The detuned motion has zero velocity while the resonant velocity is 5π. Measuring velocity separates the two states.",
+  "question": "For x″ + 4x = cos(νt) from rest at zero, which measurement at t = 10π distinguishes ν = 1.8 from ν = 2?",
+  "answer": "Both displacements are zero. The velocities are 0 and 5π respectively. For unit mass the energies are therefore 0 and 25π²/2.",
   "keys": [
    "e36"
   ],

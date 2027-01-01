@@ -26,21 +26,24 @@ with sync_playwright() as pw:
     assert page.evaluate('list().length===0')
     page.fill('#search','')
     print("Opening the study questions")
-    board=page.evaluate("""async () => {
-      let n=0;
-      for(const t of topics){
-        history.replaceState(null,'',route(t));show(false);
-        const fig=byId('figure'),details=byId('reveal');
-        await Promise.race([fig.decode(),new Promise((_,no)=>setTimeout(()=>no(Error(t.id)),2000))]);
-        if(fig.naturalWidth!==184 || fig.naturalHeight!==151 || details.open ||
-           fig.parentElement.hidden!==(t.group===6))throw Error(t.id);
-        details.open=true; problemFigure();
-        if(!fig.offsetWidth || document.documentElement.scrollWidth>320)throw Error(t.id+' overflow');
-        if(t.group===6)n++;
-      }
-      return n;
-    }""")
-    assert board==16
+    for width in (320,360,768,1280):
+        page.set_viewport_size(dict(width=width,height=820))
+        board=page.evaluate("""async () => {
+          let n=0;
+          for(const t of topics){
+            history.replaceState(null,'',route(t));show(false);
+            const fig=byId('figure'),details=byId('reveal');
+            await Promise.race([fig.decode(),new Promise((_,no)=>setTimeout(()=>no(Error(t.id)),2000))]);
+            if(fig.naturalWidth!==184 || fig.naturalHeight!==151 || details.open ||
+               fig.parentElement.hidden!==(t.group===6))throw Error(t.id);
+            await new Promise(resolve=>{details.addEventListener('toggle',resolve,{once:true});details.open=true;});
+            if(!fig.offsetWidth || document.documentElement.scrollWidth>innerWidth)throw Error(t.id+' overflow');
+            if(t.group===6)n++;
+          }
+          return n;
+        }""")
+        assert board==16
+    page.set_viewport_size(dict(width=320,height=820))
     print("Comparing the laboratory formulas")
     cases=page.evaluate("""() => {
       const current=id=>Number(byId(id).textContent.replaceAll(',',''));
@@ -86,6 +89,20 @@ with sync_playwright() as pw:
         if(g<2) compare('free',Math.sqrt(4-g*g));
         else if(byId('free').textContent!=='No cycles')throw Error('damping');
       }
+      const z=Math.E/3,fix=100*(2+4*z)/(1+z),pr=280/(1+.12*Math.exp(-1.4));
+      for(let n=250;n<=315;n++)for(let b=0;b<=30;b++){
+        const [f,p]=assessSurvey(n,b);
+        if(f!==(fix>=n-b&&fix<=n+b)||p!==(pr>=n-b&&pr<=n+b))throw Error([n,b]);
+      }
+      for(let i=0;i<=100;i++){
+        const k=i/100,[t,m,a,e]=seedPeak(k);
+        if(!k){
+          if(t!==Infinity||m!==750||a!==0||e!==0)throw Error('limit');
+        }else{
+          const T=k===.4?2.5:Math.log(k/.4)/(k-.4);
+          close(t,T);close(m,300*Math.exp(-.4*T)/k);close(a,e);close(e,k*m);
+        }
+      }
       return [lakes,drives];
     }""")
     print("Checking the worksheet controls")
@@ -93,6 +110,18 @@ with sync_playwright() as pw:
     for button,x,v in [('half','0.000','-0.785'),('shift','-0.589','-0.250'),('beat','0.000','15.708')]:
         page.click('#'+button)
         assert page.inner_text('#x2')==x and page.inner_text('#v2')==v,button
+    page.click('#later')
+    assert page.inner_text('#x2')=='8.050'
+    for b,label in [('sample','Only the proportional'),('narrow','Only the fixed-quota'),('wide','Both forecasts')]:
+        page.click('#'+b)
+        assert page.inner_text('#fit').startswith(label)
+    page.eval_on_selector('#tolerance',"(e)=>{e.value=10;e.dispatchEvent(new Event('input'))}")
+    assert page.inner_text('#fit').startswith('Neither')
+    for k,t,n in [('0','No peak','Limit 750'),('0.4','2.50','275.91'),('0.6','2.03','222.22')]:
+        page.click(f'[data-rate="{k}"]')
+        assert page.inner_text('#peakTime')==t and page.inner_text('#seedCount')==n
+        assert page.inner_text('#arrivals')==page.inner_text('#exits')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert not errors,errors
     browser.close()
-    print('76 topics, 16 hidden solutions, 180901 lake cases, 80601 oscillator cases, 50 damping values and W06 passed.')
+    print('76 topics and 16 hidden solutions at four widths, 2046 survey bands, 101 exit rates, 180901 lake cases, 80601 oscillator cases, 50 damping values and W06 passed.')

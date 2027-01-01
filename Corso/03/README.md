@@ -2,9 +2,9 @@
 
 ## Riccati equations and oscillations
 
-Two lakes supply 80 fish per year. One begins with 150 fish, the other with 250. How long can each sustain the catch? The same growth law gives a different answer on either side of an unstable equilibrium.
+Two lakes face the same annual catch of 80 fish. Starting at 150 fish, the first lake empties after 4.58 years. Starting at 250, the second reaches 350 after 10.99 years. The unstable equilibrium at 200 separates the two outcomes.
 
-Open [index.html](index.html) to study the lecture or run the three experiments. For offline use keep the course tree together. The meeting links use the parent folders. External readings need a connection. With the source archive alone, follow the [build guide](Sorgenti/README.md) to create the PDFs and web diagrams.
+Open [index.html](index.html) to study the lecture or run the four experiments. For offline use keep the course tree together. The meeting links use the parent folders. External readings need a connection. With the source archive alone, follow the [build guide](Sorgenti/README.md) to create the PDFs and web diagrams.
 
 | Material | How to use it |
 | --- | --- |
@@ -13,24 +13,24 @@ Open [index.html](index.html) to study the lecture or run the three experiments.
 | [Student sheets](Slide/Modulo_03/AMM_03_Practice.pdf) | 40 problems with workspace and blank grids. Print the sheets separately for class. |
 | [Worked solutions](Slide/Modulo_03/AMM_03_Solutions.pdf) | Matching pages with a method, a common error, an independent check and a figure. |
 | [Topic directory](Slide/Modulo_03/README.md) | 60 lecture topics and 16 board problems with exercise and page links. |
-| [Laboratory](Laboratorio/README.md) | Compare two fishing policies, measure velocity at resonance and find the peak of the frequency response. |
+| [Laboratory](Laboratorio/README.md) | Compare two fishing policies, measure velocity at resonance find the frequency of maximum response and vary the monthly exit rate of seedlings. |
 | [Source and build guide](Sorgenti/README.md) | Editable Beamer, TikZ and print sources with bundled fonts and checks. |
 | [Study page guide](sito/README.md) | Local navigation, SVG export and browser tests. |
 
 ## Teaching sequence
 
-| Part | Slides | Question for the class | Board exercises |
+| Part | Slides | Calculation or test | Exercises |
 | --- | --- | --- | --- |
-| 03.1 | [3–29](Slide/Modulo_03/Modulo_03_en.pdf#page=3) | What happens if a reciprocal substitution removes the initial state? | 1, 3, 5, 6, 9, 10 |
-| 03.2 | [30–51](Slide/Modulo_03/Modulo_03_en.pdf#page=30) | Which transformations preserve a direction field along rays? | 13, 15, 16 |
-| 03.3 | [52–75](Slide/Modulo_03/Modulo_03_en.pdf#page=52) | How can the number of adults rise while the cohort shrinks? | 22, 24, 25 |
-| 03.4 | [76–100](Slide/Modulo_03/Modulo_03_en.pdf#page=76) | What can we infer if two oscillators have zero displacement at the same time? | 31, 32, 34, 36 |
-| 03.5 | [101–118](Slide/Modulo_03/Modulo_03_en.pdf#page=101) | Does the spacing of free peaks identify the strongest driving frequency? | 37–40 |
-| Problem class | [119–134](Slide/Modulo_03/Modulo_03_en.pdf#page=119) | Which independent check would reveal the error in each calculation? | Sixteen worked answers |
+| 03.1 | [3–29](Slide/Modulo_03/Modulo_03_en.pdf#page=3) | Recover the excluded equilibrium and check the first zero of the stock. | 1, 3, 5, 6, 9, 10 |
+| 03.2 | [30–51](Slide/Modulo_03/Modulo_03_en.pdf#page=30) | Test the ray slope in the original equation before dividing. | 13, 15, 16 |
+| 03.3 | [52–75](Slide/Modulo_03/Modulo_03_en.pdf#page=52) | Find the adult maximum and check that the total cohort continues to shrink. | 22, 24, 25 |
+| 03.4 | [76–100](Slide/Modulo_03/Modulo_03_en.pdf#page=76) | Measure velocity and energy after ten periods and shift the next sample. | 31, 32, 34, 36 |
+| 03.5 | [101–118](Slide/Modulo_03/Modulo_03_en.pdf#page=101) | Compare the spacing of free peaks with the peak of the forced response. | 37–40 |
+| Problem class | [119–134](Slide/Modulo_03/Modulo_03_en.pdf#page=119) | Check each result using the original field, a limiting value or a second measurement. | Sixteen worked answers |
 
 For a shorter lecture, use slides 3–10 and 22–29 on the two lakes. Use 30–34 to distinguish a scale substitution from the linear homogeneous equation. Continue with 52–64 and 76–78. Compare a sinusoidal drive on 88–89 with resonance on 92–100. Ask for the two velocities before showing the second experiment. End with slides 109–110.
 
-For a population modelling seminar, compare the parameters on slides 5–6 with those in Module 02. The carrying capacity stays at 600 fish. Here the intrinsic rate is 0.6 per year and the quota is 80 fish per year. Compare restocking and harvesting on 20–29. On 48–49 ask whether a constant ratio implies constant population sizes. Use the juveniles and seedlings on 57–60 and 74–75 to derive the time of peak abundance. Finish with the seasonal delay in the wetland on 111–113.
+For a population modelling seminar, compare the parameters on slides 5–6 with those in Module 02. The carrying capacity stays at 600 fish. Here the intrinsic rate is 0.6 per year and the quota is 80 fish per year. Compare restocking and harvesting on 20–29. On 48–49 calculate the changing ratio of two growing populations. Use the juveniles and seedlings on 57–60 and 74–75 to derive the time of peak abundance. Finish with the seasonal delay in the wetland on 111–113.
 
 The examples use illustrative rates. Stop the constant catch at depletion. The model describes a continuous stock, so fractional values are expected. The historical account of Euler concerns exponential solutions of linear differential equations. The numerical method belongs to Module 06.
 

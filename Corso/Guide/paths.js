@@ -5,7 +5,7 @@ window.AMM_PATHS = [
     "figure":3,"keywords":"population dynamics fishery fishing logistic growth harvesting Riccati migration threshold equilibrium",
     "steps":[
       [2,109,3,"Locate the maximum of the recruitment curve. Raise the horizontal catch line until the two equilibria meet."],
-      [3,22,5,"Use fish as the unit. Compare the direction of change at stocks of 199 and 201 under a fixed annual catch of 80."],
+      [3,22,5,"For N′ = 0.001(N − 200)(400 − N), test 199, 200 and 201 fish. Decide whether a reading of 200 ± 1 fixes the sign."],
       [4,105,7,"Open a channel between identical lakes. Add their equations and identify the two migration terms that cancel."],
       [4,109,8,"Write the two stocks as q − d and q + d. Expand the quadratic terms before replacing either stock by its mean."]
     ],
@@ -18,7 +18,7 @@ window.AMM_PATHS = [
     "question":"A hatchery will count adults in year five. Should it release all its juveniles today?",
     "figure":3,"keywords":"hatchery two stages population juveniles adult mortality maturation peak stocking birds",
     "steps":[
-      [3,58,5,"Write the two balances for the bird cohort. Find the condition for the adult count to stop rising."],
+      [3,58,5,"Use J′ = −0.6J and A′ = 0.4J − 0.2A to compute the adult share of the surviving cohort when A peaks."],
       [4,11,7,"Add the stage equations. Explain why maturation increases the adult count while leaving the total unchanged."],
       [5,112,9,"For fish, express the expected adult contribution of one juvenile in terms of time since release."],
       [5,118,10,"Compare a single batch with gradual release. Move the census from year three to year four and check which schedule leads."]

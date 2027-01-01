@@ -8,7 +8,7 @@ const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
- const numbered=/^exercise\s+(\d+)$/.exec(q);
+ const numbered=/^(?:e|exercise)\s*(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
    &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
@@ -74,6 +74,22 @@ function survey(n,t){
  const alt=n?280*n/(n+(280-n)*Math.exp(-.28*t)):0;
  return [y,alt,stop];
 }
+function assessSurvey(count,bound){
+ const [fixed,prop]=survey(250,5);
+ return [Math.abs(fixed-count)<=bound,Math.abs(prop-count)<=bound];
+}
+function census(){
+ const count=+byId('counted').value,bound=+byId('tolerance').value;
+ const [fixed,prop]=assessSurvey(count,bound);
+ write('observed',count);write('margin',bound);
+ const msg=fixed?(prop?'Both forecasts lie':'Only the fixed-quota forecast lies'):
+                 (prop?'Only the proportional forecast lies':'Neither forecast lies');
+ write('fit',`${msg} in [${count-bound}, ${count+bound}].`);
+}
+for(const k of ['counted','tolerance'])byId(k).oninput=census;
+for(const [id,n,b] of [['sample',280,10],['narrow',284,12],['wide',284,13]]){
+ byId(id).onclick=()=>{byId('counted').value=n;byId('tolerance').value=b;census()};
+}
 function lake(){
  const n=+byId('stock').value,t=+byId('years').value;
  const [y,alt,stop]=survey(n,t);
@@ -114,8 +130,30 @@ function response(){
 for(const k of ['stock','years'])byId(k).oninput=lake;
 for(const k of ['nu','periods'])byId(k).oninput=oscillator;
 for(const b of document.querySelectorAll('button[data-n]'))b.onclick=()=>{byId('stock').value=b.dataset.n;lake()};
-for(const [id,nu,cycles] of [['beat',1.8,10],['early',1.98,1.9],['half',1.8,.5],['shift',1.8,.75],['tune',2,10]]){
+for(const [id,nu,cycles] of [['beat',1.8,10],['early',1.98,1.9],['half',1.8,.5],['shift',1.8,.75],['later',1.8,10.25],['tune',2,10]]){
  byId(id).onclick=()=>{byId('nu').value=nu;byId('periods').value=cycles;oscillator()};
 }
 byId('gamma').oninput=response;
-lake();oscillator();response();
+function seedPeak(k){
+ if(k===0)return [Infinity,750,0,0];
+ const d=k-.4,t=d?Math.log1p(d/.4)/d:2.5;
+ const input=300*Math.exp(-.4*t);
+ const count=input*(d?-Math.expm1(-d*t)/d:t);
+ return [t,count,input,k*count];
+}
+function cohort(){
+ const k=+byId('exitRate').value;
+ const [t,count,input,loss]=seedPeak(k);
+ write('rateValue',format(k));
+ write('peakTime',k?format(t):'No peak');
+ write('seedCount',k?format(count):'Limit 750');
+ write('arrivals',k?format(input):'—');write('exits',k?format(loss):'—');
+ write('balance',k===0?'Without exits the count approaches 750. It increases at every finite time.':
+       k===.4?'At equal rates the factor t comes from integrating a constant after multiplication by exp(0.4t).':
+       'The peak occurs '+(k>.4?'earlier and is lower':'later and is higher')+' than at equal rates. Both flows are evaluated at the unrounded peak time.');
+}
+byId('exitRate').oninput=cohort;
+for(const el of document.querySelectorAll('button[data-rate]')){
+ el.onclick=()=>{byId('exitRate').value=el.dataset.rate;cohort()};
+}
+lake();census();oscillator();response();cohort();

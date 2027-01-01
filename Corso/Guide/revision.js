@@ -81,7 +81,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W05": {
     "title": "Recovery after a harvest",
-    "setup": "A fishery follows u′ = u(1 − u) − h. The variables are dimensionless.",
+    "setup": "For u′ = u(1 − u) − h, use the scaled quota 0.16 from Module 02, slide 111. W05 used 3/16.",
     "parts": [
       {
         "question": "With h = 0.16, find the smaller equilibrium.",
@@ -101,7 +101,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W06": {
     "title": "A zero reading during resonance",
-    "setup": "A displacement follows x(t) = t sin(2t)/4. A sensor samples every π/2 time units.",
+    "setup": "For x(t) = t sin(2t)/4 the sensor samples from t = 0 at intervals of π/2. Compare the original and shifted schedules.",
     "parts": [
       {
         "question": "What velocity accompanies the zero displacement at t = π/2?",
@@ -111,7 +111,7 @@ window.AMM_REVISION_TASKS = {
         "solution": "The derivative is sin(2t)/4 + t cos(2t)/2. At π/2 the first term vanishes and the second is −π/4."
       },
       {
-        "question": "Move the reading to t = 5π/4. What displacement does the sensor record?",
+        "question": "Shift the reading at π by π/4. What displacement does the sensor record at 5π/4?",
         "quantity": "Displacement",
         "value": 0.9817477042468103,
         "hint": "The sine now has argument 5π/2.",

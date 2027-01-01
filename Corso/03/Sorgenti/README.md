@@ -26,3 +26,7 @@ The build copies the source tree to a temporary directory, runs three lecture pa
 The student and instructor entry points are [AMM_03_Practice.tex](AMM_03_Practice.tex) and [AMM_03_Solutions.tex](AMM_03_Solutions.tex). The slide master uses IBM Plex Sans, IBM Plex Mono, Chakra Petch and Latin Modern Math. Source figures are all mathematical drawings. The site uses SVG exports from the same PDF pages.
 
 If you reorder the lecture, update the indexes, the page references in both source files and the website data. The test in [verify.py](../Slide/Modulo_03/verify.py) records the current structure. The notes inherit the lecture outline during the web export.
+
+## Reference editions
+
+The numeric diagram identifiers refer to 96 slides from the earlier English decks. The teaching notes also cite related examples from Marzio De Corato, *Differential Equations*. In the course compilation, Lecture 05 runs from PDF pages 229 to 251 and Lecture 06 from 252 to 283. The notes use local page numbers 1–23 and 1–32 respectively. Lecture 06 contains twelve worked exercises. E1–E40 refer to this module's own booklets. The compilation is a separate reference outside this distribution.

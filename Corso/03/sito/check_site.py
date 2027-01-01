@@ -57,6 +57,12 @@ with sync_playwright() as pw:
   else:assert stock<n
  page.click('[data-n="250"]')
  assert read('remaining')=='295.07'
+ page.click('#narrow')
+ assert read('fit').startswith('Only the fixed-quota')
+ page.click('#wide')
+ assert read('fit').startswith('Both forecasts')
+ page.click('[data-rate="0.6"]')
+ assert read('seedCount')=='222.22'
  capture('lab')
  page.click('#beat')
  assert read('x1')=='0.000' and read('v1')=='0.000' and read('v2')=='15.708'
@@ -76,4 +82,4 @@ with sync_playwright() as pw:
   assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'),w
  assert not errs,errs
  b.close()
- print('76 topics, PDF references, filters, three experiments and four display widths passed offline.')
+ print('76 topics, PDF references, filters, four experiments and four display widths passed offline.')

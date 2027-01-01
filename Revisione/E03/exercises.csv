@@ -1,0 +1,59 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,title,Two surveys and one quota,Initial estimates for the two lakes
+1,3,task,"For $N'=0.6N-0.001N^2-80$, compare the initial trends at 150 and 250 fish. Estimate both ten-year changes if the slopes stayed fixed.","In years and fish, let $N'=0.6N-0.001N^2-80$. Estimate the ten-year changes from 150 and 250 fish by holding each initial rate fixed."
+1,3,pitfall,At ten years the first lake is empty and the second holds about 342 fish. The tangent estimates give 25 and 325.,The tangent estimates give 25 and 325 fish. With changing rates the first lake empties before year ten and the second holds about 342 fish then.
+2,3,pitfall,Rescale the time derivative as well as the state.,"Since $ds/dt=r$, dividing $N'$ by $K$ alone leaves a rate per year. Divide by $rK$ to get the rate per unit of $s$."
+3,4,pitfall,The substitution excludes the very solution used to construct it.,"Division by $y-p$ excludes $y=p$. If the initial datum lies on $p$, uniqueness gives that solution directly."
+4,4,task,Solve $xy'=(y-1)(y+2)$ for $x>0$ with $y(1)=0$. Find the two limiting values.,Solve $xy'=(y-1)(y+2)$ for $x>0$ with $y(1)=0$. Find the limits at $0^+$ and at infinity.
+4,4,pitfall,The stationary solutions bound the branch. Neither is reached at positive finite $x$.,The limits are the two equilibria. Uniqueness prevents the chosen branch from reaching either one at a finite positive $x$.
+5,5,task,Solve $y'=(y-1)^2$ with $y(0)=a$. State the missing solution and the interval for $a=2$.,Solve $y'=(y-1)^2$ from $y(0)=a$. Restore any solution excluded by division. Give the maximal interval through zero for $a=2$.
+5,5,pitfall,A value beyond the pole cannot extend the solution through the pole.,"For $a=2$ the formula gives a value at $t=2$, on a separate interval beyond the pole at $t=1$."
+6,5,pitfall,"One endpoint comes from the coefficient, the other from the reciprocal.",At $x=0$ the coefficients are singular. At $x=2$ the reciprocal variable vanishes while the coefficients remain finite.
+7,6,pitfall,The pole of $y$ is a zero of $v$.,The transformed variable passes through zero at a finite time. Inverting it there would require division by zero.
+8,6,pitfall,The inflow shifts the upper equilibrium beyond the original capacity.,"The original capacity is 600 fish. The continuing inflow supports 700 at equilibrium, so 600 is reached in finite time."
+9,7,task,"In years and hundreds of fish, solve $n'=0.1(n-2)(4-n)$ with $n(0)=2.5$. Find the first time at which $n=3.5$.","With $n$ in hundreds of fish and $t$ in years, solve $n'=0.1(n-2)(4-n)$ from $n(0)=2.5$. Find when $n$ reaches 3.5."
+9,7,method,"Set $z=(n-2)/(4-n)$. Differentiation gives $z'=0.2z$. The ratio rises from $1/3$ to 3, giving $t=5\ln9$ years.","The ratio $z=(n-2)/(4-n)$ obeys $z'=0.2z$. Thus $z=e^{0.2t}/3$ and $n=(2+4z)/(1+z)$. At $n=3.5$, $z=3$, giving $t=5\ln9$ years."
+9,7,pitfall,The stock is in hundreds. A target of 350 means $n=3.5$.,The ratio grows by a factor of nine. Using the final ratio alone gives the time to 300 fish.
+10,7,task,"In years and hundreds of fish, solve $n'=0.1(n-2)(4-n)$ from $n(0)=1.5$. When does the last fish disappear?","With $n$ in hundreds of fish and $t$ in years, solve $n'=0.1(n-2)(4-n)$ from $n(0)=1.5$ until depletion. Find the stopping time."
+10,7,method,The ratio $(n-2)/(4-n)$ starts at $-1/5$ and reaches $-1/2$ at zero. Thus $e^{0.2t}=5/2$ and $t=5\ln(5/2)$ years.,Set $z=(n-2)/(4-n)=-e^{0.2t}/5$. Then $n=(2+4z)/(1+z)$ until $z=-1/2$. The stock reaches zero at $5\ln(5/2)$ years and stays there under the stopping rule.
+10,7,pitfall,An algebraic continuation into negative fish counts has no physical meaning.,"Depletion occurs when the numerator vanishes. The denominator would vanish later, at $5\ln5$ years."
+10,7,check,"The loss rate increases in magnitude below 150, so depletion precedes the tangent estimate of 12 years.","The loss rate grows as the stock falls, so depletion precedes the tangent estimate of 12 years."
+11,8,method,Set $z=N-300$. Then $1/z=-1/50+0.001t$. At depletion $1/z=-1/300$. The time is $50/3$ years.,"For $z=N-300$, $(1/z)'=0.001$. Thus $N=300+1/(-1/50+0.001t)$ up to depletion. Setting $1/z=-1/300$ gives $t=50/3$ years."
+11,8,pitfall,"At 20 years $1/z=0$. Depletion occurs earlier, when $1/z=-1/300$.",At the critical catch only a stock initially at or above 300 can persist. The stationary stock is lost when dividing by $z^2$.
+12,8,title,Two fishing policies,Proportional harvesting
+12,8,pitfall,Equal initial catches leave different future catches.,Keeping the catch fixed at 80 as the stock grows would change the policy. Under proportional harvesting the rate stays at 0.32 per year.
+13,9,pitfall,A zero of $F$ describes a horizontal tangent. It need not give an invariant ray.,A zero of $F$ gives a horizontal tangent. A ray of slope $m$ requires the field to have slope $m$ along it.
+14,9,pitfall,Squaring hides which branch satisfies the datum.,The negative square root solves the equation on the same interval but has $y(1)=-1$.
+15,10,title,A pole at a predictable scale,The positive branch and its pole
+15,10,pitfall,The invariant solution fails the specified initial value but belongs to the general solution set.,Separating by $v^2$ removes $v=0$. Restore the line $y=0$ before imposing $y(1)=1$.
+16,10,pitfall,The ratio can have a nonzero derivative where the height is stationary.,At $x=1$ the ratio has derivative one. The two terms in $y'=v+xv'$ cancel there.
+17,11,pitfall,At $v=-1$ the original denominator vanishes. Division by $v^2$ would also lose the valid solution $y=0$.,At $v=-1$ the field is undefined. At $v=0$ the field is defined and the ray satisfies the equation.
+18,11,pitfall,The lower limit follows from $v(1)=0$.,At $x=1$ the ordinate is zero. Using 1 as the lower limit in the variable $v$ would violate the initial condition.
+19,12,task,Solve $y'=y/x-x/y$ with $y(1)=1$. Locate the positive right endpoint.,Solve $y'=y/x-x/y$ with $y(1)=1$. Give the maximal interval and identify the obstruction at each endpoint.
+19,12,pitfall,"The endpoint gives $y=0$, where the right side is undefined.","At zero the term $y/x$ is undefined. At $\sqrt e$ the branch tends to zero, so the term $x/y$ precludes continuation."
+20,12,pitfall,Both stocks grow even as $Y/X$ falls.,The factors are $\sqrt2$ and 2. The ratio of rates is the ratio of their logarithms.
+21,13,title,Are the two modes independent?,Independence of two decaying modes
+21,13,pitfall,Two expressions can represent the same mode if one is a constant multiple of the other.,A determinant at one time suffices here because both modes solve the same homogeneous equation with continuous coefficients.
+22,13,pitfall,Both modes decay but their difference initially grows.,"Both exponentials decay. The faster one enters with a minus sign, so the difference initially rises."
+23,14,pitfall,The maximum adult count occurs after the peak recruitment rate.,The flow $0.4J$ is largest at hatching. The adult stock continues rising until this flow equals $0.2A$.
+24,14,pitfall,The input and the free mode share an exponent. Their product with time matters.,A trial $Ce^{-0.4t}$ gives zero on the left. Multiplication by $t$ supplies the missing input.
+25,15,title,A complex pair,A growing oscillation
+25,15,pitfall,Differentiating just the cosine misses the derivative of the envelope.,At zero the derivative of the exponential contributes $3A$. Omitting it gives the wrong sine coefficient.
+26,15,pitfall,A single positive root allows growth but a special initial state can avoid it.,The initial velocity sets the coefficient of the growing mode. The positive characteristic root stays at 2.
+27,16,pitfall,Two copies of $e^{-t}$ span only one direction.,Two copies of $e^{-t}$ have zero Wronskian. Pair it with $te^{-t}$ to fit both data.
+28,16,pitfall,Velocity and displacement have different amplitudes.,"Differentiating $\sin 2t$ doubles the amplitude. In the $(x,x')$ plane the vertical semiaxis is 2."
+29,17,pitfall,A trial with only a quadratic term leaves a linear term and a constant.,Substitution of $At^2$ alone leaves $2At+2A$ in addition to the required quadratic term.
+30,17,pitfall,The trial $te^t$ still belongs to the free solution.,Both $e^t$ and $te^t$ solve the free equation. A linear multiplier still gives zero on the left.
+31,18,pitfall,The particular solution alone violates both starting conditions.,The particular solution starts at $1/13$ with slope $3/13$. The free motion must cancel both values.
+32,18,title,Twice in the kernel,Forcing at a double root
+32,18,pitfall,A double characteristic root requires two powers of time in the trial.,A single factor of $t$ gives the second free mode. The input requires a quadratic multiplier.
+33,19,pitfall,A bounded input need not produce a bounded response for arbitrary data.,The bounded particular solution starts at $-0.1$. The extra decaying term corrects its position and changes its velocity.
+34,19,pitfall,An unmodified sine or cosine is annihilated by the free operator.,The free operator sends both $\sin 2t$ and $\cos 2t$ to zero. A constant linear combination cannot supply the drive.
+35,20,pitfall,The work of the third cycle differs from the total work after three cycles.,The energy at $3\pi$ includes work from all three periods. Subtract the energy at $2\pi$ to isolate the third.
+36,20,title,A misleading snapshot,Equal displacements and unequal velocities
+36,20,task,"For $x''+4x=\cos(\nu t)$ with $x(0)=x'(0)=0$, compare $\nu=1.8$ and $\nu=2$ at $t=10\pi$.","For $x''+4x=\cos(\nu t)$ with $x(0)=x'(0)=0$, compare position and velocity at $t=10\pi$ for $\nu=1.8$ and $\nu=2$."
+36,20,pitfall,A displacement measurement alone would identify the two states incorrectly.,Zero displacement permits nonzero kinetic energy. A return to rest also requires zero velocity.
+37,21,pitfall,A cosine alone would have a negative initial slope after multiplication by the envelope.,A damped cosine alone starts with slope $-\zeta\omega$. The sine term cancels this contribution.
+38,21,pitfall,Successive peaks of opposite sign are separated by half a period.,Using adjacent extrema of opposite sign gives half the required time separation. Choose consecutive positive peaks.
+39,22,pitfall,The free damped frequency $\sqrt3$ answers a different question.,The frequency $\sqrt3$ describes free decay. The sweep measures the amplitude of the settled forced response.
+40,22,pitfall,A phase angle needs conversion to a time delay.,The angle $\arctan(2\omega)$ is in radians. A delay in months requires division by the angular frequency.
