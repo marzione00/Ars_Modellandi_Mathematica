@@ -10,7 +10,7 @@ The course plan on p. 5 asks for a neuron, the chain rule, an equation residual,
 
 ## Findings and checks
 
-**Verified** covers 07.01–07.12, including the distinction between printed and quoted results in 07.06. **Deferred** applies only to reconstructing the original unrounded weekly vector. Check it in lot 12 if the original solver output becomes available. The [cross-module register](../questions.md) retains the signed-error and unit checks for the final export.
+**Verified** covers 07.01–07.12, including the distinction between printed and quoted results in 07.06. [E15](../Confronti/README.md#why-the-inverse-results-differ) subsequently checked the full weekly vector against the lecture archive. The [cross-module register](../questions.md) retains the signed-error and unit checks for the final export.
 
 | ID | Priority | Location | Correction | Check |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ The course plan on p. 5 asks for a neuron, the chain rule, an equation residual,
 
 - Marzio De Corato, *Differential Equations Complete Course*, Lecture 11, *Euler Steps and Stability*, PDF pp. 391–410. Internal pp. 7–12 and 13–19 settle [Q10](../questions.md). The earlier local defect on p. 13 has the opposite sign to the convention in [M06](../Modulo_06/README.md#sources-and-limits).
 - Lecture 12, *Physics-Informed Neural Networks*, pp. 411–433 in that file. Internal pp. 3–6 compare counts and slopes, pp. 7–10 define the units and coefficients, pp. 11–13 carry out differentiation, pp. 14–17 separate the loss terms, pp. 18–20 give the weekly protocol and forecast and p. 21 controls interval error. The course plan calls the lesson *From Population Data to a PINN*.
-- The printed weekly coefficients on p. 19 have limited precision. The initial loss 0.02963575 is reproducible. The full final vector is unavailable. The weekly calculation is excluded from the count of fifteen independent reruns.
+- The printed weekly coefficients on p. 19 have limited precision. The initial loss 0.02963575 is reproducible. The full vector recovered during E15 gives 79.99756028 at week four. The weekly calculation is excluded from the count of fifteen independent reruns.
 - The [reading list](../../Corso/07/README.md#reading) distinguishes the population model in Edwards, Penney and Calvis, fifth edition, pp. 76–79, from the method references. Lagaris et al. describe neural trial functions with imposed conditions. Raissi et al. use residuals and data in the objective. Baydin et al. explain forward differentiation. The [SciPy documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html) defines cost, termination and evaluation counts. The constant-rate problem in Emmert-Streib et al., section 4.2, uses different parameters.
 - All fifteen annual fits were run again with NumPy 2.3.5 and SciPy 1.17.0. The output CSV matched the archived file byte for byte in the review environment. Different numerical libraries can change small residuals, rankings and stopping codes. A small training loss alone establishes neither global optimality nor a uniform error bound. The seasonal estimate at year six is high by about 1.876 fish even though its maximum sampled error through year four is 0.04251 fish.
 

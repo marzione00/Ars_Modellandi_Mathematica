@@ -76,7 +76,7 @@ Both rules start with a catch rate of 80 fish per year. Compare the stocks after
 
 ## The fifteen worked examples
 
-The lab labels match the rows below. The middle column refers to the [original lecture by Marzio De Corato](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Bernoulli_e_riccati/BernoulliandRiccatiV2/BernoulliandRiccati.pdf).
+The lab labels match the rows below. The middle column refers to the [original lecture by Marzio De Corato](../../archivio/README.md#substitutions).
 
 | Example | Original pages | Current slides |
 | --- | --- | --- |

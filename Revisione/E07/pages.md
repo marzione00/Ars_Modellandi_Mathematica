@@ -72,7 +72,7 @@ The two status columns compare page images with the [edition before E07](https:/
 | 64 | A comparison with Euler | Compare linear Euler interpolation on the same grid with the endpoint check in M06. | Changed | Changed |
 | 65 | An independent derivative check | Vary the centred difference increment while holding the fitted curve fixed. | Changed | Changed |
 | 66 | The constrained run | The exact constraint removes a Jacobian column and a residual row. Seed 47 reaches the limit despite satisfying the initial condition. | Changed | Changed |
-| 67 | A prediction beyond week three | Changing the second bias within its last printed decimal gives 79.997541 and 79.997573. The reported 79.997560 lies between the two. | Changed | Changed |
+| 67 | A prediction beyond week three | Changing the second bias within its last printed decimal gives 79.997541 and 79.997573. The reported 79.997560 lies between the two. The E15 check with the recovered weights gives 79.99756028. | Changed | Changed |
 | 68 | Growth with a seasonal rate | Restore the annual parameters and four-year period for seasonal growth. | Changed | Changed |
 | 69 | The integrated growth coefficient | At year one the rates agree while the accumulated rates differ. At year two these roles reverse. | Changed | Changed |
 | 70 | Solving by the odds | Use odds 1/3 at zero and the integrated rate to obtain the exact seasonal reference. | Same | Changed |

@@ -100,7 +100,7 @@ Move the slider until the counts are nearly equal. Calculate the two annual flow
 
 [Online readings](Modulo_05_en.pdf#page=102) · [Textbook guide](Modulo_05_en.pdf#page=103) · [Original lecture guide](Modulo_05_en.pdf#page=104)
 
-The left column refers to M. De Corato, [Linear systems of differential equations](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Sistemi_Di_Equazioni/LinSys.pdf), 3 March 2025.
+The left column refers to M. De Corato, [Linear systems of differential equations](../../archivio/README.md#systems), 3 March 2025.
 
 | Original pages | Topic | Module 05 |
 | --- | --- | --- |

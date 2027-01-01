@@ -46,7 +46,7 @@ Set the angle to 90° and then to 180°. Which coordinate vanishes at each angle
 | [M1.21](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.21) | The logarithm | [44](Modulo_01_en.pdf#page=44) | [44](Modulo_01_notes_en.pdf#page=44) |
 | [M1.22](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.22) | Complex derivatives | [45–46](Modulo_01_en.pdf#page=45) | [45–46](Modulo_01_notes_en.pdf#page=45) |
 | [M1.23](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.23) | Local geometry | [47](Modulo_01_en.pdf#page=47) | [47](Modulo_01_notes_en.pdf#page=47) |
-| [M1.24](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.24) | Domain coloring | [48–49](Modulo_01_en.pdf#page=48) | [48–49](Modulo_01_notes_en.pdf#page=48) |
+| [M1.24](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.24) | Domain colouring | [48–49](Modulo_01_en.pdf#page=48) | [48–49](Modulo_01_notes_en.pdf#page=48) |
 | [M1.25](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.25) | Sampling a map | [50](Modulo_01_en.pdf#page=50) | [50](Modulo_01_notes_en.pdf#page=50) |
 | [M1.26](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M1.26) | Sampled rotations | [51–52](Modulo_01_en.pdf#page=51) | [51–52](Modulo_01_notes_en.pdf#page=51) |
 
@@ -72,7 +72,7 @@ Set the angle to 90° and then to 180°. Which coordinate vanishes at each angle
 
 ## Reading
 
-The original lecture is [Complex numbers, Trigonometry and Fractals](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Numeri_complessi/fractal_slides_python_figures_v4_complex_functions/Presentation_extended_fixed_v10.pdf) by Marzio De Corato. This edition develops a single quadratic throughout, adds models for sensing and sampled motion, and connects Newton iteration to the opening problem. All diagrams were redrawn in TikZ and PGF.
+The original lecture is [Complex numbers, Trigonometry and Fractals](../../archivio/README.md#numbers) by Marzio De Corato. This edition develops a single quadratic throughout, adds models for sensing and sampled motion, and connects Newton iteration to the opening problem. All diagrams were redrawn in TikZ and PGF.
 
 For the quadratic connectedness criterion, see Mikhail Lyubich, [Six Lectures on Real and Complex Dynamics](https://www.math.stonybrook.edu/~mlyubich/Archive/Selected/lectures.pdf), Lecture 1, Theorems 1.2 and 1.4.
 

@@ -106,7 +106,7 @@ The [contents](Modulo_07_en.pdf#page=4) lead to six parts. Each topic has a pair
 | --- | --- | --- | --- |
 | [M7.48](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.48) | Laplacian modes | [97–98](Modulo_07_en.pdf#page=97) | [97–98](Modulo_07_notes_en.pdf#page=97) |
 | [M7.49](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.49) | Diffusion on a graph | [99–100](Modulo_07_en.pdf#page=99) | [99–100](Modulo_07_notes_en.pdf#page=99) |
-| [M7.50](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.50) | What does a centrality measure count? | [101–102](Modulo_07_en.pdf#page=101) | [101–102](Modulo_07_notes_en.pdf#page=101) |
+| [M7.50](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.50) | Occupancy and movement rates | [101–102](Modulo_07_en.pdf#page=101) | [101–102](Modulo_07_notes_en.pdf#page=101) |
 | [M7.51](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.51) | Counting walks | [103–104](Modulo_07_en.pdf#page=103) | [103–104](Modulo_07_notes_en.pdf#page=103) |
 | [M7.52](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.52) | A directed web | [105–106](Modulo_07_en.pdf#page=105) | [105–106](Modulo_07_notes_en.pdf#page=105) |
 | [M7.53](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M7.53) | PageRank with restarts | [107–108](Modulo_07_en.pdf#page=107) | [107–108](Modulo_07_notes_en.pdf#page=107) |

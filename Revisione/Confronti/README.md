@@ -76,7 +76,15 @@ Run `python3 Revisione/Confronti/check_clocks.py` to evaluate the [M10 coefficie
 | Inverse network reported in Lecture 13 pp. 17–18 | Also fit the week-two count of 50 and estimate the rate | 79.99737434 |
 | Independent inverse run | Same objective with the numerical choices below | 79.99737706 |
 
-The M10 record reproduces the forward forecast to the precision of Lecture 12. This agreement establishes a reproducible example. It cannot identify the original solver history. The inverse run is a separate calculation. With NumPy 2.3.5 and SciPy 1.17.0, add `--inverse` to start at a rate of 0.45 per week, fit its logarithm with the seven coefficients, use bounds of ±6 and stopping tolerances of $10^{-12}$. The run reached the chosen limit of 5,000 reported evaluations. Its rate rounds to 0.6931471816 per week. Its fourth-week prediction exceeds the printed inverse prediction by about 0.00000272 individuals.
+The E15 comparison used the numerical record `Sources/Authoring/bench.json` in the supplied lecture archive. Its forward coefficients and evaluation counts agree with the weekly rows in M10 for the network and the circuit. The circuit gives 79.96166354 individuals at week four. The [comparison](check_clocks.py) checks all six sampled values in each of the three runs, both forward derivatives and losses, and the values of the loss before training. It reads only the stored JSON. It never runs code from the ZIP.
+
+### Why the inverse results differ
+
+The authoring procedure in `Sources/Authoring/numeric.py` evaluates the week-two observation in a separate call. The E08 repeat took the result at index 8 of the thirteen-point grid. The two expressions give the same mathematical objective. Floating-point operations on one observation can round differently from operations on a batch. To test the effect, change just this choice and repeat the optimisation.
+
+Run `python3 -B Revisione/Confronti/check_clocks.py --inverse`. If the original lecture archive is available, append `--lecture-archive "$LECTURES_ARCHIVE"`. Both fits start at a rate of 0.45 per week. They estimate its logarithm with the seven coefficients, use bounds of ±6 and stopping tolerances of $10^{-12}$. With NumPy 2.3.5 and SciPy 1.17.0, the separate observation reproduces all eight stored parameters exactly. Reusing the grid entry gives the independent result in the table. Both estimates round to 0.6931471816 per week.
+
+Both replays reached 5,000 reported evaluations with status 0. The stored inverse result records the vector, rate, predictions and loss. It does not record the original termination status or iteration history. A reproduction of the final vector cannot establish the missing history.
 
 The annual comparison checks the five M08 forward controls against M07. It also checks all ten M10 annual neural weight vectors and their stopping records against M07, and all twenty annual entries in the guide against M10. Sharing the same forward runs makes the comparison reproducible. It gives no extra independent evidence for a particular model.
 
@@ -112,4 +120,8 @@ The same script uses PyMuPDF to check the 424 printed exercises. Search the port
 
 ### Moving a complete set of drafts
 
-Run `python3 -B Revisione/Confronti/check_notebook_transfer.py`. The [offline transfer](check_notebook_transfer.py) fills a test notebook with 15 worksheets, 15 experiments, 12 written responses and 27 revision entries. It opens the downloaded JSON in fresh profiles at 320 pixels. The two profiles allow and block tab storage respectively. Both must reproduce the JSON records and the plain-text notes. When all 69 proposed entries conflict with existing work, none should be selected automatically. Choosing one replacement must leave the other 68 drafts untouched. The first optional argument selects the receiving edition and the second the edition that created the drafts. The E14 test also used E13 as the source.
+Run `python3 -B Revisione/Confronti/check_notebook_transfer.py`. The [offline transfer](check_notebook_transfer.py) fills a test notebook with 15 worksheets, 15 experiments, 12 written responses and 27 revision entries. It opens the downloaded JSON in fresh profiles at 320 pixels. The two profiles allow and block tab storage respectively. Both must reproduce the JSON records and the plain-text notes. When all 69 proposed entries conflict with existing work, none should be selected automatically. Choosing one replacement must leave the other 68 drafts untouched. The first optional argument selects the receiving edition and the second the edition that created the drafts. The E14 test also used E13 as the source. In the E14 to E15 test the JSON records remain identical. Only the two supplied questions in Experiments 05 and 14 change in the text export. The check obtains each question from the relevant edition and requires every other character to agree.
+
+## Q06–Q09 · Page numbers in the source files
+
+[Locating a page in the right edition](editions.md) gives the inventory measurements for the historical teaching files and the page offsets for all fifteen separate lectures in the collected volume. The seven earlier English modules and the ten teaching modules have independent catalogues.

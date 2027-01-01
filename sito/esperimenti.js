@@ -7,18 +7,18 @@ const experiments = [
     id:'M1.08', title:'A point on the unit circle', names:['Cosine','Sine'],
     control:'Angle', unit:'°', max:360, step:1, start:60, low:-1, high:1, digits:2,
     alt:'Cosine starts at one. Sine starts at zero and reaches its maximum after a quarter turn.',
-    prompt:'Turn the point through 90°. What happens to its two coordinates?',
+    prompt:'Rotate (x, y) anticlockwise by 90°. Check that the new coordinates are (−y, x).',
     values:t => [Math.cos(t*Math.PI/180), Math.sin(t*Math.PI/180)]
   },
   {
-    id:'M2.01', title:'When will the probe reach 35 °C?', names:['Cooling law','Straight line'],
+    id:'M2.01', title:'Time for the probe to reach 35 °C', names:['Cooling law','Straight line'],
     control:'Time', unit:' min', max:5, step:.05, start:3, low:0, high:80, digits:1, suffix:' °C',
     alt:'Two curves pass through the same temperature readings at zero and two minutes, then diverge.',
     prompt:'Both models fit the first two readings. Compare their predictions at three and four minutes.',
     values:t => [20+60*2**(-t/2), 80-15*t]
   },
   {
-    id:'M3.20', title:'When does the adult population peak?', names:['Adults','Juveniles'],
+    id:'M3.20', title:'Peak adult population', names:['Adults','Juveniles'],
     control:'Time since hatching', unit:' yr', max:15, step:.05, start:2.75, low:0, high:600, digits:1,
     alt:'Juvenile numbers fall from 600. Adult numbers initially rise, reach a peak and then decline.',
     prompt:'A cohort starts with 600 hatchlings. Can the number of adults rise while the total population falls?',
@@ -39,7 +39,7 @@ const experiments = [
     values:t => [400+400*Math.exp(-.1*t),600-400*Math.exp(-.1*t)]
   },
   {
-    id:'M6.44', title:'When should the hatchery release 600 fish?', names:['Single batch','Two-year stream'],
+    id:'M6.44', title:'Two release schedules for 600 fish', names:['Single batch','Two-year stream'],
     control:'Census date', unit:' yr', min:2.5, max:4.5, step:.001, start:3, low:185, high:235, digits:2,
     alt:'Expected adults from years 2.5 to 4.5. The batch curve falls below the stream curve between years three and four.',
     prompt:'The hatchery releases 600 juveniles today or 300 per year for two years. Which schedule gives more adults on the census date?',

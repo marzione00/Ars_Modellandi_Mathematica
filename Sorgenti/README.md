@@ -36,7 +36,7 @@ python3 Slide/Modulo_06/verify.py
 python3 Slide/Modulo_07/verify.py
 ```
 
-Use `bash build.sh 03` to build Module 03 alone. The same command accepts 01, 02, 04, 05, 06 or 07. Without an argument it builds all seven modules. It runs XeLaTeX three times for each lecture and once for its teaching notes. The temporary build directory is removed after the files are copied to the corresponding module folder under `Slide/`. It requires a TeX distribution with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox, ragged2e, booktabs, tabularx and colortbl. To work in a LaTeX editor, select XeLaTeX and compile the module from `Sorgenti/`. The optional PDF checks use PyMuPDF.
+Use `bash build.sh 03` to build Module 03 alone. The same command accepts 01, 02, 04, 05, 06 or 07. Without an argument it builds all seven modules. It runs XeLaTeX three times for each lecture and once for its teaching notes. The temporary build directory is removed after the files are copied to the corresponding module folder under `Slide/`. It requires a TeX distribution with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox, ragged2e, booktabs, tabularx and colortbl. To work in a LaTeX editor, select XeLaTeX and compile the module from `Sorgenti/`. The repository build uses Python 3 and PyMuPDF to copy the lecture outline into the matching notes. The PDF checks also use PyMuPDF.
 
 Chakra Petch, IBM Plex Sans and IBM Plex Mono are bundled with their licenses. The Laplacian course mark is defined in [comune/marchio.tex](comune/marchio.tex). The slides use the corresponding vector PDF. To rebuild the mark separately, run `xelatex marchio.tex` in `comune/` with the standalone class installed.
 

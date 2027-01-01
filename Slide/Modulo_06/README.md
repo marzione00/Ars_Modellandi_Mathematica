@@ -92,7 +92,7 @@ Choose **Year 3** and **Year 4**. Estimate the date when the two counts agree, t
 
 ## Exercises from the original lecture
 
-The [original lecture](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/LaplaceTransform/lapalce_mod.pdf) has 56 PDF pages. Its footer gives a total of 57. The references here and in the notes use the actual PDF pages. The table follows the original exercise numbers. The new lecture groups the equations by the form of the solution.
+The [original lecture](../../archivio/README.md#transforms) has 56 PDF pages. Its footer gives a total of 57. The references here and in the notes use the actual PDF pages. The table follows the original exercise numbers. The new lecture groups the equations by the form of the solution.
 
 | Original pages | Set | Lecture pages in original exercise order |
 | --- | --- | --- |

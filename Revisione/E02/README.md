@@ -1,5 +1,7 @@
 # E02 · Initial values and first-order methods
 
+**Source follow-up.** [E15](../E15/README.md) compares the subsequently recovered teaching files. Statements about access below describe the material available during this review.
+
 [Study module](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/index.html) · [Paired pages](pages.md) · [Study questions and answers](topics.md) · [Exercise changes](exercises.csv) · [Retained passages](retained.csv) · [First reading](../Modulo_02/README.md)
 
 The lecture follows one lake from an initial count to a second survey. Students first calculate a crossing time under each law. They then test both predictions against an observation made before either crossing. The laboratory lets them vary the accuracy of that observation without refitting the models.

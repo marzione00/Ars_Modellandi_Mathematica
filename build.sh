@@ -32,6 +32,7 @@ for mod in "${modules[@]}"; do
   if grep -Ei 'Overfull|Missing character:|Warning:|destination with the same identifier' "$filename.log" "$notes.log"; then
     exit 1
   fi
+  python3 "$base/strumenti/outline.py" "$filename.pdf" "$notes.pdf"
   mkdir -p "$out"
   cp "$filename.pdf" "$notes.pdf" "$out/"
   printf 'Wrote both PDFs to %s\n' "$out"

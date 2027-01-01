@@ -74,10 +74,10 @@ Compare the predictions at two, three and four minutes. Why do the first two rea
 
 ### Sources for Module 02
 
-The 55-page [original lecture by Marzio De Corato](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Introduzione_eq_differenziali/ODE_presentation_final/Presentation.pdf) supplies the course sequence. The teaching notes refer to its printed slide numbers as points of comparison. The withdrawal model extends [Exercise 36](https://github.com/marzione00/Advanced_calculus_and_stochastic_processes/blob/95229f0fe9baa113973dedf54c30c4118c67eb3b/Introduzione_eq_differenziali/separable_odes_set_v2_out/SeparableODEs_60_Exercises.tex).
+The 55-page [original lecture by Marzio De Corato](../../archivio/README.md#rates) supplies the course sequence. The teaching notes refer to its printed slide numbers as points of comparison. The withdrawal model extends [Exercise 36](../../archivio/README.md#withdrawal).
 
 - C. H. Edwards, D. E. Penney and D. Calvis, *Differential Equations and Boundary Value Problems*, 5th ed. Sections 1.1–1.5 cover elementary equations. See especially p. 33 for the implicit cubic. Sections 2.1–2.2, 2.4–2.5 and 3.1, 3.4 cover populations, numerical methods and oscillations.
-- D. Sornette, *Critical Phenomena in Natural Sciences*, 2nd ed., Chapter 10, pp. 256–259. Slides 65–70 use a normalized deterministic amplitude model. The derivation for the squared amplitude and the comparison of the two signs are worked out here.
+- D. Sornette, *Critical Phenomena in Natural Sciences*, 2nd ed., Chapter 10, pp. 256–259. Slides 65–70 use a normalised deterministic amplitude model. The derivation for the squared amplitude and the comparison of the two signs are worked out here.
 - The [teaching notes](Modulo_02_notes_en.pdf) identify the source of each historical example. In the lecture, select **Sources** in the footer. Select a title to open its source or a page number to return to the mathematical example. All historical examples use modern notation.
 - The [lab guide](../../Laboratorio/README.md) records the source of the Essex counts and distinguishes the published values from the three-point reconstruction.
 

@@ -537,7 +537,7 @@
     "tag": "Extension",
     "exercise": 32,
     "question": "Lecture 12 gives 79.997560 at week four. The printed coefficients give 79.997573. Is the difference compatible with rounding?",
-    "answer": "Yes. Changing just the second bias from −0.794959 to −0.7949594 preserves its printed value and gives 79.997541. The reported forecast lies between the two results. The unrounded coefficients are unknown.",
+    "answer": "Yes. Changing just the second bias from −0.794959 to −0.7949594 preserves its printed value and gives 79.997541. The reported forecast lies between the two results. The archived weights give 79.99756028, which rounds to the reported forecast.",
     "keys": [
       "s64",
       "s65"
