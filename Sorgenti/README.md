@@ -14,7 +14,13 @@
 
 The seven English documents contain the slide text, mathematical derivations and the matching teaching notes. Compile in the current directory with XeLaTeX. For example, run `latexmk Modulo_02_en.tex`. In Overleaf, upload the contents of this directory, choose the module as the main document and set the compiler to XeLaTeX. Keep the `comune` directory intact.
 
-## Rebuild the teaching notes and slides
+## Building from the source archive
+
+Extract `Sorgenti.zip` into an empty directory. From its root, `bash build.sh corso 01` builds the current complex numbers module. The command accepts 01 to 10. Run `bash build.sh corso all` for the teaching edition and `python3 Corso/Guide/print.py` for the eight handouts. The guide requires ReportLab, PyMuPDF and DejaVu Sans. Each module lists its additional laboratory dependencies in its own build guide.
+
+The source package contains two reference PDFs. The current Module 01 links to the earlier complex numbers lecture. Module 09 links to the current one. Either module can therefore be built first. For the entire offline website with all figures and documents already compiled, extract the full repository.
+
+## Rebuild the earlier teaching notes and slides
 
 Run the following commands at the repository root.
 
@@ -38,7 +44,7 @@ python3 Slide/Modulo_07/verify.py
 
 Use `bash build.sh 03` to build Module 03 alone. The same command accepts 01, 02, 04, 05, 06 or 07. Without an argument it builds all seven modules. It runs XeLaTeX three times for each lecture and once for its teaching notes. The temporary build directory is removed after the files are copied to the corresponding module folder under `Slide/`. It requires a TeX distribution with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox, ragged2e, booktabs, tabularx and colortbl. To work in a LaTeX editor, select XeLaTeX and compile the module from `Sorgenti/`. The repository build uses Python 3 and PyMuPDF to copy the lecture outline into the matching notes. The PDF checks also use PyMuPDF.
 
-Chakra Petch, IBM Plex Sans and IBM Plex Mono are bundled with their licenses. The Laplacian course mark is defined in [comune/marchio.tex](comune/marchio.tex). The slides use the corresponding vector PDF. To rebuild the mark separately, run `xelatex marchio.tex` in `comune/` with the standalone class installed.
+Chakra Petch, IBM Plex Sans and IBM Plex Mono are bundled with their licences. The Laplacian course mark is defined in [comune/marchio.tex](comune/marchio.tex). The slides use the corresponding vector PDF. To rebuild the mark separately, run `xelatex marchio.tex` in `comune/` with the standalone class installed.
 
 ### Numerical figures in Module 01
 

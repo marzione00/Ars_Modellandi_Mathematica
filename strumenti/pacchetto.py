@@ -6,6 +6,10 @@ from zipfile import ZipFile, ZIP_DEFLATED
 root = Path(__file__).resolve().parents[1]
 files = [root/'build.sh', root/'LICENSE-QuantumComputing_CORSO.txt', root/'strumenti/outline.py', root/'strumenti/contours.py', root/'strumenti/lineari.py', root/'strumenti/sostituzioni.py', root/'strumenti/sistemi.py', root/'strumenti/laplace.py',
          root/'strumenti/reti.py', root/'strumenti/reti.json', root/'Laboratorio/R/LICENSE']
+# A single-module build checks cross-edition links before the other lectures exist.
+# M01 opens the earlier complex numbers lecture. M09 opens its teaching edition.
+files += [root/'Slide/Modulo_01/Modulo_01_en.pdf',
+          root/'Corso/01/Slide/Modulo_01/Modulo_01_en.pdf']
 files += sorted((root/'Slide').glob('Modulo_*/verify.py'))
 for directory in ['Sorgenti', 'Laboratorio']:
     for path in sorted((root/directory).rglob('*')):

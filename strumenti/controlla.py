@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import re
+from shutil import which
 import subprocess
 import sys
 import zipfile
@@ -120,6 +121,8 @@ def main():
             subprocess.run([sys.executable, str(program)], check=True, cwd=unit, stdout=subprocess.DEVNULL)
         if '--pdf' in sys.argv:
             subprocess.run([sys.executable, str(slides/'verify.py')], check=True, cwd=unit)
+    if which('node'):
+        subprocess.run(['node', 'Corso/01/sito/test.cjs'], cwd=ROOT, check=True)
     subprocess.run([sys.executable,str(ROOT/'strumenti/check_guide.py'),*sys.argv[1:]],check=True)
     subprocess.run([sys.executable,str(ROOT/'Revisione/E00/audit.py'),'--check'],check=True)
     # Use one page count for both published and relative guide links.
@@ -158,6 +161,15 @@ def main():
         for path in ('Laboratorio/markov.R', 'Laboratorio/markov.py', 'Laboratorio/R/LICENSE',
                      'Laboratorio/R/CodeGraphFIN.R', 'strumenti/reti.json', 'strumenti/reti.py'):
             assert path in archive.namelist(), path
+        members = set(archive.namelist())
+        assert len(members) == len(archive.namelist()), 'Duplicate archive entry'
+        # A module can be the first to be built from a fresh source ZIP.
+        for html in ROOT.glob('Corso/??/index.html'):
+            for ref in re.findall(r'(?:href|src)="([^"]+)', html.read_text(encoding='utf-8')):
+                if not ref.startswith('../'):
+                    continue
+                target = (html.parent/ref.split('#')[0]).resolve().relative_to(ROOT).as_posix()
+                assert target in members, (html, ref, 'missing cross-module dependency')
         for name in archive.namelist():
             assert archive.read(name) == (ROOT/name).read_bytes(), name
         assert all(m['source'] in archive.namelist() for m in course['modules'])

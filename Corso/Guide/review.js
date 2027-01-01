@@ -15,7 +15,7 @@ window.AMM_REVIEW = {
     "meeting":11,"page":25,
     "criteria":[
       "I derived the gap recurrence and reproduced both annual steps.",
-      "I explained what happens after the first half-year step.",
+      "I used the gap multiplier to explain why the price stays at 10 after the first half-year step.",
       "I found the full interval for strict monotonicity and checked four quarterly steps."
     ],
     "prompt":"Take a step of nine months. Starting at 6, find the next two prices. Does the sequence converge?",

@@ -8,7 +8,7 @@ The first reading covered Modules 01–07. It found errors in the mathematics an
 
 The inventory freezes 1,224 files at the commit above. It records SHA-256 digests, roles and lengths. The 4,355 teaching pages comprise 1,219 slides, 1,219 matching notes, 464 pages in exercise and solution books, 67 pages in eight guide documents and 1,386 pages in the earlier edition. The eleven emblem PDFs are assets. The two editions have separate numbering systems. The current course also contains 424 exercise pairs, 636 study topics, 15 meetings and their laboratory and revision material. The earlier edition contains 325 study questions.
 
-The scan covers 254 source files. It gives a list of passages for a reader to inspect. The second reading now covers [E05](../E05/README.md), [E01](../E01/README.md), [E02](../E02/README.md), [E03](../E03/README.md), [E04](../E04/README.md), [E06](../E06/README.md), [E07](../E07/README.md), [E08](../E08/README.md), [E09](../E09/README.md) and [E10](../E10/README.md). The question columns below count projected frame titles ending in a question mark, excluding the questions students answer online.
+The scan covers 254 source files. It gives a list of passages for a reader to inspect. The [final reading in teaching order](../E16/README.md) follows the fifteen meetings. The module reports cover [E05](../E05/README.md), [E01](../E01/README.md), [E02](../E02/README.md), [E03](../E03/README.md), [E04](../E04/README.md), [E06](../E06/README.md), [E07](../E07/README.md), [E08](../E08/README.md), [E09](../E09/README.md) and [E10](../E10/README.md). The question columns below count projected frame titles ending in a question mark, excluding the questions students answer online.
 
 | Lot | Subject | Slides | Questions in titles at E00 | Current | Second reading |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -62,7 +62,7 @@ Use the [severity definitions](../00_Editorial_standards.md), [notation](../01_N
 | [E13 checked](../E13/README.md) | Meetings 1–15 and the eight handouts | Solve each sheet from its printed data. Check variants and marking instructions against the matching web task. |
 | [E14 checked](../E14/README.md) | Navigation, search, study paths and exported material | Review the 24 original instances of “Select a title to revisit the calculation.” in M07–M10. E07–E10 replaced all 24. Check their public destinations again. Put navigation where it is needed and supply a mathematical check where a note is empty. |
 | [E15 checked](../E15/README.md) | Earlier lectures, historical page mappings and source links | Resolve the outstanding source questions separately. Keep the evidence for different editions distinct. |
-| E16 | Course in teaching order | Recheck every open issue against a named edition, compare the released archive, and verify the deployed links. |
+| [E16 checked](../E16/README.md) | Course in teaching order | Recheck every open issue against a named edition, compare the released archive, and verify the deployed links. |
 
 ## Reproducing the scan
 
