@@ -301,10 +301,11 @@ def main():
         verify_indexed_unit(args.root, 7, 106, 56, 83)
         verify_indexed_unit(args.root, 8, 106, 56, 83)
         verify_indexed_unit(args.root, 9, 106, 56, 83)
+        verify_indexed_unit(args.root, 10, 106, 56, 83)
         home=Path(__file__).resolve().parent
         with (home/'baseline.csv').open(encoding='utf-8') as f:
-            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0] not in ('M01','M02','M03','M04','M05','M06','M07','M08','M09')}
-        for lot in ('E01','E02','E03','E04','E05','E06','E07','E08','E09'):
+            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0] not in ('M01','M02','M03','M04','M05','M06','M07','M08','M09','M10')}
+        for lot in ('E01','E02','E03','E04','E05','E06','E07','E08','E09','E10'):
             with (home.parent/lot/'retained.csv').open(encoding='utf-8') as f:
                 for entry in csv.DictReader(f):
                     assert entry['decision'].strip()

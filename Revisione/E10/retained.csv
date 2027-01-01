@@ -1,0 +1,34 @@
+area,file,location,code,excerpt,decision
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the source lecturer.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p106/note,repeat,The exercise numbers refer to the present booklet.,Specify the local exercise numbering in the source list.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p15/note,repeat,"IBM Quantum, lower row of the y rotation.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p17/note,repeat,"IBM Quantum, lower row of the y rotation.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p18/note,repeat,"IBM Quantum, lower row of the y rotation.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.,The menu identifies the sixteen board calculations.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p20/note,repeat,"IBM Quantum, lower row of the y rotation.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p20/note,repeat,The two phases have opposite sines and the same cosine.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p22/note,repeat,"IBM Quantum, lower row of the y rotation.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p24/note,repeat,"IBM Quantum, lower row of the y rotation.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p26/note,repeat,"Annual extension to the three-gate model in Lecture 15, pp.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p27/note,repeat,"Annual extension to the three-gate model in Lecture 15, pp.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p28/note,repeat,"Annual extension to the three-gate model in Lecture 15, pp.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p29/note,repeat,"Annual extension to the three-gate model in Lecture 15, pp.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p30/note,repeat,"Annual extension to the three-gate model in Lecture 15, pp.",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p35/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware (2019).",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p36/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware (2019).",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p37/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware (2019).",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p38/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware (2019).",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p39/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware (2019).",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p40/note,repeat,"Schuld et al., Evaluating analytic gradients on quantum hardware (2019).",Preserve the citation beside the formula on each independently usable notes page.
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p44/note,repeat,The derivative of the squared norm would be $0.02$ for the proposed vector.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p50/note,repeat,Both predictions are below the reference and differ by $0.035896$ individuals.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p88/body,repeat,The two phases have opposite sines and the same cosine.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p88/note,repeat,The two phases have opposite sines and the same cosine.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p93/body,repeat,The derivative of the squared norm would be $0.02$ for the proposed vector.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p93/note,repeat,The derivative of the squared norm would be $0.02$ for the proposed vector.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p94/body,repeat,Both predictions are below the reference and differ by $0.035896$ individuals.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/Modulo_10_en.tex,p94/note,repeat,Both predictions are below the reference and differ by $0.035896$ individuals.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato,Credit the source lecturer.
+M10,Corso/10/Sorgenti/comune/problems.tex,L22,repeat,The two phases have opposite sines and the same cosine.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/comune/problems.tex,L52,repeat,The derivative of the squared norm would be $0.02$ for the proposed vector.,"Keep the numerical check identical in the board example, instructor note and exercise key."
+M10,Corso/10/Sorgenti/comune/problems.tex,L59,repeat,Both predictions are below the reference and differ by $0.035896$ individuals.,"Keep the numerical check identical in the board example, instructor note and exercise key."

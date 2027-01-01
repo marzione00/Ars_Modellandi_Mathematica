@@ -2,9 +2,10 @@
 
 For viewing, use the four PDFs and the offline home page directly. For rebuilding, use Bash, XeLaTeX with Beamer, PGF/TikZ, fontspec, unicode-math, Latin Modern Math, adjustbox and the standard LaTeX packages. Python 3 and PyMuPDF provide the vector export and quality checks. Install PyMuPDF in the Python environment that runs the build.
 
-From the extracted module directory run
+Extract the full [source archive](../../../Sorgenti.zip) and keep its directory structure. The final check follows the links from the study page to the course home page two levels above the module. From the extracted root run
 
 ```sh
+cd Corso/10
 bash build.sh 10
 ```
 
@@ -16,7 +17,7 @@ The build copies the source tree to a temporary directory, runs three lecture pa
 | --- | --- |
 | [Modulo_10_en.tex](Modulo_10_en.tex) | Lecture and instructor notes. Edit both in the same frame. |
 | [comune/grafici.tex](comune/grafici.tex) | Shared command for placing a named TikZ diagram. |
-| [comune/circuit.tex](comune/circuit.tex) | Eighty-one vector diagrams and tables. |
+| [comune/circuit.tex](comune/circuit.tex) | 107 TikZ diagrams and tables, including 26 drawn for individual exercises. |
 | [circuit_figures.py](circuit_figures.py) | Optional source for the new diagrams. Running this overwrites the preceding file. |
 | [comune/marchio.tex](comune/marchio.tex) | TikZ source for the AMM mark. Its compiled PDF is included. |
 | [comune/problems.tex](comune/problems.tex) | Prompts, methods, errors, checks and cross-references shared by both booklets. |
@@ -30,7 +31,7 @@ If you reorder the lecture, update the indexes, the page references in both sour
 
 ## Finding an earlier example
 
-Marzio De Corato’s Lecture 15, *A Circuit for Logistic Growth* (CC BY-NC 4.0), supplies the weekly problem. Its PDF metadata gives the longer title *A Parameterized Circuit for Logistic Growth*. The course proposal and the AMM logistic experiment supply the four-year lake, the annual grid, the two growth laws and the solver settings.
+Marzio De Corato’s Lecture 15, *A Circuit for Logistic Growth* (CC BY-NC 4.0), supplies the weekly problem. The title follows the opening page of Lecture 15 in *Differential Equations Complete Course*, pp. 478–502. Page numbers in the table are local to the lecture. The course proposal and the AMM logistic experiment supply the four-year lake, the annual grid, the two growth laws and the solver settings.
 
 | Starting point | Revised slides | Exercises |
 | --- | --- | --- |

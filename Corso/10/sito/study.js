@@ -8,9 +8,10 @@ const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
+ const numbered=/^exercise\s+(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
-   &&[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question,t.answer].join(' ').toLowerCase().includes(q));
+   &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
@@ -28,13 +29,22 @@ function refresh(){
  byId('next').href=route(order[(i+1)%order.length]);
  byId('prev').href=route(order[(i+order.length-1)%order.length]);
 }
+function problemFigure(){
+ const problem=active.group===6;
+ const reveal=byId('reveal');
+ const hide=problem&&!reveal.open;
+ byId('figure').parentElement.hidden=hide;
+ reveal.querySelector('summary').textContent=problem?'Worked answer and diagram':'Worked answer';
+ byId('study').classList.toggle('attempt',hide);
+}
+byId('reveal').addEventListener('toggle',problemFigure);
 function show(scroll){
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  active=topics.find(t=>t.id===key)||topics[0];
  const t=active;
  byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
- byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('question').textContent=t.question;byId('reveal').open=false;problemFigure();
  byId('answer').textContent=t.answer;
  byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
  byId('caption').textContent=t.title+' · '+t.figure;
@@ -118,6 +128,28 @@ function choose(group,id){return group.find(d=>d[1]===val(id))||group[0]}
 function describe(name,d){
  return name+' seed '+d[1]+', loss '+d[0].toExponential(3)+', '+d[3]+' evaluations'+(d[4]===0?' (budget reached).':'.');
 }
+// Compare independent shot budgets without sampling or refitting the model.
+function fittedSampling(t,law,seed,p,reference,rate,shiftVariance){
+ const m=val('shotsN'), b=600*(p-reference), v=Math.max(0,p*(1-p));
+ const decimal=x=>x!==0 && Math.abs(x)<.0001?x.toExponential(3):fmt(x,6);
+ say('shotsBase',m.toLocaleString('en-GB'));
+ say('shotsFour',(4*m).toLocaleString('en-GB'));
+ say('readoutFit','Year '+fmt(t)+' · '+law+' rate · seed '+seed+
+     '. Fitted probability '+fmt(p,6)+'. Signed stock error before sampling '+decimal(b)+' fish.');
+ const metrics=[
+   ['Stock SD (fish)',n=>600*sqrt(v/n)],
+   ['Stock RMSE (fish)',n=>Math.hypot(b,600*sqrt(v/n))],
+   ['Slope SD (per year)',n=>sqrt(shiftVariance/n)],
+   ['Added residual bias (per year)',n=>rate*v/n]
+ ];
+ const body=byId('readoutTable');
+ body.replaceChildren();
+ for(const [name,f] of metrics){
+  const row=body.insertRow(),label=document.createElement('th');
+  label.scope='row';label.textContent=name;row.append(label);
+  for(const n of [m,4*m])row.insertCell().textContent=decimal(f(n));
+ }
+}
 function annual(){
  const law=byId('law').value,seasonal=law==='seasonal',t=val('year'),h=val('step'),future=val('future');
  const rate=u=>seasonal?1+.4*cos(PI*u/2):1;
@@ -126,13 +158,15 @@ function annual(){
  say('yearVal',fmt(t));
  say('fitInfo',describe('Circuit',cf));
  say('nnInfo','Year '+fmt(t)+' · '+law+' rate. '+describe('PINN',nf));
- let v=0;
+ let v=0,shiftVariance=0;
  rows('trace',[0,1,2,3].map(i=>{
   const plus=qubit(t,w,i,PI/2)[0],minus=qubit(t,w,i,-PI/2)[0],term=w[3*i]*(plus-minus)/4;
   v+=term;
+  shiftVariance+=(w[3*i]/4)**2*(plus*(1-plus)+minus*(1-minus));
   return ['Ry '+(i+1),fmt(plus,6),fmt(minus,6),fmt(term,7)];
  }));
  const [p,dp]=qubit(t,w);
+ fittedSampling(t,law,cf[1],p,exact(t),rate(t),shiftVariance);
  say('slopeResult','Sum '+fmt(v,9)+' per year. Propagated tangent '+fmt(dp,9)+' per year. Equation residual '+fmt(dp-rate(t)*p*(1-p),9)+' per year.');
  const path=[.25];
  for(let j=0;j<4/h;j++)path.push(path[j]+h*rate(j*h)*path[j]*(1-path[j]));
@@ -153,9 +187,28 @@ function annual(){
  say('futureVal',fmt(future,2));
  say('prediction','Circuit '+cf[1]+' · '+law+' rate. Predicted '+fmt(600*q,3)+' fish. Exact '+fmt(600*exact(future),3)+'. Error '+fmt(600*(q-exact(future)),3)+' fish. Predicted change '+fmt(600*dq,3)+' fish per year. '+(dq<0?'The predicted decline contradicts the growth law.':'The predicted slope is nonnegative.'));
 }
-wire(['law','year','seed','nnseed','step','future'],annual);
+wire(['law','year','seed','nnseed','step','future','shotsN'],annual);
 wire(['prob','shotsN'],()=>{
  const p=val('prob'),m=val('shotsN');
  say('probVal',fmt(p,2));
- say('cost','Stock standard deviation '+fmt(600*sqrt(p*(1-p)/m),4)+' fish. One pass requires 181 settings and '+(181*m).toLocaleString('en-US')+' preparations.');
+ say('cost','Stock standard deviation '+fmt(600*sqrt(p*(1-p)/m),4)+' fish. One pass requires 181 settings and '+(181*m).toLocaleString('en-GB')+' preparations.');
 });
+// Locate the first negative slope accessible with the forecast control.
+function checkForecast(){
+ const law=byId('law').value,fit=choose(fits[law].circuit,'seed');
+ const control=byId('future'),a=+control.min,h=+control.step;
+ const n=Math.round((+control.max-a)/h);
+ let previous=600*qubit(a,fit[2])[1];
+ for(let i=1;i<=n;i++){
+  const t=a+i*h, slope=600*qubit(t,fit[2])[1];
+  if(slope<0 && previous>=0){
+   say('forecastCheck','For the '+law+' rate and seed '+fit[1]+', the predicted change is '+
+       fmt(previous,3)+' fish per year at year '+fmt(t-h,2)+' and '+fmt(slope,3)+
+       ' at year '+fmt(t,2)+'. This is the first change from growth to decline on the slider grid.');
+   return;
+  }
+  previous=slope;
+ }
+ say('forecastCheck','No transition from a nonnegative to a negative slope was found on the slider grid.');
+}
+wire(['law','seed'],checkForecast);

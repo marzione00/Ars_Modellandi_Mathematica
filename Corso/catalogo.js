@@ -5358,17 +5358,17 @@ window.AMM_EDITION = [
     "The population readout"
    ],
    [
-    "What a circuit call predicts",
+    "A separate preparation for each date",
     "C10.01",
     "The population readout"
    ],
    [
-    "The half angle",
+    "The half-angle in a y rotation",
     "C10.02",
     "The principal angle"
    ],
    [
-    "Recovering an angle",
+    "The principal rotation angle",
     "C10.02",
     "The principal angle"
    ],
@@ -5393,17 +5393,17 @@ window.AMM_EDITION = [
     "An interpolating angle"
    ],
    [
-    "Which angle follows the equation?",
+    "Angular speed under logistic growth",
     "C10.05",
     "Encoding and solving"
    ],
    [
-    "Keeping the solution out of the input",
+    "Data for the forward problem",
     "C10.05",
     "Encoding and solving"
    ],
    [
-    "A gate for the relative phase",
+    "A rotation of the relative phase",
     "C10.06",
     "The middle phase"
    ],
@@ -5413,7 +5413,7 @@ window.AMM_EDITION = [
     "The middle phase"
    ],
    [
-    "Two contributions to amplitude one",
+    "The amplitude of outcome one",
     "C10.07",
     "Two complex contributions"
    ],
@@ -5423,7 +5423,7 @@ window.AMM_EDITION = [
     "Two complex contributions"
    ],
    [
-    "A formula in three angles",
+    "The probability in three angles",
     "C10.08",
     "Combining rotations"
    ],
@@ -5438,7 +5438,7 @@ window.AMM_EDITION = [
     "A balanced circuit"
    ],
    [
-    "Choose the middle gate",
+    "Three choices of middle phase",
     "C10.09",
     "A balanced circuit"
    ],
@@ -5463,12 +5463,12 @@ window.AMM_EDITION = [
     "Interference and sensitivity"
    ],
    [
-    "A clock for the weekly circuit",
+    "Weekly time and the three angles",
     "C10.12",
     "Two input clocks"
    ],
    [
-    "A clock for the lake",
+    "Centred time for the lake",
     "C10.12",
     "Two input clocks"
    ],
@@ -5488,7 +5488,7 @@ window.AMM_EDITION = [
     "Redundant gates"
    ],
    [
-    "Why the final gate matters",
+    "A phase next to the detector",
     "C10.14",
     "Redundant gates"
    ],
@@ -5513,7 +5513,7 @@ window.AMM_EDITION = [
     "Two simulations"
    ],
    [
-    "Three angles move together",
+    "The weekly time derivative",
     "C10.17",
     "The time derivative"
    ],
@@ -5543,7 +5543,7 @@ window.AMM_EDITION = [
     "From angle to time"
    ],
    [
-    "Four contributions per year",
+    "Four terms in the annual derivative",
     "C10.20",
     "Four moving angles"
    ],
@@ -5558,7 +5558,7 @@ window.AMM_EDITION = [
     "The propagated tangent"
    ],
    [
-    "A geometric check",
+    "Tangency to the unit sphere",
     "C10.21",
     "The propagated tangent"
    ],
@@ -5578,7 +5578,7 @@ window.AMM_EDITION = [
     "Weekly training"
    ],
    [
-    "A classical fit of six coefficients",
+    "Starting the weekly optimisation",
     "C10.23",
     "Weekly training"
    ],
@@ -5588,7 +5588,7 @@ window.AMM_EDITION = [
     "An extrapolated week"
    ],
    [
-    "A week beyond the fit",
+    "Week four as a forecast",
     "C10.24",
     "An extrapolated week"
    ],
@@ -5603,7 +5603,7 @@ window.AMM_EDITION = [
     "The annual objective"
    ],
    [
-    "Five starting points",
+    "Five starts for each annual fit",
     "C10.26",
     "Choosing a start"
    ],
@@ -5618,7 +5618,7 @@ window.AMM_EDITION = [
     "An error in fish"
    ],
    [
-    "Subtract before comparing",
+    "Signed error and two summaries",
     "C10.27",
     "An error in fish"
    ],
@@ -5633,7 +5633,7 @@ window.AMM_EDITION = [
     "Euler between nodes"
    ],
    [
-    "Why the neural error is so small",
+    "The logistic curve as one tanh unit",
     "C10.29",
     "The exact tanh identity"
    ],
@@ -5653,12 +5653,12 @@ window.AMM_EDITION = [
     "The circuit discrepancy"
    ],
    [
-    "Which start produced the curve?",
+    "Ranking the five circuit fits",
     "C10.31",
     "Stopping and selection"
    ],
    [
-    "What the stopping code tells us",
+    "Stopping at the evaluation limit",
     "C10.31",
     "Stopping and selection"
    ],
@@ -5668,12 +5668,12 @@ window.AMM_EDITION = [
     "Stopping and selection"
    ],
    [
-    "Two more years",
+    "Extrapolation to years five and six",
     "C10.32",
     "Beyond year four"
    ],
    [
-    "A probability can turn down",
+    "A falling stock beyond year five",
     "C10.32",
     "Beyond year four"
    ],
@@ -5683,7 +5683,7 @@ window.AMM_EDITION = [
     "A periodic rate"
    ],
    [
-    "Integrate the log odds",
+    "The accumulated seasonal rate",
     "C10.33",
     "A periodic rate"
    ],
@@ -5693,17 +5693,17 @@ window.AMM_EDITION = [
     "An extra census"
    ],
    [
-    "Where an extra census helps",
+    "A census at year one or year three",
     "C10.34",
     "An extra census"
    ],
    [
-    "Two fitted errors at the same dates",
+    "Errors under seasonal growth",
     "C10.35",
     "The seasonal comparison"
    ],
    [
-    "What changed in the comparison?",
+    "Maximum errors under both laws",
     "C10.35",
     "The seasonal comparison"
    ],
@@ -5713,17 +5713,17 @@ window.AMM_EDITION = [
     "An error equation"
    ],
    [
-    "What a finite grid can certify",
+    "A bound from the continuous residual",
     "C10.36",
     "An error equation"
    ],
    [
-    "From a probability to shots",
+    "Independent preparations and stock precision",
     "C10.37",
     "Bias and sampling"
    ],
    [
-    "A bias and a variance",
+    "Bias and sampling variance",
     "C10.37",
     "Bias and sampling"
    ],
@@ -5743,7 +5743,7 @@ window.AMM_EDITION = [
     "Counting settings"
    ],
    [
-    "What would a cost comparison need?",
+    "Comparing computational costs",
     "C10.39",
     "Counting settings"
    ],
@@ -5753,7 +5753,7 @@ window.AMM_EDITION = [
     "Choosing a measurement"
    ],
    [
-    "A final test for the lake",
+    "Choosing a census for the lake",
     "C10.40",
     "Choosing a measurement"
    ],
@@ -5793,9 +5793,9 @@ window.AMM_EDITION = [
     "Removing all phases"
    ],
    [
-    "Why a half-difference?",
+    "The factor in the shift rule",
     "E10.18",
-    "Why a half-difference?"
+    "The factor in the shift rule"
    ],
    [
     "Shifting a rotation",
@@ -5808,9 +5808,9 @@ window.AMM_EDITION = [
     "Tangency at a pole"
    ],
    [
-    "The reserved week",
+    "Signed errors at week four",
     "E10.24",
-    "The reserved week"
+    "Signed errors at week four"
    ],
    [
     "Two disjoint grids",

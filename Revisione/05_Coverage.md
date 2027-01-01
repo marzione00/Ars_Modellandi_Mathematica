@@ -14,7 +14,7 @@ At the [baseline](baseline.csv), the current course has 2,902 module pages and 6
 | 07 | Physics-informed neural networks | 212 | 44 | 56 | 40 | [First reading](Modulo_07/README.md) · [E07](E07/README.md) |
 | 08 | Forward and inverse problems | 212 | 44 | 56 | 40 | [Combined first and second readings](E08/README.md) |
 | 09 | Quantum computing from first principles | 212 | 44 | 56 | 40 | [Combined first and second readings](E09/README.md) |
-| 10 | A circuit for the logistic curve | 212 | 44 | 56 | 40 | Pending |
+| 10 | A circuit for the logistic curve | 212 | 44 | 56 | 40 | [Combined first and second readings](E10/README.md) |
 | 11 | Models, transitions and notation | | | | | Pending |
 | 12 | Laboratory code, data and numerical results | | | | | Pending |
 | 13 | Eight guide PDFs, 67 pages and their web counterparts | | | | | Pending |

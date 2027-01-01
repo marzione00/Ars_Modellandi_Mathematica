@@ -30,13 +30,21 @@ Capacity is 100, the initial fraction is 0.2 and the rate is ln 2 per week. For 
 
 Seed zero denotes a fixed initial vector in each weekly fit. Both fits use 13 equation residuals at j/4 weeks for j from 0 to 12, scaled by 1/√13, and one unscaled initial error. Each coefficient lies in [−6, 6]. The solver has up to 5,000 evaluations. At week four the exact count is 80. The fitted PINN gives 79.99756028 and the circuit gives 79.96166354.
 
+To compare the weekly fit with the Euler example in Module 06, run the following in the laboratory directory. The interpolator returns fractions. Multiplying by the weekly capacity gives 49.011027 and 79.964897 individuals at weeks two and four. The reference counts are 50 and 80.
+
+```python
+from circuit import euler
+weekly = euler(0.25, 'weekly')
+print(100 * weekly(2), 100 * weekly(4))
+```
+
 ### The annual test
 
 The initial stock is 150 out of 600 fish. The rate is 1 or 1 + 0.4 cos(πt/2) per year. Each model gets the initial condition and the prescribed equation. The twenty residual dates are (j + 0.5)/5, j from 0 to 19. Divide each residual by √20 and append the unscaled initial error. The 400 evaluation dates (k + 0.5)/100 avoid the training grid and integer years.
 
 Use s = t/2 − 1. The PINN stores three triples (slope, offset, output weight) followed by the output bias. The circuit stores three triples (slope, offset, z phase) and a final pair (slope, offset). A slope a and offset b specify the y rotation a·s + b, with derivative a/2 per year.
 
-Each model uses starts 11, 23, 37, 47 and 59 with Gaussian entries of standard deviation 0.6 and zero mean. The PINN output bias starts at 0.5. The annual solver uses a complex-step Jacobian, coefficient bounds [−8, 8] and 500 function evaluations. Every annual circuit and every seasonal PINN reached that limit. The reported results compare these saved runs. They establish neither global optimality nor a hardware speed advantage.
+Each model uses starts 11, 23, 37, 47 and 59 with Gaussian entries of standard deviation 0.6 and zero mean. The PINN output bias starts at 0.5. The annual solver uses a complex-step Jacobian, coefficient bounds [−8, 8] and 500 function evaluations. Sixteen of the twenty annual fits reached that limit. These were all ten circuits, all five seasonal PINNs and the constant-rate PINN with seed 23. The table uses the lowest training loss in each group of five. The experiment measures accuracy at a fixed budget on a classical computer.
 
 | Annual law | Method | Start or step | Largest absolute error in fish |
 | --- | --- | --- | --- |
@@ -47,7 +55,7 @@ Each model uses starts 11, 23, 37, 47 and 59 with Gaussian entries of standard d
 | Seasonal | PINN | 59 | 0.042511 |
 | Seasonal | Circuit | 37 | 0.135687 |
 
-These maxima are over the test grid. At year six, outside the fitted interval, the constant-rate circuit with seed 59 predicts 585.63 fish. The reference gives 595.57. The predicted slope is negative.
+These maxima are over the test grid. At year six, outside the fitted interval, the constant-rate circuit with seed 59 predicts 585.63 fish. The reference gives 595.57. The circuit first turns down near year 5.4543. The exact solution still increases. On the [forecast slider](../index.html#forecast), bracket the change of sign between years 5.45 and 5.46.
 
 ### Independent checks
 

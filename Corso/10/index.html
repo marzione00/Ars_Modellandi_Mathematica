@@ -18,7 +18,7 @@
 <figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
 <nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
 <noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
-<section id="route"><div class="over">TEACHING ROUTE</div><h2>Can a curve pass three counts and still grow too slowly?</h2>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>Three counts and a slope</h2>
 <p>A single rotation reproduces the populations at weeks zero, two and four. At week two its slope falls short by more than one individual per week. Use the growth equation to test the curve between observations.</p>
 <div class="steps">
 <a href="#lezione/C10.01"><b>10.1</b><span>A rotation for a population</span><em>3–18</em></a>
@@ -33,7 +33,7 @@
 <div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="Circuit">Circuit</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
 <input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
 <p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
-<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>When does the circuit stop predicting growth?</h2>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>A circuit on two time scales</h2>
 <nav class="small" aria-label="Class experiments"><a href="../../index.html#lab/15">Experiment 15 · Choosing a census date</a></nav>
 <p>Start with the three weekly counts. Then use the lake to test a circuit against Euler’s method, a physics-informed neural network (PINN) and the exact solution. All seven experiments run locally using ideal probabilities and saved fits.</p>
 <nav class="small"><a href="#angle">Stock</a><a href="#weekly">Week four</a><a href="#interference">Phase</a><a href="#gates">Shifts</a><a href="#compare">Four curves</a><a href="#forecast">Year six</a><a href="#shots">Sampling</a></nav>
@@ -54,7 +54,7 @@
 <label>Last y <output id="qcVal" for="qc"></output><input id="qc" type="range" min="0" max="360" value="90"></label></div>
 <p class="result" id="phaseResult" aria-live="polite"></p>
 <h3 id="gates">4 · Shift one angle at a time</h3>
-<p>The lake starts with 150 fish and has capacity 600. Choose the constant rate 1 or the seasonal rate 1 + 0.4 cos(πt/2) per year. Each law has its own fitted coefficients. The law and circuit choice carry through to experiments 5 and 6.</p>
+<p>The lake starts with 150 fish and has capacity 600. Choose the constant rate 1 or the seasonal rate 1 + 0.4 cos(πt/2) per year. Each law has its own fitted coefficients. The law and circuit choice carry through to experiments 5 and 6 and the fitted comparison in experiment 7.</p>
 <div class="controls inputs"><label>Growth law <select id="law"><option value="constant">Constant</option><option value="seasonal">Seasonal</option></select></label>
 <label>Circuit start <select id="seed"><option value="best">Lowest loss</option><option>11</option><option>23</option><option>37</option><option>47</option><option>59</option></select></label>
 <label>Year <output id="yearVal" for="year"></output><input id="year" type="range" min="0" max="4" step="0.005" value="2"></label></div>
@@ -69,15 +69,31 @@
 <table aria-label="Lake comparison in fish"><thead><tr><th>Method</th><th>Stock</th><th>Error</th><th>Max |error|</th></tr></thead><tbody id="lake"></tbody></table>
 <p class="muted">Try seed 47 for the constant-rate circuit. Compare its maximum error with that of the lowest-loss run. A displayed zero can result from rounding.</p>
 <h3 id="forecast">6 · Keep the fitted coefficients fixed</h3>
-<p>Continue the selected circuit beyond year four. Since both rates remain positive and the stock is below capacity, the exact stock must continue to increase. Find the first year when the predicted slope changes sign.</p>
+<p>Continue the selected circuit beyond year four. Since both rates remain positive and the stock is below capacity, the exact stock must continue to increase. Find the first pair of consecutive slider dates where the predicted slope changes from positive to negative.</p>
 <div class="controls inputs"><label>Forecast year <output id="futureVal" for="future"></output><input id="future" type="range" min="4" max="6" step="0.01" value="6"></label></div>
 <p class="result" id="prediction" aria-live="polite"></p>
+<details id="forecastSolution">
+<summary>Check the two dates around the turn</summary>
+<p id="forecastCheck" aria-live="polite"></p>
+<p>The slope is continuous, so it vanishes between these dates. The slider alone cannot locate the exact time. Try the constant rate with start 37 at year six. How close is the count, and which way is the stock moving?</p>
+</details>
 <h3 id="shots">7 · Count preparations</h3>
 <p>For a separate sampling experiment, set the probability of one and choose the number of independent preparations per setting. The stock estimate is 600 times the fraction of ones. One loss evaluation uses nine settings at each of 20 dates and one more at the initial time.</p>
 <div class="controls inputs"><label>Probability <output id="probVal" for="prob"></output><input id="prob" type="range" min="0" max="1" step="0.01" value="0.5"></label>
 <label>Shots per setting <select id="shotsN"><option>100</option><option selected>1000</option><option>10000</option><option>67500</option><option>90000</option></select></label></div>
 <p class="result" id="cost" aria-live="polite"></p>
 <p class="muted">This is the theoretical spread for independent measurements of an ideal qubit. The fitted curves above use exact probabilities on a classical simulator. No hardware timings enter the comparison.</p>
+<details id="fittedSampling">
+<summary>Four times as many shots for the fitted circuit</summary>
+<p>Keep the circuit, growth law and date from <a href="#gates">experiment 4</a>. Compare the selected number of shots per setting with four times as many. Here the circuit supplies the probability. The slider above controls the separate example only.</p>
+<p id="readoutFit" aria-live="polite"></p>
+<table aria-label="Sampling uncertainty for the selected annual circuit">
+<thead><tr><th scope="col">Shots per setting</th><th scope="col" id="shotsBase"></th><th scope="col" id="shotsFour"></th></tr></thead>
+<tbody id="readoutTable"></tbody></table>
+<p>Both standard deviations (SD) halve. The stock root mean squared error (RMSE) combines the sampling variance and the squared error of the fitted curve. That second term stays fixed.</p>
+<p>For a rotation through a(t/2 − 1) + b, the two shifted probabilities enter the time derivative with weights a/4 and −a/4. Multiply each variance by its squared weight and add all eight contributions. This assumes independent samples.</p>
+<p>Let F be the fraction of ones in M fresh shots. The mean of F(1 − F) is p(1 − p)(1 − 1/M). The mean residual therefore rises by r p(1 − p)/M. Multiplying F(1 − F) by M/(M − 1) for M &gt; 1 removes this bias in the residual. Its square can still have a positive mean when the true residual is zero.</p>
+</details>
 <h3>Reproduce the calculations</h3>
 <p>Keep the Python file and saved coefficients together. Run <code>python3 circuit.py</code> for the checks. To repeat the 22 fits, install NumPy and SciPy and run <code>python3 circuit.py --fit new.csv</code> with a new filename.</p>
 <nav class="small"><a href="Laboratorio/circuit.py" download>Python</a><a href="Laboratorio/runs.csv" download>Coefficients</a><a href="Laboratorio/comparison.csv" download>800 test rows</a><a href="Laboratorio/results.txt">Reference results</a><a href="#lezione/C10.40">Choose a survey date</a></nav><p>Source lecture 15 refers to the original material by Marzio De Corato. The weekly example has capacity 100 and starts at 20. The annual lake has capacity 600 and starts at 150. Multiply its fraction by 600 to recover a count.</p><nav class="small"><a href="../../index.html#starts">Compare five starts</a><a href="../../index.html#libri">Course readings</a></nav></section>

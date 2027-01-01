@@ -54,3 +54,12 @@ button:disabled{opacity:.55;cursor:default}
 #laboratory select{max-width:100%}
 #trace td{font-size:clamp(9px,2.63vw,13px)}
 }
+#laboratory #readoutTable th{font:inherit;color:inherit;vertical-align:middle}
+#laboratory #readoutTable td{white-space:nowrap;padding-left:9px}
+@media(max-width:500px){
+ #laboratory #fittedSampling td,#laboratory #fittedSampling th{font-size:clamp(11px,3.3vw,13px)}
+}
+
+#study.attempt .feature{grid-template-columns:1fr}
+#study.attempt article{max-width:49rem}
+#study figure[hidden]{display:none}

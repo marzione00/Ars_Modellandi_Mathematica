@@ -8,8 +8,8 @@ const topics = [
   "figure": 3,
   "tag": "Worked example",
   "exercise": 1,
-  "question": "Which quantity should be multiplied by 600 to recover the stock?",
-  "answer": "Use the probability of one. A lower amplitude of 1/2 has squared modulus 1/4, which gives 150 fish.",
+  "question": "Capacity is 600 fish. The lower amplitude is 1/2. What stock does the state represent?",
+  "answer": "The probability of one is the squared modulus, 1/4. The stock is 600 × 1/4 = 150 fish.",
   "keys": [
    "s01",
    "s02"
@@ -42,8 +42,8 @@ const topics = [
   "figure": 7,
   "tag": "Core",
   "exercise": 3,
-  "question": "Why does the weekly reference reach 50 at week two?",
-  "answer": "The odds start at 1/4. Doubling twice makes them one, so the population is at half capacity.",
+  "question": "A population starts at 20 out of 100 and its odds double each week. When does it reach half capacity?",
+  "answer": "The initial odds are 20/80 = 1/4. Doubling twice gives odds of one, hence 50 individuals at week two.",
   "keys": [
    "s05",
    "s06"
@@ -59,8 +59,8 @@ const topics = [
   "figure": 10,
   "tag": "Worked example",
   "exercise": 4,
-  "question": "Can one straight angle law pass through all three weekly counts?",
-  "answer": "Yes. The two endpoint angles add to π, so their midpoint is π/2 and the stock is 50. Its slope there is too small by about 1.24 individuals per week.",
+  "question": "At capacity 100 the counts at weeks zero, two and four are 20, 50 and 80. Does a straight line between the principal endpoint angles reproduce the middle count?",
+  "answer": "The endpoint angles sum to π. Their midpoint π/2 gives exactly 50. For rate ln 2 per week, the line predicts a growth rate about 1.24 individuals per week too low.",
   "keys": [
    "s07",
    "s08"
@@ -76,8 +76,8 @@ const topics = [
   "figure": 11,
   "tag": "Worked example",
   "exercise": 5,
-  "question": "Why would an angle obtained from the full reference curve invalidate the test?",
-  "answer": "That input already contains the solution at every date. A forward fit must infer a trajectory using the equation and the initial value.",
+  "question": "What information would a fit use if it set a(t) = 2 arcsin √p(t) from the exact solution at every date?",
+  "answer": "It would use the whole trajectory. In the forward problem the known data are the equation and the initial fraction. The later exact heights serve as checks.",
   "keys": [
    "s09",
    "s10"
@@ -93,8 +93,8 @@ const topics = [
   "figure": 14,
   "tag": "Circuit",
   "exercise": 6,
-  "question": "What does a z rotation change before the last gate?",
-  "answer": "It shifts the relative phase by its angle. Both computational probabilities remain unchanged at this stage.",
+  "question": "Apply a z rotation through b to two nonzero amplitudes. How does their lower-to-upper ratio change?",
+  "answer": "The upper phase decreases by b/2 and the lower phase increases by b/2. Their ratio gains the factor exp(ib). Each squared modulus stays fixed.",
   "keys": [
    "s11",
    "s12"
@@ -110,8 +110,8 @@ const topics = [
   "figure": 15,
   "tag": "Circuit",
   "exercise": 7,
-  "question": "Which term permits the final probability to depend on the phase?",
-  "answer": "The two lower-amplitude contributions produce a cross term twice their real coefficients multiplied together and by the cosine of the phase.",
+  "question": "Let the lower amplitude be u exp(−ib/2) + v exp(ib/2) for real u and v. Which term carries the phase into P(1)?",
+  "answer": "Multiplying by the complex conjugate gives u² + v² + 2uv cos b. The last term records interference. With either coefficient zero, the phase has no effect.",
   "keys": [
    "s13",
    "s14"
@@ -144,8 +144,8 @@ const topics = [
   "figure": 20,
   "tag": "Circuit",
   "exercise": 9,
-  "question": "For two outer quarter turns, why is a zero middle phase special?",
-  "answer": "The two rotations add to a half turn. The lower amplitude has unit magnitude and the final one is certain.",
+  "question": "Apply two y rotations of π/2 to ket zero, with zero phase between them. Which bit is certain?",
+  "answer": "The two rotations add to π. The lower amplitude is sin(π/2) = 1, so one is certain.",
   "keys": [
    "s17",
    "s18"
@@ -178,8 +178,8 @@ const topics = [
   "figure": 24,
   "tag": "Circuit",
   "exercise": 11,
-  "question": "How does the probability change near a middle phase of π/2?",
-  "answer": "An increase of 0.02 radians reduces the probability by about 0.01. This linear approximation uses the local derivative.",
+  "question": "At outer angles π/2, increase the middle phase from π/2 by 0.02 radians. Compare the linear prediction with the exact P(1).",
+  "answer": "The derivative is −1/2 per radian. The linear prediction is 0.49 and the exact value is (1−sin 0.02)/2 ≈ 0.49000067.",
   "keys": [
    "s21",
    "s22"
@@ -195,8 +195,8 @@ const topics = [
   "figure": 26,
   "tag": "Worked example",
   "exercise": 12,
-  "question": "Why does the chain rule have a different factor in the two experiments?",
-  "answer": "The weekly coordinate is t/4. The centred annual coordinate is t/2−1. Their derivatives are 1/4 and 1/2 in their respective time units.",
+  "question": "For input t/4 in weeks and t/2 − 1 in years, which factor converts an angle slope into a time derivative?",
+  "answer": "Multiply the first slope by 1/4 per week and the second by 1/2 per year. The constant shift of −1 has zero derivative.",
   "keys": [
    "s23",
    "s24"
@@ -246,8 +246,8 @@ const topics = [
   "figure": 32,
   "tag": "Worked example",
   "exercise": 15,
-  "question": "What stock corresponds to a final z coordinate of 0.5?",
-  "answer": "The one-probability is (1−0.5)/2 = 0.25, so the stock is 150 fish.",
+  "question": "At capacity 600 a circuit gives final Bloch coordinate z = 0.5. What stock does it represent?",
+  "answer": "The probability of one is (1−0.5)/2 = 0.25, so the stock is 150 fish.",
   "keys": [
    "s29",
    "s30"
@@ -297,8 +297,8 @@ const topics = [
   "figure": 37,
   "tag": "Core",
   "exercise": 18,
-  "question": "Why use a half-difference of probabilities at shifts of π/2?",
-  "answer": "For a single occurrence the dependence is constant plus sine and cosine terms. The half-difference exactly differentiates these terms.",
+  "question": "For one rotation with f(q) = A + B cos q + C sin q, why does half the difference between the plus and minus π/2 shifts give the derivative?",
+  "answer": "The constants cancel. The shifted cosine terms give −2B sin q and the sine terms give 2C cos q. Dividing by two gives f′(q). A parameter shared by several gates needs a contribution from each occurrence.",
   "keys": [
    "s35",
    "s36"
@@ -314,7 +314,7 @@ const topics = [
   "figure": 39,
   "tag": "Circuit",
   "exercise": 19,
-  "question": "What is the time derivative of a one-gate readout at angle π/3 if the angular speed is 1/2 per week?",
+  "question": "For a y rotation on ket zero at angle π/3, the angular speed is 1/2 radian per week. Find the time derivative of P(1).",
   "answer": "The angle derivative is √3/4. Multiplication by the angular speed gives √3/8 per week.",
   "keys": [
    "s37",
@@ -365,8 +365,8 @@ const topics = [
   "figure": 46,
   "tag": "Worked example",
   "exercise": 22,
-  "question": "What distinguishes the shift identity from a central time difference?",
-  "answer": "A shift changes one gate angle by a fixed quarter turn. A time difference changes every moving angle and approximates a derivative for a small step.",
+  "question": "A gate has q(t) = 3t. Compare a gate shift with a central difference in time. Which input changes in each calculation?",
+  "answer": "Shift just q by ±π/2 for the exact angle derivative. Moving the date by ±δ changes q by ±3δ and also moves any other time-dependent gate. The time difference approximates the full derivative.",
   "keys": [
    "s43",
    "s44"
@@ -399,8 +399,8 @@ const topics = [
   "figure": 49,
   "tag": "Worked example",
   "exercise": 24,
-  "question": "What stock does the three-gate circuit predict at week four?",
-  "answer": "It predicts 79.96166 individuals. This is roughly 0.03834 below the reference at a date one week beyond the last equation test.",
+  "question": "Week three is the last equation test. At week four the fitted probability is 0.79961664. Find the stock error at capacity 100 against a count of 80.",
+  "answer": "The circuit predicts 79.961664 individuals. Its signed error is −0.038336 individuals. Week four tests extrapolation.",
   "keys": [
    "s47",
    "s48"
@@ -433,8 +433,8 @@ const topics = [
   "figure": 53,
   "tag": "Worked example",
   "exercise": 26,
-  "question": "When does the reference trajectory enter the annual comparison?",
-  "answer": "The five runs are ranked by training loss first. Only the subsequent evaluation uses the analytic trajectory for scoring.",
+  "question": "How should five annual runs be ranked before testing on the exact trajectory?",
+  "answer": "Compare the mean squared equation residual plus the squared initial discrepancy within one model and growth law. Only after selecting the lowest loss use the reference at the 400 test dates.",
   "keys": [
    "s51",
    "s52"
@@ -467,8 +467,8 @@ const topics = [
   "figure": 58,
   "tag": "Extension",
   "exercise": 28,
-  "question": "How is the Euler stock evaluated at a time between two steps?",
-  "answer": "Use the linear interpolant of the two neighbouring Euler values. All models can then be checked at the same dates.",
+  "question": "Euler gives fractions 0.4375 and 0.68359375 at years one and two. What stock does linear interpolation give at year 1.5 for capacity 600?",
+  "answer": "Average the fractions to get 0.560546875. Multiplying by 600 gives 336.328125 fish.",
   "keys": [
    "s55",
    "s56"
@@ -501,8 +501,8 @@ const topics = [
   "figure": 61,
   "tag": "Extension",
   "exercise": 30,
-  "question": "What is the largest circuit error on the constant-rate grid?",
-  "answer": "About 0.000416 fish at year 1.635. The circuit is slightly below the reference there.",
+  "question": "At which of the 400 dates does the selected constant-rate circuit have its largest absolute stock error?",
+  "answer": "At year 1.635 the fitted expectation is low by about 0.000416 fish. This maximum refers to the test grid.",
   "keys": [
    "s59",
    "s60"
@@ -518,8 +518,8 @@ const topics = [
   "figure": 65,
   "tag": "Circuit",
   "exercise": 31,
-  "question": "Did the selected circuit converge before its evaluation limit?",
-  "answer": "Both selected annual circuits reached 500 reported evaluations. Their errors describe the stored runs at that budget.",
+  "question": "What does status zero mean for the selected annual circuits?",
+  "answer": "Both reached the limit of 500 reported evaluations. The stored errors describe this budget. Status zero leaves open whether a longer run would reduce the loss.",
   "keys": [
    "s61",
    "s62",
@@ -536,8 +536,8 @@ const topics = [
   "figure": 66,
   "tag": "Extension",
   "exercise": 32,
-  "question": "What happens when the selected constant-rate circuit is used at year six?",
-  "answer": "It predicts 585.63 fish against 595.57 from the reference. Its slope has become negative despite the positive growth law.",
+  "question": "The selected constant-rate circuit predicts 587.48 fish at year five and 585.63 at year six. Which property of the logistic law fails?",
+  "answer": "At positive rate and an interior stock the exact solution is increasing. The forecast declines by about 1.85 fish and is 9.94 fish low at year six.",
   "keys": [
    "s64",
    "s65"
@@ -553,8 +553,8 @@ const topics = [
   "figure": 69,
   "tag": "Worked example",
   "exercise": 33,
-  "question": "How does the seasonal rate change the log odds?",
-  "answer": "Its integral adds a sine term with amplitude 0.8/π to the constant-rate line. The difference vanishes at years zero, two and four.",
+  "question": "The annual rate is 1 + 0.4 cos(πt/2). At which integer years from zero to four do the log odds agree with those at constant rate one for the same initial stock?",
+  "answer": "The difference is (0.8/π) sin(πt/2). It vanishes at years zero, two and four.",
   "keys": [
    "s66",
    "s67"
@@ -570,8 +570,8 @@ const topics = [
   "figure": 70,
   "tag": "Extension",
   "exercise": 34,
-  "question": "Which of years one and two would better separate the two proposed growth laws?",
-  "answer": "Year one separates them by about 38.14 fish. At year two their integrated rates agree, so the predicted stocks coincide.",
+  "question": "The two laws predict 285.22 and 323.36 fish at year one, then 522.03 and 503.07 at year three. Which census separates the predictions with a 15-fish error bound?",
+  "answer": "Year one. Its gap of 38.14 fish exceeds twice the bound. At year three the gap is 18.96 fish and the admissible intervals overlap.",
   "keys": [
    "s68",
    "s69"
@@ -587,8 +587,8 @@ const topics = [
   "figure": 72,
   "tag": "Worked example",
   "exercise": 35,
-  "question": "Which errors increase when the rate varies?",
-  "answer": "All three maximum grid errors increase. At Euler step 0.25 the maxima are 8.217483 fish for Euler, 0.042511 for the PINN and 0.135687 for the circuit.",
+  "question": "On the 400 annual dates, how do the maximum errors change when the seasonal rate replaces the constant rate? Use Euler step 0.25 and the fits selected by loss.",
+  "answer": "All three maxima increase. With seasonal growth they are 8.217483 fish for Euler, 0.042511 for the PINN and 0.135687 for the circuit.",
   "keys": [
    "s70",
    "s71"
@@ -604,8 +604,8 @@ const topics = [
   "figure": 75,
   "tag": "Core",
   "exercise": 36,
-  "question": "Can twenty small residuals guarantee a small error between the sampled dates?",
-  "answer": "A continuous bound needs additional control between samples. A sampled residual alone cannot provide that guarantee.",
+  "question": "The residual vanishes at twenty dates. Can the corresponding stock still be wrong between those dates?",
+  "answer": "Yes. A smooth perturbation can vanish with its derivative at every test date and have a peak between them. The continuous bound needs control over the entire interval.",
   "keys": [
    "s72",
    "s73"
@@ -621,8 +621,8 @@ const topics = [
   "figure": 76,
   "tag": "Core",
   "exercise": 37,
-  "question": "At half capacity what is the sampling standard deviation with 1,000 shots?",
-  "answer": "About 9.49 fish. It decreases with the inverse square root of the number of preparations. A fixed approximation bias remains.",
+  "question": "At half of a capacity of 600 fish, what is the sampling standard deviation with 1,000 independent shots?",
+  "answer": "It is 300/√1000 ≈ 9.49 fish. Quadrupling the budget halves the deviation. A fixed approximation bias remains.",
   "keys": [
    "s74",
    "s75"
@@ -638,8 +638,8 @@ const topics = [
   "figure": 79,
   "tag": "Core",
   "exercise": 38,
-  "question": "How does the shift rule change the variance of a difference?",
-  "answer": "With independent batches the two probability variances add and the squared factor of one half divides the result by four.",
+  "question": "Two independent batches estimate probabilities at opposite quarter-turn shifts. How do their variances enter the derivative estimate?",
+  "answer": "Add the two variances and divide by four. With M shots per batch each variance is at most 1/(4M), so the estimated derivative has variance at most 1/(8M).",
   "keys": [
    "s76",
    "s77"
@@ -672,8 +672,8 @@ const topics = [
   "figure": 83,
   "tag": "Extension",
   "exercise": 40,
-  "question": "What is needed before comparing the cost of the different representations?",
-  "answer": "Fix the target error, interval, number of queries and uncertainty model. Separate training work, evaluation work and the measurement budget.",
+  "question": "The two laws give 455.86 and 444.92 fish at year 2.25. Which meets a target of 450 by that date? How could a census at year one settle the decision?",
+  "answer": "Only the constant law meets the target. At year one the predictions differ by 38.14 fish. An absolute error bound of 15 fish makes their possible reading intervals disjoint.",
   "keys": [
    "s80",
    "s81"
@@ -705,8 +705,8 @@ const topics = [
   "figure": 85,
   "tag": "Problem class",
   "exercise": 4,
-  "question": "How far does the angle line miss the logistic slope at week two?",
-  "answer": "It gives 16.088 individuals per week against 25 ln 2 ≈ 17.329. The difference is about −1.241 per week.",
+  "question": "Capacity is 100. At week two the angle is π/2 and rises at approximately 0.3217505544 radians per week. Compare the stock slope with the logistic rate ln 2 per week.",
+  "answer": "For N = 100 sin²(a/2) the slope is 16.08753 individuals per week. The logistic law gives 25 ln 2 ≈ 17.32868. The difference is about −1.24115 individuals per week.",
   "keys": [
    "e4"
   ],
@@ -721,8 +721,8 @@ const topics = [
   "figure": 86,
   "tag": "Problem class",
   "exercise": 5,
-  "question": "How fast must the angle move at π/3 if the rate is one?",
-  "answer": "Differentiating p = sin²(a/2) gives a′ = sin(a)/2 in the interior. Here a′ = √3/4.",
+  "question": "Let p = sin²(a/2) and p′ = p(1−p) with time in years. Find a′ at a = π/3.",
+  "answer": "For an interior angle, division by sin(a)/2 gives a′ = sin(a)/2. Here the speed is √3/4 radians per year.",
   "keys": [
    "e5"
   ],
@@ -753,7 +753,7 @@ const topics = [
   "figure": 88,
   "tag": "Problem class",
   "exercise": 9,
-  "question": "Both outer angles are π/2. Which phases give probability 3/4?",
+  "question": "A z rotation lies between two y rotations of π/2 on ket zero. Which phases in one turn give P(1) = 3/4?",
   "answer": "The middle phase b must have cosine 1/2. In one turn b is π/3 or 5π/3.",
   "keys": [
    "e9"
@@ -785,8 +785,8 @@ const topics = [
   "figure": 90,
   "tag": "Problem class",
   "exercise": 14,
-  "question": "With no intervening phases, what if the four slopes sum to zero and the offsets sum to π/3?",
-  "answer": "The combined rotation is fixed. It gives a stock of 150 at every date.",
+  "question": "Four y rotations act on ket zero with no intervening phases. Their slopes sum to zero and their offsets to π/3. Find the stock curve at capacity 600.",
+  "answer": "The combined angle stays at π/3. Squaring the lower amplitude gives 1/4, so the stock stays at 150 fish.",
   "keys": [
    "e14"
   ],
@@ -795,13 +795,13 @@ const topics = [
  {
   "id": "E10.18",
   "group": 6,
-  "title": "Why a half-difference?",
+  "title": "The factor in the shift rule",
   "page": 91,
   "end": 91,
   "figure": 91,
   "tag": "Problem class",
   "exercise": 18,
-  "question": "Two shifted probabilities are 0.7 and 0.3. What is the angle derivative?",
+  "question": "The values at q + π/2 and q − π/2 are 0.7 and 0.3 for one rotation. What is the angle derivative?",
   "answer": "Half their difference gives 0.2 per radian.",
   "keys": [
    "e18"
@@ -843,14 +843,14 @@ const topics = [
  {
   "id": "E10.24",
   "group": 6,
-  "title": "The reserved week",
+  "title": "Signed errors at week four",
   "page": 94,
   "end": 94,
   "figure": 94,
   "tag": "Problem class",
   "exercise": 24,
-  "question": "Which model comes closer to 80 at the reserved fourth week?",
-  "answer": "The PINN misses by about −0.00244 individuals and the circuit by −0.03834. Both predictions fall below 80.",
+  "question": "At capacity 100 the week-four probabilities are 0.79961664 for the circuit and 0.79997560 for the PINN. Which comes closer to 80?",
+  "answer": "The PINN has a signed stock error of −0.00244 individuals and the circuit −0.038336. The PINN is closer by 0.035896 individuals.",
   "keys": [
    "e24"
   ],
@@ -865,8 +865,8 @@ const topics = [
   "figure": 95,
   "tag": "Problem class",
   "exercise": 26,
-  "question": "How can you show that the two annual grids have no common date?",
-  "answer": "Multiply by 200. The training dates become even integers and the evaluation dates become odd integers.",
+  "question": "Can (j + 1/2)/5 equal (k + 1/2)/100 for integer indices j and k?",
+  "answer": "Multiplying by 200 gives 40j + 20 on one side and 2k + 1 on the other. An even integer cannot equal an odd one.",
   "keys": [
    "e26"
   ],
@@ -881,8 +881,8 @@ const topics = [
   "figure": 96,
   "tag": "Problem class",
   "exercise": 29,
-  "question": "Can one tanh unit represent the entire constant-rate solution?",
-  "answer": "Yes. For s = t/2 − 1 use 1/2 + tanh(s + 1 − ln(3)/2)/2. This equals the exact logistic fraction.",
+  "question": "Represent 1/(1 + 3 exp(−t)) with one tanh unit using input s = t/2 − 1.",
+  "answer": "Use 1/2 + tanh(s + 1 − ln(3)/2)/2. At t = ln 3 the argument is zero and the fraction is 1/2.",
   "keys": [
    "e29"
   ],
@@ -897,8 +897,8 @@ const topics = [
   "figure": 97,
   "tag": "Problem class",
   "exercise": 32,
-  "question": "Why is the fall from 587.48 fish to 585.63 suspect even without a reference count?",
-  "answer": "A positive rate and a stock strictly between zero and capacity imply positive growth. The year-six prediction is also about 9.94 fish low.",
+  "question": "A positive logistic rate acts at capacity 600. A model predicts 587.48 fish at year five and 585.63 a year later. Can it satisfy the law throughout that year?",
+  "answer": "No. A stock strictly between zero and capacity must increase. This prediction falls by 1.85 fish.",
   "keys": [
    "e32"
   ],
@@ -913,7 +913,7 @@ const topics = [
   "figure": 98,
   "tag": "Problem class",
   "exercise": 36,
-  "question": "With zero initial error and a residual bounded by 0.0001 throughout, what does the year-four error bound give for L = 1?",
+  "question": "At capacity 600 both fractions lie in [0,1]. Assume zero initial error, L = 1 and a uniform residual bound of 0.0001 per year. Bound the absolute stock error at year four.",
   "answer": "Multiplying 0.0001 by exp(4) − 1 and by 600 gives about 3.216 fish.",
   "keys": [
    "e36"
@@ -929,8 +929,8 @@ const topics = [
   "figure": 99,
   "tag": "Problem class",
   "exercise": 39,
-  "question": "How many preparations does one loss evaluation require at 1,000 shots per setting?",
-  "answer": "Twenty dates each require nine settings. Add the separate initial setting and multiply by 1,000 to obtain 181,000.",
+  "question": "With four moving angles, twenty dates, one extra initial reading and 1,000 shots per setting, how many preparations does a direct pass with separate shifts require?",
+  "answer": "Each date uses eight shifts and one direct readout. The extra initial setting gives 181 settings and hence 181,000 preparations.",
   "keys": [
    "e39"
   ],

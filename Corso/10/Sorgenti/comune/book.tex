@@ -29,7 +29,7 @@
 \input{comune/grafici.tex}
 \input{comune/circuit.tex}
 \newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
-\hypersetup{pdftitle={AMM 10. A circuit for the logistic curve. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\hypersetup{pdftitle={AMM 10. A circuit for the logistic curve. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-GB},pdfstartview=FitH}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
@@ -103,7 +103,7 @@ The weekly population starts at 20 with capacity 100. The lake starts at 150 fis
 \headrow{REFERENCE SHEET}
 \SectionTitle{Five checks}
 \lead{1\quad Choose the clock}
-For a stock $N=Kp$ and a rate $r(t)$ per unit time, write $A(t)=\int_0^t r(u)\,du$. The weekly rate is $\ln 2$. The lake has rate 1 or $1+0.4\cos(\pi t/2)$ per year.
+Let $N=Kp$ with $0<p(0)<1$. For a rate $r(t)$ per unit time, write $A(t)=\int_0^t r(u)\,du$. The weekly rate is $\ln 2$. The lake has rate 1 or $1+0.4\cos(\pi t/2)$ per year.
 \[
  p'=r(t)p(1-p),\qquad p(t)=\left[1+\frac{1-p(0)}{p(0)}e^{-A(t)}\right]^{-1}.
 \]
@@ -118,12 +118,12 @@ Write $p_i^\pm$ for the readout after shifting only angle $q_i$ by $\pm\pi/2$. F
  p'(t)=\frac12\sum_i q_i'(t)(p_i^+-p_i^-)=\frac14\sum_i a_i(p_i^+-p_i^-).
 \]
 \lead{4\quad Separate the errors}
-For a trial fraction $u$ let $R=u'-r(t)u(1-u)$. The fitting loss uses $m$ dates. The signed stock error uses the reference at an independent date.
+For a trial fraction $u$ let $R=u'-r(t)u(1-u)$. The fitting loss uses $m$ dates. Evaluate signed stock error against the reference at the same date.
 \[
  J=(u(0)-p(0))^2+\frac1m\sum_{j=1}^m R(t_j)^2,\qquad e_N(t)=K\,[u(t)-p(t)].
 \]
 \lead{5\quad Count independent preparations}
-With $M$ independent shots at each setting, the sample proportion estimates $p$. One unshifted circuit and eight shifts give a residual at a single date.
+With $M$ independent shots at each setting, the sample proportion estimates $p$. The annual model uses eight shifts and one direct readout per date, plus an initial reading.
 \[
  \operatorname{SD}(K\hat p)=K\sqrt{\frac{p(1-p)}{M}},\qquad \text{preparations for one loss}=(9m+1)M.
 \]

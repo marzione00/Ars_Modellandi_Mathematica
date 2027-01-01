@@ -1,0 +1,92 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,pitfall,The lower magnitude alone would give a stock twice as large.,Using $|0.3+0.4i|=0.5$ as a probability gives 300 fish. The detector probability is the square of this magnitude.
+2,3,prompt,"At capacity 600 choose an angle in $[0,\pi]$ for a stock of 450. Give a second angle in $[0,2\pi]$ with the same probability.","At capacity 600 choose an angle in $[0,\pi]$ for a stock of 450 using $R_y$ on ket zero. Give a second angle in $[0,2\pi]$ for the same stock."
+2,3,pitfall,The state columns can differ even when their measured stocks agree.,The principal inverse gives only the first angle. At the second angle the upper amplitude changes sign.
+2,3,drawing,s04,s82
+3,4,pitfall,A doubling of odds need not double the population.,Doubling the count would give 40 after one week. The quantity that doubles is the ratio of occupied to unused capacity.
+4,4,prompt,The angle line through week-zero and week-four targets has slope $0.321751$ radians per week. At week two its angle is $\pi/2$. Compare its population slope with the logistic requirement.,"Let $N=100\sin^2(a/2)$. At week two, $a=\pi/2$ and $a'\approx0.3217505544$ radians per week. Compare $N'$ with logistic growth at capacity 100 and rate $\ln2$ per week."
+4,4,method,The line gives $100(0.321751)/2=16.08755$ individuals per week. The law gives $25\ln2\approx17.32868$. The difference is about $-1.24113$.,The line gives $50a'\approx16.08753$ individuals per week. The law gives $25\ln2\approx17.32868$. The difference is about $-1.24115$.
+4,4,pitfall,Use the fraction derivative before multiplying by 100.,The derivative of the fraction has units per week. Omitting the capacity factor gives a slope a hundred times too small.
+5,5,pitfall,At a pole the cancelled factor vanishes.,Dividing by $\sin a$ at either endpoint would cancel a zero factor. The derivation applies only to interior angles.
+5,5,drawing,s09,s83
+6,5,pitfall,Each amplitude receives a half-angle phase with a different sign.,Applying the phase of the lower entry alone gives a shift of $\pi/4$. The relative angle also includes the change to the upper entry.
+6,5,drawing,s11,s84
+7,6,pitfall,Squaring the contributions separately would remove the dependence on $b$.,Adding the squared contributions gives $1/2$ and loses the negative cross term.
+7,6,drawing,s14,s85
+8,6,pitfall,Two time-dependent gates can produce a constant output.,Squaring each gate output separately would insert a measurement between the rotations. Multiply the matrices first.
+8,6,drawing,s16,s86
+9,7,prompt,Set $a=c=\pi/2$. Find two middle phases between zero and $2\pi$ producing a final one-probability of $3/4$.,"From ket zero apply $R_y(a),R_z(b),R_y(c)$ with $a=c=\pi/2$. Find two phases $b$ in $[0,2\pi)$ that give $P(1)=3/4$."
+9,7,pitfall,The cosine term is positive in this rotation convention.,Using the Hadamard difference here would predict zero at $b=0$. The lower row of the last rotation takes a sum.
+9,7,drawing,s17,s87
+10,7,prompt,"With balanced outer rotations, estimate the change in probability when $b$ increases from $\pi/2$ by $0.04$ radians. Compare with the exact change.",Set $a=c=\pi/2$ in the three-gate circuit. Estimate the change in $P(1)$ as $b$ increases from $\pi/2$ by $0.04$ radians. Compare with the exact change.
+10,7,pitfall,The angle increment must be in radians.,At a quarter turn the derivative is negative. A positive increment therefore lowers the probability.
+10,7,check,Both calculations put the new probability slightly above or equal to $0.48$.,The linear estimate is $0.48$. The exact probability is about $0.48000533$.
+10,7,drawing,s20,s88
+11,8,pitfall,A zero first derivative allows a nonzero quadratic change.,Keeping only the linear term would predict no change at all. The quadratic term gives a decrease on either side of zero.
+11,8,drawing,s22,s89
+12,8,pitfall,The slope with respect to a scaled input can change while the physical slope stays fixed.,Comparing the coefficients 2 and 1 alone omits the derivatives of the scaled inputs.
+12,8,drawing,s24,s90
+13,9,prompt,Keep four affine y angles and allow all three z phases to become affine too. Count the parameters and moving gates.,Four $y$ rotations and three $z$ rotations now each have an affine angle with nonzero slope. Count the parameters and moving gates.
+13,9,pitfall,An offset is a trainable parameter even though its time derivative vanishes.,Counting four moving gates would describe the earlier model with three constant phases.
+13,9,drawing,s26,s91
+14,9,prompt,"Four y angles have slopes $(1,2,-1,-2)$ and offsets summing to $\pi/3$. Set all intervening phases to zero. Find the annual stock curve.","Four $y$ angles have slopes $(1,2,-1,-2)$ in $s=t/2-1$ and offsets summing to $\pi/3$. With all phases zero and capacity 600, find the stock curve from ket zero."
+14,9,pitfall,A bounded curve that satisfies the initial condition can still violate the equation.,Taking absolute slopes would give a sum of six. In the matrix product the signed slopes cancel.
+14,9,drawing,s27,s92
+15,10,prompt,A simulator returns $z=-0.42$. Find the stock and the sensitivity of stock to a small change in $z$.,At capacity 600 a simulator returns $z=-0.42$. Find the stock and its derivative with respect to the Bloch coordinate $z$.
+15,10,pitfall,Increasing $z$ favours outcome zero.,Using $(1+z)/2$ would give 174 fish. That expression refers to the other detector output.
+15,10,drawing,s29,s93
+16,10,prompt,"Starting from the north pole apply successive quarter turns about y, z and y. Find the three output vectors and the final probability.","Starting from the north pole apply successive positive quarter turns about $y,z,y$. Find the three output vectors and the final probability of one."
+16,10,pitfall,A rotation about the current vector leaves it fixed.,Using half angles in the real rotation rules would miss the first axis crossing. Bloch vectors turn through the full angle.
+17,11,pitfall,The slope of $b$ with respect to time is one quarter of its input coefficient.,Using $0.8$ radians per week would make the slope four times too large. The input is $t/4$.
+17,11,drawing,s34,s94
+18,11,title,Why a half-difference?,The factor in the shift rule
+18,11,pitfall,Dividing by $\pi$ gives a secant slope instead of the shift identity.,Dividing $0.7-0.3$ by $\pi$ gives the secant slope across the two angles. The exact derivative uses the factor $1/2$.
+18,11,drawing,s36,s95
+19,12,pitfall,The gate derivative and time derivative use different units.,Stopping at $\sqrt3/4$ leaves a derivative with respect to the gate angle. Multiply by the angular speed.
+20,12,prompt,One annual slope is $a=-2$. The two shifted probabilities are $0.08$ and $0.92$ in plus and minus order. Find this contribution to $p'$.,A gate has angle $a(t/2-1)+b$ with $a=-2$ and time in years. Its plus and minus shifts give $0.08$ and $0.92$. Find its contribution to $p'$.
+20,12,pitfall,Both the order of subtraction and the slope sign matter.,"The shifted difference is negative. The angle also decreases with time, so this term increases the readout."
+20,12,drawing,s39,s96
+21,13,pitfall,"A tangent velocity must be orthogonal to the state, regardless of its speed.",A small radial component still violates the unit-norm constraint. Its size must be zero in exact arithmetic.
+21,13,drawing,s42,s97
+22,13,pitfall,Equal outputs at one stationary point give only a weak implementation test.,A sign error in the slope passes the check at zero. Test a point where the derivative is nonzero as well.
+22,13,drawing,s44,s98
+23,14,pitfall,The initial discrepancy is a separate constraint even at a tested date.,Twelve steps supply thirteen dates. Omitting either endpoint changes the length of the vector.
+23,14,drawing,s45,s99
+24,14,title,The reserved week,Signed errors at week four
+24,14,pitfall,Week four lies outside the weekly training interval.,The numbers given are fractions. Subtracting the count 80 from a fraction mixes units.
+25,15,pitfall,Dividing each residual by 20 before squaring would underweight the equation.,Dividing each residual by 20 before squaring would reduce the intended equation term by a factor of 20.
+25,15,drawing,s50,s100
+26,15,prompt,Show that the twenty annual training midpoints never coincide with the four hundred test midpoints.,"Show that the dates $(j+1/2)/5$ for $j=0,\ldots,19$ never coincide with $(k+1/2)/100$ for $k=0,\ldots,399$."
+26,15,pitfall,A finer grid need not contain the old midpoints.,Both grids divide a four-year interval. Comparing step sizes alone ignores the half-step offsets.
+27,16,pitfall,Signed errors can cancel in a mean.,Averaging the three magnitudes gives $7/3$. The signed mean retains the negative first error.
+27,16,drawing,s54,s101
+28,16,prompt,Euler with $h=1$ gives fractions $0.4375$ and $0.68359375$ at years one and two. Find the year-1.5 estimate and its signed error against $0.59902103$.,"At capacity 600, Euler with $h=1$ gives fractions $0.4375$ and $0.68359375$ at years one and two. Interpolate linearly to year $1.5$ and find the stock error against fraction $0.59902103$."
+28,16,pitfall,The estimate uses the straight segment between computed nodes.,A complete run with $h=0.5$ would already change the value at year one. Interpolate on the supplied annual grid.
+29,17,pitfall,The unit bias depends on the centring of time.,The bias $-(\ln3)/2$ would work with input $t/2$. The centred input is one unit smaller.
+30,17,prompt,At year two take $N_\theta=426.740569$ and $N_*=426.740757$. The predicted fractional slope is $0.205381301$. Compute the stock error and the unit-rate residual.,"At capacity 600 and year two take $N_\theta=426.740569$, $N_*=426.740757$ and $p_\theta'=0.205381301$ per year. Find the stock error and the unit-rate residual."
+30,17,pitfall,The equation is evaluated at the predicted height.,Using the reference fraction in the logistic term changes the residual. Use the predicted stock divided by 600.
+30,17,drawing,s60,s102
+31,18,prompt,"Sum the annual slope contributions $0.424985$, $-0.236367$, $0.262475$ and $-0.245712$. What happens if their magnitudes are added?","Add the annual slope contributions $0.424985$, $-0.236367$, $0.262475$ and $-0.245712$. Compare the result with the sum of their magnitudes."
+31,18,pitfall,The signs come from both the slopes and the shifted probabilities.,A positive probability can have a negative derivative. Replacing a signed contribution by its magnitude changes the total slope.
+32,18,prompt,At years five and six a model gives stocks $587.48$ and $585.63$. The reference at six is $595.57$. Test the sign of growth and compute the final error.,At years five and six a model predicts 587.48 and 585.63 fish. The reference at six is 595.57. Test growth against a positive logistic rate at capacity 600 and find the final error.
+32,18,pitfall,The range constraint alone cannot prevent a decline.,Both stocks are admissible individually. Testing their order detects a violation that two range checks miss.
+33,19,pitfall,Forgetting the factor $2/\pi$ changes the growth amplitude.,Omitting $2/\pi$ from the antiderivative would give an oscillation of amplitude $0.2\pi$ on differentiation.
+33,19,drawing,s67,s103
+34,19,prompt,"Two laws predict 285.22 and 323.36 fish at year one, then both predict 426.74 at year two. Which date gives more separation? What is the year-one gap in fractions?","At capacity 600 two laws predict 285.22 and 323.36 fish at year one, then both predict 426.74 at year two. Which date separates them? Express the year-one gap as a fraction of capacity."
+34,19,pitfall,A common stock need not imply a common instantaneous slope.,A zero gap at year two cannot distinguish the laws even with a perfect count. Their slopes can still differ there.
+34,19,drawing,s69,s104
+35,20,method,The difference is $2.568786$ fish. Relative to the constant problem it is about $45.48$ percent.,The difference is $2.568786$ fish. Relative to the constant-rate result the increase is about $45.48\%$.
+35,20,pitfall,Use the original value as the denominator.,Dividing by the seasonal maximum would express the change as a fraction of the final error. The requested increase uses the initial error.
+36,20,prompt,"Assume $e(0)=0$, $L=1$ and a continuous residual bound of $10^{-4}$. Bound the stock error at year four for capacity 600.","Let $e(0)=0$ and $L=1$ per year. Both fractions stay in $[0,1]$ and $|R(t)|\leq10^{-4}$ per year throughout $[0,4]$. Bound the stock error at year four for capacity 600."
+36,20,pitfall,A residual sampled only at twenty dates cannot justify this uniform premise.,Twenty residual values could miss a peak between dates. The premise must hold throughout the interval.
+37,21,prompt,"At $p=1/2$, how many independent shots make the standard deviation of the rescaled stock at most one fish? What happens at one quarter of that budget?","At capacity 600 and $p=1/2$, how many independent shots make the standard deviation of the stock estimate at most one fish? Find it at one quarter of that budget."
+37,21,pitfall,The target concerns standard deviation rather than the error of every batch.,A standard deviation of one fish still allows errors larger than one fish in particular samples.
+37,21,drawing,s74,s105
+38,21,prompt,"Let the two shifted probabilities be $0.9$ and $0.1$. Use 1,000 independent shots at each setting. Find the standard deviation of their estimated half-difference.","The two shifted probabilities are $0.9$ and $0.1$. Use two independent batches of 1,000 shots each. Find the standard deviation of the estimated half-difference."
+38,21,pitfall,The variance multiplier for a half-difference is one quarter.,The variance of the difference adds the two variances. Multiplication by $1/2$ then divides the variance by four.
+38,21,drawing,s76,s106
+39,22,prompt,"Use four moving angles, twenty times, one separate initial value and 1,000 shots at every setting. Find the number of preparations for one direct residual evaluation.","Use separate parameter shifts for four moving angles at twenty dates. Include a direct readout at each date and at time zero. With 1,000 shots per setting, count the preparations for one residual vector."
+39,22,pitfall,An optimiser update can require several evaluations of the residual vector.,"The eight shifts give the slope. Omitting the unshifted probabilities misses 21,000 preparations."
+40,22,title,A final decision,A census with bounded error
+40,22,pitfall,An absolute bound is a stronger assumption than a standard deviation.,An absolute bound excludes every reading outside the stated interval. A standard deviation of ten fish would not give that exclusion.
+40,22,drawing,s81,s107

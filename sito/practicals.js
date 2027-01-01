@@ -181,16 +181,16 @@ window.AMM_PRACTICALS = (() => {
           pct===100?'The phase no longer affects the final probabilities.':'Across a full phase sweep the peak-to-trough difference in probability is '+f(1-q,2)+'.');
       },
       'Without a measurement the final probability is sin²(φ/2). Either measured branch gives 1/2 after H. Weight the two experiments by their frequencies. The expected count need not be an integer.'),
-    model('Where should the next census fall?',83,
+    model('A census between scheduled counts',83,
       'The constant and seasonal laws agree at years 0, 2 and 4. Choose one additional date and a counting error bound. Would every admissible reading separate the two predictions?',
       [['Census date in years',0,4,.05,1],['Error bound in fish',0,30,1,15]],
-      [['Scheduled date',2,15],['Deadline',2.25,15],['Year three',3,15],['More precision',3,8]],
+      [['Year one',1,15],['Scheduled date',2,15],['Deadline',2.25,15],['Year three',3,15],['More precision',3,8]],
       (t,e)=>{
         const a=stock(t),b=stock(t+.8/PI*sin(PI*t/2)),gap=abs(a-b);
         const row=(name,n)=>[name,f(n),f(n-e)+' to '+f(n+e)];
         return result(['Law','Fish','Reading range'],[row('Constant',a),row('Seasonal',b)],
           'The gap is '+f(gap)+' fish. '+(cmp(gap-2*e)>0?'The ranges are disjoint. A reading outside both ranges would challenge both models.':'The ranges overlap or touch. A reading in the overlap would fit both laws.'));
       },
-      'A bound of ±e around each prediction gives disjoint intervals only if the gap exceeds 2e. The seasonal cumulative growth is t + (0.8/π) sin(πt/2). The deadline is year 2.25, irrespective of the selected census date.')
+      'A bound of ±e around each prediction gives disjoint intervals only if the gap exceeds 2e. The seasonal cumulative growth is t + (0.8/π) sin(πt/2). The target of 450 fish requires cumulative growth ln 9. The constant law reaches it at year 2.197 and the seasonal law at year 2.320. The deadline stays at year 2.25 as you move the census date.')
   ];
 })();
