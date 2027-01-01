@@ -28,7 +28,7 @@ Open the [study page](index.html) or the [numerical laboratory](index.html#labor
 | V | [68–83](Slide/Modulo_08/Modulo_08_en.pdf#page=68) | Can a population record determine its own carrying capacity? | 34, 38 |
 | Problem class | [84–99](Slide/Modulo_08/Modulo_08_en.pdf#page=84) | How can we check each calculation independently? | 16 worked examples |
 
-For a shorter lecture, use [weeks two and four](index.html#weeks) to derive the rate in closed form. Move to [the three annual censuses](index.html#line), construct the missing middle reading from its neighbours, then compare it with [the network prediction](index.html#joint) when that observation is withheld.
+For a shorter lecture, use [weeks zero and two](index.html#weeks) to derive the rate. Reserve week four to test the forecast. Move to [the three annual censuses](index.html#line), interpolate in log odds with a free intercept, then fix the initial stock at 150. Compare each prediction with [the network prediction](index.html#joint) when that observation is withheld.
 
 For a numerical class, derive the [best rate for a fixed curve](index.html#projection) and test the selected joint fit on dates outside the training grid. [Slide 59](Slide/Modulo_08/Modulo_08_en.pdf#page=59) separates the error in the curve from the error due to the fitted rate.
 

@@ -11,13 +11,21 @@ header nav{gap:clamp(.65rem,1.9vw,2rem)}
 .meter{margin:.8rem 0}
 .meter input[type=range]{margin:0;cursor:pointer;min-width:80px;flex:1;accent-color:var(--blue)}
 .meter output,.readout b{font:500 .96rem var(--mono);color:var(--fg)}
+.gate-outputs{margin:1.35rem 0}
+.gate-outputs figcaption{font-weight:600;margin-bottom:.6rem}
+.gate-outputs div>div{display:grid;grid-template-columns:6.25em 1fr 4em;align-items:center;gap:.7em;margin:.45em 0;font-size:clamp(.875rem,2vw,1rem)}
+.gate-outputs i{display:block;background:var(--line);height:.65rem;position:relative}
+.gate-outputs i:after{content:"";position:absolute;left:50%;top:-.15rem;bottom:-.15rem;border-left:1px solid var(--fg)}
+.gate-outputs b{display:block;height:100%;background:var(--blue)}
+.gate-outputs #y-bar{background:var(--gold)}
+.gate-outputs output{text-align:right;font:500 1em var(--mono);color:var(--fg)}
 .readout,.travel{justify-content:space-between}
 .readout{gap:.5rem;font-size:.95rem}
 .readout b{margin-left:.35em}
 .readout span:before{display:inline-block;width:1.45em;content:"";border-top:2px solid currentColor;vertical-align:.28em;margin-right:.5em}
 .readout .gold:before{border-top-style:dashed}
 .labpair{padding-block:1.8rem}
-.labpair p,.chapter p+p,.chapter form+p,.chapter .actions+p,.chapter select+p,.chapter #prob,.chapter #known{margin-top:1rem}
+.labpair p,.chapter p+p,.chapter form+p,.chapter .actions+p,.chapter select+p,.chapter #known{margin-top:1rem}
 .modes{border-block:1px solid var(--line);margin-block:.75rem 1.85rem;justify-content:space-between}
 .modes a{padding:.95rem 0;color:var(--fg);font-weight:600}
 .modes a:hover,.modes [aria-current]{color:var(--blue)}

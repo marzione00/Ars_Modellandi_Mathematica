@@ -21,7 +21,7 @@ window.showCourse = function(route) {
   const modes = () => '<nav class="modes" aria-label="Study modes">'+Object.entries(modeNames).map(([id,k])=>link('#'+id,k)).join('')+'</nav>';
   const sessionLinks = n => meetings.map((s,i)=>s.m===n?link('#session/'+(i+1),kind(i+1)+' '+pad(i+1)):'').join('');
   const labNames = {lake:'Crossing dates',network:'Between tests',inverse:'A hidden census',interference:'Two paths',starts:'Five starts',oscillator:'The same oscillator'};
-  const sign = '<p class="note">Time in years. Stock N in fish, fraction u = N/600. Signed error = prediction − reference. Module 06, slides 35–37, derives the recurrence with the reverse sign. Negate e before comparing it with lake.csv. The separate weekly example uses capacity 100 and starts at 20.</p>';
+  const sign = '<p class="note">Time in years. Stock N in fish, fraction u = N/600. Signed error = prediction − reference. Module 06, slides 35–37, and <a href="Corso/06/Laboratorio/lake.csv" download>lake.csv</a> both use computed minus exact. When checking a census, subtract the recorded count from the prediction. The separate weekly example uses capacity 100 and starts at 20.</p>';
   const table = (labels,rows,caption) => `<div class="scroll" tabindex="0" role="region" aria-label="${caption}"><table><caption>${caption}</caption><thead><tr>${labels.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
   const pdfGuide=link(guide+'Teaching_guide.pdf','Teaching guide · PDF');
   const entry = (m,i) => `<a class="meeting" href="#session/${i}"><span class="num">${pad(i)}</span><strong>${m.title}</strong><span>${kind(i)} · M${pad(m.m)}</span><span>${m.date}</span><small>${time(i)}</small>${arrow}</a>`;
@@ -376,7 +376,7 @@ window.showCourse = function(route) {
     t.oninput();
   }
   function inverse(){
-    return hero('Module 08 · Inverse problem','A withheld census','Capacity is 600 fish. Year 0 starts with exactly 150. Estimate a constant annual growth rate using only two further observations.')+
+    return hero('Module 08 · Inverse problem','A withheld census','Capacity is 600 fish. The initial count is 150. The two exact curves pass through it. The network penalises a discrepancy there. Estimate a constant annual growth rate using only two further observations.')+
       chapter('Choose a year to hide','<label for="omit">Withhold </label><select id="omit"><option value="1">Year 1</option><option value="2" selected>Year 2</option><option value="3">Year 3</option></select><p id="known"></p>'+
         '<form id="guess"><label for="prediction">Your estimate in fish</label><input id="prediction" type="number" step="any" min="0" max="600" required><button class="btn">Reveal census</button></form><div id="comparison" aria-live="polite"></div>')+
       '<div id="full-data" hidden></div>'+sign+links(link('#session/13','Meeting 13'),link('#esercizi','All labs'));
@@ -394,13 +394,13 @@ window.showCourse = function(route) {
       const t=+omit.value,n=data.counts[t-1],run=data.records[t],joint=data.records[0];
       const err=+main.querySelector('#prediction').value-n;
       answer.innerHTML='<p><b>Year '+t+' recorded '+n+' fish.</b> Your error was '+err.toFixed(2)+' fish. '+(t===3?'This is a forecast beyond the remaining censuses.':'The remaining observations bracket this date.')+'</p>'+
-        table(['Method','Rate / year','Forecast','Error'],labels.map((label,j)=>[label,run.rates[j].toFixed(6),run.predictions[j][t-1].toFixed(2),(run.predictions[j][t-1]-n).toFixed(2)]),'Withhold year '+t+' · forecast and signed error in fish')+
-        (t===2?'<p>Slide 26 obtains 421.79 by joining just two outer log odds. Here the log fit also fixes the intercept at −ln 3, giving 421.87.</p>':'');
+        table(['Method','Rate / year','Prediction','Error'],labels.map((label,j)=>[label,run.rates[j].toFixed(6),run.predictions[j][t-1].toFixed(2),(run.predictions[j][t-1]-n).toFixed(2)]),'Withhold year '+t+' · prediction and signed error in fish')+
+        (t===2?'<p>The line through the two outer log odds on slide 26 predicts 421.79 fish and implies 149.64 at year zero. The log fit in the table fixes the intercept at −ln 3, giving 421.87. The last two predictions coincide only after rounding.</p>':'');
       more.hidden=false;
-      more.innerHTML=chapter('Fit or prediction?',table(['Method','Full rate / year','Fit RMSE','Held-out RMSE'],labels.map((label,j)=>[label,joint.rates[j].toFixed(6),data.fit[j].toFixed(2),data.held[j].toFixed(2)]),'Root mean square errors in fish')+
-        '<p>The first error uses a single fit to all three counts. For the second, omit each count in turn and score only the omitted prediction. The inverse network has the smallest training-count error and the largest held-out error in these three trials. Another lake may give a different order.</p>'+
-        reveal('How the comparison works','<p>Fit the slope of ln[N/(600 − N)] with intercept −ln 3. Then minimise squared count errors directly over rates from 0.1 to 2 per year using the exact logistic law. The PINN penalises equation, initial and observation errors. Select the least training loss of five starts for each fit. All 15 omission runs reached their budget of 1,500 evaluations.</p><p>A repeated census on the same day helps assess counting noise. A new date can test for systematic departures from the law.</p>')+
-        links(slide(8,26),slide(8,40),slide(8,50),slide(8,64),slide(2,105,'Essex data')))+references([8]);
+      more.innerHTML=chapter('Errors on fitted and omitted counts',table(['Method','Full rate / year','Fit RMSE','Held-out RMSE'],labels.map((label,j)=>[label,joint.rates[j].toFixed(6),data.fit[j].toFixed(2),data.held[j].toFixed(2)]),'Root mean square errors in fish')+
+        '<p>The first error uses a single fit to all three counts. For the second, omit each count in turn and score only the omitted prediction. The inverse network has the smallest training-count error and the largest held-out error in these three trials. All 15 omission runs reached their limit of 1,500 evaluations.</p>'+
+        reveal('How the comparison works','<p>Fit the slope of ln[N/(600 − N)] with intercept −ln 3. Then minimise squared count errors directly over rates from 0.1 to 2 per year using the exact logistic law. The PINN penalises equation, initial and observation errors. For each network fit choose the smallest training loss among five starts. Only the year-three omission tests prediction beyond the last retained count.</p><p>A repeated census on the same day helps assess counting noise. A new date can test for systematic departures from the law.</p>')+
+        links(slide(8,26),slide(8,28),slide(8,40),slide(8,50),slide(8,64),slide(2,105,'Essex data')))+references([8]);
     };
   }
   function starts(){
@@ -452,15 +452,30 @@ window.showCourse = function(route) {
       ].map(([n,p,title,q,a])=>chapter(title,'<p>'+q+'</p>'+reveal('Check','<p>'+a+'</p>')+links(slide(n,p),sessionLinks(n)),'Module '+pad(n))).join('');
   }
   function interference(){
-    return hero('Module 01 → Module 09','Between two Hadamards','Prepare zero. After the first H the two amplitudes are equal. Insert a relative phase φ before the last H. Predict the probability of one.')+
-      chapter('Change the phase','<div class="meter"><label for="phase">Angle <output id="phi"></output></label><input id="phase" type="range" min="0" max="360" step="15" value="0"></div><label><input type="checkbox" id="measure"> Measure between gates and ignore the outcome</label><p id="prob" aria-live="polite"></p>'+
-        reveal('Add the amplitudes','<p>The final amplitude of one is (1 − exp(iφ))/2. Its squared modulus is sin²(φ/2). At 0° the paths cancel. At 180° they reinforce. An intermediate measurement destroys the relative phase information and leaves a mixture. Both branches then give probability 1/2.</p>')+links(slide(1,104,'M01 · 104'),slide(1,105,'M01 · 105'),slide(9,51),slide(9,54),link('#session/14','Meeting 14'),link('#starts','Circuit comparison')));
+    return hero('Modules 01, 09 & 10','Between two Hadamards','Prepare zero. After the first H the two amplitudes are equal. Insert a relative phase φ before the last H. Predict the probability of one.')+
+      chapter('Change the phase','<div class="meter"><label for="phase">Angle <output id="phi" for="phase"></output></label><input id="phase" type="range" min="0" max="360" step="15" value="0"></div><label><input type="checkbox" id="measure"> Measure in the computational basis before the last gate and ignore the outcome</label>'+
+        '<figure class="gate-outputs"><figcaption>Probability of one by final gate</figcaption><div aria-live="polite" aria-atomic="true">'+
+        '<div><span>Hadamard</span><i aria-hidden="true"><b id="h-bar"></b></i><output id="prob" for="phase measure"></output></div>'+
+        '<div><span>90° about y</span><i aria-hidden="true"><b id="y-bar"></b></i><output id="rotation-prob" for="phase measure"></output></div>'+
+        '</div></figure>'+
+        reveal('Add the amplitudes','<p>The amplitude of one is (1 − exp(iφ))/2. Its squared modulus is sin²(φ/2). At 0° the paths cancel. At 180° they reinforce. Module 01 starts with the other output, whose probability is cos²(φ/2).</p>')+
+        links(slide(1,104,'M01 · 104'),slide(1,105,'M01 · 105'),slide(9,51,'M09 · 51'),slide(9,54,'M09 · 54'),slide(9,60,'M09 · 60'),slide(9,65,'M09 · 65'),link('#session/14','Meeting 14')))+
+      chapter('Change the last gate','<p>The second row replaces the last H with a 90° rotation about y. First leave the meter off. Try 0°, 90° and 180°. When do the two rows agree? Now switch the meter on and repeat.</p>'+
+        reveal('Compare the two lower rows','<p>The Hadamard takes a difference. The rotation takes a sum, giving (1 + exp(iφ))/2 for the amplitude of one. Without a measurement the two probabilities add to one and agree at 90° and 270°. With a measurement, either intermediate outcome gives probability 1/2 after either final gate, at every phase.</p><p>In Module 10 set both outer rotations to 90°. The first prepares the same equal pair as H on zero. The middle z rotation gives the same relative phase up to a common factor.</p>')+
+        links(slide(10,19,'M10 · 19'),link(homeURL(10)+'#interference','Try the three rotations'),link('#lab/14','Measure on some trials'),link('#starts','Circuit comparison')));
   }
   function bindPhase(){
     const phase=main.querySelector('#phase'),measure=main.querySelector('#measure');
     measure.onchange=phase.oninput=()=>{
       main.querySelector('#phi').textContent=phase.value+'°';
-      main.querySelector('#prob').textContent='Probability of one = '+(measure.checked ? 0.5 : Math.sin(+phase.value*Math.PI/360)**2).toFixed(4);
+      const half = Number(phase.value)*Math.PI/360;
+      const show = (field,bar,amplitude) => {
+        const probability = measure.checked ? 0.5 : amplitude**2;
+        main.querySelector(field).textContent=probability.toFixed(4);
+        main.querySelector(bar).style.width=(100*probability)+'%';
+      };
+      show('#prob','#h-bar',Math.sin(half));
+      show('#rotation-prob','#y-bar',Math.cos(half));
     };
     phase.oninput();
   }

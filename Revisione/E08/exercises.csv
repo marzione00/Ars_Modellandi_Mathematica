@@ -1,0 +1,68 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,pitfall,An instantaneous gain and an annual growth coefficient have different units.,Dividing the gain by 150 alone gives $0.6$ per year and omits the factor $1-N_0/K$.
+2,3,title,Two weekly clocks,Time to half capacity
+2,3,pitfall,Halving a positive rate doubles this waiting time.,Reaching half capacity from 20 requires the odds to increase fourfold.
+3,4,pitfall,Differentiating $1-p$ supplies a second minus sign.,The second logarithm carries a minus sign. Differentiating $1-p$ supplies another.
+4,4,pitfall,The odds double. The counts need not double.,Doubling the stock at week two would reach capacity in a finite time.
+5,5,pitfall,The first available reading need not be at time zero.,Subtract the dates to find the elapsed time. The later date alone would give four weeks.
+6,5,task,Two exact counts in a habitat of capacity 100 are both 100. What changes if the two counts are both 40 at distinct dates?,"In a habitat of capacity 100 two exact counts at distinct dates are both 100. Which rates fit? Repeat for two counts of 40, allowing $r=0$."
+6,5,pitfall,A constant interior trajectory and a constant equilibrium carry different information.,At 100 the odds are undefined. Substitution in the differential equation still tests the rate.
+7,6,title,Two missing individuals,A revised week-two count
+7,6,pitfall,"Apply the same multiplier twice to the odds, starting at $1/4$.",The second multiplier applies to the odds $12/13$ at week two.
+8,6,pitfall,An error in the count enters both occupied and remaining capacity.,The numerator and denominator of the odds both depend on the count.
+9,7,pitfall,The fraction $1/4$ is different from the odds $1/3$.,Taking the logarithm of the initial fraction would give the proposed incorrect intercept.
+10,7,title,The second annual count,Growth inferred at year two
+10,7,task,"Using the annual starting stock and the reading 432 at year two, infer the coefficient. What stock does it predict at year four?",A lake starts at 150 fish and has capacity 600. Use the count of 432 at year two to estimate the coefficient and predict the stock at year four.
+10,7,pitfall,Divide the log multiplier by two elapsed years.,Using $\ln(54/7)$ per year would assign two years of growth to one year.
+11,8,pitfall,Comparing numbers printed to fewer digits can hide genuine differences.,Rounding each rate to two decimal places would obscure the smaller gap.
+12,8,task,"Use only years one and three, with 282 and 518 fish at capacity 600. Predict the middle count from a straight line in log odds.",A lake of capacity 600 has 282 fish at year one and 518 at year three. Fit a straight line in log odds through those two points with a free intercept. Predict the year-two stock.
+12,8,pitfall,Take a geometric mean of odds. An arithmetic mean of the counts would give 400.,Averaging the counts gives 400 fish. Linearity applies to log odds.
+13,9,pitfall,The initial reading already fixes the intercept.,A free intercept would introduce another normal equation and a different slope.
+14,9,task,Increase only the third one-count rate by 0.014 per year. How far does the fitted log-odds slope move?,"Fit log odds at years one, two and three by least squares with the initial intercept fixed. Increase only the year-three rate estimate by $0.014$ per year. Find the change in fitted slope."
+14,9,pitfall,The rate estimate at year three is multiplied by three when converted to a log-odds change.,The third estimate has weight $9/14$ because both the log-odds change and its multiplier contain time.
+15,10,pitfall,The two annual estimates correspond to a difference of two fish.,The two observations differ by two fish. Dividing by one would double the sensitivity.
+16,10,title,Precision weights,Weighting by variance
+16,10,pitfall,Divide the squared discrepancy by the variance.,Dividing the squared error by the standard deviation would give a ratio of four.
+17,11,task,The coefficient is given as one per year. Compute the reference stock at year two and explain whether this value enters the forward fit.,A lake starts from 150 fish with capacity 600 and a prescribed rate of one per year. Compute the year-two reference stock. Does this value enter the forward fit?
+17,11,pitfall,The observed year-two count of 432 belongs to the inverse experiment.,Using the count of 432 would introduce a later observation into the forward problem.
+18,11,pitfall,A coefficient can compensate for an incorrect derivative scale.,Dividing the scaled slope directly by $1/4$ would give twice the annual rate.
+19,12,task,A prediction misses each annual count by three fish in absolute value. Find the mean squared data term in fractional units. What would the value be in raw fish units?,"The three later predictions each miss their count by three fish in absolute value. With capacity 600, compute the data term in fractions and the mean square in fish squared."
+19,12,pitfall,The relative weight changes if just one term changes units.,Multiplying a fractional mean square by 600 once would miss a second factor of 600.
+20,12,task,At year two a trial predicts 426 fish against 432 recorded. The other two counts match. Compute the data term and the corresponding entry of the least-squares vector.,At capacity 600 a network predicts 426 fish at year two against 432 recorded. The other two counts match. Compute the data term and the year-two entry of the least-squares vector.
+20,12,pitfall,"The mean uses all three observations, including the two zero errors.",The matching observations contribute zero to the sum and still count in the divisor.
+21,13,task,"A fixed curve gives $B=0.05$ and $C=0.12$. Find the best rate if the interval is $[0.1,2]$.","The rate-dependent part of a loss is $Br^2-2Cr$ with $B=0.05$ and $C=0.12$. Find the minimiser on $[0.1,2]$."
+21,13,pitfall,The unconstrained stationary point may lie outside the admissible range.,The stationary point 2.4 lies outside the allowed interval.
+22,13,task,Two growth factors are 0.16 and 0.25. Their slopes are 0.12 and 0.25 per year. Find the fixed-curve rate and compare with the mean of the two local ratios.,Two sampled growth factors are $0.16$ and $0.25$ with slopes $0.12$ and $0.25$ per year. Minimise the sum of squared slope errors. Compare the rate with the mean of the local ratios.
+22,13,pitfall,The quadratic assigns larger weight to the larger squared growth factor.,Each local rate is weighted by the square of its growth factor.
+23,14,task,"For the weekly parametrisation $r=e^\rho$, which interval of $\rho$ corresponds to $0.1\le r\le2$? Where does the numerical starting value 0.7 lie?",Express the annual search bounds $0.1\le r\le2$ and the start $r=0.7$ in the logarithmic coordinates $r=e^\rho$ used in the weekly example.
+23,14,pitfall,A negative logarithmic coordinate still represents a positive rate.,A negative logarithm corresponds to a positive numerical rate below one.
+24,14,title,Choosing the winning run,Ranking two training losses
+24,14,pitfall,Compare the full recorded losses before rounding them for display.,Both losses round to $3.72\times10^{-5}$ at three significant figures.
+24,14,check,Their relative difference is about 0.022 percent of the lower loss.,The difference is about $0.022$ per cent of the lower loss.
+25,15,title,Opening the reference,Two differences at year two
+25,15,pitfall,The two differences use distinct reference values.,Reversing just one difference prevents the observed count from cancelling in the sum.
+26,15,task,"The three loss components are 9.52737, 0.14093 and 27.50017 in units of $10^{-6}$. Compute the loss and the RMS error in fish at the three observation dates.","At capacity 600 the equation, initial and data terms are 9.52737, 0.14093 and 27.50017 in units of $10^{-6}$ respectively. Compute the total loss and the RMS discrepancy against the three later counts."
+26,15,pitfall,The equation discrepancy measures a rate.,Using the full loss under the square root would include the slope discrepancies and the initial penalty.
+27,16,title,An independent midpoint,Disjoint midpoint grids
+27,16,task,Can a date $(k+1/2)/100$ equal either an integer census date or one of the twenty times $(j+1/2)/5$?,"For integers $0\le k<400$ and $0\le j<20$, can the date $(k+1/2)/100$ equal an integer census date or a training midpoint $(j+1/2)/5$?"
+27,16,pitfall,Different grid densities alone do not ensure disjointness.,Two different midpoint grids can share dates. The even multiplier of twenty is decisive here.
+28,16,task,The RMS equation residual is 0.0030878655 per year. Express it in fish per year. Can it be compared directly with a stock RMS of 0.8064 fish?,At capacity 600 the RMS equation residual is $0.0030878655$ per year over 400 dates. Express it in fish per year. Can it be compared directly with a stock RMS of $0.8064$ fish?
+28,16,pitfall,Multiplying by capacity leaves inverse time in the units.,A rate in fish per year retains a time unit after conversion.
+29,17,task,"At year two the network gives 428.098980, the equation at the estimated rate gives 426.974572 and the generating law gives 426.740757. Split the stock error.","At year two the network gives $428.098980$ fish, the exact law at the estimated rate $426.974572$ and the generating law $426.740757$. Use these printed stocks to split the signed error."
+29,17,pitfall,Add signed differences before taking any absolute value.,Taking absolute values before addition would conceal cancellation when the two effects have opposite signs.
+30,17,task,"The selected network has bias 0.515197. Its limiting channel contributions are $-0.129677$, $0.415657$ and $0.189464$. Estimate the limiting stock and its shortfall.","The chosen network has bias $0.515197$ and limiting contributions $-0.129677$, $0.415657$ and $0.189464$. At capacity 600 estimate the limiting stock and its shortfall."
+30,17,pitfall,A negative scale reverses the limiting sign of a hidden unit.,The sign of a limiting contribution depends on both the input scale and the output weight.
+31,18,pitfall,An omitted observation can contain a perturbation of its own.,Subtracting the generating stock answers a different question from scoring the withheld observation.
+32,18,pitfall,Neither range estimates a confidence level.,A range across numerical starts measures variation at fixed data. The omission fits change the data.
+33,19,pitfall,Changing capacity changes both log odds.,The change in capacity alters the odds at week zero as well as at week two.
+34,19,pitfall,The initial fraction changes with capacity even when the count stays fixed.,Keeping the initial odds at $1/3$ would silently impose the old capacity of 600.
+35,20,task,"At year three three candidate models predict 480.36, 526.31 and 598.30 fish. The observed count is 518. Which proposed capacity gives the smallest absolute error?","At year three, models with capacities 500, 600 and 900 predict 480.36, 526.31 and 598.30 fish respectively. The count is 518. Which candidate gives the smallest absolute error?"
+35,20,pitfall,The best of three candidates need not minimise error over a continuum.,The comparison tests three specified capacities. Another capacity could give a smaller error.
+36,20,pitfall,Take the reciprocal before subtracting the limiting value.,The derivative of $1/N$ contains a factor $-1/N^2$. Losing the sign gives exponential growth of the reciprocal gap.
+37,21,pitfall,Checking the sign of the rate alone is insufficient.,A positive rate only checks $q$. A finite positive carrying capacity also requires $a>0$.
+38,21,pitfall,Compare relative changes over equal intervals.,The two ratios both round to 1.07. Compare the integer products before rounding.
+39,22,task,The ten-year reconstruction gives 272052.89 at 1816 and 304469.84 at 1826. The register gives 270270 and 304482. Find both signed errors and classify the checks.,"The fit using 1811, 1821 and 1831 gives 272052.89 in 1816 and 304469.84 in 1826. The registers give 270270 and 304482. Find both signed errors, fit minus register, and classify the checks."
+39,22,pitfall,An unused date need not be a future date.,The check at 1826 uses a model estimated with the later count in 1831.
+40,22,title,Paying for one more observation,An additional observation
+40,22,method,Repeated counts assess measurement scatter. A habitat survey constrains capacity. A later count tests a forecast if it is kept outside the fitting procedure.,Repeated counts assess scatter. A habitat survey can constrain capacity through a separate model. A later count tests a forecast if it is kept outside the fitting procedure.
+40,22,pitfall,A repeated observation at the same time adds no elapsed time to a log-odds slope.,Repetition at one date adds no elapsed time to a log-odds slope and can preserve a shared bias.

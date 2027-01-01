@@ -1,14 +1,21 @@
 Weekly count 50, rate 0.693147181, week four 80.000000
 Weekly count 48, rate 0.653125827, week four 77.315436
+Week four at the printed rate 80.0000000666, inverse network (Lecture 13) 79.99737434
+Week four, separate forward network (Lecture 12) 79.997560
 Only year 1, count 282, rate 0.978467977, year four 566.096926
 Only year 2, count 432, rate 1.021536949, year four 571.204701
 Only year 3, count 518, rate 0.980622761, year four 566.371578
 Log odds, fixed intercept 0.992158616
+Years 1 and 3, free intercept -1.101844465, rate 0.981700153, initial stock 149.636674, year two 421.791367
 K 500, rate 1.34810787, year three 480.36110
 K 600, rate 1.02153695, year three 526.30840
 K 900, rate 0.76469760, year three 598.29915
-Essex 5 years, q 0.93884324, K -3290657.88, rate 0.01262135, 1831 332290.20
-Essex 10 years, q 0.59895716, K 370383.51, rate 0.05125652, 1831 317233.00
+Essex 5 years, q 0.93884324, K -3290657.88, rate 0.01262135
+Inadmissible capacity. No forecast.
+Essex 10 years, q 0.59895716, K 370383.51, rate 0.05125652
+18 unused dates, 0 after the fit
+1816 estimate 272052.89, fit minus register +1782.89
+1826 estimate 304469.84, fit minus register -12.16
 
 forward
 seed 37  loss 7.63871964e-33  rate 1.00000000  nfev 57  status 1
@@ -19,6 +26,7 @@ seed 23  loss 1.62316469e-22  rate 1.00000000  nfev 500  status 0
 selected 37 equation / initial / data 3.80611905e-33 7.70371978e-34 0
 fixed curve projection 1.000000000
 max fish 1.7053026e-13 at 1.215, rms fish 7.0081273e-14, rms residual 5.3212766e-17
+max absolute residual 0.000000000 per year at 2.945
 year 0  network 150.000000  equation at fitted rate 150.000000  generating curve 150.000000
 year 1  network 285.220132  equation at fitted rate 285.220132  generating curve 285.220132
 year 2  network 426.740757  equation at fitted rate 426.740757  generating curve 426.740757
@@ -36,6 +44,8 @@ seed 59  loss 3.79537723e-05  rate 1.00082309  nfev 1500  status 0
 selected 23 equation / initial / data 9.52736804e-06 1.40931871e-07 2.75001721e-05
 fixed curve projection 1.000949092
 max fish 1.3592803 at 1.985, rms fish 0.80639567, rms residual 0.0030878655
+max absolute residual 0.005913531 per year at 2.555
+Year two, curve 1.124408320, rate 0.233815559, total 1.358223879 fish
 year 0  network 149.774755  equation at fitted rate 150.000000  generating curve 150.000000
 year 1  network 284.368182  equation at fitted rate 285.362153  generating curve 285.220132
 year 2  network 428.098980  equation at fitted rate 426.974572  generating curve 426.740757
@@ -53,6 +63,7 @@ seed 47  loss 3.51783703e-05  rate 1.00006694  nfev 1500  status 0
 selected 23 equation / initial / data 1.35906499e-05 5.15292815e-07 1.93600772e-05
 fixed curve projection 1.000454129
 max fish 3.0722947 at 1.775, rms fish 1.8402962, rms residual 0.0036873068
+max absolute residual 0.008499832 per year at 2.575
 year 0  network 150.430703  equation at fitted rate 150.000000  generating curve 150.000000
 year 1  network 287.446809  equation at fitted rate 285.288112  generating curve 285.220132
 year 2  network 429.622661  equation at fitted rate 426.852700  generating curve 426.740757
@@ -60,7 +71,9 @@ year 3  network 520.878805  equation at fitted rate 522.121515  generating curve
 year 4  network 568.119038  equation at fitted rate 568.802784  generating curve 568.748996
 year 5  network 584.817569  equation at fitted rate 588.138437  generating curve 588.111998
 year 6  network 586.545536  equation at fitted rate 595.583147  generating curve 595.571180
-withheld year 1  predicted minus count 5.446809
+withheld year 1, fixed log odds, rate 0.993211742, predicted 284.204538, signed error +2.204538
+withheld year 1, exact in fish, rate 1.004741637, predicted 285.929733, signed error +3.929733
+withheld year 1, network, rate 1.000454301, predicted 287.446809, signed error +5.446809
 
 omit2
 seed 37  loss 3.97036306e-08  rate 0.98036431  nfev 1500  status 0
@@ -71,6 +84,7 @@ seed 59  loss 4.07430223e-08  rate 0.98035592  nfev 1500  status 0
 selected 37 equation / initial / data 1.90520945e-08 4.29487385e-09 1.63566623e-08
 fixed curve projection 0.980364275
 max fish 5.0061235 at 2.105, rms fish 3.703684, rms residual 0.00013871188
+max absolute residual 0.000334148 per year at 0.005
 year 0  network 149.960679  equation at fitted rate 150.000000  generating curve 150.000000
 year 1  network 282.088779  equation at fitted rate 282.283442  generating curve 285.220132
 year 2  network 421.750310  equation at fitted rate 421.861575  generating curve 426.740757
@@ -78,7 +92,9 @@ year 3  network 517.937589  equation at fitted rate 517.945094  generating curve
 year 4  network 566.340742  equation at fitted rate 566.338746  generating curve 568.748996
 year 5  network 586.856140  equation at fitted rate 586.912386  generating curve 588.111998
 year 6  network 594.900720  equation at fitted rate 595.022017  generating curve 595.571180
-withheld year 2  predicted minus count -10.249690
+withheld year 2, fixed log odds, rate 0.980407283, predicted 421.872341, signed error -10.127659
+withheld year 2, exact in fish, rate 0.979910115, predicted 421.747780, signed error -10.252220
+withheld year 2, network, rate 0.980364307, predicted 421.750310, signed error -10.249690
 
 omit3
 seed 59  loss 2.1684681e-05  rate 1.02055162  nfev 1500  status 0
@@ -89,6 +105,7 @@ seed 23  loss 2.17156813e-05  rate 1.02051013  nfev 1500  status 0
 selected 59 equation / initial / data 8.61752039e-06 1.83414346e-06 1.12330172e-05
 fixed curve projection 1.020551616
 max fish 4.060896 at 2.305, rms fish 2.6853708, rms residual 0.0029354885
+max absolute residual 0.005357994 per year at 1.535
 year 0  network 149.187417  equation at fitted rate 150.000000  generating curve 150.000000
 year 1  network 284.423909  equation at fitted rate 288.296842  generating curve 285.220132
 year 2  network 430.512574  equation at fitted rate 431.761526  generating curve 426.740757
@@ -96,4 +113,7 @@ year 3  network 525.481758  equation at fitted rate 526.117111  generating curve
 year 4  network 570.835938  equation at fitted rate 571.096464  generating curve 568.748996
 year 5  network 588.331325  equation at fitted rate 589.252122  generating curve 588.111998
 year 6  network 593.817628  equation at fitted rate 596.081613  generating curve 595.571180
-withheld year 3  predicted minus count 7.481758
+withheld year 3, fixed log odds, rate 1.012923154, predicted 524.621646, signed error +6.621646
+withheld year 3, exact in fish, rate 1.009750244, predicted 523.992042, signed error +5.992042
+withheld year 3, network, rate 1.020551620, predicted 525.481758, signed error +7.481758
+Withheld RMS in fish, fixed log odds / exact in fish / network 7.101072 7.221620 7.972883

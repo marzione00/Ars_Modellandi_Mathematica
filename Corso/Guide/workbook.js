@@ -112,9 +112,9 @@ window.AMM_WORKBOOK = [
  "given":"Capacity is 600 fish. The counts at years 0, 1 and 3 are 150, 282 and 518. For this prediction use only years 1 and 3 to fit a straight line to the log odds. Leave the intercept free.",
  "tasks":[
   ["Form the odds O = N/(600 − N) at years 1 and 3. If ln O varies linearly, how do you recover the odds at year 2?","The outer odds are 282/318 and 518/82. The log odds at year 2 are the arithmetic mean of the outer log odds. Thus O₂ = √[(282/318)(518/82)]."],
-  ["Convert the middle odds to a stock. Write down your forecast before opening the census. Why might fixing the initial condition change this result?","The forecast 600 O₂/(1 + O₂) is 421.79 fish. The recorded count is 432, giving a signed error of −10.21 fish. Fixing the intercept at −ln 3 instead yields a fitted line with a forecast of 421.87."] ],
+  ["Convert the middle odds to a stock. Record your estimate before revealing the census. Why might fixing the initial condition change this result?","The line gives 421.79 fish, or −10.21 against 432. Fixing the initial stock at 150 sets the intercept to −ln 3. Put zᵢ = ln Oᵢ + ln 3. The slope (z₁ + 3z₃)/10 is 0.980407 per year and gives 421.87 fish."] ],
  "check":"What type of prediction have you made?",
- "options":[["An extrapolation beyond the fitted dates","The prediction date falls between the two observations used to fit the line."],["An interpolation at a withheld date","The date lies inside the fitted interval. The omitted measurement can now test the forecast without entering the fit."],["An exact reconstruction of a measured count","The fitted relation constrains the curve. A measurement can depart from it because of noise or model error."]],"correct":1
+ "options":[["An extrapolation beyond the fitted dates","The prediction date falls between the two observations used to fit the line."],["An interpolation at a withheld date","The date lies inside the fitted interval. The unused count tests this interpolation."],["An exact reconstruction of a measured count","The fitted relation constrains the curve. A measurement can depart from it because of noise or model error."]],"correct":1
 },
 {
  "meeting":14,"title":"What an intermediate measurement changes","page":54,

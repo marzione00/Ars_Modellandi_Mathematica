@@ -29,7 +29,26 @@ Choose an unused path for the first command. The second command reads an existin
 | Without year 2 | 37 | 0.980364 | −10.249690 |
 | Without year 3 | 59 | 1.020552 | +7.481758 |
 
-The selected joint run stopped after 533 evaluations with loss 0.000037168472. Its maximum absolute error on the test grid was 1.359280 fish at year 1.985. All fifteen runs with an omitted observation exhausted the evaluation budget (status 0). Interpret these predictions as results at that budget. They do not establish convergence or give a confidence interval.
+The selected joint run stopped after 533 evaluations with loss 0.000037168472. Its maximum absolute error on the test grid was 1.359280 fish at year 1.985. All fifteen network fits with an omitted observation exhausted the evaluation budget (status 0). Interpret these predictions as results at that budget. They do not establish convergence or give a confidence interval.
+
+## The omitted middle count
+
+Use only 282 and 518 at years one and three. Transform each count N to ln[N/(600−N)]. The line through those two values implies an initial stock of 149.64. Fixing the initial stock at 150 constrains the intercept to −ln 3. If z is the change from this intercept, least squares gives (z₁ + 3z₃)/10. [Slide 26](../Slide/Modulo_08/Modulo_08_en.pdf#page=26) and [Worksheet 13](../../../index.html#workbook/13) use the free line first.
+
+| Fit | Initial stock | Rate per year | Year two, fish |
+| --- | --- | ---: | ---: |
+| Interpolate two log odds | Implied | 0.981700 | 421.791367 |
+| Least squares in log odds | Fixed | 0.980407 | 421.872341 |
+| Least squares in fish | Fixed | 0.979910 | 421.747780 |
+| Joint network, seed 37 | Penalised | 0.980364 | 421.750310 |
+
+The direct count calculation solves the normal equation for the exact logistic trajectory by bisection between the individual rate estimates. The network fits the fractional counts and slopes together. Its initial stock can depart from 150. Only the omission of year three tests prediction after the last retained count. The other two predictions interpolate between the initial observation and year three.
+
+## Checks and precision
+
+The full fit has its largest sampled absolute stock error at year 1.985 and its largest sampled absolute slope residual at year 2.555. Exercise 29 uses year two alone. Subtracting printed values gives 1.358223 fish. The stored coefficients give 1.358224 after rounding the difference. The 400 dates test a discrete grid.
+
+Lecture 13 reports 79.99737434 individuals at week four. The calculation in `inverse.py` rescales the printed fraction and evaluates the exact law at the printed rate. Repeating the original weekly optimisation would require the original experiment. For Essex, `capacity` returns the formal reciprocal solution so that the five-year sign failure can be inspected. The report suppresses predictions for a negative capacity. For the ten-year fit 1831 is a calibration date.
 
 ## Browser investigations
 

@@ -22,6 +22,8 @@ with sync_playwright() as pw:
  for m in ['Core','Worked example','History','Problem class','Extension','All']:
   page.locator('[data-mode="'+m+'"]').click()
   assert page.locator('#catalogue a').count()==sum(t['tag']==m or m=='All' for t in topics)
+ page.fill('#search','Exercise 3')
+ assert page.locator('#catalogue a').count()==2
  page.fill('#search','capacity')
  assert page.locator('#catalogue a').count()>=3
  page.fill('#search','census')
@@ -29,7 +31,9 @@ with sync_playwright() as pw:
  page.fill('#search','')
  page.locator('#route .steps a').last.click()
  page.wait_for_function("document.querySelector('#code').innerText.startsWith('E8.03')")
+ assert not page.is_visible('#figure')
  page.click('#reveal summary')
+ page.wait_for_selector('#figure')
  assert page.is_visible('#answer')
  page.click('#next')
  page.wait_for_function("document.querySelector('#code').innerText.startsWith('E8.05')")
@@ -56,9 +60,11 @@ with sync_playwright() as pw:
  assert '0.693147' in read('weekly') and '80.0000' in read('weekly')
  setval('week',48)
  assert '77.3154' in read('weekly') and '-2.6846' in read('reserved')
- assert '0.992159' in read('slope') and '421.79' in read('slope')
+ assert '0.992159' in read('slope') and '424.80' in read('slope')
+ assert cell('middle',0,1)=='149.64' and cell('middle',0,3)=='421.79'
+ assert cell('middle',1,1)=='150.00' and cell('middle',1,3)=='421.87'
  setval('y2',433)
- assert cell('lines',1,2)=='1.025678' and '421.79' in read('slope')
+ assert cell('lines',1,2)=='1.025678' and cell('middle',0,3)=='421.79' and cell('middle',1,4)=='-11.13'
  page.click('#defaults')
  assert cell('lines',1,2)=='1.021537'
  assert '0.927355' in read('fixed')
@@ -66,6 +72,7 @@ with sync_playwright() as pw:
  setval('v2',.75)
  assert '2.000000' in read('fixed')
  assert '1.000949092' in read('projectionCheck')
+ assert '0.0059135' in read('metrics') and '2.555' in read('metrics')
  assert '1.359280' in read('metrics') and '1.985' in read('metrics')
  assert '1.124408' in read('decomp') and '0.233816' in read('decomp')
  page.click('#truth summary')
@@ -77,6 +84,8 @@ with sync_playwright() as pw:
  for case,seed,rate in [('omit1','23','1.000454'),('omit2','37','0.980364'),('omit3','59','1.020552'),('forward','37','1.000000'),('joint','23','1.000949')]:
   setval('case',case)
   assert cell('ranking',0,0)==seed and cell('ranking',0,2)==rate
+  if case.startswith('omit'):assert 'All five' in read('budget')
+  if case=='omit3':assert 'at year 2' in read('decomp')
   if case=='omit2':assert '-10.24969' in read('omission')
   for i in [11,23,37,47,59]:
    setval('seed',i)

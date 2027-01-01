@@ -29,7 +29,7 @@
 \input{comune/grafici.tex}
 \input{comune/inverse.tex}
 \newcommand{\kind}{\ifanswers Worked solutions\else Student exercises\fi}
-\hypersetup{pdftitle={AMM 08. Forward and inverse problems. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-US},pdfstartview=FitH}
+\hypersetup{pdftitle={AMM 08. Forward and inverse problems. \kind},pdfauthor={Based on lectures and exercises by Marzio De Corato},pdflang={en-GB},pdfstartview=FitH}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1.5em}
@@ -98,8 +98,8 @@ The weekly population starts at 20 with capacity 100. The annual lake starts at 
 \hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
 \headrow{REFERENCE SHEET}
 \SectionTitle{Five checks}
-\lead{1\quad Fix the clock and the observations}
-The weekly count is 50 after two weeks. Week four is reserved. The annual record is $(1,282),(2,432),(3,518)$. Both records are synthetic. Essex counts are historical. The constant-rate law and its solution are
+\lead{1\quad Identify the time unit and the counts}
+The weekly record starts at 20 with capacity 100 and reaches 50 after two weeks. Reserve week four. The annual record starts at 150 fish with capacity 600. The later readings are $(1,282),(2,432),(3,518)$. Both records are synthetic. Essex counts are historical. The constant-rate law and its solution are
 \[
  N'=rN(1-N/K),\qquad N(t)=\frac{K}{1+(K/N_0-1)e^{-rt}}.
 \]
@@ -119,8 +119,8 @@ Take $t_j=(j+1/2)/5$ for $j=0,\ldots,19$. With $m$ retained annual observations 
  J=\frac1{20}\sum_jR(t_j)^2+(g(0)-1/4)^2+\frac1m\sum_{i\ {\rm retained}}(g(i)-d_i)^2.
 \]
 \lead{5\quad Choose the comparison}
-The independent dates are $\tau_k=(k+1/2)/100$ for $k=0,\ldots,399$. A stock error compares heights at one date. A residual compares two slopes at the same predicted state. A forecast beyond year four tests the curve outside the equation interval.\par
-\vfill\ruleline\vspace{10pt}{\small\color{dimline}For a fixed curve use $B=\sum b_j^2$ and $C=\sum b_jg'(t_j)$ with $b_j=g(t_j)(1-g(t_j))$. For Essex take $v=1/N$, $a=1/K$ and $q=e^{-rh}$.}\par
+The reserved dates are $\tau_k=(k+1/2)/100$ for $k=0,\ldots,399$. A stock error compares heights at one date. A residual compares two slopes at the same predicted state. A forecast beyond year four tests the curve outside the equation interval.\par
+\vfill\ruleline\vspace{10pt}{\small\color{dimline}For a fixed curve use $B=\sum (b_j^*)^2$ and $C=\sum b_j^*g'(t_j)$ with $b_j^*=g(t_j)(1-g(t_j))$. For Essex take $v=1/N$, $a=1/K$ and $q=e^{-rh}$.}\par
 \footrow
 \input{comune/problems.tex}
 \end{document}

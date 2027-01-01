@@ -193,14 +193,14 @@
 
 
 \title{Forward and inverse problems}
-\subtitle{Which rate explains three counts?}
+\subtitle{Estimating a growth rate from population counts}
 \author{Based on lectures by Marzio De Corato}
 \institute{Differential Equations and Mathematical Modelling}
 \date{}
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 08. Forward and inverse problems},
   pdfsubject={Learning a growth rate from population counts. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
-  pdflang={en-US},pdfstartview=Fit}
+  pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{08}
 \newcommand{\IndiceParte}{page3}
 \newcommand{\NomeParte}{Case 01}
@@ -243,15 +243,15 @@
   \Linea[griglia]{54}{105}{1226}{105}{2}
   \Marchio{862}{181}{345}
   \Scrivi{51}{277}{59}{chiaro}{\TitoliACQ Forward and\\\TitoliACQ \textcolor{azzurro}{inverse problems}}
-  \Scrivi{55}{459}{29}{testo}{Which rate explains three counts?}
+  \Scrivi{55}{459}{29}{testo}{Estimating a growth rate from population counts}
   \Scrivi{55}{513}{23.33}{secondario}{Differential Equations and Mathematical Modelling}
   \Linea[griglia]{54}{613}{1226}{613}{2}
   \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
   \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
 \end{PaginaACQ}
-\LectureNote{Display the three annual counts and ask for an estimate of the growth rate. Reserve the generating rate for slide 51. The forward calculation uses a separately prescribed coefficient.}
-{The weekly example has capacity 100 and starts at 20. The annual lake has capacity 600 and starts at 150. The final seminar uses the Essex registers.}
-{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, and \href{\SourceCourse}{AMM 07, slides 81–83}. Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
+\LectureNote{For the prediction in meeting 13 give the class only the initial 150 fish and the counts 282 and 518 at years one and three. Keep the year-two count out of every estimate in that comparison, even if students recall it from Module 07.}
+{The lecture also uses all three later counts to test whether a single constant rate explains them. The weekly example changes the starting stock to 20 and the capacity to 100. The last part examines the Essex registers.}
+{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, and \href{\SourceCourse\#page=81}{AMM 07, slides 81–83}. Layout adapted from \href{\ACQsource}{M. De Corato and D. Bruschi, Ars Computandi Quantica}.}
 \end{frame}
 % SLIDE [contents]
 \pdfbookmark[1]{Contents}{directory}
@@ -287,13 +287,13 @@
 \Linea[griglia]{52}{485+55}{1228}{485+55}{1.5}
 \Scrivi{52}{561}{24}{azzurro}{\ttfamily\hyperlink{page84}{VI}}
 \Scrivi{145}{561}{29}{chiaro}{\hyperlink{page84}{\RubricheACQ Problem class}}
-\Scrivi{145}{561+32}{21}{secondario}{Sixteen calculations with an independent check for each.}
+\Scrivi{145}{561+32}{21}{secondario}{Compare the fitted rates and test predictions at omitted dates.}
 \Scrivi[east]{1228}{561}{20}{azzurro}{\ttfamily\hyperlink{page105}{Index\quad 84–99}}
 \Linea[griglia]{52}{561+55}{1228}{561+55}{1.5}
 \end{PaginaACQ}
-\LectureNote{The links on slide 20 let three groups compare one-count estimates in any order. The comparison on slide 24 returns to the same menu.}
+\LectureNote{On slide 20 let each group use the first census and just one later date. Compare the three inferred rates on slide 24. A separate calculation on slide 26 uses only years one and three.}
 {A short route uses slides 3–10, 19–26, 35–40, 49–56 and 63–65. For a history seminar add the register problem on slides 74–81.}
-{M. De Corato, Lecture 13 and AMM course plan, pp. 12, 17, 20 and 31. The annual observations are synthetic.}
+{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–20. The weekly and annual records are synthetic. The Essex table is reproduced in \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{AMM 02}.}
 \end{frame}
 
 % I8.01 The unknown quantity
@@ -304,36 +304,36 @@
 \pdfbookmark[1]{Three counts from the lake}{topic3}
 \begin{frame}{Three counts from the lake}
 \hypertarget{page3}{}\Testata{3}{\insertframetitle}
-\Esempio{The lake starts with 150 fish. Its carrying capacity is 600. The next three censuses record 282, 432 and 518 fish. What annual growth rate would explain the record?}{\Grafico{s01}}{Keep the year-two count visible. We will use it first on its own and then alongside the other two.}
-\LectureNote{These are the perturbed synthetic counts from the AMM experiment. Collect a rate estimate before revealing any reference values. The capacity and starting count are fixed in the main calculation.}{Exercise 1. Write the units of both sides before solving for the coefficient.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\SourceCourse}{AMM 07, slides 81–83, the annual census record.}}
+\Esempio{The lake in Module 07 starts at 150 fish and has capacity 600. At years one, two and three the recorded stocks are 282, 432 and 518. Assume a constant annual growth coefficient.}{\Grafico{s01}}{Estimate the coefficient from each later census separately. If the observations and the model are exact, all three estimates must agree.}
+\LectureNote{Each estimate uses the same initial stock. The three later counts are synthetic observations. In the separate prediction exercise the model has access only to the initial stock and the two outer counts.}{Exercise 1. Write the units of both sides before solving for the coefficient.}{\href{\SourceCourse\#page=81}{AMM 07, slide 81}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual observations.}
 \end{frame}
 
-% SLIDE [s02] Two questions about the same law
-\pdfbookmark[2]{Two questions about the same law}{topic4}
-\begin{frame}{Two questions about the same law}
+% SLIDE [s02] Predicting stock and estimating growth
+\pdfbookmark[2]{Predicting stock and estimating growth}{topic4}
+\begin{frame}{Predicting stock and estimating growth}
 \hypertarget{page4}{}\Testata{4}{\insertframetitle}
 \Esempio{Write $N$ for stock and $K$ for capacity.\Equazione{N'=rN(1-N/K),\qquad N(0)=N_0.}In the forward problem we supply $r$ and predict $N(t)$. In the inverse problem we use observations of $N$ to estimate $r$.}{\Grafico{s02}}{A rate carries units of inverse time. The population count has units of individuals.}
-\LectureNote{Ask which quantities the observer actually records. A dated count gives one height. It supplies no direct reading of the tangent.}{Exercise 1. Substitution gives $0.8(150)(0.75)=90$ fish per year.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\SourceCourse}{AMM 07, slides 81–83, the annual census record.}}
+\LectureNote{Ask which quantities the observer actually records. A dated count gives one height. It supplies no direct reading of the tangent.}{Exercise 1. At the initial stock the multiplier of $r$ is 112.5 fish. Dividing a measured gain of 90 fish per year by this quantity gives $0.8$ per year.}{\href{\SourceCourse\#page=82}{AMM 07, slide 82}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual observations.}
 \end{frame}
 
 % I8.02 A weekly population
 \renewcommand{\ParteCorrente}{A WEEKLY POPULATION}
 \renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page100}
 
-% SLIDE [s03] A smaller population
-\pdfbookmark[2]{A smaller population}{topic5}
-\begin{frame}{A smaller population}
+% SLIDE [s03] Two counts in a weekly population
+\pdfbookmark[2]{Two counts in a weekly population}{topic5}
+\begin{frame}{Two counts in a weekly population}
 \hypertarget{page5}{}\Testata{5}{\insertframetitle}
 \Esempio{Measure time in weeks and take $K=100$ and $N_0=20$. The fraction $p=N/100$ follows\Equazione{p'=rp(1-p),\qquad p(0)=1/5.}Every positive rate gives the same first reading.}{\Grafico{s03}}{At week two a second census records 50 individuals. Keep week four in reserve.}
-\LectureNote{This is the weekly problem from Lecture 13. Cover the last census and resist using it to choose a model or to tune the rate.}{Exercise 2. Draw a horizontal line at 50 and read its two crossings.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–8. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 78–79. \href{\StrangURL}{Strang and Herman, \S4.4.}}
+\LectureNote{Set $p=0.2$ at week zero. The second observation gives $p=0.5$ after two weeks. The first count determines the starting odds. The change in odds determines the rate.}{Exercise 2. Draw a horizontal line at 50 and read its two crossings.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–4. \href{\StrangURL}{Strang and Herman, \S4.4.}}
 \end{frame}
 
 % SLIDE [s04] Moving forward by two weeks
 \pdfbookmark[2]{Moving forward by two weeks}{topic6}
 \begin{frame}{Moving forward by two weeks}
 \hypertarget{page6}{}\Testata{6}{\insertframetitle}
-\Esempio{For a prescribed weekly rate the solution is\Equazione{p_r(t)=\frac{1}{1+4e^{-rt}}.}At $r=(\ln2)/2$ the week-two fraction is $1/3$. At $r=\ln2$ it is $1/2$.}{\Grafico{s04}}{Changing the growth rate changes the time needed to reach half capacity.}
-\LectureNote{Evaluate the exponential at zero to explain the four. The initial shortfall of 80 is four times the starting stock. Ask which candidate is consistent with the new count.}{Exercise 2. Putting each time into $100/(1+4e^{-rt})$ gives 50.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–8. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 78–79. \href{\StrangURL}{Strang and Herman, \S4.4.}}
+\Esempio{For a prescribed weekly rate the solution is\Equazione{p_r(t)=\frac{1}{1+4e^{-rt}}.}At $r=(\ln2)/2$ the week-two fraction is $1/3$. At $r=\ln2$ it is $1/2$.}{\Grafico{s04}}{The faster model reaches 50 individuals at week two. The slower model needs four weeks.}
+\LectureNote{Evaluate the exponential at zero to explain the four. The initial shortfall of 80 is four times the starting stock. Ask which candidate is consistent with the new count.}{Exercise 2. At the slower rate the odds double every two weeks. A fourfold increase from $1/4$ to one takes two doublings.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–4. \href{\StrangURL}{Strang and Herman, \S4.4.}}
 \end{frame}
 
 % I8.03 Log odds
@@ -345,15 +345,15 @@
 \begin{frame}{Occupied and remaining capacity}
 \hypertarget{page7}{}\Testata{7}{\insertframetitle}
 \Esempio{For $0<N<K$ define the odds by\Equazione{O=\frac{N}{K-N}=\frac{p}{1-p}.}At week zero, 20 places are occupied and 80 remain. The odds are $1/4$.}{\Grafico{s05}}{At week two the two quantities are equal. The odds are one.}
-\LectureNote{Use the word odds as a ratio of two quantities in this model. A fraction of one half corresponds to odds of one. No random mechanism is needed for the algebra.}{Exercise 3. Keep the two logarithms separate for the first line.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–8. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 78–79. \href{\StrangURL}{Strang and Herman, \S4.4.}}
+\LectureNote{Odds of one mean equal occupied and unused shares of capacity. The ratio has no units. At week zero the fraction is $1/5$ while the odds are $1/4$.}{Exercise 3. Keep the two logarithms separate for the first line.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 78–79. \href{\StrangURL}{Strang and Herman, \S4.4.}}
 \end{frame}
 
-% SLIDE [s06] Why log odds form a line
-\pdfbookmark[2]{Why log odds form a line}{topic8}
-\begin{frame}{Why log odds form a line}
+% SLIDE [s06] Log odds under constant growth
+\pdfbookmark[2]{Log odds under constant growth}{topic8}
+\begin{frame}{Log odds under constant growth}
 \hypertarget{page8}{}\Testata{8}{\insertframetitle}
 \Esempio{Put $\ell=\ln O=\ln p-\ln(1-p)$. Then\Equazione{\ell'=\frac{p'}{p}+\frac{p'}{1-p}=\frac{p'}{p(1-p)}=r.}Integrating gives $\ell(t)=\ell(0)+rt$.}{\Grafico{s06}}{A constant growth coefficient becomes the slope of a line in log odds.}
-\LectureNote{The plus sign follows from the derivative of the remaining fraction. The identity requires an interior trajectory. Save the constant slope for the later consistency test.}{Exercise 3. At $p=1/2$ each summand equals $r/2$.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–8. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 78–79. \href{\StrangURL}{Strang and Herman, \S4.4.}}
+\LectureNote{The plus sign follows from the derivative of the remaining fraction. The identity requires an interior trajectory. Save the constant slope for the later consistency test.}{Exercise 3. The two summands reduce to $r(1-p)$ and $rp$. At $p=1/5$ the first is four times the second, yet the sum remains $r$.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. \href{\StrangURL}{Strang and Herman, \S4.4.}}
 \end{frame}
 
 % I8.04 One reserved count
@@ -365,15 +365,15 @@
 \begin{frame}{Recovering the weekly rate}
 \hypertarget{page9}{}\Testata{9}{\insertframetitle}
 \Esempio{The observed odds increase from $1/4$ to one in two weeks. Their logarithms differ by $\ln4$.\Equazione{\widehat r=\frac{\ln1-\ln(1/4)}{2}=\ln2.}}{\Grafico{s07}}{The estimate is about 0.693147 per week. The odds double each week.}
-\LectureNote{A hat identifies a quantity calculated from observations. The underlying model is continuous in time even though the observations occur on whole weeks.}{Exercise 4. Cover the fourth census until both predictions are recorded.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–8. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 78–79. \href{\StrangURL}{Strang and Herman, \S4.4.}}
+\LectureNote{A hat identifies a quantity calculated from observations. The underlying model is continuous in time even though the observations occur on whole weeks.}{Exercise 4. Use only weeks zero and two to predict weeks three and four. The count at week four is the third observation.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
-% SLIDE [s08] Opening the fourth census
-\pdfbookmark[2]{Opening the fourth census}{topic10}
-\begin{frame}{Opening the fourth census}
+% SLIDE [s08] A forecast for week four
+\pdfbookmark[2]{A forecast for week four}{topic10}
+\begin{frame}{A forecast for week four}
 \hypertarget{page10}{}\Testata{10}{\insertframetitle}
 \Esempio{From week two to week four the odds multiply by four again. At week four $O=4$, so\Equazione{\widehat p(4)=\frac{O}{1+O}=\frac45.}The predicted count is 80.}{\Grafico{s08}}{The reserved census is 80. The first two readings determined this prediction.}
-\LectureNote{Reveal the third count after the calculation. Using it to choose the rate would change the role of this comparison.}{Exercise 4. At weeks one and three the fractions sum to one by symmetry about week two.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–8. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 78–79. \href{\StrangURL}{Strang and Herman, \S4.4.}}
+\LectureNote{The third count at week four is an external check on the rate estimated from weeks zero and two. Changing the rate after seeing this count would require another date for testing.}{Exercise 4. At week three the odds are two and the expected count is $200/3$. The model gains fewer individuals from week three to week four than from week two to week three.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 7–8. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % I8.05 Two arbitrary dates
@@ -385,7 +385,7 @@
 \begin{frame}{A prediction inside the interval}
 \hypertarget{page11}{}\Testata{11}{\insertframetitle}
 \Esempio{At week one the odds are $1/2$. The population fraction is $1/3$ and the mean stock is $100/3$. The model prescribes\Equazione{N'(1)=100(\ln2)\frac13\frac23.}}{\Grafico{s09}}{The expected gain at this instant is about 15.40 individuals per week.}
-\LectureNote{A fractional prediction is a model mean. The derivative is an instantaneous rate. It does not equal the difference between the two adjacent weekly counts.}{Exercise 5. Work backwards from the known odds at week two.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–8. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 78–79. \href{\StrangURL}{Strang and Herman, \S4.4.}}
+\LectureNote{The net increase from week one to week two is $50-100/3=50/3$ individuals. The tangent at week one gives a smaller estimate because the rate increases up to half capacity.}{Exercise 5. Work backwards from the known odds at week two.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 7–8. \href{\StrangURL}{Strang and Herman, \S4.4.}}
 \end{frame}
 
 % SLIDE [s10] Two observations at arbitrary dates
@@ -393,7 +393,7 @@
 \begin{frame}{Two observations at arbitrary dates}
 \hypertarget{page12}{}\Testata{12}{\insertframetitle}
 \Esempio{For $0<N_1,N_2<K$ at $t_1<t_2$, subtract the two log odds and divide by elapsed time.\Equazione{\widehat r=\frac{1}{t_2-t_1}\ln\frac{N_2(K-N_1)}{N_1(K-N_2)}.}}{\Grafico{s10}}{Increasing interior counts give a positive estimate. Reversing both labels leaves the estimate unchanged.}
-\LectureNote{The ratio inside the logarithm is dimensionless. Check the effect of exchanging the observations on both the numerator and the denominator of the slope.}{Exercise 5. Starting with 20, four weekly doublings of the odds give 80.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 3–8. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1, pp. 78–79. \href{\StrangURL}{Strang and Herman, \S4.4.}}
+\LectureNote{The ratio inside the logarithm is dimensionless. Check the effect of exchanging the observations on both the numerator and the denominator of the slope.}{Exercise 5. Using weeks two and four fixes the same slope. Moving backwards two weeks from odds one gives initial odds $1/4$, corresponding to 20 individuals.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. \href{\StrangURL}{Strang and Herman, \S4.4.}}
 \end{frame}
 
 % I8.06 Structural identifiability
@@ -405,15 +405,15 @@
 \begin{frame}{When one later count suffices}
 \hypertarget{page13}{}\Testata{13}{\insertframetitle}
 \Esempio{With $N_0$ and $K$ known and $0<N_0<K$, the solution at any fixed $t>0$ increases strictly with $r$.\Equazione{\partial_r N(t)=tN(t)(1-N(t)/K)>0.}}{\Grafico{s11}}{An exact interior measurement at a later time can identify a unique compatible rate.}
-\LectureNote{Structural identifiability asks whether ideal observations can distinguish parameters. A positive rate is compatible only with an increased interior count here.}{Exercise 6. Test the original equation before taking logarithms.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 9–13. \href{\SimURL}{Simpson et al., \emph{Parameter identifiability and model selection for sigmoid population growth models}, 2022.}}
+\LectureNote{Since $p=1/[1+(K/N_0-1)e^{-rt}]$, differentiation at fixed time gives $\partial_r p=tp(1-p)$. For a positive rate, the later interior count must exceed the earlier one.}{Exercise 6. Test the original equation before taking logarithms.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 9. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
 \end{frame}
 
-% SLIDE [s12] When no census can help
-\pdfbookmark[2]{When no census can help}{topic14}
-\begin{frame}{When no census can help}
+% SLIDE [s12] Equilibria and the unknown rate
+\pdfbookmark[2]{Equilibria and the unknown rate}{topic14}
+\begin{frame}{Equilibria and the unknown rate}
 \hypertarget{page14}{}\Testata{14}{\insertframetitle}
 \Esempio{If $N_0=K$, every rate gives the same solution $N(t)=K$. At $N_0=0$ the prediction stays zero. At both equilibria\Equazione{\partial_r N(t)=0.}}{\Grafico{s12}}{Repeated measurements of this constant trajectory provide no information about the growth coefficient.}
-\LectureNote{The failure here is stronger than a difficulty taking logarithms. The original population equation itself makes the observation independent of the rate.}{Exercise 6. At stock 40 the right side is $24r$, which vanishes only for $r=0$.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 9–13. \href{\SimURL}{Simpson et al., \emph{Parameter identifiability and model selection for sigmoid population growth models}, 2022.}}
+\LectureNote{The failure here is stronger than a difficulty taking logarithms. The original population equation itself makes the observation independent of the rate.}{Exercise 6. A stationary interior stock of 40 at capacity 100 requires $r=0$. If only positive values are allowed the interior observations are incompatible with the model.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 9. \href{\StrangURL}{Strang and Herman, \S4.4.}}
 \end{frame}
 
 % I8.07 A changed count
@@ -425,7 +425,7 @@
 \begin{frame}{A count of 48 instead of 50}
 \hypertarget{page15}{}\Testata{15}{\insertframetitle}
 \Esempio{Keep the weekly starting stock and capacity. The revised second count has odds $48/52=12/13$.\Equazione{\widehat r=\frac12\ln(48/13)\approx0.653126.}}{\Grafico{s13}}{Two fewer individuals lower the inferred rate by about 0.04002 per week.}
-\LectureNote{The alternative count is a sensitivity experiment. It does not change the actual data in the first calculation.}{Exercise 7. First decide whether the forecast should rise or fall.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 9–13. \href{\SimURL}{Simpson et al., \emph{Parameter identifiability and model selection for sigmoid population growth models}, 2022.}}
+\LectureNote{With 50 individuals at week two, the log odds are zero. With 48 they are $\ln(12/13)$. Dividing that change by the two elapsed weeks gives the change in the inferred rate.}{Exercise 7. First decide whether the forecast should rise or fall.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 11. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % SLIDE [s14] A two-week error becomes a forecast error
@@ -433,7 +433,7 @@
 \begin{frame}{A two-week error becomes a forecast error}
 \hypertarget{page16}{}\Testata{16}{\insertframetitle}
 \Esempio{With a count of 48 the odds multiplier over two weeks is $48/13$. At week four the predicted odds are\Equazione{\frac14(48/13)^2=\frac{576}{169}.}The predicted count becomes $57600/745$.}{\Grafico{s14}}{The forecast falls from 80 to about 77.32 individuals.}
-\LectureNote{This is practical identifiability in a concrete setting. A unique answer for each exact pair can change appreciably when a count changes.}{Exercise 7. The revised rate and forecast are both lower than in the original example.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 9–13. \href{\SimURL}{Simpson et al., \emph{Parameter identifiability and model selection for sigmoid population growth models}, 2022.}}
+\LectureNote{Each pair of exact counts determines one rate. Changing the second count by two changes the forecast by about 2.68 individuals. The sensitivity concerns the precision of the estimate.}{Exercise 7. The revised rate and forecast are both lower than in the original example.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 11. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % I8.08 Local sensitivity
@@ -445,7 +445,7 @@
 \begin{frame}{Changing the rate at a fixed date}
 \hypertarget{page17}{}\Testata{17}{\insertframetitle}
 \Esempio{The response of the weekly fraction to a small rate change is\Equazione{\Delta p\approx t\,p(1-p)\,\Delta r.}At week two, $p=1/2$. Increasing $r$ by 0.01 per week adds about 0.005 to the fraction.}{\Grafico{s15}}{At capacity 100 the increase is about half an individual.}
-\LectureNote{Distinguish a derivative with respect to a rate from a derivative with respect to time. Holding the observation date fixed is essential to this comparison.}{Exercise 8. Use the symmetry of the two ends of the interval.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 9–13. \href{\SimURL}{Simpson et al., \emph{Parameter identifiability and model selection for sigmoid population growth models}, 2022.}}
+\LectureNote{Distinguish a derivative with respect to a rate from a derivative with respect to time. Holding the observation date fixed is essential to this comparison.}{Exercise 8. At week two a rate change of $0.01$ per week changes the log odds by $0.02$. Dividing by the derivative $0.04$ per individual recovers the predicted half-individual change.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 12–13. \href{\StrangURL}{Strang and Herman, \S4.4.}}
 \end{frame}
 
 % SLIDE [s16] Changing the count at a fixed capacity
@@ -453,19 +453,19 @@
 \begin{frame}{Changing the count at a fixed capacity}
 \hypertarget{page18}{}\Testata{18}{\insertframetitle}
 \Esempio{The sensitivity of log odds to the recorded stock is\Equazione{\frac{d\ell}{dN}=\frac{K}{N(K-N)}.}At capacity 100 the derivative is 0.04 at 50 and about 0.2105 at 5.}{\Grafico{s16}}{The same counting error has a larger effect on log odds near either boundary.}
-\LectureNote{The logarithm is undefined at zero and at capacity. An endpoint reading can still be compared with a prediction in count units. Near the endpoints a linear approximation requires particular care.}{Exercise 8. The denominator equals $2500-(N-50)^2$, which is largest at 50.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 9–13. \href{\SimURL}{Simpson et al., \emph{Parameter identifiability and model selection for sigmoid population growth models}, 2022.}}
+\LectureNote{The logarithm is undefined at zero and at capacity. An endpoint reading can still be compared with a prediction in count units. Near the endpoints a linear approximation requires particular care.}{Exercise 8. A single additional individual at a stock of five changes the log odds by $\ln(6\cdot95/(5\cdot94))$. Compare this finite change with the derivative at five.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 12–13. \href{\StrangURL}{Strang and Herman, \S4.4.}}
 \end{frame}
 
 % I8.09 The annual record
 \renewcommand{\ParteCorrente}{THE ANNUAL RECORD}
 \renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
 
-% SLIDE [s17] Back to the annual lake
-\pdfbookmark[1]{Back to the annual lake}{topic19}
-\begin{frame}{Back to the annual lake}
+% SLIDE [s17] Annual growth from 150 fish
+\pdfbookmark[1]{Annual growth from 150 fish}{topic19}
+\begin{frame}{Annual growth from 150 fish}
 \hypertarget{page19}{}\Testata{19}{\insertframetitle}
 \Esempio{The first census gives odds $150/450=1/3$. With numerical time in years, write $u=N/600$. A constant rate requires\Equazione{\ell(t)=-\ln3+rt.}}{\Grafico{s17}}{All three later observations should lie on this line if the record is exact and the model holds.}
-\LectureNote{The annual clock and the weekly clock refer to different populations. A clean sheet with the three dates across the top helps prevent carrying over the factor four.}{Exercise 9. List stock, remaining capacity, fraction and odds in separate columns.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\SourceCourse}{AMM 07, slides 81–83, the annual census record.}}
+\LectureNote{In the weekly problem the initial odds were $1/4$. For this lake the fraction is $1/4$ and the odds are $1/3$. At time zero substituting $-\ln3$ into the logistic sigmoid recovers the initial fraction.}{Exercise 9. List stock, remaining capacity, fraction and odds in separate columns.}{\href{\SourceCourse\#page=81}{AMM 07, slide 81}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual observations.}
 \end{frame}
 
 % SLIDE [s18] Choose a census
@@ -473,7 +473,7 @@
 \begin{frame}{Choose a census}
 \hypertarget{page20}{}\Testata{20}{\insertframetitle}
 \Esempio{Use the starting count of 150 with one of the later counts. Each pair gives a slope through the same intercept.\Equazione{\hyperlink{page21}{\textcolor{azzurro}{\text{Year 1}}}\quad\hyperlink{page22}{\textcolor{azzurro}{\text{Year 2}}}\quad\hyperlink{page23}{\textcolor{azzurro}{\text{Year 3}}}\quad\hyperlink{page24}{\textcolor{azzurro}{\text{Compare}}}}}{\Grafico{s18}}{Which pair suggests the fastest growth? Choose a date to compute the rate.}
-\LectureNote{Invite three groups to work on different dates. Each link opens the corresponding arithmetic. Return here for the comparison after all three groups have reported.}{Exercise 9. Converting odds $1/3$ back to a fraction yields $1/4$.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\SourceCourse}{AMM 07, slides 81–83, the annual census record.}}
+\LectureNote{Compare rates after dividing each change in log odds by the elapsed years. The record with the largest total change in log odds is at year three. The largest change per year comes from year two.}{Exercise 9. Converting odds $1/3$ back to a fraction yields $1/4$.}{\href{\SourceCourse\#page=82}{AMM 07, slide 82}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual observations.}
 \end{frame}
 
 % I8.10 Years one and two
@@ -485,7 +485,7 @@
 \begin{frame}{The first year}
 \hypertarget{page21}{}\Testata{21}{\insertframetitle}
 \Esempio{The observed fraction is $282/600=0.47$. The odds are $282/318=47/53$. Relative to the initial odds this gives\Equazione{\widehat r_1=\ln(141/53)\approx0.978468.}}{\Grafico{s19}}{The elapsed time is one year. \hyperlink{page20}{\textcolor{azzurro}{Choose another date.}}}
-\LectureNote{The initial odds are one third, so division by them multiplies the observed odds by three. Ask which intermediate ratio would be obtained by dividing the counts instead.}{Exercise 10. Keep the exact ratio until after the second multiplication.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{Dividing the counts gives $282/150=1.88$. Dividing the odds gives $141/53\approx2.66$. The extra factor is $450/318$, the ratio of unused capacities at the two dates.}{Exercise 10. A rate inferred from the year-one count also predicts a stock at year two. Compare this prediction with 432 before using that observation to fit a different rate.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % SLIDE [s20] The second year
@@ -493,7 +493,7 @@
 \begin{frame}{The second year}
 \hypertarget{page22}{}\Testata{22}{\insertframetitle}
 \Esempio{The observed fraction is $432/600=0.72$. The odds are $432/168=18/7$. Over two years they have multiplied by $54/7$.\Equazione{\widehat r_2=\tfrac12\ln(54/7)\approx1.021537.}}{\Grafico{s20}}{This is an annual rate. \hyperlink{page20}{\textcolor{azzurro}{Choose another date.}}}
-\LectureNote{Keep both factors in view. One third is the initial odds and two years is the elapsed time. Returning to the stock formula should give exactly 432 before rounding.}{Exercise 10. One further two-year interval multiplies $18/7$ by $54/7$.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{At $t=2$, the fitted exponential factor is $e^{-2\widehat r_2}=7/54$. Substitution gives $600/(1+3\cdot7/54)=432$. Using the rounded rate introduces a small discrepancy.}{Exercise 10. One further two-year interval multiplies $18/7$ by $54/7$.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % I8.11 Three slope estimates
@@ -505,15 +505,15 @@
 \begin{frame}{The third year}
 \hypertarget{page23}{}\Testata{23}{\insertframetitle}
 \Esempio{The observed odds are $518/82=259/41$. Divide the change in log odds by three years.\Equazione{\widehat r_3=\tfrac13\ln(777/41)\approx0.980623.}}{\Grafico{s21}}{The last count suggests a rate close to the first estimate. \hyperlink{page20}{\textcolor{azzurro}{Return to the data.}}}
-\LectureNote{A higher stock need not imply a higher coefficient when the elapsed times differ. This is easiest to see by drawing three lines with a common intercept.}{Exercise 11. Bound the rounding error of each entry before comparing them.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{The count at year three is the highest of the three. Its inferred rate exceeds the year-one estimate by only $0.002155$ per year. The year-two estimate exceeds both.}{Exercise 11. Bound the rounding error of each entry before comparing them.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
-% SLIDE [s22] Can one line pass through them all?
-\pdfbookmark[2]{Can one line pass through them all?}{topic24}
-\begin{frame}{Can one line pass through them all?}
+% SLIDE [s22] Three estimates of the annual rate
+\pdfbookmark[2]{Three estimates of the annual rate}{topic24}
+\begin{frame}{Three estimates of the annual rate}
 \hypertarget{page24}{}\Testata{24}{\insertframetitle}
 \Esempio{The annual rates from years one and three differ by about 0.00215. The second estimate exceeds the first by about 0.04307 per year.}{\Grafico{s22}}{The three slopes disagree. \hyperlink{page20}{\textcolor{azzurro}{Return to the data.}}}
-\LectureNote{All three numbers come from exact calculations on the recorded counts. The conflict is between those readings and exact constant-rate growth at this fixed capacity.}{Exercise 11. The second and first differ by 0.043069, about twenty times the smaller gap.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{All three numbers come from exact calculations on the recorded counts. The conflict is between those readings and exact constant-rate growth at this fixed capacity.}{Exercise 11. Each value printed to six decimal places has a rounding error of at most $0.0000005$. The difference of two printed values can therefore be wrong by at most $0.000001$.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % I8.12 The middle observation
@@ -525,15 +525,15 @@
 \begin{frame}{A test without the initial reading}
 \hypertarget{page25}{}\Testata{25}{\insertframetitle}
 \Esempio{Equal annual intervals require equal increases in log odds. For three consecutive observations the middle odds must satisfy\Equazione{O_2^2=O_1O_3.}}{\Grafico{s23}}{Here $O_2^2$ is about 6.61 while $O_1O_3$ is about 5.60.}
-\LectureNote{The intercept cancels in this second difference. Even allowing the initial fraction to move would leave these three transformed readings off a single straight line.}{Exercise 12. Take the arithmetic mean only after taking logarithms.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{A line at three equally spaced times satisfies $2\ell_2=\ell_1+\ell_3$. Exponentiation gives the product test. The intercept cancels, so changing the initial stock alone cannot restore agreement.}{Exercise 12. The two sides of the test are $324/49$ and $12173/2173$. Their inequality holds before rounding.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
-% SLIDE [s24] A prediction from the outer dates
-\pdfbookmark[2]{A prediction from the outer dates}{topic26}
-\begin{frame}{A prediction from the outer dates}
+% SLIDE [s24] Interpolation between years one and three
+\pdfbookmark[2]{Interpolation between years one and three}{topic26}
+\begin{frame}{Interpolation between years one and three}
 \hypertarget{page26}{}\Testata{26}{\insertframetitle}
-\Esempio{If years one and three are exact, the middle log odds are their arithmetic mean. Hence the required odds are $\sqrt{O_1O_3}$.\Equazione{N_2^*=600\frac{\sqrt{O_1O_3}}{1+\sqrt{O_1O_3}}.}}{\Grafico{s24}}{Compare the predicted middle stock with the actual record of 432 fish.}
-\LectureNote{This calculation uses two outer readings and the capacity. It does not force the initial date to match. The later neural refit also uses an initial penalty.}{Exercise 12. The implied middle odds squared equal the product of the outer odds.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\Esempio{Fit a straight line in log odds through years one and three alone. The midpoint has odds $\sqrt{O_1O_3}$. Its stock is\Equazione{N_2^*=600\frac{\sqrt{O_1O_3}}{1+\sqrt{O_1O_3}}.}}{\Grafico{s24}}{The prediction is 421.79 fish. Extending this line back to year zero gives 149.64 fish.}
+\LectureNote{The line through the two log odds has slope $(\ell_3-\ell_1)/2\approx0.981700$ per year and intercept $(3\ell_1-\ell_3)/2\approx-1.101844$. It passes through both later readings and has a free intercept.}{Exercise 12. With the intercept fixed at $-\ln3$, fit only years one and three by the rule on slide 28. The rate is $0.980407$ per year and the middle prediction is $421.87$ fish. Neither fit uses the middle count.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/Guide/results.js}{Meeting 13, comparison of fits}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % I8.13 One fitted line
@@ -544,8 +544,8 @@
 \pdfbookmark[2]{One slope for all three readings}{topic27}
 \begin{frame}{One slope for all three readings}
 \hypertarget{page27}{}\Testata{27}{\insertframetitle}
-\Esempio{Keep the intercept fixed. Set $z_i=\ell_i+\ln3$ and minimise the sum of squared vertical errors on the log scale.\Equazione{S(r)=\sum_{i=1}^{3}(z_i-rt_i)^2.}}{\Grafico{s25}}{Each term is a squared difference of log odds. The residuals have changed scale.}
-\LectureNote{The criterion is an independent analytical check on the supplied data. It does not appear in the training loss of the neural network.}{Exercise 13. Write out the three terms before differentiating.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\Esempio{Now impose $N(0)=150$. The intercept is $-\ln3$. Use all three later counts. Set $z_i=\ell_i+\ln3$ and minimise\Equazione{S(r)=\sum_{i=1}^{3}(z_i-rt_i)^2.}}{\Grafico{s25}}{Each discrepancy measures a vertical distance in log odds. The intercept stays fixed as the slope varies.}
+\LectureNote{Hold year two out for the comparison with slide 26. The sum then becomes $(z_1-r)^2+(z_3-3r)^2$. Differentiating gives $10r=z_1+3z_3$. The two outer residuals need no longer vanish separately.}{Exercise 13. Restoring year two adds $(z_2-2r)^2$ to the sum and four to the denominator in the estimate of $r$.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/Guide/results.js}{Meeting 13, comparison of fits}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % SLIDE [s26] The least-squares line
@@ -553,19 +553,19 @@
 \begin{frame}{The least-squares line}
 \hypertarget{page28}{}\Testata{28}{\insertframetitle}
 \Esempio{Differentiate the quadratic. The normal equation is $\sum_i t_i z_i=r\sum_i t_i^2$, so\Equazione{\widehat r_\ell=\frac{z_1+2z_2+3z_3}{14}\approx0.992159.}}{\Grafico{s26}}{The second derivative is 28. This quadratic has one minimum.}
-\LectureNote{Carry out the differentiation before displaying the result. A free intercept would give a different normal equation. The initial count determines the intercept in this calculation.}{Exercise 13. If every $z_i=ci$, the formula returns $c$.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{At the fitted slope the weighted sum of discrepancies is zero. The weights on the three log-odds errors in the normal equation are $1,2,3$. The sum of their squares is 14.}{Exercise 13. Write $S(r)=S(\widehat r_\ell)+14(r-\widehat r_\ell)^2$. The linear term vanishes by the normal equation. Every other slope gives a larger loss.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/Guide/results.js}{Meeting 13, comparison of fits}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % I8.14 Weights in the line
 \renewcommand{\ParteCorrente}{WEIGHTS IN THE LINE}
 \renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
 
-% SLIDE [s27] Which reading carries most weight?
-\pdfbookmark[2]{Which reading carries most weight?}{topic29}
-\begin{frame}{Which reading carries most weight?}
+% SLIDE [s27] Squared times as weights
+\pdfbookmark[2]{Squared times as weights}{topic29}
+\begin{frame}{Squared times as weights}
 \hypertarget{page29}{}\Testata{29}{\insertframetitle}
 \Esempio{Since $z_i=t_i\widehat r_i$, the same estimate can be written\Equazione{\widehat r_\ell=\frac{\widehat r_1+4\widehat r_2+9\widehat r_3}{14}.}The arithmetic mean of the three rates is about 0.993543.}{\Grafico{s27}}{The year-three estimate contributes nine times the weight of the year-one estimate in this calculation.}
-\LectureNote{The equal weights were applied to log-odds errors. The slope representation introduces the squared time factors. A different observation model could justify other weights.}{Exercise 14. Express the fitted slope as a weighted mean of rates.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{The equal weights were applied to log-odds errors. The slope representation introduces the squared time factors. A different observation model could justify other weights.}{Exercise 14. A change of $0.014$ per year in the first estimate moves the common slope by $0.001$. The same change in the third estimate moves it by $0.009$.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % SLIDE [s28] Back in population units
@@ -573,7 +573,7 @@
 \begin{frame}{Back in population units}
 \hypertarget{page30}{}\Testata{30}{\insertframetitle}
 \Esempio{Convert the fitted line to a fraction and multiply by capacity.\Equazione{\widehat N_\ell(t)=\frac{600}{1+3e^{-\widehat r_\ell t}}.}At year two the result is 424.80 fish.}{\Grafico{s28}}{The middle census exceeds this prediction by about 7.20 fish.}
-\LectureNote{Compare the three signed errors on the count scale. Orthogonality in the transformed coordinates does not imply a zero sum of count errors.}{Exercise 14. The corresponding change in $z_3$ is 0.042. The normal equation gives $3(0.042)/14=0.009$.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{Subtracting each count from the fitted stock gives about $+2.05$, $-7.20$ and $+2.42$ fish. The normal equation on slide 28 concerns log odds. The three count errors sum to about $-2.73$ fish.}{Exercise 14. A direct fit in fish minimises $\sum_i(N_r(t_i)-N_i)^2$. The class experiment gives about $0.999954$ per year for this criterion, compared with $0.992159$ for log odds.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/Guide/results.js}{Meeting 13, comparison of fits}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % I8.15 One extra fish
@@ -584,8 +584,8 @@
 \pdfbookmark[2]{A one-fish perturbation}{topic31}
 \begin{frame}{A one-fish perturbation}
 \hypertarget{page31}{}\Testata{31}{\insertframetitle}
-\Esempio{For a single later count $N$ at year $t$, differentiate the rate estimate while keeping the initial count fixed.\Equazione{\frac{\partial\widehat r}{\partial N}=\frac{600}{tN(600-N)}.}}{\Grafico{s29}}{At the second census the slope is about 0.004134 per year per fish.}
-\LectureNote{The factor of elapsed time reduces sensitivity, while the logarithm amplifies changes near capacity. A later census need not give the most stable inferred rate.}{Exercise 15. Keep the observation time fixed for this perturbation.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\Esempio{For a single later count $N$ at year $t$, differentiate the rate estimate while keeping the initial count fixed.\Equazione{\frac{\partial\widehat r}{\partial N}=\frac{600}{tN(600-N)}.}}{\Grafico{s29}}{At year two, a change of one fish shifts the estimated rate by about $0.004134$ per year.}
+\LectureNote{The sensitivities in the table first fall and then rise. By year three only 82 places remain, so the factor $1/(600-N)$ more than offsets the longer observation time when compared with year two.}{Exercise 15. Keep the observation time fixed for this perturbation.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 12–13. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % SLIDE [s30] A check with neighbouring integers
@@ -593,31 +593,31 @@
 \begin{frame}{A check with neighbouring integers}
 \hypertarget{page32}{}\Testata{32}{\insertframetitle}
 \Esempio{At year two, replace 432 by 431 and then by 433. The annual rates are about 1.017411 and 1.025678.\Equazione{\frac{\widehat r(433)-\widehat r(431)}{2}\approx0.004134.}}{\Grafico{s30}}{The centred difference agrees with the local derivative at 432.}
-\LectureNote{The two recalculations are deterministic sensitivity checks. No probability distribution for counting errors has been assumed.}{Exercise 15. A one-fish increase changes the exact rate by approximately 0.00414 per year.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{The two recalculations are deterministic sensitivity checks. No probability distribution for counting errors has been assumed.}{Exercise 15. With the printed values the centred slope is $0.0041335$. Keeping full precision until the subtraction gives about $0.0041336$ per year per fish.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 12–13. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % I8.16 Measurement precision
 \renewcommand{\ParteCorrente}{MEASUREMENT PRECISION}
 \renewcommand{\NomeParte}{Part II}\renewcommand{\IndiceParte}{page101}
 
-% SLIDE [s31] If two measurements differ in precision
-\pdfbookmark[2]{If two measurements differ in precision}{topic33}
-\begin{frame}{If two measurements differ in precision}
+% SLIDE [s31] Weighting by measurement variance
+\pdfbookmark[2]{Weighting by measurement variance}{topic33}
+\begin{frame}{Weighting by measurement variance}
 \hypertarget{page33}{}\Testata{33}{\insertframetitle}
-\Esempio{Suppose an observed fraction has standard deviation $s_i$. Its discrepancy $d_i$ can be measured in units of that uncertainty.\Equazione{J_i=(d_i/s_i)^2.}For $d_i=0.02$, take $s_i=0.01$ or $0.04$.}{\Grafico{s31}}{The two costs are 4 and 0.25. A fourfold change in precision changes this weight by a factor of sixteen.}
-\LectureNote{These standard deviations are hypothetical. The main three-count experiment uses the unweighted mean of the squared fractional discrepancies.}{Exercise 16. Standardise before squaring.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\Esempio{Suppose an observed fraction has standard deviation $s_i$. Its discrepancy $d_i$ can be measured in units of that uncertainty.\Equazione{J_i=(d_i/s_i)^2.}For $d_i=0.02$, take $s_i=0.01$ or $0.04$.}{\Grafico{s31}}{The two costs are 4 and 0.25. Multiplying the standard deviation by four divides the weight by sixteen.}
+\LectureNote{These standard deviations are hypothetical. The main three-count experiment uses the unweighted mean of the squared fractional discrepancies.}{Exercise 16. The variance has the same units as the squared difference. Converting both the discrepancy and the standard deviation from fractions to fish leaves their ratio unchanged.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 19. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
-% SLIDE [s32] Which information enters each method?
-\pdfbookmark[2]{Which information enters each method?}{topic34}
-\begin{frame}{Which information enters each method?}
+% SLIDE [s32] Fitting log odds and fitting a curve
+\pdfbookmark[2]{Fitting log odds and fitting a curve}{topic34}
+\begin{frame}{Fitting log odds and fitting a curve}
 \hypertarget{page34}{}\Testata{34}{\insertframetitle}
 \Esempio{The log-odds line assumes that the curve follows the logistic law exactly. A neural trial curve can depart from the law. We can measure such departures by comparing its slope with the prescribed growth rate.}{\Grafico{s32}}{Keep the log-odds estimate of 0.992159 per year for the independent comparison.}
-\LectureNote{Only the observations, their times and the capacity were used to compute this benchmark. The neural fit receives the equation as a residual and never evaluates a reference trajectory during training.}{Exercise 16. Multiplying the two costs by their respective variances recovers 0.0004 in each case.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 5–6, 12–13 and 19. The fixed-intercept comparison uses the three observed log odds.}
+\LectureNote{The intercept and slope in the log-odds model determine a logistic solution at every date. A network instead supplies its own heights and slopes. The equation term measures the resulting discrepancies at selected dates.}{Exercise 16. The numerical fit below uses a common weight for the three fractional stock discrepancies. It assumes no measured standard deviations for the counts.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 19. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
-% I8.17 Forward calibration
-\renewcommand{\ParteCorrente}{FORWARD CALIBRATION}
+% I8.17 The forward fit
+\renewcommand{\ParteCorrente}{THE FORWARD FIT}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
 
 % SLIDE [s33] The forward calculation
@@ -625,7 +625,7 @@
 \begin{frame}{The forward calculation}
 \hypertarget{page35}{}\Testata{35}{\insertframetitle}
 \Esempio{Start with a separate calibration exercise. Prescribe a coefficient of one per year and $u(0)=1/4$. Fit the network of Module 07 using only the differential equation and the initial fraction.}{\Grafico{s33}}{No count after time zero enters this forward fit.}
-\LectureNote{Keep the forward exercise separate from the unknown rate of the three-count investigation. A student who proposes the forward rate as an estimate still needs a calculation based on the observations.}{Exercise 17. Write down the training inputs before evaluating the formula.}{\href{\SourceCourse}{AMM 07, slides 19–24 and 61–64.} M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\LogURL}{Emmert-Streib et al., \S4.2, logistic growth.}}
+\LectureNote{The forward run is a control. Compare its initial value, rate, training dates and selected seed with Module 07. Prescribing the coefficient removes one variable and all three later observation rows.}{Exercise 17. Write down the training inputs before evaluating the formula.}{\href{\SourceCourse\#page=20}{AMM 07, slide 20}. \href{\LogURL}{Emmert-Streib et al., \S4.2, logistic growth.}}
 \end{frame}
 
 % SLIDE [s34] Testing a known law
@@ -633,7 +633,7 @@
 \begin{frame}{Testing a known law}
 \hypertarget{page36}{}\Testata{36}{\insertframetitle}
 \Esempio{The model has three hidden units. Set $s=t/2-1$ and $h_j=\tanh(a_js+b_j)$. Then\Equazione{g_\theta=c+\sum_{j=1}^3w_jh_j.}Fit at twenty midpoints over four years. Check at 400 different dates.}{\Grafico{s34}}{The selected forward run agrees with its analytical solution to within $10^{-10}$ fish on the check grid.}
-\LectureNote{The identity between a sigmoid and a shifted hyperbolic tangent explains this unusually small error. Refer to slide 61 of Module 07. The new question concerns the coefficient.}{Exercise 17. The reference odds at year two are $e^2/3$.}{\href{\SourceCourse}{AMM 07, slides 19–24 and 61–64.} M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\LogURL}{Emmert-Streib et al., \S4.2, logistic growth.}}
+\LectureNote{The unit-rate solution lies in the network family. Set $c=w_1=1/2$, $a_1=1$, $b_1=1-\ln(3)/2$ and $w_2=w_3=0$. Expanding the hyperbolic tangent gives $1/(1+3e^{-t})$.}{Exercise 17. The reference odds at year two are $e^2/3$.}{\href{\SourceCourse\#page=61}{AMM 07, slide 61}. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16.}
 \end{frame}
 
 % I8.18 A trainable rate
@@ -645,7 +645,7 @@
 \begin{frame}{An eleventh unknown}
 \hypertarget{page37}{}\Testata{37}{\insertframetitle}
 \Esempio{The network still has ten parameters. Now allow the positive rate $r$ to change as well. At each time form\Equazione{R_{\theta,r}=g_\theta'-r\,g_\theta(1-g_\theta).}}{\Grafico{s35}}{At fixed weights, changing $r$ changes the required slope at every interior state.}
-\LectureNote{Trace the rate input to the residual. It does not enter the forward pass of this network. After optimisation the chosen weights and coefficient are related through their common objective.}{Exercise 18. Write the derivative of the scaled input on the board.}{\href{\SourceCourse}{AMM 07, slides 19–24 and 61–64.} M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\LogURL}{Emmert-Streib et al., \S4.2, logistic growth.}}
+\LectureNote{Trace the rate input to the residual. It does not enter the forward pass of this network. After optimisation the chosen weights and coefficient are related through their common objective.}{Exercise 18. At a fixed stock fraction of $0.5$, increasing $r$ by $0.1$ per year reduces the residual by $0.025$ per year when the network weights stay fixed.}{\href{\SourceCourse\#page=35}{AMM 07, slide 35}. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16.}
 \end{frame}
 
 % SLIDE [s36] The derivative inside the residual
@@ -653,7 +653,7 @@
 \begin{frame}{The derivative inside the residual}
 \hypertarget{page38}{}\Testata{38}{\insertframetitle}
 \Esempio{Differentiate the network with respect to years.\Equazione{g_\theta'=\frac12\sum_{j=1}^3w_ja_j(1-h_j^2).}The factor $1/2$ comes from $s=t/2-1$.}{\Grafico{s36}}{Omitting the factor doubles the computed slope. The fitted coefficient can then absorb the clock error.}
-\LectureNote{For a fixed curve the best coefficient would double if the computed derivative doubled, provided the bounds were inactive. A joint optimisation can also change the curve.}{Exercise 18. The correct rate gives $0.8(0.5)(0.5)=0.2$ per year.}{\href{\SourceCourse}{AMM 07, slides 19–24 and 61–64.} M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\LogURL}{Emmert-Streib et al., \S4.2, logistic growth.}}
+\LectureNote{For a fixed curve the best coefficient would double if the computed derivative doubled, provided the bounds were inactive. A joint optimisation can also change the curve.}{Exercise 18. At $g=0.5$, a scaled slope of $0.4$ gives a physical slope of $0.2$ per year. Dividing by $g(1-g)=1/4$ recovers $r=0.8$ per year.}{\href{\SourceCourse\#page=23}{AMM 07, slide 23}. M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16.}
 \end{frame}
 
 % I8.19 The joint loss
@@ -665,7 +665,7 @@
 \begin{frame}{Three sources of information}
 \hypertarget{page39}{}\Testata{39}{\insertframetitle}
 \Esempio{Use $t_j=(j+1/2)/5$ for $j=0,\ldots,19$. Compare slopes there and heights at the initial date and the three annual censuses.}{\Grafico{s37}}{A slope test needs a time and a law. An observation supplies a measured height.}
-\LectureNote{Place the four kinds of dates on a single axis, including the independent checks. The annual counts and the midpoint tests do not overlap here.}{Exercise 19. Write the two corresponding residual vectors.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019.} The annual experiment uses ten network coefficients.}
+\LectureNote{The initial count supplies one height at zero. The later counts supply three more at years one, two and three. The equation uses twenty midpoints. Slide 55 introduces a fourth group of dates reserved for evaluation.}{Exercise 19. A discrepancy of three fish at every later census gives three entries of magnitude $0.005/\sqrt3$. Their squared length is $0.000025$.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–15. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual formulation.}
 \end{frame}
 
 % SLIDE [s38] Three terms in the objective
@@ -673,7 +673,7 @@
 \begin{frame}{Three terms in the objective}
 \hypertarget{page40}{}\Testata{40}{\insertframetitle}
 \Esempio{With $d_i=N_i/600$ write the loss as\Equazione{J=\underbrace{\tfrac1{20}\sum_jR_j^2}_{J_R}+\underbrace{(g(0)-1/4)^2}_{J_0}+\underbrace{\tfrac13\sum_{i=1}^3(g(i)-d_i)^2}_{J_D}.}}{\Grafico{s38}}{The equations, the first census and the later readings each contribute one term. Time is measured in years.}
-\LectureNote{The numerical weights are part of the experiment. Fitting raw fish counts in the last term would multiply its contribution by the square of 600 unless the weight changed too.}{Exercise 19. Multiplying the fractional mean square by $600^2$ gives 9.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019.} The annual experiment uses ten network coefficients.}
+\LectureNote{The numerical weights are part of the experiment. Fitting raw fish counts in the last term would multiply its contribution by the square of 600 unless the weight changed too.}{Exercise 19. In a fit omitting year two the last term is $[(g(1)-282/600)^2+(g(3)-518/600)^2]/2$. The twenty equation terms stay in place.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–15. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019.}}
 \end{frame}
 
 % I8.20 Twenty-four entries
@@ -685,7 +685,7 @@
 \begin{frame}{Scaling the entries}
 \hypertarget{page41}{}\Testata{41}{\insertframetitle}
 \Esempio{The least-squares vector contains twenty entries $R_j/\sqrt{20}$, one initial discrepancy and three entries $(g(i)-d_i)/\sqrt3$.}{\Grafico{s39}}{Its squared length is $J$. The program doubles the half-squared norm reported by the solver.}
-\LectureNote{The Jacobian has 24 rows and 11 columns. Ask why dividing a residual by twenty before squaring it would give the wrong mean.}{Exercise 20. Decide the sign before squaring.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019.} The annual experiment uses ten network coefficients.}
+\LectureNote{The full Jacobian has 24 rows and 11 columns. Omitting one later count leaves 23 rows. Replacing $\sqrt3$ by $\sqrt2$ in both remaining observation rows preserves their mean-square interpretation.}{Exercise 20. Decide the sign before squaring.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–15. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual formulation.}
 \end{frame}
 
 % SLIDE [s40] An observation in the loss
@@ -693,19 +693,19 @@
 \begin{frame}{An observation in the loss}
 \hypertarget{page42}{}\Testata{42}{\insertframetitle}
 \Esempio{Suppose a trial gives 426 fish at year two. The recorded count is 432. The fractional discrepancy is $-6/600=-0.01$.\Equazione{\frac{(-0.01)^2}{3}=\frac1{30000}.}}{\Grafico{s40}}{A six-fish discrepancy adds about $3.33\times10^{-5}$ to the total loss.}
-\LectureNote{The signs are useful for diagnosis even though the objective squares them. Ask what changes when the measurement is given as 438 instead of 426 for the prediction.}{Exercise 20. Multiplying the square root of the data term by 600 gives $6/\sqrt3$ fish.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019.} The annual experiment uses ten network coefficients.}
+\LectureNote{Keep the observation at 432. A prediction of 438 reverses the signed discrepancy from $-0.01$ to $+0.01$. The two predictions give the same cost and opposite derivatives of the cost with respect to the prediction.}{Exercise 20. With the other two observations matched, the RMS discrepancy is $6/\sqrt3$ fish. The maximum absolute discrepancy is six fish.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–15. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual formulation.}
 \end{frame}
 
 % I8.21 A fixed curve
 \renewcommand{\ParteCorrente}{A FIXED CURVE}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
 
-% SLIDE [s41] Freeze the curve
-\pdfbookmark[2]{Freeze the curve}{topic43}
-\begin{frame}{Freeze the curve}
+% SLIDE [s41] Varying the rate at fixed weights
+\pdfbookmark[2]{Varying the rate at fixed weights}{topic43}
+\begin{frame}{Varying the rate at fixed weights}
 \hypertarget{page43}{}\Testata{43}{\insertframetitle}
 \Esempio{At each midpoint write $v_j=g'(t_j)$ and $b_j^*=g(t_j)(1-g(t_j))$. For this fixed curve only the slope term changes with the rate.\Equazione{20J_R(r)=\sum_j(v_j-rb_j^*)^2.}}{\Grafico{s41}}{The equation term is quadratic in the rate. Its curvature depends on the sampled states.}
-\LectureNote{The star distinguishes the growth factor from a hidden bias. The other loss terms remain constant in this calculation because the network weights stay fixed.}{Exercise 21. Draw the vertex and mark the allowed interval.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019.} The annual experiment uses ten network coefficients.}
+\LectureNote{The star distinguishes the growth factor from a hidden bias. The other loss terms remain constant in this calculation because the network weights stay fixed.}{Exercise 21. Expanding the square gives a constant term, a term linear in $r$ and a term quadratic in $r$. Only the last two affect the location of the minimum.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 16. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual formulation.}
 \end{frame}
 
 % SLIDE [s42] The best rate for a fixed curve
@@ -713,7 +713,7 @@
 \begin{frame}{The best rate for a fixed curve}
 \hypertarget{page44}{}\Testata{44}{\insertframetitle}
 \Esempio{Write $B=\sum_j(b_j^*)^2$ and $C=\sum_j b_j^*v_j$. If $B>0$, differentiation gives\Equazione{20J_R'(r)=2(Br-C),\qquad r_*=\frac CB.}}{\Grafico{s42}}{If the allowed interval excludes this minimum, choose its nearest endpoint.}
-\LectureNote{Interpret the calculation as a one-column least-squares projection. At an interior stationary point of the joint problem this gives a useful check on the recovered rate.}{Exercise 21. At rate 2 the signed quantity $Br-C$ is still negative.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019.} The annual experiment uses ten network coefficients.}
+\LectureNote{Complete the square to obtain $20[J_R(r)-J_R(C/B)]=B(r-C/B)^2$. The diagram uses the two terms of slide 45. The formula for the minimiser is independent of the number of terms.}{Exercise 21. At rate 2 the signed quantity $Br-C$ is still negative.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 16. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual formulation.}
 \end{frame}
 
 % I8.22 Two local rates
@@ -725,7 +725,7 @@
 \begin{frame}{Two slope tests by hand}
 \hypertarget{page45}{}\Testata{45}{\insertframetitle}
 \Esempio{Take growth factors 0.16 and 0.25 with corresponding slopes 0.12 and 0.25 per year. The local ratios are 0.75 and 1.\Equazione{r_*=\frac{0.16(0.12)+0.25(0.25)}{0.16^2+0.25^2}.}}{\Grafico{s43}}{The result is about 0.92736 per year. The larger growth factor carries more weight.}
-\LectureNote{The fixed-curve answer is a weighted mean of local ratios with weights proportional to the squared growth factors. Avoid dividing by a zero factor.}{Exercise 22. Multiply each slope by its growth factor before adding.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019.} The annual experiment uses ten network coefficients.}
+\LectureNote{The fixed-curve answer is a weighted mean of local ratios with weights proportional to the squared growth factors. Avoid dividing by a zero factor.}{Exercise 22. In the average of local rates, the second weight is $0.25^2/0.0881\approx0.709$. The resulting rate is closer to one than to $0.75$ per year.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 16. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual formulation.}
 \end{frame}
 
 % SLIDE [s44] A flat objective
@@ -733,7 +733,7 @@
 \begin{frame}{A flat objective}
 \hypertarget{page46}{}\Testata{46}{\insertframetitle}
 \Esempio{When every tested height is zero or one, each $b_j^*$ vanishes. The slope term reduces to\Equazione{J_R=\tfrac1{20}\sum_j v_j^2.}No value of $r$ can change this number.}{\Grafico{s44}}{Near an equilibrium the rate can have little influence on the slope penalty.}
-\LectureNote{The sampled derivatives need not vanish for an arbitrary trial function passing through these heights. The coefficient disappears even if the remaining residual is large.}{Exercise 22. The result lies between the two local ratios and closer to one.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 14–16. \href{\PinnURL}{Raissi, Perdikaris and Karniadakis, forward and inverse problems, 2019.} The annual experiment uses ten network coefficients.}
+\LectureNote{At a tested height of zero a trial curve may still have a nonzero slope. For example $g(t)=t-t_j$ has $g(t_j)=0$ and $g'(t_j)=1$. Its residual at that date equals one for every $r$.}{Exercise 22. The solid line uses a constant equilibrium. The dashed curve uses a fraction of $1/2$ with slope $1/4$ per year. The latter observation gives information about the rate.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 16. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, annual formulation.}
 \end{frame}
 
 % I8.23 Positive coefficients
@@ -745,7 +745,7 @@
 \begin{frame}{Keeping the coefficient positive}
 \hypertarget{page47}{}\Testata{47}{\insertframetitle}
 \Esempio{The weekly example used a logarithmic parameter $\rho$ and $r=e^\rho$. Here we optimise the annual coefficient directly with\Equazione{0.1\le r\le2,\qquad r_{\rm start}=0.7.}}{\Grafico{s45}}{The bounds and starting value describe the search. They are separate from the observations.}
-\LectureNote{A logarithmic parameter alone only imposes positivity. A finite search interval also imposes an upper limit. The two examples use distinct parametrisations.}{Exercise 23. Express rates as numerical values in a chosen time unit first.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\SciURL}{SciPy, nonlinear least squares, bounds, complex-step differentiation and termination status.}}
+\LectureNote{Lecture 13 starts the weekly rate at $0.45$ and constrains $\rho$ to $[-6,6]$, so the numerical rate ranges from $e^{-6}$ to $e^6$. The present annual search bounds $r$ itself.}{Exercise 23. Express the annual bounds in logarithmic coordinates for the exercise. A negative coordinate represents a positive numerical rate smaller than one.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 17. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}.}
 \end{frame}
 
 % SLIDE [s46] Five starts for the same record
@@ -753,19 +753,19 @@
 \begin{frame}{Five starts for the same record}
 \hypertarget{page48}{}\Testata{48}{\insertframetitle}
 \Esempio{Initialise nine coefficients with independent normal draws of standard deviation 0.6 and mean zero. Set $c=0.5$. Use seeds 11, 23, 37, 47 and 59.}{\Grafico{s46}}{Each run starts at the same rate. Only the initial network changes.}
-\LectureNote{The ten weight and bias bounds are $[-8,8]$. The solver uses a complex-step Jacobian, three tolerances of $10^{-12}$ and at most 1500 reported evaluations per inverse run.}{Exercise 23. Exponentiating both endpoints recovers 0.1 and 2.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\SciURL}{SciPy, nonlinear least squares, bounds, complex-step differentiation and termination status.}}
+\LectureNote{The ten weight and bias bounds are $[-8,8]$. The solver uses a complex-step Jacobian, three tolerances of $10^{-12}$ and at most 1500 reported evaluations per inverse run.}{Exercise 23. The starting coordinate for an annual rate of $0.7$ is $\ln(0.7)$. Seeds change the nine initial hidden parameters and weights. The initial estimate of the rate stays fixed.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}. \href{\SciURL}{SciPy, nonlinear least squares with bounds.}}
 \end{frame}
 
 % I8.24 The selected run
 \renewcommand{\ParteCorrente}{THE SELECTED RUN}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page102}
 
-% SLIDE [s47] Choosing a run
-\pdfbookmark[2]{Choosing a run}{topic49}
-\begin{frame}{Choosing a run}
+% SLIDE [s47] Selecting by training loss
+\pdfbookmark[2]{Selecting by training loss}{topic49}
+\begin{frame}{Selecting by training loss}
 \hypertarget{page49}{}\Testata{49}{\insertframetitle}
 \Esempio{Compare the five values of $J$ before opening the reference curve. Seed 23 gives the lowest recorded loss, about $3.71685\times10^{-5}$.}{\Grafico{s47}}{This run stopped after 533 reported evaluations. Seed 59 used the full allowance of 1500.}
-\LectureNote{The selected run met the cost-change criterion. The smallest recorded value among five attempts gives no guarantee of a global minimum.}{Exercise 24. Keep the common power of ten outside the subtraction.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\SciURL}{SciPy, nonlinear least squares, bounds, complex-step differentiation and termination status.}}
+\LectureNote{The selected run met the cost-change criterion. The smallest recorded value among five attempts gives no guarantee of a global minimum.}{Exercise 24. The two smallest losses both round to $3.72\times10^{-5}$. Retain the stored digits when ranking the runs. Record the stopping reason separately.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}. \href{\SciURL}{Solver status and termination tests.}}
 \end{frame}
 
 % SLIDE [s48] The recovered annual rate
@@ -773,27 +773,27 @@
 \begin{frame}{The recovered annual rate}
 \hypertarget{page50}{}\Testata{50}{\insertframetitle}
 \Esempio{The joint fit gives $\widehat r=1.00094909$ per year. Freeze its weights and recompute $C/B$ from the twenty slopes.\Equazione{C/B\approx1.00094909.}}{\Grafico{s48}}{The agreement checks the rate calculation for these weights. The log-odds estimate was 0.992159.}
-\LectureNote{The projection reuses the fitted curve, while the independent line uses only measured heights. Distinguish an internal numerical check from an external estimate before opening the reference.}{Exercise 24. Their relative difference is about 0.022 percent of the lower loss.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. \href{\SciURL}{SciPy, nonlinear least squares, bounds, complex-step differentiation and termination status.}}
+\LectureNote{Recomputing $C/B$ tests stationarity in one direction at the selected network. The log-odds calculation starts from the same counts and fits a different objective. Neither comparison requires the generating curve.}{Exercise 24. Seed 37 has a recorded loss about $0.022$ per cent above that of seed 23. The two rate estimates differ by about $0.000077$ per year.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 16. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}.}
 \end{frame}
 
 % I8.25 The generating law
 \renewcommand{\ParteCorrente}{THE GENERATING LAW}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
-% SLIDE [s49] Revealing the generating rate
-\pdfbookmark[1]{Revealing the generating rate}{topic51}
-\begin{frame}{Revealing the generating rate}
+% SLIDE [s49] Error in the estimated rate
+\pdfbookmark[1]{Error in the estimated rate}{topic51}
+\begin{frame}{Error in the estimated rate}
 \hypertarget{page51}{}\Testata{51}{\insertframetitle}
-\Esempio{The synthetic reference used a coefficient of one per year. The observations were perturbed from its predictions. The joint estimate differs from the generating coefficient by\Equazione{\widehat r-1\approx0.00094909.}}{\Grafico{s49}}{The relative rate error is about 0.095 percent. No reference value entered the inverse loss.}
-\LectureNote{This comparison is possible because the data were constructed. A field study seldom supplies the true parameter for subsequent inspection.}{Exercise 25. Place all three quantities on one number line.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\Esempio{The synthetic reference used a coefficient of one per year. The observations were perturbed from its predictions. The joint estimate differs from the generating coefficient by\Equazione{\widehat r-1\approx0.00094909.}}{\Grafico{s49}}{The relative rate error is about 0.095 per cent. No reference value entered the inverse loss.}
+\LectureNote{This comparison is possible because the data were constructed. A field study seldom supplies the true parameter for subsequent inspection.}{Exercise 25. At the second year the three positions in increasing order are the reference stock, the network prediction and the observed count.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
-% SLIDE [s50] Which census moved furthest?
-\pdfbookmark[2]{Which census moved furthest?}{topic52}
-\begin{frame}{Which census moved furthest?}
+% SLIDE [s50] Differences from the generating curve
+\pdfbookmark[2]{Differences from the generating curve}{topic52}
+\begin{frame}{Differences from the generating curve}
 \hypertarget{page52}{}\Testata{52}{\insertframetitle}
 \Esempio{Subtract the generating stock at each annual date from the corresponding observation. The signed differences are about $-3.22$, $+5.26$ and $-4.03$ fish.}{\Grafico{s50}}{The middle reading lies above the generating trajectory. The other two lie below it.}
-\LectureNote{The signs follow the order observed minus reference. Switch the order deliberately when comparing a prediction with the observed count on the next slide.}{Exercise 25. Their sum is the fitted stock minus the generating stock, $+1.358223$ fish.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{The signs follow the order observed minus reference. Switch the order deliberately when comparing a prediction with the observed count on the next slide.}{Exercise 25. At year two add the observation error $+5.259243$ to the network discrepancy $-3.901020$. The observation cancels. The result is the network error against the generating curve on this date.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
 % I8.26 The training record
@@ -805,27 +805,27 @@
 \begin{frame}{Fitted heights and recorded heights}
 \hypertarget{page53}{}\Testata{53}{\insertframetitle}
 \Esempio{The joint network predicts about 284.37, 428.10 and 520.98 fish at the three dates. Subtract the recorded stocks.\Equazione{g_{\rm fish}(i)-N_i\approx(2.37,-3.90,2.98)_i.}}{\Grafico{s51}}{The root mean square discrepancy from the three observations is about 3.15 fish.}
-\LectureNote{Multiply the square root of the data term by 600 to recover this result. These are training discrepancies. The independent stock check uses a different set of dates and a different target.}{Exercise 26. Circle the term whose square root belongs in stock units.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{The square root of the data term is about $0.005244$ of capacity. Multiplying by 600 gives about $3.1464$ fish. These three discrepancies compare predictions with counts used to fit the network.}{Exercise 26. The RMS uses the three signed errors after squaring. Averaging the signed errors alone gives about $0.48$ fish.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
-% SLIDE [s52] What the loss contains
-\pdfbookmark[2]{What the loss contains}{topic54}
-\begin{frame}{What the loss contains}
+% SLIDE [s52] The initial penalty in the joint fit
+\pdfbookmark[2]{The initial penalty in the joint fit}{topic54}
+\begin{frame}{The initial penalty in the joint fit}
 \hypertarget{page54}{}\Testata{54}{\insertframetitle}
 \Esempio{For the selected run, $J_R$ is about $9.53\times10^{-6}$ and $J_D$ is about $2.75\times10^{-5}$. The initial term is much smaller.\Equazione{600g(0)\approx149.775.}}{\Grafico{s52}}{A penalty allows a small mismatch at time zero. Here the prediction falls short by about 0.225 fish.}
-\LectureNote{Compare the predicted initial value with the prescribed one. Imposing it by construction would define a different optimisation problem.}{Exercise 26. The three signed stock discrepancies are approximately 2.37, $-3.90$ and 2.98 fish.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{Compare the predicted initial value with the prescribed one. Imposing it by construction would define a different optimisation problem.}{Exercise 26. The initial error in fractions is about $-0.225/600$. Squaring gives about $1.41\times10^{-7}$. The table expresses this as $0.1409$ in units of $10^{-6}$.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
 \end{frame}
 
-% I8.27 Fresh dates
-\renewcommand{\ParteCorrente}{FRESH DATES}
+% I8.27 Reserved dates
+\renewcommand{\ParteCorrente}{RESERVED DATES}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
-% SLIDE [s53] Four hundred fresh dates
-\pdfbookmark[2]{Four hundred fresh dates}{topic55}
-\begin{frame}{Four hundred fresh dates}
+% SLIDE [s53] Four hundred reserved midpoints
+\pdfbookmark[2]{Four hundred reserved midpoints}{topic55}
+\begin{frame}{Four hundred reserved midpoints}
 \hypertarget{page55}{}\Testata{55}{\insertframetitle}
 \Esempio{For $k=0,\ldots,399$ take $\tau_k=(k+1/2)/100$. In units of 0.005 years these indices are odd. The training midpoints and censuses have even indices.}{\Grafico{s53}}{The checking dates run from 0.005 to 3.995 years. Neither endpoint belongs to this grid.}
-\LectureNote{Use the term independent for dates that did not enter fitting or selection. They are deterministic evaluations of the same model, not independent samples of environmental noise.}{Exercise 27. Compare integer coordinates instead of floating point values.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{These dates are deterministic. None entered optimisation or selection. The stock comparison uses the known generating curve at each date. It supplies no additional population observations.}{Exercise 27. The two checks nearest year two fall at $1.995$ and $2.005$. The year-two discrepancy in Exercise 29 belongs to neither of these dates.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
 % SLIDE [s54] Largest error on the check grid
@@ -833,19 +833,19 @@
 \begin{frame}{Largest error on the check grid}
 \hypertarget{page56}{}\Testata{56}{\insertframetitle}
 \Esempio{At each new date subtract the generating stock from the network prediction.\Equazione{E_k=600g(\tau_k)-N(\tau_k;1).}The largest absolute error is 1.35928 fish at year 1.985.}{\Grafico{s54}}{The root mean square stock error is 0.80640 fish. The maximum is over the sampled dates.}
-\LectureNote{A denser grid could change the maximum. Do not compare this value directly with the training data RMS without naming the target and the dates.}{Exercise 27. The test dates next to year two are 1.995 and 2.005.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{A denser grid could change the maximum. Do not compare this value directly with the training data RMS without naming the target and the dates.}{Exercise 27. The peak date has index $k=198$. Its distance from year two is $0.015$ years. Comparing at the census date alone gives a slightly smaller error.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
 % I8.28 A slope check
 \renewcommand{\ParteCorrente}{A SLOPE CHECK}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
-% SLIDE [s55] Does the fitted curve obey the law?
-\pdfbookmark[2]{Does the fitted curve obey the law?}{topic57}
-\begin{frame}{Does the fitted curve obey the law?}
+% SLIDE [s55] The residual at the estimated rate
+\pdfbookmark[2]{The residual at the estimated rate}{topic57}
+\begin{frame}{The residual at the estimated rate}
 \hypertarget{page57}{}\Testata{57}{\insertframetitle}
 \Esempio{At each check date evaluate the signed slope discrepancy using the fitted rate,\Equazione{R=g'-\widehat r g(1-g).}Its root mean square is about 0.003088 per year.}{\Grafico{s55}}{The largest sampled absolute residual is about 0.005914 per year at year 2.555.}
-\LectureNote{The peak slope discrepancy occurs later than the peak state error. Multiplication by capacity gives a discrepancy in fish per year, still a rate.}{Exercise 28. Write the dimensions before comparing the numbers.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{At year $2.555$ the absolute discrepancy in the prescribed rate is about $3.55$ fish per year. The largest stock error occurs earlier, at year $1.985$. Both maxima use the same 400 dates.}{Exercise 28. Write the dimensions before comparing the numbers.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
 % SLIDE [s56] Two ways to use one fitted rate
@@ -853,7 +853,7 @@
 \begin{frame}{Two ways to use one fitted rate}
 \hypertarget{page58}{}\Testata{58}{\insertframetitle}
 \Esempio{Compare the trained network with a fresh solution of the equation using $\widehat r$ and exactly 150 initial fish. At year two the network gives 428.10 and the fresh solution gives 426.97.}{\Grafico{s56}}{Both calculations report the same rate. Their predicted heights differ by about 1.12 fish.}
-\LectureNote{Only now evaluate the exact logistic solution with the fitted coefficient. It is a diagnostic after training. The difference also includes the small initial mismatch.}{Exercise 28. Divide 1.85272 by 600 to recover the fractional rate to rounding accuracy.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{Only now evaluate the exact logistic solution with the fitted coefficient. It is a diagnostic after training. The difference also includes the small initial mismatch.}{Exercise 28. With $r$ fixed, the difference between the network and the exact solution starts at about $-0.225$ fish. At year two it is positive, so the slope discrepancies have affected the stock.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
 % I8.29 Splitting the error
@@ -865,19 +865,19 @@
 \begin{frame}{Splitting the stock error}
 \hypertarget{page59}{}\Testata{59}{\insertframetitle}
 \Esempio{Let $F_r$ denote the exact stock at a prescribed rate from 150 fish. Add and subtract $F_{\widehat r}$.\Equazione{600g-F_1=(600g-F_{\widehat r})+(F_{\widehat r}-F_1).}}{\Grafico{s57}}{At year two the two terms are about 1.124 and 0.234 fish. They add to about 1.358 fish.}
-\LectureNote{The first term includes approximation of the equation and the initial value. The second isolates propagation of the rate error through the exact model. These signed terms can cancel.}{Exercise 29. Insert the middle value with opposite signs.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{At the single date $t=2$, the curve effect includes an initial discrepancy and deviations from the equation. The rate effect compares two exact trajectories from the same stock of 150. The identity holds at every time separately.}{Exercise 29. Subtract the three printed stocks to obtain $1.358223$ fish in total. Using the stored coefficients before rounding gives about $1.358224$ fish. The two operations differ in the last decimal.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
-% SLIDE [s58] The same distinction in weeks
-\pdfbookmark[2]{The same distinction in weeks}{topic60}
-\begin{frame}{The same distinction in weeks}
+% SLIDE [s58] The weekly rate and the week-four error
+\pdfbookmark[2]{The weekly rate and the week-four error}{topic60}
+\begin{frame}{The weekly rate and the week-four error}
 \hypertarget{page60}{}\Testata{60}{\insertframetitle}
-\Esempio{Source lecture 13 reports a fitted weekly rate of 0.6931471816. The log-odds calculation gives 0.6931471806. The neural prediction at week four was 79.99737434.}{\Grafico{s58}}{The rates agree to eight decimal places. The fourth-week prediction still falls short of 80 by about 0.002626.}
-\LectureNote{These weekly neural values are quoted from the original Lecture 13, pages 17–18. The laboratory recalculates the weekly log-odds estimates and fits the annual networks.}{Exercise 29. The sum is 1.358223 fish, equal to the direct subtraction.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 17–18. The weekly neural forecast is quoted from the original experiment. The weekly odds calculation is reproduced in the laboratory.}
+\Esempio{Lecture 13 reports a fitted rate of $0.6931471816$ per week. The analytic estimate is $\ln2\approx0.6931471806$. The network predicts $79.99737434$ individuals at week four.}{\Grafico{s58}}{The signed stock error is $79.99737434-80=-0.00262566$ individuals.}
+\LectureNote{Insert the printed fitted rate in $100/(1+4e^{-4r})$. The exact model at this rate predicts about $80.00000007$ individuals. The small positive effect of the rate is outweighed by the negative error of the fitted curve.}{Exercise 29 uses the annual joint fit at year two. The two annual contributions in fish are $1.124408$ and $0.233815$. Their sum of $1.358223$ refers to that single date.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 17–18. The weekly neural forecast is quoted from the original experiment. The weekly odds calculation is reproduced in the laboratory.}
 \end{frame}
 
-% I8.30 Forecast intervals
-\renewcommand{\ParteCorrente}{FORECAST INTERVALS}
+% I8.30 Beyond the last count
+\renewcommand{\ParteCorrente}{BEYOND THE LAST COUNT}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
 % SLIDE [s59] After the last census
@@ -885,7 +885,7 @@
 \begin{frame}{After the last census}
 \hypertarget{page61}{}\Testata{61}{\insertframetitle}
 \Esempio{The last annual count is at year three. The equation still contributes training terms at years 3.1 through 3.9. Year 3.5 lies beyond the recorded counts but inside the equation interval.}{\Grafico{s59}}{At year four the network predicts 568.22 fish. The generating trajectory gives 568.75.}
-\LectureNote{Name both intervals explicitly. Holding back a population observation does not remove the knowledge that a differential equation is prescribed at nearby times.}{Exercise 30. Take the limit of each activation before using the output weights.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{The training dates after the last census are $3.1$, $3.3$, $3.5$, $3.7$ and $3.9$. A year-four comparison uses the boundary of the model interval. At year six the network is extrapolated beyond that interval.}{Exercise 30. Take the limit of each activation before using the output weights.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
 % SLIDE [s60] After the last equation test
@@ -893,35 +893,35 @@
 \begin{frame}{After the last equation test}
 \hypertarget{page62}{}\Testata{62}{\insertframetitle}
 \Esempio{Continue the network with its weights fixed. At year six it predicts 592.18 fish. The generating law gives 595.57. The stock difference has grown to about $-3.39$ fish.}{\Grafico{s60}}{The network’s limiting stock is about 594.38 fish. The exact solution tends to 600.}
-\LectureNote{For each nonzero input scale the hidden activation tends to its sign. Add the weighted limits and the bias, then multiply by 600. Limits are particularly informative for a saturating population.}{Exercise 30. The exact positive-rate trajectory tends to capacity 600.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{With $a_j\ne0$, $\tanh(a_js+b_j)$ tends to the sign of $a_j$ as time tends to infinity. For $a_j=0$ the limit would instead be $\tanh b_j$. All three selected scales are nonzero.}{Exercise 30. The exact positive-rate trajectory tends to capacity 600.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, joint fit.}
 \end{frame}
 
 % I8.31 Omitting a census
 \renewcommand{\ParteCorrente}{OMITTING A CENSUS}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page103}
 
-% SLIDE [s61] Withhold the first census
-\pdfbookmark[2]{Withhold the first census}{topic63}
-\begin{frame}{Withhold the first census}
+% SLIDE [s61] Omitting year one
+\pdfbookmark[2]{Omitting year one}{topic63}
+\begin{frame}{Omitting year one}
 \hypertarget{page63}{}\Testata{63}{\insertframetitle}
 \Esempio{Keep the initial reading. Remove only the year-one observation, and average the data error over the remaining two dates. Repeat the five fits and select by training loss.}{\Grafico{s61}}{The new rate is 1.000454 per year. At year one the prediction exceeds the withheld count by about 5.45 fish.}
-\LectureNote{The selected fit used the full budget. The omitted time remains inside the interval where the differential equation is imposed. The prediction tests recovery of a missing observation.}{Exercise 31. Mark the omitted year before comparing the two targets.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{The selected fit used the full budget. The omitted time remains inside the interval where the differential equation is imposed. The prediction tests recovery of a missing observation.}{Exercise 31. The estimate at year one is about $287.45$ fish. Its error against the withheld count is about $+5.45$ fish. Against the generating curve it is about $+2.23$ fish.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, one census omitted.}
 \end{frame}
 
-% SLIDE [s62] Withhold the middle census
-\pdfbookmark[2]{Withhold the middle census}{topic64}
-\begin{frame}{Withhold the middle census}
+% SLIDE [s62] Omitting year two
+\pdfbookmark[2]{Omitting year two}{topic64}
+\begin{frame}{Omitting year two}
 \hypertarget{page64}{}\Testata{64}{\insertframetitle}
-\Esempio{Fit to years one and three with the same initial condition and equation tests. The selected rate falls to 0.980364 per year. The year-two prediction is 421.75 fish.}{\Grafico{s62}}{The discrepancy is $-10.25$ fish. The independent outer-date calculation gave 421.79.}
-\LectureNote{The small loss on the retained counts would give a misleading impression of performance on all observations. The omitted measurement still belongs to the synthetic data set.}{Exercise 31. The two differences are separated by the 5.259243-fish perturbation of the census.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\Esempio{Fit to years one and three with the same initial condition and equation tests. The selected rate falls to 0.980364 per year. The year-two prediction is 421.75 fish.}{\Grafico{s62}}{The prediction falls short of 432 by 10.25 fish. The free-intercept interpolation on slide 26 gave 421.79 fish.}
+\LectureNote{With years one and three retained, interpolation in log odds gives 421.79. Fixing the intercept and fitting log odds gives 421.87. Fitting the exact solution in fish gives 421.75. The network also gives 421.75 to two decimal places.}{Exercise 31. The network gives 421.750310 fish at year two. Subtracting the generating stock gives about $-4.99$ fish. Subtracting the omitted count gives about $-10.25$ fish.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/Guide/results.js}{Meeting 13, comparison of fits}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, one census omitted.}
 \end{frame}
 
-% SLIDE [s63] Withhold the last census
-\pdfbookmark[2]{Withhold the last census}{topic65}
-\begin{frame}{Withhold the last census}
+% SLIDE [s63] Omitting year three
+\pdfbookmark[2]{Omitting year three}{topic65}
+\begin{frame}{Omitting year three}
 \hypertarget{page65}{}\Testata{65}{\insertframetitle}
 \Esempio{The fit to years one and two gives a rate of 1.020552 per year and predicts 525.48 fish at year three. The omitted count was 518.}{\Grafico{s63}}{All fifteen runs with one reading removed reached 1500 evaluations. Treat these results as comparisons at a fixed budget.}
-\LectureNote{The forecast is beyond the retained census dates and inside the equation interval. The root mean square of the three withheld discrepancies is about 7.97 fish. The refits share data.}{Exercise 31. The two differences are separated by the 5.259243-fish perturbation of the census.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{The forecast is beyond the retained census dates and inside the equation interval. The root mean square of the three withheld discrepancies is about 7.97 fish. The refits share data.}{Exercise 31. At the last census the signed discrepancy is $525.48-518=+7.48$ fish. The record ends at year three, while the equation still supplies five tests after this date.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, one census omitted.}
 \end{frame}
 
 % I8.32 Sources of variation
@@ -933,27 +933,27 @@
 \begin{frame}{Starting weights and missing data}
 \hypertarget{page66}{}\Testata{66}{\insertframetitle}
 \Esempio{With all three counts, the five fitted rates range from about 1.00082 to 1.00103. Omitting one count at a time gives selected rates from about 0.98036 to 1.02055.}{\Grafico{s64}}{In this experiment removing a count changes the estimate much more than changing the starting weights.}
-\LectureNote{The three deletion results involve different data sets. The five full-data fits involve the same observations. Neither spread is a statistical confidence interval.}{Exercise 32. Name the source of each variation before computing a ratio.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{The three deletion results involve different data sets. The five full-data fits involve the same observations. Neither spread is a statistical confidence interval.}{Exercise 32. The ratio of the two widths is about 198. Rounding the smaller width to zero before dividing would make this comparison impossible.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, one census omitted.}
 \end{frame}
 
-% SLIDE [s65] What uncertainty remains?
-\pdfbookmark[2]{What uncertainty remains?}{topic67}
-\begin{frame}{What uncertainty remains?}
+% SLIDE [s65] Variation across three omitted counts
+\pdfbookmark[2]{Variation across three omitted counts}{topic67}
+\begin{frame}{Variation across three omitted counts}
 \hypertarget{page67}{}\Testata{67}{\insertframetitle}
 \Esempio{The three perturbations were chosen for a teaching example. They supply no sampling distribution. A confidence interval would require assumptions about observations and their errors.}{\Grafico{s65}}{Report the fixed capacity, the observation dates, the fitted rate and the checks that could change the conclusion.}
-\LectureNote{Ask for an observation protocol before introducing a statistical model. Replicate counts, independent measurements of habitat size or an additional census would answer different questions.}{Exercise 32. The start-to-start spread keeps the counts fixed. The deletion spread changes the counts used.}{M. De Corato, AMM logistic experiment, inverse calculation and course plan, p. 20. The additional fits remove one observation at a time and retain the same twenty slope tests. \href{\LearnURL}{Raissi et al., Part II, 2017.}}
+\LectureNote{The three refits share the initial condition, the equation and some later data. Compare their signed errors with the corresponding errors of the exact count fit in meeting 13. The predictions can be ranked on these data alone.}{Exercise 32. Rates from different starting weights test sensitivity to optimisation. Omitting a count tests sensitivity to the available observations. A sampling model would be needed for confidence statements.}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/Guide/results.js}{Meeting 13, comparison of fits}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/runs.csv}{AMM 08, archived starts and fitted coefficients}, one census omitted.}
 \end{frame}
 
 % I8.33 Two weekly habitats
 \renewcommand{\ParteCorrente}{TWO WEEKLY HABITATS}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
 
-% SLIDE [s66] If the habitat size is uncertain
-\pdfbookmark[1]{If the habitat size is uncertain}{topic68}
-\begin{frame}{If the habitat size is uncertain}
+% SLIDE [s66] Capacity as an unknown
+\pdfbookmark[1]{Capacity as an unknown}{topic68}
+\begin{frame}{Capacity as an unknown}
 \hypertarget{page68}{}\Testata{68}{\insertframetitle}
 \Esempio{Return to the first two weekly counts, 20 and 50. Suppose capacity might be 80 instead of 100. At capacity 80 the odds change from $1/3$ to $5/3$.\Equazione{\widehat r_{80}=\tfrac12\ln5\approx0.804719.}}{\Grafico{s66}}{A smaller capacity and a faster rate can reproduce both counts exactly.}
-\LectureNote{This extension changes one assumption at a time. The central neural experiment kept the capacity fixed. No second habitat measurement has been added.}{Exercise 33. Hold both counts fixed when replacing the capacity.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. AMM course plan, p. 31. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
+\LectureNote{The week-two fraction changes from $1/2$ to $5/8$ when $K$ falls from 100 to 80. The initial fraction changes too, from $1/5$ to $1/4$. Recalculate both odds.}{Exercise 33. Hold both counts fixed when replacing the capacity.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
 \end{frame}
 
 % SLIDE [s67] A third reading separates two models
@@ -961,7 +961,7 @@
 \begin{frame}{A third reading separates two models}
 \hypertarget{page69}{}\Testata{69}{\insertframetitle}
 \Esempio{For capacity 80 the week-four odds are $(1/3)5^2=25/3$. The predicted stock is\Equazione{80\frac{25}{28}=\frac{500}{7}\approx71.43.}With capacity 100 the forecast is 80.}{\Grafico{s67}}{The reserved count of 80 selects the second of these two exact candidates.}
-\LectureNote{Check whether the third reading was already used to choose the capacity. Once used for selection it no longer serves as a fresh test of that choice.}{Exercise 33. The predicted population is above 50 and below 80.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. AMM course plan, p. 31. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
+\LectureNote{Check whether the third reading was already used to choose the capacity. Once used for selection it no longer serves as a fresh test of that choice.}{Exercise 33. At capacity 80, starting below capacity implies a stock strictly below 80 at each finite time. This already rules out an exact fourth-week count of 80.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, capacity comparison.}
 \end{frame}
 
 % I8.34 A family of rates
@@ -973,19 +973,19 @@
 \begin{frame}{A whole family through two counts}
 \hypertarget{page70}{}\Testata{70}{\insertframetitle}
 \Esempio{In the annual lake retain only 150 at the start and 432 at year two. For every proposed capacity $K>432$ there is a compatible rate\Equazione{r(K)=\tfrac12\ln\frac{432(K-150)}{150(K-432)}.}}{\Grafico{s68}}{The two heights determine a curve in the parameter plane. Each point on it gives a different population model.}
-\LectureNote{The condition $K>432$ keeps both counts strictly inside capacity. The initial reading is held fixed and treated as exact for this algebra.}{Exercise 34. Compare the growth factors required in the two habitats.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. AMM course plan, p. 31. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
+\LectureNote{The condition $K>432$ keeps both counts strictly inside capacity. The initial reading is held fixed and treated as exact for this algebra.}{Exercise 34. At $K=600$ the rate is $1.021537$ per year. The joint fit on slide 50 uses two more observations and a penalty for the initial value.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
 \end{frame}
 
-% SLIDE [s69] The direction of the trade-off
-\pdfbookmark[2]{The direction of the trade-off}{topic71}
-\begin{frame}{The direction of the trade-off}
+% SLIDE [s69] The inferred rate falls as capacity rises
+\pdfbookmark[2]{The inferred rate falls as capacity rises}{topic71}
+\begin{frame}{The inferred rate falls as capacity rises}
 \hypertarget{page71}{}\Testata{71}{\insertframetitle}
 \Esempio{Differentiate the inferred rate with respect to the proposed capacity.\Equazione{r'(K)=\tfrac12\left(\frac1{K-150}-\frac1{K-432}\right)<0.}}{\Grafico{s69}}{A larger proposed habitat requires slower growth to reach the same second count.}
-\LectureNote{Approaching 432 from above makes the required rate unbounded. For very large capacities the equation approaches exponential growth and the rate tends to half the logarithm of 432 divided by 150.}{Exercise 34. Both rate and capacity pairs give 432 at year two.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. AMM course plan, p. 31. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
+\LectureNote{As $K$ decreases to 432 the denominator tends to zero from above. As $K$ increases without bound the rate tends to $\ln(432/150)/2$, about $0.529$ per year. This is the exponential rate for the pair.}{Exercise 34. Both rate and capacity pairs give 432 at year two.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, capacity comparison.}
 \end{frame}
 
-% I8.35 A third annual reading
-\renewcommand{\ParteCorrente}{A THIRD ANNUAL READING}
+% I8.35 Three annual capacities
+\renewcommand{\ParteCorrente}{THREE ANNUAL CAPACITIES}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
 
 % SLIDE [s70] Three habitats for one lake
@@ -993,15 +993,15 @@
 \begin{frame}{Three habitats for one lake}
 \hypertarget{page72}{}\Testata{72}{\insertframetitle}
 \Esempio{Choose $K=500$, 600 or 900. Solve for the rate in each case. All three curves begin at 150 and pass through 432 at year two.}{\Grafico{s70}}{At year three the predicted stocks are about 480.36, 526.31 and 598.30 fish.}
-\LectureNote{Use separate symbols for a known initial population and an assumed capacity. The observation of 518 lies above the smallest candidate capacity.}{Exercise 35. Rank the candidates only after naming the comparison date.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. AMM course plan, p. 31. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
+\LectureNote{Use separate symbols for a known initial population and an assumed capacity. The observation of 518 lies above the smallest candidate capacity.}{Exercise 35. The three predictions at year three differ by more than 117 fish from smallest to largest. An extra count at year two would give no such separation.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, capacity comparison.}
 \end{frame}
 
-% SLIDE [s71] What the next observation adds
-\pdfbookmark[2]{What the next observation adds}{topic73}
-\begin{frame}{What the next observation adds}
+% SLIDE [s71] Comparing three capacities at year three
+\pdfbookmark[2]{Comparing three capacities at year three}{topic73}
+\begin{frame}{Comparing three capacities at year three}
 \hypertarget{page73}{}\Testata{73}{\insertframetitle}
 \Esempio{The third count of 518 is closest to the prediction for $K=600$ among these three choices. At that capacity the signed discrepancy is about 8.31 fish.}{\Grafico{s71}}{Ranking three candidates provides a comparison. It leaves open how other capacities would perform.}
-\LectureNote{The candidate with capacity 500 cannot reach 518 under the deterministic law from an interior state. Measurement noise could alter the interpretation of a reported count above capacity.}{Exercise 35. A stock of 518 exceeds the smallest proposed capacity.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. AMM course plan, p. 31. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
+\LectureNote{The candidate with capacity 500 cannot reach 518 under the deterministic law from an interior state. Measurement noise could alter the interpretation of a reported count above capacity.}{Exercise 35. At $K=600$ the predicted stock is about $526.31$. Keeping the sign identifies an overestimate. Ranking by magnitude uses the absolute value of each discrepancy.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, p. 10. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/inverse.py}{AMM 08, numerical laboratory}, capacity comparison.}
 \end{frame}
 
 % I8.36 The Essex series
@@ -1013,15 +1013,15 @@
 \begin{frame}{The Essex registers}
 \hypertarget{page74}{}\Testata{74}{\insertframetitle}
 \Esempio{In 1838 Verhulst compared a population formula with an Essex register series. The table contains a recorded column and a calculated column. We will fit the recorded values.}{\Grafico{s72}}{In 1816 the register gives 270,270. The formula column gives 272,100. Choosing a column changes the evidence.}
-\LectureNote{Use the register transcription from Module 02. The historical table does not supply a known generating coefficient. The following calculations are modern reconstructions from selected dates.}{Exercise 36. Recognise a first-order linear equation from Module 02.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{AMM 02, Essex register column.} The numerical reconstructions use the stated subsets.}
+\LectureNote{In 1816 the difference between Verhulst's formula column and the register is $272100-270270=1830$ people. The modern ten-year calculation on slide 80 gives a different prediction for the same date.}{Exercise 36. We use only the register column for fitting. The other column records published calculations and will serve as a separate comparison.}{\href{\EssexURL\#page=6}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/Slide/Modulo_02/Modulo_02_en.pdf\#page=100}{AMM 02, slide 100}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/essex.csv}{Register and formula columns}.}
 \end{frame}
 
-% SLIDE [s73] Why use equally spaced dates?
-\pdfbookmark[2]{Why use equally spaced dates?}{topic75}
-\begin{frame}{Why use equally spaced dates?}
+% SLIDE [s73] Equal intervals in reciprocal stock
+\pdfbookmark[2]{Equal intervals in reciprocal stock}{topic75}
+\begin{frame}{Equal intervals in reciprocal stock}
 \hypertarget{page75}{}\Testata{75}{\insertframetitle}
 \Esempio{For a logistic trajectory put $v=1/N$ and $a=1/K$. The exact reciprocal solution is\Equazione{v(t)=a+(v(0)-a)e^{-rt}.}At spacing $h$ set $q=e^{-rh}$.}{\Grafico{s73}}{Successive reciprocal distances from $a$ are multiplied by the same number $q$.}
-\LectureNote{Differentiate the reciprocal directly to obtain a linear equation. This connects the historical investigation with the first-order methods of Module 02.}{Exercise 36. At capacity the reciprocal derivative vanishes.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{AMM 02, Essex register column.} The numerical reconstructions use the stated subsets.}
+\LectureNote{Differentiating $1/N$ gives $v'=-r(v-a)$. In the graph the annual lake has $K=600$ and $N_0=150$. The vertical scale shows $600v=1+3e^{-t}$. The limiting value on this scale is one.}{Exercise 36. At capacity the reciprocal derivative vanishes.}{\href{\EssexURL\#page=6}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/Slide/Modulo_02/Modulo_02_en.pdf\#page=101}{AMM 02, slide 101}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/essex.csv}{Register and formula columns}.}
 \end{frame}
 
 % I8.37 A sign test
@@ -1033,7 +1033,7 @@
 \begin{frame}{Eliminating the unknown capacity}
 \hypertarget{page76}{}\Testata{76}{\insertframetitle}
 \Esempio{The recurrence $v_{j+1}=qv_j+(1-q)a$ gives $v_2-v_1=q(v_1-v_0)$. For three distinct growing counts,\Equazione{q=\frac{v_2-v_1}{v_1-v_0},\qquad a=\frac{v_1-qv_0}{1-q}.}}{\Grafico{s74}}{Test $0<q<1$ and $a>0$ before interpreting the result as positive growth towards a finite capacity.}
-\LectureNote{Check that the recovered capacity exceeds the observed interior stocks. If the differences vanish, the ratio is undefined. If $q=1$, the displayed formula for $a$ fails.}{Exercise 37. Ask for the sign of the capacity before computing its magnitude.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{AMM 02, Essex register column.} The numerical reconstructions use the stated subsets.}
+\LectureNote{If the three counts are equal, both differences vanish. If the first two are equal and the third differs, no constant-rate solution can fit all three. For distinct increasing counts test $0<q<1$ before computing $a$.}{Exercise 37. With $0<q<1$ and $a>0$, increasing counts give $v_0>v_1>v_2>a$. Hence the limiting stock $1/a$ exceeds all three observed stocks.}{\href{\EssexURL\#page=6}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/Slide/Modulo_02/Modulo_02_en.pdf\#page=101}{AMM 02, slide 101}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/essex.csv}{Register and formula columns}.}
 \end{frame}
 
 % SLIDE [s75] The first three five-year readings
@@ -1041,27 +1041,27 @@
 \begin{frame}{The first three five-year readings}
 \hypertarget{page77}{}\Testata{77}{\insertframetitle}
 \Esempio{The register counts for 1811, 1816 and 1821 are 252,473, 270,270 and 289,424. The fitted ratio is 0.938843, yet\Equazione{a\approx-3.039\times10^{-7}.}}{\Grafico{s75}}{The implied capacity is about $-3.29$ million. This interpolation is inadmissible for the proposed habitat model.}
-\LectureNote{The sign fails despite a plausible exponential decay factor in the reciprocal differences. Keep several digits of the reciprocal counts until the subtraction is complete.}{Exercise 37. At a positive finite limiting stock the reciprocal limit must be positive.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{AMM 02, Essex register column.} The numerical reconstructions use the stated subsets.}
+\LectureNote{The sign fails despite a plausible exponential decay factor in the reciprocal differences. Keep several digits of the reciprocal counts until the subtraction is complete.}{Exercise 37. The dashed extension through 1831 applies the algebraic formula with negative capacity. It has no biological interpretation as growth towards a positive limit.}{\href{\EssexURL\#page=6}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/Slide/Modulo_02/Modulo_02_en.pdf\#page=103}{AMM 02, slide 103}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/essex.csv}{Register and formula columns}.}
 \end{frame}
 
 % I8.38 A wider interval
 \renewcommand{\ParteCorrente}{A WIDER INTERVAL}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
 
-% SLIDE [s76] Why the sign fails
-\pdfbookmark[2]{Why the sign fails}{topic78}
-\begin{frame}{Why the sign fails}
+% SLIDE [s76] A sign test using successive ratios
+\pdfbookmark[2]{A sign test using successive ratios}{topic78}
+\begin{frame}{A sign test using successive ratios}
 \hypertarget{page78}{}\Testata{78}{\insertframetitle}
 \Esempio{For positive $r$ and finite positive $K$, the slope of $\ln N$ is $r(1-N/K)$. It decreases as an interior stock grows. Equal intervals therefore require\Equazione{N_1/N_0>N_2/N_1.}}{\Grafico{s76}}{The second five-year multiplier in the early Essex triple is slightly larger than the first.}
-\LectureNote{This gives a second test with no reciprocal subtraction. Compare the square of the middle count with the product of the outer counts. Exponential growth would give equality.}{Exercise 38. Compare products of integers to avoid rounding two similar ratios.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{AMM 02, Essex register column.} The numerical reconstructions use the stated subsets.}
+\LectureNote{This gives a second test with no reciprocal subtraction. Compare the square of the middle count with the product of the outer counts. Exponential growth would give equality.}{Exercise 38. The integer difference $270270^2-252473(289424)$ is $-25\,872\,652$. Strictly decreasing relative growth would make this number positive.}{\href{\EssexURL\#page=6}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/Slide/Modulo_02/Modulo_02_en.pdf\#page=103}{AMM 02, slide 103}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/essex.csv}{Register and formula columns}.}
 \end{frame}
 
-% SLIDE [s77] A wider choice of dates
-\pdfbookmark[2]{A wider choice of dates}{topic79}
-\begin{frame}{A wider choice of dates}
+% SLIDE [s77] The ten-year spacing
+\pdfbookmark[2]{The ten-year spacing}{topic79}
+\begin{frame}{The ten-year spacing}
 \hypertarget{page79}{}\Testata{79}{\insertframetitle}
 \Esempio{Choose 1811, 1821 and 1831. The final count is 317,233. At ten-year spacing the ratio becomes 0.598957. This gives\Equazione{K\approx370384,\qquad r\approx0.051257\ {\rm yr}^{-1}.}}{\Grafico{s77}}{The recovered capacity is now positive and exceeds the three fitting counts.}
-\LectureNote{The new data set uses the last available count. It would be circular to call agreement in 1831 a successful forecast from this fit.}{Exercise 38. Equivalently, $270270^2<252473(289424)$, the opposite of the required inequality.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{AMM 02, Essex register column.} The numerical reconstructions use the stated subsets.}
+\LectureNote{The new data set uses the last available count. It would be circular to call agreement in 1831 a successful forecast from this fit.}{Exercise 38. With the wider spacing, $289424^2>252473(317233)$. The sign now agrees with the positive capacity recovered from the reciprocal calculation.}{\href{\EssexURL\#page=6}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/Slide/Modulo_02/Modulo_02_en.pdf\#page=101}{AMM 02, slide 101}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/essex.csv}{Register and formula columns}.}
 \end{frame}
 
 % I8.39 Unused register dates
@@ -1073,35 +1073,35 @@
 \begin{frame}{An unused historical date}
 \hypertarget{page80}{}\Testata{80}{\insertframetitle}
 \Esempio{Check the ten-year fit at 1816. Its prediction is approximately 272,053 people. The register gives 270,270. The discrepancy is about 1,783 people.}{\Grafico{s78}}{The 1816 check is an interpolation. The capacity was estimated using 1831 as well as 1811 and 1821.}
-\LectureNote{At 1826 the same reconstruction gives about 304470 against 304482. Show the difference in signs and magnitudes before discussing possible explanations.}{Exercise 39. Draw the five dates and circle the three used in the fit.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{AMM 02, Essex register column.} The numerical reconstructions use the stated subsets.}
+\LectureNote{At 1826 the reconstruction gives $304469.84$, or $12.16$ fewer people than the register. Verhulst's formula gives $304570$, or 88 more. Both differences use prediction minus register.}{Exercise 39. Circle 1811, 1821 and 1831. The checks in 1816 and 1826 each lie midway between two circled dates.}{\href{\EssexURL\#page=6}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/Slide/Modulo_02/Modulo_02_en.pdf\#page=102}{AMM 02, slide 102}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/essex.csv}{Register and formula columns}.}
 \end{frame}
 
-% SLIDE [s79] Which dates remain available?
-\pdfbookmark[2]{Which dates remain available?}{topic81}
-\begin{frame}{Which dates remain available?}
+% SLIDE [s79] Eighteen unused register entries
+\pdfbookmark[2]{Eighteen unused register entries}{topic81}
+\begin{frame}{Eighteen unused register entries}
 \hypertarget{page81}{}\Testata{81}{\insertframetitle}
 \Esempio{The ten-year fit uses three of the twenty-one annual register entries. Eighteen dates remain for examining discrepancies. None lies beyond the final fitting date.}{\Grafico{s79}}{A forecast test would require later records or an earlier end to the estimation period.}
-\LectureNote{Ask students to choose candidate fitting years before looking at errors. A data set used repeatedly to select a model supplies weaker evidence about its future performance.}{Exercise 39. The fitting and checking sets are disjoint, but all dates are at or before 1831.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{AMM 02, Essex register column.} The numerical reconstructions use the stated subsets.}
+\LectureNote{In date order the ten-year reconstruction is high on nine unused dates, low on five and high on the final four. The largest absolute discrepancy is about 2164 people in 1815. Plot the signs before calculating an average.}{Exercise 39. A forecast beyond 1831 would require new observations. To assess an earlier forecast using this record, select a shorter fitting period before inspecting subsequent errors.}{\href{\EssexURL\#page=6}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/02/Slide/Modulo_02/Modulo_02_en.pdf\#page=105}{AMM 02, slide 105}. \href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/essex.csv}{Register and formula columns}.}
 \end{frame}
 
 % I8.40 The next measurement
 \renewcommand{\ParteCorrente}{THE NEXT MEASUREMENT}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page104}
 
-% SLIDE [s80] What would a new survey measure?
-\pdfbookmark[2]{What would a new survey measure?}{topic82}
-\begin{frame}{What would a new survey measure?}
+% SLIDE [s80] Choosing an additional measurement
+\pdfbookmark[2]{Choosing an additional measurement}{topic82}
+\begin{frame}{Choosing an additional measurement}
 \hypertarget{page82}{}\Testata{82}{\insertframetitle}
-\Esempio{In the lake, an independent habitat survey could reduce uncertainty about $K$. Repeated counts at one date would instead help quantify observation error. A later census would test a forecast.}{\Grafico{s80}}{Choose the measurement to match the uncertainty in the conclusion you want to draw.}
-\LectureNote{For fixed capacity compare the local one-fish sensitivities from the three dates. With uncertain capacity compare the spread of candidate trajectories at an unused date.}{Exercise 40. Ask what quantity would remain unknown after each choice.}{M. De Corato, AMM course plan, pp. 12–13. The population example is the starting point for the later comparison of representations.}
+\Esempio{In the lake, an independent habitat survey could reduce uncertainty about $K$. Repeated counts at one date would instead help quantify observation error. A later census would test a forecast.}{\Grafico{s80}}{A habitat survey constrains carrying capacity only through a model relating habitat characteristics to the number of individuals it can support.}
+\LectureNote{For fixed capacity compare the local one-fish sensitivities from the three dates. With uncertain capacity compare the spread of candidate trajectories at an unused date.}{Exercise 40. Repeating a count estimates scatter if conditions stay fixed. A common counting bias could persist across all repeats.}{M. De Corato, \emph{Learning a Growth Rate}, Lecture 13, pp. 19–20. \href{\SimURL}{Simpson et al., parameter identifiability for sigmoid growth.}}
 \end{frame}
 
-% SLIDE [s81] A fraction from repeated readings
-\pdfbookmark[2]{A fraction from repeated readings}{topic83}
-\begin{frame}{A fraction from repeated readings}
+% SLIDE [s81] Encoding stock as a probability
+\pdfbookmark[2]{Encoding stock as a probability}{topic83}
+\begin{frame}{Encoding stock as a probability}
 \hypertarget{page83}{}\Testata{83}{\insertframetitle}
-\Esempio{The state $u=N/K$ lies between zero and one. Suppose a device gives one of two readings on each trial. If the probability of the second reading is $u$, what information does a single trial provide?}{\Grafico{s81}}{In Module 09 we will distinguish a measurement outcome from the probability assigned to it.}
-\LectureNote{No quantum formalism is needed yet. Keep the population fraction and the probability conceptually distinct. A later numerical representation uses a measurement probability to encode the fraction.}{Exercise 40. Two capacities can give identical counts today and different predictions later.}{M. De Corato, AMM course plan, pp. 12–13. The population example is the starting point for the later comparison of representations.}
+\Esempio{Suppose a device reports one with probability $u=N/K$ and zero otherwise. For $N=150$ and $K=600$,\Equazione{P(1)=1/4,\qquad P(0)=3/4.}One trial returns a single outcome.}{\Grafico{s81}}{Module 09 uses repeated measurements on identically prepared systems to estimate an outcome probability.}
+\LectureNote{The model specifies how a population fraction is encoded. One reading of zero remains possible for every $u<1$. With independent repetitions the fraction of ones estimates $u$.}{Exercise 40. If capacity were unknown, even an exact probability $1/4$ would give only a ratio. Both 150 of 600 and 200 of 800 have that fraction.}{AMM 08, slides 7 and 38. The probability example uses the annual population fraction.}
 \end{frame}
 
 % E8.03 The log-odds derivative
@@ -1113,7 +1113,7 @@
 \begin{frame}{The log-odds derivative}
 \hypertarget{page84}{}\Testata{84}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 3.}} Starting from $p'=rp(1-p)$ with $0<p<1$, show that $\ell=\ln p-\ln(1-p)$ has derivative $r$.\par\smallskip Differentiation gives $p'/p+p'/(1-p)=p'/[p(1-p)]$. Substitution cancels both factors and leaves the constant rate.}{\Grafico{s06}}{At $p=1/2$ each summand equals $r/2$.}
-\BoardNote{Keep the two logarithms separate for the first line.}{Differentiating $1-p$ supplies a second minus sign.}{At $p=1/2$ each summand equals $r/2$.}{Exercise 3, lecture slide 8.}
+\BoardNote{At $p=1/5$ the two terms in the derivative are $4r/5$ and $r/5$. At $p=4/5$ their roles reverse. Their sum is constant along the trajectory.}{The second logarithm carries a minus sign. Differentiating $1-p$ supplies another.}{At $p=1/2$ each summand equals $r/2$.}{Exercise 3, lecture slide 8.}
 \end{frame}
 
 % E8.05 Two later readings
@@ -1124,20 +1124,20 @@
 \pdfbookmark[2]{Two later readings}{topic85}
 \begin{frame}{Two later readings}
 \hypertarget{page85}{}\Testata{85}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 5.}} At weeks two and four the counts are 50 and 80 in a habitat of capacity 100. Recover the weekly rate and reconstruct the initial count.\par\smallskip The odds increase from one to four in two weeks. The rate is $\ln4/2=\ln2$. Moving back two weeks divides the odds by four, giving an initial count of 20.}{\Grafico{s10}}{Starting with 20, four weekly doublings of the odds give 80.}
-\BoardNote{Work backwards from the known odds at week two.}{The first available reading need not be at time zero.}{Starting with 20, four weekly doublings of the odds give 80.}{Exercise 5, lecture slide 12.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 5.}} At weeks two and four the counts are 50 and 80 in a habitat of capacity 100. Recover the weekly rate and reconstruct the initial count.\par\smallskip The odds increase from one to four in two weeks. The rate is $\ln4/2=\ln2$. Moving back two weeks divides the odds by four, giving an initial count of 20.}{\Grafico{s83}}{Starting with 20, four weekly doublings of the odds give 80.}
+\BoardNote{With logged odds zero at week two and $\ln4$ at week four, the line reaches $-\ln4$ at week zero. Convert the intercept back to odds before recovering the count.}{Subtract the dates to find the elapsed time. The later date alone would give four weeks.}{Starting with 20, four weekly doublings of the odds give 80.}{Exercise 5, lecture slide 12.}
 \end{frame}
 
-% E8.07 Two missing individuals
+% E8.07 A revised week-two count
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
 
-% SLIDE [e7] Two missing individuals
-\pdfbookmark[2]{Two missing individuals}{topic86}
-\begin{frame}{Two missing individuals}
+% SLIDE [e7] A revised week-two count
+\pdfbookmark[2]{A revised week-two count}{topic86}
+\begin{frame}{A revised week-two count}
 \hypertarget{page86}{}\Testata{86}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 7.}} Replace the week-two count of 50 by 48. Keep capacity 100 and initial stock 20. Estimate the new rate and the fourth-week stock.\par\smallskip The odds multiplier is $(12/13)/(1/4)=48/13$. The rate is $\ln(48/13)/2\approx0.653126$. The fourth-week odds are $576/169$, giving about 77.32 individuals.}{\Grafico{s14}}{The revised rate and forecast are both lower than in the original example.}
-\BoardNote{First decide whether the forecast should rise or fall.}{Apply the same multiplier twice to the odds, starting at $1/4$.}{The revised rate and forecast are both lower than in the original example.}{Exercise 7, lecture slide 16.}
+\BoardNote{The revised rate gives a weekly multiplier of $\sqrt{48/13}$. Using $48/13$ as a weekly multiplier would compress a two-week change into one week.}{The second multiplier applies to the odds $12/13$ at week two.}{The revised rate and forecast are both lower than in the original example.}{Exercise 7, lecture slide 16.}
 \end{frame}
 
 % E8.08 The effect of one individual
@@ -1149,7 +1149,7 @@
 \begin{frame}{The effect of one individual}
 \hypertarget{page87}{}\Testata{87}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 8.}} For capacity 100 compare the derivative of log odds with respect to the count at 5, 50 and 95. Where is the effect smallest?\par\smallskip Use $100/[N(100-N)]$. At 5 and 95 the derivative is $100/475\approx0.2105$. At 50 it is 0.04, the minimum.}{\Grafico{s16}}{The denominator equals $2500-(N-50)^2$, which is largest at 50.}
-\BoardNote{Use the symmetry of the two ends of the interval.}{An error in the count enters both occupied and remaining capacity.}{The denominator equals $2500-(N-50)^2$, which is largest at 50.}{Exercise 8, lecture slide 18.}
+\BoardNote{Draw $N(100-N)$ before taking its reciprocal. The denominator is symmetric about 50. At 5 and 95, swapping occupied and unused capacity preserves the derivative.}{The numerator and denominator of the odds both depend on the count.}{The denominator equals $2500-(N-50)^2$, which is largest at 50.}{Exercise 8, lecture slide 18.}
 \end{frame}
 
 % E8.11 Three slopes through one point
@@ -1161,7 +1161,7 @@
 \begin{frame}{Three slopes through one point}
 \hypertarget{page88}{}\Testata{88}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 11.}} The annual one-count estimates are 0.978468, 1.021537 and 0.980623. Which pair is closest? Can rounding to six decimals explain their difference?\par\smallskip The first and third differ by 0.002155 per year. Rounding each to six decimals can change their difference by at most 0.000001. The gap is larger.}{\Grafico{s22}}{The second and first differ by 0.043069, about twenty times the smaller gap.}
-\BoardNote{Bound the rounding error of each entry before comparing them.}{Comparing numbers printed to fewer digits can hide genuine differences.}{The second and first differ by 0.043069, about twenty times the smaller gap.}{Exercise 11, lecture slide 24.}
+\BoardNote{The smallest gap between the three estimates is more than two thousand times the rounding allowance on a difference. Further printed digits cannot reconcile the rates.}{Rounding each rate to two decimal places would obscure the smaller gap.}{The second and first differ by 0.043069, about twenty times the smaller gap.}{Exercise 11, lecture slide 24.}
 \end{frame}
 
 % E8.12 A missing middle count
@@ -1172,20 +1172,20 @@
 \pdfbookmark[2]{A missing middle count}{topic89}
 \begin{frame}{A missing middle count}
 \hypertarget{page89}{}\Testata{89}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} Use only years one and three, with 282 and 518 fish at capacity 600. Predict the middle count from a straight line in log odds.\par\smallskip The middle odds are $\sqrt{(47/53)(259/41)}\approx2.36684$. The stock is $600(2.36684)/(1+2.36684)\approx421.79$ fish.}{\Grafico{s24}}{The implied middle odds squared equal the product of the outer odds.}
-\BoardNote{Take the arithmetic mean only after taking logarithms.}{Take a geometric mean of odds. An arithmetic mean of the counts would give 400.}{The implied middle odds squared equal the product of the outer odds.}{Exercise 12, lecture slide 26.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 12.}} A lake of capacity 600 has 282 fish at year one and 518 at year three. Fit a straight line in log odds through those two points with a free intercept. Predict the year-two stock.\par\smallskip The middle odds are $\sqrt{(47/53)(259/41)}\approx2.36684$. The stock is $600(2.36684)/(1+2.36684)\approx421.79$ fish.}{\Grafico{s86}}{The implied middle odds squared equal the product of the outer odds.}
+\BoardNote{Extend the line to time zero. It gives about $149.64$ fish. The difference from 150 explains why the constrained calculation in meeting 13 gives a slightly different year-two prediction.}{Averaging the counts gives 400 fish. Linearity applies to log odds.}{The implied middle odds squared equal the product of the outer odds.}{Exercise 12, lecture slide 26.}
 \end{frame}
 
-% E8.16 Precision weights
+% E8.16 Weighting by variance
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
 
-% SLIDE [e16] Precision weights
-\pdfbookmark[2]{Precision weights}{topic90}
-\begin{frame}{Precision weights}
+% SLIDE [e16] Weighting by variance
+\pdfbookmark[2]{Weighting by variance}{topic90}
+\begin{frame}{Weighting by variance}
 \hypertarget{page90}{}\Testata{90}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 16.}} Two measured fractions have the same absolute discrepancy 0.02 and standard deviations 0.01 and 0.04. Calculate their standardised squared errors and their ratio.\par\smallskip The costs are $(0.02/0.01)^2=4$ and $(0.02/0.04)^2=0.25$. Their ratio is 16.}{\Grafico{s31}}{Multiplying the two costs by their respective variances recovers 0.0004 in each case.}
-\BoardNote{Standardise before squaring.}{Divide the squared discrepancy by the variance.}{Multiplying the two costs by their respective variances recovers 0.0004 in each case.}{Exercise 16, lecture slide 33.}
+\BoardNote{In a habitat of capacity 600 the common discrepancy is twelve fish. The standard deviations are six and twenty-four fish. Standardising in fish gives the same costs.}{Dividing the squared error by the standard deviation would give a ratio of four.}{Multiplying the two costs by their respective variances recovers 0.0004 in each case.}{Exercise 16, lecture slide 33.}
 \end{frame}
 
 % E8.18 A clock error
@@ -1196,8 +1196,8 @@
 \pdfbookmark[2]{A clock error}{topic91}
 \begin{frame}{A clock error}
 \hypertarget{page91}{}\Testata{91}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} At year two a network has height 0.5 and derivative 0.4 with respect to $s=t/2-1$. Which rate matches its physical slope? What if the clock factor is omitted?\par\smallskip The annual slope is 0.2. Dividing by 0.25 gives $r=0.8$ per year. Omitting the factor gives the spurious rate 1.6.}{\Grafico{s36}}{The correct rate gives $0.8(0.5)(0.5)=0.2$ per year.}
-\BoardNote{Write the derivative of the scaled input on the board.}{A coefficient can compensate for an incorrect derivative scale.}{The correct rate gives $0.8(0.5)(0.5)=0.2$ per year.}{Exercise 18, lecture slide 38.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} At year two a network has height 0.5 and derivative 0.4 with respect to $s=t/2-1$. Which rate matches its physical slope? What if the clock factor is omitted?\par\smallskip The annual slope is 0.2. Dividing by 0.25 gives $r=0.8$ per year. Omitting the factor gives the spurious rate 1.6.}{\Grafico{s87}}{The correct rate gives $0.8(0.5)(0.5)=0.2$ per year.}
+\BoardNote{Write the two slopes as a pair, $dg/ds=0.4$ and $dg/dt=0.2$ per year. The height is $1/2$ in either coordinate system. The unit of the rate comes from the chosen derivative.}{Dividing the scaled slope directly by $1/4$ would give twice the annual rate.}{The correct rate gives $0.8(0.5)(0.5)=0.2$ per year.}{Exercise 18, lecture slide 38.}
 \end{frame}
 
 % E8.20 One altered reading
@@ -1208,8 +1208,8 @@
 \pdfbookmark[2]{One altered reading}{topic92}
 \begin{frame}{One altered reading}
 \hypertarget{page92}{}\Testata{92}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 20.}} At year two a trial predicts 426 fish against 432 recorded. The other two counts match. Compute the data term and the corresponding entry of the least-squares vector.\par\smallskip The entry is $-0.01/\sqrt3$. Its square gives the whole data term, $1/30000$.}{\Grafico{s40}}{Multiplying the square root of the data term by 600 gives $6/\sqrt3$ fish.}
-\BoardNote{Decide the sign before squaring.}{The mean uses all three observations, including the two zero errors.}{Multiplying the square root of the data term by 600 gives $6/\sqrt3$ fish.}{Exercise 20, lecture slide 42.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 20.}} At capacity 600 a network predicts 426 fish at year two against 432 recorded. The other two counts match. Compute the data term and the year-two entry of the least-squares vector.\par\smallskip The entry is $-0.01/\sqrt3$. Its square gives the whole data term, $1/30000$.}{\Grafico{s40}}{Multiplying the square root of the data term by 600 gives $6/\sqrt3$ fish.}
+\BoardNote{For a prediction of 438 the vector entry has the opposite sign. Its square is unchanged. The two predictions are equally far from 432.}{The matching observations contribute zero to the sum and still count in the divisor.}{Multiplying the square root of the data term by 600 gives $6/\sqrt3$ fish.}{Exercise 20, lecture slide 42.}
 \end{frame}
 
 % E8.22 Two slope readings
@@ -1220,20 +1220,20 @@
 \pdfbookmark[2]{Two slope readings}{topic93}
 \begin{frame}{Two slope readings}
 \hypertarget{page93}{}\Testata{93}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 22.}} Two growth factors are 0.16 and 0.25. Their slopes are 0.12 and 0.25 per year. Find the fixed-curve rate and compare with the mean of the two local ratios.\par\smallskip The projection gives $0.0817/0.0881\approx0.92736$. The local rates are 0.75 and 1, with arithmetic mean 0.875.}{\Grafico{s43}}{The result lies between the two local ratios and closer to one.}
-\BoardNote{Multiply each slope by its growth factor before adding.}{The quadratic assigns larger weight to the larger squared growth factor.}{The result lies between the two local ratios and closer to one.}{Exercise 22, lecture slide 45.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 22.}} Two sampled growth factors are $0.16$ and $0.25$ with slopes $0.12$ and $0.25$ per year. Minimise the sum of squared slope errors. Compare the rate with the mean of the local ratios.\par\smallskip The projection gives $0.0817/0.0881\approx0.92736$. The local rates are 0.75 and 1, with arithmetic mean 0.875.}{\Grafico{s43}}{The result lies between the two local ratios and closer to one.}
+\BoardNote{At the arithmetic mean $0.875$, evaluate $Br-C$. Its negative sign shows that increasing the coefficient still decreases the squared error.}{Each local rate is weighted by the square of its growth factor.}{The result lies between the two local ratios and closer to one.}{Exercise 22, lecture slide 45.}
 \end{frame}
 
-% E8.25 Opening the reference
+% E8.25 Two differences at year two
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page105}
 
-% SLIDE [e25] Opening the reference
-\pdfbookmark[2]{Opening the reference}{topic94}
-\begin{frame}{Opening the reference}
+% SLIDE [e25] Two differences at year two
+\pdfbookmark[2]{Two differences at year two}{topic94}
+\begin{frame}{Two differences at year two}
 \hypertarget{page94}{}\Testata{94}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 25.}} At year two the generating stock is 426.740757, the observation is 432 and the fitted stock is 428.098980. Compute observed minus reference and predicted minus observed.\par\smallskip The differences are $+5.259243$ and $-3.901020$ fish. The first is a data perturbation and the second is a training discrepancy.}{\Grafico{s50}}{Their sum is the fitted stock minus the generating stock, $+1.358223$ fish.}
-\BoardNote{Place all three quantities on one number line.}{The two differences use distinct reference values.}{Their sum is the fitted stock minus the generating stock, $+1.358223$ fish.}{Exercise 25, lecture slide 52.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 25.}} At year two the generating stock is 426.740757, the observation is 432 and the fitted stock is 428.098980. Compute observed minus reference and predicted minus observed.\par\smallskip The differences are $+5.259243$ and $-3.901020$ fish. The first is a data perturbation and the second is a training discrepancy.}{\Grafico{s91}}{Their sum is the fitted stock minus the generating stock, $+1.358223$ fish.}
+\BoardNote{Place the three stocks on a number line. Start at the reference, move right to the observed count and return left to the fitted value. The net displacement gives the error against the generating curve.}{Reversing just one difference prevents the observed count from cancelling in the sum.}{Their sum is the fitted stock minus the generating stock, $+1.358223$ fish.}{Exercise 25, lecture slide 52.}
 \end{frame}
 
 % E8.28 Units of a residual
@@ -1244,8 +1244,8 @@
 \pdfbookmark[2]{Units of a residual}{topic95}
 \begin{frame}{Units of a residual}
 \hypertarget{page95}{}\Testata{95}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 28.}} The RMS equation residual is 0.0030878655 per year. Express it in fish per year. Can it be compared directly with a stock RMS of 0.8064 fish?\par\smallskip Multiplying by 600 gives about 1.85272 fish per year. A stock discrepancy and a rate discrepancy have different units.}{\Grafico{s55}}{Divide 1.85272 by 600 to recover the fractional rate to rounding accuracy.}
-\BoardNote{Write the dimensions before comparing the numbers.}{Multiplying by capacity leaves inverse time in the units.}{Divide 1.85272 by 600 to recover the fractional rate to rounding accuracy.}{Exercise 28, lecture slide 57.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 28.}} At capacity 600 the RMS equation residual is $0.0030878655$ per year over 400 dates. Express it in fish per year. Can it be compared directly with a stock RMS of $0.8064$ fish?\par\smallskip Multiplying by 600 gives about 1.85272 fish per year. A stock discrepancy and a rate discrepancy have different units.}{\Grafico{s92}}{Divide 1.85272 by 600 to recover the fractional rate to rounding accuracy.}
+\BoardNote{The 400 dates are common to both statistics. Multiplying the rate by capacity gives an RMS rate in fish per year. Recovering a stock error would also require the initial discrepancy and its subsequent evolution.}{A rate in fish per year retains a time unit after conversion.}{Divide 1.85272 by 600 to recover the fractional rate to rounding accuracy.}{Exercise 28, lecture slide 57.}
 \end{frame}
 
 % E8.29 Two sources of error
@@ -1256,8 +1256,8 @@
 \pdfbookmark[2]{Two sources of error}{topic96}
 \begin{frame}{Two sources of error}
 \hypertarget{page96}{}\Testata{96}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 29.}} At year two the network gives 428.098980, the equation at the estimated rate gives 426.974572 and the generating law gives 426.740757. Split the stock error.\par\smallskip The curve contribution is $428.098980-426.974572=1.124408$. The rate contribution is $426.974572-426.740757=0.233815$ fish.}{\Grafico{s57}}{The sum is 1.358223 fish, equal to the direct subtraction.}
-\BoardNote{Insert the middle value with opposite signs.}{Add signed differences before taking any absolute value.}{The sum is 1.358223 fish, equal to the direct subtraction.}{Exercise 29, lecture slide 59.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 29.}} At year two the network gives $428.098980$ fish, the exact law at the estimated rate $426.974572$ and the generating law $426.740757$. Use these printed stocks to split the signed error.\par\smallskip The curve contribution is $428.098980-426.974572=1.124408$. The rate contribution is $426.974572-426.740757=0.233815$ fish.}{\Grafico{s93}}{The sum is 1.358223 fish, equal to the direct subtraction.}
+\BoardNote{The two effects have the same sign at year two. At year zero the rate effect is exactly zero and the curve effect accounts for the entire initial discrepancy.}{Taking absolute values before addition would conceal cancellation when the two effects have opposite signs.}{The sum is 1.358223 fish, equal to the direct subtraction.}{Exercise 29, lecture slide 59.}
 \end{frame}
 
 % E8.31 A withheld observation
@@ -1268,8 +1268,8 @@
 \pdfbookmark[2]{A withheld observation}{topic97}
 \begin{frame}{A withheld observation}
 \hypertarget{page97}{}\Testata{97}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 31.}} The network trained without year two predicts 421.750310 fish there. The recorded count is 432 and the generating stock is 426.740757. Calculate both signed prediction errors.\par\smallskip Predicted minus observed is $-10.249690$ fish. Predicted minus generating is $-4.990447$ fish. They answer different questions.}{\Grafico{s62}}{The two differences are separated by the 5.259243-fish perturbation of the census.}
-\BoardNote{Mark the omitted year before comparing the two targets.}{An omitted observation can contain a perturbation of its own.}{The two differences are separated by the 5.259243-fish perturbation of the census.}{Exercise 31, lecture slide 64.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 31.}} The network trained without year two predicts 421.750310 fish there. The recorded count is 432 and the generating stock is 426.740757. Calculate both signed prediction errors.\par\smallskip Predicted minus observed is $-10.249690$ fish. Predicted minus generating is $-4.990447$ fish. They answer different questions.}{\Grafico{s95}}{The two differences are separated by the 5.259243-fish perturbation of the census.}
+\BoardNote{The observed count is above the generating stock while the prediction is below both. Ordering the three values determines which of the two signed errors has the larger magnitude.}{Subtracting the generating stock answers a different question from scoring the withheld observation.}{The two differences are separated by the 5.259243-fish perturbation of the census.}{Exercise 31, lecture slide 64.}
 \end{frame}
 
 % E8.34 An unknown habitat
@@ -1281,7 +1281,7 @@
 \begin{frame}{An unknown habitat}
 \hypertarget{page98}{}\Testata{98}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 34.}} In the annual lake retain only the counts 150 and 432 at years zero and two. Compute the rates compatible with capacities 500 and 900.\par\smallskip Use $r(K)=\tfrac12\ln[432(K-150)/(150(K-432))]$. The rates are 1.348108 and 0.764698 per year respectively.}{\Grafico{s68}}{Both rate and capacity pairs give 432 at year two.}
-\BoardNote{Compare the growth factors required in the two habitats.}{The initial fraction changes with capacity even when the count stays fixed.}{Both rate and capacity pairs give 432 at year two.}{Exercise 34, lecture slide 70.}
+\BoardNote{For the same count of 432 the unused capacities are 68 and 468. The smaller habitat requires the larger change in log odds over two years.}{Keeping the initial odds at $1/3$ would silently impose the old capacity of 600.}{Both rate and capacity pairs give 432 at year two.}{Exercise 34, lecture slide 70.}
 \end{frame}
 
 % E8.38 A second sign test
@@ -1293,7 +1293,7 @@
 \begin{frame}{A second sign test}
 \hypertarget{page99}{}\Testata{99}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 38.}} Use the Essex counts 252473, 270270 and 289424 to check whether the two successive five-year multipliers decrease.\par\smallskip The multipliers are approximately 1.07049 and 1.07087. The second is larger. Positive logistic growth below a finite capacity would give a decreasing log-growth slope.}{\Grafico{s76}}{Equivalently, $270270^2<252473(289424)$, the opposite of the required inequality.}
-\BoardNote{Compare products of integers to avoid rounding two similar ratios.}{Compare relative changes over equal intervals.}{Equivalently, $270270^2<252473(289424)$, the opposite of the required inequality.}{Exercise 38, lecture slide 78.}
+\BoardNote{Check the sign of the integer product difference before comparing the two ratios. The observed sign rules out exact interpolation by an increasing logistic curve below a positive finite capacity.}{The two ratios both round to 1.07. Compare the integer products before rounding.}{Equivalently, $270270^2<252473(289424)$, the opposite of the required inequality.}{Exercise 38, lecture slide 78.}
 \end{frame}
 
 % SLIDE [index1]
@@ -1311,7 +1311,7 @@
 \VoceIndice{666}{331}{page15}{07}{A changed count}{15}
 \VoceIndice{666}{404}{page17}{08}{Local sensitivity}{17}
 \end{PaginaACQ}
-\LectureNote{How do two interior counts determine a weekly rate?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 08, Part I, pages 3–18.}
+\LectureNote{At week two take a count of 50 from a population that began at 20. Recover the rate for capacity 100 and then repeat with capacity 80.}{The rates are $\ln2$ and $(\ln5)/2$ per week. Both fit the first two observations. Their week-four predictions differ by $60/7$ individuals.}{Module 08, Part I, pages 3–18.}
 \end{frame}
 
 % SLIDE [index2]
@@ -1329,7 +1329,7 @@
 \VoceIndice{666}{331}{page31}{07}{One extra fish}{31}
 \VoceIndice{666}{404}{page33}{08}{Measurement precision}{33}
 \end{PaginaACQ}
-\LectureNote{Why do the three annual rates differ?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 08, Part II, pages 19–34.}
+\LectureNote{Hold the two outer annual counts fixed and increase the middle count by one. Compare the interpolated middle stock on slide 26 with the fitted stock from slides 27–30.}{Interpolation ignores the middle count. The fitted slope rises by $2[\ell(433)-\ell(432)]/14$, so its year-two prediction rises as well.}{Module 08, Part II, pages 19–34.}
 \end{frame}
 
 % SLIDE [index3]
@@ -1338,7 +1338,7 @@
 \begin{frame}{The joint inverse problem}
 \hypertarget{page102}{}\Testata{102}{\insertframetitle}
 \begin{PaginaACQ}
-\VoceIndice{51}{185}{page35}{01}{Forward calibration}{35}
+\VoceIndice{51}{185}{page35}{01}{The forward fit}{35}
 \VoceIndice{51}{258}{page37}{02}{A trainable rate}{37}
 \VoceIndice{51}{331}{page39}{03}{The joint loss}{39}
 \VoceIndice{51}{404}{page41}{04}{Twenty-four entries}{41}
@@ -1347,7 +1347,7 @@
 \VoceIndice{666}{331}{page47}{07}{Positive coefficients}{47}
 \VoceIndice{666}{404}{page49}{08}{The selected run}{49}
 \end{PaginaACQ}
-\LectureNote{How can the projection check the fitted coefficient?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 08, Part III, pages 35–50.}
+\LectureNote{On slide 45 replace both slopes by zero while keeping both growth factors positive. Compare the stationary point with the minimiser on the annual search interval.}{The numerator $C$ becomes zero and $B$ stays positive. The unconstrained minimum is at zero. The lower bound forces the annual estimate to $0.1$ per year.}{Module 08, Part III, pages 35–50.}
 \end{frame}
 
 % SLIDE [index4]
@@ -1358,14 +1358,14 @@
 \begin{PaginaACQ}
 \VoceIndice{51}{185}{page51}{01}{The generating law}{51}
 \VoceIndice{51}{258}{page53}{02}{The training record}{53}
-\VoceIndice{51}{331}{page55}{03}{Fresh dates}{55}
+\VoceIndice{51}{331}{page55}{03}{Reserved dates}{55}
 \VoceIndice{51}{404}{page57}{04}{A slope check}{57}
 \VoceIndice{666}{185}{page59}{05}{Splitting the error}{59}
-\VoceIndice{666}{258}{page61}{06}{Forecast intervals}{61}
+\VoceIndice{666}{258}{page61}{06}{Beyond the last count}{61}
 \VoceIndice{666}{331}{page63}{07}{Omitting a census}{63}
 \VoceIndice{666}{404}{page66}{08}{Sources of variation}{66}
 \end{PaginaACQ}
-\LectureNote{Which quantities were unavailable during training?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 08, Part IV, pages 51–67.}
+\LectureNote{Compare the prediction at year two from the joint fit and the fit omitting that date. State which one tests the ability to predict a missing census.}{The full fit gives about $428.10$ fish. The reduced fit gives $421.75$. Only the second prediction excluded the count 432 from its loss.}{Module 08, Part IV, pages 51–67.}
 \end{frame}
 
 % SLIDE [index5]
@@ -1376,14 +1376,14 @@
 \begin{PaginaACQ}
 \VoceIndice{51}{185}{page68}{01}{Two weekly habitats}{68}
 \VoceIndice{51}{258}{page70}{02}{A family of rates}{70}
-\VoceIndice{51}{331}{page72}{03}{A third annual reading}{72}
+\VoceIndice{51}{331}{page72}{03}{Three annual capacities}{72}
 \VoceIndice{51}{404}{page74}{04}{The Essex series}{74}
 \VoceIndice{666}{185}{page76}{05}{A sign test}{76}
 \VoceIndice{666}{258}{page78}{06}{A wider interval}{78}
 \VoceIndice{666}{331}{page80}{07}{Unused register dates}{80}
 \VoceIndice{666}{404}{page82}{08}{The next measurement}{82}
 \end{PaginaACQ}
-\LectureNote{When does a fitted capacity lose its physical meaning?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 08, Part V, pages 68–83.}
+\LectureNote{Apply the sign test of slide 78 to the five-year and ten-year triples. Identify the different roles played by the 1821 count.}{In the early triple 1821 is the last observation. In the ten-year triple it is the middle one. The wider spacing gives decreasing multipliers and a positive fitted capacity.}{Module 08, Part V, pages 68–83.}
 \end{frame}
 
 % SLIDE [index6]
@@ -1394,22 +1394,22 @@
 \begin{PaginaACQ}
 \VoceIndice{51}{185}{page84}{01}{The log-odds derivative}{84}
 \VoceIndice{51}{242}{page85}{02}{Two later readings}{85}
-\VoceIndice{51}{299}{page86}{03}{Two missing individuals}{86}
+\VoceIndice{51}{299}{page86}{03}{A revised week-two count}{86}
 \VoceIndice{51}{356}{page87}{04}{The effect of one individual}{87}
 \VoceIndice{51}{413}{page88}{05}{Three slopes through one point}{88}
 \VoceIndice{51}{470}{page89}{06}{A missing middle count}{89}
-\VoceIndice{51}{527}{page90}{07}{Precision weights}{90}
+\VoceIndice{51}{527}{page90}{07}{Weighting by variance}{90}
 \VoceIndice{51}{584}{page91}{08}{A clock error}{91}
 \VoceIndice{666}{185}{page92}{09}{One altered reading}{92}
 \VoceIndice{666}{242}{page93}{10}{Two slope readings}{93}
-\VoceIndice{666}{299}{page94}{11}{Opening the reference}{94}
+\VoceIndice{666}{299}{page94}{11}{Two differences at year two}{94}
 \VoceIndice{666}{356}{page95}{12}{Units of a residual}{95}
 \VoceIndice{666}{413}{page96}{13}{Two sources of error}{96}
 \VoceIndice{666}{470}{page97}{14}{A withheld observation}{97}
 \VoceIndice{666}{527}{page98}{15}{An unknown habitat}{98}
 \VoceIndice{666}{584}{page99}{16}{A second sign test}{99}
 \end{PaginaACQ}
-\LectureNote{Which check could reveal a wrong sign or a wrong time scale?}{Select a title to revisit the calculation. Ask for a prediction with units before opening the corresponding exercise.}{Module 08, Part VI, pages 84–99.}
+\LectureNote{Exercises 25 and 29 use the same predicted and reference stocks at year two. Compare the intermediate quantities used to split the error.}{Exercise 25 inserts the observation of 432. Exercise 29 inserts the exact solution at the estimated rate. Both give $1.358223$ fish with the printed stocks.}{Module 08, Part VI, pages 84–99.}
 \end{frame}
 \renewcommand{\ParteCorrente}{READING GUIDE}\renewcommand{\NomeParte}{Lake}\renewcommand{\IndiceParte}{page3}
 \pdfbookmark[1]{Readings and source examples}{readings}
@@ -1426,8 +1426,8 @@
 \SourceRow{562}{Lab}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/08/Laboratorio/README.md}{Module 08, stored coefficients and numerical experiments}}{64}{Slide 64}
 \Scrivi{52}{609}{19.5}{secondario}{Select a title for the source or a page number for the example. Further references appear in the teaching notes.}
 \end{PaginaACQ}
-\LectureNote{The weekly example comes from Lecture 13. The annual study follows the AMM logistic experiment. The deletion tests, error decomposition and comparisons in log odds extend it.}
-{The Essex registers are historical. The two logistic interpolations are reconstructions using different subsets. The comparison requires the register column.}
+\LectureNote{The weekly inverse experiment in Lecture 13 reports 79.99737434 individuals at week four. The earlier forward experiment in Lecture 12 reports 79.997560. Only the inverse fit estimates the weekly rate.}
+{In the Essex table use the register column for fitting and the published formula column for comparison. The reconstructions on slides 77 and 79 use different subsets of the register.}
 {Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, fifth edition, section 2.1. The exercise numbers refer to the present booklet.}
 \end{frame}
 \end{document}

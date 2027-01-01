@@ -8,9 +8,10 @@ const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e
 let active=topics[0],mode='All';
 function list(){
  const q=byId('search').value.toLowerCase().trim();
+ const numbered=/^exercise\s+(\d+)$/.exec(q);
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
-   &&[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question,t.answer].join(' ').toLowerCase().includes(q));
+   &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
@@ -28,13 +29,22 @@ function refresh(){
  byId('next').href=route(order[(i+1)%order.length]);
  byId('prev').href=route(order[(i+order.length-1)%order.length]);
 }
+function problemFigure(){
+ const problem=active.group===6;
+ const reveal=byId('reveal');
+ const hide=problem&&!reveal.open;
+ byId('figure').parentElement.hidden=hide;
+ reveal.querySelector('summary').textContent=problem?'Worked answer and diagram':'Worked answer';
+ byId('study').classList.toggle('attempt',hide);
+}
+byId('reveal').addEventListener('toggle',problemFigure);
 function show(scroll){
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  active=topics.find(t=>t.id===key)||topics[0];
  const t=active;
  byId('code').textContent=t.id+'   /   '+t.tag.toUpperCase();
- byId('question').textContent=t.question;byId('reveal').open=false;
+ byId('question').textContent=t.question;byId('reveal').open=false;problemFigure();
  byId('answer').textContent=t.answer;
  byId('figure').src='sito/figures/'+t.id+'.svg';byId('figure').alt='Diagram for '+t.title+' from slide '+t.figure;
  byId('caption').textContent=t.title+' · '+t.figure;
@@ -569,7 +579,14 @@ const lines=controls(['y1','y2','y3'],()=>{
  const rate=ts.reduce((s,t)=>s+t*t*infer(t,ns[t]),0)/14;
  const mid=Math.sqrt(odds(ns[1])*odds(ns[3])),n=600*mid/(1+mid);
  rows('lines',ts.map(t=>[t,fmt(odds(ns[t]),4),fmt(infer(t,ns[t]),6),fmt(stock(t,rate),2),fmt(stock(t,rate)-ns[t],2)]));
- say('slope','Common slope '+fmt(rate,6)+' per year. The outer dates alone predict '+fmt(n,2)+' fish in year two. This is '+fmt(n-ns[2],2)+' fish relative to the second count.');
+ const free=(Math.log(odds(ns[3]))-Math.log(odds(ns[1])))/2;
+ const fixed=(infer(1,ns[1])+9*infer(3,ns[3]))/10;
+ const initialOdds=odds(ns[1])*Math.exp(-free);
+ say('slope','With all three counts and the initial stock fixed, the slope is '+fmt(rate,6)+' per year. The fitted stock at year two is '+fmt(stock(2,rate),2)+' fish.');
+ rows('middle',[
+   ['Free',fmt(600*initialOdds/(1+initialOdds),2),fmt(free,6),fmt(n,2),fmt(n-ns[2],2)],
+   ['Fixed','150.00',fmt(fixed,6),fmt(stock(2,fixed),2),fmt(stock(2,fixed)-ns[2],2)]
+ ]);
 });
 byId('defaults').onclick=()=>{for(const t of [1,2,3])byId('y'+t).value=record[t];lines()};
 controls(['v1','v2','tryRate'],()=>{
@@ -589,7 +606,8 @@ const selected=()=>runs[byId('case').value].find(row=>row.seed===val('seed'));
 function forecast(){
  const t=val('date'),{p,r,seed}=selected(),n=600*model(t,p)[0],f=stock(t,r),ref=stock(t,1);
  rows('split',[['Network, seed '+seed,fmt(n,5)],['Law at fitted rate',fmt(f,5)],['Generating curve',fmt(ref,5)]]);
- let inside=t>4?'Beyond the equation interval.':t>3?'After the last scheduled census and inside the equation interval.':'Inside the first three years.';
+ const fit=byId('case').value,last=fit==='omit3'?2:fit==='forward'?0:3;
+ const inside=t>4?'Beyond the equation interval.':last===0?'Only the initial stock enters the forward fit.':t>last?'After the last retained count at year '+last+' and inside the equation interval.':'Within the interval of retained counts.';
  say('decomp',inside+' Curve effect '+fmt(n-f,6)+' fish. Rate effect '+fmt(f-ref,6)+' fish. Total '+fmt(n-ref,6)+' fish.');
 }
 function evaluate(){
@@ -609,15 +627,17 @@ function evaluate(){
   const t=(k+.5)/100,[u,v]=model(t,p);
   res.push(v-r*u*(1-u));errors.push(Math.abs(600*u-stock(t,1)));
  }
- const peak=Math.max(...errors);
- say('metrics','Generating rate 1 per year. Seed '+seed+'. On 400 independent dates the maximum absolute stock error is '+(peak<1e-10?'below 1e−10 fish':fmt(peak,6)+' fish at year '+fmt((errors.indexOf(peak)+.5)/100))+'. RMS stock error '+Math.sqrt(ms(errors)).toExponential(5)+' fish. RMS residual '+Math.sqrt(ms(res)).toExponential(5)+' per year.');
+ const peak=Math.max(...errors),abs=res.map(Math.abs),high=Math.max(...abs);
+ say('metrics','Generating rate 1 per year. Seed '+seed+'. On 400 reserved dates the maximum absolute stock error is '+(peak<1e-10?'below 1e−10 fish':fmt(peak,6)+' fish at year '+fmt((errors.indexOf(peak)+.5)/100))+'. RMS stock error '+Math.sqrt(ms(errors)).toExponential(5)+' fish. RMS residual '+Math.sqrt(ms(res)).toExponential(5)+' per year. Largest absolute residual '+(high<1e-10?'below 1e−10 per year':fmt(high,7)+' per year at year '+fmt((abs.indexOf(high)+.5)/100))+'.');
  forecast();
 }
 function choose(){
  const data=runs[byId('case').value],stop=['Limit','Gradient','Cost','Step','Both'];
  rows('ranking',data.map(x=>[x.seed,x.cost.toExponential(4),fmt(x.r,6),x.n,stop[x.status]]));
  byId('seed').replaceChildren(...data.map(x=>new Option(x.seed,x.seed)));
- say('budget','Seed '+data[0].seed+' has the lowest recorded loss. Runs reaching the evaluation limit include '+(data.filter(x=>!x.status).map(x=>'seed '+x.seed).join(', ')||'none')+'.');
+ const limits=data.filter(x=>!x.status);
+ const message=limits.length===data.length?'All five runs reached the evaluation limit. Their errors describe the fits at that limit.':limits.length?'Runs at the limit include '+limits.map(x=>'seed '+x.seed).join(', ')+'.':'All five runs met a stopping tolerance.';
+ say('budget','Seed '+data[0].seed+' has the lowest recorded loss. '+message);
  evaluate();
 }
 byId('case').oninput=choose;
@@ -634,7 +654,7 @@ function historyFit(){
  const h=val('spacing'),ys=[1811,1811+h,1811+2*h],[a,b,c]=ys.map(t=>1/registers[t]);
  const q=(c-b)/(b-a),K=(1-q)/(b-q*a),r=-Math.log(q)/h,valid=q>0&&q<1&&K>registers[ys[2]]&&Number.isFinite(K);
  const last=ys[2];
- say('historyResult','Dates '+ys.join(', ')+'. Ratio '+fmt(q,6)+'. Implied capacity '+fmt(K,2)+' people and rate '+fmt(r,6)+' per year. '+(valid?'Admissible fit. Unused dates after the last fitted year amount to '+(1831-last)+'.':'Inadmissible fit. Inspect the signs of both capacity and rate.'));
+ say('historyResult','Dates '+ys.join(', ')+'. Ratio '+fmt(q,6)+'. Implied capacity '+fmt(K,2)+' people and rate '+fmt(r,6)+' per year. '+(valid?'Admissible fit. Of 18 unused dates, '+(last-1813)+' fall between fitted years and '+(1831-last)+' follow the last fitted year.':'Inadmissible fit. Inspect the signs of both capacity and rate.'));
  rows('old',Object.entries(registers).map(([key,n])=>{
   const year=Number(key),pred=valid?stock(year-1811,r,K,registers[1811]):0;
   return [year,ys.includes(year)?'Used':year>last?'Later':'Inside',n,valid?fmt(pred,1):'—',valid?fmt(pred-n,1):'—'];
