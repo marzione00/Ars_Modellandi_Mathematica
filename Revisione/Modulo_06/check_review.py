@@ -25,14 +25,14 @@ def addresses(page):
 
 
 def coverage():
-    pages=(here/'pages.md').read_text(encoding='utf-8')
+    pages=(here.parent/'E06/pages.md').read_text(encoding='utf-8')
     claims=re.findall(r'^\| (\d+) \|',pages,re.M)
     assert list(map(int,claims))==list(range(1,107))+list(range(1,23))
     catalogue=read(root/'Corso/catalogo.js')[5]
     topics=json.loads((unit/'sito/topics.json').read_text())
     export=(unit/'sito/topics.js').read_text().split(' = ',1)[1]
     assert json.JSONDecoder().raw_decode(export)[0]==topics and len(topics)==56
-    register=(here/'topics.md').read_text()
+    register=(here.parent/'E06/topics.md').read_text()
     directory=(docs/'README.md').read_text()
     for i,slide in enumerate(catalogue['slides'],1):
         title=slide if isinstance(slide,str) else slide[0]
@@ -44,6 +44,7 @@ def coverage():
         assert t['question'].strip() and t['question'].count('|')%2==0,key
         assert f"{public}Corso/06/index.html#lezione/{key}) | {t['range']} | {t['figure']} | E{n} |" in register
         assert t['question'].replace('|',r'\|') in register
+        assert t['answer'].replace('|',r'\|') in register
         for slide in catalogue['slides'][t['page']-1:t['end']]:
             assert slide[1:]==[t['id'],t['title']],(key,slide)
         line=next(s for s in directory.splitlines() if s.startswith('| ['+key+']'))
@@ -63,10 +64,12 @@ def coverage():
 def sources():
     tex=(unit/'Sorgenti/Modulo_06_en.tex').read_text()
     frames=re.findall(r'\\begin{frame}.*?\\end{frame}',tex,re.S)
+    assert 'Euler Steps, Error and Stability' not in tex
+    assert len(re.findall(r'Euler Steps and Stability\}, Lecture 11, pp?\.',tex))==43
     with fitz.open(docs/'Modulo_06_notes_en.pdf') as notes:
         assert len(frames)==len(notes)==106
         for start,end,folder,num,target in [
-            (13,13,'','02',23),(49,50,'Corso/05/','05',85),
+            (13,13,'','02',23),(53,53,'Corso/04/','04',88),(49,50,'Corso/05/','05',85),
             (51,54,'Corso/05/','05',75),(55,56,'Corso/05/','05',79),
             (59,62,'Corso/04/','04',79)]:
             path=folder+f'Slide/Modulo_{num}/Modulo_{num}_en.pdf'
@@ -97,11 +100,15 @@ def sources():
         assert r'\Grafico{'+text[0]+'}' in frame
         text=text[2:]
         assert len(text)==7 and all(x in frame for x in text[:5]),(i,n)
+        assert frame.count(text[4])==1,n
         assert f'Exercise {n}, lecture slide {text[5]}.' in frame
 
 def teaching():
     plan=read(guide/'meetings.js')[10]
     sheet=read(guide/'workbook.js')[10]
+    assert not any(block[3] for block in plan["blocks"])
+    assert {87,91} <= {p for block in plan["blocks"] for p in block[2]}
+    assert [p['value'] for p in read(guide/'revision.js')['W11']['parts']]==[340,292]
     assert plan['m']==6 and sum(b[0] for b in plan['blocks'])==120
     assert sheet['page']==37 and 'computed minus exact' in sheet['given']
     assert 'opposite order' not in plan['answer']

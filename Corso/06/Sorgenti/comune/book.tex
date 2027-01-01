@@ -81,13 +81,13 @@
 \headrow{EULER’S METHOD}
 \SectionTitle{\kind}
 {\large Euler’s method, error and stability\par}\vspace{14pt}
-\ifanswers Use the same page as the student edition. Each solution includes a calculation, a likely error and a separate check. Ask for the time unit and the reporting date before comparing two entries.
+\ifanswers Page numbers match the student edition. Each solution includes a calculation, a likely error and a separate check. Ask for the time unit and the reporting date before comparing two entries.
 \else
 Write the time and the state in separate columns. Keep full precision in the recurrence. State the sign of the error you report and label axes with units. The grid beside each problem is available for a sketch or table.
 \fi\par
 \vspace{19pt}\lead{Problem class}
-Begin with the first tangent in \E{3} and the ledger in \E{5}. Advance the clock in \E{7} and compare the grids in \E{8}. Predict the two-cycle in \E{11}, find the decay interval in \E{12} and try the implicit step in \E{16}.\par\medskip
-Trace the second error in \E{18}, estimate the order in \E{20} and correct the slope in \E{22}. Test the two tanks in \E{25}. Use \E{28} and \E{29} to relate a complex mode to spring energy. Finish with the biological delay in \E{31}, the special endpoint in \E{34} and the five observations in \E{38}.\par
+Begin with the first tangent in \E{3} and the annual increments in \E{5}. Update both arguments of the rate in \E{7} and compare the grids in \E{8}. Predict the two-cycle in \E{11}, find the decay interval in \E{12} and try the implicit step in \E{16}.\par\medskip
+Trace the second error in \E{18}, estimate the order in \E{20} and correct the slope in \E{22}. Test the two tanks in \E{25}. Use \E{28} and \E{29} to relate a complex mode to spring energy. Finish with the biological delay in \E{31}, the two reporting dates in \E{34} and the five observations in \E{38}.\par
 \vspace{18pt}\lead{Find a problem}
 \entry{1}{01–08}{The first tangent and common reporting dates}
 \entry{9}{09–16}{Decay, oscillation, positivity and backward Euler}
@@ -95,7 +95,7 @@ Trace the second error in \E{18}, estimate the order in \E{20} and correct the s
 \entry{25}{25–32}{Two tanks, a free spring and ecological cycles}
 \entry{33}{33–40}{Logistic growth, slope error and residuals}
 \vspace{12pt}\lead{The original lake}
-Throughout the first three parts the original lake has annual inflow 120, loss coefficient 0.4 per year and initial stock 100. Use these values when an exercise refers back to the lake.
+The first lake starts at 100 fish with inflow 120 per year and loss coefficient 0.4 per year. Exercise \E{12} changes both rates and retains the equilibrium. Exercise \E{14} uses a second lake and measures time in weeks.
 \vfill{\small\color{dimline}Select a number to open the corresponding exercise. Population counts are illustrative expectations.}\par
 \footrow
 \hypertarget{reference}{}\pdfbookmark[0]{Reference sheet}{guide}
@@ -112,14 +112,14 @@ For $N'=a-bN$ with $a,b>0$ put $K=a/b$. The exact and approximate deviations sat
 \[
  N(t+h)-K=e^{-bh}(N(t)-K),\qquad Y_{j+1}-K=(1-bh)(Y_j-K).
 \]
-Test the sign and the magnitude separately. For a complex mode use $|1+h\lambda|$.\par\vspace{10pt}
+The sign of $1-bh$ determines the side of $K$. Its magnitude controls the distance. For a complex mode use $|1+h\lambda|$.\par\vspace{10pt}
 \lead{3\quad Distinguish the two errors}
-Use computed minus exact. The local defect $d_{j+1}=y(t_j)+h f(t_j,y(t_j))-y(t_{j+1})$ starts at the true state. For the lake $e_j=Y_j-N(t_j)$ satisfies
+Use computed minus exact. Lecture 11, p. 13, reverses the subtraction. The local defect $d_{j+1}=y(t_j)+h f(t_j,y(t_j))-y(t_{j+1})$ starts at the true state. For the lake $e_j=Y_j-N(t_j)$ satisfies
 \[
  e_{j+1}=(1-bh)e_j+d_{j+1}.
 \]
 For nonzero absolute errors at a common time estimate the order by $\log_2(E(h)/E(h/2))$.\par\vspace{10pt}
-\lead{4\quad Keep the update rule visible}
+\lead{4\quad Identify the state used for each slope}
 Use the old state for every component of a forward step. Energy ratios require $E_0>0$. In Heun’s method predict $P=Y_j+hk_1$ with $k_1=f(t_j,Y_j)$, then average the two rates.
 \[
  Y_{j+1}=Y_j+\frac{h}{2}\big(k_1+f(t_j+h,P)\big).

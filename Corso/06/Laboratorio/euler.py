@@ -65,7 +65,7 @@ def save_records():
 
 
 def first_steps():
-    print('Exercises 01-16. Annual lake and the four clocks')
+    print('Exercises 01-16. First lake, four step sizes')
     for h in (1, 4, 5, 6):
         vals = euler(balance, 100, h, 12//h)
         print(f'h = {h}  q = {1-.4*h:.1f}  ', ' '.join(f'{v:g}' for v in vals))
@@ -106,6 +106,9 @@ def order():
     for h in (1, 4):
         for row in error_budget(h, 2):
             print('%4d %11.5f %11.5f %14.5f' % row)
+    restart = lake(1)+balance(1,lake(1))
+    close(restart, 300-120*exp(-.4))
+    close(228-restart, .6*(180-lake(1)))
     close(228-lake(2), .6*(180-lake(1)) + lake(1)+balance(1,lake(1))-lake(2))
     pulse = lambda t:120 if t < 1.5 else 0
     close(sum((b-a)*pulse(a) for a,b in [(0,1),(1,1.5),(1.5,2)]),180)
@@ -170,6 +173,16 @@ def residual(t, squared=False):
     return a*(1-a)+dw-(a+w)*(1-a-w)
 
 
+def returns(start):
+    """Two updates at derivative −1. The elapsed times are ten and four years."""
+    linear = euler(lambda t, y: .4*(1-y), start, 5, 2)
+    logistic = euler(lambda t, y: y*(1-y), start, 2, 2)
+    d = start - 1
+    close(linear[-1], start)
+    close(logistic[-1]-1, d*(1-8*d*d*(1+d)))
+    return linear, logistic
+
+
 def logistic():
     print('Exercises 33-40. Weekly stock at weeks two and four')
     for j in range(6):
@@ -185,6 +198,13 @@ def logistic():
         peak=max(600*abs(polygon(t)-exact(t)) for t in ((j+.5)/100 for j in range(400)))
         close(peak,target,1e-6)
         print(f'{h:.3f} {600*(v[-1]-exact(4)):.6f} {peak:.6f}')
+    print('Two updates from 0.8 of equilibrium, first lake and annual logistic model')
+    for values in returns(.8):
+        print(' '.join(f'{v:.5f}' for v in values))
+    for j in range(80, 121):
+        linear, annual = returns(j/100)
+        if j != 100:
+            assert abs(annual[-1]-1) < abs(annual[0]-1)
     for squared in (False,True):
         annual=max(abs(residual(i,squared)) for i in range(5))
         close(annual,0 if squared else .032*pi)

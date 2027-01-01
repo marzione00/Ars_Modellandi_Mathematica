@@ -1,0 +1,16 @@
+area,file,location,code,excerpt,decision
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the lecturer on the cover.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p106/body,repeat,Further references appear in the teaching notes.,The source table links to both a reading and a lecture page.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p106/body,repeat,Select a title for the source or a page number for the example.,The source table links to both a reading and a lecture page.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p106/note,repeat,The exercise numbers refer to the present booklet.,Identify the exercise numbering of this edition.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p35/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p36/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p37/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p38/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p39/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p40/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p41/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p42/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p43/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/Modulo_06_en.tex,p44/note,repeat,"Driscoll and Braun, Euler’s method, local and global error.",Keep the direct reading link and its authors on each note about one-step and accumulated errors.
+M06,Corso/06/Sorgenti/comune/book.tex,L32,repeat,Based on lectures and exercises by Marzio De Corato,Preserve the attribution in the booklet metadata.

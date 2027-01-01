@@ -26,7 +26,9 @@ with sync_playwright() as pw:
     assert page.evaluate('list().length===0')
     page.fill('#search','')
     print("Opening the study questions")
-    board=page.evaluate("""async () => {
+    for width in (320,390,768,1280):
+      page.set_viewport_size({'width':width,'height':820})
+      board=page.evaluate("""async () => {
       let n=0;
       for(const t of topics){
         history.replaceState(null,'',route(t));show(false);
@@ -35,20 +37,36 @@ with sync_playwright() as pw:
         if(fig.naturalWidth!==184 || fig.naturalHeight!==151 || details.open ||
            fig.parentElement.hidden!==(t.group===6))throw Error(t.id);
         details.open=true; problemFigure();
-        if(!fig.offsetWidth || document.documentElement.scrollWidth>320)throw Error(t.id+' overflow');
+        if(!fig.offsetWidth || document.documentElement.scrollWidth>innerWidth)throw Error(t.id+' overflow');
         if(t.group===6)n++;
       }
       return n;
     }""")
-    assert board==16
+      assert board==16
+    page.set_viewport_size({'width':320,'height':820})
     page.locator('#secondLake > summary').click()
     page.locator('#secondLake details > summary').click()
     assert page.locator('#secondRows tr').all_text_contents()==['0.5649.53125+1.02486','1.5242.50000-6.00639']
+    page.locator('#boundary > summary').click()
+    pairs=page.evaluate('''() => {
+      for(let j=80;j<=120;j++){
+        const s=byId('startFraction'), d=j/100-1;
+        s.value=j/100;
+        s.dispatchEvent(new Event('input'));
+        const value=(i,k)=>Number(byId('returnRows').rows[i].cells[k+1].textContent);
+        const exact=[[1+d,1-d,1+d],[1+d,1-d-2*d*d,1+d-8*d**3*(1+d)]];
+        for(let i=0;i<2;i++)for(let k=0;k<3;k++){
+          if(Math.abs(value(i,k)-exact[i][k])>5.001e-6)throw Error([i,j,k]);
+        }
+        if(document.documentElement.scrollWidth>innerWidth)throw Error('return rows overflow');
+      }
+      return 41;
+    }''')
     print("Checking the seven experiments")
     counts=page.evaluate("""() => {
       const num=(id,row,col)=>Number(byId(id+'Rows').rows[row].cells[col].textContent);
       const eq=(x,y,n)=>{if(!(Math.abs(x-y)<=.5001*10**(-n)))throw Error([x,y,n])};
-      const check=()=>{if(document.documentElement.scrollWidth>320)throw Error('overflow')};
+      const check=()=>{if(document.documentElement.scrollWidth>innerWidth)throw Error('overflow')};
       const vals=id=>Array.from(byId(id).options,o=>o.value);
       const count=[0,0,0,0,0,0,0];
       for(const h of [1,4,5,6]){
@@ -107,6 +125,11 @@ with sync_playwright() as pw:
       }
       return count;
     }""")
+    for anchor in ('boundary','secondLake'):
+        page.evaluate('(id)=>{byId(id).open=false}',anchor)
+        page.goto((unit/'index.html').as_uri()+'#'+anchor)
+        page.wait_for_function("(id)=>byId(id).open",arg=anchor)
+        assert page.locator('#'+anchor+' > p').first.is_visible()
     assert not errors,errors
-    print('56 topics, 16 delayed diagrams, experiment cases', counts)
+    print('56 topics at four widths, 16 delayed diagrams, 41 paired returns, experiment cases', counts)
     browser.close()

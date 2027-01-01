@@ -1,4 +1,4 @@
-Exercises 01-16. Annual lake and the four clocks
+Exercises 01-16. First lake, four step sizes
 h = 1  q = 0.6   100 180 228 256.8 274.08 284.448 290.669 294.401 296.641 297.984 298.791 299.274 299.565
 h = 4  q = -0.6   100 420 228 343.2
 h = 5  q = -1.0   100 500 100
@@ -37,6 +37,9 @@ Unit annual rate. Errors in fish at year four and on 400 independent midpoints
 0.500 10.740565 11.525594
 0.250 5.122695 5.648697
 0.125 2.512512 2.773319
+Two updates from 0.8 of equilibrium, first lake and annual logistic model
+0.80000 1.20000 0.80000
+0.80000 1.12000 0.85120
 Squared sine False, grid 20, mean squared residual 0.005009616
 Squared sine False, grid 400, mean squared residual 0.005021890
 Squared sine True, grid 20, mean squared residual 0.001968405

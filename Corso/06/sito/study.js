@@ -39,6 +39,11 @@ function problemFigure(){
 }
 byId('reveal').addEventListener('toggle',problemFigure);
 function show(scroll){
+ if(location.hash==='#boundary'||location.hash==='#secondLake'){
+   const lab=byId(location.hash.slice(1));
+   lab.open=true;
+   if(!scroll)requestAnimationFrame(()=>lab.scrollIntoView());
+ }
  const key=location.hash.replace('#lezione/','');
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  active=topics.find(t=>t.id===key)||topics[0];
@@ -75,7 +80,7 @@ function rows(id,data){
 const lake=t=>300-200*Math.exp(-.4*t);
 const signed=(x,d=4)=>(x>0?'+':'')+fmt(x,d);
 function clocks(h){
- const q=1-.4*h, meaning={1:'The stock stays below 300.',4:'The crossings shrink with time.',5:'The cycle repeats after ten years.',6:'At year twelve the estimate becomes negative.'};
+ const q=1-.4*h, meaning={1:'The stock stays below 300.',4:'The gap shrinks and changes sign at every step.',5:'The cycle repeats after ten years.',6:'At year twelve the estimate becomes negative.'};
  const drawing={1:'step-1',4:'N6.10',5:'step-5',6:'N6.11'};
  byId('lakePic').src='sito/figures/'+drawing[h]+'.svg';byId('lakePic').alt='Lake with step '+h+'. '+meaning[h];
  for(const button of document.querySelectorAll('button[data-step]'))button.setAttribute('aria-pressed',String(Number(button.dataset.step)===h));
@@ -100,7 +105,7 @@ function tanks(){
  const h=val('tankH'),x=8-.6*h,y=10-x,z=2+.1*h*(x-2),exact=5+3*Math.exp(-.2*h);
  say('minutes',fmt(h,1));
  rows('massRows',[['Exact',exact,10-exact],['Together',x,y],['Overwritten',x,z]].map(([k,a,b])=>[k,fmt(a,4),fmt(b,4),fmt(a+b,4)]));
- say('massNote','The overwrite loses '+fmt(10-x-z,4)+' grams. The simultaneous step multiplies the difference by '+fmt(1-.2*h,2)+'.');
+ say('massNote','Updating A first loses '+fmt(10-x-z,4)+' grams. Reversing the faulty assignment order adds the same mass. The simultaneous step multiplies the difference by '+fmt(1-.2*h,2)+'.');
 }
 function spring(){
  const h=val('springH'),n=Math.round(5/h);let x=1,v=0,a=1,b=0;
@@ -136,7 +141,16 @@ function logistic(){
   const t=(j+.5)/100,i=Math.floor(t/h),approx=c[i]+(t/h-i)*(c[i+1]-c[i]);
   peak=Math.max(peak,600*Math.abs(approx-1/(1+3*Math.exp(-t))));
  }
- say('annual','For the annual model the absolute error at year four is '+fmt(600*Math.abs(c.at(-1)-1/(1+3*Math.exp(-4))),6)+' fish. The largest error on 400 test midpoints is '+fmt(peak,6)+' fish.');
+ say('annual','For the annual model the absolute error at year four is '+fmt(600*Math.abs(c.at(-1)-1/(1+3*Math.exp(-4))),6)+' fish. The largest absolute error of the interpolated polygon on 400 test midpoints is '+fmt(peak,6)+' fish.');
+}
+function twoSteps(){
+ const x=val('startFraction');
+ const linear=y=>2-y, logistic=y=>y+2*y*(1-y);
+ say('fraction',fmt(x,2));
+ rows('returnRows',[['Linear · 5 yr',linear],['Logistic · 2 yr',logistic]].map(([k,f])=>[k,fmt(x,2),fmt(f(x),4),fmt(f(f(x)),5)]));
+ const d=Math.abs(x-1), final=Math.abs(logistic(logistic(x))-1);
+ say('returnNote',d===0?'Both runs stay at equilibrium. Move the starting fraction to test a perturbation.':
+ 'The linear model returns to its starting fraction after ten years. In the logistic model the distance from one falls from '+fmt(d,5)+' to '+fmt(final,5)+' in four years.');
 }
 function trial(){
  const mode=byId('wave').value;
@@ -157,7 +171,7 @@ function trial(){
  const init=(measure(0)[0]/600)**2;
  say('initial','Squared initial error '+fmt(init,5)+'. Adding the mean squared residual at 20 midpoints gives '+fmt(init+score,8)+'.');
 }
-for(const [f,keys] of [[refinement,['refStep']],[tanks,['tankH']],[spring,['springH']],[delayed,['tau','resolution']],[logistic,['logH']],[trial,['wave']]]){
+for(const [f,keys] of [[refinement,['refStep']],[tanks,['tankH']],[spring,['springH']],[delayed,['tau','resolution']],[logistic,['logH']],[twoSteps,['startFraction']],[trial,['wave']]]){
  for(const key of keys)byId(key).addEventListener('input',f);
  f();
 }

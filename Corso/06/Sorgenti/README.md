@@ -16,8 +16,8 @@ The build copies the source tree to a temporary directory, runs three lecture pa
 | --- | --- |
 | [Modulo_06_en.tex](Modulo_06_en.tex) | Lecture and instructor notes. Edit both in the same frame. |
 | [comune/grafici.tex](comune/grafici.tex) | Shared command for placing a named TikZ diagram. |
-| [comune/steps.tex](comune/steps.tex) | Eighty-one vector diagrams and tables. |
-| [euler_figures.py](euler_figures.py) | Optional source for the new diagrams. Running this overwrites the preceding file. |
+| [comune/steps.tex](comune/steps.tex) | 84 vector diagrams and tables. |
+| [euler_figures.py](euler_figures.py) | Generates all 84 drawings, including the three extra exercise tables. The command replaces `steps.tex`. |
 | [comune/marchio.tex](comune/marchio.tex) | TikZ source for the AMM mark. Its compiled PDF is included. |
 | [comune/problems.tex](comune/problems.tex) | Prompts, methods, errors, checks and cross-references shared by both booklets. |
 | [comune/book.tex](comune/book.tex) | A4 page layout, contents, reference sheet and answer switch. |
@@ -43,6 +43,6 @@ If you reorder the lecture, update the indexes, the page references in both sour
 
 Slide 20 contains four internal links to slides 21–24. Each target has a return link. Check these destinations if the sequence changes. The two extra site drawings for steps one and five are exported alongside the topic figures. Run `python3 Sorgenti/euler_figures.py` only when regenerating the TikZ source from the diagram program.
 
-The laboratory contains new implementations in Python and R. The [exercise index](../Laboratorio/README.md) maps their functions to the booklet. The numerical results are calculated from the stated models.
+The laboratory includes equivalent checks in Python and R. The [exercise index](../Laboratorio/README.md) maps their functions to the booklet. The numerical results are calculated from the stated models.
 
-The 84 TikZ drawings include separate tables for exercises 9, 12 and 19. The blue curve on slides 66–67 samples the level set through (1.2, 1) by bisection on rays from the centre. The amber line uses simultaneous Euler steps. Lecture 11, *Euler Steps and Stability*, is on PDF pp. 391–410 of the complete course. Internal pp. 7–12 cover relaxation to 50 and pp. 16–19 cover the weekly logistic law. Page 13 subtracts the numerical step from the exact state. The signed defect in this edition has the opposite sign. The earlier English AMM 02 is available at the link above.
+The 84 TikZ drawings include separate tables for exercises 9, 12 and 19. The blue curve on slides 66–67 samples the level set through (1.2, 1) by bisection on rays from the centre. The amber line uses simultaneous Euler steps. Lecture 11, *Euler Steps and Stability*, is on PDF pp. 391–410 of the complete course. Internal pp. 5–10 cover relaxation to 50. Page 11 uses a different starting fraction. The stability disc appears on p. 12, the weekly logistic example on pp. 16–18 and the differential residual on p. 19. Page 13 subtracts the numerical step from the exact state. The signed defect in this edition has the opposite sign. The earlier English AMM 02 is available at the link above.
