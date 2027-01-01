@@ -44,15 +44,6 @@ def check_study_links(course, ids, counts):
             assert f'[{key}]({SITE}#lezione/{key})' in row, (guide, key)
             for field in ('pdf', 'notes'):
                 assert f"({Path(module[field]).name}#page={lesson['start']})" in row, (guide, key, field)
-    guide_pages = {'Course_map':7, 'Teaching_guide':16, 'Student_workbook':15, 'Workbook_key':5,
-                   'Problems':3, 'Marking_guide':3, 'Revision':9, 'Revision_key':9}
-    for name, length in guide_pages.items():
-        relative = f'Corso/Guide/{name}.pdf'
-        counts[relative] = length
-        if '--pdf' in sys.argv:
-            import fitz
-            with fitz.open(ROOT/relative) as guide:
-                assert len(guide) == length, relative
     for md in ROOT.rglob('*.md'):
         for link in re.findall(r'\]\(([^)]+)\)', md.read_text(encoding='utf-8')):
             if not link.startswith(SITE):
@@ -131,13 +122,7 @@ def main():
             subprocess.run([sys.executable, str(slides/'verify.py')], check=True, cwd=unit)
     subprocess.run([sys.executable,str(ROOT/'strumenti/check_guide.py'),*sys.argv[1:]],check=True)
     subprocess.run([sys.executable,str(ROOT/'Revisione/E00/audit.py'),'--check'],check=True)
-    check_study_links(course, ids, counts)
-    print(f"{len(revised)} revised modules with {sum(len(m['slides']) for m in revised)} slides.")
-    assert ids == set(questions)
-    assert all(len(q) == 2 and all(q) for q in questions.values())
-    for r in course['readings']:
-        assert 1 <= r['page'] <= len(next(m for m in course['modules'] if m['id']==r.get('module',2))['titles'])
-        assert r['url'].startswith('https://')
+    # Use one page count for both published and relative guide links.
     guide_pages = {'Course_map':7, 'Teaching_guide':16, 'Student_workbook':15, 'Workbook_key':5,
                    'Problems':3, 'Marking_guide':3, 'Revision':9, 'Revision_key':9}
     for name, length in guide_pages.items():
@@ -147,6 +132,13 @@ def main():
             import fitz
             with fitz.open(ROOT/relative) as guide:
                 assert len(guide) == length, relative
+    check_study_links(course, ids, counts)
+    print(f"{len(revised)} revised modules with {sum(len(m['slides']) for m in revised)} slides.")
+    assert ids == set(questions)
+    assert all(len(q) == 2 and all(q) for q in questions.values())
+    for r in course['readings']:
+        assert 1 <= r['page'] <= len(next(m for m in course['modules'] if m['id']==r.get('module',2))['titles'])
+        assert r['url'].startswith('https://')
     for md in ROOT.rglob('*.md'):
         for url in re.findall(r'\]\(([^)]+)\)', md.read_text(encoding='utf-8')):
             if url.startswith(('https://', '#')):
