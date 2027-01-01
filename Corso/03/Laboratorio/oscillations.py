@@ -48,6 +48,13 @@ def proportional(t,n=250):
         return 280/(1+exp(z)) if z<=0 else 280*exp(-z)/(1+exp(-z))
     return 280/(-expm1(-.28*t)+(280/n)*exp(-.28*t))
 
+def assess_survey(count, bound):
+    """Fixed and proportional policies at five years from 250 fish."""
+    finite(count,bound)
+    if min(count,bound)<0:
+        raise ValueError('Use a nonnegative reading and bound.')
+    return abs(fixed(5)-count)<=bound, abs(proportional(5)-count)<=bound
+
 def slow_passage(excess):
     finite(excess)
     if excess<=0:
@@ -110,6 +117,10 @@ def check():
     print("Depletion from 150, years",round(depletion(150),6))
     print("First arrival at 350 from 250, years",round(5*log(9),6))
     print("Passage from 350 to 250 at a quota of 91, years",round(slow_passage(1),5))
+    print("Year-five reading and bound   Fixed fits   Proportional fits")
+    for reading,bound in ((280,10),(284,12),(284,13),(284,10)):
+        a,b=assess_survey(reading,bound)
+        print(f"{reading} +/- {bound}                    {str(a):12s} {b}")
     close(depletion(150),5*log(2.5))
     close(fixed(5*log(9)),350)
     close(fixed(depletion(150),150),0)
@@ -131,7 +142,7 @@ def check():
     print(f"Seedling peak {seedlings(2.5):.3f} at 2.5 months")
     for delta in (-.15,0,1e-12,.2):
         t=seedling_peak(delta)
-        print(f"Loss rate {.4+delta:.12g} per month, peak at {t:.5f} months")
+        print(f"Exit rate {.4+delta:.13g} per month, peak {seedlings(t,delta):.3f} at {t:.5f} months, arrivals {300*exp(-.4*t):.3f} and exits {(.4+delta)*seedlings(t,delta):.3f} per month")
         close((.4+delta)*seedlings(t,delta),300*exp(-.4*t))
         close((seedlings(t+h,delta)-seedlings(t-h,delta))/(2*h)+(.4+delta)*seedlings(t,delta),300*exp(-.4*t))
     print("\nOSCILLATOR   /   Position, velocity and energy after ten periods")
@@ -152,6 +163,9 @@ def check():
                 close(x,t*sin(2*t)/4)
     for n in range(11):
         close(driven(n*pi)[2],(n*pi)**2/8)
+    print("After a further quarter period, positions at 41 pi/4")
+    for nu in (1.8,2):
+        print(f"Frequency {nu:.1f}   position {driven(41*pi/4,nu)[0]:.6f}")
     close(driven(10*pi,1.8)[2],0)
     close(driven(10*pi)[1],5*pi)
     print("\nFREQUENCY SWEEP   /   Damping, peak frequency and peak amplitude")

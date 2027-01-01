@@ -10,14 +10,19 @@ time       fixed 150   fixed 250   proportional 250
 Depletion from 150, years 4.581454
 First arrival at 350 from 250, years 10.986123
 Passage from 350 to 250 at a quota of 91, years 63.67902
+Year-five reading and bound   Fixed fits   Proportional fits
+280 +/- 10                    False        True
+284 +/- 12                    True         False
+284 +/- 13                    True         True
+284 +/- 10                    False        False
 
 LIFE STAGES
 Adult maximum 230.940 at 2.7465 years
 Seedling peak 275.910 at 2.5 months
-Loss rate 0.25 per month, peak at 3.13336 months
-Loss rate 0.4 per month, peak at 2.50000 months
-Loss rate 0.400000000001 per month, peak at 2.50000 months
-Loss rate 0.6 per month, peak at 2.02733 months
+Exit rate 0.25 per month, peak 342.658 at 3.13336 months, arrivals 85.665 and exits 85.665 per month
+Exit rate 0.4 per month, peak 275.910 at 2.50000 months, arrivals 110.364 and exits 110.364 per month
+Exit rate 0.400000000001 per month, peak 275.910 at 2.50000 months, arrivals 110.364 and exits 110.364 per month
+Exit rate 0.6 per month, peak 222.222 at 2.02733 months, arrivals 133.333 and exits 133.333 per month
 
 OSCILLATOR   /   Position, velocity and energy after ten periods
  1.000000000     0.000000    -0.000000     0.000000
@@ -26,6 +31,9 @@ OSCILLATOR   /   Position, velocity and energy after ten periods
  1.999999999    -0.000000    15.707963   123.370055
  2.000000000    -0.000000    15.707963   123.370055
  2.100000000     4.878049     0.000000    47.590720
+After a further quarter period, positions at 41 pi/4
+Frequency 1.8   position 0.205835
+Frequency 2.0   position 8.050331
 
 FREQUENCY SWEEP   /   Damping, peak frequency and peak amplitude
  0.100   1.99499   2.50313

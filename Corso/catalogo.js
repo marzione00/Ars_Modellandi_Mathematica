@@ -1175,17 +1175,17 @@ window.AMM_EDITION = [
     "Two lakes with one quota"
    ],
    [
-    "How much does the starting stock matter?",
+    "Initial rates at 150 and 250 fish",
     "M4.01",
     "Two lakes with one quota"
    ],
    [
-    "Which lake are we modelling?",
+    "Two quotas at the same carrying capacity",
     "M3.49",
     "Two scales for the lake"
    ],
    [
-    "How much of potential growth is removed?",
+    "Quota as a fraction of peak recruitment",
     "M3.49",
     "Two scales for the lake"
    ],
@@ -1205,7 +1205,7 @@ window.AMM_EDITION = [
     "Two constant branches"
    ],
    [
-    "A linear equation for the difference",
+    "A linear equation for the reciprocal",
     "M4.16",
     "Two constant branches"
    ],
@@ -1220,7 +1220,7 @@ window.AMM_EDITION = [
     "A repeated equilibrium"
    ],
    [
-    "Can a solution continue past a pole?",
+    "Maximal interval at a pole",
     "M4.18",
     "A repeated equilibrium"
    ],
@@ -1270,17 +1270,17 @@ window.AMM_EDITION = [
     "The fishing threshold"
    ],
    [
-    "The clock for recovery",
+    "A stock ratio for the fixed quota",
     "M4.27",
     "The fishing threshold"
    ],
    [
-    "When will the second lake reach 350 fish?",
+    "Recovery from 250 to 350 fish",
     "M4.28",
     "Recovery and depletion times"
    ],
    [
-    "When must the first lake stop fishing?",
+    "Depletion from 150 fish",
     "M4.28",
     "Recovery and depletion times"
    ],
@@ -1290,7 +1290,7 @@ window.AMM_EDITION = [
     "A quota near its limit"
    ],
    [
-    "How long does a slow decline last?",
+    "Passage time just above the critical quota",
     "M3.50",
     "A quota near its limit"
    ],
@@ -1300,7 +1300,7 @@ window.AMM_EDITION = [
     "Comparing two fishing rules"
    ],
    [
-    "What should the next survey measure?",
+    "Stock and catch after five years",
     "M4.41",
     "Comparing two fishing rules"
    ],
@@ -1327,7 +1327,7 @@ window.AMM_EDITION = [
    [
     "Comparing the two calculations",
     "M4.31",
-    "What a square loses"
+    "Sign of the reconstructed solution"
    ],
    [
     "An invariant horizontal line",
@@ -1360,7 +1360,7 @@ window.AMM_EDITION = [
     "A forbidden diagonal"
    ],
    [
-    "Where does the inverse fail?",
+    "Vertical tangent on the excluded diagonal",
     "M4.34",
     "An implicit turning point"
    ],
@@ -1405,7 +1405,7 @@ window.AMM_EDITION = [
     "Comparing populations"
    ],
    [
-    "Changing the units of both axes",
+    "Scaling a trajectory and its initial data",
     "M4.40",
     "Choosing a substitution"
    ],
@@ -1415,7 +1415,7 @@ window.AMM_EDITION = [
     "Choosing a substitution"
    ],
    [
-    "Why do we need two initial values?",
+    "Position and velocity as initial data",
     "M3.18",
     "Euler’s exponential trial"
    ],
@@ -1445,22 +1445,22 @@ window.AMM_EDITION = [
     "Juveniles and adults"
    ],
    [
-    "When does the adult population peak?",
+    "Peak adult abundance in the cohort",
     "M3.20",
     "Juveniles and adults"
    ],
    [
-    "Seeds and seedlings with equal loss rates",
+    "Equal exit rates for seeds and seedlings",
     "M3.21",
     "Seeds and seedlings"
    ],
    [
-    "Why the solution contains a factor of time",
+    "The time factor in the seedling count",
     "M3.21",
     "Seeds and seedlings"
    ],
    [
-    "What happens when the roots merge?",
+    "A difference quotient for merging roots",
     "M3.22",
     "Repeated roots"
    ],
@@ -1505,7 +1505,7 @@ window.AMM_EDITION = [
     "A repeated negative root"
    ],
    [
-    "Approaching the origin along one direction",
+    "The limiting tangent at a repeated root",
     "M3.26",
     "A repeated negative root"
    ],
@@ -1520,7 +1520,7 @@ window.AMM_EDITION = [
     "Initial velocity and phase"
    ],
    [
-    "Which ellipse contains the motion?",
+    "Two initial states on the same energy ellipse",
     "M3.52",
     "Initial velocity and phase"
    ],
@@ -1530,12 +1530,12 @@ window.AMM_EDITION = [
     "A repeated root in a cohort"
    ],
    [
-    "When are seedlings most numerous?",
+    "Seedling peaks at two exit rates",
     "M3.53",
     "A repeated root in a cohort"
    ],
    [
-    "What changes when a force acts?",
+    "Initial data for a forced equation",
     "M3.32",
     "Particular solutions"
    ],
@@ -1545,7 +1545,7 @@ window.AMM_EDITION = [
     "Undetermined coefficients"
    ],
    [
-    "When the trial is already a solution",
+    "Multiplicity and the power of time in a trial",
     "M3.33",
     "Undetermined coefficients"
    ],
@@ -1565,7 +1565,7 @@ window.AMM_EDITION = [
     "A forced saddle"
    ],
    [
-    "Which phase portrait belongs to the model?",
+    "Phase plane of the unforced equation",
     "M3.35",
     "A forced saddle"
    ],
@@ -1585,7 +1585,7 @@ window.AMM_EDITION = [
     "An exponential input"
    ],
    [
-    "When one factor of time is insufficient",
+    "Exponential forcing at a double root",
     "M3.54",
     "A repeated forcing exponent"
    ],
@@ -1605,7 +1605,7 @@ window.AMM_EDITION = [
     "A sinusoidal input"
    ],
    [
-    "Why does the response grow?",
+    "Growth from the unstable free mode",
     "M3.38",
     "Suppressing an unstable mode"
    ],
@@ -1625,7 +1625,7 @@ window.AMM_EDITION = [
     "Pure resonance"
    ],
    [
-    "Where does the extra energy come from?",
+    "Energy at successive returns to zero",
     "M3.55",
     "Work over one period"
    ],
@@ -1650,7 +1650,7 @@ window.AMM_EDITION = [
     "Beats and damping"
    ],
    [
-    "Can six time units reveal resonance?",
+    "A six-unit record near resonance",
     "M3.56",
     "Frequency and observation time"
    ],
@@ -1680,7 +1680,7 @@ window.AMM_EDITION = [
     "The inventory envelope"
    ],
    [
-    "When is the first shortage largest?",
+    "Time and depth of the first shortage",
     "M3.30",
     "Inventory turning points"
    ],
@@ -1690,7 +1690,7 @@ window.AMM_EDITION = [
     "Inventory turning points"
    ],
    [
-    "Why the spiral contracts",
+    "Energy loss along a damped orbit",
     "M3.31",
     "Estimating the damping ratio"
    ],
@@ -1700,14 +1700,14 @@ window.AMM_EDITION = [
     "Estimating the damping ratio"
    ],
    [
-    "Damping changes the frequency of the peak",
+    "Peak displacement in a frequency sweep",
     "M3.57",
-    "Which frequency maximises displacement?"
+    "Peak frequency and free oscillation"
    ],
    [
     "Three frequencies for one system",
     "M3.57",
-    "Which frequency maximises displacement?"
+    "Peak frequency and free oscillation"
    ],
    [
     "A periodic input with one loss rate",
@@ -1725,7 +1725,7 @@ window.AMM_EDITION = [
     "Migrating birds at a wetland"
    ],
    [
-    "When is the room warmest?",
+    "Delay of the indoor temperature maximum",
     "M3.42",
     "The daily temperature cycle"
    ],
@@ -1745,14 +1745,14 @@ window.AMM_EDITION = [
     "From a trajectory to a state"
    ],
    [
-    "What changes under a periodic force?",
+    "The forcing phase as a state variable",
     "M3.58",
     "From a trajectory to a state"
    ],
    [
-    "Two surveys and one quota",
+    "Initial estimates for the two lakes",
     "E3.01",
-    "Two surveys and one quota"
+    "Initial estimates for the two lakes"
    ],
    [
     "Subtracting a known trajectory",
@@ -1785,9 +1785,9 @@ window.AMM_EDITION = [
     "Testing an invariant ray"
    ],
    [
-    "A pole at a predictable scale",
+    "The positive branch and its pole",
     "E3.15",
-    "A pole at a predictable scale"
+    "The positive branch and its pole"
    ],
    [
     "The pole to the left",
@@ -1805,9 +1805,9 @@ window.AMM_EDITION = [
     "Seeds and seedlings"
    ],
    [
-    "A complex pair",
+    "A growing oscillation",
     "E3.25",
-    "A complex pair"
+    "A growing oscillation"
    ],
    [
     "An exponential drive",
@@ -1815,9 +1815,9 @@ window.AMM_EDITION = [
     "An exponential drive"
    ],
    [
-    "Twice in the kernel",
+    "Forcing at a double root",
     "E3.32",
-    "Twice in the kernel"
+    "Forcing at a double root"
    ],
    [
     "Resonance from rest",
@@ -1825,9 +1825,9 @@ window.AMM_EDITION = [
     "Resonance from rest"
    ],
    [
-    "A misleading snapshot",
+    "Equal displacements and unequal velocities",
     "E3.36",
-    "A misleading snapshot"
+    "Equal displacements and unequal velocities"
    ],
    "Index I",
    "Index II",

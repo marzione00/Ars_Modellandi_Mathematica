@@ -2,7 +2,7 @@
 
 [Course unit](../../Corso/03/README.md) · [Paired page register](pages.md) · [Study questions](topics.md) · [Edition before the review](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/ae82d02e7307ed44e29b26efa0479e837e79a91f/Corso/03)
 
-**Verified for the current teaching edition.** The review covers the 141 projected pages, 141 teaching notes, 22 student pages, 22 solution pages, 40 exercises, 76 study records and the laboratory. The earlier linear equations original remains **Deferred** under [Q07](../questions.md).
+**First reading.** See [E03](../E03/README.md) for the current page pairs, laboratory and tests. The figures below describe the first review. The review covers the 141 projected pages, 141 teaching notes, 22 student pages, 22 solution pages, 40 exercises, 76 study records and the laboratory. The earlier linear equations original remains **Deferred** under [Q07](../questions.md).
 
 The comparison of the rendered files shows changes on 40 projected pages, 117 teaching notes, 19 student pages and 14 solution pages. Some differences come from corrected references or drawing labels. The study index has 43 changed records. All identifiers, page numbers and exercise numbers remain in place. The six changed pages in the course guides are counted separately.
 
@@ -73,4 +73,4 @@ python3 strumenti/prepara_sito.py ../pages-03
 python3 Revisione/Modulo_03/check_browser.py ../pages-03
 ```
 
-The mathematical checks use independent identities, limits, initial data and numerical comparisons. The browser test traverses all 76 study cards at 320 pixels and compares the three controls with independent formulas for 180,901 lake settings, 80,601 oscillator settings and 50 damping values. It samples the displayed table separately. The module verifier checks 985 internal links and rejects raster images and text outside the page.
+The mathematical checks use independent identities, limits, initial data and numerical comparisons. The first browser test traversed all 76 study cards at 320 pixels and compared the three controls with independent formulas for 180,901 lake settings, 80,601 oscillator settings and 50 damping values. It sampled the displayed table separately. The first release had 985 internal links.

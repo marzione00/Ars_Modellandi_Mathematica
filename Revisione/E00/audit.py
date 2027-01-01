@@ -215,6 +215,37 @@ def verify_first_order(root):
     assert counts==16
 
 
+def verify_riccati(root):
+    module = root/'Corso/03'
+    src = (module/'Sorgenti/Modulo_03_en.tex').read_text(encoding='utf-8')
+    topics = json.loads((module/'sito/topics.json').read_text(encoding='utf-8'))
+    data = (root/'Corso/catalogo.js').read_text(encoding='utf-8').split(' = ',1)[1]
+    slides = json.loads(data.strip().rstrip(';'))[2]['slides']
+    frames = FRAME.findall(src)
+    assert len(frames)==len(slides)==141 and len(topics)==76
+    markers = re.findall(r'\\pdfbookmark\[\d+\]\{(.*?)\}\{',src)
+    assert markers==[s if isinstance(s,str) else s[0] for s in slides]
+    index = [line for line in src.splitlines() if line.startswith(r'\VoceIndice{')]
+    assert len(index)==76
+    for topic in topics:
+        start, end = topic['page'], topic['end']
+        assert 3<=start<=end<=134
+        assert any('{page'+str(start)+'}' in line and '{'+topic['title']+'}' in line
+                   for line in index),topic['id']
+        for slide in slides[start-1:end]:
+            assert slide[1:]==[topic['id'],topic['title']],topic['id']
+    problems = (module/'Sorgenti/comune/problems.tex').read_text(encoding='utf-8')
+    rows = list(exercises(problems))
+    assert [int(n) for n,_ in rows]==list(range(1,41))
+    counts = 0
+    for n, parts in rows:
+        if parts[-1]=='CLASS':
+            board = [f for f in frames[118:134] if 'Exercise '+n+'.}' in f]
+            assert len(board)==1 and all(v in board[0] for v in parts[:5]),n
+            counts+=1
+    assert counts==16
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=DEFAULT)
@@ -233,10 +264,11 @@ def main():
         verify_pilot(args.root)
         verify_complex(args.root)
         verify_first_order(args.root)
+        verify_riccati(args.root)
         home=Path(__file__).resolve().parent
         with (home/'baseline.csv').open(encoding='utf-8') as f:
-            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0] not in ('M01','M02','M05')}
-        for lot in ('E01','E02','E05'):
+            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0] not in ('M01','M02','M03','M05')}
+        for lot in ('E01','E02','E03','E05'):
             with (home.parent/lot/'retained.csv').open(encoding='utf-8') as f:
                 for entry in csv.DictReader(f):
                     assert entry['decision'].strip()

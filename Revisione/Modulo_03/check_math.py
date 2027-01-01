@@ -50,6 +50,16 @@ f=(7-z)/(1+z)
 zero(D(f)+(f-7)*(f+1)/10)
 zero(f.subs(t,5*s.log(7)/4)-6)
 assert f.subs(t,0)==3
+for r0 in (R(1,3),-R(1,5)):
+    ratio=r0*s.exp(t/5)
+    n=(2+4*ratio)/(1+ratio)
+    zero(D(n)-(n-2)*(4-n)/10)
+    zero(n.subs(t,0)-(R(5,2) if r0>0 else R(3,2)))
+z=exp(1)/3
+quota,prop=100*(2+4*z)/(1+z),280/(1+.12*exp(-1.4))
+for n in range(250,316):
+    for margin in range(31):
+        assert lab.assess_survey(n,margin)==tuple(n-margin<=v<=n+margin for v in (quota,prop))
 near(lab.fixed(5*log(9)),350)
 near(lab.fixed(5*log(3)),300)
 near(lab.depletion(150),5*log(2.5))
@@ -68,7 +78,7 @@ for n in (0,1e-14,1,150,199,199.999999,200,201,250,400,600,1e20):
     for model in (lab.fixed,lab.proportional):
         near(model(3,n),model(2,model(1,n)))
 for bad in (nan,inf,-1):
-    for fn,args in [(lab.fixed,(bad,)),(lab.proportional,(0,bad)),(lab.seedlings,(1,bad)),
+    for fn,args in [(lab.assess_survey,(bad,10)),(lab.assess_survey,(284,bad)),(lab.fixed,(bad,)),(lab.proportional,(0,bad)),(lab.seedlings,(1,bad)),
                     (lab.driven,(2,bad)),(lab.peak_frequency,(bad,)),(lab.amplitude,(1,bad))]:
         try:fn(*args)
         except ValueError:continue
@@ -118,6 +128,8 @@ for delta in (-.39,-.001,0,1e-12,.2):
     m=lab.seedling_peak(delta)
     near(k*lab.seedlings(m,delta),300*exp(-.4*m))
     assert lab.seedlings(m,delta)>max(lab.seedlings(m-.1,delta),lab.seedlings(m+.1,delta))
+near(lab.seedlings(lab.seedling_peak(.2),.2),2000/9)
+near(lab.seedlings(lab.seedling_peak(0),0),750/exp(1))
 assert lab.seedling_peak(-.4)==inf and lab.seedlings(1e6,-.001)==0
 f=s.exp(3*t)*s.cos(2*t)
 zero(L(f,-6,13))
@@ -154,6 +166,24 @@ assert lab.peak_frequency(sqrt(2))==0
 near(60/.5,120)
 near(atan(pi/3)/(pi/6),1.54,.003)
 near(4*log(4+6/(1+(pi/3)**2)),7.70,.001)
+
+# First indoor maximum after a cold start at noon.
+k,omega=.25,pi/12
+outside=lambda h:20+6*cos(omega*h)
+steady=lambda h:20+6*k*(k*cos(omega*h)+omega*sin(omega*h))/(k*k+omega*omega)
+room=lambda h:steady(h)+(16-steady(0))*exp(-k*h)
+lo,hi=4.,5.
+assert all(outside(i/100)>room(i/100) for i in range(401))
+assert outside(hi)<room(hi)
+for _ in range(50):
+    mid=(lo+hi)/2
+    if outside(mid)>room(mid):lo=mid
+    else:hi=mid
+near(outside(mid),room(mid))
+assert round(mid*60)==295 and round(room(mid),2)==21.67
+h=atan(omega/k)/omega
+assert round(h*60)==185 and round(steady(h),2)==24.14
+near(lab.driven(10.25*pi)[0],10.25*pi/4)
 
 # Worksheets 05–06. These inputs deliberately differ from the introductory lake.
 zero(u*(1-u)-R(3,16)+(u-R(1,4))*(u-R(3,4)))

@@ -30,20 +30,20 @@ window.AMM_MEETINGS = [
 "check":"For u′ = u(1 − u), which equilibria survive the substitution v = 1/u?",
 "answer":"The reciprocal excludes u = 0. It keeps u = 1 as v = 1 in v′ + v = 1. Separation by division through u(1 − u) requires recovering both constant solutions.",
 "more":[110,111],"bridge":"On slide 110, write w = 1/(N − 200). Check the excluded stock in the harvest equation before solving for w."},
-{"m":3,"date":"22 Feb","title":"Three clues for choosing a method","question":"When does the word homogeneous tell us to use y/x?","blocks":[
-[35,"Scale the catch. Subtract a known solution and invert the gap. Find the quota where the two equilibria merge.",[6,7,8,22,26],[]],
-[30,"If y′ depends only on y/x, put y = xv on an interval away from zero. Check for invariant straight lines.",[30,31,35,45],[]],
-[30,"Set the forcing of a linear second-order equation to zero. Build the characteristic polynomial and distinguish repeated and complex roots.",[52,54,57,61,63],[]],
-[25,"Restore the forcing. With zero initial data try an ordinary sinusoid for x″ + 4x = cos(2t) and explain its failure.",[76,78,92,93],[]]],
-"check":"What changes in the trial solution at resonance?",
-"answer":"Both sin(2t) and cos(2t) solve the free equation. Multiplying the trial by t gives x = t sin(2t)/4. Differentiate twice to check the factor 1/4 and both zero initial values.",
-"more":[19,27,75],"bridge":"Carry the resonant response to the phase plane. A reading of position alone can hide motion."},
-{"m":3,"date":"23 Feb","title":"Free modes and forced motion","question":"Which feature of an equation tells you to change the trial function?","blocks":[
-[45,"Contrast a known particular solution with an invariant ratio. State the interval of validity of each reconstruction.",[8,12,31,35,36],[5,15]],
+{"m":3,"date":"22 Feb","title":"Quotas, invariant rays and free modes","question":"Both lakes face a quota of 80 fish per year. How do the initial stocks of 150 and 250 determine the outcome?","blocks":[
+[35,"Scale the catch. Shift by 200 fish and invert the difference. Compare depletion from 150 with recovery from 250. Find the critical catch.",[3,5,6,7,8,22,23,24,25,26],[]],
+[30,"For y′ = F(y/x), put y = xv. Test each fixed ratio. Compare scale invariance with zero forcing in a linear equation.",[30,31,35,45],[]],
+[30,"Eliminate the juveniles from the adult balance. Compare the two decay rates with the repeated root for seedlings. Recover real modes from a conjugate pair.",[52,54,57,58,60,61,63,75],[]],
+[25,"Substitute a sinusoid into x″ + 4x = cos(2t). Identify the missing factor and fit both initial values at zero.",[76,78,92,93],[]]],
+"check":"Find A so that x = At sin(2t) supplies the force cos(2t) from rest at the origin.",
+"answer":"The terms in t sin(2t) cancel in x″ + 4x. The two remaining cosine terms give 4A cos(2t), hence A = 1/4. Both the position and the velocity vanish at zero.",
+"more":[19,27,29],"bridge":"Record position and velocity at t = π/2 and π. Compare the energy at those two times."},
+{"m":3,"date":"23 Feb","title":"Free modes and forced motion","question":"At t = 10π, two oscillators driven from rest at angular frequencies 1.8 and 2 have zero displacement. How can a sensor tell them apart?","blocks":[
+[45,"Restore the solution lost by each division. Locate one pole on the time axis and the other on a logarithmic axis.",[8,12,31,35,36],[5,15]],
 [60,"Solve three initial-value problems with distinct real, repeated and complex roots. Check both initial values.",[54,56,61,69,63,67],[22,27,25]],
-[75,"Fit the data after adding the free modes. Compare resonance with beats at ten periods. Sample both coordinates.",[83,84,92,93,99,100,117,118],[31,34,36]]],
+[75,"Fit both initial values. Compare velocity and energy after ten periods. Shift the sensor by π/4 and predict the next reading.",[83,84,92,93,94,99,100,117,118],[31,34,36]]],
 "check":"At t = π/2 the resonant displacement vanishes. Is the oscillator at rest?",
-"answer":"Differentiating x gives v = sin(2t)/4 + t cos(2t)/2. At π/2 the state is (0, −π/4). One position measurement cannot establish rest.",
+"answer":"Differentiating x gives v = sin(2t)/4 + t cos(2t)/2. At π/2 the state is (0, −π/4). At t = 3π/4 the shifted sensor reads −3π/16.",
 "more":[94,95,110],"bridge":"Keep both coordinates for meeting 7. Decide how often a position sensor should sample."},
 {"m":4,"date":"1 Mar","title":"Directions and hidden states","question":"Which initial directions approach a saddle, and what would a position sensor miss on the resonant orbit?","blocks":[
 [35,"Add the lake balances. Test conservation by columns. Draw both lines of the saddle and identify the stable one.",[5,8,14,23,24,37,41,42],[]],
