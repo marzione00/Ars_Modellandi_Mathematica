@@ -1,0 +1,71 @@
+exercise,print_page,field,original_TeX,revised_TeX
+1,3,title,A sign before a plot,A census above equilibrium
+1,3,pitfall,A positive growth rate today need not persist for four years.,Holding the initial rate of 80 fish per year fixed ignores the rising losses.
+1,3,check,At 420 the model gives a loss of 48 fish per year net. The exact stock at year four is only 259.62.,At year four the formula $300-200e^{-1.6}$ gives about 259.62 fish. At 420 the model would already be losing 48 fish per year net.
+2,3,pitfall,"Apply the decay factor to the gap, not to the total.","Halving the stock itself would give 50 fish, even though the balance predicts growth."
+2,3,check,The exact stock at $2\ln2/0.4$ is $300-200/4=250$.,"At 250 fish the net rate is 20 per year, one quarter of its starting value."
+3,4,title,The first crossing,A tangent through equilibrium
+3,4,pitfall,The direct jump to equilibrium is a property of the recurrence.,The tangent reaches 300 in finite time. The exact stock retains a positive shortfall.
+4,4,task,Compute the first annual gain by integrating $80e^{-0.4t}$. Compare it with the left rectangle and give the excess in fish.,A lake gains fish at the net rate $80e^{-0.4t}$ fish per year. Integrate over the first year and find the excess from a left rectangle.
+4,4,pitfall,The plotted vertical coordinate is a rate.,The vertical axis measures fish per year. Multiply by a duration to obtain fish.
+4,4,check,Subtracting the initial stock from $N(1)$ gives the same gain.,With an initial stock of 100 the endpoint is $300-200e^{-0.4}$. Subtract 100 to recover the gain.
+5,5,title,Rebuild the ledger,Four annual increments
+5,5,pitfall,Recompute losses after each increment.,Reusing 80 in all four rows would give the single four-year prediction of 420 fish.
+6,5,pitfall,The initial slope is one only at the first step.,At $h=1/4$ the rate after one step is already 1.25. Adding four identical gains would give 2.
+7,6,title,The clock column,Time in the rate evaluation
+7,6,pitfall,A new state alone does not specify the next rate.,Combining the new state with $t=0$ omits exactly one unit from the second rate.
+8,6,pitfall,The index is eight on one grid and two on the other.,Two annual steps reach year two. Compare the eighth annual entry with the second four-year entry.
+9,7,task,"For $a=120$, $b=0.4$ and $Y_0=100$, compute $q$ and $Y_1$ at $h=1,4,5,6$.","For $N'=120-0.4N$ from 100 fish, compute the deviation multiplier $q$ and $Y_1$ for Euler steps of 1, 4, 5 and 6 years."
+9,7,pitfall,A negative multiplier reverses the gap. Check the stock separately.,Even with $q=-1.4$ the first stock is positive. The negative sign applies to the change of side relative to 300.
+10,7,title,A recurring number,Two dates for a stock of 228
+10,7,pitfall,A row number does not specify elapsed time.,Both grids reach 228 on row two if the initial state is row zero. The time column is different.
+10,7,check,At year two the coarse calculation has not yet completed its first step.,The second rates are 48 and $-48$ fish per year. Thus $180+48=420-4(48)=228$.
+11,8,title,A negative second step,A cycle and a negative estimate
+11,8,pitfall,Clipping negative values changes the recurrence.,Replacing $-92$ by zero changes the third estimate and hides the growth of the gap.
+12,8,task,"For $N'=90-0.3N$, give the positive step ranges for decay and for monotone approach from below.","For $N'=90-0.3N$, give the positive Euler steps for decay and for monotone approach from below, allowing arrival in one step."
+12,8,pitfall,The two upper endpoints have different inclusion rules.,At the upper limit for decay the gap alternates at fixed size. Direct arrival qualifies as monotone here.
+13,9,pitfall,Use the magnitude to describe the envelope and keep the sign separately.,Using $\ln(-0.6)$ would mix a sign reversal with decay. The envelope measures distance.
+14,9,title,Changing the clock,Two grids at week three
+14,9,pitfall,Compare six short steps with two long ones.,"The value 42.5 occurs on both grids, at week one on the finer grid and week three on the coarser one."
+15,10,title,Positivity for every initial stock,Largest admissible starting stock
+15,10,pitfall,Stability alone does not guarantee positive iterates.,The four-year multiplier has magnitude 0.6. It can reduce a distance while taking the estimate below zero.
+16,10,title,An implicit census,A four-year backward step
+16,10,pitfall,The backward rate uses the unknown final stock.,Using 100 in the loss term would give the forward estimate of 420.
+17,11,title,Two definitions of local error,A defect in two units
+17,11,pitfall,State the sign convention and whether a division by the step is included.,"Dividing by $h$ changes units. Reversing the subtraction, as in Lecture 11, changes the sign."
+18,11,title,Tracing the second error,The second annual error
+18,11,pitfall,Use $N(1)$ as the starting point for the fresh defect.,Restarting from 180 would include the inherited error in the local defect.
+19,12,title,Summing defects when the rate depends only on time,Defects with unit weights
+19,12,pitfall,The geometric sum formula with a denominator $L$ must be replaced at $L=0$.,Dividing by $L$ in the geometric sum fails here. With $L=0$ every factor is one.
+20,12,title,Recover the order,Order estimated from three grids
+20,12,pitfall,The ratio itself approaches two. The order approaches one.,The ratios are close to two. Their base-two logarithms give the observed orders.
+21,13,task,At a common date the annual and half-year estimates are 274.08 and 266.445568. Cancel a leading error proportional to $h$.,At year four the annual and half-year estimates are 274.08 and 266.445568. Cancel a leading error proportional to $h$.
+21,13,pitfall,This extrapolation assumes a common expansion at the same time.,The factor two assumes that the step halves and that the leading error is linear in the step.
+22,13,title,Predict and correct,The two slopes in Heun’s method
+22,13,pitfall,Retain the original starting value for the correction.,Adding the mean rate to 180 counts the first prediction twice. Start the correction from 100.
+23,14,pitfall,Being second order does not enlarge this real decay interval.,At $bh=2$ the Heun factor is positive and the Euler factor negative. Both preserve the gap magnitude.
+24,14,pitfall,Counting a full second year extends the input beyond the closing time.,Using 120 at the closing instant would assign the old rate to the last half-year.
+25,15,title,Two writes to memory,Order of the tank updates
+25,15,pitfall,Compute one transfer from the original pair.,Updating B from the new A changes the amount received without changing the amount sent.
+26,15,pitfall,Positive masses alone do not establish convergence.,Both masses stay positive even though the gap alternates between 6 and $-6$ grams.
+27,16,pitfall,The volume in a transfer rate belongs to the source tank.,Using the receiving volume interchanges the two rates and gives the wrong equilibrium ratio.
+28,16,pitfall,"Compare the modulus with one, not the real part alone.","At $h=0.5$ the real part of the factor is only 0.5, yet its modulus exceeds one."
+29,17,task,"For $x'=v$, $v'=-4x$ and $E=(v^2+4x^2)/2$, find the energy ratio after fifty forward steps of length 0.1.","For $x'=v$, $v'=-4x$ and $E=(v^2+4x^2)/2$, find $E_{50}/E_0$ for forward Euler with $h=0.1$ and $E_0>0$."
+29,17,pitfall,The energy ratio is the square of the amplitude ratio.,Using the amplitude factor $\sqrt{1.04}$ in the energy recurrence halves the exponent.
+30,17,title,An invariant of the alternative scheme,The symplectic Euler invariant
+30,17,pitfall,The invariant contains a mixed term.,"Omitting the mixed term gives twice the physical energy, which varies during the run."
+31,18,task,For $u'(t)=-0.6u(t-\tau)$ find the first positive delay with an imaginary root and the corresponding period.,"For $u'(t)=-0.6u(t-\tau)$ with time in years, find the first positive delay with an imaginary root and the corresponding period."
+31,18,pitfall,The biological delay stays fixed when the time grid changes.,"The cosine also vanishes at $3\pi/2$. The sine there is negative, excluding a positive frequency."
+32,18,title,A real orbit and a spurious drift,Drift in the predator–prey invariant
+32,18,pitfall,An outward drift is different from the presence of a cycle.,A polygon may look closed after a turn. A positive change in $H$ detects the drift.
+33,19,pitfall,The time unit is a week.,The weekly rate is $\ln 2$. The first increment uses half of that rate times the initial stock and the crowding factor.
+34,19,title,A misleading convergence rate,Order at the fourth week
+34,19,pitfall,A single endpoint can conceal the leading error.,Week four is exceptional. At a different date the endpoint rates can differ.
+35,20,title,Back to fish,A fractional error in fish
+35,20,pitfall,Keep the unit fraction and the population separate.,A discrepancy of 0.01 in the fraction corresponds to six fish at this capacity.
+36,20,pitfall,Local attraction alone does not ensure interval preservation.,The derivative at one describes nearby states. Testing every starting fraction requires a bound on the full map.
+37,21,pitfall,Use the height of the proposed segment on the right side.,Using $f(u(0.5))$ tests the rate at the exact solution. The residual uses $f(p(0.5))$.
+38,21,task,"For $u=1/(1+3e^{-t})$ put $g=u+0.032\sin(\pi t)$. Find the maximum absolute height discrepancy on $[0,4]$ in fish at capacity 600 and the residual at zero.","For $u=1/(1+3e^{-t})$ put $g=u+0.032\sin(\pi t)$. At capacity 600 find the largest absolute stock error on $[0,4]$ and $g'-g(1-g)$ at zero."
+38,21,pitfall,A zero perturbation at a date can have nonzero derivative there.,Equal initial values give equal prescribed rates. The curves can still have different derivatives.
+39,22,pitfall,Testing the same dates twice adds no information here.,At integer times the double zeros of the perturbation hide both its height and its derivative.
+40,22,pitfall,Minimising the equation term alone admits both equilibria.,"A test of the equation alone assigns zero loss to both constants, regardless of the initial value."

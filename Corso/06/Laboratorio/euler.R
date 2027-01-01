@@ -50,6 +50,9 @@ error_budget <- function(h, n = 2) {
   data.frame(year = t+h, inherited, defect, computed_minus_exact = signed)
 }
 print(rbind(error_budget(1),error_budget(4)), row.names = FALSE)
+restart <- lake(1)+balance(1,lake(1))
+check_near(restart,300-120*exp(-.4))
+check_near(228-restart,.6*(180-lake(1)))
 
 # Reject grids that would silently move the reporting date.
 step_count <- function(h, end = 4) {
@@ -125,6 +128,34 @@ check_near(weekly(.5),79.84943226989)
 annual <- euler(function(t,u) u*(1-u),.25,1,4)
 check_near(annual[5],.98997740424238)
 check_near(3/16 - (11/32)*(21/32), -39/1024)
+
+# Two updates at derivative -1. Compare step counts, keeping elapsed times visible.
+returns <- function(start) {
+  linear <- euler(function(t, y) .4*(1-y), start, 5, 2)
+  logistic <- euler(function(t, y) y*(1-y), start, 2, 2)
+  d <- start-1
+  check_near(linear[3], start)
+  check_near(logistic[3]-1, d*(1-8*d^2*(1+d)))
+  rbind(linear, logistic)
+}
+print(returns(.8))
+for (j in 80:120) {
+  pair <- returns(j/100)
+  if (j != 100) stopifnot(abs(pair[2,3]-1) < abs(pair[2,1]-1))
+}
+# Check the interpolated annual polygon on 400 test midpoints.
+annual_errors <- function(h) {
+  n <- step_count(h)
+  stock <- euler(function(t, u) u*(1-u),.25,h,n)
+  t <- ((0:399)+.5)/100
+  i <- floor(t/h)
+  u <- stock[i+1]+(t/h-i)*(stock[i+2]-stock[i+1])
+  c(endpoint = 600*(stock[n+1]-1/(1+3*exp(-4))),
+    peak = 600*max(abs(u-1/(1+3*exp(-t)))))
+}
+table_annual <- sapply(c(.5,.25,.125), annual_errors)
+check_near(table_annual[2,],c(11.525594,5.648697,2.773319),1e-6)
+print(table_annual)
 
 # 38-40. Residual of two smooth trial curves.
 residual <- function(t, squared = FALSE) {

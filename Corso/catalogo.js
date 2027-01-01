@@ -3362,7 +3362,7 @@ window.AMM_EDITION = [
     "The first tangent"
    ],
    [
-    "How far should the tangent extend?",
+    "The tangent reaches 300 fish",
     "N6.03",
     "The first tangent"
    ],
@@ -3377,12 +3377,12 @@ window.AMM_EDITION = [
     "An integral over one step"
    ],
    [
-    "The next slope is 48",
+    "The second annual update",
     "N6.05",
     "Recomputing the slope"
    ],
    [
-    "Four steps on the board",
+    "Four annual changes in stock",
     "N6.05",
     "Recomputing the slope"
    ],
@@ -3399,20 +3399,20 @@ window.AMM_EDITION = [
    [
     "When the rate depends on time",
     "N6.07",
-    "A moving clock"
+    "Time-dependent rates"
    ],
    [
     "Checking an affine equation",
     "N6.07",
-    "A moving clock"
+    "Time-dependent rates"
    ],
    [
-    "One long step or four short steps?",
+    "One four-year step and four annual steps",
     "N6.08",
     "Common reporting dates"
    ],
    [
-    "Reading both clocks",
+    "Two estimates of 228 fish",
     "N6.08",
     "Common reporting dates"
    ],
@@ -3437,12 +3437,12 @@ window.AMM_EDITION = [
     "One year and four years"
    ],
    [
-    "A two-cycle after five years per step",
+    "A cycle of two five-year steps",
     "N6.11",
     "Five years and six years"
    ],
    [
-    "A negative census at year twelve",
+    "A negative estimate at year twelve",
     "N6.11",
     "Five years and six years"
    ],
@@ -3452,12 +3452,12 @@ window.AMM_EDITION = [
     "Stability and accuracy"
    ],
    [
-    "Landing early",
+    "Zero multiplier after 2.5 years",
     "N6.12",
     "Stability and accuracy"
    ],
    [
-    "The same separation per step",
+    "Separation between two initial stocks",
     "N6.13",
     "Contraction per year"
    ],
@@ -3467,7 +3467,7 @@ window.AMM_EDITION = [
     "Contraction per year"
    ],
    [
-    "A second lake (source lecture 11)",
+    "Two grids for the second lake",
     "N6.14",
     "Units and time scales"
    ],
@@ -3477,17 +3477,17 @@ window.AMM_EDITION = [
     "Units and time scales"
    ],
    [
-    "How far does the state travel?",
+    "The update as a weighted average",
     "N6.15",
-    "A positive update"
+    "Nonnegative stocks"
    ],
    [
     "A test with a larger initial stock",
     "N6.15",
-    "A positive update"
+    "Nonnegative stocks"
    ],
    [
-    "Using the rate at the next state",
+    "Backward Euler for the lake",
     "N6.16",
     "Backward Euler"
    ],
@@ -3507,14 +3507,14 @@ window.AMM_EDITION = [
     "Units of local error"
    ],
    [
-    "The error carried from yesterday",
+    "Propagation of a state error",
     "N6.18",
-    "An error budget"
+    "The error at year two"
    ],
    [
-    "A budget for the second annual error",
+    "Two contributions to the error at year two",
     "N6.18",
-    "An error budget"
+    "The error at year two"
    ],
    [
     "Controlling the growth of errors",
@@ -3522,7 +3522,7 @@ window.AMM_EDITION = [
     "A global bound"
    ],
    [
-    "Why the global order is one",
+    "A first-order bound at fixed time",
     "N6.19",
     "A global bound"
    ],
@@ -3559,12 +3559,12 @@ window.AMM_EDITION = [
    [
     "Eight rate evaluations",
     "N6.23",
-    "Equal computational cost"
+    "Eight evaluations of the rate"
    ],
    [
-    "Does a correction allow a longer step?",
+    "Heun’s interval of decay",
     "N6.23",
-    "Equal computational cost"
+    "Eight evaluations of the rate"
    ],
    [
     "A release that ends mid-step",
@@ -3592,7 +3592,7 @@ window.AMM_EDITION = [
     "A conserved total"
    ],
    [
-    "Which steps preserve the masses?",
+    "Nonnegative masses and decay of the gap",
     "N6.26",
     "A conserved total"
    ],
@@ -3607,17 +3607,17 @@ window.AMM_EDITION = [
     "Different volumes"
    ],
    [
-    "A complex mode",
+    "Euler’s stability disc",
     "N6.28",
-    "A disk in the complex plane"
+    "The disc in the complex plane"
    ],
    [
     "A rotating mode with damping",
     "N6.28",
-    "A disk in the complex plane"
+    "The disc in the complex plane"
    ],
    [
-    "The free spring gains energy",
+    "Energy gain in a forward Euler step",
     "N6.29",
     "Energy of a free spring"
    ],
@@ -3632,7 +3632,7 @@ window.AMM_EDITION = [
     "Symplectic Euler"
    ],
    [
-    "A nearby quadratic is constant",
+    "The quadratic preserved by symplectic Euler",
     "N6.30",
     "Symplectic Euler"
    ],
@@ -3642,7 +3642,7 @@ window.AMM_EDITION = [
     "Delayed feedback"
    ],
    [
-    "The first imaginary crossing",
+    "The first imaginary roots",
     "N6.31",
     "Delayed feedback"
    ],
@@ -3657,7 +3657,7 @@ window.AMM_EDITION = [
     "A predator and its prey"
    ],
    [
-    "An outward drift on a real orbit",
+    "Outward drift of the Euler polygon",
     "N6.32",
     "A predator and its prey"
    ],
@@ -3672,17 +3672,17 @@ window.AMM_EDITION = [
     "A weekly population"
    ],
    [
-    "An endpoint that hides the error",
+    "Errors at weeks two and four",
     "N6.34",
     "Cancellation at week four"
    ],
    [
-    "Why the leading term disappears",
+    "Cancellation in the weekly model",
     "N6.34",
     "Cancellation at week four"
    ],
    [
-    "A new scale for the next experiment",
+    "An annual model with capacity 600",
     "N6.35",
     "Scaling a census"
    ],
@@ -3724,12 +3724,12 @@ window.AMM_EDITION = [
    [
     "Testing between the observations",
     "N6.39",
-    "A test grid with blind spots"
+    "Checks at intermediate dates"
    ],
    [
     "A grid that misses the perturbation",
     "N6.39",
-    "A test grid with blind spots"
+    "Checks at intermediate dates"
    ],
    [
     "From a residual to an error bound",
@@ -3742,19 +3742,19 @@ window.AMM_EDITION = [
     "The initial condition in a loss"
    ],
    [
-    "The first crossing",
+    "A tangent through equilibrium",
     "E6.03",
-    "The first crossing"
+    "A tangent through equilibrium"
    ],
    [
-    "Rebuild the ledger",
+    "Four annual increments",
     "E6.05",
-    "Rebuild the ledger"
+    "Four annual increments"
    ],
    [
-    "The clock column",
+    "Time in the rate evaluation",
     "E6.07",
-    "The clock column"
+    "Time in the rate evaluation"
    ],
    [
     "The common grid",
@@ -3762,9 +3762,9 @@ window.AMM_EDITION = [
     "The common grid"
    ],
    [
-    "A negative second step",
+    "A cycle and a negative estimate",
     "E6.11",
-    "A negative second step"
+    "A cycle and a negative estimate"
    ],
    [
     "Choosing a time step",
@@ -3772,29 +3772,29 @@ window.AMM_EDITION = [
     "Choosing a time step"
    ],
    [
-    "An implicit census",
+    "A four-year backward step",
     "E6.16",
-    "An implicit census"
+    "A four-year backward step"
    ],
    [
-    "Tracing the second error",
+    "The second annual error",
     "E6.18",
-    "Tracing the second error"
+    "The second annual error"
    ],
    [
-    "Recover the order",
+    "Order estimated from three grids",
     "E6.20",
-    "Recover the order"
+    "Order estimated from three grids"
    ],
    [
-    "Predict and correct",
+    "The two slopes in Heun’s method",
     "E6.22",
-    "Predict and correct"
+    "The two slopes in Heun’s method"
    ],
    [
-    "Two writes to memory",
+    "Order of the tank updates",
     "E6.25",
-    "Two writes to memory"
+    "Order of the tank updates"
    ],
    [
     "A complex exponent",
@@ -3812,9 +3812,9 @@ window.AMM_EDITION = [
     "A biological delay"
    ],
    [
-    "A misleading convergence rate",
+    "Order at the fourth week",
     "E6.34",
-    "A misleading convergence rate"
+    "Order at the fourth week"
    ],
    [
     "Five correct measurements",

@@ -53,3 +53,6 @@ h1{font-size:clamp(30px,8.35vw,40px)}
  #refine + p + div + table{table-layout:fixed;width:100%}
  #refine + p + div + table :is(td,th){font-size:clamp(.65rem,2.85vw,.85rem);padding:7px 1px;overflow-wrap:anywhere}
 }
+@media(max-width:420px){
+ #laboratory #boundary :is(td,th){font-size:clamp(.72rem,3.54vw,.84rem);white-space:nowrap;padding:8px 3px}
+}

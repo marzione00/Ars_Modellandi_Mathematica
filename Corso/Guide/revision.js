@@ -201,7 +201,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W11": {
     "title": "Convergence with overshoot",
-    "setup": "Change the rates as in M06 exercise 12. For N′ = 90 − 0.3N, start at 100 fish and take four-year forward Euler steps.",
+    "setup": "Keep the start at 100 fish and the four-year step from W11. Change the balance to N′ = 90 − 0.3N as in Exercise 12. The equilibrium remains 300.",
     "parts": [
       {
         "question": "What stock does the first update predict?",
@@ -215,7 +215,7 @@ window.AMM_REVISION_TASKS = {
         "quantity": "Fish",
         "value": 292,
         "hint": "Recompute the slope at the updated stock, or multiply the gap from 300 by 1 − 0.3h.",
-        "solution": "The gap multiplier is −0.2. The gap of 40 becomes −8, leaving 292 fish. The sign alternates while the magnitude shrinks."
+        "solution": "The multiplier is now −0.2. The deviation changes from +40 to −8, giving 292 fish. With the original rates in W11 the second estimate was 228."
       }
     ]
   },

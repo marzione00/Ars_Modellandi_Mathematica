@@ -2,7 +2,7 @@
 
 [Study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/06/index.html) · [Meeting 11](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#session/11) · [Paired page record](pages.md) · [Questions and figures](topics.md)
 
-The reading covers 106 slides with 106 corresponding notes, 22 student pages with 22 solution pages, all 40 exercises, 56 study questions, the seven experiments, both programs, the CSV and the material used in meeting 11. The comparison point is [the edition after lot 05](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/c2da8a7b6958130215340a20f98c86ae5510f1db/Corso/06).
+The [second reading](../E06/README.md) supplies the current registers, calculations and publication checks. This report preserves the findings of the first reading. The reading covers 106 slides with 106 corresponding notes, 22 student pages with 22 solution pages, all 40 exercises, 56 study questions, the seven experiments, both programs, the CSV and the material used in meeting 11. The comparison point is [the edition after lot 05](https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/tree/c2da8a7b6958130215340a20f98c86ae5510f1db/Corso/06).
 
 ## A calculation that connects the materials
 
@@ -48,7 +48,7 @@ $$
 
 The rates agree at 20 and 80. The coefficient therefore vanishes at week four. At week two the rate is greater and the coefficient is negative. The calculation in [check_math.py](check_math.py) checks both limits and the observed orders using the same two steps.
 
-For the annual logistic model reset the capacity to 600 and the starting stock to 150. A discrepancy of 0.032 in the fraction corresponds to 19.2 fish. The final question carries the initial value and the equation residual into M07. M07 changes the perturbation frequency in its own experiment.
+For the annual logistic model reset the capacity to 600 and the starting stock to 150. A discrepancy of 0.032 in the fraction corresponds to 19.2 fish. The final question carries the initial value and the equation residual into M07. M07 uses the same sine on pp. 11–12 and changes the frequency of the squared sine in a later experiment.
 
 ## Meeting 11
 
@@ -63,7 +63,7 @@ The worksheet uses the strict condition for continued increase. At 2.5 years a s
 
 ## Sources and limits
 
-- The supplied *Piano del corso Edwards Penney*, p. 4, specifies the comparison at week three. The supplied fifth edition of Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, covers the Euler construction in `2.4, including pp. 108–109, the error bound and improved method in `2.5 from p. 116, Runge–Kutta in `2.6 from p. 126 and systems in `4.3 from p. 249.
+- The supplied *Piano del corso Edwards Penney*, p. 4, specifies the comparison at week three. The supplied fifth edition of Edwards, Penney and Calvis, *Differential Equations and Boundary Value Problems*, covers the Euler construction in section 2.4, including pp. 108–109, the error bound and improved method in section 2.5 from p. 116, Runge–Kutta in section 2.6 from p. 126 and systems in section 4.3 from p. 249.
 - [Earlier AMM 02, pp. 23–24](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_02/Modulo_02_en.pdf#page=23) is the source of the retained code M2.13. In this edition that code opens [M06 pp. 13–14](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/06/index.html#lezione/M2.13). [M04 pp. 79–80](../../Corso/04/Slide/Modulo_04/Modulo_04_en.pdf#page=79) and [M05 pp. 75–86](../../Corso/05/Slide/Modulo_05/Modulo_05_en.pdf#page=75) provide the spring, tank and switching examples.
 - The [Euler Archive](https://scholarlycommons.pacific.edu/euler-works/342/) identifies the historical volume. The classroom example uses modern notation. Driscoll and Braun define the [local truncation error](https://fncbook.com/euler/) as an exact-minus-predicted rate. Multiply it by $-h$ to obtain this module’s state defect. Their [absolute stability discussion](https://fncbook.com/absstab-diffusion/) supplies the mode test.
 - [Tong, Mathematical Biology, chapter 1](https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf), sections 1.1.2, 1.2 and 1.4.1, supplies background for logistic growth, delay and predator–prey dynamics. [Raissi, Perdikaris and Karniadakis](https://arxiv.org/abs/1711.10561) motivate the equation and data terms. The parameters, validation grids and numerical examples are course calculations.

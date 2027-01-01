@@ -18,8 +18,8 @@
 <figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
 <nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
 <noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
-<section id="route"><div class="over">TEACHING ROUTE</div><h2>Where did the oscillation come from?</h2>
-<p>A lake starts with 100 fish. For N′ = 120 − 0.4N from 100 fish the exact stock approaches 300 from below. A four-year Euler step sends it to 420. Change the step, then decide which features belong to the lake and which follow from the calculation.</p>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>Oscillations caused by the time step</h2>
+<p>A lake starts with 100 fish. The inflow is 120 fish per year and the loss coefficient is 0.4 per year. One four-year Euler step predicts 420 fish. Four annual steps give 274.08. Compare each prediction with the exact stock at year four.</p>
 <div class="steps">
 <a href="#lezione/N6.01"><b>06.1</b><span>From a rate to a time step</span><em>3–18</em></a>
 <a href="#lezione/N6.09"><b>06.2</b><span>Stability around an equilibrium</span><em>19–34</em></a>
@@ -27,26 +27,26 @@
 <a href="#lezione/N6.25"><b>06.4</b><span>Systems, oscillations and delays</span><em>51–67</em></a>
 <a href="#lezione/N6.33"><b>06.5</b><span>Population error and slope error</span><em>68–83</em></a>
 <a href="#lezione/E6.03"><b>Class</b><span>Sixteen worked problems</span><em>84–99</em></a></div>
-<h3>At the board</h3><p>Predict the first crossing in 3. Compare the dates in 8 and the two grids in 11. Recover the second annual error in 18, then audit the tank calculation in 25 and the spring energy in 29. Use 34 and 38 to examine the limits of a single endpoint and five annual counts.</p>
+<h3>At the board</h3><p>In E3 find where the tangent reaches 300. Compare the two grids in E8 and E11, then split the second annual error in E18. Test the mass balance in E25 and the energy ratio in E29. In E34 check the order at a second date. In E38 measure the slope at a point where the curves agree.</p>
 <nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
 <section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
 <div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
 <input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
 <p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
-<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Which oscillations survive a finer grid?</h2>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Step size, conservation and error</h2>
 <nav class="small" aria-label="Class experiments"><a href="../../index.html#lab/11">Experiment 11 · Signed errors</a></nav>
 <p>All seven experiments run offline. The lake starts at 100 fish with inflow 120 fish per year and loss coefficient 0.4 per year. The examples use illustrative parameters.</p>
 <nav class="small"><a href="#clocks">Four steps</a><a href="#refine">Accuracy</a><a href="#tanks">Tanks</a><a href="#spring">Spring</a><a href="#delay">Delay</a><a href="#weekly">Logistic growth</a><a href="#trial">Residuals</a></nav>
 <h3 id="clocks">1. Choose a step</h3>
-<div class="feature"><article><p>For N′ = 120 − 0.4N from 100 fish the exact stock approaches 300 from below. Predict the first crossing, then choose the number of years between updates.</p>
+<div class="feature"><article><p>The solution of N′ = 120 − 0.4N stays below 300. Select one year and then four years per step. Both runs reach 228 fish on the second update. Read the year column before comparing the errors.</p>
 <nav id="intervals" aria-label="Years per step"><button data-step="1" aria-pressed="false">1 year</button><button data-step="4" aria-pressed="true">4 years</button><button data-step="5" aria-pressed="false">5 years</button><button data-step="6" aria-pressed="false">6 years</button></nav>
 <p id="decision" aria-live="polite"></p><table><thead><tr><th>Year</th><th>Euler</th><th>Exact</th><th>Signed error</th></tr></thead><tbody id="lakeRows"></tbody></table>
 <p class="muted">Subtract the exact stock from the Euler estimate. A positive error means an overestimate.</p><p id="budget" aria-live="polite"></p><a href="#lezione/N6.18">Trace the second error</a></article><figure><img id="lakePic" alt=""><figcaption>Blue shows the exact stock. Amber marks the Euler updates.</figcaption></figure></div>
 <nav class="small"><a href="#lezione/N6.09">Multiplier</a><a href="Slide/Modulo_06/Modulo_06_en.pdf#page=20">Choose in the PDF</a><a href="Laboratorio/lake.csv" download>All grid values (CSV)</a></nav>
-<details id="secondLake"><summary>Change the lake and the clock · Exercise 14</summary>
+<details id="secondLake"><summary>A second lake in weeks · Exercise 14</summary>
 <p>Use weeks for N′ = 50 − N from 20 fish. Sketch both paths up to week three. Each step halves the distance to 50. Which path crosses 50?</p>
 <details><summary>Compare the two paths at week three</summary>
-<div class="feature"><article><p>The exact stock is 50 − 30 exp(−3) ≈ 48.50639 fish. The dashed path first reaches 65 and then falls to 42.5.</p>
+<div class="feature"><article><p>At week three the exact stock is 50 − 30 exp(−3) ≈ 48.50639 fish. The dashed path first reaches 65 and then falls to 42.5.</p>
 <table><thead><tr><th>Step</th><th>Steps</th><th>Stock</th><th>Signed error</th></tr></thead><tbody id="secondRows"></tbody></table>
 <a href="Slide/Modulo_06/Modulo_06_en.pdf#page=29">Slide 29</a></article>
 <figure><img src="sito/figures/N6.14.svg" alt="The half-week steps stay below 50. The 1.5-week steps cross it twice."><figcaption>Blue shows the exact stock. Compare the two polygons at the right edge.</figcaption></figure></div>
@@ -56,7 +56,7 @@
 <div class="controls inputs"><label>Step in years <select id="refStep"><option>4</option><option>2</option><option selected>1</option><option>0.5</option><option>0.25</option><option>0.125</option><option>0.0625</option></select></label></div>
 <table><thead><tr><th>Method</th><th>Year four</th><th>Signed error</th><th>Absolute error</th></tr></thead><tbody id="refRows"></tbody></table><p id="order" aria-live="polite"></p>
 <nav class="small"><a href="#lezione/N6.20">Observed order</a><a href="#lezione/N6.22">Heun’s correction</a></nav>
-<h3 id="tanks">3. The missing dye</h3>
+<h3 id="tanks">3. Mass lost through an early update</h3>
 <p>Two 100-litre tanks start with 8 and 2 grams of dye. Equal flows run at 10 litres per minute. Compare a simultaneous step with a program that overwrites the first mass before calculating the second.</p>
 <div class="controls inputs"><label>Minutes per step <input id="tankH" type="range" min="0" max="12" value="5" step="0.5"><output for="tankH" id="minutes"></output></label></div>
 <table><thead><tr><th>One step</th><th>A (g)</th><th>B (g)</th><th>Total (g)</th></tr></thead><tbody id="massRows"></tbody></table>
@@ -71,17 +71,22 @@
 <div class="controls inputs"><label>Delay (years)<select id="tau"><option>2</option><option selected>3</option></select></label><label>Steps per year<select id="resolution"><option>16</option><option>32</option><option>64</option><option selected>128</option><option>256</option></select></label></div>
 <table><thead><tr><th>Steps/year</th><th>Max |x − 1|<br>0–12</th><th>Max |x − 1|<br>24–36</th><th>Year 36</th></tr></thead><tbody id="delayRows"></tbody></table><p id="delayNote" aria-live="polite"></p><nav class="small"><a href="#lezione/N6.31">The critical delay</a></nav>
 <h3 id="weekly">6. The week-four exception</h3>
-<p>First use a weekly growth rate of ln 2, starting stock 20 and capacity 100. Compare the order estimated at two weeks with that at four weeks. Then look at a different population with capacity 600, starting stock 150 and a growth rate of one per year.</p>
+<p>First use a weekly growth rate of ln 2, starting stock 20 and capacity 100. Compare the order estimated at two weeks with that at four weeks. Then look at a different population with capacity 600, starting stock 150 and a growth rate of one per year. The order column compares the chosen step with half that step.</p>
 <div class="controls inputs"><label>Step in the model’s time unit<select id="logH"><option>1</option><option selected>0.5</option><option>0.25</option><option>0.125</option><option>0.0625</option><option>0.03125</option></select></label></div>
 <table><thead><tr><th>Time</th><th>Euler</th><th>Exact</th><th>Order</th></tr></thead><tbody id="weekRows"></tbody></table><p id="annual" aria-live="polite"></p>
 <nav class="small"><a href="#lezione/N6.34">Cancellation</a><a href="#lezione/N6.35">Annual model</a></nav>
-<h3 id="trial">7. Which checks can a curve pass?</h3>
-<p>The annual reference is u(t) = 1/(1 + 3 exp(−t)). Add a perturbation w and evaluate R = g′ − g(1 − g) for g = u + w. Compare five annual observations with independent midpoint tests.</p>
+<details id="boundary"><summary>Two steps from the same fraction of equilibrium · Slide 75</summary>
+<p>Keep the number of updates fixed. In the first lake divide the stock by 300 and take five-year steps. In the annual logistic model divide by 600 and take two-year steps. Each map has derivative −1 at the equilibrium fraction 1.</p>
+<div class="controls inputs"><label>Starting fraction <input type="range" min="0.8" max="1.2" step="0.01" value="0.8" id="startFraction"><output for="startFraction" id="fraction"></output></label></div>
+<table><thead><tr><th>Model</th><th>Start</th><th>Step 1</th><th>Step 2</th></tr></thead><tbody id="returnRows"></tbody></table>
+<p id="returnNote" aria-live="polite"></p><a href="#lezione/N6.36">Derive the two-step map</a></details>
+<h3 id="trial">7. Residuals at and between census dates</h3>
+<p>The annual reference is u(t) = 1/(1 + 3 exp(−t)). Add a perturbation w and evaluate R = g′ − g(1 − g) for g = u + w. Use years for time. Compare the five census dates with 20 midpoints for the loss and 400 separate dates for testing. The last column averages the squared residuals.</p>
 <div class="controls inputs"><label>Trial curve<select id="wave"><option value="sine">u + 0.032 sin(πt)</option><option value="square">u + 0.02 sin²(πt)</option><option value="zero">Constant zero</option><option value="one">Constant one</option><option value="exact">Exact solution</option></select></label></div>
-<table><thead><tr><th>Dates</th><th>Max error (fish)</th><th>Mean R²</th></tr></thead><tbody id="trialRows"></tbody></table><p id="initial" aria-live="polite"></p>
+<table><thead><tr><th>Dates</th><th>Max error (fish)</th><th>Mean of R²</th></tr></thead><tbody id="trialRows"></tbody></table><p id="initial" aria-live="polite"></p>
 <nav class="small"><a href="#lezione/E6.38">Exercise 38</a><a href="#lezione/N6.40">Two terms in the loss</a></nav>
 <h3>Reproduce the experiments</h3><p>Both scripts include numerical checks and exercise references. The R script uses base R. The Python script runs with the standard library.</p>
-<nav class="small"><a href="Laboratorio/euler.py" download>Python</a><a href="Laboratorio/euler.R" download>R</a><a href="Laboratorio/results.txt">Reference results</a><a href="Laboratorio/lake.csv" download>Lake data (CSV)</a></nav><p>Source lecture 11 refers to the original material by Marzio De Corato. Signed errors throughout are computed minus exact. Absolute errors measure the size of the discrepancy.</p><nav class="small"><a href="../../index.html#lake">Check crossing delays</a><a href="../../index.html#libri">Course readings</a></nav></section>
+<nav class="small"><a href="Laboratorio/euler.py" download>Python</a><a href="Laboratorio/euler.R" download>R</a><a href="Laboratorio/results.txt">Reference results</a><a href="Laboratorio/lake.csv" download>Lake data (CSV)</a></nav><p>Here the signed error is the estimate minus the exact state. In Marzio De Corato’s Lecture 11, p. 13, the one-step defect uses the reverse subtraction.</p><nav class="small"><a href="../../index.html#lake">Check crossing delays</a><a href="../../index.html#libri">Course readings</a></nav></section>
 </main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 06</div>
 <nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://fncbook.com/euler/">Euler’s method</a><a href="https://fncbook.com/absstab-diffusion/">Absolute stability</a><a href="https://davidtong.org/pdfs/teaching/mathematical-biology/mathbio1.pdf">Tong, population dynamics</a></nav>
 </footer></body></html>

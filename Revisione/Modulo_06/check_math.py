@@ -148,4 +148,28 @@ for j in range(5):
     near(sin(pi*(j+.5))**2*.02*600,12)
 for g,loss in [(0,1/16),(1,9/16),(.25,9/256)]:
     near((g-.25)**2+(g*(1-g))**2,loss)
+# Two applications of a nonlinear map at derivative -1.
+for j in range(80,121):
+    start=j/100
+    linear, annual=code['returns'](start)
+    near(linear[1],2-start)
+    near(linear[2],start)
+    d=start-1
+    near(annual[1]-1,-d-2*d*d)
+    near(annual[2]-1,d-8*d**3*(1+d))
+    if j!=100:
+        assert 0 < (annual[2]-1)/d < 1
+
+# Restarting from the exact state and reversing the assignment order.
+near(lake(1)+balance(1,lake(1)),300-120*exp(-.4))
+near((1+exp(-.4)-.4)*(180-lake(1)),228-lake(2))
+near(advance(balance,100,6,3)[3],848.8)
+near(advance(balance,0,6,1)[1],720)
+for j in range(25):
+    h=j/2
+    b=2+.1*h*(8-2)
+    a=8+.1*h*(b-8)
+    near(a+b-10,.06*h*h)
+# Test the independent estimate on p. 98.
+near((80-weekly(.25,4))/(80-weekly(.125,4)),4.12,.005)
 print('E1–40, signed CSV, W11, grid restrictions and endpoint cancellation passed.')

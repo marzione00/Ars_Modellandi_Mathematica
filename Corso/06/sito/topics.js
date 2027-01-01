@@ -8,8 +8,8 @@ const topics = [
   "figure": 3,
   "tag": "Worked example",
   "exercise": 1,
-  "question": "Starting from 100 fish with a steady inflow of 120 fish per year and loss coefficient 0.4 per year, which curve could be exact?",
-  "answer": "The increasing curve stays below 300. The balance vanishes at 300 and uniqueness prevents a trajectory starting below that level from crossing it.",
+  "question": "A lake starts at 100 fish with inflow 120 fish per year and loss coefficient 0.4 per year. Can the exact stock ever reach 420?",
+  "answer": "At 300 the flows balance. A solution reaching that level at a finite time would coincide with the constant solution through that point, including at the initial census. The stock therefore stays below 300.",
   "keys": [
    "s01",
    "s02"
@@ -25,8 +25,8 @@ const topics = [
   "figure": 6,
   "tag": "Core",
   "exercise": 2,
-  "question": "For N′ = 120 − 0.4N from 100 fish, what stock do you expect at year four?",
-  "answer": "The initial shortfall of 200 shrinks by exp(−1.6). Subtracting the remaining 40.3793 from 300 gives about 259.6207 fish.",
+  "question": "For N′ = 120 − 0.4N from 100 fish, how many of the fish present at year four came from the initial stock?",
+  "answer": "About 100 exp(−1.6) = 20.19 fish survive from the initial stock. The other 300(1 − exp(−1.6)) ≈ 239.43 come from the inflow. These expected counts add to 259.62.",
   "keys": [
    "s03",
    "s04"
@@ -42,8 +42,8 @@ const topics = [
   "figure": 8,
   "tag": "Worked example",
   "exercise": 3,
-  "question": "When does the initial tangent for N′ = 120 − 0.4N from 100 meet equilibrium?",
-  "answer": "The initial gain is 80 fish per year. Covering the gap of 200 at this rate takes 2.5 years. The actual gain decreases as the stock rises.",
+  "question": "At the date when the initial tangent for N′ = 120 − 0.4N from 100 reaches 300, how fast is the exact stock growing?",
+  "answer": "The tangent takes 200/80 = 2.5 years to reach 300. The true rate is still 80/e ≈ 29.43 fish per year. The exact stock is about 226.42 fish.",
   "keys": [
    "s05",
    "s06"
@@ -59,8 +59,8 @@ const topics = [
   "figure": 9,
   "tag": "Core",
   "exercise": 4,
-  "question": "In the first year of N′ = 120 − 0.4N from 100, which area does Euler replace by a rectangle?",
-  "answer": "It replaces the integral of the net rate along the solution. Over the first year the rectangle gives 80 fish and the exact area gives about 65.94.",
+  "question": "In the first year of N′ = 120 − 0.4N from 100, what does the area between the rate curve and its left rectangle measure?",
+  "answer": "The rectangle has area 80 fish and the exact gain is 200(1 − exp(−0.4)) ≈ 65.9360 fish. The excess of 14.0640 fish is the first annual error.",
   "keys": [
    "s07",
    "s08"
@@ -76,8 +76,8 @@ const topics = [
   "figure": 12,
   "tag": "Worked example",
   "exercise": 5,
-  "question": "For N′ = 120 − 0.4N from 100, why is the second annual increment 48 fish?",
-  "answer": "The numerical stock is now 180, so the annual loss has risen to 72. Subtract that from the inflow of 120.",
+  "question": "For N′ = 120 − 0.4N from 100, how much lower is the rate at the first Euler estimate than at the true year-one stock?",
+  "answer": "At 180 fish the rate is 48 fish per year. At the exact stock it is 80 exp(−0.4) ≈ 53.63. Excess losses of about 5.63 fish over the second step reduce the inherited error.",
   "keys": [
    "s09",
    "s10"
@@ -93,8 +93,8 @@ const topics = [
   "figure": 14,
   "tag": "History",
   "exercise": 6,
-  "question": "Why do two Euler half-steps from y(0) = 1 for y′ = y underestimate e at time one?",
-  "answer": "The function exp(t) lies above each tangent. After the first step the second tangent also begins below the exact curve. The two steps give 2.25.",
+  "question": "Starting from y(0) = 1 with y′ = y, why do two half-steps give less than four quarter-steps?",
+  "answer": "One half-step multiplies by 1.5. Two quarter-steps multiply by 1.25² = 1.5625 over the same time. Repeating each calculation gives 2.25 and 2.44140625 at time one.",
   "keys": [
    "s11",
    "s12"
@@ -104,14 +104,14 @@ const topics = [
  {
   "id": "N6.07",
   "group": 1,
-  "title": "A moving clock",
+  "title": "Time-dependent rates",
   "page": 15,
   "end": 16,
   "figure": 16,
   "tag": "Worked example",
   "exercise": 7,
-  "question": "What changes at the second step of y′ = t + y/5 from y(0) = −3?",
-  "answer": "With a unit step, the starting time becomes one and the state becomes −3.6. The new slope is 1 − 3.6/5 = 0.28.",
+  "question": "With y′ = t + y/5, y(0) = −3 and unit steps, when does the computed rate first turn positive?",
+  "answer": "The first rate is −0.6. At t = 1 the state is −3.6, so the second rate is 1 − 3.6/5 = 0.28. The estimate rises to −3.32.",
   "keys": [
    "s13",
    "s14"
@@ -127,8 +127,8 @@ const topics = [
   "figure": 18,
   "tag": "Worked example",
   "exercise": 8,
-  "question": "For N′ = 120 − 0.4N from 100, how can the annual and four-year runs both report 228 fish and still disagree?",
-  "answer": "One reaches 228 at year two and the other at year eight. At year eight the annual run instead gives 296.64. Compare the dates before the heights.",
+  "question": "How can estimates of 228 fish from N′ = 120 − 0.4N, N(0) = 100, give opposite signs of error on the annual and four-year grids?",
+  "answer": "Two annual steps give 228 at year two, about 17.87 above the exact stock. Two four-year steps give 228 at year eight, about 63.85 below the exact stock. Both estimates have deviation −72 from equilibrium.",
   "keys": [
    "s15",
    "s16"
@@ -144,8 +144,8 @@ const topics = [
   "figure": 20,
   "tag": "Core",
   "exercise": 9,
-  "question": "How does q = 1 − 0.4h change the motion for steps of 1, 4, 5 and 6 years?",
-  "answer": "At 1, 4, 5 and 6 years the factors are 0.6, −0.6, −1 and −1.4. The sign controls crossing and the magnitude controls decay.",
+  "question": "Starting below equilibrium with q = 1 − 0.4h, which of the steps 1, 4, 5 and 6 years crosses equilibrium and reduces the gap?",
+  "answer": "The factors are 0.6, −0.6, −1 and −1.4. Crossing requires a negative sign and contraction requires magnitude below one. Only the four-year step satisfies both.",
   "keys": [
    "s17",
    "s18"
@@ -161,8 +161,8 @@ const topics = [
   "figure": 22,
   "tag": "Worked example",
   "exercise": 10,
-  "question": "What do steps of one and four years have in common when q = 1 − 0.4h?",
-  "answer": "Both leave 60 percent of the previous distance to equilibrium after one update. The four-year update also changes the sign of the deviation.",
+  "question": "For N′ = 120 − 0.4N from 100, why do the first annual and four-year estimates lie equally far from 300 on opposite sides?",
+  "answer": "With a loss coefficient of 0.4 per year, the two factors are −0.6 and +0.6. From a stock of 100 and equilibrium 300 the new stocks are 420 and 180. The dates are four years and one year.",
   "keys": [
    "s19",
    "s20"
@@ -178,8 +178,8 @@ const topics = [
   "figure": 24,
   "tag": "Worked example",
   "exercise": 11,
-  "question": "For N′ = 120 − 0.4N from 100, why is a five-year step bounded while a six-year step produces a negative stock?",
-  "answer": "A five-year step has q = −1 and swaps 100 with 500. With six years q = −1.4, giving 580 and then −92 fish.",
+  "question": "On the six-year grid for N′ = 120 − 0.4N from 100, what would clipping the negative estimate to zero do to the next prediction?",
+  "answer": "The two first estimates are 580 and −92. Starting again at zero gives 720 at year eighteen. The unaltered recurrence gives 848.8. Both calculations keep the unstable factor −1.4 in the underlying Euler step.",
   "keys": [
    "s21",
    "s22"
@@ -195,8 +195,8 @@ const topics = [
   "figure": 26,
   "tag": "Core",
   "exercise": 12,
-  "question": "For N′ = 120 − 0.4N from 100, does reaching 300 in one update guarantee an accurate census?",
-  "answer": "No. With a 2.5-year step the estimate is already 300, while the actual stock is about 226.42. Stability concerns later perturbations.",
+  "question": "For N′ = 120 − 0.4N from 100, how accurate is the Euler step that reaches equilibrium immediately?",
+  "answer": "A step of 2.5 years makes the deviation multiplier zero. At that date the true shortfall is still 200/e ≈ 73.58 fish. This is the error of the first estimate.",
   "keys": [
    "s23",
    "s24"
@@ -212,8 +212,8 @@ const topics = [
   "figure": 28,
   "tag": "Worked example",
   "exercise": 13,
-  "question": "With q = 1 − 0.4h, do four annual steps or one four-year step remove more of the initial gap?",
-  "answer": "Four annual steps leave 0.6⁴ = 0.1296 of the initial distance. A single four-year step leaves 0.6.",
+  "question": "Two initial stocks differ by ten fish. For q = 1 − 0.4h, how much separation remains after four years on each of the one- and four-year grids?",
+  "answer": "Four annual steps leave 10 × 0.6⁴ = 1.296 fish. One four-year step leaves six fish and reverses the order of the stocks.",
   "keys": [
    "s25",
    "s26"
@@ -229,8 +229,8 @@ const topics = [
   "figure": 29,
   "tag": "Worked example",
   "exercise": 14,
-  "question": "For N′ = 50 − N from 20, which of the steps 0.5 and 1.5 weeks crosses 50? How do their errors compare at week three?",
-  "answer": "The factors are +0.5 and −0.5. Only the longer step crosses 50. Six short steps give 49.53125, two long ones 42.5. Subtracting the exact 48.50639 gives +1.02486 and −6.00639 fish.",
+  "question": "For N′ = 50 − N from 20, at what dates do Euler steps of 0.5 and 1.5 weeks both give 42.5?",
+  "answer": "The short steps give 35 and then 42.5 at week one. The long steps give 65 and then 42.5 at week three. At week three the short steps have reached 49.53125.",
   "keys": [
    "s27",
    "s28"
@@ -240,14 +240,14 @@ const topics = [
  {
   "id": "N6.15",
   "group": 2,
-  "title": "A positive update",
+  "title": "Nonnegative stocks",
   "page": 31,
   "end": 32,
   "figure": 32,
   "tag": "Core",
   "exercise": 15,
-  "question": "For N′ = 120 − 0.4N from 900, can a four-year step produce a negative stock even though deviations decay?",
-  "answer": "Yes. From 900 fish with a four-year step the next stock is −60. A negative multiplier can place a large starting stock below zero in one step.",
+  "question": "For N′ = 120 − 0.4N, which nonnegative initial stocks give a negative estimate after one four-year Euler step?",
+  "answer": "For starting stock N₀ the new stock is 480 − 0.6N₀. It vanishes for 800 fish and is negative above 800. The gap multiplier still has magnitude less than one.",
   "keys": [
    "s29",
    "s30"
@@ -263,8 +263,8 @@ const topics = [
   "figure": 33,
   "tag": "Extension",
   "exercise": 16,
-  "question": "Why does backward Euler preserve the sign of a deviation for N′ = a − bN with b > 0?",
-  "answer": "The multiplier is 1/(1 + bh). For positive b and h it lies strictly between zero and one.",
+  "question": "With N′ = a − bN, a,b > 0, how does a backward Euler step act on the distance to a/b?",
+  "answer": "Subtract a/b from (Y + ha)/(1 + hb). The old deviation is divided by 1 + hb. Every positive step shrinks a nonzero distance and preserves its sign.",
   "keys": [
    "s31",
    "s32"
@@ -280,8 +280,8 @@ const topics = [
   "figure": 36,
   "tag": "Core",
   "exercise": 17,
-  "question": "Why is the first Euler defect for N′ = 120 − 0.4N from 100 reported in both fish and fish per year?",
-  "answer": "Starting at the true stock gives a defect of order h² in fish. At h = 0.5, Euler minus exact is +3.74615 fish. Dividing by h gives +7.49230 fish per year, of order h.",
+  "question": "For the first half-year step in N′ = 120 − 0.4N from 100, how does the rate defect in Lecture 11 convert to the state defect here?",
+  "answer": "Lecture 11 uses exact minus predicted. Its rate defect is about −7.49230 fish per year. Multiply by −0.5 years to obtain our state defect of +3.74615 fish.",
   "keys": [
    "s33",
    "s34"
@@ -291,14 +291,14 @@ const topics = [
  {
   "id": "N6.18",
   "group": 3,
-  "title": "An error budget",
+  "title": "The error at year two",
   "page": 37,
   "end": 38,
   "figure": 38,
   "tag": "Worked example",
   "exercise": 18,
-  "question": "From 100 fish with N′ = 120 − 0.4N, how much of the first annual error reaches year two?",
-  "answer": "The first error is 180 − N(1) ≈ +14.0640 fish. The inherited part is 0.6 times this, or +8.4384. Add the fresh defect +9.4274 to get 228 − N(2) ≈ +17.8658 fish.",
+  "question": "From 100 fish with N′ = 120 − 0.4N, what would the second annual update predict if the first census were exact?",
+  "answer": "Starting at N(1) ≈ 165.9360 gives 219.5616. The difference from 228 is 8.4384 fish inherited from the first update. The remaining excess over N(2) is the new defect of 9.4274 fish.",
   "keys": [
    "s35",
    "s36"
@@ -314,8 +314,8 @@ const topics = [
   "figure": 40,
   "tag": "Core",
   "exercise": 19,
-  "question": "How can a quadratic one-step defect give first-order global accuracy?",
-  "answer": "There are T/h contributions on a fixed interval. The Lipschitz bound controls their amplification by a factor independent of h. Their total is bounded by a constant times h.",
+  "question": "If the rate depends only on time and each state defect has magnitude at most 3h², what bound holds up to time two with an exact start?",
+  "answer": "Every defect has weight one. At most 2/h terms contribute, giving an error bound of 6h. At h = 0.1 this is 0.6.",
   "keys": [
    "s37",
    "s38"
@@ -331,8 +331,8 @@ const topics = [
   "figure": 41,
   "tag": "Worked example",
   "exercise": 20,
-  "question": "At a common endpoint, what happens to the absolute error ratio when you halve a first-order step?",
-  "answer": "The coarse error divided by the fine error tends to two if the leading coefficient is nonzero. Its base-two logarithm tends to one.",
+  "question": "Given absolute errors of 14.459304 and 6.824872 fish at year four for steps of 1 and 0.5 years, what order does this pair suggest?",
+  "answer": "The ratio is about 2.119. Its base-two logarithm is about 1.083. Another halving gives an estimate near 1.040. Each calculation uses the same terminal date.",
   "keys": [
    "s39",
    "s40"
@@ -348,8 +348,8 @@ const topics = [
   "figure": 44,
   "tag": "Extension",
   "exercise": 21,
-  "question": "At year four the estimates are 274.08 and 266.445568 for steps of 1 and 0.5. How do you cancel an error proportional to h?",
-  "answer": "Double the half-step endpoint and subtract the coarse endpoint. Both refer to the same date. The result for the lake is 258.811136 fish.",
+  "question": "At year four two Euler estimates are 274.08 and 266.445568 fish for steps of 1 and 0.5 years. If the leading error is linear in h, how large is the finer error estimated to be?",
+  "answer": "Subtracting the fine result from the coarse one gives +7.634432 fish. Subtract that estimate from the fine result to obtain 258.811136 fish.",
   "keys": [
    "s41",
    "s42"
@@ -365,8 +365,8 @@ const topics = [
   "figure": 46,
   "tag": "Worked example",
   "exercise": 22,
-  "question": "For N′ = 120 − 0.4N from 100, why does an annual Heun step accept 164 after predicting 180?",
-  "answer": "The initial slope is 80 and the slope at the predicted endpoint is 48. Their mean is 64, so the accepted stock is 100 + 64.",
+  "question": "For N′ = 120 − 0.4N, what error would arise from adding Heun’s first annual correction to the predicted 180 fish instead of the original 100?",
+  "answer": "The mean of 80 and 48 is 64 fish per year. Starting from the prediction would give 244, counting the first 80 twice. The accepted value is 164.",
   "keys": [
    "s43",
    "s44"
@@ -376,14 +376,14 @@ const topics = [
  {
   "id": "N6.23",
   "group": 3,
-  "title": "Equal computational cost",
+  "title": "Eight evaluations of the rate",
   "page": 47,
   "end": 48,
   "figure": 47,
   "tag": "Extension",
   "exercise": 23,
-  "question": "For N′ = 120 − 0.4N from 100, which method is closer at year four with eight rate calls, Euler or Heun?",
-  "answer": "Four Heun steps miss by about 2.38 fish. Eight Euler steps miss by 6.82 fish. This comparison fixes both the cost and the reporting date.",
+  "question": "For N′ = 120 − 0.4N from 100, which steps allow Euler and Heun to use eight rate evaluations each by year four?",
+  "answer": "Euler uses eight half-year steps. Heun uses four annual steps with two rates each. The absolute errors are 6.82 and 2.38 fish respectively.",
   "keys": [
    "s45",
    "s46"
@@ -399,8 +399,8 @@ const topics = [
   "figure": 50,
   "tag": "Worked example",
   "exercise": 24,
-  "question": "A steady release of 120 fish per year stops at year 1.5. How can two annual steps count 60 extra fish?",
-  "answer": "The second left rectangle extends the inflow by half a year. Ending a step exactly at year 1.5 removes the excess.",
+  "question": "A release of 120 fish per year stops at year 1.5. Which rate should a left rectangle use from year 1.5 to year two?",
+  "answer": "Use zero from the closing instant. The first 1.5 years contribute 180 fish. Extending the old rate over the final half-year would add 60.",
   "keys": [
    "s47",
    "s48"
@@ -416,8 +416,8 @@ const topics = [
   "figure": 52,
   "tag": "Worked example",
   "exercise": 25,
-  "question": "Two equal tanks exchange dye at 0.1 per minute. Why does overwriting the first mass before updating the second lose dye from (8, 2) grams?",
-  "answer": "The second calculation reads a different concentration. The changes are no longer opposites. Compute the net transfer once and use it twice with opposite signs.",
+  "question": "Two tanks start with 8 and 2 grams and exchange at k = 0.1 per minute. How can one five-minute step preserve the total exactly?",
+  "answer": "Compute the net transfer once as 5 × 0.1 × (8 − 2) = 3 grams. Subtract it from the first mass and add it to the second. Both reach 5 grams.",
   "keys": [
    "s49",
    "s50"
@@ -433,8 +433,8 @@ const topics = [
   "figure": 53,
   "tag": "Core",
   "exercise": 26,
-  "question": "At k = 0.1 per minute from (8, 2) grams, can a simultaneous five-minute step conserve the total while missing both masses?",
-  "answer": "Yes. A five-minute step predicts 5 and 5 grams. The exact masses are 6.1036 and 3.8964. Both pairs sum to ten.",
+  "question": "At k = 0.1 per minute from (8, 2) grams in equal tanks, how far is each five-minute Euler mass from its exact value?",
+  "answer": "The Euler pair is (5, 5). The exact masses are 5 ± 3/e, so the errors are about −1.1036 and +1.1036 grams. They cancel in the total.",
   "keys": [
    "s51",
    "s52"
@@ -450,8 +450,8 @@ const topics = [
   "figure": 56,
   "tag": "Worked example",
   "exercise": 27,
-  "question": "Two tanks of 100 and 200 litres exchange 10 litres per minute. From (10, 0) grams, why can a twelve-minute step give a negative mass?",
-  "answer": "A twelve-minute step freezes its initial outflow at one gram per minute. From ten grams it calculates a loss of twelve. The equilibrium mode test alone misses this.",
+  "question": "Tanks of 100 and 200 litres exchange 10 litres per minute in both directions. Why does a twelve-minute step from (10, 0) grams give a negative first mass?",
+  "answer": "The initial net flow from A is one gram per minute. Euler transfers 12 grams from 10. The transient multiplier is −0.8, so the transient decays even though the first prediction is inadmissible.",
   "keys": [
    "s53",
    "s54"
@@ -461,14 +461,14 @@ const topics = [
  {
   "id": "N6.28",
   "group": 4,
-  "title": "A disk in the complex plane",
+  "title": "The disc in the complex plane",
   "page": 57,
   "end": 58,
   "figure": 58,
   "tag": "Extension",
   "exercise": 28,
-  "question": "What step gives decay for a mode with exponent −1 + 2i?",
-  "answer": "The squared multiplier is 1 − 2h + 5h². It is below one for 0 < h < 0.4.",
+  "question": "For y′ = (−1 + 2i)y, what positive steps give a decaying Euler approximation?",
+  "answer": "The squared modulus of 1 − h + 2hi is 1 − 2h + 5h². It is below one for 0 < h < 0.4. At 0.4 the multiplier lies on the stability circle.",
   "keys": [
    "s55",
    "s56"
@@ -484,8 +484,8 @@ const topics = [
   "figure": 60,
   "tag": "Worked example",
   "exercise": 29,
-  "question": "For x′ = v, v′ = −4x with positive initial energy, by what factor does Euler multiply the energy in five time units at step 0.1?",
-  "answer": "There are 50 steps and each multiplies energy by 1.04. The total factor is about 7.1067.",
+  "question": "For x′ = v, v′ = −4x with positive initial energy, how does halving the forward step from 0.1 to 0.05 affect the energy ratio at time five?",
+  "answer": "With 50 steps the ratio is 1.04⁵⁰ ≈ 7.1067. With 100 steps it is 1.01¹⁰⁰ ≈ 2.7048. The exact ratio is one.",
   "keys": [
    "s57",
    "s58"
@@ -501,8 +501,8 @@ const topics = [
   "figure": 62,
   "tag": "Extension",
   "exercise": 30,
-  "question": "For x′ = v, v′ = −4x, which quadratic stays fixed when the new velocity is used for the position?",
-  "answer": "For the spring of frequency two it is v² + 4x² − 4hxv. Completing the square shows why its level sets are bounded when 0 < h < 1.",
+  "question": "For x′ = v, v′ = −4x from (1, 0), how can the energy change in one velocity-first step of length 0.2 while the quadratic Q stays fixed?",
+  "answer": "The new pair is (0.84, −0.8). The energy ratio is 0.8656. The mixed term in Q = v² + 4x² − 4hxv restores Q to four.",
   "keys": [
    "s59",
    "s60"
@@ -518,8 +518,8 @@ const topics = [
   "figure": 65,
   "tag": "Extension",
   "exercise": 31,
-  "question": "Which quantity should stay fixed when the time grid for delayed feedback is refined?",
-  "answer": "Keep the physical delay fixed. Halving the time step doubles the number of grid positions to look back. At rate 0.6 the first linear crossing is near 2.618 years.",
+  "question": "A delay of three years takes 384 steps at 128 steps per year. What happens if the resolution doubles while the delay index stays at 384?",
+  "answer": "The delay becomes 384/256 = 1.5 years. That changes the model and moves the delay below the first threshold of 2.618 years for a rate of 0.6 per year. Use 768 steps to preserve the delay.",
   "keys": [
    "s61",
    "s62",
@@ -536,8 +536,8 @@ const topics = [
   "figure": 67,
   "tag": "Extension",
   "exercise": 32,
-  "question": "For x′ = x(1 − y), y′ = y(x − 1), which part of the outward spiral comes from Euler?",
-  "answer": "The continuous model conserves x − ln x + y − ln y. Positive forward Euler steps away from equilibrium increase this strictly convex function. The outward drift is numerical.",
+  "question": "For x′ = x(1 − y), y′ = y(x − 1) from (1.2, 1), how can one detect drift after just one forward step of length 0.1?",
+  "answer": "The new pair is (1.2, 1.02). The conserved quantity x − ln x + y − ln y increases by 0.02 − ln(1.02) ≈ 0.0001974. The continuous solution stays on the original level curve.",
   "keys": [
    "s64",
    "s65"
@@ -553,8 +553,8 @@ const topics = [
   "figure": 69,
   "tag": "Worked example",
   "exercise": 33,
-  "question": "Logistic growth starts at 20 with capacity 100 and weekly rate ln 2. How many individuals does the first half-week step predict?",
-  "answer": "With 20 individuals, capacity 100 and weekly rate ln 2, the predicted gain is 8 ln 2. The total is about 25.54518.",
+  "question": "Logistic growth starts at 20 with capacity 100 and rate ln 2 per week. What is the sign of the first half-week error?",
+  "answer": "The initial stock and the exact endpoint both lie below 50. The rate increases over the interval. Euler predicts 25.54518 against 26.12039, giving about −0.57521 individuals.",
   "keys": [
    "s66",
    "s67"
@@ -570,8 +570,8 @@ const topics = [
   "figure": 70,
   "tag": "Extension",
   "exercise": 34,
-  "question": "Why does logistic growth from 20 to 80 in four weeks with capacity 100 suggest second-order accuracy at week four?",
-  "answer": "The start and finish have the same logistic growth rate. The first-order error coefficient vanishes at that particular endpoint. The week-two calculation still shows order one.",
+  "question": "Why does logistic growth from 20 to 80 with capacity 100 have an unusually small Euler error at week four?",
+  "answer": "Both endpoints have the same rate, 16 ln 2 individuals per week. The coefficient of h in the endpoint error vanishes. At week two the rate is 25 ln 2 and the coefficient is negative.",
   "keys": [
    "s68",
    "s69"
@@ -587,8 +587,8 @@ const topics = [
   "figure": 73,
   "tag": "Worked example",
   "exercise": 35,
-  "question": "With capacity 600, what is the error in fish if the computed fraction exceeds the exact one by 0.04206?",
-  "answer": "Multiply by capacity 600 to obtain roughly 25.24 fish. This is the discrepancy at a single date.",
+  "question": "For u′ = u(1 − u) from 1/4 at capacity 600, why is the year-four error with a quarter-year step smaller than the reported maximum on 400 test dates?",
+  "answer": "The year-four error is about +5.123 fish. Interpolating the same Euler polygon at 400 midpoints gives a maximum absolute error of about 5.649 fish. The two statistics use different dates.",
   "keys": [
    "s70",
    "s71"
@@ -604,8 +604,8 @@ const topics = [
   "figure": 74,
   "tag": "Core",
   "exercise": 36,
-  "question": "Which Euler steps for u′ = u(1 − u) keep every starting fraction in the unit interval?",
-  "answer": "For a unit growth rate, all positive steps up to one do. For longer steps take a starting fraction between 1/h and one. The next value then exceeds capacity.",
+  "question": "At a two-year step the derivative of the logistic Euler map at capacity is −1. Does a start at 0.8 return to 0.8 after two updates?",
+  "answer": "For u′ = u(1 − u) the map is u + 2u(1 − u). The next two fractions are 1.12 and 0.8512. The distance from one falls from 0.2 to 0.1488 across the pair.",
   "keys": [
    "s72",
    "s73"
@@ -621,8 +621,8 @@ const topics = [
   "figure": 77,
   "tag": "Core",
   "exercise": 37,
-  "question": "What is the difference between a rate error and a differential residual?",
-  "answer": "A rate error compares the model at two heights. The residual compares the derivative of one proposed curve with the model evaluated at that curve’s own height.",
+  "question": "For f(u) = u(1 − u), how can a state error of 0.2 produce zero rate error?",
+  "answer": "The rates at 0.4 and 0.6 both equal 0.24. A residual test requires the derivative of a proposed curve as well as the rate at its own height.",
   "keys": [
    "s74",
    "s75"
@@ -638,8 +638,8 @@ const topics = [
   "figure": 78,
   "tag": "Worked example",
   "exercise": 38,
-  "question": "Can a smooth curve match the five annual counts at years 0 to 4 and have the wrong initial derivative?",
-  "answer": "Add 0.032 sin(πt) to the exact fraction. At integer years the added height is zero, but at time zero the added slope is 0.032π ≈ 0.10053 per year.",
+  "question": "A trial curve adds 0.032 sin(πt) to the exact fraction. How far apart are the slopes at the first two annual counts?",
+  "answer": "The signed discrepancies are +0.032π at zero and −0.032π at year one, in fraction units per year. The two stocks agree at both dates.",
   "keys": [
    "s76",
    "s77"
@@ -649,14 +649,14 @@ const topics = [
  {
   "id": "N6.39",
   "group": 5,
-  "title": "A test grid with blind spots",
+  "title": "Checks at intermediate dates",
   "page": 80,
   "end": 81,
   "figure": 81,
   "tag": "Extension",
   "exercise": 39,
-  "question": "With capacity 600, can a wrong curve pass both value and slope tests at every integer date?",
-  "answer": "A perturbation of 0.02 sin²(πt) has zero height and derivative at each integer. Halfway between dates the discrepancy is twelve fish.",
+  "question": "A trial adds 0.02 sin²(πt) to the exact fraction. Which observation between years one and two reveals the largest stock discrepancy for capacity 600?",
+  "answer": "At 1.5 years the sine has magnitude one. The trial exceeds the reference by 12 fish. Both the added height and its derivative vanish at the adjacent annual dates.",
   "keys": [
    "s78",
    "s79"
@@ -672,8 +672,8 @@ const topics = [
   "figure": 83,
   "tag": "Core",
   "exercise": 40,
-  "question": "For u′ = u(1 − u) with u(0) = 1/4, why test the initial value separately?",
-  "answer": "Both constant equilibria solve the differential equation. Their initial discrepancies from one quarter are nonzero. A second grid also checks the residual between the training dates.",
+  "question": "For u′ = u(1 − u), u(0) = 1/4, how does the constant g = 1/4 score on squared initial error plus mean squared residual?",
+  "answer": "The initial term is zero. At every date the residual is −3/16, so the loss is 9/256. The exact logistic curve has zero loss.",
   "keys": [
    "s80",
    "s81"
@@ -683,14 +683,14 @@ const topics = [
  {
   "id": "E6.03",
   "group": 6,
-  "title": "The first crossing",
+  "title": "A tangent through equilibrium",
   "page": 84,
   "end": 84,
   "figure": 84,
   "tag": "Problem class",
   "exercise": 3,
-  "question": "For N′ = 120 − 0.4N from 100, when does the initial tangent reach 300 and how far below 300 is the true stock then?",
-  "answer": "After 2.5 years the computed shortfall is zero. The true shortfall is 200/e, about 73.58 fish.",
+  "question": "At a net rate of 80 fish per year, how long would the tangent from 100 take to reach 300, and how large is the exact shortfall under N′ = 120 − 0.4N?",
+  "answer": "Covering 200 fish at that rate takes 2.5 years. The actual shortfall is 200 exp(−1), about 73.58 fish.",
   "keys": [
    "e3"
   ],
@@ -699,14 +699,14 @@ const topics = [
  {
   "id": "E6.05",
   "group": 6,
-  "title": "Rebuild the ledger",
+  "title": "Four annual increments",
   "page": 85,
   "end": 85,
   "figure": 85,
   "tag": "Problem class",
   "exercise": 5,
-  "question": "For N′ = 120 − 0.4N, which four annual Euler gains lead from 100 fish to 274.08?",
-  "answer": "The model gives 80, 48, 28.8 and 17.28 fish over successive Euler steps. Their sum is 174.08.",
+  "question": "For N′ = 120 − 0.4N from 100, how can the four annual Euler increments be recovered from the first without computing all four stocks?",
+  "answer": "The net rate falls by two fifths on each annual step. Multiply the first gain of 80 by successive powers of 0.6 to get 48, 28.8 and 17.28 fish.",
   "keys": [
    "e5"
   ],
@@ -715,14 +715,14 @@ const topics = [
  {
   "id": "E6.07",
   "group": 6,
-  "title": "The clock column",
+  "title": "Time in the rate evaluation",
   "page": 86,
   "end": 86,
   "figure": 86,
   "tag": "Problem class",
   "exercise": 7,
-  "question": "For y′ = t + y/5 from −3 with step one, what if you evaluate the second slope at time zero instead of one?",
-  "answer": "From the first estimate −3.6 the incorrect rate is −0.72. The incorrect next state is −4.32, exactly one unit below the correct estimate.",
+  "question": "For y′ = t + y/5 from −3 with step one, how can you tell that the second estimate of −4.32 used the wrong time?",
+  "answer": "At (1, −3.6) the rate is positive. A fall to −4.32 uses the rate −0.72 at (0, −3.6). Restoring the time term adds one unit and gives −3.32.",
   "keys": [
    "e7"
   ],
@@ -737,8 +737,8 @@ const topics = [
   "figure": 87,
   "tag": "Problem class",
   "exercise": 8,
-  "question": "For N′ = 120 − 0.4N from 100, how far apart are the annual and four-year estimates at year eight?",
-  "answer": "The numerical stocks are 296.640768 and 228 fish. The difference is 68.640768 fish, even though the same lake balance generated both.",
+  "question": "At year eight two estimates have signed errors +4.7932 and −63.8476 fish. How far apart are the estimates?",
+  "answer": "The common reference cancels on subtraction. The difference is about 68.6408 fish. In the first lake these estimates come from eight annual and two four-year steps.",
   "keys": [
    "e8"
   ],
@@ -747,14 +747,14 @@ const topics = [
  {
   "id": "E6.11",
   "group": 6,
-  "title": "A negative second step",
+  "title": "A cycle and a negative estimate",
   "page": 88,
   "end": 88,
   "figure": 88,
   "tag": "Problem class",
   "exercise": 11,
-  "question": "For N′ = 120 − 0.4N from 100, which two updates give the first negative count on the six-year grid?",
-  "answer": "First add six times 80 to reach 580. Then subtract six times 112. The second update leaves −92.",
+  "question": "With N′ = 120 − 0.4N from 100, which of the five- and six-year Euler grids returns to 100 after two steps?",
+  "answer": "At five years the factor is −1. Two reflections give 500 and then 100. At six years the factor is −1.4 and the second estimate is −92 fish.",
   "keys": [
    "e11"
   ],
@@ -769,8 +769,8 @@ const topics = [
   "figure": 89,
   "tag": "Problem class",
   "exercise": 12,
-  "question": "For a loss rate of 0.3 per year, how large a step can preserve a monotone approach?",
-  "answer": "The factor 1 − 0.3h must be nonnegative and below one. This permits 0 < h ≤ 10/3 years, including direct arrival at equilibrium.",
+  "question": "For N′ = 90 − 0.3N, why is 10/3 years included in the monotone range while 20/3 is excluded from decay?",
+  "answer": "At 10/3 the factor vanishes, so the first estimate reaches 300 and stays there. At 20/3 the factor is −1 and every nonzero gap keeps its size.",
   "keys": [
    "e12"
   ],
@@ -779,14 +779,14 @@ const topics = [
  {
   "id": "E6.16",
   "group": 6,
-  "title": "An implicit census",
+  "title": "A four-year backward step",
   "page": 90,
   "end": 90,
   "figure": 90,
   "tag": "Problem class",
   "exercise": 16,
-  "question": "For N′ = 120 − 0.4N from 100, what does one four-year backward Euler step predict?",
-  "answer": "Solve 2.6Y = 580 for about 223.08 fish. The true stock is 259.62, between the backward and forward estimates.",
+  "question": "With N′ = 120 − 0.4N from 100, what net rate does backward Euler use over four years?",
+  "answer": "The implicit endpoint solves 2.6Y = 580. Substitution gives 120 − 0.4Y ≈ 30.7692 fish per year. The gain over four years is about 123.08 fish.",
   "keys": [
    "e16"
   ],
@@ -795,14 +795,14 @@ const topics = [
  {
   "id": "E6.18",
   "group": 6,
-  "title": "Tracing the second error",
+  "title": "The second annual error",
   "page": 91,
   "end": 91,
   "figure": 91,
   "tag": "Problem class",
   "exercise": 18,
-  "question": "For N′ = 120 − 0.4N from 100 with annual steps, how much of Y₂ − N(2) comes from the second step alone?",
-  "answer": "Start the second tangent at N(1). Its endpoint exceeds N(2) by 9.4274 fish. Add the inherited 0.6 × (180 − N(1)) ≈ +8.4384 to get +17.8658 fish.",
+  "question": "For N′ = 120 − 0.4N from 100, how can the first annual defect of 14.0640 fish predict the second local defect?",
+  "answer": "The exact shortfall shrinks by exp(−0.4) in a year. A local defect at fixed step is proportional to the starting shortfall. Multiply by exp(−0.4) to get about 9.4274 fish.",
   "keys": [
    "e18"
   ],
@@ -811,14 +811,14 @@ const topics = [
  {
   "id": "E6.20",
   "group": 6,
-  "title": "Recover the order",
+  "title": "Order estimated from three grids",
   "page": 92,
   "end": 92,
   "figure": 92,
   "tag": "Problem class",
   "exercise": 20,
-  "question": "For N′ = 120 − 0.4N from 100, estimate the year-four orders for steps 1, 0.5 and 0.25.",
-  "answer": "The base-two logarithms of successive error ratios are about 1.0831 and 1.0401. Finer grids bring the estimate closer to one.",
+  "question": "At year four the absolute error divided by step falls from 14.46 to 13.65 to 13.28 fish per year. What limit would indicate a nonzero first-order term?",
+  "answer": "A finite positive limit. For N′ = 120 − 0.4N from 100 the expansion gives 64 exp(−1.6) ≈ 12.92 fish per year.",
   "keys": [
    "e20"
   ],
@@ -827,14 +827,14 @@ const topics = [
  {
   "id": "E6.22",
   "group": 6,
-  "title": "Predict and correct",
+  "title": "The two slopes in Heun’s method",
   "page": 93,
   "end": 93,
   "figure": 93,
   "tag": "Problem class",
   "exercise": 22,
-  "question": "For N′ = 120 − 0.4N from 100, which slope does Heun use for the second evaluation in an annual step?",
-  "answer": "Use the predicted state 180. The second rate is 48. Averaging it with the original 80 gives a gain of 64 fish.",
+  "question": "For N′ = 120 − 0.4N from 100, how do two Euler half-steps compare with one annual Heun step?",
+  "answer": "Two half-steps give 140 and 172 fish. Heun averages the rates at 100 and 180 to obtain 164 fish. Both use two rate evaluations.",
   "keys": [
    "e22"
   ],
@@ -843,14 +843,14 @@ const topics = [
  {
   "id": "E6.25",
   "group": 6,
-  "title": "Two writes to memory",
+  "title": "Order of the tank updates",
   "page": 94,
   "end": 94,
   "figure": 94,
   "tag": "Problem class",
   "exercise": 25,
-  "question": "Equal tanks exchange dye at 0.1 per minute from (8, 2) grams. How much dye disappears if you overwrite the first mass during a five-minute step?",
-  "answer": "The sequential calculation gives 5 and 3.5 grams. The simultaneous calculation gives 5 and 5, so the overwritten input loses 1.5 grams.",
+  "question": "Equal tanks exchange dye at 0.1 per minute from (8, 2) grams. If B is updated before A in a five-minute step and A reads the new B, how much dye is gained?",
+  "answer": "B rises to 5 grams. A then falls to 8 + 0.5(5 − 8) = 6.5 grams. The total reaches 11.5 grams, a spurious gain of 1.5.",
   "keys": [
    "e25"
   ],
@@ -865,8 +865,8 @@ const topics = [
   "figure": 95,
   "tag": "Problem class",
   "exercise": 28,
-  "question": "What happens to the mode with exponent −1 + 2i on a grid with step 0.4?",
-  "answer": "The factor is 0.6 + 0.8i. It rotates the state without changing the amplitude. The continuous solution decays.",
+  "question": "For y′ = (−1 + 2i)y, what fraction of the amplitude remains after five Euler steps of length 0.4 and after the same time under the exact law?",
+  "answer": "The factor 0.6 + 0.8i has modulus one, so Euler retains the entire amplitude. The exact fraction at time two is exp(−2) ≈ 0.1353.",
   "keys": [
    "e28"
   ],
@@ -882,7 +882,7 @@ const topics = [
   "tag": "Problem class",
   "exercise": 29,
   "question": "For x′ = v, v′ = −4x from (1, 0), what is the energy after 50 forward Euler steps of length 0.1?",
-  "answer": "Its initial energy is two. Forward Euler multiplies it by 1.04 at each step, leaving about 14.2134 units of energy.",
+  "answer": "Initially E = 2. The method multiplies E by 1.04 on every step, giving about 14.2134 units of energy. The exact spring retains its original energy.",
   "keys": [
    "e29"
   ],
@@ -897,8 +897,8 @@ const topics = [
   "figure": 97,
   "tag": "Problem class",
   "exercise": 31,
-  "question": "For u′(t) = −r u(t − τ) with r > 0, what is the ratio of period to delay at the first imaginary crossing?",
-  "answer": "The phase lag is π/2 radians. One period spans 2π radians, so the period equals four delays.",
+  "question": "For u′(t) = −0.6u(t − τ) with time in years, what is the period at the first imaginary crossing?",
+  "answer": "The angular frequency is 0.6 radians per year. One period takes 2π/0.6 ≈ 10.472 years, four times the delay π/1.2.",
   "keys": [
    "e31"
   ],
@@ -907,14 +907,14 @@ const topics = [
  {
   "id": "E6.34",
   "group": 6,
-  "title": "A misleading convergence rate",
+  "title": "Order at the fourth week",
   "page": 98,
   "end": 98,
   "figure": 98,
   "tag": "Problem class",
   "exercise": 34,
-  "question": "Logistic growth starts at 20 with capacity 100 and rate ln 2 per week. Which earlier endpoint reveals the first-order error hidden at week four?",
-  "answer": "At week two, halving the step from 0.5 to 0.25 reduces the absolute error from about 2.00835 to 0.98897. The ratio is close to two.",
+  "question": "With capacity 100 and weekly rate ln 2, the stock rises from 20 to 80 in four weeks. What do errors 2.00835 and 0.98897 at week two for steps 0.5 and 0.25 suggest?",
+  "answer": "The observed order is log₂(2.00835/0.98897) ≈ 1.02. The order near 2.10 at week four comes from cancellation at that endpoint.",
   "keys": [
    "e34"
   ],
@@ -929,8 +929,8 @@ const topics = [
   "figure": 99,
   "tag": "Problem class",
   "exercise": 38,
-  "question": "With capacity 600, what is the largest discrepancy missed by five annual counts if the fraction changes by 0.032 sin(πt)?",
-  "answer": "At each half-year the discrepancy has magnitude 0.032 of capacity. With capacity 600 this is 19.2 fish.",
+  "question": "With capacity 600, the trial fraction differs from the exact one by 0.032 sin(πt). How large are the stock and slope errors at year one?",
+  "answer": "The stock error vanishes. The slope error is −600 × 0.032π ≈ −60.32 fish per year. The next annual census has the opposite slope error.",
   "keys": [
    "e38"
   ],

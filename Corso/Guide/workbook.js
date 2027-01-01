@@ -90,12 +90,12 @@ window.AMM_WORKBOOK = [
  "options":[["The first balance at a single known positive time, with the original initial data","Together with the conserved total it determines the difference and hence the rate."],["The difference at year 2, with its initial value known","The nonzero starting difference supplies the scale needed to recover the decay rate."],["A continuous record of the total alone","All positive rates produce the same total. Adding the balances gives x′ + y′ = 0 for every k."]],"correct":2
 },
 {
- "meeting":11,"title":"A numerical overshoot","page":37,
+ "meeting":11,"title":"Two estimates at year four","page":37,
  "given":"A lake starts with 100 fish and follows N′ = 120 − 0.4N. Time is in years. Use forward Euler. Throughout this sheet signed error means computed minus exact.",
  "tasks":[
-  ["Find the equilibrium and derive the Euler multiplier of the gap from equilibrium. Predict the sign of the gap after a four-year step.","The equilibrium is 300. For Dₙ = Yₙ − 300 the update is Dₙ₊₁ = (1 − 0.4h)Dₙ. At h = 4 the multiplier is −0.6. The gap changes from −200 to +120, giving a count of 420."],
-  ["Compare one four-year step with four annual steps. Calculate both signed errors at year 4 using the continuous solution.","The exact value is 300 − 200 exp(−1.6) ≈ 259.62. The annual steps give 300 − 200(0.6)⁴ = 274.08. The errors are about +160.38 and +14.46 fish, respectively."] ],
- "check":"For which positive steps is the Euler approach strictly increasing towards 300 at every step?",
+  ["Find the equilibrium. Define the signed deviation as stock minus equilibrium. Derive its Euler multiplier and find the deviation after one four-year step.","The equilibrium is 300. For Dₙ = Yₙ − 300 the update is Dₙ₊₁ = (1 − 0.4h)Dₙ. At h = 4 the multiplier is −0.6. The gap changes from −200 to +120, giving a count of 420."],
+  ["Compare one four-year step and four annual steps with the exact year-four census. Which estimate has a negative deviation and a positive error?","The exact value is 300 − 200 exp(−1.6) ≈ 259.62. The annual steps give 300 − 200(0.6)⁴ = 274.08. The errors are +160.38 and +14.46 fish. The annual run is 25.92 below 300 despite its positive error."] ],
+ "check":"Which steps give strict increase towards 300 at every update?",
  "options":[["0 < h < 5 years","That interval gives decay in magnitude. A negative multiplier also allows alternating overshoots."],["0 < h < 2.5 years","Strict approach from below requires 0 < 1 − 0.4h < 1. At h = 2.5 the method reaches equilibrium in a single step."],["2.5 < h < 5 years","The gap changes sign on every step in this interval. That produces a damped oscillation."]],"correct":1
 },
 {
