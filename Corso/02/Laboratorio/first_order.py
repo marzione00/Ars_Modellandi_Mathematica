@@ -59,8 +59,19 @@ def at_least(target,initial=150,capacity=600,rate=1):
     return 0. if initial>=target else passage(target,initial,capacity,rate)
 
 def registers():
+    data = {}
     with Path(__file__).with_name('essex.csv').open(newline='',encoding='utf-8') as src:
-        return {int(row['year']):int(row['registers']) for row in csv.DictReader(src)}
+        rows = csv.reader(src)
+        if next(rows,None) != ['year','registers','formula_1838']:
+            raise ValueError('Expected the Essex table with both count columns')
+        for line,row in enumerate(rows,2):
+            year,register,formula = map(int,row)
+            if year != 1809+line or min(register,formula) <= 0:
+                raise ValueError(f'Invalid Essex record at line {line}')
+            data[year] = register
+    if len(data) != 21:
+        raise ValueError('Expected every year from 1811 to 1831 once')
+    return data
 
 @dataclass(frozen=True)
 class Fit:
@@ -183,4 +194,6 @@ def check():
     print("All checks passed.")
 
 if __name__=='__main__':
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled to check the laboratory results. Omit -O and unset PYTHONOPTIMIZE.')
     check()

@@ -167,7 +167,7 @@ window.AMM_PRACTICALS = (() => {
       start=>{
         const odds=n=>log(n/(600-n)),a=odds(282),b=odds(518),v=odds(start);
         const slope=(a-v+3*(b-v))/10,outer=600*fraction((a+b)/2),fixed=600*fraction(v+2*slope);
-        return result(['Fit','Year 2','Signed error'],[['Free intercept',f(outer),f(outer-432)],['Fixed intercept',f(fixed),f(fixed-432)]],
+        return result(['Log odds','Year 2 (fish)','Prediction − 432 (fish)'],[['Free intercept',f(outer),f(outer-432)],['Fixed intercept',f(fixed),f(fixed-432)]],
           'The withheld census was 432 fish. Only the fixed-intercept fit uses the starting count. Its fitted rate is '+f(slope,6)+' per year. Signed error is prediction minus census.');
       },
       'Write L(t) = ln[N/(600 − N)]. Interpolation uses the mean of L(1) and L(3). Fixing the intercept instead gives the least-squares slope [L(1) − L(0) + 3(L(3) − L(0))]/10. Use the original count of 150 to compare with the saved PINN runs.'),

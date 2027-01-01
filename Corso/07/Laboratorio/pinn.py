@@ -16,10 +16,14 @@ HEADER = ['case','seed','loss','nfev','status'] + [s+str(j) for j in (1,2,3) for
 
 
 def speed(t, case):
+    if case not in CASES:
+        raise ValueError('Unknown annual growth model')
     return 1+.4*m.cos(m.pi*t/2) if case=='seasonal' else 1.
 
 
 def reference(t, case='constant'):
+    if case not in CASES:
+        raise ValueError('Unknown annual growth model')
     a = t + (.8/m.pi*m.sin(m.pi*t/2) if case=='seasonal' else 0)
     return 1/(1+3*m.exp(-a))
 
@@ -222,6 +226,8 @@ def report(path):
 
 
 if __name__=='__main__':
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled to check the laboratory results. Omit -O and unset PYTHONOPTIMIZE.')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fit',type=Path,help='Fit all three cases and write a NEW coefficient file')
     parser.add_argument('--read',type=Path,help='Evaluate a previous run')

@@ -270,4 +270,6 @@ def check():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled to check the laboratory results. Omit -O and unset PYTHONOPTIMIZE.')
     check()

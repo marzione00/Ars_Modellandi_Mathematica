@@ -138,16 +138,19 @@ def report():
         print('Stock',k,'angle',f'{2*asin(sqrt(k/600)):.9f}')
     print('Initial angular speed in radians per year',f'{sqrt(3)/4:.9f}')
     print('Initial stock rate in fish per year',600*.25*.75)
-    with Path(__file__).with_name('phase.csv').open() as f:
-        rows=list(csv.DictReader(f))
-    assert len(rows)==25
-    for i,row in enumerate(rows):
-        assert int(row['degrees'])==15*i
-        assert abs(float(row['coherent_p1'])-fringe(pi*i/12))<1e-10
-        assert float(row['measured_p1'])==.5
+    with Path(__file__).with_name('phase.csv').open(encoding='utf-8',newline='') as f:
+        rows=list(csv.reader(f))
+    if len(rows)!=26 or rows[0]!=['degrees','coherent_p1','measured_p1']:
+        raise ValueError('Expected the phase table at 25 settings')
+    for i,(degrees,coherent,measured) in enumerate(rows[1:]):
+        if not (int(degrees)==15*i and abs(float(coherent)-fringe(pi*i/12))<1e-10
+                and float(measured)==.5):
+            raise ValueError(f'Invalid phase record at line {i+2}')
     print('Phase table checked at 25 settings.')
 
 if __name__=='__main__':
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled to check the laboratory results. Omit -O and unset PYTHONOPTIMIZE.')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gates',type=str,help='Time order from ket zero. Use I X Z H S D, with D the inverse of S.')
     parser.add_argument('--shots',type=int,default=100)

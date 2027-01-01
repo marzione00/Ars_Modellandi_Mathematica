@@ -92,26 +92,41 @@ def lake():
     return rows
 
 
+def verify(saved, expected, field='results'):
+    if type(saved) is not type(expected):
+        raise ValueError(f'Unexpected type in {field}')
+    if isinstance(expected, dict):
+        if saved.keys() != expected.keys():
+            raise ValueError(f'Unexpected fields in {field}')
+        for key in expected:
+            verify(saved[key], expected[key], f'{field}.{key}')
+    elif isinstance(expected, list):
+        if len(saved) != len(expected):
+            raise ValueError(f'Unexpected number of rows in {field}')
+        for i, (a, b) in enumerate(zip(saved, expected)):
+            verify(a, b, f'{field}[{i}]')
+    elif isinstance(expected, float):
+        # The loss is read from the same CSV on every platform. Derived stocks
+        # can differ slightly when the scalar minimisation reaches a flat minimum.
+        tol = 0 if field.endswith('.loss') else 1e-7
+        if not math.isfinite(saved) or not math.isclose(saved, expected, rel_tol=0, abs_tol=tol):
+            raise ValueError(f'{field} has {saved}, expected {expected}')
+    elif saved != expected:
+        raise ValueError(f'{field} has {saved}, expected {expected}')
+
+
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled to check the guide. Omit -O and unset PYTHONOPTIMIZE.')
     data = dict(lake=lake(), inverse=estimates(), starts=starts())
     content = 'window.AMM_RESULTS = ' + json.dumps(data, indent=2, allow_nan=False) + ';\n'
     path = HERE / 'results.js'
     if '--check' in sys.argv:
-        saved = json.loads(path.read_text().split(' = ', 1)[1].strip()[:-1])
-        def verify(a, b):
-            if isinstance(a, dict):
-                assert a.keys() == b.keys()
-                for key in a:
-                    verify(a[key], b[key])
-            elif isinstance(a, list):
-                assert len(a) == len(b)
-                for x, y in zip(a, b):
-                    verify(x, y)
-            elif isinstance(a, float):
-                assert math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-7), (a, b)
-            else:
-                assert a == b
-        verify(saved, data)
+        src = path.read_text(encoding='utf-8').strip()
+        prefix = 'window.AMM_RESULTS = '
+        if not src.startswith(prefix) or not src.endswith(';'):
+            raise ValueError('Expected the course results assignment')
+        verify(json.loads(src[len(prefix):-1]), data)
         print('Crossings, four fits and twenty saved starts verified.')
     else:
         path.write_text(content, encoding='utf-8')

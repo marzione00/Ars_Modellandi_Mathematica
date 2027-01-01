@@ -201,12 +201,14 @@ def run():
     if '--csv' in sys.argv:
         with path.open('w', newline='', encoding='utf-8') as file:
             csv.writer(file, lineterminator='\n').writerows([header, *schedule_rows()])
-    if path.exists():
-        with path.open(encoding='utf-8') as file:
-            rows = list(csv.reader(file))
-        assert tuple(rows[0]) == header and len(rows[1:]) == len(list(schedule_rows()))
-        for saved, computed in zip(rows[1:], schedule_rows()):
-            assert len(saved) == 4 and all(abs(float(a)-float(b))<2e-8 for a,b in zip(saved,computed))
+    with path.open(encoding='utf-8',newline='') as file:
+        rows = list(csv.reader(file))
+    expected = list(schedule_rows())
+    if not rows or tuple(rows[0]) != header or len(rows)-1 != len(expected):
+        raise ValueError('Expected the complete release table')
+    for line,(saved,computed) in enumerate(zip(rows[1:],expected),2):
+        if len(saved) != 4 or not all(abs(float(a)-float(b))<2e-8 for a,b in zip(saved,computed)):
+            raise ValueError(f'Invalid release record at line {line}')
 
 
 def weighted_record(s, T):
@@ -310,5 +312,7 @@ def additional_checks():
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('Run with assertions enabled to check the laboratory results. Omit -O and unset PYTHONOPTIMIZE.')
     run()
     additional_checks()
