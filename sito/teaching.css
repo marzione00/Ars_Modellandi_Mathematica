@@ -346,6 +346,9 @@ main>.links{margin:0 0 1.75rem}
 .find-example,#finder #count{font-size:.89rem;color:var(--muted);margin:.6rem 0 0}
 .find-example b{font:500 .84rem var(--mono);color:var(--fg)}
 #finder #count{color:var(--mint);margin:.55rem 0 .7rem}
+#editions[hidden]{display:none}
+#editions{font-size:.87rem;line-height:1.45;margin:0 0 .65rem}
+#editions button{text-decoration:underline;text-underline-offset:3px}
 #finder #results{min-height:4rem;overscroll-behavior:contain}
 .find-row{gap:.55rem 1.5rem;justify-content:space-between;border-top:1px solid var(--line);padding:.8rem .35rem .8rem 0}
 .find-main{display:grid;gap:.2rem;flex:1;min-width:0;overflow-wrap:anywhere;color:var(--fg)}

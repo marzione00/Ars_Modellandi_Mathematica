@@ -181,10 +181,10 @@ function sources(){
 }
 function render(){
   const route=location.hash.slice(1)||'corso';
-  if(route==='contenuto'){main.focus();return;}
+  if(route==='contenuto'){history.replaceState(null,'','#corso');render();return;}
   const chapter=route.match(/^modulo\/(\d+)(?:\/(\d+))?$/);
   const m=chapter && modules.find(m=>m.id===Number(chapter[1]));
-  const l=lessons.find(l=>route==='lezione/'+l.id);
+  const l=lessons.find(l=>route.toUpperCase()==='LEZIONE/'+l.id);
   if(m) moduleView(m);
   else if(l) lessonView(l);
   else if(route==='archive-labs') labs();

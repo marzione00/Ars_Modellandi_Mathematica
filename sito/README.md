@@ -34,18 +34,22 @@ The [class experiments](practicals.js) use one-based meeting numbers in the URL.
 
 ## Search the course
 
+Within any module, enter `E13`, `ex 13` or `Exercise 13` to open that exercise and its solution directly, including exercises without a separate study question. The module topic filters affect the list of related questions.
+
 Open search with **/**, **Ctrl + K** or **⌘ + K**. Use **↓** and **↑** to move through results and **Enter** to open one. **Reset** clears the query and both filters. With an empty search, choose a module and material to browse a list. A numerical address can return a current slide and an earlier one. The current slide comes first.
 
 | Search | Destination |
 | --- | --- |
 | `M4.41` | Comparing two fishing rules, current Module 03 pp. 28–29 and earlier Module 04 pp. 71–72 |
 | `ex 3:12` | Module 03, exercise 12, with a separate link to the solution |
-| `2:60` | Module 02, slide 60, with its notes |
+| `2:60` or `slide 2:60` | Module 02, slide 60, with its notes |
+| `notes 2:60` | Open the notes first, with a link back to slide 60 |
+| `E13` or `ex 3:13` | Exercise 13 across modules or just in Module 03 |
 | `path 6` | A choice between two census dates |
 | `meeting 5`, `W05` or `lab 5` | Meeting plan, student worksheet or experiment |
 | `A2` or `revision A2` | Written question or the corresponding follow-up calculations |
 
-Enter the full topic code, including the dot and both final digits. A code follows its topic if the lecture moves. Choose **Study topics** for the current study page or **Earlier slides** for the previous edition. The module filter uses the number in the selected edition. Each **Notes** link opens the matching page.
+Enter the full topic code, including the dot and both final digits. For shared codes, the search panel gives the module and page range in each edition. Choose **Show both editions** to remove a filter without losing the code. Choose **Study topics** for the current study page or **Earlier slides** for the previous edition. The module filter uses the number in the selected edition. Each **Notes** link opens the matching page.
 
 [course-map.js](course-map.js) resolves each slide in its own module. [finder.js](finder.js) builds the search list in the browser from the course data. It does not read student progress files or index worked solutions. Run `node strumenti/check_map.cjs` from the repository root to check the addresses. With Playwright and Chromium, `python3 strumenti/check_map.py` also tests the page offline.
 

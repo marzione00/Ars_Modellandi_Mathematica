@@ -32,6 +32,7 @@ The [pre-review edition](https://github.com/marzione00/Ars_Modellandi_Mathematic
 - **11** · [Models and notation across modules](E11/README.md), covering the [spring and the tanks](Confronti/balances.md), nine transitions, all 28 steps on the seven paths and the signed differences in Q01.
 - **12** · [Laboratory calculations and exports](E12/README.md), covering the ten programs, the Python and R comparison, 62 fresh fits, the four predictions and the signed error tables.
 - **13** · [Timetable, exercises and assessment](E13/README.md), covering all 67 pages of the eight guides, 15 worksheets, 12 written questions and the separate variations.
+- **14** · [Portal, search, study paths and exports](E14/README.md), covering the two catalogues, 57 printed indexes and the 44 exercises without a separate study topic.
 
 ## Reproducing the baseline
 

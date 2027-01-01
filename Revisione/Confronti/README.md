@@ -97,3 +97,19 @@ Run `python3 Corso/09/sito/check_site.py`. The [browser check](../../Corso/09/si
 The two catalogues share 235 codes. The module number changes for 143 and the starting page for 171. At least one of the two changes for 192. For instance, search for `M4.41`. The [current study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Corso/03/index.html#lezione/M4.41) compares fishing rules in Module 03 on pp. 28–29. The [earlier study page](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#lezione/M4.41) uses Module 04 pp. 71–72. A search for the full code used to include slide 41 of both modules as well.
 
 Run `node strumenti/check_map.cjs` to compare each of the 726 distinct full codes with the ordered addresses in both catalogues. Run `python3 strumenti/check_map.py` to check search, notes and the earlier lesson in Chromium. The numeric shortcuts for slides and exercises remain separate.
+
+### What the printed link actually says
+
+Run `python3 -B Revisione/Confronti/check_indexes.py` with PyMuPDF. The [index check](check_indexes.py) reads the three linked fields of each row in the rendered slides. The sequence number, title and printed page must all lead to the same topic. The linked page must offer a way back. This covers 625 headings in 57 indexes. Module 01 lists its opening problem and ten further class topics separately, accounting for the difference from 636 online topics.
+
+In Modules 07–10, notes 100–105 give mathematical prompts. The clickable titles are in the lecture slides. The check reads the two prompts and the range cited in each of the 24 notes. It then verifies the return link from every slide in that range. The four modules each have 97 such pages. For the public check, the ten pairs of PDFs and the ten browser topic files matched the repository byte for byte.
+
+### What the search dialog returns
+
+Run `python3 -B Revisione/Confronti/check_finder.py` with Playwright and Chromium. The [browser check](check_finder.py) enters the 726 full codes in lower case. It compares all 2,404 result rows with the two catalogues. For the 235 codes common to both editions it also checks the three separate views of earlier slides, current slides and current topics. Each row must identify the edition and offer the correct study, slide and note addresses. Both tests accept a prepared site as an optional argument.
+
+The same script uses PyMuPDF to check the 424 printed exercises. Search the portal for `ex 3:13` or open Module 03 and enter `E13` locally. The exercise and solution links must reach the same printed number and title in their respective booklets. The check compares all 848 printed headings. For 44 exercises the module has no study question linked to the exercise. Direct access to the two booklets is especially useful in those cases.
+
+### Moving a complete set of drafts
+
+Run `python3 -B Revisione/Confronti/check_notebook_transfer.py`. The [offline transfer](check_notebook_transfer.py) fills a test notebook with 15 worksheets, 15 experiments, 12 written responses and 27 revision entries. It opens the downloaded JSON in fresh profiles at 320 pixels. The two profiles allow and block tab storage respectively. Both must reproduce the JSON records and the plain-text notes. When all 69 proposed entries conflict with existing work, none should be selected automatically. Choosing one replacement must leave the other 68 drafts untouched. The first optional argument selects the receiving edition and the second the edition that created the drafts. The E14 test also used E13 as the source.
