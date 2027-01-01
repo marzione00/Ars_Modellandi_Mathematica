@@ -18,8 +18,8 @@
 <figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
 <nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
 <noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
-<section id="route"><div class="over">TEACHING ROUTE</div><h2>Which model predicts 450 fish first?</h2>
-<p>Begin with 150 fish and an initial growth rate of 112.5 fish per year. Use the field to interpret the initial slope. Solve the lake problem by separation and then by a change of variable. Compare both forecasts with a new count.</p>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>The time to reach 450 fish</h2>
+<p>Begin with 150 fish and an initial growth rate of 112.5 fish per year. Use the slope field to distinguish the two growth laws at 300 fish. Solve the lake problem by separation and then by a change of variable. Compare both forecasts with a new count.</p>
 <div class="steps">
 <a href="#lezione/M2.40"><b>02.1</b><span>Initial values and direction fields</span><em>3–20</em></a>
 <a href="#lezione/M2.14"><b>02.2</b><span>Separation and population growth</span><em>21–54</em></a>
@@ -31,7 +31,7 @@
 <nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
 <section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
 <div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
-<input type="search" placeholder="Topic, code or Exercise 6" id="search" aria-label="Topic, code or Exercise 6"></div>
+<input type="search" placeholder="Topic, code or E6" id="search" aria-label="Topic, code or E6"></div>
 <p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
 <section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>The lake and the Essex registers</h2>
 <nav class="small" aria-label="Class experiments"><a href="../../index.html#lab/3">Experiment 03 · Two growth laws</a><a href="../../index.html#lab/4">Experiment 04 · Initial stock and target time</a><a href="../../index.html#lake">Crossing dates</a></nav>
@@ -47,7 +47,14 @@
 <button id="reset">Restore the lake example</button>
 <details><summary>Derive both times</summary><p>For 0 &lt; N₀ &lt; 450 the odds N/(600 − N) must increase from N₀/(600 − N₀) to 3. This takes ln(3(600 − N₀)/N₀)/r years. Under exponential growth the time is ln(450/N₀) divided by the matched per capita rate.</p></details>
 <nav class="small"><a href="#lezione/M2.41">Separation</a><a href="#lezione/M2.42">Bernoulli substitution</a><a href="#lezione/E2.37">Exercise 37</a></nav>
-<h3>2. Which three observations determine the curve?</h3>
+<h3>2. A second survey after one year</h3>
+<p>This test uses the original lake regardless of the settings above. With 150 fish initially and an intrinsic rate of 1 per year, the logistic forecast is 285.22 fish. The matched exponential forecast is 317.55. Choose a count and an absolute error bound. The test uses the unrounded forecasts.</p>
+<div class="controls inputs"><label>Fish counted <input id="survey" type="range" min="250" max="350" step="1" value="288"><output id="observed" for="survey"></output></label>
+<label>Error bound in fish <input id="tolerance" type="range" min="0" max="40" step="1" value="5"><output id="margin" for="tolerance"></output></label></div>
+<div class="controls"><button id="lectureSurvey">Slide 96 · 288 ± 5</button><button id="worksheetSurvey">W03 · 300 ± 16</button></div>
+<p id="compatible" aria-live="polite"></p><p id="separation"></p>
+<details><summary>Choosing the precision before counting</summary><p>Suppose one forecast is exact and the survey error is at most b fish. Each forecast then allows readings within b fish of its value. Those two closed intervals are disjoint precisely when the gap exceeds 2b. Try 300 ± 17 and then 301 ± 17. The bound stays fixed while the set of compatible forecasts changes.</p></details>
+<h3>3. Fitting three Essex counts</h3>
 <p>Take 1811 as the first year and choose the spacing between successive counts. For each of the 21 years, compare the fitted expression with the register. A positive carrying capacity is essential to the interpretation.</p>
 <div class="controls"><label>Spacing <select id="interval"><option value="10">10 years</option><option value="5">5 years</option></select></label><label>Year to inspect <select id="census"></select></label></div>
 <p id="fit"></p><p id="decision" aria-live="polite"></p>
@@ -55,6 +62,7 @@
 <tbody><tr><td id="year"></td><td id="recorded"></td><td id="predicted"></td><td id="error"></td></tr></tbody></table>
 <p id="historical"></p>
 <p id="comparison" aria-live="polite"></p>
+<details><summary>Check the signs in the ten-year fit</summary><p>Omit 1811, 1821 and 1831. The curve exceeds all nine counts in 1812–20, falls below all five in 1822–26 and exceeds all four in 1827–30. Inspect 1826. The reconstruction and the historical formula fall on opposite sides of the register count.</p></details>
 <details><summary>Recover the capacity</summary><p>Write v₀, v₁, v₂ for the reciprocal counts. With spacing h, the ratio q = (v₂ − v₁)/(v₁ − v₀) equals exp(−rh). Solve for 1/K = (v₁ − qv₀)/(1 − q). Check its sign before assigning a biological meaning to the fitted curve.</p></details>
 <nav class="small"><a href="#lezione/M2.43">Residuals and capacity</a><a href="Laboratorio/essex.csv" download>Register data</a><a href="Laboratorio/first_order.py" download>Python laboratory</a><a href="Laboratorio/results.txt">Sample output</a></nav></section>
 </main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 02</div>

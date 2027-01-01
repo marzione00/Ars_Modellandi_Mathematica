@@ -36,6 +36,14 @@ def matched_growth(t, initial=150, capacity=600, rate=1):
         return float(initial)
     return initial*exp(rate*(1-initial/capacity)*t)
 
+def assess_survey(count, bound):
+    """Compatibility at year one and separation for all real readings."""
+    if not all(map(isfinite, (count, bound))) or min(count, bound)<0:
+        raise ValueError("Use a finite nonnegative count and error bound.")
+    logistic, exponential = stock(1), matched_growth(1)
+    return (abs(logistic-count)<=bound, abs(exponential-count)<=bound,
+            exponential-logistic>2*bound)
+
 def passage(target,initial=150,capacity=600,rate=1):
     """First time of equality. Return infinity when the target is unreachable."""
     _parameters(target, initial, capacity, rate)
@@ -107,6 +115,10 @@ def census_check():
             worst=max(errors,key=lambda yr:abs(errors[yr]))
             print("  Interpolation check in 1816  %.2f   error %+.2f"%(fit.predict(1816),errors[1816]))
             print("  Largest held-out absolute error in",worst,"signed error %+.2f"%errors[worst])
+            assert sorted(y for y,v in errors.items() if v<0)==list(range(1822,1827))
+            assert all(v>0 for y,v in errors.items() if not 1822<=y<=1826)
+            print("  Fit minus register in time order on unused dates")
+            print("  "+"  ".join("%d %+.2f"%(y,errors[y]) for y in sorted(errors)))
             assert worst==1815 and len(errors)==18 and round(errors[1816])==1783
         else:
             assert step==5 and fit.capacity<0
@@ -128,6 +140,10 @@ def check():
     first=next(i for i in range(401) if matched_growth(i/100)-stock(i/100)>30)
     assert first==98
     print("First gap above 30 fish on a 0.01-year grid  %.2f years"%(first/100))
+    print("Year-one count and bound    Logistic fits    Exponential fits    Disjoint reading intervals")
+    for count,bound in ((288,5),(300,16),(300,17),(301,17),(288,30),(318,1),(300,0)):
+        values = assess_survey(count,bound)
+        print("%3d +/- %2d                  %-17s%-20s%s"%(count,bound,*values))
     for initial in (1,150,300,600,800):
         for i in range(1,101):
             t=i/25

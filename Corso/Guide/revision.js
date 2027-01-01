@@ -41,7 +41,7 @@ window.AMM_REVISION_TASKS = {
   },
   "W03": {
     "title": "Matching the initial slope",
-    "setup": "Two stocks start at 100 fish. One obeys N′ = aN and the other N′ = 0.8N(1 − N/400). Time is in years.",
+    "setup": "A different lake starts with 100 fish. Compare N′ = aN with N′ = 0.8N(1 − N/400). Time is in years.",
     "parts": [
       {
         "question": "Choose a so that both initial slopes agree.",
@@ -51,7 +51,7 @@ window.AMM_REVISION_TASKS = {
         "solution": "At N = 100, the second law gives 0.8(1 − 100/400) = 0.6 per year. Both initial slopes are 60 fish per year."
       },
       {
-        "question": "With that choice, how much larger is the first forecast after one year?",
+        "question": "Subtract the logistic forecast from the exponential forecast after one year.",
         "quantity": "Difference in fish",
         "value": 11.85317773838625,
         "hint": "The initial odds under logistic growth are 1/3. Advance the odds by one year.",
@@ -60,7 +60,7 @@ window.AMM_REVISION_TASKS = {
     ]
   },
   "W04": {
-    "title": "Where the reciprocal is defined",
+    "title": "The reciprocal at a new initial value",
     "setup": "Let u′ = u(1 − u) with u(0) = 1/5. Write v = 1/u along a positive solution.",
     "parts": [
       {

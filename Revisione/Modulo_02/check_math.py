@@ -184,6 +184,8 @@ def essex():
                 errors[year]=estimated-n
         if h==10:
             assert len(errors)==18 and max(errors,key=lambda i:abs(errors[i]))==1815
+            assert [i for i,v in errors.items() if v<0]==list(range(1822,1827))
+            assert round(errors[1826],2)==-12.16 and int(rows[15]['formula_1838'])-counts[1826]==88
             assert round(errors[1815],2)==2163.65 and round(errors[1816],2)==1782.89
         else:
             assert round(errors[1831],2)==15057.20
@@ -222,10 +224,35 @@ def boundaries():
     near(model.reciprocal_solution(1e-18,1e20),model.stock(1e-18,1e20))
 
 
+def survey_and_residual():
+    # Integrate the weighted residual of the third Picard iterate by midpoints.
+    m=10000
+    integral=sum(-exp(-t)*t**3/6 for t in ((j+.5)/m for j in range(m)))/m
+    near(e*integral,8/3-e)
+    # Independent formula in odds, then closed intervals instead of absolute errors.
+    logistic=600*e/(e+3)
+    exponential=150*e**.75
+    for count in range(250,351):
+        for bound in range(41):
+            lo,hi=count-bound,count+bound
+            assert model.assess_survey(count,bound)==(
+                lo<=logistic<=hi,lo<=exponential<=hi,logistic+bound<exponential-bound)
+    for invalid in (-1,nan,inf):
+        rejects(model.assess_survey,invalid,1)
+        rejects(model.assess_survey,288,invalid)
+    near(log(9)-log(3)/.75,.7324081924454064)
+    # The shifted reciprocal on slide 110 excludes the lower fixed point.
+    for n in (100,300,400,500):
+        w=1/(n-200)
+        slope=.6*n*(1-n/600)-80
+        near(-slope*w*w+.2*w,.001)
+
+
 if __name__=='__main__':
+    survey_and_residual()
     fields()
     linear()
     substitutions()
     essex()
     boundaries()
-    print('Checks for E1–E40, both lake surveys, W03–W04, 42 Essex comparisons and boundaries passed.')
+    print('Checks for E1–E40, the weighted residual, 4,141 surveys, W03–W04, 42 Essex comparisons and boundaries passed.')

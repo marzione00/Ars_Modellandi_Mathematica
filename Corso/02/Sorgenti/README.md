@@ -28,3 +28,7 @@ The student and instructor entry points are [AMM_02_Practice.tex](AMM_02_Practic
 Run `python3 Sorgenti/lake_figures.py` before building if the Essex data or plot definitions change. The script generates 20 diagrams, including the comparison for 1816. The other 89 drawings are in `comune/grafici.tex`.
 
 If you reorder the lecture, update the indexes, the page references in both source files and the website data. The test in [verify.py](../Slide/Modulo_02/verify.py) records the current structure. The notes inherit the lecture outline during the web export.
+
+## Source editions
+
+The teaching notes give 90 links to specific pages in the three earlier English slide decks under `Slide/`. The references to Marzio De Corato, *Differential Equations*, use the printed lecture numbers in the course compilation. Lecture 03 spans printed pages 1–27 (PDF pages 166–192) and Lecture 04 spans printed pages 1–36 (PDF pages 193–228). The latter contains thirteen worked examples. Exercise numbers E1–E40 refer to this module's own booklets. The compilation is a separate reference and is not included in the distribution.

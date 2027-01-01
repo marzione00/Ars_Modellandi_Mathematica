@@ -21,17 +21,17 @@ window.AMM_WORKBOOK = [
  "meeting":3,"title":"Two laws with one tangent","page":95,
  "given":"A lake starts with 150 fish. Time is in years. Model A uses N′ = aN. Model B uses N′ = N(1 − N/600).",
  "tasks":[
-  ["Choose a so the two initial tangents coincide. Which model has the greater second derivative at the start?","Both initial slopes must be 112.5 fish per year. This gives a = 0.75 per year. For A the initial second derivative is 84.375 fish per year squared. For B it is (1 − 2 × 150/600) × 112.5 = 56.25."],
-  ["Solve both initial value problems and forecast the two counts at year 1. Keep the unrounded values until the final step.","The paths are 150 exp(0.75t) and 600/[1 + 3 exp(−t)]. Their first annual counts are about 317.55 and 285.22 fish. The exponential forecast is higher by 32.33 fish."] ],
+  ["Choose a to match the initial slopes. Compare the second derivatives at t = 0.","Both initial slopes must be 112.5 fish per year. This gives a = 0.75 per year. For A the initial second derivative is 84.375 fish per year squared. For B it is (1 − 2 × 150/600) × 112.5 = 56.25."],
+  ["Solve both initial value problems and forecast the two counts at year 1. Keep the unrounded values until the final step.","At t = 1, A gives 150 exp(0.75) ≈ 317.55 fish and B gives 600/[1 + 3 exp(−1)] ≈ 285.22 fish. The difference is about 32.33 fish."] ],
  "check":"For a separate test, take a year-one count of 300 with an error of at most 16 fish. Which forecasts remain possible?",
- "options":[["Only B","The admissible interval is [284, 316]. It contains 285.22 and excludes 317.55."],["Both A and B","Check the upper endpoint of the measurement interval against the exponential prediction."],["Neither A nor B","A reading with a stated error bound allows an interval of true values. Compare each forecast with that interval."]],"correct":0
+ "options":[["Only B","Only 285.22 lies in [284, 316]. The forecasts differ by more than 32 fish, so no interval of this width can contain both."],["Both A and B","Check the upper endpoint of the measurement interval against the exponential prediction."],["Neither A nor B","A reading with a stated error bound allows an interval of true values. Compare each forecast with that interval."]],"correct":0
 },
 {
  "meeting":4,"title":"A reciprocal and a missing solution","page":92,
- "given":"A population fraction satisfies u′ = u(1 − u), with u(0) = 1/4. Use v = 1/u wherever the reciprocal exists.",
+ "given":"For the same lake, let u = N/600. Then u′ = u(1 − u) and u(0) = 1/4. Use v = 1/u wherever the reciprocal exists.",
  "tasks":[
   ["Derive the linear equation for v, solve it and return to u. Check the initial condition by direct substitution.","Since v′ = −u′/u² = 1 − v, the initial value v(0) = 4 gives v = 1 + 3 exp(−t). Thus u = 1/[1 + 3 exp(−t)] and u(0) = 1/4."],
-  ["Find when the fraction first reaches 3/4. Repeat the setup with u(0) = 0 and explain which step now fails.","The target requires 3 exp(−t) = 1/3, hence t = ln 9. With zero initial fraction the reciprocal is undefined. The original equation admits the stationary solution u = 0."] ],
+  ["Find when the fraction first reaches 3/4. Repeat the setup with u(0) = 0 and explain which step now fails.","At 450 fish, u = 3/4 and 3 exp(−t) = 1/3. Hence t = ln 9 years. At u(0) = 0 the reciprocal is undefined. Direct substitution gives u ≡ 0."] ],
  "check":"Which constant solution survives the substitution v = 1/u?",
  "options":[["Only u = 0","The reciprocal cannot be formed at zero. Substitute into the original equation first."],["Both equilibria","Dividing by u removes one of the two equilibria from the transformed problem."],["Only u = 1","The nonzero equilibrium becomes v = 1, which solves v′ + v = 1."]],"correct":2
 },

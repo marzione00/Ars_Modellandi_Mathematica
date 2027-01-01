@@ -114,6 +114,22 @@ def scan(root):
     return sorted(found), checked
 
 
+def exercises(problems):
+    for n, body in re.findall(r'\\Problem\{(\d+)\}(.+)', problems):
+        parts, depth = [], 0
+        for i,c in enumerate(body):
+            if c=='{' and body[i-1:i]!='\\':
+                if not depth:
+                    start=i+1
+                depth+=1
+            if c=='}' and body[i-1:i]!='\\':
+                depth-=1
+                if not depth:
+                    parts.append(body[start:i])
+        assert len(parts)==7 and depth==0, n
+        yield n, parts
+
+
 def verify_pilot(root):
     module = root/'Corso/05'
     src = (module/'Sorgenti/Modulo_05_en.tex').read_text(encoding='utf-8')
@@ -127,17 +143,7 @@ def verify_pilot(root):
             '{'+title+'}{'+str(topic['page']).zfill(2)+'}') for line in src.splitlines()), key
     problems = (module/'Sorgenti/comune/problems.tex').read_text(encoding='utf-8')
     paired = 0
-    for n, body in re.findall(r'\\Problem\{(\d+)\}(.+)', problems):
-        parts, depth = [], 0
-        for i,c in enumerate(body):
-            if c=='{' and body[i-1:i]!='\\':
-                if not depth:
-                    start=i+1
-                depth+=1
-            if c=='}' and body[i-1:i]!='\\':
-                depth-=1
-                if not depth:
-                    parts.append(body[start:i])
+    for n, parts in exercises(problems):
         if parts[-1]=='CLASS':
             board = [f for f in frames[130:146] if 'Exercise '+n+'.}' in f]
             assert len(board)==1 and all(v in board[0] for v in parts[:5]), n
@@ -178,6 +184,37 @@ def verify_complex(root):
     assert all(int(n) in board for n,body in numbered if '{CLASS}' in body)
 
 
+def verify_first_order(root):
+    module = root/'Corso/02'
+    src = (module/'Sorgenti/Modulo_02_en.tex').read_text(encoding='utf-8')
+    topics = json.loads((module/'sito/topics.json').read_text(encoding='utf-8'))
+    data = (root/'Corso/catalogo.js').read_text(encoding='utf-8').split(' = ',1)[1]
+    slides = json.loads(data.strip().rstrip(';'))[1]['slides']
+    frames = FRAME.findall(src)
+    assert len(frames)==len(slides)==134 and len(topics)==70
+    markers = re.findall(r'\\pdfbookmark\[\d+\]\{(.*?)\}\{',src)
+    assert markers==[s if isinstance(s,str) else s[0] for s in slides]
+    index = [line for line in src.splitlines() if line.startswith(r'\VoceIndice{')]
+    assert len(index)==70
+    for topic in topics:
+        start, end = topic['page'], topic['end']
+        assert 3<=start<=end<=127
+        assert any('{page'+str(start)+'}' in line and '{'+topic['title']+'}' in line
+                   for line in index),topic['id']
+        for slide in slides[start-1:end]:
+            assert slide[1:]==[topic['id'],topic['title']],topic['id']
+    problems = (module/'Sorgenti/comune/problems.tex').read_text(encoding='utf-8')
+    rows = list(exercises(problems))
+    assert [int(n) for n,_ in rows]==list(range(1,41))
+    counts = 0
+    for n, parts in rows:
+        if parts[-1]=='CLASS':
+            board = [f for f in frames[111:127] if 'Exercise '+n+'.}' in f]
+            assert len(board)==1 and all(v in board[0] for v in parts[:5]),n
+            counts+=1
+    assert counts==16
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=DEFAULT)
@@ -195,10 +232,11 @@ def main():
     if args.check:
         verify_pilot(args.root)
         verify_complex(args.root)
+        verify_first_order(args.root)
         home=Path(__file__).resolve().parent
         with (home/'baseline.csv').open(encoding='utf-8') as f:
-            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0] not in ('M01','M05')}
-        for lot in ('E01','E05'):
+            history = {tuple(row) for row in list(csv.reader(f))[1:] if row[0] not in ('M01','M02','M05')}
+        for lot in ('E01','E02','E05'):
             with (home.parent/lot/'retained.csv').open(encoding='utf-8') as f:
                 for entry in csv.DictReader(f):
                     assert entry['decision'].strip()

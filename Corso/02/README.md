@@ -2,9 +2,9 @@
 
 ## Initial values and first-order methods
 
-At the first survey a lake holds 150 fish. The population is growing at 112.5 fish per year. How soon will it reach 450? A count and a tangent constrain both candidate models. A second survey tests how their predictions differ.
+A survey records 150 fish. An independent estimate puts the initial growth rate at 112.5 fish per year. Both models reproduce these measurements. The exponential model reaches 450 fish in 1.465 years and the logistic model in 2.197 years. A second survey tests the forecasts before either reaches 450.
 
-For offline study, keep the full repository together and open [index.html](index.html). The course and meeting links use the parent directories. The two experiments run locally. External readings need a connection.
+For offline study, keep the full repository together and open [index.html](index.html). The course and meeting links use the parent directories. All three experiments run locally. External readings need a connection.
 
 If you have only `Sorgenti.zip`, change to `Corso/02` and follow the [build instructions](Sorgenti/README.md) to create the four PDFs and the web figures.
 
@@ -22,22 +22,22 @@ If you have only `Sorgenti.zip`, change to `Corso/02` and follow the [build inst
 
 The lecture assumes basic differentiation, integration by substitution, partial fractions, exponentials and logarithms. A student should be able to check a solution by differentiation before deriving a general formula.
 
-| Part | Slides | Teaching question | Exercises for the board |
+| Part | Slides | Calculation or check | Exercises for the board |
 | --- | --- | --- | --- |
-| 02.1 | 3–20 | When does a point determine a trajectory? | 1, 4, 5, 6 |
-| 02.2 | 21–54 | Which states did we remove by division? | 9, 11, 14, 16, 35 |
-| 02.3 | 55–76 | Which factor turns the left side into a product derivative? | 18, 19, 23 |
-| 02.4 | 77–99 | Do the two solutions for the lake agree on their domains? | 27, 28, 37 |
-| Data and harvesting | 100–111 | Can a curve pass through all three counts and imply an impossible capacity? | 39, followed by 40 for independent work |
-| Problem class | 112–127 | How can we check each calculation independently? | 16 selected solutions |
+| 02.1 | 3–20 | Check uniqueness for a given field and verify a delayed solution at its join. | 1, 4, 5, 6 |
+| 02.2 | 21–54 | Recover constant solutions and compute both times to 450 fish. | 9, 11, 14, 16, 35 |
+| 02.3 | 55–76 | Differentiate the product and apply the integrating factor to the error equation on slide 20. | 18, 19, 23 |
+| 02.4 | 77–99 | Compare the domains of the separated and reciprocal solutions. | 27, 28, 37 |
+| Data and harvesting | 100–111 | Fit three counts and check the sign of the capacity. Locate the harvesting equilibria. | 39, followed by 40 for independent work |
+| Problem class | 112–127 | Check each solution against the original equation and its initial data. | 16 selected solutions |
 
 For a shorter lecture keep slides 3–4, 7–18, 21–26, 43–54, 55–63, 77–84 and 92–96. Give out exercises 1, 6, 9, 18, 35 and 37. End by asking students to design the second survey before showing slide 96.
 
 For a population modelling seminar add the island colony, the marked birds and the meadow on slides 62–67. Compare the crowding laws on slides 97–99. Fit the Essex counts twice on slides 100–105. The fixed catch on slides 106–111 prepares the Riccati equation in Module 03. The numerical method of Euler belongs to Module 06.
 
-## What the data mean
+## Classroom examples and historical counts
 
-The lake, the second count of 288 ± 5, the animal cohorts and the temperature readings are classroom examples. The Essex table records the historical counts and a separate column of calculations from 1838. The modern fits use only the register column. None of the illustrative rates is a field recommendation.
+The lake, the two alternative readings of 288 ± 5 and 300 ± 16, the animal cohorts and the temperature readings are classroom examples. The Essex table records the historical counts and a separate column of calculations from 1838. The modern fits use only the register column. None of the illustrative rates is a field recommendation.
 
 ## Edition and sources
 

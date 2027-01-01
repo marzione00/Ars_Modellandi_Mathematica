@@ -1,0 +1,13 @@
+area,file,location,code,excerpt,decision
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p1/body,repeat,Based on lectures by Marzio De Corato,Credit the lecturer on the cover.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p134/body,repeat,Further references appear in the teaching notes.,The source directory points to the references for each page.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p2/body,repeat,Sixteen calculations with an independent check for each.,The contents state the number of board calculations.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p41/note,usage,"https://math.uchicago.edu/~shmuel/Modeling/Malthus,\%20An\%20essay\%20on\%20the\%20principle\%20of\%20population.pdf",Preserve the percent-encoded source address.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p85/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth.",Name the original paper on every page where the model is used.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p86/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth.",Name the original paper on every page where the model is used.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p87/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth.",Name the original paper on every page where the model is used.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p88/note,repeat,"Solow (1956), A Contribution to the Theory of Economic Growth.",Name the original paper on every page where the model is used.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p97/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use.",Name the original paper on every page where the model is used.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p98/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use.",Name the original paper on every page where the model is used.
+M02,Corso/02/Sorgenti/Modulo_02_en.tex,p99/note,repeat,"Richards (1959), A Flexible Growth Function for Empirical Use.",Name the original paper on every page where the model is used.
+M02,Corso/02/Sorgenti/comune/book.tex,L31,repeat,Based on lectures and exercises by Marzio De Corato,Credit the lecturer in both booklets.

@@ -64,7 +64,13 @@ c=Chart((-2,2),(-5,5),[-2,-1,0,1,2],[-5,0,5],'Time','Solutions through time zero
 c.guide(-1,5,-1,-5).guide(1,5,1,-5).curve(lambda x:1/(1-x),A,-2,.8).curve(lambda x:-1/(1+x),B,-.8,2).curve(lambda x:0,G).point(0,1,A).point(0,-1).label(-1.5,2.5,'$a=1$').label(1.5,-2.52,'$a=-1$',B).done('interval')
 Chart((0,1),(0,.3),[0,.25,.5,.75,1],[0,.1,.2,.3],'Fraction of capacity $u$','Growth per year').curve(lambda x:x*(1-x)).guide(.25,.1875,.75,.1875).point(.25,.1875).point(.75,.1875).point(.5,.25,G).label(.5,.1,'$u(1-u)$').done('scale')
 Chart((0,3),(-1.4,2),[0,1,2,3],[-1,0,1,2],'Time (years)','Log odds').curve(lambda x:x-log(3)).guide(0,0,3,0).point(log(3),0).point(log(9),log(3)).label(.81,.57,'$300$ fish',B).label(2.49,.65,'$450$ fish',B).done('odds')
-stocks().curve(N).guide(0,300,log(3),300).guide(log(3),300,log(3),0).guide(0,450,log(9),450).guide(log(9),450,log(9),0).point(log(3),300).point(log(9),450).label(3.12,350,'$t=\\ln9$',B).done('hit')
+# Show the same two fitted laws as the survey on slide 96.
+t_e,t_n=log(3)/.75,log(9)
+c=Chart((0,2.6),(0,600),[0,.5,1,1.5,2,2.5],[0,150,300,450,600],'Time (years)','First arrivals at 450 fish')
+c.guide(0,450,2.6,450).curve(E,A,0,log(4)/.75,dash=True).curve(N,B)
+for x,col in [(t_e,A),(t_n,B)]:c.guide(x,0,x,450,col).point(x,450,col)
+c.key(.06,558,'Exponential',A,True).key(.06,498,'Logistic',B)
+c.label(1.05,74,'1.465').label(1.83,143,'2.197',B).done('hit')
 Chart((.5,3),(2,9),[.5,1,1.5,2,2.5,3],[2,3,5,7,9],'Time','Solution through $(1,5)$').curve(lambda t:3+2*exp(-2*(t-1))).guide(.5,3,3,3,B).point(1,5).label(2,4.7,'$3+2e^{-2(t-1)}$').done('constant')
 Chart((0,4),(0,4.5),range(5),range(5),'Time (years)','Reciprocal fraction').curve(lambda x:1+3*exp(-x)).guide(0,1,4,1,B).point(0,4).label(2.52,2.6,'$v=1+3e^{-t}$').label(3.1,.55,'$v=1$',B).done('recip')
 Chart((0,3),(0,25),[0,1,2,3],[0,5,10,15,20,25],'Time (years)','The product and the factor').curve(lambda t:exp(t)+3).curve(exp,B).label(1.5,13,'$e^t v(t)$').label(2.4,5,'$e^t$',B).guide(2,exp(2),2,exp(2)+3,G).done('solve')
@@ -74,10 +80,10 @@ def table(k,heading,rows):
   y=21+(i+.5)*(130/len(rows))
   s+=txt(4,y,l,'chiaro',9.6,'west')+txt(200,y,r,B,9.6,'east')+line(3,y+65/len(rows),201,y+65/len(rows),'griglia')
  graphs[k]=wrap(k,s)
-table('compare','Which states survive?',[(r'Original equation',r'$u=0,\ 1$'),('Divide by $u(1-u)$','Neither'),('Set $v=1/u$','$u=1$'),('At capacity','$v=1$'),('At 450 fish','$v=4/3$')])
+table('compare','Equilibria after substitution',[(r'Original equation',r'$u=0,\ 1$'),('Divide by $u(1-u)$','Neither'),('Set $v=1/u$','$u=1$'),('At capacity','$v=1$'),('At 450 fish','$v=4/3$')])
 Chart((0,1),(0,36),[0,.25,.5,.75,1],[0,10,20,30],'Time (years)','Difference in fish').curve(lambda t:E(t)-N(t)).curve(lambda t:14.0625*t*t,B,dash=True).key(.05,32.7,'Exact gap',A).key(.05,26,'Quadratic term',B,True).done('curvature')
 c=Chart((0,1.2),(130,390),[0,.3,.6,.9,1.2],[150,200,250,300,350],'Time (years)','Predictions and a test count')
-c.curve(E).curve(N,B).point(1,288,G).label(.49,285,'Exponential').label(.93,229,'Logistic',B).label(.53,363,r'$288\pm5$ at year 1',G)
+c.curve(E,dash=True).curve(N,B).point(1,288,G).label(.49,285,'Exponential').label(.93,229,'Logistic',B).label(.53,363,r'$288\pm5$ at year 1',G)
 c.o+=line(c.X(1),c.Y(283),c.X(1),c.Y(293),G+',line width=1.9pt')
 for y in (283,293):c.o+=line(c.X(1)-3,c.Y(y),c.X(1)+3,c.Y(y),G+',line width=1pt')
 c.done('observe')
@@ -105,7 +111,7 @@ for t,y in data.items():
  e=(g(t)-y)/1000
  c.o+=line(c.X(t),c.Y(0),c.X(t),c.Y(e),(A if e>0 else B)+',line width=3pt')
  if t in (1811,1821,1831):c.point(t,0,G,2)
-c.label(1822.3,1.8,f'1815 gap of {g(1815)-data[1815]:,.0f}').done('residual')
+c.label(1824,2.08,'1815 error in people').label(1824,1.55,f'{g(1815)-data[1815]:+,.0f}').done('residual')
 c=Chart((0,600),(-115,80),[0,120,300,480,600],[-96,0,54],'Fish in the lake','Net growth (fish per year)').curve(lambda x:L(x)-96).guide(0,0,600,0).point(120,0).point(480,0).label(287,-46,'Quota of 96',B)
 c.o+=r'\draw[fill=sfondo,draw=ambra,line width=1.1pt]'+pt(c.X(0),c.Y(-96))+' circle[radius=2.6pt];\n'
 c.o+=r'\fill[pianoTeorico]'+pt(c.X(0)-2.4,c.Y(0)-2.4)+' rectangle '+pt(c.X(0)+2.4,c.Y(0)+2.4)+';\n'

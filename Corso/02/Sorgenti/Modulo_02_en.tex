@@ -192,12 +192,12 @@
  \Linea[griglia]{52}{#1+84}{1228}{#1+84}{1.5}}
 
 \title{Initial values and first-order methods}
-\subtitle{Which model predicts 450 fish first?}
+\subtitle{Growth laws and the timing of a second census}
 \author{Based on lectures by Marzio De Corato}
 \institute{Differential Equations and Mathematical Modelling}
 \date{}
 \hypersetup{pdftitle={Ars Modellandi Mathematica. Module 02. Initial values and first-order methods},
-  pdfsubject={Differential Equations and Mathematical Modelling. Which model predicts 450 fish first? CC BY-NC-SA 4.0},
+  pdfsubject={Differential Equations and Mathematical Modelling. Growth laws and the timing of a second census. CC BY-NC-SA 4.0},
   pdfauthor={Based on lectures by Marzio De Corato. Template by Marzio De Corato and Danilo Bruschi.},
   pdflang={en-GB},pdfstartview=Fit}
 \renewcommand{\NumeroModulo}{02}
@@ -247,14 +247,14 @@
   \Linea[griglia]{54}{105}{1226}{105}{2}
   \Marchio{862}{181}{345}
   \Scrivi{51}{275}{68}{chiaro}{\TitoliACQ Initial values and\\\TitoliACQ \textcolor{azzurro}{first-order methods}}
-  \Scrivi{55}{459}{29}{testo}{Which model predicts 450 fish first?}
+  \Scrivi{55}{459}{29}{testo}{Growth laws and the timing of a second census}
   \Scrivi{55}{513}{23.33}{secondario}{Differential Equations and Mathematical Modelling}
   \Linea[griglia]{54}{613}{1226}{613}{2}
   \Scrivi{55}{654.5}{23.33}{testo}{\bfseries \href{\SourceCourse}{Based on lectures by Marzio De Corato}}
   \Scrivi[east]{1225}{655}{16.67}{grigio}{\ttfamily \href{\LicenzaACQ}{UNICATT\quad /\quad CC BY-NC-SA 4.0}}
 \end{PaginaACQ}
-\LectureNote{Begin with a lake containing 150 fish. Suppose its instantaneous growth rate is 112.5 fish per year. Ask when each model reaches 450 fish. A census taken only once a year could miss the crossing date.}
-{Each growth law will fit the same initial value and slope. After separation we can predict the first crossing. After the Bernoulli calculation we can decide when to make an independent observation.}
+\LectureNote{A lake contains 150 fish. Its estimated growth rate is 112.5 fish per year. Mark 450 on the vertical axis. An annual census can bracket the time of a crossing even if the count is never exactly 450 on a survey date.}
+{Record two dates on slide 54, one for each law. Compare the predicted counts at a common date on slide 96. Use the survey uncertainty to decide which predictions are compatible with the count.}
 {\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 02.} \href{\ACQsource}{M. De Corato and D. Bruschi, \emph{Mathematical foundations}, template.}}
 \end{frame}
 % SLIDE [contents]
@@ -295,8 +295,8 @@
 \Scrivi[east]{1228}{561}{20}{azzurro}{\ttfamily\hyperlink{page133}{Index\quad 112–127}}
 \Linea[griglia]{52}{561+55}{1228}{561+55}{1.5}
 \end{PaginaACQ}
-\LectureNote{Choose a part title to begin the lecture or its page range for a detailed index. The part link in each footer opens the corresponding index.}
-{The opening calculation needs only derivatives and elementary algebra. The first solution uses partial fractions. Save the second solution until the product rule and integrating factor have been derived.}
+\LectureNote{Start with the count and the estimated rate on slide 3. Use separation on slides 45–54 to calculate the two crossing times. The part number in the footer opens the topic index.}
+{After the product rule on slide 58, solve the logistic equation again with the reciprocal on slides 92–94. Compare the constant solutions that survive each change of variable.}
 {M. De Corato, earlier English lectures 02, 03 and 04. The workshop uses the companion exercise booklet.}
 \end{frame}
 
@@ -304,20 +304,20 @@
 \renewcommand{\ParteCorrente}{TWO MODELS FOR ONE LAKE}
 \renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page128}
 
-% SLIDE [start] Which model predicts 450 fish first?
-\pdfbookmark[1]{Which model predicts 450 fish first?}{topic3}
-\begin{frame}{Which model predicts 450 fish first?}
+% SLIDE [start] A lake with 150 fish
+\pdfbookmark[1]{A lake with 150 fish}{topic3}
+\begin{frame}{A lake with 150 fish}
 \hypertarget{page3}{}\Testata{3}{\insertframetitle}
-\Esempio{A lake contains 150 fish. A separate estimate puts the initial rate of increase at 112.5 fish per year.\par One model assumes a constant per capita rate. A second model allows crowding and sets the carrying capacity at 600 fish.}{\Grafico{start}}{Both models must pass through the same point with the same tangent. What else could we measure?}
-\LectureNote{A single count gives a point. The tangent requires a rate estimate. Ask for the units of its slope. A continuous curve represents an abundance estimate, so its derivative may be fractional.}{Write 450 on the vertical axis and leave the crossing times blank. A later census will test a prediction independently of the initial measurements.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\Esempio{A lake contains 150 fish. A separate estimate puts the initial rate of increase at 112.5 fish per year.\par One model assumes a constant per capita rate. A second model allows crowding and sets the carrying capacity at 600 fish.}{\Grafico{start}}{Both curves start at the same height with the same slope. Estimate the time each takes to reach 450 fish.}
+\LectureNote{A single count gives a point. The tangent requires a rate estimate. Ask for the units of its slope. A continuous curve represents an abundance estimate, so its derivative may be fractional.}{Write 450 on the vertical axis and leave the crossing times blank. A later census will test a prediction independently of the initial measurements.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 3.}
 \end{frame}
 
 % SLIDE [match] Two rate laws with the same initial slope
 \pdfbookmark[2]{Two rate laws with the same initial slope}{topic4}
 \begin{frame}{Two rate laws with the same initial slope}
 \hypertarget{page4}{}\Testata{4}{\insertframetitle}
-\Esempio{Let $t$ count years. For exponential growth, the initial rate per fish is $112.5/150=0.75$ per year. For logistic growth solve $r(1-150/600)=0.75$. Hence $r=1$ per year.\Equazione{E'=0.75E,\qquad N'=N(1-N/600).}At $E(0)=N(0)=150$, both derivatives are $112.5$.}{\Grafico{match}}{At 300 fish the two rates are 225 and 150 fish per year. Equal initial slopes leave room for different predictions.}
-\LectureNote{The horizontal axis now measures fish. Compare it with the time axis on slide 3. The curves show rates at a given stock. They intersect at 0 and 150. At 150 the two trajectories on a time plot would have the same tangent.}{At 300 fish compare the two rates at the same stock. The models may reach it on different dates. Return to this distinction after the uniqueness theorem on slide 16.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\Esempio{Let $t$ count years. For exponential growth, the initial rate per fish is $112.5/150=0.75$ per year. For logistic growth solve $r(1-150/600)=0.75$. Hence $r=1$ per year.\Equazione{E'=0.75E,\qquad N'=N(1-N/600).}At $E(0)=N(0)=150$, both derivatives are $112.5$.}{\Grafico{match}}{At a stock of 300 fish the exponential law gives 225 fish per year and the logistic law gives 150.}
+\LectureNote{The horizontal axis now measures fish. Compare it with the time axis on slide 3. The curves show rates at a given stock. They intersect at 0 and 150. At 150 the two trajectories on a time plot would have the same tangent.}{On the time plot the two curves pass through $(0,150)$. Each obeys its own rate law. The uniqueness theorem on slide 16 compares solutions of a single law.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 7.}
 \end{frame}
 
 % M2.02 Newton and Leibniz
@@ -333,8 +333,7 @@ In a manuscript written in 1671, Newton described a changing quantity as a \emph
 For $x=t^2$, the two notations in modern use give
 \Equazione{\dot x=2t,\qquad \frac{dx}{dt}=2t.}
 At $t=1$ the tangent has slope $2$.%
-}{\Grafico{205}}{%
-The dot convention presumes a time variable. The fraction specifies the variable of differentiation.}
+}{\Grafico{205}}{The dot identifies time as the independent variable. In $dx/dt$ the denominator names that variable explicitly.}
 \TeachingNote{Newton's manuscript date and Leibniz's publication date refer to different events. The University of Florence exhibition identifies the texts and their publication history.}
 {The example is a modern reconstruction. A secant over $[1,1+h]$ has slope $((1+h)^2-1)/h=2+h$. Let $h$ tend to zero to recover the tangent.}{5}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1.}{\textbullet\enspace \href{https://archimede.dimai.unifi.it/archimede/archimede_NEW_inglese/mostra_calcolo/pannelli/3.html}{University of Florence, Newton and Leibniz}.\par }
 \end{frame}
@@ -349,17 +348,17 @@ The account of the experiment describes a geometric progression over equal time 
 \Equazione{U(t+\Delta t)=q\,U(t),\qquad 0<q<1.}%
 }{\Grafico{206}}{%
 Cooling times allowed Newton to compare temperatures above the range of his thermometer.}
-\TeachingNote{The 1701 paper appeared anonymously as \emph{Scala graduum caloris}. The Oxford Newton Project reproduces a later account of the apparatus and the timing procedure.}
-{The diagram is schematic. The two-minute interval and factor $1/2$ on slides 33--37 are illustrative. A constant ratio at the sample times alone leaves the motion between readings undetermined.}{6}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1.}{\textbullet\enspace \href{https://www.newtonproject.ox.ac.uk/view/texts/normalised/OTHE00086}{Newton Project, Oxford, ch. XXV}.\par }
+\TeachingNote{The 1701 paper appeared anonymously as \emph{Scala graduum caloris}. The Oxford Newton Project reproduces a later account of the iron block and the timing procedure. The variable $U$ is modern notation.}
+{Samples two minutes apart cannot fix the curve between them. For instance, adding a small multiple of $\sin(\pi t/2)$ to a temperature curve preserves every reading at $t=0,2,4,\ldots$ minutes.}{6}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1.}{\textbullet\enspace \href{https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00086}{Newton Project, Oxford, ch. XXV}.\par }
 \end{frame}
 
 % M2.03 Order and initial data
 \renewcommand{\ParteCorrente}{ORDER AND INITIAL DATA}
 \renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page128}
 
-% SLIDE [207] The unknown is a function
-\pdfbookmark[2]{The unknown is a function}{topic7}
-\begin{frame}{The unknown is a function}
+% SLIDE [207] Order and initial data for free fall
+\pdfbookmark[2]{Order and initial data for free fall}{topic7}
+\begin{frame}{Order and initial data for free fall}
 \hypertarget{page7}{}\Testata{7}{\insertframetitle}
 \Esempio{%
 An ordinary differential equation relates a function of one variable to its derivatives. Its \textbf{order} is the highest derivative that occurs.\par
@@ -369,12 +368,12 @@ This second-order equation specifies acceleration. Position and velocity at rele
 }{\Grafico{207}}{%
 With $x(0)=h$ and $\dot x(0)=0$, integration gives $\dot x=-gt$ and $x=h-gt^2/2$ until impact.}
 \TeachingNote{Newton's 1687 \emph{Principia} is part of the background to this model. The scalar equation here uses modern notation and a constant gravitational field.}
-{For $h=20$ m and $g=9.81$ m/s$^2$, impact occurs at $\sqrt{40/9.81}\approx2.02$ s. The formula after that instant would require a new physical interpretation.}{7}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1.}{}
+{For $h=20$ m and $g=9.81$ m/s$^2$, impact occurs at $\sqrt{40/9.81}\approx2.02$ s. The formula after that instant would require a new physical interpretation.}{7}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 5.}
 \end{frame}
 
-% SLIDE [208] An oscillation from the first module
-\pdfbookmark[2]{An oscillation from the first module}{topic8}
-\begin{frame}{An oscillation from the first module}
+% SLIDE [208] Displacement and velocity in harmonic motion
+\pdfbookmark[2]{Displacement and velocity in harmonic motion}{topic8}
+\begin{frame}{Displacement and velocity in harmonic motion}
 \hypertarget{page8}{}\Testata{8}{\insertframetitle}
 \Esempio{%
 Recall the displacement $x(t)=3\cos(2t)-4\sin(2t)$ in metres, with $t$ in seconds. Differentiating twice gives
@@ -403,15 +402,15 @@ For example, $y'+ty=1$ is linear. The term $y^2$ in $y'=y^2$ makes that equation
 }{\Grafico{209}}{%
 For a homogeneous linear equation, adding two solutions gives another solution.}
 \TeachingNote{For $y'=-y$, the two solutions $e^{-t}$ and $2e^{-t}$ add to $3e^{-t}$. The plot shows these three curves.}
-{In the forced equation $y'+ty=1$, adding two solutions gives a right-hand side of $2$. Their difference solves the homogeneous equation.}{9}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}{}
+{In the forced equation $y'+ty=1$, adding two solutions gives a right-hand side of $2$. Their difference solves the homogeneous equation.}{9}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 7.}
 \end{frame}
 
-% SLIDE [autonomy] Does the clock change the slope?
-\pdfbookmark[2]{Does the clock change the slope?}{topic10}
-\begin{frame}{Does the clock change the slope?}
+% SLIDE [autonomy] Autonomous and time-dependent slopes
+\pdfbookmark[2]{Autonomous and time-dependent slopes}{topic10}
+\begin{frame}{Autonomous and time-dependent slopes}
 \hypertarget{page10}{}\Testata{10}{\insertframetitle}
 \Esempio{An equation $y'=f(t,y)$ is autonomous when the right side depends only on the state. Compare\Equazione{y'=1-y,\qquad y'=t-y.}At $y=1$ the first slope is always zero. The second runs from $-1$ to $1$ as $t$ goes from zero to two.}{\Grafico{autonomy}}{Both equations are linear. The term $t$ in the second equation makes it nonautonomous.}
-\LectureNote{Read the top and bottom plots at the same height. Fix $y$ and move horizontally. In the autonomous field the slope stays the same all along this row. A vertical move changes the state.}{The equation $y'=y(1-y)$ provides the missing contrast. It is autonomous and nonlinear. Here $f(2y)-2f(y)=-2y^2$.}{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 02.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}
+\LectureNote{Read the top and bottom plots at the same height. Fix $y$ and move horizontally. In the autonomous field the slope stays the same all along this row. A vertical move changes the state.}{The logistic equation $y'=y(1-y)$ is autonomous because the rate depends only on $y$. Its term $-y^2$ makes it nonlinear. Doubling the stock changes the rate by a factor that depends on the stock.}{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 02.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, pp. 7–8.}
 \end{frame}
 
 % M2.08 The Cauchy problem
@@ -429,8 +428,8 @@ For $y'=2t$, every solution on an interval has the form $y=t^2+C$. The datum $y(
 \Equazione{C=3-1=2,\qquad y=t^2+2.}%
 }{\Grafico{215}}{%
 A solution must satisfy the equation throughout an interval and pass through the prescribed point.}
-\TeachingNote{Integrate the prescribed derivative from $1$ to $t$. This gives $y(t)-3=t^2-1$ directly.}
-{Any two solutions of $y'=2t$ differ by a constant because their difference has zero derivative. Equal values at one point force that constant to be zero.}{15}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.2.}{\textbullet\enspace \href{https://encyclopediaofmath.org/wiki/Cauchy_problem}{Encyclopedia of Mathematics, Cauchy problem}.\par }
+\TeachingNote{Integrating from the initial time $1$ to $t$ gives $y(t)-3=\int_1^t 2s\,ds=t^2-1$. The lower limit records where the value 3 was measured.}
+{Any two solutions of $y'=2t$ differ by a constant because their difference has zero derivative. Equal values at one point force that constant to be zero.}{15}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.2.}{\textbullet\enspace \href{https://encyclopediaofmath.org/wiki/Cauchy_problem}{Encyclopedia of Mathematics, Cauchy problem}.\par \textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, pp. 6, 9.}
 \end{frame}
 
 % M2.09 Direction fields
@@ -449,7 +448,7 @@ represents that slope. For $y'=t-y$, three samples at $t=1$ give
 }{\Grafico{216}}{%
 Every solution through a sampled point must be tangent to the segment there.}
 \TeachingNote{Draw the three marked segments first. Their directions are $(1,1)$, $(1,0)$ and $(1,-1)$ in data coordinates.}
-{Rescaling both components by the same positive number preserves the slope. Along $y=t$ the field is horizontal. Compare the slope of that line itself on slide 15.}{16}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}{}
+{Rescaling both components by the same positive number preserves the slope. Along $y=t$ the field is horizontal. Compare the slope of that line itself on slide 15.}{16}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 8.}
 \end{frame}
 
 % SLIDE [217] Two rates of exponential growth
@@ -460,8 +459,7 @@ Every solution through a sampled point must be tangent to the segment there.}
 In the autonomous equation $y'=ky$, the slope depends only on the current value $y$. For $y(0)=1$, differentiation verifies that $y=e^{kt}$.\par
 At $y=1$ the slopes for $k=2$ and $k=1/2$ are $2$ and $1/2$. After one time unit,
 \Equazione{e^2\approx7.389,\qquad e^{1/2}\approx1.649.}%
-}{\Grafico{217}}{%
-Both curves start at the same point. Their ratio at time $t$ is $e^{3t/2}$.}
+}{\Grafico{217}}{For $y(0)=1$, the solution with $k=2$ divided by the solution with $k=1/2$ gives $e^{3t/2}$.}
 \TeachingNote{The derivative of $e^{kt}$ is $ke^{kt}$. At $t=0$ the value equals one independently of $k$.}
 {For a negative initial value and $k>0$, the slope is negative. The magnitude grows while the solution moves away from zero.}{17}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}{}
 \end{frame}
@@ -471,7 +469,7 @@ Both curves start at the same point. Their ratio at time $t$ is $e^{3t/2}$.}
 \begin{frame}{Two rates of exponential decay}
 \hypertarget{page14}{}\Testata{14}{\insertframetitle}
 \Esempio{%
-For $k=-1$ and $k=-3$, a solution starting at $1$ has value $e^{-t}$ and $e^{-3t}$, respectively.\par
+With $y(0)=1$, the rates $k=-1$ and $k=-3$ give $e^{-t}$ and $e^{-3t}$ respectively.\par
 At time $1$ their values are
 \Equazione{e^{-1}\approx0.368,\qquad e^{-3}\approx0.050.}
 Any trajectory starting below zero has positive slope and approaches zero from below.%
@@ -485,9 +483,9 @@ The horizontal solution $y=0$ is an equilibrium for every $k$. It attracts nearb
 \renewcommand{\ParteCorrente}{ZERO SLOPES}
 \renewcommand{\NomeParte}{Part I}\renewcommand{\IndiceParte}{page128}
 
-% SLIDE [219] A moving line of zero slope
-\pdfbookmark[2]{A moving line of zero slope}{topic15}
-\begin{frame}{A moving line of zero slope}
+% SLIDE [219] Horizontal tangents along the diagonal
+\pdfbookmark[2]{Horizontal tangents along the diagonal}{topic15}
+\begin{frame}{Horizontal tangents along the diagonal}
 \hypertarget{page15}{}\Testata{15}{\insertframetitle}
 \Esempio{%
 For $y'=t-y$ the slope vanishes on the line $y=t$. A solution would need derivative $1$ to follow that line.\par
@@ -497,7 +495,7 @@ Both $y'$ and $t-y$ equal $1-2e^{-t}$. The solution reaches its minimum when $e^
 }{\Grafico{219}}{%
 At $t=\ln 2$, the curve crosses $y=t$ with a horizontal tangent. Its minimum value is $\ln 2$.}
 \TeachingNote{The initial value is $1$. Above the diagonal, slopes are negative. Below it, slopes are positive.}
-{For now check the curve by substitution. After slide 59 derive it from $(e^t y)^\prime=te^t$. The antiderivative $(t-1)e^t$ gives the term $t-1$.}{19}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}{}
+{For now check the curve by substitution. After slide 59 derive it from $(e^t y)^\prime=te^t$. The antiderivative $(t-1)e^t$ gives the term $t-1$.}{19}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 3–5.}
 \end{frame}
 
 % M2.11 Existence and uniqueness
@@ -516,20 +514,20 @@ For $f(t,y)=t-y$ the bound holds with $L=1$.%
 }{\Grafico{220}}{%
 A continuous partial derivative $f_y$ on a closed rectangle gives a bound $L=\max |f_y|$ by the mean value theorem.}
 \TeachingNote{The same finite $L$ must work for all $t,u,v$ with $(t,u)$ and $(t,v)$ in the rectangle. The diagram fixes $t=1$ and shows the vertical difference between $f(1,u)$ and $f(1,v)$.}
-{For $f=y^2$ on $|y|\le3$ we can take $L=6$. Existence on a neighbourhood does not by itself guarantee existence for all time.}{20}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3, pp. 21--24.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Lipschitz/}{MacTutor, St Andrews, Rudolf Lipschitz}.\par \textbullet\enspace \href{https://encyclopediaofmath.org/wiki/Cauchy-Lipschitz_theorem}{Encyclopedia of Mathematics, Cauchy-Lipschitz theorem}.\par }
+{For $f=y^2$ on $|y|\le3$ we can take $L=6$. Existence on a neighbourhood does not by itself guarantee existence for all time.}{20}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3, pp. 21--24.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Lipschitz/}{MacTutor, St Andrews, Rudolf Lipschitz}.\par \textbullet\enspace \href{https://encyclopediaofmath.org/wiki/Cauchy-Lipschitz_theorem}{Encyclopedia of Mathematics, Cauchy-Lipschitz theorem}.\par \textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, pp. 10–12.}
 \end{frame}
 
-% SLIDE [order] Why two solutions cannot cross
-\pdfbookmark[2]{Why two solutions cannot cross}{topic17}
-\begin{frame}{Why two solutions cannot cross}
+% SLIDE [order] Uniqueness and the order of solutions
+\pdfbookmark[2]{Uniqueness and the order of solutions}{topic17}
+\begin{frame}{Uniqueness and the order of solutions}
 \hypertarget{page17}{}\Testata{17}{\insertframetitle}
 \Esempio{Let two solutions of the same equation be defined on an interval $I$. Assume local uniqueness at every point of their graphs. If two solutions meet, the meeting point supplies the same initial data for each.\par They agree on a neighbourhood of that time. The set of times where they agree is therefore open in $I$. Continuity makes it closed in $I$ as well.}{\Grafico{order}}{An interval is connected. A nonempty set that is both open and closed in it must be the entire interval.}
-\LectureNote{On a closed time segment from a point where the curves differ to a proposed meeting, continuity gives a first meeting. Local uniqueness there forces agreement just before it. Reverse time to rule out separation after a meeting.}{For the picture, two solutions of $y'=t-y$ have difference $Ce^{-t}$. A nonzero difference approaches zero while keeping its sign. The result requires the same field for both curves.}{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 02.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}
+\LectureNote{Suppose two solutions differ at time $a$ and agree at a later time $b$. Their first meeting on $[a,b]$ exists by continuity. Local uniqueness forces agreement just before that meeting, a contradiction. Reverse time to exclude separation after a meeting.}{For the picture, two solutions of $y'=t-y$ have difference $Ce^{-t}$. A nonzero difference approaches zero while keeping its sign. The result requires the same field for both curves.}{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 02.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, pp. 10–12.}
 \end{frame}
 
-% SLIDE [221] Peano and a solution that can wait
-\pdfbookmark[2]{Peano and a solution that can wait}{topic18}
-\begin{frame}{Peano and a solution that can wait}
+% SLIDE [221] Peano's existence theorem and delayed solutions
+\pdfbookmark[2]{Peano's existence theorem and delayed solutions}{topic18}
+\begin{frame}{Peano's existence theorem and delayed solutions}
 \hypertarget{page18}{}\Testata{18}{\insertframetitle}
 \Esempio{%
 In his 1890 paper Peano showed that continuity of $f$ near the initial point guarantees local existence. Uniqueness can fail. Take
@@ -540,7 +538,7 @@ Each curve can remain at zero for a different length of time.%
 }{\Grafico{221}}{%
 At $t=a$ both one-sided derivatives are zero. The equation holds even at the joining point.}
 \TeachingNote{For $t>a$, the derivative is $2(t-a)$, which agrees with $2\sqrt{|y_a|}$. The identically zero function is also a solution.}
-{The difference quotient of $f$ from $0$ to $h>0$ is $2/\sqrt h$. The Lipschitz bound fails. This alone leaves uniqueness undecided. The distinct solutions through the same point prove that it fails here.}{21}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3, pp. 21--24.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Lipschitz/}{MacTutor, St Andrews, Rudolf Lipschitz}.\par \textbullet\enspace \href{https://www.asut.unito.it/peano/opere.html}{G. Peano, Mathematische Annalen 37 (1890), pp. 182--228. Turin catalogue, 1890f}.\par }
+{For $h>0$ the difference quotient of the rate between $0$ and $h$ is $2/\sqrt h$. Its divergence rules out a Lipschitz bound. To disprove uniqueness, compare $y_0(1)=1$ with $y_2(1)=0$, where the subscript denotes the waiting time.}{21}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3, pp. 21--24.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Lipschitz/}{MacTutor, St Andrews, Rudolf Lipschitz}.\par \textbullet\enspace \href{https://www.asut.unito.it/peano/opere.html}{G. Peano, Mathematische Annalen 37 (1890), pp. 182--228. Turin catalogue, 1890f}.\par \textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 13.}
 \end{frame}
 
 % M2.12 Picard iteration
@@ -559,15 +557,15 @@ Start with $u_0=1$ and use the previous function inside the integral. The first 
 }{\Grafico{222}}{%
 Repeating the construction gives the partial sums of the exponential series from Module 01.}
 \TeachingNote{Define $u_{n+1}(t)=1+\int_0^t u_n(s)\,ds$. Integrating the finite sum term by term proves $u_n=\sum_{j=0}^n t^j/j!$ by induction.}
-{At $t=1$ the sequence begins $1,2,2.5,2.6667$. Compare these values with $e$. Each step produces a function on an interval.}{22}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}{\textbullet\enspace \href{https://www.numdam.org/item/JMPA_1893_4_9__217_0/}{É. Picard, successive approximations, 1893}.\par }
+{At $t=1$ the first four values are $1,2,5/2,8/3$. For $|t|\le T$, the first omitted term in absolute value is at most $T^{n+1}/(n+1)!$. Once $n+2\ge 2T$, the remaining tail is bounded by twice this bound. Compare Module 01, slide 27.}{22}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}{\textbullet\enspace \href{https://www.numdam.org/item/JMPA_1893_4_9__217_0/}{É. Picard, successive approximations, 1893}.\par \textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 11.}
 \end{frame}
 
-% SLIDE [picard] How accurate is the third approximation?
-\pdfbookmark[2]{How accurate is the third approximation?}{topic20}
-\begin{frame}{How accurate is the third approximation?}
+% SLIDE [picard] Residual and error of the cubic Picard iterate
+\pdfbookmark[2]{Residual and error of the cubic Picard iterate}{topic20}
+\begin{frame}{Residual and error of the cubic Picard iterate}
 \hypertarget{page20}{}\Testata{20}{\insertframetitle}
-\Esempio{For $y'=y$ with $y(0)=1$, the next Picard iterate is\Equazione{u_3(t)=1+t+\frac{t^2}{2}+\frac{t^3}{6}.}It starts at the correct value. Substitution gives $u_3'-u_3=-t^3/6$. At $t=1$ the value error is $8/3-e\approx-0.0516$.}{\Grafico{picard}}{The residual at $t=1$ is $-1/6$. It measures a different discrepancy from the error in the value.}
-\LectureNote{Obtain the cubic by integrating $u_2$ from zero. Underline the constant placed outside the integral. The same constant must appear at each iteration.}{The plot shows magnitudes. Both signed quantities are negative for $t>0$. The residual uses the equation, the value error needs the exact solution. For example, $2e^t$ has zero residual and fails the initial condition. Revisit this in Module 07.}{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 02.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}
+\Esempio{For $y'=y$, $y(0)=1$, the third Picard iterate is\Equazione{u_3(t)=1+t+\frac{t^2}{2}+\frac{t^3}{6}.}Its \textbf{residual} is the result of substitution into the equation,\Equazione{R(t)=u_3'(t)-u_3(t)=-t^3/6.}Its \textbf{value error} is $d(t)=u_3(t)-e^t$.}{\Grafico{picard}}{At $t=1$, $R(1)=-1/6$ and $d(1)=8/3-e\approx-0.0516$. The graph shows the two magnitudes.}
+\LectureNote{Subtract $y'-y=0$ from $u_3'-u_3=R$. Then $d'-d=R$ and $d(0)=0$. After slide 59, integrate $(e^{-t}d)'=e^{-t}R$ to obtain $d(t)=e^t\int_0^t e^{-s}R(s)\,ds$.}{For $t>0$ this integral is negative. If the starting value is wrong, the error also contains $e^t d(0)$. For instance, $2e^t$ has zero residual and an initial error of 1. Module 07 uses separate tests for the equation and the initial condition.}{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 02.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3.}
 \end{frame}
 
 % M2.14 Separation of variables
@@ -585,8 +583,8 @@ In modern notation a separable equation has the form $y'=a(t)b(y)$. On a branch 
 If $B'(y)=1/b(y)$, the left side equals $\frac{d}{dt}B(y(t))$.%
 }{\Grafico{225}}{%
 Integrating gives $B(y(t))-B(y_0)=\int_{t_0}^{t}a(s)\,ds$ on the selected branch.}
-\TeachingNote{The historical problem is the isochrone. The formula displayed here is a general statement of the method, with the chain rule supplying the justification.}
-{For $a(t)=2t$ and $b(y)=y$, choose $B(y)=\ln|y|$. The diagram uses $y(0)=1$, so $\ln y=t^2$.}{25}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/}{MacTutor, St Andrews, Jacob Bernoulli}.\par }
+\TeachingNote{The historical example is the isochrone. In the modern calculation assume $a$ and $b$ continuous on the intervals used. On any interval of states avoiding zeros of $b$, the function $1/b$ has an antiderivative.}
+{For $a(t)=2t$ and $b(y)=y$, choose $B(y)=\ln|y|$. The diagram uses $y(0)=1$, so $\ln y=t^2$.}{25}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{\textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/}{MacTutor, St Andrews, Jacob Bernoulli}.\par \textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 15.}
 \end{frame}
 
 % M2.15 Equilibrium solutions
@@ -606,7 +604,7 @@ The integration gives $A\ne0$. Setting $A=0$ restores the equilibrium.%
 }{\Grafico{226}}{%
 With $y(0)=0$ the solution is $1-e^{t^2}$. With $y(0)=2$ it is $1+e^{t^2}$.}
 \TeachingNote{The sign belongs to the constant $A$. Replacing $|y-1|$ by $y-1$ without a sign choice would discard the entire lower branch.}
-{At $t=0$ every solution has a horizontal tangent. Only the equilibrium stays horizontal. Here local uniqueness prevents a nonconstant solution from joining it. Compare the waiting solutions on slide 18.}{26}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{}
+{At $t=0$ every solution has a horizontal tangent. Only the equilibrium stays horizontal. Here local uniqueness prevents a nonconstant solution from joining it. Compare the waiting solutions on slide 18.}{26}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 15.}
 \end{frame}
 
 % M2.16 Natural growth
@@ -625,7 +623,7 @@ The solution keeps the sign of its initial value, so $y(t)=y_0e^{kt}$. This form
 }{\Grafico{227}}{%
 The ratio $y(t)/y_0$ is dimensionless. If $t$ is in years, $k$ is measured in inverse years.}
 \TeachingNote{A nonzero trajectory cannot cross the equilibrium because the linear equation has unique solutions. The ratio inside the absolute value is therefore positive.}
-{Differentiate the final expression and evaluate it at zero. The first test checks the equation and the second checks the initial value.}{27}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{}
+{Differentiate the final expression and evaluate it at zero. The first test checks the equation and the second checks the initial value.}{27}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 16.}
 \end{frame}
 
 % SLIDE [228] Doubling time and half-life
@@ -638,8 +636,8 @@ Let $y_0>0$ and take $k=0.1$ per year. Its doubling time $D$ satisfies
 For a decay rate $k=-0.1$ per year, the half-life $H$ satisfies $e^{-0.1H}=1/2$. This gives the same time interval.%
 }{\Grafico{228}}{%
 The time needed for a fixed ratio depends on the rate. The initial amount cancels from the calculation.}
-\TeachingNote{Use positive initial amounts. Compare two amounts with initial values one and two. Both double after the same time.}
-{After one year the continuous model gives a factor $e^{0.1}\approx1.1052$. An annual increment of exactly ten per cent would instead give $1.10$.}{28}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{}
+\TeachingNote{To double from $1$ to $2$ or from $2$ to $4$, solve the same equation $e^{0.1t}=2$. The gain in units doubles between these experiments.}
+{After one year the continuous model gives a factor $e^{0.1}\approx1.1052$. An annual increment of exactly ten per cent would instead give $1.10$.}{28}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 16.}
 \end{frame}
 
 % M2.17 Maximal intervals
@@ -657,8 +655,8 @@ Thus $y(t)=1/(1-t)$. As $t$ approaches $1$ from the left, the solution grows wit
 The maximal interval containing the initial time is $(-\infty,1)$.%
 }{\Grafico{229}}{%
 The same formula defines a negative solution for $t>1$. The pole separates the two intervals.}
-\TeachingNote{The right side $y^2$ is smooth everywhere. The obstruction comes from the size of the solution rather than a singularity of the differential equation.}
-{For $y(0)=a>0$, the same argument gives $a/(1-at)$ and a forward blow-up time of $1/a$.}{29}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3–1.4.}{}
+\TeachingNote{The field $y^2$ is smooth at every finite point, including all points with $t=1$. The solution leaves every bounded range of heights as $t$ approaches 1 from below.}
+{For $y(0)=a>0$, the same argument gives $a/(1-at)$ and a forward blow-up time of $1/a$.}{29}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.3–1.4.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 14.}
 \end{frame}
 
 % SLIDE [interval] The initial point selects an interval
@@ -666,7 +664,7 @@ The same formula defines a negative solution for $t>1$. The pole separates the t
 \begin{frame}{The initial point selects an interval}
 \hypertarget{page26}{}\Testata{26}{\insertframetitle}
 \Esempio{Consider $y'=y^2$ again. For $y(0)=a\ne0$, separation gives\Equazione{y(t)=\frac{a}{1-at}.}The pole lies at $1/a$. For $a>0$ the maximal interval through zero ends there. For $a<0$ it begins there.}{\Grafico{interval}}{When $a=0$ the constant zero solution exists for all time. Substitution verifies it directly.}
-\LectureNote{Take $a=-1$. Draw the branch containing zero and then the branch to the left of the pole. Only one answers the initial value problem.}{The field is smooth on the whole plane. Its solutions can still escape to infinity in finite time. Local uniqueness gives no global bound on their size.}{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 02.} Edwards, Penney and Calvis, 5th ed., \S1.4.}
+\LectureNote{Take $a=-1$. Draw the branch containing zero and then the branch to the left of the pole. Only one answers the initial value problem.}{At $a=-1$, $y(t)=-1/(1+t)$ tends to $-\infty$ as $t$ decreases towards $-1$. For increasing time it remains negative and tends to zero. The pole lies in the past of this initial condition.}{\href{\SourceCourse}{M. De Corato, earlier English edition, AMM 02.} Edwards, Penney and Calvis, 5th ed., \S1.4.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 14.}
 \end{frame}
 
 % M2.18 An implicit cubic
@@ -678,7 +676,7 @@ The same formula defines a negative solution for $t>1$. The pole separates the t
 \begin{frame}{A separable equation with singular lines}
 \hypertarget{page27}{}\Testata{27}{\insertframetitle}
 \Esempio{%
-The course example is
+Consider the initial value problem
 \Equazione{\frac{dy}{dx}=\frac{4-2x}{3y^2-5},\qquad y(1)=3.}
 The denominator vanishes at $y=\pm s$, where $s=\sqrt{5/3}$. The initial point lies in the strip $y>s$.\par
 At $(1,3)$ the slope is
@@ -722,12 +720,12 @@ At $x=2$, solving $F(y)=13$ gives $y\approx3.045$.%
 }{\Grafico{232}}{%
 The upper branch is symmetric about $x=2$. In particular, $y(1)=y(3)=3$.}
 \TeachingNote{At the turning point of the cubic, $F(s)=s(5/3-5)=-10s/3$. Since $F(y)$ tends to infinity as $y$ increases, its range on $y>s$ is $(F(s),\infty)$. This proves existence as well as uniqueness on that branch.}
-{For the maximum height start Newton's method at $y=3$. The first correction gives $3+1/22$. A second step improves the value.}{32}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{}
+{To estimate the maximum, apply Newton's method to $F(y)-13$ at $y=3$. Two steps give $3+1/22$ and then about $3.0446$. The strict increase of $F$ above $s$ identifies the root.}{32}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{}
 \end{frame}
 
-% SLIDE [233] Where the upper solution ends
-\pdfbookmark[2]{Where the upper solution ends}{topic30}
-\begin{frame}{Where the upper solution ends}
+% SLIDE [233] Endpoints of the upper branch
+\pdfbookmark[2]{Endpoints of the upper branch}{topic30}
+\begin{frame}{Endpoints of the upper branch}
 \hypertarget{page30}{}\Testata{30}{\insertframetitle}
 \Esempio{%
 The branch reaches the singular level when
@@ -773,7 +771,7 @@ The extra line $y=2x$ gives, in the undivided equation,
 For $x\ne0$ this is nonzero. At the origin the explicit slope $-x/y$ is undefined.%
 }{\Grafico{235}}{%
 The modified equation $(y-2x)(x+yy')=0$ admits the line. Dividing by $y-2x$ would remove that solution.}
-\TeachingNote{Separate the three objects on the board. The circle is the original relation. The product is a new relation. The multiplied differential equation has its own set of solutions.}
+\TeachingNote{Differentiate the product relation itself. The result is $(y'-2)(x^2+y^2-4)+2(y-2x)(x+yy')=0$. Multiplying the original differential equation by $y-2x$ gives a different equation.}
 {Even at an intersection with the circle, the line has slope $2$ while the circle has slope $-1/2$. The common point cannot establish equality of the two branches.}{35}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4.}{}
 \end{frame}
 
@@ -786,7 +784,7 @@ The modified equation $(y-2x)(x+yy')=0$ admits the line. Dividing by $y-2x$ woul
 \begin{frame}{A cooling experiment}
 \hypertarget{page33}{}\Testata{33}{\insertframetitle}
 \Esempio{%
-A probe reads $80^\circ$C in a room held at $20^\circ$C. Two minutes later it reads $50^\circ$C. We want to estimate when it will reach $35^\circ$C.\par
+A probe reads $80^\circ$C in a room held at $20^\circ$C. Two minutes later it reads $50^\circ$C. Estimate the time needed to reach $35^\circ$C.\par
 The temperature difference from the room has fallen from $60$ to $30$ degrees.
 \Equazione{\frac{50-20}{80-20}=\frac12.}
 The target difference is $15$ degrees.%
@@ -805,9 +803,8 @@ A straight line through the readings has slope
 \Equazione{\frac{50-80}{2-0}=-15\quad{}^\circ\mathrm C/\mathrm{min}.}
 At that constant rate, $80-15t=35$ gives $t=3$ minutes. If the temperature difference halves every two minutes, the prediction is $t=4$.\par
 Both rules reproduce the two readings.%
-}{\Grafico{203}}{%
-A model for the instantaneous rate will determine how the temperature changes between observations.}
-\TeachingNote{A third observation can help distinguish these rules. At four minutes the straight line predicts room temperature. Continuing it would take the probe below room temperature.}
+}{\Grafico{203}}{At four minutes the straight line gives $20^\circ$C. Repeated halving gives $35^\circ$C. A third reading can test the two predictions.}
+\TeachingNote{The linear rule reaches room temperature at four minutes and predicts still lower readings afterwards. Newton's law keeps a positive temperature excess positive for every finite time.}
 {The gold line in the diagram marks the target. The curved prediction assumes a constant fractional rate of decrease of the excess. Slide 35 derives this curve.}{3}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1.}{}
 \end{frame}
 
@@ -824,10 +821,9 @@ Assume a uniform body temperature $T$, a constant room temperature $T_a$ and a c
 \Equazione{T'=-k(T-T_a).}
 For the excess $U=T-T_a$, we have $U'=-kU$. The exponential solution gives
 \Equazione{T(t)=T_a+(T_0-T_a)e^{-kt}.}%
-}{\Grafico{236}}{%
-With $T_a=20^\circ$C and $k=0.6$ per minute, the three course curves approach the same temperature.}
+}{\Grafico{236}}{The graph fixes $T_a=20^\circ$C and $k=0.6$ per minute. All three initial temperatures approach $20^\circ$C.}
 \TeachingNote{The three curves use $k=0.6$ per minute to isolate the effect of the starting temperature. In slide 36 the observations determine a different value of $k$.}
-{If $T_0<T_a$, the initial difference is negative and the temperature increases. If $T_0=T_a$, it stays constant.}{36}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1, 1.4.}{\textbullet\enspace \href{https://www.newtonproject.ox.ac.uk/view/texts/normalised/OTHE00086}{Newton Project, Oxford, ch. XXV}.\par }
+{If $T_0<T_a$, the initial difference is negative and the temperature increases. If $T_0=T_a$, it stays constant.}{36}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1, 1.4.}{\textbullet\enspace \href{https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00086}{Newton Project, Oxford, ch. XXV}.\par }
 \end{frame}
 
 % SLIDE [237] Estimating the cooling rate
@@ -842,7 +838,7 @@ The fitted curve is $T(t)=20+60\,2^{-t/2}$ with $t$ in minutes.%
 }{\Grafico{237}}{%
 On a plot of $\ln(U/U_0)$ against time, the two readings determine a straight line of slope $-k$.}
 \TeachingNote{The ratio in the logarithm compares two differences in the same temperature unit. Taking the logarithm of the raw Celsius reading would fit a different model.}
-{The two given values are used to estimate the parameter. Checking them by substitution verifies the arithmetic, but independent readings are needed to test the model.}{37}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4, p. 38.}{}
+{Fitting two readings fixes the starting excess and the decay constant. Reserve the four-minute reading for a test. Its predicted excess is $60e^{-4k}=15$ degrees.}{37}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.4, p. 38.}{}
 \end{frame}
 
 % SLIDE [238] Time to reach the target
@@ -876,8 +872,8 @@ The last two excesses are $30$ and $16$ degrees. Their implied rate is
 The first interval gave $0.3466$ per minute.%
 }{\Grafico{271}}{%
 The third reading is illustrative. Interpreting the difference requires information about measurement error and room temperature.}
-\TeachingNote{For the error we subtract the observation from the prediction. The sign of this error says the model predicts faster cooling than the third reading suggests.}
-{A single discrepancy cannot identify its cause. Record the room temperature and the uncertainty of the probe before changing the rate law.}{71}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1, 1.4.}{}
+\TeachingNote{With prediction minus observation as the convention, a negative error means the predicted temperature is too low. The linear prediction from slide 34 gives $20-36=-16$ degrees at the same time.}
+{With an error bound of one degree on the third reading alone, the interval $[35,37]$ includes the exponential prediction at its lower endpoint. If the first two readings are uncertain as well, their errors propagate into the fitted value of $k$.}{71}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1, 1.4.}{}
 \end{frame}
 
 % M2.22 A mixing tank
@@ -896,7 +892,7 @@ Dividing by the volume gives $c'=0.8(3-c)$.%
 }{\Grafico{239}}{%
 The incoming and outgoing mass rates are in grams per minute. Equal volume flows keep the volume constant.}
 \TeachingNote{The assumption of perfect mixing gives the outflow the same concentration as the tank. The selected volume and flow give the ratio $q/V=0.8$ used in the source plot.}
-{At $c=1$ the net inflow is $240-80=160$ g/min. Dividing by $100$ L gives an initial concentration rate of $1.6$ g/L per minute.}{39}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}{}
+{At $c=1$ the net inflow is $240-80=160$ g/min. Dividing by $100$ L gives an initial concentration rate of $1.6$ g/L per minute.}{39}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 17–18.}
 \end{frame}
 
 % SLIDE [240] A concentration threshold
@@ -946,7 +942,7 @@ For $P>0$ the per capita rate is
 It vanishes at $K=r/b$.%
 }{\Grafico{248}}{%
 The equation appeared in 1838. Verhulst used the name \emph{logistic} in a later study published in 1845.}
-\TeachingNote{The per capita growth rate in the Malthusian model is constant. Here a line of negative slope replaces that constant. The intercept is $r$.}
+\TeachingNote{For exponential growth, the slope of a graph of per capita rate against stock is zero. For Verhulst's law it is $-b$. The intercept $r$ is the limiting rate as $P$ decreases to zero through positive values.}
 {The parameter $b$ has units of inverse population per unit time. The ratio $r/b$ therefore has the units of population. The letters in the slide are modern conventions.}{48}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{\textbullet\enspace \href{https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf}{P.-F. Verhulst, Notice, 1838, trans. D. H. Delphenich}.\par \textbullet\enspace \href{https://mathshistory.st-andrews.ac.uk/Biographies/Verhulst/}{MacTutor, St Andrews, Pierre Verhulst}.\par }
 \end{frame}
 
@@ -966,7 +962,7 @@ A positive initial population above $K$ decreases toward $K$.%
 }{\Grafico{250}}{%
 The carrying capacity is an equilibrium level. An initial population can exceed it.}
 \TeachingNote{The model assumes a fixed environment and a per capita rate that decreases linearly in $P$. It includes no migration.}
-{For $r=1$ and $K=10$, the rates at $P=2,6,12$ are $1.6,2.4,-2.4$. The diagram plots the rate against population.}{50}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.1--2.2.}{}
+{For $r=1$ and $K=10$, the total rates at $P=2,6,12$ are $1.6,2.4,-2.4$. A negative value at 12 represents a falling stock. The population itself is positive.}{50}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.1--2.2.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, pp. 17–18.}
 \end{frame}
 
 % SLIDE [251] A phase line for logistic growth
@@ -981,7 +977,7 @@ Arrows on both sides of $10$ point toward it. Small positive populations move aw
 }{\Grafico{251}}{%
 On the physical domain $P\ge0$, the equilibrium $0$ is unstable and $10$ is asymptotically stable.}
 \TeachingNote{Time runs along each orbit. On the horizontal phase line a right arrow means increasing $P$. Time is not a coordinate on that line.}
-{The derivative is $1-P/5$. Its values at $0$ and $10$ are $1$ and $-1$, confirming the arrow directions near the equilibria.}{51}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.2.}{}
+{For the polynomial rate, uniqueness prevents a trajectory from crossing an equilibrium. A bounded increasing trajectory has a limit. If the rate at that limit were positive, continuity would keep the speed bounded away from zero. Thus a start between 0 and 10 tends to 10.}{51}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.2.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 18.}
 \end{frame}
 
 % M2.29 Logistic integration
@@ -1001,7 +997,7 @@ At $P=0$ we obtain $A=1/K$. At $P=K$ we obtain $B=1/K$.%
 }{\Grafico{252}}{%
 Substituting $0$ and $K$ into the polynomial identity determines the coefficients without dividing by zero.}
 \TeachingNote{Multiply the proposed partial fractions by $P(K-P)$ on the admissible domain. Two polynomials that agree there also agree at $0$ and $K$.}
-{After multiplying by $K$, the integrand is $1/P+1/(K-P)$. Its sign changes at the carrying capacity.}{52}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{}
+{Multiplying by $K$ gives $1/P+1/(K-P)$. For $K=10$ and $P=12$ the sum is $1/12-1/2=-5/12$. The minus sign agrees with the decline above capacity.}{52}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 19.}
 \end{frame}
 
 % SLIDE [253] Integrating the two fractions
@@ -1016,7 +1012,7 @@ Since $d(K-u)/du=-1$, the antiderivative is $\ln|u|-\ln|K-u|$. Hence
 }{\Grafico{253}}{%
 For $0<P<K$ the transformed variable $\ln[P/(K-P)]$ increases along a straight line of slope $r$.}
 \TeachingNote{The absolute values also allow the calculation above $K$, where the denominator is negative. The two endpoints of integration must lie on the same branch.}
-{The plot shows $\ln(P/(10-P))$ over the interior interval. The transformation sends the midpoint $5$ to zero.}{53}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{}
+{The plot shows $\ln(P/(10-P))$ over the interior interval. The transformation sends the midpoint $5$ to zero.}{53}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 19.}
 \end{frame}
 
 % SLIDE [254] Solving for the population
@@ -1030,8 +1026,8 @@ Define $A=(K-P_0)/P_0$. Since $(K-P)/P=K/P-1$,
 \Equazione{P(t)=\frac{K}{1+A e^{-rt}}.}%
 }{\Grafico{254}}{%
 If $P_0>K$, then $-1<A<0$. Keeping this sign is necessary to recover the upper branch.}
-\TeachingNote{At $t=0$ the denominator is $1+A=K/P_0$. For $P_0>0$ it stays positive for all future times.}
-{The derivation excluded $K$ when dividing. Substitution of $P_0=K$ now gives the constant function $K$. Keep $P=0$ separately.}{54}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{}
+\TeachingNote{For $0<P_0<K$ the denominator exceeds one. Above capacity $-1<A<0$, so $1+Ae^{-rt}\ge 1+A=K/P_0>0$ for $t\ge0$. Both branches exist for all future times.}
+{The derivation excluded $K$ when dividing. Substitution of $P_0=K$ now gives the constant function $K$. Keep $P=0$ separately.}{54}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, pp. 20–21.}
 \end{frame}
 
 % M2.30 Checking the solution
@@ -1059,13 +1055,13 @@ For $K=10$, $r=1$ and $P_0=2$, the constant is $A=4$ and the initial slope is $1
 \begin{frame}{Four initial populations}
 \hypertarget{page49}{}\Testata{49}{\insertframetitle}
 \Esempio{%
-With $K=10$ and $r=1$ per unit time, the course example uses four starting values.
+With $K=10$ and $r=1$ per unit time, consider four initial populations.
 \Equazione{\begin{array}{c|rrrr}P_0&0.8&2&6&12\\\hline A&11.5&4&2/3&-1/6\end{array}}
 The first three solutions increase. The fourth decreases. Since $e^{-t}\to0$, each tends to $10$.%
 }{\Grafico{256}}{%
 The solution starting at $12$ stays above $10$ for every finite positive time.}
 \TeachingNote{Evaluate $A=10/P_0-1$ in each column. The sign of $A$ determines on which side of $K$ the curve lies.}
-{The equilibrium at zero is absent from the table because the expression for $A$ divides by $P_0$. It must be added explicitly.}{56}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.1--2.2.}{}
+{At $P_0=12$, the denominator $1-e^{-t}/6$ vanishes at $t=-\ln6$. The branch through zero has maximal interval $(-\ln6,\infty)$. This backward pole coexists with forward convergence to 10.}{56}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.1--2.2.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 21.}
 \end{frame}
 
 % M2.31 Growth and target times
@@ -1079,13 +1075,13 @@ The solution starting at $12$ stays above $10$ for every finite positive time.}
 \Esempio{%
 For $0<P<K$, differentiate the rate along the trajectory.
 \Equazione{P''=r(1-2P/K)P'.}
-Since $P'>0$, the curvature changes sign at $P=K/2$. This gives the maximum growth rate
+Since $P'>0$, the curve changes concavity at $P=K/2$. The largest rate along the full curve is
 \Equazione{P'_{\max}=rK/4.}
 With $P_0=2$, $r=1$ and $K=10$, the curve reaches $5$ when $4e^{-t}=1$.%
 }{\Grafico{257}}{%
 The inflection occurs at $t=\ln4$ and the slope there is $2.5$ population units per unit time.}
 \TeachingNote{For a solution starting above $K/2$ and below $K$, the inflection lies in its past. The forward trajectory is concave down from the start.}
-{The total rate peaks at $K/2$. For $P>0$ the rate per individual decreases strictly and approaches $r$ as $P$ tends to zero. At zero the quotient $P^\prime/P$ is undefined.}{57}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{}
+{The total rate peaks at $K/2$. For $P>0$ the rate per individual decreases strictly and approaches $r$ as $P$ tends to zero. At zero the quotient $P^\prime/P$ is undefined.}{57}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 17.}
 \end{frame}
 
 % SLIDE [258] Time to reach a specified fraction
@@ -1094,14 +1090,14 @@ The inflection occurs at $t=\ln4$ and the slope there is $2.5$ population units 
 \hypertarget{page51}{}\Testata{51}{\insertframetitle}
 \Esempio{%
 Assume $0<P_0<K$ and choose $P_0/K<q<1$. Set $P(t_q)=qK$ in the solution.
-\Equazione{q=\frac1{1+A e^{-rt}},\qquad e^{-rt_q}=\frac{1-q}{qA}.}
+\Equazione{q=\frac1{1+A e^{-rt_q}},\qquad e^{-rt_q}=\frac{1-q}{qA}.}
 Therefore
 \Equazione{t_q=\frac1r\ln\left(\frac{qA}{1-q}\right).}
 For $A=4$, $r=1$ and $q=0.9$, the time is $\ln36\approx3.584$.%
 }{\Grafico{258}}{%
 As $q$ tends to 1 from below, $t_q$ diverges. Starting below capacity, the solution approaches $K$ asymptotically.}
-\TeachingNote{Compare the times for $50$ and $90$ percent of capacity. The difference is $\ln9/r$ regardless of the initial fraction, provided both targets are ahead.}
-{An adoption curve interpreted as a count can use the same threshold calculation when the pool of potential adopters is fixed.}{58}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{}
+\TeachingNote{For $P_0<K/2$, subtract the times for 50 and 90 per cent of capacity. The difference is $(\ln(9A)-\ln A)/r=\ln9/r$. The factor containing the initial count cancels.}
+{If $P_0=0.6K$, the formula gives a negative time for $q=0.5$. The trajectory crossed half capacity before the initial survey. A future target must exceed the current fraction.}{58}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{}
 \end{frame}
 
 % M2.41 The lake by separation
@@ -1121,32 +1117,28 @@ As $q$ tends to 1 from below, $t_q$ diverges. Starting below capacity, the solut
 \begin{frame}{The odds grow exponentially}
 \hypertarget{page53}{}\Testata{53}{\insertframetitle}
 \Esempio{On the branch $0<u<1$, separate the factors. Integrating between the starting value and the current value gives\Equazione{\left[\ln\frac{s}{1-s}\right]_{1/4}^{u(t)}=t.}The initial odds are $1/3$. Thus $u/(1-u)=e^t/3$.}{\Grafico{odds}}{The log odds are $t-\ln 3$. They reach zero at $t=\ln 3$, when the lake holds 300 fish.}
-\LectureNote{Ask why the solution stays strictly inside the interval. Each boundary is a constant solution and the polynomial field is locally Lipschitz.}{The formula only uses the interior branch. The constant solutions at zero and one satisfy the differential equation even though the logarithm is undefined there.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\LectureNote{Ask why the solution stays strictly inside the interval. Each boundary is a constant solution and the polynomial field is locally Lipschitz.}{The formula only uses the interior branch. The constant solutions at zero and one satisfy the differential equation even though the logarithm is undefined there.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, pp. 19–20.}
 \end{frame}
 
 % SLIDE [hit] The first time the lake reaches 450 fish
 \pdfbookmark[2]{The first time the lake reaches 450 fish}{topic54}
 \begin{frame}{The first time the lake reaches 450 fish}
 \hypertarget{page54}{}\Testata{54}{\insertframetitle}
-\Esempio{Solving the odds equation for $u$ gives\Equazione{N(t)=\frac{600}{1+3e^{-t}}.}At 450 fish the odds are three. They must rise by a factor of nine from their initial value.\Equazione{t_{450}=\ln 9\approx2.197\ \text{years}.}}{\Grafico{hit}}{The lake reaches 300 fish at $\ln 3$ years. The next 150 fish take exactly as long as the first 150 gained.}
-\LectureNote{For comparison, $E(t)=150e^{0.75t}$ reaches 450 at $(\ln3)/0.75\approx1.465$ years. Record both dates before introducing a second survey.}{The derivative is positive on the whole trajectory. This rules out a second crossing. Substituting $t=\ln9$ gives $600/(1+1/3)=450$.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\Esempio{Solving the odds equation for $u$ gives\Equazione{N(t)=\frac{600}{1+3e^{-t}}.}At 450 fish the odds are three. They must rise by a factor of nine from their initial value.\Equazione{t_{450}=\ln 9\approx2.197\ \text{years}.}}{\Grafico{hit}}{The exponential model reaches 450 fish at $(\ln3)/0.75\approx1.465$ years, about $0.732$ years earlier.}
+\LectureNote{Solving $150e^{0.75t}=450$ gives the exponential crossing. Both curves increase strictly through the target. An annual census would first record at least 450 fish in year 2 for exponential growth and in year 3 for logistic growth.}{The logistic curve reaches 300 fish at $\ln3$ years. The gains from 150 to 300 and from 300 to 450 take equal times because the odds go from $1/3$ to $1$ and then from $1$ to $3$.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 20.}
 \end{frame}
 
 % M3.02 Linear equations
 \renewcommand{\ParteCorrente}{LINEAR EQUATIONS}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page130}
 
-% SLIDE [305] What makes an equation linear?
-\pdfbookmark[1]{What makes an equation linear?}{topic55}
-\begin{frame}{What makes an equation linear?}
+% SLIDE [305] Linearity in a population balance
+\pdfbookmark[1]{Linearity in a population balance}{topic55}
+\begin{frame}{Linearity in a population balance}
 \hypertarget{page55}{}\Testata{55}{\insertframetitle}
-\Esempio{%
-Write the rate law for a population with local growth and immigration.
-\Equazione{N'-r(t)N=m(t).}The functions $r$ and $m$ are given. Replacing $r(t)$ by $r_0(1-N/K)$ introduces a term in $N^2$. What happens if only the immigration rate varies?%
-}{\Grafico{305}}{%
-Seasonal immigration preserves linearity. Crowding makes the per capita growth rate depend on the unknown stock.}
+\Esempio{For a population with local growth and immigration, let $r(t)$ be the per capita growth rate and $m(t)$ the number arriving per unit time.\Equazione{N'-r(t)N=m(t).}With prescribed $r$ and $m$ the equation is linear. Replacing $r(t)$ by $r_0(1-N/K)$ introduces the term $-r_0N^2/K$ in the rate.}{\Grafico{305}}{Seasonal immigration changes the input $m(t)$. Crowding makes the per capita rate depend on the stock.}
 \LectureNote{Ask the class to underline the unknown and each derivative. The units of $r$ are inverse time. The units of $m$ are individuals per unit time.}
-{For a prescribed seasonal rate $r(t)$ the term $r(t)N$ is linear in $N$. With crowding the product $N(1-N/K)$ fails the scaling test. Compare the two rate laws at the beginning of this lecture.}
+{For a prescribed seasonal rate, doubling $N$ doubles the local growth term $r(t)N$. For logistic growth the corresponding difference $F(2N)-2F(N)$ equals $-2r_0N^2/K$.}
 {\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=5}{Earlier English edition, AMM 03, slide 5.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.1.}
 \end{frame}
 
@@ -1168,32 +1160,24 @@ In $t^2 y'+ty=1$ the leading coefficient vanishes at zero. An interval containin
 \renewcommand{\ParteCorrente}{SUPERPOSITION AND THE PRODUCT RULE}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page130}
 
-% SLIDE [307] Adding solutions
-\pdfbookmark[2]{Adding solutions}{topic57}
-\begin{frame}{Adding solutions}
+% SLIDE [307] Superposition and a common input
+\pdfbookmark[2]{Superposition and a common input}{topic57}
+\begin{frame}{Superposition and a common input}
 \hypertarget{page57}{}\Testata{57}{\insertframetitle}
-\Esempio{%
-Suppose $L[u]=f$ and $L[v]=g$. Differentiation distributes over sums and constant multiples, so
-\Equazione{L[au+bv]=af+bg.}If $f=g=0$, every such combination solves the homogeneous equation. What if $f=g=1$?%
-}{\Grafico{307}}{%
-Two solutions with the same input differ by a homogeneous solution. Their sum has twice the input.}
+\Esempio{Suppose $L[u]=f$ and $L[v]=g$ for a linear differential operator $L$. For constants $a$ and $b$,\Equazione{L[au+bv]=af+bg.}If $f=g=0$, every such combination solves the homogeneous equation. If $f=g=1$, the combination has input $a+b$.}{\Grafico{307}}{Two solutions with a common input have a difference with zero input. Their mean preserves the original input.}
 \LectureNote{Take $L[y]=y'+y$, $u=1+e^{-t}$ and $v=1-e^{-t}$. The sum equals 2 and the difference equals $2e^{-t}$. Apply the operator to both.}
 {For a common input that is not identically zero, $au+bv$ retains that input exactly when $a+b=1$. The particular choice $a=b=1/2$ gives the mean of the two curves.}
 {\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=7}{Earlier English edition, AMM 03, slide 7.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
 \end{frame}
 
-% SLIDE [308] A factor that produces a derivative
-\pdfbookmark[2]{A factor that produces a derivative}{topic58}
-\begin{frame}{A factor that produces a derivative}
+% SLIDE [308] The product rule and the integrating factor
+\pdfbookmark[2]{The product rule and the integrating factor}{topic58}
+\begin{frame}{The product rule and the integrating factor}
 \hypertarget{page58}{}\Testata{58}{\insertframetitle}
-\Esempio{%
-Consider $y'+p(t)y=g(t)$ with $y(t_0)=y_0$. We want to integrate one derivative. Multiply by $\mu(t)$ and expand
-\Equazione{(\mu y)'=\mu y'+\mu' y.}Which condition makes this equal to $\mu(y'+py)$ for every differentiable $y$?%
-}{\Grafico{308}}{%
-Choose $\mu'=p\mu$ and $\mu(t_0)=1$. The left side becomes $(\mu y)'$.}
+\Esempio{For $y'+p(t)y=g(t)$ with $y(t_0)=y_0$, seek a multiplier $\mu(t)$ such that\Equazione{(\mu y)'=\mu(y'+py).}Expanding the left side gives $\mu y'+\mu' y$. The coefficients of $y$ agree when $\mu'=p\mu$.}{\Grafico{308}}{Set $\mu(t_0)=1$. The product $\mu y$ then has initial value $y_0$ and derivative $\mu g$.}
 \LectureNote{The coefficient of $y'$ agrees already. Compare the coefficients of $y$ before making any substitution for the solution.}
-{For the colony equation $N'+0.2N=60$, the factor must grow at rate $0.2$ even though deviations in the population decay. This sign is a frequent source of errors.}
-{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=8}{Earlier English edition, AMM 03, slide 8.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+{For the colony equation $N'+0.2N=60$, the factor grows as $e^{0.2t}$. Choosing $e^{-0.2t}$ would produce $N'-0.2N$ inside the product derivative.}
+{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=8}{Earlier English edition, AMM 03, slide 8.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 22.}
 \end{frame}
 
 % M3.04 The integrating factor
@@ -1211,21 +1195,18 @@ For continuous $p$ and $g$ on $I$, define
 }{\Grafico{309}}{%
 The exponential is positive throughout $I$. This formula gives a unique solution on the whole interval.}
 \LectureNote{Differentiate the numerator to obtain $\mu(t)g(t)$ by the fundamental theorem of calculus. The derivative of the denominator is $p(t)\mu(t)$. The quotient rule recovers the equation.}
-{For two solutions with identical initial data the numerator of the difference vanishes. No boundedness assumption on the full interval is needed. Each integral between two points of $I$ is finite. A pole in a coefficient can still bound $I$, as on slide 70.}
-{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=9}{Earlier English edition, AMM 03, slide 9.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+{For two solutions with the same datum, $(\mu(y_1-y_2))'=0$. The product vanishes initially and $\mu$ stays positive. Thus $y_1=y_2$ throughout $I$. Each integral uses only the segment from $t_0$ to $t$.}
+{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=9}{Earlier English edition, AMM 03, slide 9.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 22.}
 \end{frame}
 
-% SLIDE [310] How long does an input persist?
-\pdfbookmark[2]{How long does an input persist?}{topic60}
-\begin{frame}{How long does an input persist?}
+% SLIDE [310] Weight of an earlier input
+\pdfbookmark[2]{Weight of an earlier input}{topic60}
+\begin{frame}{Weight of an earlier input}
 \hypertarget{page60}{}\Testata{60}{\insertframetitle}
-\Esempio{%
-For $y^\prime+ky=g(t)$ with $k>0$, take $t_0=0$. Divide the product formula by $e^{kt}$.
-\Equazione{y(t)=y_0e^{-kt}+\int_0^t e^{-k(t-s)}g(s)\,ds.}For $0\le s\le t$, one unit added at time $s$ contributes $e^{-k(t-s)}$ units at time $t$.%
-}{\Grafico{310}}{%
+\Esempio{For $y'+ky=g(t)$ with $k>0$, set $t_0=0$ and divide the product formula by $e^{kt}$.\Equazione{y(t)=y_0e^{-kt}+\int_0^t e^{-k(t-s)}g(s)\,ds.}An input over a short interval of length $\Delta s$ near $s$ contributes approximately $e^{-k(t-s)}g(s)\Delta s$ at time $t$.}{\Grafico{310}}{%
 At $k=0.2$ per year, an arrival five years before the count contributes a fraction $e^{-1}\approx0.37$.}
 \LectureNote{Read the horizontal axis as the time of arrival. At a fixed observation date the most recent arrivals have the greatest weight. The area under the weight alone has units of time.}
-{For an input of 60 birds per year, integration gives $60(1-e^{-0.2t})/0.2$. Add the surviving fraction of the original stock. Ask students to predict the limiting size.}
+{With 60 arrivals per year and $k=0.2$ per year, the integral is $300(1-e^{-0.2t})$. For $y_0=100$, the surviving initial stock contributes $100e^{-0.2t}$. Their sum gives the population on slide 63.}
 {\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=10}{Earlier English edition, AMM 03, slide 10.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
 \end{frame}
 
@@ -1241,23 +1222,20 @@ At $k=0.2$ per year, an arrival five years before the count contributes a fracti
 \renewcommand{\ParteCorrente}{AN ISLAND COLONY}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page130}
 
-% SLIDE [311] Can immigration sustain an island colony?
-\pdfbookmark[2]{Can immigration sustain an island colony?}{topic62}
-\begin{frame}{Can immigration sustain an island colony?}
+% SLIDE [311] Immigration and local losses on an island
+\pdfbookmark[2]{Immigration and local losses on an island}{topic62}
+\begin{frame}{Immigration and local losses on an island}
 \hypertarget{page62}{}\Testata{62}{\insertframetitle}
-\Esempio{%
-Suppose 60 birds settle on an island each year. Deaths exceed births by $0.2N$ birds per year when the colony has $N$ birds.
-\Equazione{N'+0.2N=60,\qquad N(0)=100.}The colony initially gains 40 birds per year. At what size does immigration just cover the loss?%
-}{\Grafico{311}}{%
+\Esempio{A continuous inflow brings 60 birds per year to an island. Deaths exceed births by $0.2N$ birds per year at a population of $N$ birds.\Equazione{N'+0.2N=60,\qquad N(0)=100.}The initial net gain is $60-20=40$ birds per year.}{\Grafico{311}}{%
 At $N=300$ the two flows balance. Below 300 the colony grows. Above 300 it shrinks.}
 \LectureNote{Use a continuous approximation for annual arrivals. The horizontal axis in the diagram is colony size. The slope of the line has units of inverse years.}
-{If the arrivals stop, natural change alone gives $N(t)=N_0e^{-0.2t}$. The equilibrium at 300 depends on immigration. Calling this value a carrying capacity would assign it the wrong mechanism.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S1.5 and 2.1. The chosen parameters are illustrative. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=11}{Earlier English edition, AMM 03, slide 11.}}
+{If arrivals cease, the remaining population follows $N(t)=N_0e^{-0.2t}$. The equilibrium of 300 depends on immigration. In the logistic model the positive equilibrium arises from a density-dependent rate.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S1.5 and 2.1. The chosen parameters are illustrative. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=11}{Earlier English edition, AMM 03, slide 11.}\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 23.}
 \end{frame}
 
-% SLIDE [312] When will the colony reach 200 birds?
-\pdfbookmark[2]{When will the colony reach 200 birds?}{topic63}
-\begin{frame}{When will the colony reach 200 birds?}
+% SLIDE [312] Time for the colony to reach 200 birds
+\pdfbookmark[2]{Time for the colony to reach 200 birds}{topic63}
+\begin{frame}{Time for the colony to reach 200 birds}
 \hypertarget{page63}{}\Testata{63}{\insertframetitle}
 \Esempio{%
 The integrating factor is $e^{0.2t}$. Multiply the equation and integrate from $0$ to $t$.
@@ -1267,7 +1245,7 @@ The integrating factor is $e^{0.2t}$. Multiply the equation and integrate from $
 A colony starting at 500 reaches 400 at the same time. In both cases the initial gap has magnitude 200.}
 \LectureNote{Ask the class to subtract the equations for two colonies with the same inflow. Their difference satisfies $D'=-0.2D$, so the common forcing cancels.}
 {For any starting size, $N(t)-300=(N_0-300)e^{-0.2t}$. Changing the initial size changes the coefficient of the exponential. The half-life of the gap stays fixed.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S1.5 and 2.1. The chosen parameters are illustrative. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=12}{Earlier English edition, AMM 03, slide 12.}}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S1.5 and 2.1. The chosen parameters are illustrative. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=12}{Earlier English edition, AMM 03, slide 12.}\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 23.}
 \end{frame}
 
 % M3.06 Survival of marked birds
@@ -1279,8 +1257,8 @@ A colony starting at 500 reaches 400 at the same time. In both cases the initial
 \begin{frame}{A marked cohort with increasing mortality}
 \hypertarget{page64}{}\Testata{64}{\insertframetitle}
 \Esempio{%
-Suppose researchers mark 1,000 birds of the same age. They follow only those birds and can locate every survivor. Let the annual mortality rate at time $t$ be
-\Equazione{h(t)=0.1+0.04t,\qquad S'=-h(t)S.}Here $t$ counts years since marking. How many birds survive the first five years?%
+Suppose researchers mark 1,000 birds of the same age. They follow only those birds and can locate every survivor. Let the instantaneous mortality hazard at time $t$ be
+\Equazione{h(t)=0.1+0.04t,\qquad S'=-h(t)S.}Here $t$ counts years since marking. Take $S(0)=1{,}000$.%
 }{\Grafico{313}}{%
 The shaded area measures cumulative mortality hazard. Over five years it equals $0.1(5)+0.02(5)^2=1$.}
 \LectureNote{Define the instantaneous hazard as the rate of loss per surviving bird. Its units are inverse years. The coefficient $0.04$ has units of inverse years squared.}
@@ -1299,7 +1277,7 @@ Write $H(t)=\int_0^t h(s)\,ds$. Since $(e^{H}S)'=0$,
 }{\Grafico{314}}{%
 Survival falls from $36.8\%$ in the first interval to $13.5\%$ in the second. The hazard increases with age.}
 \LectureNote{The loss fraction rises from $1-e^{-1}$ to $1-e^{-2}$, but fewer birds die in the second interval. Compare $1{,}000-S(5)\approx632$ with $S(5)-S(10)\approx318$. Use unrounded counts in the ratios.}
-{Ask what changes if living birds can permanently leave the study area. A drop in local sightings can then reflect mortality or emigration. The counts alone cannot separate the two.}
+{A bird that permanently leaves the study area also disappears from later counts. To estimate mortality from sightings, the study must account for emigration as well as detection.}
 {Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S1.5 and 2.1. The chosen parameters are illustrative. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=14}{Earlier English edition, AMM 03, slide 14.}}
 \end{frame}
 
@@ -1313,7 +1291,7 @@ Survival falls from $36.8\%$ in the first interval to $13.5\%$ in the second. Th
 \hypertarget{page66}{}\Testata{66}{\insertframetitle}
 \Esempio{%
 A meadow holds 500 voles at the start of spring. Suppose the per capita growth rate varies over a twelve-month cycle. In months, let $\omega=\pi/6$ and
-\Equazione{N'=r(t)N,\quad r(t)=-0.02+0.08\cos(\omega t).}At $t=0$ the population gains 30 voles per month. Will it exceed 500 next spring?%
+\Equazione{N'=r(t)N,\quad r(t)=-0.02+0.08\cos(\omega t).}At $t=0$ the population gains 30 voles per month. Six months later the per capita rate is $-0.10$ per month.%
 }{\Grafico{315}}{%
 The rate changes from positive to negative at $t=\arccos(1/4)/\omega\approx2.52$ months.}
 \LectureNote{This is a hypothetical population without immigration. The graph shows the rate per vole, with units of inverse months. The two dots are zeros of the rate. Its sign changes from positive to negative at the first and back at the second, giving a maximum and then a minimum of the population.}
@@ -1332,7 +1310,7 @@ Integrating the rate gives the log change in abundance.
 }{\Grafico{316}}{%
 The constant mean rate gives the same count next spring. It misses the peak within the year.}
 \LectureNote{Compare the two curves at months 0, 6 and 12. The sine integral vanishes at all three times. Sampling only at these dates conceals the seasonal variation.}
-{Over any twelve months, $N(t+12)/N(t)=e^{-0.24}$. The annual decrease is about $21.3\%$. A net log change of $-0.24$ differs from a percentage change of $-24\%$.}
+{Over any twelve months, $N(t+12)/N(t)=e^{-0.24}$. The annual loss is $100(1-e^{-0.24})\%\approx21.3\%$. The exponent is the change in the logarithm of the population.}
 {Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S1.5 and 2.1. The chosen parameters are illustrative. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=16}{Earlier English edition, AMM 03, slide 16.}}
 \end{frame}
 
@@ -1346,7 +1324,7 @@ The constant mean rate gives the same count next spring. It misses the peak with
 \hypertarget{page68}{}\Testata{68}{\insertframetitle}
 \Esempio{%
 Solve $y'+3x^2y=6x^2$ on the real line. The coefficient $3x^2$ vanishes at zero, but the coefficient of $y'$ is one.
-\Equazione{\mu=e^{x^3},\qquad (e^{x^3}y)'=6x^2e^{x^3}.}Which horizontal line follows the direction field for every $x$?%
+\Equazione{\mu=e^{x^3},\qquad (e^{x^3}y)'=6x^2e^{x^3}.}The right side equals $2(e^{x^3})'$.%
 }{\Grafico{317}}{%
 At $y=2$ the slope vanishes for all $x$. Along $x=0$ every solution momentarily has zero slope.}
 \LectureNote{Read $y'=3x^2(2-y)$ before integrating. Below 2 the field points up as $x$ increases. Above 2 it points down. At $x=0$ the segments are horizontal.}
@@ -1354,16 +1332,16 @@ At $y=2$ the slope vanishes for all $x$. Along $x=0$ every solution momentarily 
 {\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=17}{Earlier English edition, AMM 03, slide 17.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
 \end{frame}
 
-% SLIDE [318] The solution through a given point
-\pdfbookmark[2]{The solution through a given point}{topic69}
-\begin{frame}{The solution through a given point}
+% SLIDE [318] A stationary inflection
+\pdfbookmark[2]{A stationary inflection}{topic69}
+\begin{frame}{A stationary inflection}
 \hypertarget{page69}{}\Testata{69}{\insertframetitle}
 \Esempio{%
-The right side equals $2(e^{x^3})'$. Integrating gives
+Integrating the product derivative gives
 \Equazione{e^{x^3}y=2e^{x^3}+C,\qquad y=2+Ce^{-x^3}.}Take $y(0)=1$. Does the horizontal tangent at zero give a maximum, a minimum or neither?%
 }{\Grafico{318}}{%
 Here $C=-1$ and $y'=3x^2e^{-x^3}$. The solution increases on both sides of zero.}
-\LectureNote{The tangent does not change the sign of the derivative. Expanding near zero gives $y=1+x^3+O(x^6)$, which has a stationary inflection.}
+\LectureNote{Since $y'=3x^2e^{-x^3}$ is positive except at zero, the solution is strictly increasing. Near zero, $y=1+x^3+O(x^6)$ and $y''=6x+O(x^4)$. The change of sign of $y''$ establishes the inflection.}
 {For arbitrary data at $x_0$, use $C=(y_0-2)e^{x_0^3}$. Different constants cannot produce a crossing because $e^{-x^3}$ is strictly positive.}
 {\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=18}{Earlier English edition, AMM 03, slide 18.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
 \end{frame}
@@ -1379,16 +1357,15 @@ Here $C=-1$ and $y'=3x^2e^{-x^3}$. The solution increases on both sides of zero.
 \Esempio{%
 Consider $x^2y'+xy=1$ with $y(1)=0$. Work on $x>0$.
 \Equazione{y'+\frac1x y=\frac{1}{x^2},\qquad \mu=x.}Multiplication by $x$ gives $(xy)'=1/x$. Where are the horizontal segments of the field?%
-}{\Grafico{319}}{%
-The zero-slope curve is $y=1/x$. It cannot be a solution because its derivative is $-1/x^2$.}
+}{\Grafico{319}}{The zero-slope curve $y=1/x$ has derivative $-1/x^2$. A solution crossing this curve has derivative zero at the crossing.}
 \LectureNote{The normalised factor is $\exp(\int_1^x ds/s)=x$. A solution crossing the zero-slope curve has a horizontal tangent at the crossing.}
 {On a negative interval one may use $|x|$ or a nonzero constant multiple. No differentiable solution can satisfy the original equation at zero.}
-{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=19}{Earlier English edition, AMM 03, slide 19.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
+{\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=19}{Earlier English edition, AMM 03, slide 19.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 29–31.}
 \end{frame}
 
-% SLIDE [320] Where does the solution turn?
-\pdfbookmark[2]{Where does the solution turn?}{topic71}
-\begin{frame}{Where does the solution turn?}
+% SLIDE [320] The maximum of the logarithmic solution
+\pdfbookmark[2]{The maximum of the logarithmic solution}{topic71}
+\begin{frame}{The maximum of the logarithmic solution}
 \hypertarget{page71}{}\Testata{71}{\insertframetitle}
 \Esempio{%
 Integrating from 1 to $x$ gives $xy=\ln x$. More generally,
@@ -1396,7 +1373,7 @@ Integrating from 1 to $x$ gives $xy=\ln x$. More generally,
 }{\Grafico{320}}{%
 The solution through $(1,0)$ reaches its maximum at $(e,1/e)$ and then decreases toward zero.}
 \LectureNote{For an arbitrary $C$ the maximum is at $x=e^{1-C}$ and equals $e^{C-1}$. The numerator of $y'$ changes sign once because $\ln x$ is strictly increasing.}
-{A quick check is to differentiate $xy$. The field and solution agree at the maximum even though the two curves have different tangents there.}
+{At $x=e$ the two curves have the same height $1/e$. The derivative of the solution is zero there, whereas the derivative of $1/x$ is $-1/e^2$.}
 {\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=20}{Earlier English edition, AMM 03, slide 20.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
 \end{frame}
 
@@ -1404,30 +1381,30 @@ The solution through $(1,0)$ reaches its maximum at $(e,1/e)$ and then decreases
 \renewcommand{\ParteCorrente}{A SINGULAR COEFFICIENT}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page130}
 
-% SLIDE [321] The same factor with a new input
-\pdfbookmark[2]{The same factor with a new input}{topic72}
-\begin{frame}{The same factor with a new input}
+% SLIDE [321] A constant input with the same integrating factor
+\pdfbookmark[2]{A constant input with the same integrating factor}{topic72}
+\begin{frame}{A constant input with the same integrating factor}
 \hypertarget{page72}{}\Testata{72}{\insertframetitle}
 \Esempio{%
 Change only the right side of the normalised equation. On $x>0$ let
 \Equazione{y'+\frac{y}{x}=2,\qquad y(1)=2.}The integrating factor remains $x$, so $(xy)'=2x$. At which points is the slope zero?%
 }{\Grafico{321}}{%
 The field is horizontal on $y=2x$. The slope of that line itself is 2.}
-\LectureNote{Students often choose the zero-slope curve as a particular solution. Substitute $y=2x$ to get a left side of 4. In contrast $y=x$ gives 2.}
+\LectureNote{Substituting $y=2x$ gives $y'+y/x=4$. The line $y=x$ gives $1+1=2$ and is a particular solution. It has a finite limit at the boundary $x=0$.}
 {Integrate $(xy)'=2x$ and find $xy=x^2+C$. The initial value fixes $C=1$. Check the slope at the initial point.}
 {\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=21}{Earlier English edition, AMM 03, slide 21.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
 \end{frame}
 
-% SLIDE [322] Which curve can pass through zero?
-\pdfbookmark[2]{Which curve can pass through zero?}{topic73}
-\begin{frame}{Which curve can pass through zero?}
+% SLIDE [322] A differentiable extension through zero
+\pdfbookmark[2]{A differentiable extension through zero}{topic73}
+\begin{frame}{A differentiable extension through zero}
 \hypertarget{page73}{}\Testata{73}{\insertframetitle}
 \Esempio{%
 The family is $y=x+C/x$. The curve through $(1,2)$ has $C=1$ and a minimum at $x=1$.
 \Equazione{xy'+y=2x.}Which member has a differentiable extension through zero that satisfies this last equation?%
 }{\Grafico{322}}{%
 Only $C=0$ gives a finite limit. The extension $y=x$ solves the multiplied equation on the real line.}
-\LectureNote{The normalised equation $y'+y/x=2$ remains undefined at zero. State explicitly which equation the extension solves.}
+\LectureNote{The divided equation $y'+y/x=2$ is undefined at zero. In the multiplied equation, $(xy)'=2x$ gives $xy=x^2+C$ on any interval through zero. Evaluating at zero forces $C=0$ on both sides.}
 {For $C>0$ the minimum on the positive half-line occurs at $\sqrt C$ and has value $2\sqrt C$. For $C<0$ the derivative is positive on that entire interval.}
 {\href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=22}{Earlier English edition, AMM 03, slide 22.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}
 \end{frame}
@@ -1436,9 +1413,9 @@ Only $C=0$ gives a finite limit. The extension $y=x$ solves the multiplied equat
 \renewcommand{\ParteCorrente}{A WARMING ROOM}
 \renewcommand{\NomeParte}{Part III}\renewcommand{\IndiceParte}{page130}
 
-% SLIDE [272] When the room temperature changes
-\pdfbookmark[2]{When the room temperature changes}{topic74}
-\begin{frame}{When the room temperature changes}
+% SLIDE [272] A linearly rising ambient temperature
+\pdfbookmark[2]{A linearly rising ambient temperature}{topic74}
+\begin{frame}{A linearly rising ambient temperature}
 \hypertarget{page74}{}\Testata{74}{\insertframetitle}
 \Esempio{%
 For $k>0$ and ambient temperature $T_a(t)=20+bt$, the same heat transfer law gives
@@ -1446,10 +1423,9 @@ For $k>0$ and ambient temperature $T_a(t)=20+bt$, the same heat transfer law giv
 For the moving difference $U=T-T_a(t)$,
 \Equazione{U'=T'-b=-kU-b.}
 The constant shift $W=U+b/k$ restores $W'=-kW$. Thus $U$ tends to $-b/k$.%
-}{\Grafico{272}}{%
-With a general ambient temperature the equation is $T'+kT=kT_a(t)$. We can solve this linear equation by an integrating factor.}
+}{\Grafico{272}}{With a general continuous ambient temperature, $(e^{kt}T)'=ke^{kt}T_a(t)$. The slope $b$ enters only when we subtract a linear ramp.}
 \TeachingNote{The illustration uses $b=1$ degree per minute and $k=0.6$ per minute. For $T_0=80$, the solution is $20+t-1/k+(60+1/k)e^{-kt}$. The ramp is a separate scenario.}
-{Multiplying the general equation by $e^{kt}$ produces $(e^{kt}T)'=ke^{kt}T_a(t)$. This is the product derivative from slide 58.}{72}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}{}
+{If $b=0$, the limiting difference is zero and the probe approaches the fixed room temperature. For $b>0$, the quantity $b/k$ is a temperature difference. It grows in proportion to the warming rate.}{72}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5.}{}
 \end{frame}
 
 % SLIDE [323] A probe in a warming room
@@ -1461,7 +1437,7 @@ Consider a different calibration of the probe. The room starts at $20^\circ$C an
 \Equazione{T'=k(20+bt-T).}Can the reading keep falling while the room warms?%
 }{\Grafico{323}}{%
 The probe cools as long as it is warmer than the room. It reaches a minimum when their temperatures agree.}
-\LectureNote{Use minutes for this experiment. The rate constant is the one for the moving-room example. The data are illustrative and differ from the first cooling experiment in Module 02.}
+\LectureNote{The initial rate is $0.6(20-80)=-36$ degrees per minute. In slide 36 the same initial temperatures gave a smaller magnitude because $k$ was about $0.3466$ per minute.}
 {At equality $T'=0$ while the room continues to warm at $b$. Differentiating gives $T''=k(b-T')$, so the stationary point is a strict local minimum.}
 {\href{\CourseTwo\#page=72}{M. De Corato, earlier English edition, AMM 02, slide 72.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.5, pp. 46--50 and 56. Illustrative measurements. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_03/Modulo_03_en.pdf\#page=23}{Earlier English edition, AMM 03, slide 23.}}
 \end{frame}
@@ -1471,8 +1447,8 @@ The probe cools as long as it is warmer than the room. It reaches a minimum when
 \begin{frame}{The probe reaches its minimum}
 \hypertarget{page76}{}\Testata{76}{\insertframetitle}
 \Esempio{%
-Subtract the room temperature. The difference $u=T-20-bt$ satisfies $u'+ku=-b$, $u(0)=60$.
-\Equazione{u(t)=(60+b/k)e^{-kt}-b/k.}Set $u=0$ to obtain
+Subtract the room temperature. The excess $U=T-20-bt$ satisfies $U'+kU=-b$, $U(0)=60$.
+\Equazione{U(t)=(60+b/k)e^{-kt}-b/k.}Set $U=0$ to obtain
 \Equazione{t_{\min}=\frac1k\ln(1+60k/b).}%
 }{\Grafico{324}}{%
 The reading reaches its minimum of $26.02^\circ$C after 6.02 minutes. Later the probe trails the room by about $1.67^\circ$C.}
@@ -1485,18 +1461,17 @@ The reading reaches its minimum of $26.02^\circ$C after 6.02 minutes. Later the 
 \renewcommand{\ParteCorrente}{THE BERNOULLI SUBSTITUTION}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page131}
 
-% SLIDE [405] A power of the unknown
-\pdfbookmark[1]{A power of the unknown}{topic77}
-\begin{frame}{A power of the unknown}
+% SLIDE [405] Bernoulli's equation
+\pdfbookmark[1]{Bernoulli's equation}{topic77}
+\begin{frame}{Bernoulli's equation}
 \hypertarget{page77}{}\Testata{77}{\insertframetitle}
 \Esempio{%
 Consider the Bernoulli equation
 \Equazione{y'+p(x)y=q(x)y^n.}For $n=0$ the right side is a prescribed input. For $n=1$ the equation is homogeneous and linear. For other exponents, which power of $y$ has a derivative proportional to $y^{-n}y'$?%
-}{\Grafico{405}}{%
-For $n\ne1$ on a positive branch, $v=y^{1-n}$ gives $v'=(1-n)y^{-n}y'$. We will check the admissible signs in each example.}
+}{\Grafico{405}}{On a positive branch and for $n\ne1$, the choice $v=y^{1-n}$ gives $v'=(1-n)y^{-n}y'$.}
 \LectureNote{Assume $p$ and $q$ continuous on the interval and $n$ constant. Interpret the case $n=0$ directly as $y'+py=q$. For $n=1$ move the right side to the left.}
 {A negative branch can be used when the real power and its inverse are defined there. Before dividing by any power of $y$, check the original equation at zero.}
-{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 5–6. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=5}{Earlier English edition, AMM 04, slide 5.} \href{\BernURL}{Paul Dawkins, Bernoulli Differential Equations, Lamar University.}}
+{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 5–6. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=5}{Earlier English edition, AMM 04, slide 5.} \href{\BernURL}{Paul Dawkins, Bernoulli Differential Equations, Lamar University.}\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 24.}
 \end{frame}
 
 % SLIDE [406] The linear equation for the new variable
@@ -1505,12 +1480,12 @@ For $n\ne1$ on a positive branch, $v=y^{1-n}$ gives $v'=(1-n)y^{-n}y'$. We will 
 \hypertarget{page78}{}\Testata{78}{\insertframetitle}
 \Esempio{%
 For $n\ne1$, multiply the equation by $(1-n)y^{-n}$ wherever this is defined.
-\Equazione{v'+(1-n)p(x)v=(1-n)q(x).}Use the integrating factor from Part III. How do we recover the original initial value?%
+\Equazione{v'+(1-n)p(x)v=(1-n)q(x).}The coefficient of $v$ is $(1-n)p(x)$. The multiplier from slide 59 therefore depends on the exponent $n$.%
 }{\Grafico{406}}{%
 Set $v(x_0)=y_0^{1-n}$ and invert the power on the branch that contains $y_0$.}
 \LectureNote{With $P=(1-n)p$ and $Q=(1-n)q$, use $\mu=\exp(\int_{x_0}^x P(s)\,ds)$. Then $v=(v_0+\int_{x_0}^x\mu(s)Q(s)\,ds)/\mu(x)$.}
-{For $v=y^2$ two real branches have the same transformed value. For $v=y^{-2}$ a zero of $v$ indicates a possible divergence of $y$. Always check the inverse.}
-{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 5–6. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=6}{Earlier English edition, AMM 04, slide 6.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 61--62.}
+{For $v=y^2$, the two data $y_0=1$ and $y_0=-1$ both give $v_0=1$. For $v=y^{-2}$, approaching $v=0$ from above sends $|y|$ to infinity. Compare slides 81 and 90.}
+{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 5–6. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=6}{Earlier English edition, AMM 04, slide 6.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 61--62.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 24.}
 \end{frame}
 
 % M4.03 A reciprocal term
@@ -1527,13 +1502,13 @@ On $x>0$ solve
 }{\Grafico{407}}{%
 The equation for $v$ is $v'-3v/x=4x$. The original slope is undefined at $y=0$.}
 \LectureNote{In the direction field, compare the two half-planes. Slopes are positive above the axis and negative below it. The initial data select the upper half.}
-{The leading factor is $2y$. Its product with $y'$ gives $(y^2)'$, and its product with $2x/y$ gives $4x$. The transformed initial value is one.}
+{Multiplying by $2y$ gives $2yy'=(y^2)'$ and $2y(2x/y)=4x$. This step requires $y\ne0$. At the initial point $v(1)=1$.}
 {M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 7–9. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=7}{Earlier English edition, AMM 04, slide 7.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 61--62.}
 \end{frame}
 
-% SLIDE [408] An integrating factor of inverse cube
-\pdfbookmark[2]{An integrating factor of inverse cube}{topic80}
-\begin{frame}{An integrating factor of inverse cube}
+% SLIDE [408] The integrating factor for the squared variable
+\pdfbookmark[2]{The integrating factor for the squared variable}{topic80}
+\begin{frame}{The integrating factor for the squared variable}
 \hypertarget{page80}{}\Testata{80}{\insertframetitle}
 \Esempio{%
 Multiply $v'-3v/x=4x$ by $x^{-3}$.
@@ -1550,17 +1525,16 @@ The transformed solution is negative for $0<x<4/5$. No real square root exists t
 \renewcommand{\ParteCorrente}{AN ENDPOINT AT ZERO}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page131}
 
-% SLIDE [409] Where does the upper branch end?
-\pdfbookmark[2]{Where does the upper branch end?}{topic81}
-\begin{frame}{Where does the upper branch end?}
+% SLIDE [409] The endpoint of the positive branch
+\pdfbookmark[2]{The endpoint of the positive branch}{topic81}
+\begin{frame}{The endpoint of the positive branch}
 \hypertarget{page81}{}\Testata{81}{\insertframetitle}
 \Esempio{%
 The initial value selects
-\Equazione{y=x\sqrt{5x-4},\qquad x>4/5.}At the left endpoint the curve tends to zero. Can we include this point by continuity?%
-}{\Grafico{409}}{%
-The function has a finite limit, but the original slope contains $1/y$. The maximal interval is $(4/5,\infty)$.}
+\Equazione{y=x\sqrt{5x-4},\qquad x>4/5.}At the left endpoint the curve tends to zero. The denominator $y$ in the rate then tends to zero.%
+}{\Grafico{409}}{The original equation excludes $y=0$. The maximal interval through $x=1$ is $(4/5,\infty)$.}
 \LectureNote{The derivative is $\sqrt{5x-4}+5x/(2\sqrt{5x-4})$. It tends to positive infinity at the left endpoint. A continuous extension is insufficient for a classical solution.}
-{Keep this equation for Module 03. Its right side is also a function of $y/x$, so a second substitution leads to the same curve.}
+{Dividing the original equation gives $y'=3(y/x)/2+2/(y/x)$. In Module 03 the substitution $w=y/x$ gives a second route to the solution.}
 {M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 7–9. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=9}{Earlier English edition, AMM 04, slide 9.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 61--62.}
 \end{frame}
 
@@ -1574,7 +1548,7 @@ The function has a finite limit, but the original slope contains $1/y$. The maxi
 \hypertarget{page82}{}\Testata{82}{\insertframetitle}
 \Esempio{%
 Consider $xy'+6y=3xy^{4/3}$ on $x>0$. Use the real cube root, so $y^{4/3}=(\sqrt[3]{y})^4$. For $y\ne0$, set $v=y^{-1/3}$.
-\Equazione{v'=-\tfrac13 y^{-4/3}y'.}What happens to the two terms on the right after solving for $y'$?%
+\Equazione{v'=-\tfrac13 y^{-4/3}y'.}Substitute $y'=3y^{4/3}-6y/x$.%
 }{\Grafico{410}}{%
 The transformed equation is $v'-2v/x=-1$. Both positive and negative initial values are admissible.}
 \LectureNote{Write $y'=3y^{4/3}-6y/x$ first. The coefficient $-1/3$ changes the input to $-1$ and the remaining term to $2v/x$.}
@@ -1592,7 +1566,7 @@ With integrating factor $x^{-2}$ we obtain
 }{\Grafico{411}}{%
 The denominator in $y=(x-x^2/2)^{-3}$ vanishes at 0 and 2. The initial point belongs to $(0,2)$.}
 \LectureNote{The transformed curve is a parabola. It increases to its maximum at $x=1$ and then decreases. Its inverse cube has a minimum at the same point.}
-{At $x=2$ the coefficients of the differential equation are regular. The solution becomes unbounded there because the inverse map is singular.}
+{Near $x=2$ from the left, $v=x(2-x)/2$ is asymptotic to $2-x$. Thus $y$ diverges like $(2-x)^{-3}$, even though the equation has regular coefficients there.}
 {M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 10–12. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=11}{Earlier English edition, AMM 04, slide 11.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 61--62.}
 \end{frame}
 
@@ -1610,7 +1584,7 @@ Check $y=0$ directly in $xy'+6y=3xy^{4/3}$. It satisfies the equation. The trans
 }{\Grafico{412}}{%
 Local uniqueness at $y=0$ prevents a nonzero branch from joining the zero solution.}
 \LectureNote{For $x>0$ the right side $3|y|^{4/3}-6y/x$ has a continuous derivative with respect to $y$, including at zero. This supplies the local uniqueness hypothesis.}
-{The negative branch for $C=-1/2$ lies to the right of the pole. It is a different solution on a different interval. No trajectory passes through infinity.}
+{For $C=-1/2$ and $x>2$ the inverse cube gives a negative solution. The pole at 2 separates its interval from the interval containing the datum $y(1)=8$.}
 {M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 10–12. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=12}{Earlier English edition, AMM 04, slide 12.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 61--62.}
 \end{frame}
 
@@ -1625,8 +1599,7 @@ Local uniqueness at $y=0$ prevents a nonzero branch from joining the zero soluti
 \Esempio{%
 Let $K$ denote capital and $L$ the workforce. Write $k=K/L$ and assume output per worker is $k^\alpha$, where $0<\alpha<1$. A fraction $0<s\le1$ is invested. The effective loss rate is $\delta>0$.
 \Equazione{k'=sk^\alpha-\delta k.}Which term dominates at a small positive stock?%
-}{\Grafico{413}}{%
-As $k$ approaches zero from above, $sk^\alpha/k$ grows without bound. At large $k$ the linear loss dominates.}
+}{\Grafico{413}}{For $k>0$ the investment per unit of capital is $sk^{\alpha-1}$. It grows without bound as $k$ decreases towards zero and tends to zero as $k$ increases.}
 \LectureNote{This simplified Solow model normalises productivity to one. The effective rate $\delta$ includes depreciation and, if the workforce grows, dilution of capital per worker.}
 {For $K'=sLk^\alpha-dK$ and $L'=gL$, the quotient rule gives $\delta=d+g$. Treat all parameters as constant. The units are normalised for the plots.}
 {M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 13–17. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=13}{Earlier English edition, AMM 04, slide 13.} \href{\SolowURL}{R. M. Solow (1956), A Contribution to the Theory of Economic Growth.} Simplified classroom model.}
@@ -1638,7 +1611,7 @@ As $k$ approaches zero from above, $sk^\alpha/k$ grows without bound. At large $
 \hypertarget{page86}{}\Testata{86}{\insertframetitle}
 \Esempio{%
 For positive capital set $v=k^{1-\alpha}$. Then
-\Equazione{v'+(1-\alpha)\delta v=(1-\alpha)s.}The steady transformed value is $s/\delta$. What steady capital stock does it imply?%
+\Equazione{v'+(1-\alpha)\delta v=(1-\alpha)s.}Setting $v'=0$ gives $v_*=s/\delta$. Inverting the power yields $k_*=(s/\delta)^{1/(1-\alpha)}$.%
 }{\Grafico{414}}{%
 With $s=0.6$, $\delta=0.2$ and $\alpha=1/2$, the transformed target is 3 and the capital target is 9.}
 \LectureNote{Solving gives $v(t)=s/\delta+(v_0-s/\delta)e^{-(1-\alpha)\delta t}$. For $t\ge0$, the weights $e^{-(1-\alpha)\delta t}$ and $1-e^{-(1-\alpha)\delta t}$ are nonnegative and sum to one. Hence $v$ remains positive.}
@@ -1650,27 +1623,23 @@ With $s=0.6$, $\delta=0.2$ and $\alpha=1/2$, the transformed target is 3 and the
 \renewcommand{\ParteCorrente}{WAITING TO LEAVE ZERO}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page131}
 
-% SLIDE [415] Which gap halves first?
-\pdfbookmark[2]{Which gap halves first?}{topic87}
-\begin{frame}{Which gap halves first?}
+% SLIDE [415] Half-lives of two capital gaps
+\pdfbookmark[2]{Half-lives of two capital gaps}{topic87}
+\begin{frame}{Half-lives of two capital gaps}
 \hypertarget{page87}{}\Testata{87}{\insertframetitle}
-\Esempio{%
-With $k(0)=1$ the solution is
-\Equazione{\sqrt{k(t)}=3-2e^{-0.1t}.}The gap in square-root units halves after $10\ln2$ years. At that time, how far is $k$ from 9?%
-}{\Grafico{415}}{%
-At $t=10\ln2$ the stock is 4. Its original gap of 8 has fallen to 5. The capital gap has yet to halve.}
-\LectureNote{To halve the capital gap require $k=5$. Solve $3-2e^{-0.1t}=\sqrt5$ to obtain $t=10\ln[2/(3-\sqrt5)]$, about 9.62 years.}
+\Esempio{With $k(0)=1$ and time in years,\Equazione{\sqrt{k(t)}=3-2e^{-0.1t}.}The gap $3-\sqrt{k}$ halves after $10\ln2\approx6.93$ years. Then $k=4$, so the capital gap $9-k$ has fallen from 8 to 5.}{\Grafico{415}}{The capital gap halves at $k=5$. Solving $3-2e^{-0.1t}=\sqrt5$ gives about $9.62$ years.}
+\LectureNote{For the second crossing, $e^{-0.1t}=(3-\sqrt5)/2$. The gap $9-k=(3-\sqrt k)(3+\sqrt k)$ contains a factor that increases with time. This delays its halving.}
 {Plot both gaps divided by their own starting values. This makes the half-life comparison meaningful even though the levels have different units.}
 {M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 13–17. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=15}{Earlier English edition, AMM 04, slide 15.} \href{\SolowURL}{R. M. Solow (1956), A Contribution to the Theory of Economic Growth.} Simplified classroom model.}
 \end{frame}
 
-% SLIDE [416] Can growth start from zero?
-\pdfbookmark[2]{Can growth start from zero?}{topic88}
-\begin{frame}{Can growth start from zero?}
+% SLIDE [416] Delayed growth from zero capital
+\pdfbookmark[2]{Delayed growth from zero capital}{topic88}
+\begin{frame}{Delayed growth from zero capital}
 \hypertarget{page88}{}\Testata{88}{\insertframetitle}
 \Esempio{%
 Take $k'=0.6\sqrt{k}-0.2k$ and $k(0)=0$. Besides $k=0$, choose any waiting time $\tau\ge0$. Keep $k=0$ until $\tau$, then set
-\Equazione{k(t)=9(1-e^{-0.1(t-\tau)})^2.}Does the equation hold at the joining time?%
+\Equazione{k(t)=9(1-e^{-0.1(t-\tau)})^2.}At $t=\tau$ the right side is zero.%
 }{\Grafico{416}}{%
 Both one-sided derivatives are zero. Every waiting time gives a solution through the same initial point.}
 \LectureNote{For $s=t-\tau>0$, differentiation gives $1.8e^{-0.1s}(1-e^{-0.1s})$. Substituting $\sqrt{k}=3(1-e^{-0.1s})$ gives the same rate. Both sides tend to zero at the join. Compare slide 18.}
@@ -1688,12 +1657,12 @@ Both one-sided derivatives are zero. Every waiting time gives a solution through
 \hypertarget{page89}{}\Testata{89}{\insertframetitle}
 \Esempio{%
 Solve $y'+2y/x=x^2y^3$ for $x>0$ with $y(1)=1$. For a nonzero solution use $v=y^{-2}$.
-\Equazione{v'-\frac4xv=-2x^2.}Why does the power $-2$ reverse the sign of the forcing?%
+\Equazione{v'-\frac4xv=-2x^2.}The initial value becomes $v(1)=1$.%
 }{\Grafico{417}}{%
 Multiplication by $-2y^{-3}$ produces the derivative of $y^{-2}$ and changes $x^2y^3$ to $-2x^2$.}
 \LectureNote{The transformed quantity stays positive on every finite nonzero real branch. The zero solution is valid in the original equation and needs separate treatment.}
 {Find the zero-slope curves from $y(x^2y^2-2/x)=0$. They give the horizontal segments in the field.}
-{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 18–20. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=17}{Earlier English edition, AMM 04, slide 17.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 61--62.}
+{M. De Corato, \emph{Bernoulli, Riccati and Homogeneous ODEs}, pp. 18–20. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=17}{Earlier English edition, AMM 04, slide 17.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6, pp. 61--62.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 19–21.}
 \end{frame}
 
 % SLIDE [418] Two possible signs
@@ -1721,7 +1690,7 @@ The positive branch satisfies $y(1)=1$. It exists for $0<x<2$ and becomes unboun
 \hypertarget{page91}{}\Testata{91}{\insertframetitle}
 \Esempio{%
 On the positive branch the slope is zero when $x^3y^2=2$. Use $y^2=1/[x^3(2-x)]$.
-\Equazione{\frac1{2-x}=2.}Does this point give a maximum or a minimum?%
+\Equazione{\frac1{2-x}=2.}The stationary point is at $x=3/2$.%
 }{\Grafico{419}}{%
 The solution decreases to $4/\sqrt{27}$ at $x=3/2$, then increases without bound as $x$ approaches 2.}
 \LectureNote{Equivalently, maximise the denominator squared $x^3(2-x)$. Its derivative is $2x^2(3-2x)$ and changes sign at $3/2$.}
@@ -1738,23 +1707,23 @@ The solution decreases to $4/\sqrt{27}$ at $x=3/2$, then increases without bound
 \begin{frame}{The reciprocal of a population fraction}
 \hypertarget{page92}{}\Testata{92}{\insertframetitle}
 \Esempio{For a positive fraction $u$, set $v=1/u$. Apply the chain rule before inserting the growth law.\Equazione{v'=-\frac{u'}{u^2}=-\frac{u(1-u)}{u^2}=1-v.}The initial value $u(0)=1/4$ gives $v(0)=4$.}{\Grafico{recip}}{The capacity solution becomes $v=1$. The empty lake has no finite reciprocal.}
-\LectureNote{Plot the initial height four and the horizontal equilibrium at one. Use the equation to predict an initial slope of $-3$ per year.}{Check the sign in the chain rule by reasoning from monotonicity. As the positive stock rises, its reciprocal must fall.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\LectureNote{Plot the initial height four and the horizontal equilibrium at one. Use the equation to predict an initial slope of $-3$ per year.}{Check the sign in the chain rule by reasoning from monotonicity. As the positive stock rises, its reciprocal must fall.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 25.}
 \end{frame}
 
-% SLIDE [solve] One linear equation for the same lake
-\pdfbookmark[2]{One linear equation for the same lake}{topic93}
-\begin{frame}{One linear equation for the same lake}
+% SLIDE [solve] Recovering the lake population from its reciprocal
+\pdfbookmark[2]{Recovering the lake population from its reciprocal}{topic93}
+\begin{frame}{Recovering the lake population from its reciprocal}
 \hypertarget{page93}{}\Testata{93}{\insertframetitle}
 \Esempio{Multiply $v'+v=1$ by $e^t$ and integrate from zero.\Equazione{e^t v(t)-4=\int_0^t e^s\,ds=e^t-1.}Thus $v=1+3e^{-t}$. Taking the reciprocal and restoring the units gives $N=600/(1+3e^{-t})$.}{\Grafico{solve}}{At 450 fish the reciprocal fraction is $4/3$. Setting $v=4/3$ again gives $t=\ln9$.}
-\LectureNote{Ask for the initial value of the product on the left before doing the integral. The number four belongs to the reciprocal variable.}{The gap $v-1$ equals $(1-u)/u$, the inverse of the odds. This identifies the variable shared by the two calculations.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\LectureNote{Ask for the initial value of the product on the left before doing the integral. The number four belongs to the reciprocal variable.}{The gap $v-1$ equals $(1-u)/u$, the inverse of the odds. This identifies the variable shared by the two calculations.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 25.}
 \end{frame}
 
-% SLIDE [compare] What each substitution excludes
-\pdfbookmark[2]{What each substitution excludes}{topic94}
-\begin{frame}{What each substitution excludes}
+% SLIDE [compare] Equilibria under the two substitutions
+\pdfbookmark[2]{Equilibria under the two substitutions}{topic94}
+\begin{frame}{Equilibria under the two substitutions}
 \hypertarget{page94}{}\Testata{94}{\insertframetitle}
 \Esempio{Separation divides by $u(1-u)$. The reciprocal substitution divides by $u^2$. The expressions\Equazione{\frac{u}{1-u}=\frac{e^t}{3},\qquad v-1=3e^{-t}}describe the same interior trajectory.}{\Grafico{compare}}{Separation sets aside both equilibria. The reciprocal equation retains $u=1$ and sets aside $u=0$.}
-\LectureNote{Give the two rows of the table to different students. Have them test $u=0$ and $u=1$ in the original equation and in each transformed equation.}{The substitution $v=1/u$ works above capacity too. The real expression for the logarithm there requires absolute values. The physical initial state in this example is strictly between zero and one.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\LectureNote{At $u=1$, the reciprocal is $v=1$ and $v'=1-v=0$. Separation would divide by zero. At $u=0$ both transformations fail, although the original field still gives zero.}{The substitution $v=1/u$ works above capacity too. The real expression for the logarithm there requires absolute values. The physical initial state in this example is strictly between zero and one.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.\par\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 03, p. 26.}
 \end{frame}
 
 % SLIDE [curvature] Curvature separates the two predictions
@@ -1762,24 +1731,24 @@ The solution decreases to $4/\sqrt{27}$ at $x=3/2$, then increases without bound
 \begin{frame}{Curvature separates the two predictions}
 \hypertarget{page95}{}\Testata{95}{\insertframetitle}
 \Esempio{For a differentiable autonomous law $Y'=F(Y)$ we have $Y''=F'(Y)F(Y)$. At the starting count of 150,\Equazione{E''(0)=0.75(112.5)=84.375,}\Equazione{N''(0)=(1-2\cdot150/600)112.5=56.25.}The units are fish per year squared.}{\Grafico{curvature}}{For small positive $t$, the difference $E(t)-N(t)$ starts with the term $14.0625t^2$.}
-\LectureNote{The two Taylor series agree through first order. The second derivatives differ by 28.125. Halving that number gives the leading coefficient of the gap.}{The graph uses the exact difference and its quadratic approximation. Extend the time window mentally and ask why this local argument cannot quantify a two-year discrepancy accurately.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\LectureNote{The two Taylor series agree through first order. The second derivatives differ by 28.125. Halving that number gives the leading coefficient of the gap.}{At $t=2$ the quadratic term predicts a gap of $56.25$ fish. The exact gap is about $245.51$ fish. The second derivative explains the early separation of the curves. A two-year forecast needs the full solutions.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
 \end{frame}
 
-% SLIDE [observe] Which census would distinguish the laws?
-\pdfbookmark[2]{Which census would distinguish the laws?}{topic96}
-\begin{frame}{Which census would distinguish the laws?}
+% SLIDE [observe] Testing the forecasts with a second survey
+\pdfbookmark[2]{Testing the forecasts with a second survey}{topic96}
+\begin{frame}{Testing the forecasts with a second survey}
 \hypertarget{page96}{}\Testata{96}{\insertframetitle}
-\Esempio{After one year the models predict\Equazione{E(1)=150e^{0.75}\approx317.55,}\Equazione{N(1)=600/(1+3/e)\approx285.22.}A hypothetical count of $288\pm5$ fish would favour the logistic prediction at this date.}{\Grafico{observe}}{The exponential model reaches 450 at $(\ln3)/0.75\approx1.465$ years. The logistic model takes about 2.197 years.}
-\LectureNote{Treat the interval from 283 to 293 as a stipulated measurement tolerance. The count is hypothetical. Both sets of parameters remain fixed throughout the comparison.}{Subtract 288 from each prediction. The signed discrepancies are about $+29.55$ and $-2.78$ fish. Only the second magnitude is at most five. One such comparison cannot establish a unique mechanism.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\Esempio{After one year the models predict\Equazione{E(1)=150e^{0.75}\approx317.55,}\Equazione{N(1)=600/(1+3/e)\approx285.22.}A hypothetical count of $288\pm5$ fish would favour the logistic prediction at this date.}{\Grafico{observe}}{Relative to 288, the signed errors are $+29.55$ and $-2.78$ fish. Only the logistic prediction lies in $[283,293]$.}
+\LectureNote{Treat the interval from 283 to 293 as a stipulated measurement tolerance. The count is hypothetical. Both sets of parameters remain fixed throughout the comparison.}{At what tolerance could both forecasts fit this same count? The larger absolute error is about $29.55$ fish. With an integer error bound of 30 fish both forecasts would be compatible.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
 \end{frame}
 
 % M4.13 Alternative crowding laws
 \renewcommand{\ParteCorrente}{ALTERNATIVE CROWDING LAWS}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page131}
 
-% SLIDE [423] A different law for crowding
-\pdfbookmark[2]{A different law for crowding}{topic97}
-\begin{frame}{A different law for crowding}
+% SLIDE [423] A power law for crowding
+\pdfbookmark[2]{A power law for crowding}{topic97}
+\begin{frame}{A power law for crowding}
 \hypertarget{page97}{}\Testata{97}{\insertframetitle}
 \Esempio{%
 Suppose the per capita growth rate of a fish population is $r[1-(N/K)^\nu]$ with $\nu>0$.
@@ -1801,7 +1770,7 @@ For $N>0$ put $v=(K/N)^\nu$. Then $v'=\nu r(1-v)$. For this comparison reset $r=
 }{\Grafico{424}}{%
 For $\nu=2$ the time is $\ln(6.4)/0.6\approx3.09$ years. For $\nu=1$ it is $\ln4/0.3\approx4.62$ years.}
 \LectureNote{The transformed initial values are 9 and 3. At 400 they become 2.25 and 1.5. The equilibrium value is one in both cases.}
-{Ask which two measurements would help discriminate between the curves. A count near the shared limiting stock contains little information about early growth.}
+{At half capacity the two per capita rates differ by $r/4$. Near capacity they both tend to zero. A survey during the growth phase can distinguish the curves more easily if measurement precision is fixed.}
 {\href{\GrowthURL}{F. J. Richards (1959), A Flexible Growth Function for Empirical Use.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6. Course parametrisation with illustrative rates. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=24}{Earlier English edition, AMM 04, slide 24.}}
 \end{frame}
 
@@ -1809,17 +1778,17 @@ For $\nu=2$ the time is $\ln(6.4)/0.6\approx3.09$ years. For $\nu=1$ it is $\ln4
 \renewcommand{\ParteCorrente}{PEAK RECRUITMENT}
 \renewcommand{\NomeParte}{Part IV}\renewcommand{\IndiceParte}{page131}
 
-% SLIDE [425] At which stock is recruitment greatest?
-\pdfbookmark[2]{At which stock is recruitment greatest?}{topic99}
-\begin{frame}{At which stock is recruitment greatest?}
+% SLIDE [425] Stock at peak recruitment
+\pdfbookmark[2]{Stock at peak recruitment}{topic99}
+\begin{frame}{Stock at peak recruitment}
 \hypertarget{page99}{}\Testata{99}{\insertframetitle}
 \Esempio{%
 For $G(N)=rN[1-(N/K)^\nu]$, differentiate with respect to stock.
 \Equazione{G'(N)=r[1-(1+\nu)(N/K)^\nu].}Keep $r=0.3$ per year and $K=600$ fish. Compare the peak for $\nu=2$ with the logistic peak.%
 }{\Grafico{425}}{%
 Recruitment peaks at $K(1+\nu)^{-1/\nu}$. The two stocks are about 346 fish for $\nu=2$ and 300 for $\nu=1$.}
-\LectureNote{For positive $N$, $G^\prime$ changes from positive to negative at the stated point. At $\nu=2$ peak annual recruitment is $0.3(600/\sqrt3)(2/3)\approx69.28$ fish.}
-{The opening lake used $r=1$ and $N(0)=150$. Here $r=0.3$ and $N(0)=200$. Keep these examples separate. Slides 100--105 use population counts from Essex. The quota model begins on slide 106.}
+\LectureNote{For positive $N$, $G'$ changes from positive to negative at the stated point. Peak recruitment is $45$ fish per year for $\nu=1$ and $0.3(600/\sqrt3)(2/3)\approx69.28$ for $\nu=2$.}
+{This comparison fixes $r=0.3$ and $N(0)=200$. The opening lake used $r=1$ and $N(0)=150$. The location of peak recruitment depends on $K$ and $\nu$, independently of the starting stock.}
 {\href{\GrowthURL}{F. J. Richards (1959), A Flexible Growth Function for Empirical Use.} Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S1.6. Course parametrisation with illustrative rates. \href{https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/Slide/Modulo_04/Modulo_04_en.pdf\#page=25}{Earlier English edition, AMM 04, slide 25.}}
 \end{frame}
 
@@ -1835,8 +1804,7 @@ Recruitment peaks at $K(1+\nu)^{-1/\nu}$. The two stocks are about 346 fish for 
 Verhulst compared parish registers in Essex, England, with his population formula. The two columns agree at three selected dates.
 \Equazione{\begin{array}{c|r|r}\text{Year}&\text{Registers}&\text{Formula}\\\hline 1811&252{,}473&252{,}473\\1821&289{,}424&289{,}424\\1831&317{,}233&317{,}233\end{array}}
 The increases over the two decades were about $14.64\%$ and $9.61\%$.%
-}{\Grafico{249}}{%
-Three exact matches leave the intervening years available for checking the shape of the curve.}
+}{\Grafico{249}}{Fit a curve to these three register counts. Reserve the other eighteen annual counts for interpolation checks.}
 \TeachingNote{The figures are historical counts as reported in the Essex table, pages 6 and 7 of the Delphenich translation. The graph uses the register column for 1811 through 1831.}
 {Compute $(289424-252473)/252473$ and $(317233-289424)/289424$. The change in the ratio motivates a variable per capita rate. It does not uniquely select a model.}{49}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{\textbullet\enspace \href{https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf}{P.-F. Verhulst, Notice, 1838, trans. D. H. Delphenich}.\par }
 \end{frame}
@@ -1856,8 +1824,8 @@ The differences have common ratio $q$, so
 \Equazione{q=\frac{u_2-u_1}{u_1-u_0}\approx0.598957,\qquad a=\frac{u_1-qu_0}{1-q}.}%
 }{\Grafico{259}}{%
 The reconstructed values are $K\approx370{,}384$ people and $r\approx0.05126$ per year.}
-\TeachingNote{Subtract consecutive terms. Since $u_1-u_0=b(q-1)$ and $u_2-u_1=bq(q-1)$, division requires a nonzero first difference. For $r,K>0$ we need $0<q<1$ and $a>0$. Substitute $u_0=1/252473$, $u_1=1/289424$ and $u_2=1/317233$. The diagram shows one million times these reciprocals.}
-{This is a modern three-point fit. The full calculation gives $A=K/P_0-1\approx0.46702$. Avoid rounding the reciprocal differences before taking their ratio.}{59}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{\textbullet\enspace \href{https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf}{P.-F. Verhulst, Notice, 1838, trans. D. H. Delphenich}.\par }
+\TeachingNote{Subtraction gives $u_1-u_0=b(q-1)$ and $u_2-u_1=bq(q-1)$. Their ratio requires $u_1\ne u_0$. With $r,K>0$ we need $0<q<1$ and $a>0$. The vertical scale shows one million times each reciprocal.}
+{Compute $q$ before rounding the reciprocals. Then $r=-\ln(q)/10$ and $A=K/P_0-1\approx0.46702$. The reconstruction uses the register column. The published formula column is a separate series.}{59}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{\textbullet\enspace \href{https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf}{P.-F. Verhulst, Notice, 1838, trans. D. H. Delphenich}.\par }
 \end{frame}
 
 % SLIDE [260] An intermediate year in the Essex table
@@ -1871,7 +1839,7 @@ The reconstruction from slide 101 gives
 Its excess over the register count is about $1{,}783$ people, or $0.66\%$ of that count.%
 }{\Grafico{260}}{%
 The error is the reconstructed count minus the register count. It vanishes in the three years used for the fit.}
-\TeachingNote{The historical formula gives an excess of $1{,}830$. The modern fit is about 47 people lower than the historical formula. Neither calculated value is the register count.}
+\TeachingNote{The published formula exceeds the register by $272{,}100-270{,}270=1{,}830$. The modern reconstruction gives a value about 47 people lower. Use the same observed count in both subtractions.}
 {The comparison is an interpolation check. It cannot establish the validity of an extrapolation beyond 1831 or the historical cause of growth.}{60}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.1.}{\textbullet\enspace \href{https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf}{P.-F. Verhulst, Notice, 1838, trans. D. H. Delphenich}.\par }
 \end{frame}
 
@@ -1879,28 +1847,28 @@ The error is the reconstructed count minus the register count. It vanishes in th
 \renewcommand{\ParteCorrente}{AN INADMISSIBLE CAPACITY}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page132}
 
-% SLIDE [shortfit] Three observations can give an impossible capacity
-\pdfbookmark[2]{Three observations can give an impossible capacity}{topic103}
-\begin{frame}{Three observations can give an impossible capacity}
+% SLIDE [shortfit] A negative estimate of carrying capacity
+\pdfbookmark[2]{A negative estimate of carrying capacity}{topic103}
+\begin{frame}{A negative estimate of carrying capacity}
 \hypertarget{page103}{}\Testata{103}{\insertframetitle}
 \Esempio{Use the Essex registers for 1811, 1816 and 1821. For $v_j=1/N_j$ the geometric ratio is $q\approx0.938843$.\Equazione{a=\frac{v_1-qv_0}{1-q}\approx-3.039\times10^{-7}.}The implied capacity $1/a$ is about $-3.29$ million people.}{\Grafico{shortfit}}{A positive carrying capacity requires $a>0$. This exact interpolation fails that requirement.}
-\LectureNote{Use the register counts $252473,270270,289424$. Their reciprocal differences have the same sign. The count ratios are $1.07049$ and $1.07087$ to five decimal places. They rise slightly. Below capacity the per capita rate decreases, so equal periods must give declining growth factors.}{On a plot of $v_{j+1}$ against $v_j$, the intercept of the line is $(1-q)a$. Its negative sign is incompatible with a positive capacity and a positive rate.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} Essex registers, calculations in the Module 02 laboratory.}
+\LectureNote{Use the register counts $252473,270270,289424$. Their reciprocal differences have the same sign. The count ratios are $1.07049$ and $1.07087$ to five decimal places. They rise slightly. Below capacity the per capita rate decreases, so equal periods must give declining growth factors.}{For a growing logistic population below capacity, $d(\ln N)/dt=r(1-N/K)$ decreases as $N$ increases. Integrating over two consecutive five-year intervals gives a smaller log increase in the second. The register counts reverse this inequality.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} Essex registers, calculations in the Module 02 laboratory.}
 \end{frame}
 
-% SLIDE [forecast] What did the first three counts predict?
-\pdfbookmark[2]{What did the first three counts predict?}{topic104}
-\begin{frame}{What did the first three counts predict?}
+% SLIDE [forecast] Extrapolating the five-year fit to 1831
+\pdfbookmark[2]{Extrapolating the five-year fit to 1831}{topic104}
+\begin{frame}{Extrapolating the five-year fit to 1831}
 \hypertarget{page104}{}\Testata{104}{\insertframetitle}
 \Esempio{Keep the formal fit from 1811, 1816 and 1821 only to examine its extrapolation. For 1831 it gives about $332{,}290$ people. The register records $317{,}233$.\Equazione{332{,}290-317{,}233=15{,}057.}}{\Grafico{forecast}}{The fit using 1811, 1821 and 1831 includes the last count. Its zero error in 1831 gives no independent forecast test.}
 \LectureNote{Use $v_j=a+(v_0-a)q^j$ with five-year steps. The index for 1831 is four. Compute the reciprocal before rounding. Stop interpreting the formal curve as a population model once its capacity fails the sign test.}{A curve through the last count may still give useful interpolation checks at intermediate dates. Distinguish the question asked by those checks from prediction beyond the observations.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} Essex registers, calculations in the Module 02 laboratory.}
 \end{frame}
 
-% SLIDE [residual] What do the other eighteen years show?
-\pdfbookmark[2]{What do the other eighteen years show?}{topic105}
-\begin{frame}{What do the other eighteen years show?}
+% SLIDE [residual] Errors in the eighteen intervening years
+\pdfbookmark[2]{Errors in the eighteen intervening years}{topic105}
+\begin{frame}{Errors in the eighteen intervening years}
 \hypertarget{page105}{}\Testata{105}{\insertframetitle}
-\Esempio{Fit the positive-capacity curve to 1811, 1821 and 1831. For every other year compute\Equazione{e_j=\widehat N_j-N_j.}The largest absolute discrepancy occurs in 1815. The curve exceeds the register by about $2{,}164$ people.}{\Grafico{residual}}{Several successive errors have the same sign. Their pattern gives more information than the three exact matches.}
-\LectureNote{Use the register column for all twenty-one observations. Mark the three fitting dates separately. The value in the published formula column serves a different historical purpose.}{The fitted rate is about $0.0512565$ per year. The early positive errors suggest a systematic discrepancy, but they alone cannot identify its cause. Compare alternative fits with the same evaluation years.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} Essex registers, calculations in the Module 02 laboratory.}
+\Esempio{Fit the positive-capacity curve to 1811, 1821 and 1831. For every other year compute\Equazione{e_j=\widehat N_j-N_j.}The largest absolute discrepancy occurs in 1815. The curve exceeds the register by about $2{,}164$ people.}{\Grafico{residual}}{The fitted curve is above the registers in 1812--1820, below in 1822--1826 and above again in 1827--1830.}
+\LectureNote{The 1813 and 1815 errors are close, about $+2161.8$ and $+2163.6$ people. Compare the unrounded errors before selecting the maximum. Exclude the three fitting years from the comparison.}{In 1826 the reconstruction gives an error of about $-12.2$ people, while the published formula gives $304570-304482=+88$. A change of column reverses the sign. Use the same prediction series throughout the plot.}{\href{\EssexURL}{P.-F. Verhulst, \emph{Notice}, 1838, trans. D. H. Delphenich, pp. 6–7.} Essex registers, calculations in the Module 02 laboratory.}
 \end{frame}
 
 % M2.33 A fixed withdrawal
@@ -1919,7 +1887,7 @@ Completing the square gives
 A positive equilibrium requires $h\le2.5$.%
 }{\Grafico{261}}{%
 For $h>2.5$ the stock falls at a rate of at least $h-2.5$ until it reaches zero.}
-\TeachingNote{Slide 50 gives the maximum recruitment $rK/4$. Here $r=1$, $K=10$ and $h\ge0$. Compare the withdrawal with this maximum. Stop the constant withdrawal at depletion.}
+\TeachingNote{For $r=1$, $K=10$ the peak rate is $2.5$. If $h>2.5$, integrate $P'\le -(h-2.5)$ while $P>0$. Depletion occurs by $P_0/(h-2.5)$, even for an initial stock above capacity.}
 {On the graph the rate curve is intersected by three withdrawal levels. Count the intersections as the horizontal line rises.}{61}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.2, harvesting example, pp. 89--91.}{}
 \end{frame}
 
@@ -1936,7 +1904,7 @@ The rate is negative below $2$, positive between $2$ and $8$, and negative above
 }{\Grafico{262}}{%
 A stock just below $2$ falls toward depletion. A stock just above $2$ moves toward $8$.}
 \TeachingNote{At $P=1,5,9$ the rates are $-0.7,0.9,-0.7$. The arrows can be established with these three tests.}
-{Near $P=2$ the derivative of the rate is $0.6$. At $P=8$ it is $-0.6$. The lower equilibrium repels and the upper equilibrium attracts.}{62}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.2, harvesting example, pp. 89--91.}{}
+{At the equilibria $F'(2)=0.6$ and $F'(8)=-0.6$. From $P_0=1$, the rate is at most $-0.7$ until depletion, so the stock reaches zero by time $1/0.7$.}{62}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.2, harvesting example, pp. 89--91.}{\textbullet\enspace M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 24–26.}
 \end{frame}
 
 % M2.34 The threshold
@@ -1955,7 +1923,7 @@ For $u_0\ne0$ separation gives
 A positive displacement decays toward zero. A negative displacement moves farther below zero.%
 }{\Grafico{263}}{%
 The equilibrium is semistable. It attracts from above and repels from below.}
-\TeachingNote{With $P_0=4$ we have $u_0=-1$. The physical stock reaches zero when $u=-5$, at $t=8$. End the trajectory there.}
+\TeachingNote{For $P_0=4$ the displacement is $u=-1/(1-t/10)$. The stock reaches zero at $t=8$. Continuing to the pole at $t=10$ would require negative stock and continued withdrawal after depletion.}
 {With $P_0=6$, the displacement is $1/(1+t/10)$. Its slow decay is algebraic. The exactly stationary solution $P=5$ must be kept separately.}{63}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.2, harvesting example, pp. 89--91.}{}
 \end{frame}
 
@@ -1971,33 +1939,32 @@ This change in the number of equilibria is a \textbf{fold bifurcation}.%
 }{\Grafico{264}}{%
 The horizontal axis is the parameter $h$. The vertical coordinate gives the equilibrium stock.}
 \TeachingNote{On the upper branch $F'(P)=1-P/5<0$. On the lower branch it is positive. At the filled point $h=2.5$ the derivative vanishes. Use the sign on both sides of $P=5$ as on slide 108.}
-{This result comes directly from the quadratic equation. For $G(N)=rN(1-N/K)$ the same fold occurs at $H=rK/4$. In the next lake this gives 90 fish per year. Compare the proposed catch of 80 with this threshold.}{64}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.2, harvesting example, pp. 89--91.}{}
+{For general $r,K>0$ the fold occurs at $H=rK/4$. For $r=0.6$ per year and $K=600$ fish this gives 90 fish per year. The catch on slide 110 is 10 fish per year below this value.}{64}{C. H. Edwards, D. E. Penney and D. Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S2.2, harvesting example, pp. 89--91.}{}
 \end{frame}
 
 % M2.44 From Bernoulli to Riccati
 \renewcommand{\ParteCorrente}{FROM BERNOULLI TO RICCATI}
 \renewcommand{\NomeParte}{Part V}\renewcommand{\IndiceParte}{page132}
 
-% SLIDE [426] Why the reciprocal stops working
-\pdfbookmark[2]{Why the reciprocal stops working}{topic110}
-\begin{frame}{Why the reciprocal stops working}
+% SLIDE [426] A fixed catch and the Riccati equation
+\pdfbookmark[2]{A fixed catch and the Riccati equation}{topic110}
+\begin{frame}{A fixed catch and the Riccati equation}
 \hypertarget{page110}{}\Testata{110}{\insertframetitle}
 \Esempio{%
 Take the lake in Module 03. Time is in years, $K=600$ fish, $r=0.6$ per year and the catch is 80 fish per year.\Equazione{N'=0.6N-0.001N^2-80.}For $N>0$, let $z=1/N$.
 \Equazione{z'=-0.6z+0.001+80z^2.}Which term prevents the integrating factor method from applying directly?%
-}{\Grafico{426}}{%
-The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will give us a better choice of variable.}
+}{\Grafico{426}}{Shifting the origin to the equilibrium $N=200$ gives a linear equation for $1/(N-200)$ on either side of that stock.}
 \LectureNote{Factor the rate as $0.001(N-200)(400-N)$. At 150 fish the stock loses 12.5 fish per year. At 250 it gains 7.5. These are the two starting points in Module 03, slides 3--4.}
-{Use the equilibrium $N=200$ as a starting point for the substitution $w=1/(N-200)$. The quadratic term cancels, leaving $w^\prime+0.2w=0.001$. Which constant solution did the division remove?}
+{Put $D=N-200$. Then $D'=0.2D-0.001D^2$. For $D\ne0$, $w=1/D$ satisfies $w'+0.2w=0.001$. The excluded equilibrium is $N=200$. The other equilibrium gives $w=1/200$.}
 {\href{\PowerCourse\#page=26}{Earlier English edition, AMM 04, slide 26.} Compare Module 03, slides 3--4 of the current course. Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., \S\S2.1--2.2. Fish counts and rates are illustrative.}
 \end{frame}
 
-% SLIDE [empty] What happens when the lake is empty?
-\pdfbookmark[2]{What happens when the lake is empty?}{topic111}
-\begin{frame}{What happens when the lake is empty?}
+% SLIDE [empty] Depletion and the end of fishing
+\pdfbookmark[2]{Depletion and the end of fishing}{topic111}
+\begin{frame}{Depletion and the end of fishing}
 \hypertarget{page111}{}\Testata{111}{\insertframetitle}
-\Esempio{Return to the opening lake, with $r=1$ per year and $K=600$ fish. Remove $H=96$ fish per year while the stock is positive.\Equazione{N'=N(1-N/600)-H.}At zero this formula would give $N'=-96$. Stop the catch there and keep the stock at zero.}{\Grafico{empty}}{At 150 fish this lake gains 16.5 fish per year. The lake on slide 110 loses 12.5. Which parameters changed?}
-\LectureNote{Differentiate $z=1/N$ for positive stock. The new equation is $z'=-z+1/600+Hz^2$. Ask which term would disappear for a catch proportional to stock.}{For the diagram $H=96$. The positive equilibria are 120 and 480. For $0<N<120$ the net rate is negative and falls as the stock falls. The open circle marks the limiting rate before depletion. The filled square marks the stopped state. The left and right derivatives at depletion are $-96$ and 0. The stopped path is continuous with a corner.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
+\Esempio{Return to the opening lake, with $r=1$ per year and $K=600$ fish. Remove $H=96$ fish per year while the stock is positive.\Equazione{N'=N(1-N/600)-H.}At zero this formula would give $N'=-96$. Stop the catch there and keep the stock at zero.}{\Grafico{empty}}{At 150 fish this lake gains 16.5 fish per year. On slide 110, with $r=0.6$ and $H=80$, it loses 12.5 fish per year.}
+\LectureNote{For $0<N<120$ the net rate is negative. The two positive equilibria are 120 and 480. The reciprocal $z=1/N$ diverges as the stock approaches zero. The open circle in the rate plot gives the limiting rate $-96$.}{At depletion the left derivative is $-96$ and the right derivative is zero. The stopped trajectory is continuous with a corner. It satisfies the harvesting law before depletion and a separate rule afterwards. The filled square represents the stopped state.}{\href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.2.} Lake parameters and calculations are illustrative.}
 \end{frame}
 
 % E2.01 Two laws, one tangent
@@ -2008,8 +1975,8 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \pdfbookmark[1]{Two laws, one tangent}{topic112}
 \begin{frame}{Two laws, one tangent}
 \hypertarget{page112}{}\Testata{112}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 1.}} Classify $E'=0.75E$ and $N'=N(1-N/600)$. Compare their slopes at 150 and at 300.\par\smallskip Both are first order and autonomous. The first is linear. The term $-N^2/600$ makes the second nonlinear. At 150 both slopes are 112.5. At 300 they are 225 and 150.}{\Grafico{match}}{At 600 the logistic slope vanishes while the exponential slope is 450.}
-\BoardNote{Give each law one column. Keep stock fixed as you move across a row. Ask which property depends on the power of the unknown.}{An autonomous equation may contain powers of the state.}{At 600 the logistic slope vanishes while the exponential slope is 450.}{Exercise 1, lecture slide 4.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 1.}} Let time be in years and stock in fish. Classify $E'=0.75E$ and $N'=N(1-N/600)$. Compare the rates at stocks of 150 and 300.\par\smallskip Both are first order and autonomous. The first is linear. The term $-N^2/600$ makes the second nonlinear. At 150 both slopes are 112.5. At 300 they are 225 and 150.}{\Grafico{match}}{At 600 fish the logistic rate is zero and the exponential rate is 450 fish per year.}
+\BoardNote{Give each law one column. Keep stock fixed as you move across a row. Ask which property depends on the power of the unknown.}{A law can be autonomous and nonlinear. The term $N^2$ depends on stock alone.}{For a stock $P$, subtract the logistic rate from the exponential rate. The difference is $P(P-150)/600$, with zeros at 0 and 150.}{Exercise 1, lecture slide 4.}
 \end{frame}
 
 % E2.04 Constructing a slope field
@@ -2021,31 +1988,31 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \begin{frame}{Constructing a slope field}
 \hypertarget{page113}{}\Testata{113}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 4.}} For $y'=t-y$, draw the field on the grid $t,y\in\{0,1,2\}$. Where are the horizontal segments?\par\smallskip For $y=0$ the slopes are $0,1,2$. For $y=1$ they are $-1,0,1$. For $y=2$ they are $-2,-1,0$. The horizontal segments lie on $y=t$.}{\Grafico{216}}{Along each diagonal $t-y=c$ all segments have slope $c$.}
-\BoardNote{Draw one short segment with direction $(1,t-y)$ at each point. Ask whether the diagonal is itself a solution.}{The vertical coordinate gives the function value. The segment gives its derivative.}{Along each diagonal $t-y=c$ all segments have slope $c$.}{Exercise 4, lecture slide 12.}
+\BoardNote{Draw one short segment with direction $(1,t-y)$ at each point. Ask whether the diagonal is itself a solution.}{On $y=t$ the segments are horizontal. The diagonal itself has slope 1.}{On the grid, swap the coordinates of a point. The new slope $y-t$ is the negative of $t-y$, so the three diagonal segments must be horizontal.}{Exercise 4, lecture slide 12.\par Related problem. M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 3–5.}
 \end{frame}
 
-% E2.05 A moving zero of the slope
+% E2.05 The minimum of a solution
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page133}
 
-% SLIDE [e5] A moving zero of the slope
-\pdfbookmark[2]{A moving zero of the slope}{topic114}
-\begin{frame}{A moving zero of the slope}
+% SLIDE [e5] The minimum of a solution
+\pdfbookmark[2]{The minimum of a solution}{topic114}
+\begin{frame}{The minimum of a solution}
 \hypertarget{page114}{}\Testata{114}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 5.}} Find the minimum of the solution of $y'=t-y$, $y(0)=1$.\par\smallskip Multiplication by $e^t$ gives $(e^t y)'=te^t$. Since $((t-1)e^t)^\prime=te^t$, the datum gives $y=t-1+2e^{-t}$. The derivative $1-2e^{-t}$ changes from negative to positive at $\ln2$.}{\Grafico{219}}{At $t=\ln2$ the solution has height $\ln2$ and $y''=1$.}
-\BoardNote{First estimate the turning point from the field. After Part III, use integration by parts on the right and solve for the constant.}{The line $y=t$ marks zero slopes and has slope one itself.}{At $t=\ln2$ the solution has height $\ln2$ and $y''=1$.}{Exercise 5, lecture slide 15.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 5.}} Solve $y'=t-y$, $y(0)=1$. Give both coordinates of the minimum.\par\smallskip Multiplication by $e^t$ gives $(e^t y)'=te^t$. Since $((t-1)e^t)^\prime=te^t$, the datum gives $y=t-1+2e^{-t}$. The derivative $1-2e^{-t}$ changes from negative to positive at $\ln2$.}{\Grafico{219}}{At $t=\ln2$ the solution has height $\ln2$ and $y''=1$.}
+\BoardNote{First estimate the turning point from the field. After Part III, use integration by parts on the right and solve for the constant.}{Solving $y'=0$ locates a candidate. The sign change distinguishes a minimum from a maximum.}{At a stationary point, $y''=1-y'=1$. The field there gives $y=t$, so once the time is known the height follows without evaluating the exponential again.}{Exercise 5, lecture slide 15.\par Related problem. M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 3–5.}
 \end{frame}
 
-% E2.06 When can a solution wait?
+% E2.06 A delayed departure from zero
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page133}
 
-% SLIDE [e6] When can a solution wait?
-\pdfbookmark[2]{When can a solution wait?}{topic115}
-\begin{frame}{When can a solution wait?}
+% SLIDE [e6] A delayed departure from zero
+\pdfbookmark[2]{A delayed departure from zero}{topic115}
+\begin{frame}{A delayed departure from zero}
 \hypertarget{page115}{}\Testata{115}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 6.}} For $y'=2\sqrt{|y|}$ with $y(0)=0$, construct a solution that stays at zero until $a>0$ and then grows.\par\smallskip Use zero for $t\le a$ and $(t-a)^2$ for $t>a$. The derivatives agree at $a$ and equal zero. After departure the derivative and the prescribed rate both equal $2(t-a)$.}{\Grafico{221}}{At $y>0$ the ratio $|f(y)-f(0)|/y=2/\sqrt y$ is unbounded near zero.}
-\BoardNote{Check the joining point separately. Set $a=1$ and $a=2$ to produce two different solutions with identical initial data.}{Continuity alone guarantees local existence. Uniqueness needs an additional argument.}{At $y>0$ the ratio $|f(y)-f(0)|/y=2/\sqrt y$ is unbounded near zero.}{Exercise 6, lecture slide 18.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 6.}} For $y'=2\sqrt{|y|}$ with $y(0)=0$, construct a solution that stays at zero until $a>0$ and then grows.\par\smallskip Use zero for $t\le a$ and $(t-a)^2$ for $t>a$. The derivatives agree at $a$ and equal zero. After departure the derivative and the prescribed rate both equal $2(t-a)$.}{\Grafico{221}}{For $a=1$ the solution has value 1 at $t=2$. For $a=3$ it still has value zero there.}
+\BoardNote{Check the joining point separately. Set $a=1$ and $a=2$ to produce two different solutions with identical initial data.}{The failure of a Lipschitz bound alone cannot prove nonuniqueness. Two distinct solutions with the same datum can.}{At $t=a$ the right difference quotient is $h^2/h=h$ for $h>0$, and the left quotient vanishes. Both limits agree with the prescribed rate zero.}{Exercise 6, lecture slide 18.\par Related problem. M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 27–28.}
 \end{frame}
 
 % E2.09 The solution lost by division
@@ -2056,20 +2023,20 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \pdfbookmark[2]{The solution lost by division}{topic116}
 \begin{frame}{The solution lost by division}
 \hypertarget{page116}{}\Testata{116}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 9.}} Solve $y'=2t(y-1)$ for arbitrary $y(0)=a$. Which solution does separation initially omit?\par\smallskip First retain $y=1$. On either remaining branch integrate to get $\ln|y-1|=t^2+C$. The datum gives $y=1+(a-1)e^{t^2}$ on the real line.}{\Grafico{226}}{When $a=1$ the final formula recovers the constant solution exactly.}
-\BoardNote{Write the discarded factor at the top of the board and leave it visible until the substitution check.}{Removing absolute values without a signed constant loses the solutions below one.}{When $a=1$ the final formula recovers the constant solution exactly.}{Exercise 9, lecture slide 22.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 9.}} Solve $y'=2t(y-1)$ for arbitrary $y(0)=a$. Which solution does separation initially omit?\par\smallskip First retain $y=1$. On either remaining branch integrate to get $\ln|y-1|=t^2+C$. The datum gives $y=1+(a-1)e^{t^2}$ on the real line.}{\Grafico{226}}{At $a=1$ the coefficient of $e^{t^2}$ vanishes. At $a=0$ the solution stays below 1.}
+\BoardNote{Write the discarded factor at the top of the board and leave it visible until the substitution check.}{Removing absolute values without a signed constant loses the solutions below one.}{For every solution the product $(y-1)e^{-t^2}$ has derivative zero. Its value at $t=0$ is $a-1$, even when $a=1$.}{Exercise 9, lecture slide 22.}
 \end{frame}
 
-% E2.11 Which side of the pole?
+% E2.11 The interval through zero
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page133}
 
-% SLIDE [e11] Which side of the pole?
-\pdfbookmark[2]{Which side of the pole?}{topic117}
-\begin{frame}{Which side of the pole?}
+% SLIDE [e11] The interval through zero
+\pdfbookmark[2]{The interval through zero}{topic117}
+\begin{frame}{The interval through zero}
 \hypertarget{page117}{}\Testata{117}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 11.}} Solve $y'=y^2$ with $y(0)=-1$. Find its maximal interval and its forward limit.\par\smallskip Separation gives $-1/y=t+C$. The datum gives $C=1$, so $y=-1/(1+t)$. The interval containing zero is $(-1,\infty)$. The solution rises toward zero from below.}{\Grafico{interval}}{The derivative is $1/(1+t)^2$, which equals $y^2$ and is positive.}
-\BoardNote{Mark the pole before choosing an interval. Compare with the positive starting value one, whose pole lies in the future.}{A formula on both sides of a pole does not provide continuation across it.}{The derivative is $1/(1+t)^2$, which equals $y^2$ and is positive.}{Exercise 11, lecture slide 26.}
+\BoardNote{Mark the pole before choosing an interval. Compare with the positive starting value one, whose pole lies in the future.}{The branch to the left of $-1$ is positive and its interval excludes the initial time.}{With $w=-1/y$ we have $w'=y'/y^2=1$ and $w(0)=1$. The first zero of $w$ in backward time is at $t=-1$.}{Exercise 11, lecture slide 26.\par Related problem. M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 22–23.}
 \end{frame}
 
 % E2.14 Cooling to a target
@@ -2080,8 +2047,8 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \pdfbookmark[2]{Cooling to a target}{topic118}
 \begin{frame}{Cooling to a target}
 \hypertarget{page118}{}\Testata{118}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 14.}} A room stays at $20^\circ$C. A probe falls from $80^\circ$C to $50^\circ$C in two minutes. Under Newton cooling, when does it reach $35^\circ$C?\par\smallskip The excess $T-20$ halves in two minutes, so $T=20+60\,2^{-t/2}$. The target excess is 15, one quarter of 60. Thus the time is four minutes.}{\Grafico{238}}{At three minutes the model gives about $41.21^\circ$C. A straight line would already give $35^\circ$C.}
-\BoardNote{Write the observed excesses in a separate row. Compare a constant difference with a constant ratio.}{Using $50/80$ ignores the ambient temperature.}{At three minutes the model gives about $41.21^\circ$C. A straight line would already give $35^\circ$C.}{Exercise 14, lecture slide 37.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 14.}} A probe in a room at $20^\circ$C cools from $80^\circ$C to $50^\circ$C in two minutes. Under Newton's law, when does it reach $35^\circ$C?\par\smallskip The excess $T-20$ halves in two minutes, so $T=20+60\,2^{-t/2}$. The target excess is 15, one quarter of 60. Thus the time is four minutes.}{\Grafico{238}}{At three minutes the model gives about $41.21^\circ$C. A straight line would already give $35^\circ$C.}
+\BoardNote{Write the observed excesses in a separate row. Compare a constant difference with a constant ratio.}{The ratio $50/80$ uses the readings themselves. The excess ratio is $30/60$.}{At the proposed target the excess ratio is $15/60=1/4$. On a log scale the drop is $2\ln 2$, twice the drop observed in two minutes.}{Exercise 14, lecture slide 37.}
 \end{frame}
 
 % E2.16 Salt in a tank
@@ -2093,7 +2060,7 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \begin{frame}{Salt in a tank}
 \hypertarget{page119}{}\Testata{119}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 16.}} A well-mixed 100 L tank starts with fresh water. Inflow and outflow are both 80 L/min. The inlet carries 3 g/L. When does the tank reach 2.7 g/L?\par\smallskip The salt balance is $100c'=240-80c$. Thus $c=3(1-e^{-0.8t})$. Solving $e^{-0.8t}=0.1$ gives $t=\ln(10)/0.8\approx2.88$ minutes.}{\Grafico{240}}{The initial slope is $2.4$ g/L per minute and the limiting concentration is 3 g/L.}
-\BoardNote{Write units beneath the inlet and outlet terms. Ask why the volume is constant.}{Write a balance for total salt before converting to concentration.}{The initial slope is $2.4$ g/L per minute and the limiting concentration is 3 g/L.}{Exercise 16, lecture slide 40.}
+\BoardNote{Write units beneath the inlet and outlet terms. Ask why the volume is constant.}{The net inflow $240-80c$ is in grams per minute. A concentration rate requires division by 100 litres.}{At the target the tank contains 270 grams of salt and loses $80(2.7)=216$ grams per minute. The net increase is 24 grams per minute.}{Exercise 16, lecture slide 40.\par Related problem. M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 17–18.}
 \end{frame}
 
 % E2.18 Starting at time one
@@ -2105,7 +2072,7 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \begin{frame}{Starting at time one}
 \hypertarget{page120}{}\Testata{120}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 18.}} Solve $y'+2y=6$, $y(1)=5$ and check the initial slope.\par\smallskip Use $\mu=e^{2(t-1)}$. Integrating $(\mu y)'=6\mu$ from one to $t$ gives $\mu y-5=3(\mu-1)$. Thus $y=3+2e^{-2(t-1)}$ and $y'(1)=-4$.}{\Grafico{constant}}{Substituting $y=5$ into $6-2y$ gives $-4$, and $y'+2y=6$ for every $t$.}
-\BoardNote{Have the class write the lower endpoint in the integral. The constant solution gives the limiting height.}{Measure the elapsed time from the supplied initial point.}{Substituting $y=5$ into $6-2y$ gives $-4$, and $y'+2y=6$ for every $t$.}{Exercise 18, lecture slide 61.}
+\BoardNote{Have the class write the lower endpoint in the integral. The constant solution gives the limiting height.}{Replacing $t-1$ by $t$ gives $y(1)=3+2e^{-2}$ and violates the initial condition.}{The gap from the steady level is $y-3$. Starting at 2, this gap halves after $(\ln2)/2$ time units, at time $1+(\ln2)/2$.}{Exercise 18, lecture slide 61.}
 \end{frame}
 
 % E2.19 Immigration into a colony
@@ -2116,8 +2083,8 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \pdfbookmark[2]{Immigration into a colony}{topic121}
 \begin{frame}{Immigration into a colony}
 \hypertarget{page121}{}\Testata{121}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 19.}} A colony starts at 100 birds, gains 60 immigrants per year and loses $0.2N$ birds per year locally. When does it reach 200?\par\smallskip The equation is $N'+0.2N=60$. Its equilibrium is 300. Solving for the gap gives $N=300-200e^{-0.2t}$. The gap halves at $t=5\ln2\approx3.47$ years.}{\Grafico{312}}{At 200 birds the net rate is 20 birds per year, half the initial net rate.}
-\BoardNote{Compute the equilibrium before solving. Ask why halving the gap is the correct target in this case.}{The initial net increase is 40 birds per year, since local losses begin immediately.}{At 200 birds the net rate is 20 birds per year, half the initial net rate.}{Exercise 19, lecture slide 63.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 19.}} A colony of 100 birds gains 60 immigrants per year and loses $0.2N$ birds per year locally. Treat both flows as continuous. When does it reach 200 birds?\par\smallskip The equation is $N'+0.2N=60$. Its equilibrium is 300. Solving for the gap gives $N=300-200e^{-0.2t}$. The gap halves at $t=5\ln2\approx3.47$ years.}{\Grafico{312}}{At 200 birds the net rate is 20 birds per year, half the initial net rate.}
+\BoardNote{Compute the equilibrium before solving. Ask why halving the gap is the correct target in this case.}{Dividing the increase of 100 by the initial rate of 40 assumes that the rate stays constant.}{Count the two sources separately. At $t=5\ln2$ the surviving initial contribution is 50. The inflow contributes $300(1-1/2)=150$.}{Exercise 19, lecture slide 63.}
 \end{frame}
 
 % E2.23 The leading coefficient vanishes
@@ -2128,20 +2095,20 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \pdfbookmark[2]{The leading coefficient vanishes}{topic122}
 \begin{frame}{The leading coefficient vanishes}
 \hypertarget{page122}{}\Testata{122}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 23.}} Solve $x^2y'+xy=1$, $y(1)=0$. Find the maximum and the interval containing the datum.\par\smallskip On $x>0$ divide by $x$ to get $(xy)'=1/x$. Hence $y=(\ln x)/x$. Its derivative $(1-\ln x)/x^2$ changes from positive to negative at $e$. The maximum is $1/e$.}{\Grafico{320}}{The maximal interval is $(0,\infty)$. The value tends to zero as $x$ tends to infinity.}
-\BoardNote{Begin by locating the zero of the leading coefficient. Use the sign chart for the derivative after solving.}{At zero the original equation would require $0=1$.}{The maximal interval is $(0,\infty)$. The value tends to zero as $x$ tends to infinity.}{Exercise 23, lecture slide 71.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 23.}} Solve $x^2y'+xy=1$, $y(1)=0$. Find the maximum and the maximal interval through $x=1$.\par\smallskip On $x>0$ divide by $x$ to get $(xy)'=1/x$. Hence $y=(\ln x)/x$. Its derivative $(1-\ln x)/x^2$ changes from positive to negative at $e$. The maximum is $1/e$.}{\Grafico{320}}{The maximal interval is $(0,\infty)$. The value tends to zero as $x$ tends to infinity.}
+\BoardNote{Begin by locating the zero of the leading coefficient. Use the sign chart for the derivative after solving.}{At zero the original equation would require $0=1$.}{At a stationary point $xy=1$. Substituting $xy=\ln x$ gives $x=e$. The signed derivative confirms that this is a maximum.}{Exercise 23, lecture slide 71.}
 \end{frame}
 
-% E2.27 When a square root reaches zero
+% E2.27 The endpoint of a square-root branch
 \renewcommand{\ParteCorrente}{PROBLEM CLASS}
 \renewcommand{\NomeParte}{Part VI}\renewcommand{\IndiceParte}{page133}
 
-% SLIDE [e27] When a square root reaches zero
-\pdfbookmark[2]{When a square root reaches zero}{topic123}
-\begin{frame}{When a square root reaches zero}
+% SLIDE [e27] The endpoint of a square-root branch
+\pdfbookmark[2]{The endpoint of a square-root branch}{topic123}
+\begin{frame}{The endpoint of a square-root branch}
 \hypertarget{page123}{}\Testata{123}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 27.}} Solve $y'-3y/(2x)=2x/y$ through $(1,1)$. On what interval does the solution exist?\par\smallskip Set $v=y^2$. Then $v'-3v/x=4x$, so $(x^{-3}v)'=4x^{-2}$. The datum gives $v=x^2(5x-4)$. Choose $y=x\sqrt{5x-4}$ on $(4/5,\infty)$.}{\Grafico{409}}{At $x=1$ the formula gives height one and slope $7/2$, as does the equation.}
-\BoardNote{Keep the two possible signs until the initial value is applied. Test the endpoint in the original equation.}{At the left endpoint the original right side has a zero denominator.}{At $x=1$ the formula gives height one and slope $7/2$, as does the equation.}{Exercise 27, lecture slide 81.}
+\BoardNote{Keep the two possible signs until the initial value is applied. Test the endpoint in the original equation.}{Including $x=4/5$ would put $y=0$ in the denominator of $2x/y$.}{As $x$ decreases towards $4/5$, the derivative $\sqrt{5x-4}+5x/(2\sqrt{5x-4})$ diverges. The continuous endpoint has no finite tangent slope.}{Exercise 27, lecture slide 81.}
 \end{frame}
 
 % E2.28 Inverting a fractional power
@@ -2153,7 +2120,7 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \begin{frame}{Inverting a fractional power}
 \hypertarget{page124}{}\Testata{124}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 28.}} Solve $xy'+6y=3xy^{4/3}$ for $y(1)=8$ on $x>0$. Which solution does division exclude?\par\smallskip With $v=y^{-1/3}$ we get $v'-2v/x=-1$. Integration gives $v=x+Cx^2$. Since $v(1)=1/2$, the answer is $y=(x-x^2/2)^{-3}$ on $(0,2)$.}{\Grafico{411}}{The division lost $y=0$. It solves the equation but fails the datum. The chosen branch has zero slope at 1.}
-\BoardNote{Use the real cube root throughout. Distinguish the singularity in the inverse transformation from the zero solution.}{Take the real cube root before raising to the fourth power.}{The division lost $y=0$. It solves the equation but fails the datum. The chosen branch has zero slope at 1.}{Exercise 28, lecture slide 83.}
+\BoardNote{Use the real cube root throughout. Distinguish the singularity in the inverse transformation from the zero solution.}{The inverse cube is singular at $x=2$. The formula to its right belongs to a separate interval.}{Substituting $x=1$ and $y=8$ gives $y'=3(16)-6(8)=0$. The transformed curve $v=x-x^2/2$ has a maximum there and $v^{-3}$ has a minimum.}{Exercise 28, lecture slide 83.}
 \end{frame}
 
 % E2.35 The lake by separation
@@ -2165,7 +2132,7 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \begin{frame}{The lake by separation}
 \hypertarget{page125}{}\Testata{125}{\insertframetitle}
 \Esempio{\textcolor{azzurro}{\textbf{Exercise 35.}} Solve $u'=u(1-u)$ with $u(0)=1/4$. State all constant solutions before dividing.\par\smallskip The constant states are 0 and 1. In the interior, integrate $1/u+1/(1-u)$ to get $\ln(u/(1-u))=t-\ln3$. Hence $u=1/(1+3e^{-t})$.}{\Grafico{odds}}{At zero the formula gives $1/4$. Differentiation gives $3e^{-t}/(1+3e^{-t})^2=u(1-u)$.}
-\BoardNote{Separate only after explaining why the trajectory cannot reach either constant state in finite time.}{The integral of $1/(1-u)$ has a minus sign.}{At zero the formula gives $1/4$. Differentiation gives $3e^{-t}/(1+3e^{-t})^2=u(1-u)$.}{Exercise 35, lecture slide 53.}
+\BoardNote{Separate only after explaining why the trajectory cannot reach either constant state in finite time.}{Differentiating $+\ln(1-u)$ gives $-1/(1-u)$. The antiderivative requires the opposite sign.}{The initial log odds are $-\ln3$. At $t=\ln3$ they are zero and the fraction is $1/2$. At $t=\ln9$ the fraction is $3/4$.}{Exercise 35, lecture slide 53.\par Related problem. M. De Corato, \emph{Differential Equations}, Lecture 04, pp. 8–11.}
 \end{frame}
 
 % E2.37 A census one year later
@@ -2176,8 +2143,8 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \pdfbookmark[2]{A census one year later}{topic126}
 \begin{frame}{A census one year later}
 \hypertarget{page126}{}\Testata{126}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 37.}} Compare $E'=0.75E$ and $N'=N(1-N/600)$ from 150. Which prediction agrees with an independent count of $288\pm5$ at year one?\par\smallskip The forecasts are $150e^{0.75}\approx317.55$ and $600/(1+3/e)\approx285.22$. Only the logistic forecast falls inside the specified interval $[283,293]$.}{\Grafico{observe}}{Both models give the initial slope 112.5, so the first slope alone cannot make this choice.}
-\BoardNote{Keep the later count hidden until both predictions are fixed. Compare the signed errors.}{The tolerance is illustrative. A single compatible count cannot establish the true mechanism.}{Both models give the initial slope 112.5, so the first slope alone cannot make this choice.}{Exercise 37, lecture slide 96.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 37.}} Starting from 150 fish, compare $E'=0.75E$ and $N'=N(1-N/600)$. At year one a survey gives $288\pm5$ fish. Which forecasts lie within these bounds?\par\smallskip The forecasts are $150e^{0.75}\approx317.55$ and $600/(1+3/e)\approx285.22$. Only the logistic forecast falls inside the specified interval $[283,293]$.}{\Grafico{observe}}{Prediction minus observation gives $+29.55$ and $-2.78$ fish, respectively.}
+\BoardNote{Keep the later count hidden until both predictions are fixed. Compare the signed errors.}{A compatible count at one date cannot establish a unique growth law.}{The forecasts differ by about 32.33 fish. No interval of width 10 fish can contain both. A different observation could exclude both.}{Exercise 37, lecture slide 96.}
 \end{frame}
 
 % E2.39 Testing the fitted capacity
@@ -2188,8 +2155,8 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \pdfbookmark[2]{Testing the fitted capacity}{topic127}
 \begin{frame}{Testing the fitted capacity}
 \hypertarget{page127}{}\Testata{127}{\insertframetitle}
-\Esempio{\textcolor{azzurro}{\textbf{Exercise 39.}} Fit a logistic curve to $252473,270270,289424$ in 1811, 1816 and 1821. Can $r$ and $K$ both be positive?\par\smallskip Use $v_j=1/N_j$. The ratio $q=(v_2-v_1)/(v_1-v_0)$ is about 0.938843. Then $(v_1-qv_0)/(1-q)<0$, so $K\approx-3.29$ million. The proposed law fails the sign test.}{\Grafico{shortfit}}{The factors rise from $1.07049$ to $1.07087$. Positive logistic growth below capacity would give falling factors.}
-\BoardNote{Check the growth factors first. Only then carry out the reciprocal fit. Discuss why interpolation alone does not establish a model.}{A ratio between zero and one alone is insufficient.}{The factors rise from $1.07049$ to $1.07087$. Positive logistic growth below capacity would give falling factors.}{Exercise 39, lecture slide 103.}
+\Esempio{\textcolor{azzurro}{\textbf{Exercise 39.}} The Essex registers give 252473, 270270 and 289424 people in 1811, 1816 and 1821. Can a logistic curve with $r,K>0$ pass through all three counts?\par\smallskip Use $v_j=1/N_j$. The ratio $q=(v_2-v_1)/(v_1-v_0)$ is about 0.938843. Then $(v_1-qv_0)/(1-q)<0$, so $K\approx-3.29$ million. The proposed law fails the sign test.}{\Grafico{shortfit}}{The factors rise from $1.07049$ to $1.07087$. Positive logistic growth below capacity would give falling factors.}
+\BoardNote{Check the growth factors first. Only then carry out the reciprocal fit. Discuss why interpolation alone does not establish a model.}{The inequality $0<q<1$ gives $r>0$. The intercept $a=1/K$ needs its own sign check.}{A positive-capacity logistic law with increasing stock has decreasing log growth. The second five-year increase in $\ln N$ would have to be smaller than the first.}{Exercise 39, lecture slide 103.}
 \end{frame}
 
 % SLIDE [index1]
@@ -2208,7 +2175,7 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \VoceIndice{666}{331}{page16}{08}{Existence and uniqueness}{16}
 \VoceIndice{666}{404}{page19}{09}{Picard iteration}{19}
 \end{PaginaACQ}
-\LectureNote{Ask whether uniqueness of one initial value problem can distinguish two different growth laws.}{What can a slope tell us about next year? Both laws start at 150 fish and add 112.5 fish per year at that instant. An independent count later can separate their predictions. Select a title to return to the calculation.}{Module 02, Part I, pages 3–20.}
+\LectureNote{The lake curves share an initial tangent and obey two different laws. Uniqueness compares solutions of a single law. With $y'=t-y$, two solutions starting a unit apart have separation $e^{-t}$.}{Compare slides 18 and 25. For the square-root field the same initial data permit several trajectories. For $y'=y^2$, $y(0)=1$, there is only one trajectory through the datum and it ends at $t=1$.}{Module 02, Part I, pages 3–20.}
 \end{frame}
 
 % SLIDE [index2]
@@ -2235,7 +2202,7 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \VoceIndice{666}{485}{page50}{16}{Growth and target times}{50}
 \VoceIndice{666}{535}{page52}{17}{The lake by separation}{52}
 \end{PaginaACQ}
-\LectureNote{Before any division, have the class list the constant solutions. Check the endpoints of the resulting branch.}{When does separation apply? For y′ = a(t)b(y) integrate only along an interval where division by b(y) is legal. Check its zeros in the original equation first. Select a title to return to the calculation.}{Module 02, Part II, pages 21–54.}
+\LectureNote{For $y'=2t(y-1)$, dividing by $y-1$ loses the equilibrium 1. In the logistic equation, separating variables removes both 0 and $K$. Check these constants before taking logarithms.}{The cooling excess goes from 60 to 15 degrees in two halvings. In the lake the odds go from $1/3$ to $3$ in two triplings. Both calculations reduce to the time taken for a fixed ratio.}{Module 02, Part II, pages 21–54.}
 \end{frame}
 
 % SLIDE [index3]
@@ -2255,7 +2222,7 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \VoceIndice{666}{404}{page72}{09}{A singular coefficient}{72}
 \VoceIndice{666}{477}{page74}{10}{A warming room}{74}
 \end{PaginaACQ}
-\LectureNote{Ask the class to derive the product derivative before writing down the exponential factor.}{Where can we divide by the leading coefficient? Choose an interval on which it is nonzero. Any zero of the coefficient requires a separate check in the unnormalised equation. Select a title to return to the calculation.}{Module 02, Part III, pages 55–76.}
+\LectureNote{For $x^2y'+xy=1$, substituting zero would require $0=1$. For $xy'+y=2x$ the line $y=x$ solves the equation through zero. Check the original equation at a zero of the leading coefficient.}{Compare the colony and the warming room. The gaps $N-300$ and $T-T_a+b/k$ each decay exponentially. The first is relative to a fixed level and the second to a moving reference.}{Module 02, Part III, pages 55–76.}
 \end{frame}
 
 % SLIDE [index4]
@@ -2277,7 +2244,7 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \VoceIndice{666}{477}{page97}{11}{Alternative crowding laws}{97}
 \VoceIndice{666}{550}{page99}{12}{Peak recruitment}{99}
 \end{PaginaACQ}
-\LectureNote{Compare the transformed initial value with the original one. Repeat for the empty lake.}{Why use the power 1 − n? Its derivative contains the factor y to the power −n. Multiplying by that factor turns the nonlinear forcing into a function of the independent variable. Select a title to return to the calculation.}{Module 02, Part IV, pages 77–99.}
+\LectureNote{For $v=y^{1-n}$ the exponent makes $v'$ proportional to $y^{-n}y'$. When $n=-1$, the map $v=y^2$ forgets the sign. When $n=2$, the map $v=1/y$ excludes zero.}{The two lake calculations agree because $v-1$ is the reciprocal of the odds. At $u=1$ the reciprocal equation still has a finite solution, while the odds diverge.}{Module 02, Part IV, pages 77–99.}
 \end{frame}
 
 % SLIDE [index5]
@@ -2293,7 +2260,7 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \VoceIndice{666}{258}{page108}{05}{The threshold}{108}
 \VoceIndice{666}{331}{page110}{06}{From Bernoulli to Riccati}{110}
 \end{PaginaACQ}
-\LectureNote{Decide which counts enter the fit before calculating an error. Ask which stocks can sustain a quota.}{Which column contains observations? Use the register column. The historical formula column contains calculations that must stay separate from the observations. Select a title to return to the calculation.}{Module 02, Part V, pages 100–111.}
+\LectureNote{Three register counts determine the reciprocal fit when the differences and intercept permit it. The five-year fit fails the positive-capacity test. The ten-year fit permits a separate check at each intervening year.}{For $K=10$ and $r=1$ the critical withdrawal is 2.5. At that value a stock of 6 tends to 5. A stock of 4 reaches zero at time 8. The quota alone cannot determine survival.}{Module 02, Part V, pages 100–111.}
 \end{frame}
 
 % SLIDE [index6]
@@ -2304,22 +2271,22 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \begin{PaginaACQ}
 \VoceIndice{51}{185}{page112}{01}{Two laws, one tangent}{112}
 \VoceIndice{51}{242}{page113}{02}{Constructing a slope field}{113}
-\VoceIndice{51}{299}{page114}{03}{A moving zero of the slope}{114}
-\VoceIndice{51}{356}{page115}{04}{When can a solution wait?}{115}
+\VoceIndice{51}{299}{page114}{03}{The minimum of a solution}{114}
+\VoceIndice{51}{356}{page115}{04}{A delayed departure from zero}{115}
 \VoceIndice{51}{413}{page116}{05}{The solution lost by division}{116}
-\VoceIndice{51}{470}{page117}{06}{Which side of the pole?}{117}
+\VoceIndice{51}{470}{page117}{06}{The interval through zero}{117}
 \VoceIndice{51}{527}{page118}{07}{Cooling to a target}{118}
 \VoceIndice{51}{584}{page119}{08}{Salt in a tank}{119}
 \VoceIndice{666}{185}{page120}{09}{Starting at time one}{120}
 \VoceIndice{666}{242}{page121}{10}{Immigration into a colony}{121}
 \VoceIndice{666}{299}{page122}{11}{The leading coefficient vanishes}{122}
-\VoceIndice{666}{356}{page123}{12}{When a square root reaches zero}{123}
+\VoceIndice{666}{356}{page123}{12}{The endpoint of a square-root branch}{123}
 \VoceIndice{666}{413}{page124}{13}{Inverting a fractional power}{124}
 \VoceIndice{666}{470}{page125}{14}{The lake by separation}{125}
 \VoceIndice{666}{527}{page126}{15}{A census one year later}{126}
 \VoceIndice{666}{584}{page127}{16}{Testing the fitted capacity}{127}
 \end{PaginaACQ}
-\LectureNote{Assign each question before revealing its solution. Return to the corresponding lecture slide only after a prediction.}{For a short sequence, use exercises 1, 4, 9, 18, 27 and 35. Close with exercise 39 to test the model assumption. Select a title to return to the calculation.}{Module 02, Part VI, pages 112–127.}
+\LectureNote{Begin with Exercises 1, 4 and 6. The first compares different laws, the second constructs a field, and the third exhibits several solutions for a single datum.}{Follow Exercises 9, 18, 27 and 35 with Exercise 39. In each calculation identify the division, its excluded values and any restriction on the recovered parameter.}{Module 02, Part VI, pages 112–127.}
 \end{frame}
 \renewcommand{\ParteCorrente}{READING GUIDE}\renewcommand{\NomeParte}{Lake}\renewcommand{\IndiceParte}{page3}
 % SLIDE [sources]
@@ -2330,15 +2297,15 @@ The fixed catch becomes a quadratic in the reciprocal. A known equilibrium will 
 \SourceRow{184}{AMM 02}{\href{\SourceCourse}{M. De Corato, introductory equations (earlier English edition)}}{11}{Slide 11}
 \SourceRow{238}{AMM 03}{\href{\LinearCourse}{M. De Corato, linear equations (earlier English edition)}}{58}{Slide 58}
 \SourceRow{292}{AMM 04}{\href{\PowerCourse}{M. De Corato, Bernoulli and Riccati (earlier English edition)}}{77}{Slide 77}
-\SourceRow{346}{1701}{\href{https://www.newtonproject.ox.ac.uk/view/texts/normalised/OTHE00086}{Newton Project, account of the cooling experiment}}{6}{Slide 06}
+\SourceRow{346}{1701}{\href{https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00086}{Newton Project, account of the cooling experiment}}{6}{Slide 06}
 \SourceRow{400}{1838}{\href{\EssexURL}{P.-F. Verhulst, population growth and the Essex table}}{100}{Slide 100}
 \SourceRow{454}{1893}{\href{https://www.numdam.org/item/JMPA_1893_4_9__217_0/}{É. Picard, successive approximations}}{19}{Slide 19}
 \SourceRow{508}{Growth}{\href{\TongURL}{D. Tong, Mathematical Biology, chapter 1}}{52}{Slide 52}
 \SourceRow{562}{Data}{\href{https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones/blob/main/Corso/02/Laboratorio/essex.csv}{Essex registers and published formula values, 1811–1831}}{103}{Slide 103}
 \Scrivi{52}{609}{19.5}{secondario}{Select a title for the reading or a slide number for the example. Further references appear in the teaching notes.}
 \end{PaginaACQ}
-\LectureNote{The lake and colony parameters are illustrative. The Essex counts come from the register column in the historical table.}
-{Use the notes on the corresponding page to distinguish modern derivations from the original historical claims. The AMM links open the earlier English lectures. Their slide numbers differ from those in the current course.}
-{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 1 and \S\S\S2.1--2.2. \href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.}}
+\LectureNote{In the Essex table, mark the 1816 register count, 270,270, and the published prediction, 272,100. Slide 102 gives a third value from a modern fit. The lake and colony examples use illustrative parameters.}
+{The three AMM links open the earlier English edition. A page number on the right opens a slide in this edition. The notes on that slide identify the original source or the modern derivation.}
+{Edwards, Penney and Calvis, \emph{Differential Equations and Boundary Value Problems}, 5th ed., chapter 1 and \S\S2.1--2.2. \href{\TongURL}{D. Tong, \emph{Mathematical Biology}, \S1.1.}}
 \end{frame}
 \end{document}
