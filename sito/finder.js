@@ -30,16 +30,16 @@ window.AMM_FIND=(()=>{
       const n=j+1, num=pad(n), module=s.m;
       const w=window.AMM_WORKBOOK[j], lab=window.AMM_PRACTICALS[j];
       add('meeting',module,n,'Meeting '+num,s.title,'#session/'+n,
-        [['Worksheet','#workbook/'+n],['Experiment','#lab/'+n]],s.blocks.map(b=>b[1]).join(' '),s.question);
+        [['Worksheet','#workbook/'+n],['Experiment','#lab/'+n]],[s.date,...s.blocks.map(b=>b[1])].join(' '),s.question);
       add('practice',module,n,'Worksheet '+num,w.title,'#workbook/'+n,
-        [['Revision','#revision/W'+num]],w.tasks.map(t=>t[0]).join(' '),w.check);
+        [['Revision','#revision/W'+num]],[w.given,...w.tasks.map(t=>t[0])].join(' '),w.check);
       add('practice',module,n,'Experiment '+num,lab.title,'#lab/'+n,
         [['Meeting','#session/'+n]],'lab laboratory',lab.question);
     }
     for(const [id,r] of Object.entries(window.AMM_REVIEW)){
       const n=window.AMM_MEETINGS[r.meeting-1].m, task=window.AMM_TASKS['ABC'.indexOf(id[0])];
       add('practice',n,0,'Question '+id,r.title,'#assessment/'+id[0]+'/'+id[1],
-        [['Revision','#revision/'+id]],task.title+' final written problems assessment');
+        [['Revision','#revision/'+id]],[task.title,task.brief,task.items[Number(id[1])-1][1],'final written problems assessment'].join(' '));
     }
     for(const [id,r] of Object.entries(window.AMM_REVISION_TASKS)){
       const i=id[0]==='W'?Number(id.slice(1)):window.AMM_REVIEW[id].meeting;
@@ -86,14 +86,14 @@ window.AMM_FIND=(()=>{
     const q=raw.trim(), key=normal(q), terms=key.split(' ');
     // A code can lead to different modules and pages in the two editions.
     const topicId=/^[a-z]\d{1,2}\.\d{2}$/i.test(q)?q.toUpperCase():'';
-    const page=q.match(/^(?:(\d+)\s*:\s*)?(\d+)$/);
-    const ex=q.match(/^(?:ex|exercise)\s*(\d+)\s*:\s*(\d+)$/i);
+    const page=q.match(/^(?:(slide|notes?)\s*)?(?:(?:m)?(\d+)\s*:\s*)?(\d+)$/i);
+    const ex=q.match(/^(?:e|ex|exercise)\s*(?:m?(\d+)\s*:\s*)?(\d+)$/i);
     const shortcut=q.match(/^(meeting|session|lab|experiment|worksheet|w|path)\s*0*(\d+)$/i);
     const written=q.match(/^(?:question\s*)?([a-c][1-4])$/i);
-    const revision=q.match(/^revision\s+(W\d\d|[a-c][1-4])$/i);
+    const revision=q.match(/^revision\s+(?:W0*(\d+)|([a-c][1-4]))$/i);
     const target=shortcut?({meeting:'Meeting',session:'Meeting',path:'Path',lab:'Experiment',
       experiment:'Experiment',worksheet:'Worksheet',w:'Worksheet'}[shortcut[1].toLowerCase()]+' '+pad(+shortcut[2])):
-      written?'Question '+written[1].toUpperCase():revision?'Revision '+revision[1].toUpperCase():'';
+      written?'Question '+written[1].toUpperCase():revision?'Revision '+(revision[1]?'W'+pad(+revision[1]):revision[2].toUpperCase()):'';
     if(q&&!key)return [];
     const scores=[];
     for(const r of index){
@@ -108,8 +108,8 @@ window.AMM_FIND=(()=>{
       }else if(target){
         if(r.code!==target)continue;
       }else if(ex||page){
-        const [,m,p]=ex||page;
-        const want=ex||kind==='exercise'?'exercise':'slide';
+        const [,m,p]=ex||page.slice(1);
+        const want=ex||(kind==='exercise'&&!page[1])?'exercise':'slide';
         if(r.kind!==want && !(want==='slide'&&r.kind==='earlier'))continue;
         if(r.num!==Number(p)||m&&!r.ids.includes(Number(m)))continue;
       }else{
@@ -119,7 +119,13 @@ window.AMM_FIND=(()=>{
         if(r.kind==='path'&&r.body.includes(key))rank=Math.min(rank,1);
       }
       if(r.kind==='earlier')rank+=10;
-      scores.push({r,rank});
+      // A notes shortcut reverses the two destinations only for this query.
+      if(page && /^notes?$/i.test(page[1])){
+        const notes=r.more.find(([label])=>label==='Notes');
+        if(!notes)continue;
+        const more=r.more.map(pair=>pair===notes?['Slide '+r.num,r.href]:pair);
+        scores.push({r:{...r,code:r.code.replace('Slide ','Notes '),href:notes[1],more},rank});
+      }else scores.push({r,rank});
     }
     return scores.sort((a,b)=>a.rank-b.rank).map(x=>x.r);
   }
@@ -170,8 +176,29 @@ window.AMM_FIND=(()=>{
         results.append(more);
       }
     }
+    function editions(){
+      const notice=select('editions');
+      const code=input.value.trim().toUpperCase();
+      notice.hidden=true;
+      notice.textContent='';
+      if(!/^[A-Z]\d{1,2}\.\d{2}$/.test(code))return;
+      const all=find(code);
+      const groups=['slide','earlier'].map(k=>all.filter(r=>r.kind===k));
+      if(groups.some(g=>!g.length))return;
+      notice.hidden=false;
+      notice.textContent=groups.map((g,i)=>
+        (i?'Earlier':'Current')+' M'+pad(g[0].ids[0])+' · '+(g.length>1?'pp. ':'p. ')+
+        g[0].num+(g.length>1?'–'+g[g.length-1].num:'')).join('  /  ');
+      if(hits.length!==all.length){
+        const both=element('button','Show both editions');
+        both.type='button';
+        both.onclick=()=>{scope.value='all';unit.value='0';search();input.focus()};
+        notice.append(' ',both);
+      }
+    }
     function search(){
       hits=find(input.value,scope.value,Number(unit.value));
+      editions();
       results.replaceChildren();
       results.scrollTop=0;
       limit=0;
@@ -207,6 +234,11 @@ window.AMM_FIND=(()=>{
     };
     results.onkeydown=e=>{
       if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+      if(e.key==='ArrowUp'&&e.target.matches('.find-more')){
+        e.preventDefault();
+        e.target.previousElementSibling.querySelector('.find-main').focus();
+        return;
+      }
       const row=e.target.closest('.find-row');
       if(!row)return;
       const other=e.key==='ArrowDown'?row.nextElementSibling:row.previousElementSibling;

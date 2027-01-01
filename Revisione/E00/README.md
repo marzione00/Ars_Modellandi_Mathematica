@@ -59,7 +59,7 @@ Use the [severity definitions](../00_Editorial_standards.md), [notation](../01_N
 | [E12 checked](../E12/README.md) | M08 pp. 21–34 and the guide | E08 removed a repeated instruction from 14 notes. Recheck the [four predictions](../Confronti/inverse.md) in exports under [Q02](../questions.md). |
 | [E12 checked](../E12/README.md) | M08 pp. 59–60, Exercise 29 and laboratory output | Identify the sampling interval and distinguish sums of errors from errors at one observation. |
 | [E13 checked](../E13/README.md) | Meetings 1–15 and the eight handouts | Solve each sheet from its printed data. Check variants and marking instructions against the matching web task. |
-| E14 | Navigation, search, study paths and exported material | Review the 24 original instances of “Select a title to revisit the calculation.” in M07–M10. E07–E10 replaced all 24. Check their public destinations again. Put navigation where it is needed and supply a mathematical check where a note is empty. |
+| [E14 checked](../E14/README.md) | Navigation, search, study paths and exported material | Review the 24 original instances of “Select a title to revisit the calculation.” in M07–M10. E07–E10 replaced all 24. Check their public destinations again. Put navigation where it is needed and supply a mathematical check where a note is empty. |
 | E15 | Earlier lectures, historical page mappings and source links | Resolve the outstanding source questions separately. Keep the evidence for different editions distinct. |
 | E16 | Course in teaching order | Recheck every open issue against a named edition, compare the released archive, and verify the deployed links. |
 

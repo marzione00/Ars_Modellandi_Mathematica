@@ -6,17 +6,34 @@ const problem=(n,solutions=false)=>docPath(solutions?'AMM_09_Solutions':'AMM_09_
 function link(text,href){const a=document.createElement('a');a.textContent=text;a.href=href;return a}
 const sectionNames=[...document.querySelectorAll('#route .steps span')].map(e=>e.textContent);
 let active=topics[0],mode='All';
+function exerciseNumber(){
+ const input=byId('search').value.trim().match(/^(?:e|ex|exercise)\s*(\d+)$/i);
+ return input?Number(input[1]):null;
+}
 function list(){
- const q=byId('search').value.toLowerCase().trim();
- const numbered=/^exercise\s+(\d+)$/.exec(q);
+ const q=byId('search').value.toLowerCase().trim(), number=exerciseNumber();
  return topics.filter(t=>(
    mode==='All'||mode===t.tag)
-   &&(numbered?t.exercise===Number(numbered[1]):[t.title,t.id,t.tag,sectionNames[t.group-1],"Exercise "+t.exercise,t.question].join(' ').toLowerCase().includes(q)));
+   &&(number!==null?number>0&&t.exercise===number:[t.title,t.id,t.tag,sectionNames[t.group-1],t.exercise?"Exercise "+t.exercise:"",t.question].join(' ').toLowerCase().includes(q)));
 }
 function refresh(){
  const items=list(), box=byId('catalogue');
  box.replaceChildren();
- byId('count').textContent=items.length+' of '+topics.length+' topics · Select a row to open the question.';
+ const number=exerciseNumber(), direct=byId('exercise-links');
+ direct.replaceChildren();
+ const inBook=number>0&&number<=40;
+ if(inBook){
+  const row=document.createElement('nav');
+  row.className='small';
+  row.setAttribute('aria-label','Exercise in the practice book');
+  row.append(link('Exercise '+number,problem(number)),link('Solution '+number,problem(number,true)));
+  direct.append(row);
+ }
+ const count=items.length+' of '+topics.length+' topics';
+ byId('count').textContent=items.length?count+' · Select a row to open the question.':
+   number!==null&&!inBook?'Use an exercise number from 1 to 40.':
+   inBook?'No related study topic under these filters. The exercise and solution are available above.':
+   'No matching topics. Try another term or select All.';
  items.forEach(t=>{
   const a=link('',route(t));a.className='row';
   for(const [name,value] of [['b',t.id],['span',t.title],['small',t.tag],['em',t.range]]){
@@ -39,7 +56,7 @@ function problemFigure(){
 }
 byId('reveal').addEventListener('toggle',problemFigure);
 function show(scroll){
- const key=location.hash.replace('#lezione/','');
+ const key=location.hash.replace('#lezione/','').toUpperCase();
  if(location.hash && !location.hash.startsWith('#lezione/') && !location.hash.startsWith('#modulo/') && byId('question').textContent)return;
  active=topics.find(t=>t.id===key)||topics[0];
  const t=active;
@@ -53,7 +70,10 @@ function show(scroll){
  if(t.exercise)nav.append(link('Exercise '+t.exercise,problem(t.exercise)),link('Solution',problem(t.exercise,true)));
  refresh();
  if(scroll&&location.hash==='#modulo/9')window.scrollTo(0,0);
- else if(scroll&&location.hash.startsWith('#lezione/'))byId('study').scrollIntoView();
+ else if(scroll&&location.hash.startsWith('#lezione/')){
+  byId('study').focus({preventScroll:true});
+  byId('study').scrollIntoView();
+ }
 }
 byId('search').addEventListener('input',refresh);
 document.querySelectorAll('button[data-mode]').forEach(b=>b.onclick=()=>{

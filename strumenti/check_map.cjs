@@ -37,6 +37,10 @@ for(const m of map.modules){
     assert.equal(s.href,target);
     assert.equal(find(n+':'+s.num)[0].href,target);
     assert.equal(s.more[0][1],target.replace('_en.','_notes_en.'));
+    const notes=find('notes '+n+':'+s.num)[0];
+    assert.equal(notes.href,s.more[0][1]);
+    assert.deepEqual(notes.more[0],['Slide '+s.num,target]);
+    assert.equal(find('slide '+n+':'+s.num)[0].href,target);
   }
   for(const t of m.topics){
     const row=topics.find(r=>r.num===t.page);
@@ -50,6 +54,7 @@ for(const m of map.modules){
     assert.equal(ex.href,prefix+'_Practice'+suffix);
     assert.equal(ex.more.at(-1)[1],prefix+'_Solutions'+suffix);
     assert.deepEqual(find('ex '+n+':'+ex.num),[ex]);
+    assert.deepEqual(find('E'+ex.num,'all',n),[ex]);
   }
 }
 // A shared topic code can point to different pages and even different modules.
@@ -72,6 +77,9 @@ for(const m of window.CORSO.modules){
   }
   for(const r of find('','earlier',m.id)){
     assert(r.more.some(([label,url])=>label==='Notes' && url===m.notes+'#page='+r.num));
+    const notes=find('notes '+m.id+':'+r.num,'earlier')[0];
+    assert.equal(notes.href,m.notes+'#page='+r.num);
+    assert.deepEqual(notes.more.find(([label])=>label==='Slide '+r.num),['Slide '+r.num,r.href]);
   }
 }
 assert.equal(shared,235);
