@@ -36,6 +36,8 @@ Lecture 12, pp. 18–20 uses weeks, capacity 100 and an initial fraction of 0.2.
 
 Slide 67 quotes the original forecast 79.997560. Substitution of the printed six-decimal coefficients gives 79.997573. The original unrounded vector is unavailable. The exact stock is 80. The script reports all three figures. It then changes just the second bias from −0.794959 to −0.7949594. Both round to the same six decimals. The modified prediction is 79.997541. The forecast printed in Lecture 12 falls between the two calculated values. The network varies continuously with the bias, so rounding can account for the difference. This check cannot identify the original coefficients or establish how the solver stopped.
 
+The complete course provides a second check. Take the seven coefficients in the weekly PINN row of [Module 10](../../10/Laboratorio/runs.csv). All seven round to the figures on p. 19 of Lecture 12. Evaluating them here gives 79.99756028 at week four. The loss is 3.22535 × 10⁻¹² to the reported precision. This reproduces the forward calculation. Module 08 also estimates the rate from data and reports a different week-four prediction of 79.99737434.
+
 ## Check the scores before fitting
 
 At year two the hand network gives a fraction of 0.5 and a slope of 0.15 per year. The equation requires 0.25 at that height. This particular residual of −0.10 is a hand check outside both grids. At the twenty training dates the mean square is 0.00620349. The initial penalty is 0.00118297. The constrained fit eliminates the initial row entirely.

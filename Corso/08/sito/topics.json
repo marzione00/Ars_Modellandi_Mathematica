@@ -8,8 +8,8 @@
     "figure": 3,
     "tag": "Worked example",
     "exercise": 1,
-    "question": "What changes when the annual rate becomes unknown?",
-    "answer": "A forward calculation uses the rate to predict stocks. In the inverse problem the recorded stocks constrain the rate. Both calculations assume capacity 600.",
+    "question": "Which measurements can help estimate the rate in a lake with capacity 600 and initial stock 150?",
+    "answer": "Every rate gives 150 fish at year zero. Each later count determines a rate under the exact law. Comparing those rates tests whether the three readings agree.",
     "keys": [
       "s01",
       "s02"
@@ -42,8 +42,8 @@
     "figure": 8,
     "tag": "Core",
     "exercise": 3,
-    "question": "Why does a logistic trajectory give a straight line in log odds?",
-    "answer": "The derivative of the log odds divides the fractional slope by p(1−p). The logistic law leaves the constant coefficient r.",
+    "question": "Why do log odds grow linearly along an interior logistic trajectory?",
+    "answer": "Write the occupied fraction as p. Differentiating ln p − ln(1−p) gives p′/[p(1−p)]. Substituting p′ = rp(1−p) gives r.",
     "keys": [
       "s05",
       "s06"
@@ -76,8 +76,8 @@
     "figure": 12,
     "tag": "Worked example",
     "exercise": 5,
-    "question": "What replaces the factor two if the readings are taken five weeks apart?",
-    "answer": "Divide the difference of the two log odds by five. The result is a rate per week.",
+    "question": "How do two interior counts five weeks apart determine the weekly rate at a known capacity?",
+    "answer": "Convert each count to log odds. Subtract the earlier value from the later one and divide by five.",
     "keys": [
       "s09",
       "s10"
@@ -93,8 +93,8 @@
     "figure": 14,
     "tag": "Core",
     "exercise": 6,
-    "question": "Which starting stocks make every coefficient observationally equivalent?",
-    "answer": "An empty habitat and a population at capacity remain constant under every rate. No later census on either trajectory can identify that coefficient.",
+    "question": "Which initial populations give the same trajectory for every rate?",
+    "answer": "An empty habitat stays empty. A population at capacity stays there. The factor N(1−N/K) vanishes in both cases.",
     "keys": [
       "s11",
       "s12"
@@ -195,8 +195,8 @@
     "figure": 25,
     "tag": "Worked example",
     "exercise": 12,
-    "question": "How can the outer dates predict the middle count without the initial stock?",
-    "answer": "Take the geometric mean of the outer odds and convert it to a count. The result is 421.79 fish, about 10.21 below the observed count.",
+    "question": "Why do the two log-odds fits using years one and three predict different stocks at year two?",
+    "answer": "The line through the two readings gives 421.79 fish and implies 149.64 at year zero. Fixing the initial stock at 150 and fitting the slope by least squares gives 421.87 fish.",
     "keys": [
       "s23",
       "s24"
@@ -212,8 +212,8 @@
     "figure": 27,
     "tag": "Core",
     "exercise": 13,
-    "question": "What rate minimises the squared log-odds errors at a fixed intercept?",
-    "answer": "Divide the sum of time times log-odds change by the sum of squared times. The result is 0.992159 per year.",
+    "question": "How do the three counts determine a common slope when the initial stock is 150?",
+    "answer": "Let zᵢ be the change in log odds since year zero. The least-squares slope is (z₁ + 2z₂ + 3z₃)/14, or 0.992159 per year.",
     "keys": [
       "s25",
       "s26"
@@ -246,8 +246,8 @@
     "figure": 31,
     "tag": "Worked example",
     "exercise": 15,
-    "question": "How sensitive is the second estimate to a one-fish change?",
-    "answer": "Near 432 fish a one-fish increase raises the rate by about 0.00413 per year to first order.",
+    "question": "How does one extra fish at year two affect the estimate from years zero and two?",
+    "answer": "At 432 fish the derivative is 600/(2 × 432 × 168), about 0.00413 per year per fish. Compare the estimates at 431 and 433.",
     "keys": [
       "s29",
       "s30"
@@ -274,7 +274,7 @@
   {
     "id": "I8.17",
     "group": 3,
-    "title": "Forward calibration",
+    "title": "The forward fit",
     "page": 35,
     "end": 36,
     "figure": 36,
@@ -297,8 +297,8 @@
     "figure": 37,
     "tag": "Core",
     "exercise": 18,
-    "question": "Which entry of the calculation receives the unknown growth coefficient?",
-    "answer": "The coefficient multiplies the growth factor in the equation residual. The ten network parameters determine the curve and its derivative.",
+    "question": "Where does the unknown rate enter the joint objective?",
+    "answer": "It multiplies g(1−g) in the slope residual g′ − rg(1−g). The ten other coefficients determine the predicted fraction g and its derivative.",
     "keys": [
       "s35",
       "s36"
@@ -314,8 +314,8 @@
     "figure": 40,
     "tag": "Core",
     "exercise": 19,
-    "question": "Which information does each term supply?",
-    "answer": "Twenty slope tests enforce the law approximately. The initial term anchors the stock at the start. Three later discrepancies compare predicted and recorded heights.",
+    "question": "How many discrepancies enter the joint fit and what does each group measure?",
+    "answer": "Twenty compare slopes with the growth law. One compares the initial fraction with 0.25. Three compare fitted fractions with census counts divided by 600.",
     "keys": [
       "s37",
       "s38"
@@ -348,8 +348,8 @@
     "figure": 44,
     "tag": "Extension",
     "exercise": 21,
-    "question": "How can a fixed trial curve determine a best rate?",
-    "answer": "Project the vector of slopes onto the vector of growth factors. Divide their inner product by the squared length of the growth factors if that length is positive.",
+    "question": "For a fixed curve, when does the sum of squared slope errors determine a unique rate?",
+    "answer": "Let b collect the sampled growth factors and v the slopes. If b·b is positive, the minimiser is (b·v)/(b·b), clipped to the allowed interval. If b vanishes, every allowed rate has the same cost.",
     "keys": [
       "s41",
       "s42"
@@ -365,8 +365,8 @@
     "figure": 46,
     "tag": "Worked example",
     "exercise": 22,
-    "question": "How do two unequal growth factors affect the projected rate?",
-    "answer": "Each local rate is weighted by the square of its growth factor. An equilibrium observation contributes zero weight.",
+    "question": "Why does the projection give more weight to the second of the two slopes?",
+    "answer": "The growth factors are 0.16 and 0.25. Squaring gives weights proportional to 0.0256 and 0.0625. The second local rate therefore has about 2.44 times the weight of the first.",
     "keys": [
       "s43",
       "s44"
@@ -382,8 +382,8 @@
     "figure": 48,
     "tag": "Core",
     "exercise": 23,
-    "question": "How are positive rates enforced in the two experiments?",
-    "answer": "The weekly example uses the exponential of a parameter. The annual experiment bounds the rate directly between 0.1 and 2 per year.",
+    "question": "How do the two experiments restrict the growth rate?",
+    "answer": "The weekly fit sets r = exp(ρ) with ρ between −6 and 6. The annual fit bounds r directly between 0.1 and 2 per year.",
     "keys": [
       "s45",
       "s46"
@@ -399,8 +399,8 @@
     "figure": 50,
     "tag": "Worked example",
     "exercise": 24,
-    "question": "What annual coefficient follows from the joint fit?",
-    "answer": "The smallest training loss occurs at seed 23. Its rate is about 1.000949 per year. The fixed-curve projection agrees to eight decimal places.",
+    "question": "Which of the five joint fits has the lowest training loss?",
+    "answer": "Seed 23 gives a rate of 1.00094909 per year. Projecting the slopes of that fitted curve onto its growth factors reproduces the rate to eight decimal places.",
     "keys": [
       "s47",
       "s48"
@@ -417,7 +417,7 @@
     "tag": "Worked example",
     "exercise": 25,
     "question": "How large is the rate error against the synthetic reference?",
-    "answer": "The generating rate is one per year. The joint estimate is higher by about 0.000949 per year, a relative error of about 0.095 percent.",
+    "answer": "The generating rate is one per year. The joint estimate is higher by about 0.000949 per year, a relative error of about 0.095 per cent.",
     "keys": [
       "s49",
       "s50"
@@ -444,14 +444,14 @@
   {
     "id": "I8.27",
     "group": 4,
-    "title": "Fresh dates",
+    "title": "Reserved dates",
     "page": 55,
     "end": 56,
     "figure": 55,
     "tag": "Core",
     "exercise": 27,
-    "question": "Where does the selected fit have the largest sampled stock discrepancy?",
-    "answer": "The maximum absolute discrepancy from the generating trajectory on 400 separate dates is about 1.35928 fish at year 1.985.",
+    "question": "At which reserved date is the absolute stock error largest?",
+    "answer": "At year 1.985 it reaches 1.35928 fish. This maximum refers to the 400 sampled dates. The largest error over the continuous interval could be larger.",
     "keys": [
       "s53",
       "s54"
@@ -467,8 +467,8 @@
     "figure": 57,
     "tag": "Extension",
     "exercise": 28,
-    "question": "How is the residual on the new dates computed?",
-    "answer": "Use the trained curve, its analytical derivative and the recovered rate. The root mean square discrepancy is about 0.003088 per year.",
+    "question": "Where does the fitted curve depart most from the prescribed slope on the check grid?",
+    "answer": "At year 2.555 the absolute value of g′ − rg(1−g) reaches 0.005914 per year. The RMS over all 400 dates is 0.003088 per year.",
     "keys": [
       "s55",
       "s56"
@@ -484,8 +484,8 @@
     "figure": 60,
     "tag": "Worked example",
     "exercise": 29,
-    "question": "Why compare the network with an exact solution at its fitted rate?",
-    "answer": "This separates error in representing the curve from the effect of using a slightly different coefficient. The two signed terms add to the stock error.",
+    "question": "Why evaluate the exact solution at the fitted rate as well as at the generating rate?",
+    "answer": "Subtract the exact stock at the fitted rate from the network prediction. Then add the difference between the two exact stocks at that date. These two signed terms give the total stock error.",
     "keys": [
       "s57",
       "s58"
@@ -495,14 +495,14 @@
   {
     "id": "I8.30",
     "group": 4,
-    "title": "Forecast intervals",
+    "title": "Beyond the last count",
     "page": 61,
     "end": 62,
     "figure": 61,
     "tag": "Extension",
     "exercise": 30,
-    "question": "Why are years 3.5 and 6 different tests?",
-    "answer": "Both dates follow the last count. Year 3.5 lies inside the four-year interval of equation tests. Year six lies outside it.",
+    "question": "How does a prediction at year 3.5 differ from one at year six in the full fit?",
+    "answer": "Both dates follow the last count. Year 3.5 lies within the interval used for slope tests. Year six requires extrapolation beyond that interval.",
     "keys": [
       "s59",
       "s60"
@@ -518,8 +518,8 @@
     "figure": 65,
     "tag": "Worked example",
     "exercise": 31,
-    "question": "Which omission produces the largest absolute discrepancy at the omitted date?",
-    "answer": "Removing year two gives a forecast of 421.75 against 432 recorded fish. The discrepancy is about −10.25 fish.",
+    "question": "Which omission gives the largest absolute prediction error against the omitted count?",
+    "answer": "With year two withheld, the network interpolates 421.75 fish between years one and three. The count was 432, so the signed error is about −10.25 fish.",
     "keys": [
       "s61",
       "s62",
@@ -536,8 +536,8 @@
     "figure": 67,
     "tag": "Extension",
     "exercise": 32,
-    "question": "Do five starting networks give a confidence interval for the rate?",
-    "answer": "They show the effect of changing starting coefficients with the data fixed. A statistical interval needs an observation model and an uncertainty calculation.",
+    "question": "What do the five starting networks tell us about the fitted rate?",
+    "answer": "Their range measures the variation across five starts with the same observations. To construct a confidence interval we would also need a model for the observations.",
     "keys": [
       "s64",
       "s65"
@@ -570,8 +570,8 @@
     "figure": 70,
     "tag": "Extension",
     "exercise": 34,
-    "question": "How must the rate change as the proposed annual capacity increases?",
-    "answer": "For the same initial stock and year-two count, a larger capacity requires a smaller rate. Every capacity above 432 has a compatible positive rate without an upper bound on the search.",
+    "question": "Why does the inferred rate fall as the annual capacity increases?",
+    "answer": "At a given stock a larger capacity increases the available fraction 1−N/K. A smaller rate can then carry the population from 150 to 432 in the same two years.",
     "keys": [
       "s68",
       "s69"
@@ -581,7 +581,7 @@
   {
     "id": "I8.35",
     "group": 5,
-    "title": "A third annual reading",
+    "title": "Three annual capacities",
     "page": 72,
     "end": 73,
     "figure": 73,
@@ -655,8 +655,8 @@
     "figure": 81,
     "tag": "History",
     "exercise": 39,
-    "question": "Can the 1831 reading validate the ten-year fit as a forecast?",
-    "answer": "The estimate already uses 1831. Eighteen unused annual entries test interpolation, and none extends past the last fitting date.",
+    "question": "Can the 1831 count test a forecast from the ten-year fit?",
+    "answer": "The counts for 1811, 1821 and 1831 determine the fitted curve. All 18 unused dates test interpolation. A forecast test would require a later observation.",
     "keys": [
       "s78",
       "s79"
@@ -689,8 +689,8 @@
     "figure": 84,
     "tag": "Problem class",
     "exercise": 3,
-    "question": "What happens to the derivative when log odds are differentiated?",
-    "answer": "The two terms are p′/p and p′/(1−p). Their sum reduces to r on an interior logistic trajectory.",
+    "question": "How does differentiating ln p − ln(1−p) recover the growth rate?",
+    "answer": "The two terms are p′/p and p′/(1−p). For 0 < p < 1 they sum to p′/[p(1−p)], which equals r under the logistic law.",
     "keys": [
       "e3"
     ],
@@ -715,14 +715,14 @@
   {
     "id": "E8.07",
     "group": 6,
-    "title": "Two missing individuals",
+    "title": "A revised week-two count",
     "page": 86,
     "end": 86,
     "figure": 86,
     "tag": "Problem class",
     "exercise": 7,
-    "question": "What happens if the week-two count was 48 instead of 50?",
-    "answer": "The rate becomes one half of ln(48/13). The forecast is about 77.32 individuals at week four.",
+    "question": "At capacity 100 a population starts at 20 and reaches 48 at week two. What stock does the model predict at week four?",
+    "answer": "The odds multiply by 48/13 in two weeks, giving a rate of ½ ln(48/13) per week. The week-four forecast is about 77.32 individuals.",
     "keys": [
       "e7"
     ],
@@ -737,8 +737,8 @@
     "figure": 87,
     "tag": "Problem class",
     "exercise": 8,
-    "question": "At which of 5, 50 and 95 does a count error have the smallest local effect on log odds?",
-    "answer": "At 50 the derivative is 0.04. It is about 0.2105 at each of the other counts.",
+    "question": "At capacity 100, which of the counts 5, 50 and 95 gives the smallest local sensitivity of log odds to the count?",
+    "answer": "At 50 the derivative is 0.04 per individual. It is about 0.2105 at each of the other counts.",
     "keys": [
       "e8"
     ],
@@ -769,8 +769,8 @@
     "figure": 89,
     "tag": "Problem class",
     "exercise": 12,
-    "question": "What middle stock follows from the odds at 282 and 518 fish?",
-    "answer": "At capacity 600 the geometric mean of the two odds is about 2.36684. It converts to about 421.79 fish.",
+    "question": "At capacity 600, what year-two stock follows from a line through the log odds for 282 fish at year one and 518 at year three?",
+    "answer": "The geometric mean of the outer odds is about 2.36684. Multiplying the corresponding fraction by 600 gives 421.79 fish.",
     "keys": [
       "e12"
     ],
@@ -779,7 +779,7 @@
   {
     "id": "E8.16",
     "group": 6,
-    "title": "Precision weights",
+    "title": "Weighting by variance",
     "page": 90,
     "end": 90,
     "figure": 90,
@@ -801,8 +801,8 @@
     "figure": 91,
     "tag": "Problem class",
     "exercise": 18,
-    "question": "At half capacity the derivative in scaled time is 0.4. What physical rate gives this slope?",
-    "answer": "The annual slope is 0.2. Dividing by the growth factor of 0.25 gives 0.8 per year.",
+    "question": "At half capacity the derivative with respect to s = t/2 − 1 is 0.4. What growth rate matches this slope?",
+    "answer": "The fractional slope per year is 0.4/2 = 0.2. Dividing by 0.25 gives 0.8 per year. Omitting the factor ½ doubles the inferred rate.",
     "keys": [
       "e18"
     ],
@@ -817,8 +817,8 @@
     "figure": 92,
     "tag": "Problem class",
     "exercise": 20,
-    "question": "What is the data contribution if only year two misses by six fish?",
-    "answer": "The squared fractional error is 0.0001. Dividing by three gives about 0.00003333.",
+    "question": "A trial at capacity 600 predicts 426 fish against 432 at year two and matches the other two counts. What is the data term?",
+    "answer": "The fractional discrepancy is −0.01 and the corresponding entry is −0.01/√3. Squaring gives a data term of about 0.00003333.",
     "keys": [
       "e20"
     ],
@@ -833,8 +833,8 @@
     "figure": 93,
     "tag": "Problem class",
     "exercise": 22,
-    "question": "How do growth factors 0.16 and 0.25 combine with slopes 0.12 and 0.25?",
-    "answer": "The projection divides 0.0817 by 0.0881. The fitted rate is approximately 0.92736.",
+    "question": "What rate best fits growth factors 0.16 and 0.25 with fractional slopes 0.12 and 0.25 per year?",
+    "answer": "The ratio 0.0817/0.0881 gives about 0.92736 per year. The arithmetic mean of the local rates is 0.875 per year. The larger growth factor carries more weight in the projection.",
     "keys": [
       "e22"
     ],
@@ -843,14 +843,14 @@
   {
     "id": "E8.25",
     "group": 6,
-    "title": "Opening the reference",
+    "title": "Two differences at year two",
     "page": 94,
     "end": 94,
     "figure": 94,
     "tag": "Problem class",
     "exercise": 25,
-    "question": "How does the year-two fitted stock compare with the reading and the reference?",
-    "answer": "It falls 3.90102 fish below the observation and lies 1.35822 above the generating stock.",
+    "question": "At year two the observation is 432, the reference is 426.740757 and the prediction is 428.098980 fish. What are the two signed discrepancies?",
+    "answer": "Observation minus reference is +5.259243 fish. Prediction minus observation is −3.901020 fish. The sum is the prediction error against the reference.",
     "keys": [
       "e25"
     ],
@@ -865,8 +865,8 @@
     "figure": 95,
     "tag": "Problem class",
     "exercise": 28,
-    "question": "Convert the RMS fractional residual of 0.0030878655 per year to fish per year.",
-    "answer": "Multiplying by 600 gives about 1.85272 fish per year. The rate still has a time unit.",
+    "question": "At capacity 600, what does an RMS fractional residual of 0.0030878655 per year correspond to in fish per year?",
+    "answer": "Multiplication by 600 gives about 1.85272 fish per year. The RMS stock error has units of fish, so the two quantities measure different discrepancies.",
     "keys": [
       "e28"
     ],
@@ -881,8 +881,8 @@
     "figure": 96,
     "tag": "Problem class",
     "exercise": 29,
-    "question": "What are the two parts of the year-two stock error?",
-    "answer": "The network differs from the exact fitted-rate solution by 1.124408 fish. The rate change contributes another 0.233815 fish.",
+    "question": "How do the printed year-two stocks 428.098980, 426.974572 and 426.740757 split the error?",
+    "answer": "The curve contributes +1.124408 fish and the rate contributes +0.233815, a total of +1.358223 fish. Subtraction before rounding gives +1.358224 to six decimal places.",
     "keys": [
       "e29"
     ],
@@ -897,8 +897,8 @@
     "figure": 97,
     "tag": "Problem class",
     "exercise": 31,
-    "question": "Which two comparisons can we make with the middle census withheld?",
-    "answer": "The forecast lies 10.24969 fish below the recorded count and 4.990447 below the generating stock.",
+    "question": "With year two withheld the network predicts 421.750310 fish. How does this compare with 432 recorded and 426.740757 on the generating curve?",
+    "answer": "The interpolated stock lies 10.249690 fish below the count and 4.990447 below the reference. Only the first comparison uses the withheld observation.",
     "keys": [
       "e31"
     ],
@@ -929,8 +929,8 @@
     "figure": 99,
     "tag": "Problem class",
     "exercise": 38,
-    "question": "What is unusual about the first two five-year Essex multipliers?",
-    "answer": "They increase slightly from about 1.07049 to 1.07087. Positive logistic growth below a finite capacity would give a decrease.",
+    "question": "For the Essex counts 252473, 270270 and 289424, do the five-year multipliers decrease?",
+    "answer": "They increase from about 1.07049 to 1.07087. Under positive logistic growth below a finite capacity the relative growth rate falls as stock rises, so the multipliers must decrease.",
     "keys": [
       "e38"
     ],

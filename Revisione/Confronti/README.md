@@ -1,0 +1,45 @@
+# Checks between modules
+
+Run the scripts below from the repository root. They read the current files without changing any fit. An optional directory argument selects a staged Pages tree. The [open questions](../questions.md) include the corresponding historical sources and the remaining work for the whole course.
+
+## Q01 · Which number is subtracted?
+
+The portal told students to negate the error from Module 06 before comparing it with the CSV. Slides 35–37 and the final column in [lake.csv](../../Corso/06/Laboratorio/lake.csv) already use computed minus exact. The instruction reversed the sign twice. The original Lecture 11 uses a different local convention on its own page 13.
+
+Take the linear model $N'=120-0.4N$ from 100. The Euler value at step $j$ is $300-200(1-0.4h)^j$. The exact value at the same date is $300-200e^{-0.4jh}$. Two steps of one year give 228 against 210.13420718, an error of **+17.86579282 fish**. Two steps of four years also give 228. The exact stock at year eight is 291.84755920, so the error is **−63.84755920 fish**.
+
+[Check the four pages and the 23 records](check_transitions.py) with `python3 Revisione/Confronti/check_transitions.py`. Install Playwright and its Chromium browser first or point `CHROMIUM` to a local executable. The same test checks Q04.
+
+## Q02 · Predict before opening the count
+
+[Four estimates at year two](inverse.md) separates interpolation, two choices of least-squares objective and a network prediction. Run `python3 Revisione/Confronti/check_inverse.py` with Python and Node.js. The test compares the guide and the actual classroom control with independent calculations.
+
+## Q04 · The sign in the last gate
+
+[Try the phase comparison](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#interference). Starting from the equal pair and inserting a relative phase gives $(1,e^{i\phi})/\sqrt{2}$. The lower rows of the two final gates take a difference or a sum. Multiplying both entries by a common phase leaves every probability in this table unchanged.
+
+| Probability of one | 0° | 90° | 180° | 270° |
+| --- | ---: | ---: | ---: | ---: |
+| M09 p. 65, final Hadamard | 0 | 1/2 | 1 | 1/2 |
+| M10 p. 19, final rotation about y through 90° | 1 | 1/2 | 0 | 1/2 |
+| Intermediate computational measurement, result ignored, either gate | 1/2 | 1/2 | 1/2 | 1/2 |
+
+M01 p. 105 starts with **output zero**. Its sum of amplitudes gives the same probability as output one of the second circuit here. On M09 p. 78 a single rotation through 60° gives a lower amplitude of 1/2. Squaring before multiplying by 600 gives 150 fish. The sign of a real amplitude and the sign of a stock error describe different quantities.
+
+The browser test checks the portal with and without the intermediate measurement, the 25 rows in the phase table, 525 partial measurement settings in meeting 14, and all 361 integer angles in each of M09 and M10. The last comparison also checks the derivative with respect to phase in radians.
+
+## Weeks and years in M07, M08 and M10
+
+Run `python3 Revisione/Confronti/check_clocks.py` to evaluate the [M10 coefficients](../../Corso/10/Laboratorio/runs.csv) using the [M07 network](../../Corso/07/Laboratorio/pinn.py). All seven weekly coefficients round to their printed values on Lecture 12 p. 19. The loss is $3.22535\times10^{-12}$ to the printed precision. The first-week fraction, week-four slope residual and peak error at 121 dates also agree at the quoted precision.
+
+| Calculation | Supplied information | Predicted stock at week four |
+| --- | --- | ---: |
+| Analytic solution | 20 initially, capacity 100, weekly rate ln 2 | 80 |
+| Forward network with printed coefficients | Seven rounded numbers from Lecture 12 p. 19 | 79.99757256 |
+| Forward network with the M10 archive | Thirteen slope checks through week three and an initial penalty | 79.99756028 |
+| Inverse network reported in Lecture 13 pp. 17–18 | Also fit the week-two count of 50 and estimate the rate | 79.99737434 |
+| Independent inverse run | Same objective with the numerical choices below | 79.99737706 |
+
+The M10 record reproduces the forward forecast to the precision of Lecture 12. This agreement establishes a reproducible example. It cannot identify the original solver history. The inverse run is a separate calculation. With NumPy 2.3.5 and SciPy 1.17.0, add `--inverse` to start at a rate of 0.45 per week, fit its logarithm with the seven coefficients, use bounds of ±6 and stopping tolerances of $10^{-12}$. The run reached the chosen limit of 5,000 reported evaluations. Its rate rounds to 0.6931471816 per week. Its fourth-week prediction exceeds the printed inverse prediction by about 0.00000272 individuals.
+
+The annual comparison checks the five M08 forward controls against M07. It also checks all ten M10 annual neural weight vectors and their stopping records against M07, and all twenty annual entries in the guide against M10. Sharing the same forward runs makes the comparison reproducible. It gives no extra independent evidence for a particular model.

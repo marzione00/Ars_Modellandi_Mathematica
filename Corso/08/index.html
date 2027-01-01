@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forward and inverse problems · Ars Modellandi Mathematica</title>
 <link rel="icon" href="sito/figures/amm.svg"><link rel="stylesheet" href="sito/style.css">
 <script defer src="sito/topics.js"></script><script defer src="sito/study.js"></script></head>
@@ -18,7 +18,7 @@
 <figure><img id="figure" alt=""><figcaption id="caption"></figcaption></figure></div>
 <nav class="pager"><a id="prev">← Previous</a><a href="#topics">Topic index</a><a id="next">Next →</a></nav></section>
 <noscript>Open the PDFs above to study offline. Enable JavaScript for the interactive questions.</noscript>
-<section id="route"><div class="over">TEACHING ROUTE</div><h2>Which rate explains three counts?</h2>
+<section id="route"><div class="over">TEACHING ROUTE</div><h2>Estimating a growth rate from population counts</h2>
 <p>A lake starts with 150 fish and has room for 600. Three annual counts give three different estimates of its growth rate. Choose a reading, compare the fitted rates and try predicting the count you left out.</p>
 <div class="steps">
 <a href="#lezione/I8.01"><b>08.1</b><span>Learning a weekly rate</span><em>3–18</em></a>
@@ -31,9 +31,9 @@
 <nav class="small" id="problems" aria-label="Open student exercise"></nav></section>
 <section id="topics"><div class="over">LECTURE AND PROBLEM CLASS</div><h2>Topic index</h2>
 <div class="controls"><div id="switch" role="group" aria-label="Topic selection"><button data-mode="All" aria-pressed="true">All</button><button data-mode="Core">Core</button><button data-mode="Worked example">Examples</button><button data-mode="History">History</button><button data-mode="Problem class">Problem class</button><button data-mode="Extension">Extensions</button></div>
-<input type="search" placeholder="Find a topic or code" id="search" aria-label="Find a topic or code"></div>
+<input type="search" placeholder="Topic, code or Exercise 3" id="search" aria-label="Topic, code or Exercise 3"></div>
 <p class="muted" id="count" aria-live="polite"></p><div id="catalogue"></div></section>
-<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Which count changes the estimate?</h2>
+<section id="laboratory"><div class="over">NUMERICAL LABORATORY</div><h2>Seven experiments with population data</h2>
 <nav class="small" aria-label="Class experiments"><a href="../../index.html#lab/13">Experiment 13 · Fitting the intercept</a></nav>
 <p>The first three experiments calculate new estimates as you change the inputs. Experiments four and five inspect 25 stored network fits. The last two change the assumed capacity and the historical fitting dates. The weekly and annual populations are synthetic.</p>
 <nav class="small"><a href="#weeks">Weekly rate</a><a href="#line">Log odds</a><a href="#projection">Fixed curve</a><a href="#joint">Network fits</a><a href="#audit">Forecast</a><a href="#habitat">Capacity</a><a href="#essex">Essex</a></nav>
@@ -49,7 +49,11 @@
 <label>Year two <output id="y2Val" for="y2"></output><input id="y2" type="range" min="390" max="460" value="432"></label>
 <label>Year three <output id="y3Val" for="y3"></output><input id="y3" type="range" min="490" max="560" value="518"></label></div>
 <table><thead><tr><th>Year</th><th>Odds</th><th>Rate</th><th>Line, fish</th><th>Error</th></tr></thead><tbody id="lines"></tbody></table>
-<p id="slope" aria-live="polite"></p><button id="defaults">Restore 282, 432 and 518</button>
+<p id="slope" aria-live="polite"></p>
+<h4>Interpolate at year two</h4>
+<p>Fit only years one and three. The first line passes through both log odds. The second fixes the initial stock at 150. Move the year-two slider and compare the predictions with the signed errors in fish.</p>
+<table><thead><tr><th>Intercept</th><th>Initial</th><th>Rate</th><th>Year two</th><th>Error</th></tr></thead><tbody id="middle" aria-live="polite"></tbody></table>
+<button id="defaults">Restore 282, 432 and 518</button>
 <p class="muted">The last column is the fitted stock minus the recorded count. The stored networks below always use the original record or a subset of it.</p>
 <h3 id="projection">3 · The coefficient of a fixed curve</h3>
 <p>Hold two fractional heights at 0.2 and 0.5. Their growth factors are 0.16 and 0.25. Adjust the two slopes and compare a candidate coefficient with the least-squares choice on the interval from 0.1 to 2 per year.</p>
@@ -65,8 +69,8 @@
 <table><thead><tr><th>Year</th><th>Role</th><th>Count</th><th>Fitted</th><th>Error</th></tr></thead><tbody id="fitted"></tbody></table>
 <p id="omission" aria-live="polite"></p>
 <details><summary>Recompute the rate and loss terms</summary><p id="projectionCheck"></p><p id="parts"></p></details>
-<h3 id="audit">5 · Open the reference and test the forecast</h3>
-<p>Choose the run above before revealing the generating law. Change the date to compare the neural forecast with the exact solution at its fitted rate and the synthetic reference.</p>
+<h3 id="audit">5 · Compare stock errors at a chosen date</h3>
+<p>Select a run above, then reveal the generating law. Change the date to compare the network prediction with the exact solution at its fitted rate and the synthetic reference.</p>
 <details id="truth"><summary>Reveal the generating coefficient</summary>
 <p id="metrics"></p><div class="controls inputs"><label>Year <output id="dateVal" for="date"></output><input id="date" type="range" min="0" max="8" step="0.005" value="2"></label></div>
 <nav class="small"><button data-year="1.985">Year 1.985</button><button data-year="3.5">Year 3.5</button><button data-year="6">Year six</button></nav>
@@ -84,7 +88,7 @@
 <p class="muted">A dash suppresses stock predictions for inadmissible models. Positive capacity fits are checked only against the register column. Errors are prediction minus register.</p>
 <h3>Repeat the numerical experiment</h3>
 <p>Place the Python file and both CSV files together. Run <code>python3 inverse.py</code> to check the stored fits with standard Python. To train all 25 fits again with NumPy and SciPy, choose a new output file and run <code>python3 inverse.py --fit new.csv</code>.</p>
-<nav class="small"><a href="Laboratorio/inverse.py" download>Python</a><a href="Laboratorio/runs.csv" download>Coefficients</a><a href="Laboratorio/essex.csv" download>Essex data</a><a href="Laboratorio/results.txt">Reference results</a><a href="#lezione/I8.40">The next measurement</a></nav><p>Source lecture 13 refers to the original material by Marzio De Corato. The weekly example has capacity 100 and starts at 20. The annual lake has capacity 600 and starts at 150. Multiply its fraction by 600 to recover a count.</p><nav class="small"><a href="../../index.html#inverse">Hide one census</a><a href="../../index.html#libri">Course readings</a></nav></section>
+<nav class="small"><a href="Laboratorio/inverse.py" download>Python</a><a href="Laboratorio/runs.csv" download>Coefficients</a><a href="Laboratorio/essex.csv" download>Essex data</a><a href="Laboratorio/results.txt">Reference results</a><a href="#lezione/I8.40">The next measurement</a></nav><p>Marzio De Corato’s Lecture 13, <i>Learning a Growth Rate</i>, gives the weekly experiment. The weekly example has capacity 100 and starts at 20. The annual lake has capacity 600 and starts at 150. Multiply its fraction by 600 to recover a count.</p><nav class="small"><a href="../../index.html#inverse">Hide one census</a><a href="../../index.html#libri">Course readings</a></nav></section>
 </main><footer><div>Marzio De Corato · Ars Modellandi Mathematica · Module 08</div>
 <nav class="small"><a href="https://github.com/marzione00/Ars_Modellandi_Mathematica_Lectiones">Course repository</a><a href="https://github.com/marzione00/Ars_Computandi_Quantica_Lectiones">Design reference</a><a href="https://pubmed.ncbi.nlm.nih.gov/34973274/">Parameter identifiability</a><a href="https://arxiv.org/abs/1711.10566">Inverse problems</a><a href="https://www.neo-classical-physics.info/uploads/3/4/3/6/34363841/verhulst_-_law_of_population.pdf">Essex registers</a></nav>
 </footer></body></html>

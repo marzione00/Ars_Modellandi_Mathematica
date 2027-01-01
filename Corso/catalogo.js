@@ -4350,12 +4350,12 @@ window.AMM_EDITION = [
     "The unknown quantity"
    ],
    [
-    "Two questions about the same law",
+    "Predicting stock and estimating growth",
     "I8.01",
     "The unknown quantity"
    ],
    [
-    "A smaller population",
+    "Two counts in a weekly population",
     "I8.02",
     "A weekly population"
    ],
@@ -4370,7 +4370,7 @@ window.AMM_EDITION = [
     "Log odds"
    ],
    [
-    "Why log odds form a line",
+    "Log odds under constant growth",
     "I8.03",
     "Log odds"
    ],
@@ -4380,7 +4380,7 @@ window.AMM_EDITION = [
     "One reserved count"
    ],
    [
-    "Opening the fourth census",
+    "A forecast for week four",
     "I8.04",
     "One reserved count"
    ],
@@ -4400,7 +4400,7 @@ window.AMM_EDITION = [
     "Structural identifiability"
    ],
    [
-    "When no census can help",
+    "Equilibria and the unknown rate",
     "I8.06",
     "Structural identifiability"
    ],
@@ -4425,7 +4425,7 @@ window.AMM_EDITION = [
     "Local sensitivity"
    ],
    [
-    "Back to the annual lake",
+    "Annual growth from 150 fish",
     "I8.09",
     "The annual record"
    ],
@@ -4450,7 +4450,7 @@ window.AMM_EDITION = [
     "Three slope estimates"
    ],
    [
-    "Can one line pass through them all?",
+    "Three estimates of the annual rate",
     "I8.11",
     "Three slope estimates"
    ],
@@ -4460,7 +4460,7 @@ window.AMM_EDITION = [
     "The middle observation"
    ],
    [
-    "A prediction from the outer dates",
+    "Interpolation between years one and three",
     "I8.12",
     "The middle observation"
    ],
@@ -4475,7 +4475,7 @@ window.AMM_EDITION = [
     "One fitted line"
    ],
    [
-    "Which reading carries most weight?",
+    "Squared times as weights",
     "I8.14",
     "Weights in the line"
    ],
@@ -4495,24 +4495,24 @@ window.AMM_EDITION = [
     "One extra fish"
    ],
    [
-    "If two measurements differ in precision",
+    "Weighting by measurement variance",
     "I8.16",
     "Measurement precision"
    ],
    [
-    "Which information enters each method?",
+    "Fitting log odds and fitting a curve",
     "I8.16",
     "Measurement precision"
    ],
    [
     "The forward calculation",
     "I8.17",
-    "Forward calibration"
+    "The forward fit"
    ],
    [
     "Testing a known law",
     "I8.17",
-    "Forward calibration"
+    "The forward fit"
    ],
    [
     "An eleventh unknown",
@@ -4545,7 +4545,7 @@ window.AMM_EDITION = [
     "Twenty-four entries"
    ],
    [
-    "Freeze the curve",
+    "Varying the rate at fixed weights",
     "I8.21",
     "A fixed curve"
    ],
@@ -4575,7 +4575,7 @@ window.AMM_EDITION = [
     "Positive coefficients"
    ],
    [
-    "Choosing a run",
+    "Selecting by training loss",
     "I8.24",
     "The selected run"
    ],
@@ -4585,12 +4585,12 @@ window.AMM_EDITION = [
     "The selected run"
    ],
    [
-    "Revealing the generating rate",
+    "Error in the estimated rate",
     "I8.25",
     "The generating law"
    ],
    [
-    "Which census moved furthest?",
+    "Differences from the generating curve",
     "I8.25",
     "The generating law"
    ],
@@ -4600,22 +4600,22 @@ window.AMM_EDITION = [
     "The training record"
    ],
    [
-    "What the loss contains",
+    "The initial penalty in the joint fit",
     "I8.26",
     "The training record"
    ],
    [
-    "Four hundred fresh dates",
+    "Four hundred reserved midpoints",
     "I8.27",
-    "Fresh dates"
+    "Reserved dates"
    ],
    [
     "Largest error on the check grid",
     "I8.27",
-    "Fresh dates"
+    "Reserved dates"
    ],
    [
-    "Does the fitted curve obey the law?",
+    "The residual at the estimated rate",
     "I8.28",
     "A slope check"
    ],
@@ -4630,32 +4630,32 @@ window.AMM_EDITION = [
     "Splitting the error"
    ],
    [
-    "The same distinction in weeks",
+    "The weekly rate and the week-four error",
     "I8.29",
     "Splitting the error"
    ],
    [
     "After the last census",
     "I8.30",
-    "Forecast intervals"
+    "Beyond the last count"
    ],
    [
     "After the last equation test",
     "I8.30",
-    "Forecast intervals"
+    "Beyond the last count"
    ],
    [
-    "Withhold the first census",
+    "Omitting year one",
     "I8.31",
     "Omitting a census"
    ],
    [
-    "Withhold the middle census",
+    "Omitting year two",
     "I8.31",
     "Omitting a census"
    ],
    [
-    "Withhold the last census",
+    "Omitting year three",
     "I8.31",
     "Omitting a census"
    ],
@@ -4665,12 +4665,12 @@ window.AMM_EDITION = [
     "Sources of variation"
    ],
    [
-    "What uncertainty remains?",
+    "Variation across three omitted counts",
     "I8.32",
     "Sources of variation"
    ],
    [
-    "If the habitat size is uncertain",
+    "Capacity as an unknown",
     "I8.33",
     "Two weekly habitats"
    ],
@@ -4685,19 +4685,19 @@ window.AMM_EDITION = [
     "A family of rates"
    ],
    [
-    "The direction of the trade-off",
+    "The inferred rate falls as capacity rises",
     "I8.34",
     "A family of rates"
    ],
    [
     "Three habitats for one lake",
     "I8.35",
-    "A third annual reading"
+    "Three annual capacities"
    ],
    [
-    "What the next observation adds",
+    "Comparing three capacities at year three",
     "I8.35",
-    "A third annual reading"
+    "Three annual capacities"
    ],
    [
     "The Essex registers",
@@ -4705,7 +4705,7 @@ window.AMM_EDITION = [
     "The Essex series"
    ],
    [
-    "Why use equally spaced dates?",
+    "Equal intervals in reciprocal stock",
     "I8.36",
     "The Essex series"
    ],
@@ -4720,12 +4720,12 @@ window.AMM_EDITION = [
     "A sign test"
    ],
    [
-    "Why the sign fails",
+    "A sign test using successive ratios",
     "I8.38",
     "A wider interval"
    ],
    [
-    "A wider choice of dates",
+    "The ten-year spacing",
     "I8.38",
     "A wider interval"
    ],
@@ -4735,17 +4735,17 @@ window.AMM_EDITION = [
     "Unused register dates"
    ],
    [
-    "Which dates remain available?",
+    "Eighteen unused register entries",
     "I8.39",
     "Unused register dates"
    ],
    [
-    "What would a new survey measure?",
+    "Choosing an additional measurement",
     "I8.40",
     "The next measurement"
    ],
    [
-    "A fraction from repeated readings",
+    "Encoding stock as a probability",
     "I8.40",
     "The next measurement"
    ],
@@ -4760,9 +4760,9 @@ window.AMM_EDITION = [
     "Two later readings"
    ],
    [
-    "Two missing individuals",
+    "A revised week-two count",
     "E8.07",
-    "Two missing individuals"
+    "A revised week-two count"
    ],
    [
     "The effect of one individual",
@@ -4780,9 +4780,9 @@ window.AMM_EDITION = [
     "A missing middle count"
    ],
    [
-    "Precision weights",
+    "Weighting by variance",
     "E8.16",
-    "Precision weights"
+    "Weighting by variance"
    ],
    [
     "A clock error",
@@ -4800,9 +4800,9 @@ window.AMM_EDITION = [
     "Two slope readings"
    ],
    [
-    "Opening the reference",
+    "Two differences at year two",
     "E8.25",
-    "Opening the reference"
+    "Two differences at year two"
    ],
    [
     "Units of a residual",

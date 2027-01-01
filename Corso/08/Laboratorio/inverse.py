@@ -20,18 +20,50 @@ def stock(t,r,K=600,n0=150):
 
 
 def infer(t,n,K=600,n0=150):
-    if not (t>0 and 0<n0<K and 0<n<K):
+    if not (all(map(m.isfinite,(t,n,n0,K))) and t>0 and 0<n0<K and 0<n<K):
         raise ValueError('Use positive elapsed time and interior counts')
     return m.log(n*(K-n0)/(n0*(K-n)))/t
 
 
 def log_slope(counts):
+    if not counts:
+        raise ValueError('Supply at least one later census')
     return sum(t*t*infer(t,n) for t,n in counts.items())/sum(t*t for t in counts)
 
 
+def count_rate(counts):
+    """Fit the annual law in fish, with initial stock 150 and capacity 600."""
+    if not counts:
+        raise ValueError('Supply at least one later census')
+    # Below every one-count rate all predictions are low. Above them all are high.
+    roots=[infer(t,n) for t,n in counts.items()]
+    lo,hi=min(roots),max(roots)
+    for _ in range(60):
+        r=(lo+hi)/2
+        half_slope=0.
+        for t,n in counts.items():
+            y=stock(t,r)
+            half_slope+=(y-n)*t*y*(1-y/600)
+        if half_slope>0:
+            hi=r
+        else:
+            lo=r
+    return (lo+hi)/2
+
+
 def capacity(n0,n1,n2,h):
+    """Return a formal solution. Check its signs before using it as a model."""
+    if not all(m.isfinite(x) and x>0 for x in (n0,n1,n2,h)):
+        raise ValueError('Use positive finite counts and time steps')
+    if n0==n1:
+        raise ValueError('The first difference is zero')
+
     v0,v1,v2=1/n0,1/n1,1/n2
     q=(v2-v1)/(v1-v0)
+    if q<=0 or m.isclose(q,1.,rel_tol=1e-14):
+        raise ValueError('No finite rate and capacity for these differences')
+    if m.isclose(v1,q*v0,rel_tol=1e-14):
+        raise ValueError('Constant multipliers give the exponential limit')
     a=(v1-q*v0)/(1-q)
     return 1/a,-m.log(q)/h,q
 
@@ -122,17 +154,26 @@ def read(path):
     runs={case:[] for case in CASES}
     with path.open(encoding='utf-8',newline='') as f:
         rows=csv.reader(f)
-        assert next(rows)==HEADER
-        for case,seed,loss,n,status,r,*weights in rows:
+        if next(rows,None)!=HEADER:
+            raise ValueError('Expected the annual coefficient header')
+        for line,row in enumerate(rows,2):
+            if len(row)!=len(HEADER) or row[0] not in CASES:
+                raise ValueError(f'Invalid record at line {line}')
+            case,seed,loss,n,status,r,*weights=row
             p=list(map(float,weights))
+            seed,n,status=int(seed),int(n),int(status)
             r,loss=float(r),float(loss)
-            assert len(p)==10 and all(abs(v)<=8 for v in p)
-            assert .1<=r<=2 and (CASES[case] or r==1)
-            assert 0<int(n)<=(1500 if CASES[case] else 500) and 0<=int(status)<=4
-            assert loss>=0 and m.isclose(sum(components(p,r,CASES[case])),loss,abs_tol=1e-22,rel_tol=1e-6)
-            runs[case].append((loss,int(seed),p,r,int(n),int(status)))
-    for group in runs.values():
-        assert sorted(row[1] for row in group)==list(STARTS)
+            budget=1500 if CASES[case] else 500
+            if not (all(abs(v)<=8 for v in p) and .1<=r<=2 and (CASES[case] or r==1)):
+                raise ValueError(f'Coefficient outside its bounds at line {line}')
+            if not (0<n<=budget and 0<=status<=4 and (status or n==budget)):
+                raise ValueError(f'Invalid stopping record at line {line}')
+            if not (loss>=0 and m.isclose(sum(components(p,r,CASES[case])),loss,abs_tol=1e-22,rel_tol=1e-6)):
+                raise ValueError(f'Invalid training loss at line {line}')
+            runs[case].append((loss,seed,p,r,n,status))
+    for case,group in runs.items():
+        if sorted(row[1] for row in group)!=list(STARTS):
+            raise ValueError(f'Expected one row per seed for {case}')
         group.sort()
     return runs
 
@@ -144,11 +185,19 @@ def report(path):
     for n in (50,48):
         r=infer(2,n,100,20)
         print(f'Weekly count {n}, rate {r:.9f}, week four {stock(4,r,100,20):.6f}')
+    # Lecture 13 reports the normalised network output at week four.
+    weekly_rate=.6931471816
+    print(f'Week four at the printed rate {stock(4,weekly_rate,100,20):.10f}, inverse network (Lecture 13) {100*.7999737434:.8f}')
+    print('Week four, separate forward network (Lecture 12) 79.997560')
     for t,n in OBS.items():
         r=infer(t,n)
         assert abs(stock(t,r)-n)<1e-10
         print(f'Only year {t}, count {n}, rate {r:.9f}, year four {stock(4,r):.6f}')
     print(f'Log odds, fixed intercept {log_slope(OBS):.9f}')
+    l1,l3=[m.log(OBS[t]/(600-OBS[t])) for t in (1,3)]
+    rate=(l3-l1)/2
+    initial=600/(1+m.exp(rate-l1))
+    print(f'Years 1 and 3, free intercept {l1-rate:.9f}, rate {rate:.9f}, initial stock {initial:.6f}, year two {stock(2,rate,600,initial):.6f}')
     for K in (500,600,900):
         r=infer(2,432,K)
         print(f'K {K}, rate {r:.8f}, year three {stock(3,r,K):.5f}')
@@ -157,9 +206,17 @@ def report(path):
         K,r,q=capacity(census[1811],census[1811+h],census[1811+2*h],h)
         pred=lambda year:stock(year-1811,r,K,census[1811])
         assert all(abs(pred(1811+j*h)-census[1811+j*h])<1e-6 for j in range(3))
-        print(f'Essex {h} years, q {q:.8f}, K {K:.2f}, rate {r:.8f}, 1831 {pred(1831):.2f}')
+        print(f'Essex {h} years, q {q:.8f}, K {K:.2f}, rate {r:.8f}')
+        if not (K>census[1811+2*h] and 0<q<1):
+            print('Inadmissible capacity. No forecast.')
+            continue
+        unused=[y for y in census if y not in (1811,1811+h,1811+2*h)]
+        print(f'{len(unused)} unused dates, {sum(y>1811+2*h for y in unused)} after the fit')
+        for y in (1816,1826):
+            print(f'{y} estimate {pred(y):.2f}, fit minus register {pred(y)-census[y]:+.2f}')
     # Select by the numerical training objective. The generating rate is used below for checks only.
     runs=read(path)
+    errors=[[],[],[]]
     for case,group in runs.items():
         print('\n'+case)
         for loss,seed,p,r,n,status in group:
@@ -173,13 +230,24 @@ def report(path):
         assert max(abs(network(t,p)[1]-(network(t+h,p)[0]-network(t-h,p)[0])/(2*h)) for t in TEST)<1e-7
         peak=max(range(len(TEST)),key=lambda i:abs(err[i]))
         print(f'max fish {abs(err[peak]):.8g} at {TEST[peak]:.3f}, rms fish {m.sqrt(ms(err)):.8g}, rms residual {m.sqrt(ms(res)):.8g}')
+        j=max(range(len(TEST)),key=lambda i:abs(res[i]))
+        print(f'max absolute residual {abs(res[j]):.9f} per year at {TEST[j]:.3f}')
+        if case=='joint':
+            curve=600*network(2,p)[0]-stock(2,r)
+            rate=stock(2,r)-stock(2,1)
+            print(f'Year two, curve {curve:.9f}, rate {rate:.9f}, total {curve+rate:.9f} fish')
         for t in range(7):
             y=600*network(t,p)[0]
             print(f'year {t}  network {y:.6f}  equation at fitted rate {stock(t,r):.6f}  generating curve {stock(t,1):.6f}')
         if case.startswith('omit'):
             t=int(case[-1])
             assert t not in CASES[case]
-            print(f'withheld year {t}  predicted minus count {600*network(t,p)[0]-OBS[t]:.6f}')
+            sample={i:OBS[i] for i in CASES[case]}
+            for j,(label,a) in enumerate([('fixed log odds',log_slope(sample)),('exact in fish',count_rate(sample)),('network',r)]):
+                pred=stock(t,a) if j<2 else 600*network(t,p)[0]
+                errors[j].append(pred-OBS[t])
+                print(f'withheld year {t}, {label}, rate {a:.9f}, predicted {pred:.6f}, signed error {pred-OBS[t]:+.6f}')
+    print('Withheld RMS in fish, fixed log odds / exact in fish / network',*(f'{m.sqrt(ms(e)):.6f}' for e in errors))
 
 
 if __name__=='__main__':
