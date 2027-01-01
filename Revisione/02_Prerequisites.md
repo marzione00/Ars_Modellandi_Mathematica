@@ -24,3 +24,17 @@ Use the questions to check the teaching order against the [fifteen meetings](../
 - Before 07, construct a curve that agrees at the observation dates and differs between them. Test its derivative as well.
 - Before 09, return to the last example of M01 and compute the two squared moduli before introducing gate notation.
 - Treat differentiation of complex functions, complex dynamics and fractal dimension as extensions of M01. State the extra assumptions locally. Avoid making them hidden entry requirements for M02.
+
+## A calculation at each transition
+
+| Transition | Carry forward | Check before continuing |
+| --- | --- | --- |
+| 01 to 02 | A discrete update and a continuous rate | At 150 out of 600 and unit intrinsic rate, predict the initial gain of 112.5 fish per year. Treat the tangent as a local approximation. |
+| 02 to 03 | The equation with the quota of 80 | Differentiate $1/(N-200)$ and recover the lost solution $N=200$ separately. |
+| 03 to 04 | The age of a cohort and the initial pair | With 600 juveniles and zero adults, the initial derivatives are −360 and +240 per year. Total loss is 120 per year. |
+| 04 to 05 | The response to a unit velocity impulse | Transform $\sin(2t)/2$ before multiplying by the transform of $\cos(2t)$. Check the convolution at a half period. |
+| 05 to 06 | The exact solution for the same data | Compare the work of the force with the signed error of the discrete energy in the [spring experiment](https://marzione00.github.io/Ars_Modellandi_Mathematica_Lectiones/#oscillator). |
+| 06 to 07 | Fraction, slope and observation grid | Replace the annual squared sine by the faster squared sine. At 0.05 year the added slope is zero and the added stock is twelve fish. |
+| 07 to 08 | Equation residual and initial condition | State whether the other counts enter the objective. Set the test observation aside before choosing the rate. |
+| 08 to 09 | Two hypotheses with equal readings | A direct measurement of the plus state and a fair mixture gives the same distribution. Apply H before reading. |
+| 09 to 10 | Measurement basis and chosen output | At 150 out of 600 the principal angle is π/3. Holding it fixed gives zero growth. Find the required initial speed √3/4 radians per year. |

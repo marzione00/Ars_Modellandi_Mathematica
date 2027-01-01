@@ -71,6 +71,8 @@ def check():
         assert not path['practice'] or path['practice'] in revision
         for n,p,i,action in path['steps']:
             assert 1<=i<=15 and meetings[i-1]['m']==n and action
+            meeting=meetings[i-1]
+            assert p in meeting['more'] or any(p in b[2] for b in meeting['blocks']),(path['id'],n,p,i)
             m = modules[n-1]
             assert 1<=p<=len(m['slides']) and isinstance(m['slides'][p-1],list)
             seen.add(i)
@@ -109,6 +111,15 @@ def check():
         assert (GUIDE / (name+'.pdf')).read_bytes().startswith(b'%PDF')
     if '--pdf' in sys.argv:
         import fitz
+        with fitz.open(GUIDE/'Teaching_guide.pdf') as paper:
+            assert len(paper)==len(meetings)+1
+            for i,session in enumerate(meetings,1):
+                links=paper[i].get_links()
+                mod=modules[session['m']-1]
+                for n in session['more']:
+                    assert any(a.get('uri','').endswith(mod['pdf']+'#page='+str(n)) for a in links),(i,n)
+                lab,=[a for a in links if a.get('uri','').endswith('#laboratory')]
+                assert all(not a['from'].intersects(lab['from']) for a in links if a!=lab),i
         with fitz.open(GUIDE/'Course_map.pdf') as paper:
             assert len(paper)==len(paper.get_toc())==len(paths)
             for path,page in zip(paths,paper):

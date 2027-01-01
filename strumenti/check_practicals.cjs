@@ -13,7 +13,7 @@ require('../sito/practicals.js');
 const labs=window.AMM_PRACTICALS;
 const plans=data('Guide/meetings.js'),modules=data('catalogo.js');
 assert.equal(labs.length,15);
-const expectedPages=[7,61,3,92,22,93,41,125,59,77,22,45,26,54,83];
+const expectedPages=[7,61,3,92,22,93,41,125,59,78,22,45,26,54,83];
 let settings=0;
 for(const [j,lab] of labs.entries()){
   const m=modules[plans[j].m-1];

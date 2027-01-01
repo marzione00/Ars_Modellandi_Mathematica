@@ -38,3 +38,12 @@ Keep examples separate when units or initial data change. Identify each numerica
 | Phase and population | M01 and M09 phases are in radians unless labelled otherwise. M10 uses the probability of one. | With a final Hadamard, $p_1=\sin^2(\phi/2)$. With two outer y rotations of 90°, $p_1=\cos^2(\phi/2)$. [Compare both gates](Confronti/README.md). Multiply the probability by capacity once. |
 
 For a numerical crossing, record the time step and interpolation rule. Convert years to days using the stated 365-day convention. For inverse problems record which data set the intercept, which enter the loss and which were withheld. For circuits distinguish a theoretical probability from an empirical frequency.
+
+## Cases that change within a meeting
+
+| Locations | Fixed data | Change and numerical check |
+| --- | --- | --- |
+| M03 pp. 93–95, M04 pp. 77–78, M05 pp. 59–64, W09, M06 pp. 59–62 | $x''+4x=F$, $v=x'$ | For $F=\cos(2t)$ compare $(0,0)$, $(1,-1)$ and $(1,0)$. At $t=\pi/2$ the second state loses 0.476973 units of energy. With $(1,0)$ and $F=0$ the exact energy stays at two. |
+| M04 pp. 83–90, M05 pp. 75–82 and M06 pp. 51–55 | Closed system starts at 8 and 2 grams unless specified | For two equal tanks a four-minute half-life gives $k=\ln(2)/8$ per minute. At 100 L each the inferred flow is 8.6643 L/min. Restore 10 L/min each way before doubling only B to 200 L. At equilibrium both concentrations are 1/30 g/L. |
+| W10, revision W10 and the transfer path | Symmetric rate $k$ and nonzero initial mass or account gap | Half-life two years gives $k=\ln(2)/4$ per year. The revision variant halves the gap in one year. The transfer path uses minutes and a factor of one third in three minutes, so $k=\ln(3)/6$ per minute. |
+| M10 p. 83, W15, exercise 40 and the census path | The gap at year one is 38.14 fish | A 15-fish bound rejects both laws at 305. A ten-fish bound admits just the seasonal law at 315. The path uses 18 fish, leaving a gap of 2.14 fish between the two intervals. |

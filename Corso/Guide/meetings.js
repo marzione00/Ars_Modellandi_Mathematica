@@ -5,7 +5,7 @@ window.AMM_MEETINGS = [
 [45,"Compare the orbits of 0 for c = −2 and c = 1. Justify the strict escape test, then decide what each pixel represents in the two plots.",[54,57,58,60,64],[]]],
 "check":"The first escape occurs at step 10. Identify the variable at that pixel in each plot and the set from which it is excluded.",
 "answer":"With z₀ fixed at zero, the pixel specifies a parameter c outside the Mandelbrot set. With c fixed, it specifies a starting point outside the filled Julia set. Ten steps without escape leave the test open.",
-"more":[45,61],"bridge":"Compare the starts 0 and 1 at c = −1. Record the first repeated value in each orbit."},
+"more":[45,61,105],"bridge":"Compare the starts 0 and 1 at c = −1. Record the first repeated value in each orbit."},
 {"m":1,"date":"9 Feb","title":"Exact returns and escape","question":"Starting at zero, c = −2 and c = 2 both give modulus 2 after one step. Which orbit escapes?","blocks":[
 [45,"Reflect a point and find its squared length. Divide by a nonzero complex number and check the result by multiplication.",[9,10,12,86,87],[6,7]],
 [45,"Use the signs of both coordinates to choose the quadrant. Distinguish one argument from its principal value.",[16,25,26,89,90],[8,9,10]],
@@ -21,7 +21,7 @@ window.AMM_MEETINGS = [
 [25,"Find both times to 450 fish. Use the curvatures to estimate the early gap. Test the year-one forecasts against the survey interval.",[54,95,96],[]]],
 "check":"Find the first annual census at or above 450 fish under each law. Start at year zero.",
 "answer":"Exponential growth triples the stock in (ln 3)/0.75 ≈ 1.465 years. Logistic growth raises the odds from 1/3 to 3 in ln 9 ≈ 2.197 years. Annual counts first reach the target in years 2 and 3 respectively.",
-"more":[100,101,102,103,104,105],"bridge":"Repeat the calculation using a reciprocal. Record which solutions each division removes."},
+"more":[100,101,102,103,104,105,106],"bridge":"Repeat the calculation using a reciprocal. Record which solutions each division removes."},
 {"m":2,"date":"16 Feb","title":"Choose a first-order method","question":"Compare division by u(1 − u) with the substitution v = 1/u. Which constant solutions does each calculation omit?","blocks":[
 [30,"Read a field and decide whether the initial value lies in a region of uniqueness.",[12,16,18],[4,6]],
 [60,"Match both initial slopes. Test each forecast against 300 ± 16 fish after one year. Keep the fitted rates fixed.",[45,47,53,54,96],[1,35,36,37]],
@@ -52,7 +52,7 @@ window.AMM_MEETINGS = [
 [15,"Compare two closed tanks with three closed compartments. Add a fourth stage and test the sign of i″ at a stationary point.",[83,123,124,129,131],[]]],
 "check":"For x = t sin(2t)/4 the position is zero at π/2 and π. Compare the velocities and energies.",
 "answer":"The velocities are −π/4 and π/2. The kinetic energies are π²/32 and π²/8. The speed doubles and the energy quadruples.",
-"more":[65,79,109,112],"bridge":"Predict the dye mass in A after five minutes for flows of 5 and 10 litres per minute. Compare both totals."},
+"more":[11,65,79,85,105,109,112],"bridge":"Predict the dye mass in A after five minutes for flows of 5 and 10 litres per minute. Compare both totals."},
 {"m":4,"date":"2 Mar","title":"Initial data, sampling and peaks","question":"For x′ = 4x + 2y and y′ = 3x − y, how does changing (1, −3) to (1.002, −2.999) affect long-term motion?","blocks":[
 [60,"Resolve the starting point into the two eigenvectors. Find the crossing of y = 0. Compare with the stable line on W07.",[23,24,25,26,41,43,44],[5,6,10]],
 [60,"Recover the real solution from conjugate modes. Distinguish a stable spiral from a centre.",[45,48,49,50,57,58],[11,12,14]],
@@ -68,14 +68,14 @@ window.AMM_MEETINGS = [
 [20,"Transform a pair of balances. Separate the conserved component from the decaying difference.",[75,76,77,78],[]]],
 "check":"For zero initial data, how can you recover the resonant response without another partial fraction expansion?",
 "answer":"X(s) = s/(s² + 4)². Differentiate 2/(s² + 4) with respect to s and multiply by −1/4. The time-domain result is t sin(2t)/4, as in meeting 5.",
-"more":[63,64,91,92,99],"bridge":"Add the two tank balances. Predict whether the total mass depends on k."},
-{"m":5,"date":"9 Mar","title":"Inversion and the exchange rate","question":"Two equal tanks exchange water at a constant rate. Which dye measurement determines the rate?","blocks":[
+"more":[63,64,91,92,99,112],"bridge":"Add the two tank balances. Predict whether the total mass depends on k."},
+{"m":5,"date":"9 Mar","title":"Inversion and the exchange rate","question":"Two equal tanks exchange water. Which dye reading determines q/V, and what else would determine the flow q?","blocks":[
 [60,"Invert rational functions with real and complex poles. Check the leading behaviour as s grows.",[26,27,35,36,39,40],[17,18,19]],
 [60,"Solve two forced oscillators. Check initial displacement and velocity after inversion.",[53,54,59,60],[2,13]],
-[60,"Compare two mass balances. Specify which further measurement would reveal the exchange rate.",[75,77,78,79,80],[24,25]]],
-"check":"What is the smallest change to the measurement plan that recovers a symmetric exchange rate?",
-"answer":"If the initial difference d₀ is known and nonzero, measure one compartment at t > 0. With the known total this gives d(t). Since d(t) = d₀ exp(−2kt), k = −ln[d(t)/d₀]/(2t). Equal initial masses require a perturbation.",
-"more":[83,99,104,109,117,118,119,120,128,129,130],"bridge":"For an unforced spring, compare one forward Euler step with the exact energy. Then repeat with a resonant force."},
+[60,"Estimate k from a mass difference. Double the second volume. Find the common concentration and the two limiting masses.",[75,77,78,79,80],[24,25]]],
+"check":"For equal tanks with a known total mass, what does one reading in tank A determine?",
+"answer":"For known d₀ ≠ 0, measure x(t) at t > 0. Then d(t) = 2x(t) − S. For a ratio d(t)/d₀ in (0, 1], k = −ln[d(t)/d₀]/(2t). Finding q = kV requires the volume V. Equal initial masses reveal no rate.",
+"more":[83,99,100,104,109,117,118,119,120,128,129,130],"bridge":"Start from (1, 0). Compare Euler with the exact energy at π, first without a force, then with cos(2t)."},
 {"m":6,"date":"15 Mar","title":"An Euler step above equilibrium","question":"With N′ = 120 − 0.4N from 100 fish, which calculation reaches 420 after four years?","blocks":[
 [30,"Compare both estimates at year four. Locate the two estimates of 228 and sign each error.",[3,6,7,17,18,20,22,87],[]],
 [30,"Compare both grids at week three in the second lake. Return to the first lake and restart at the exact year-one stock.",[19,23,24,25,26,29,35,37,38,91],[]],
@@ -83,7 +83,7 @@ window.AMM_MEETINGS = [
 [35,"With capacity 600, compare both sine perturbations at years zero and 0.5. Check the stock, the prescribed rate and the residual.",[72,73,76,77,78,79,81,83],[]]],
 "check":"At year four which estimates exceed the true stock, and which exceed 300?",
 "answer":"The exact stock is 300 − 200 exp(−0.4t), about 259.62 at year 4. One four-year step gives 420 and four annual steps give 274.08. Both errors are positive, +160.38 and +14.46 fish. Only the longer step crosses 300.",
-"more":[33,41,47,70,71,75,82],"bridge":"At year 0.5 the squared sine adds 12 fish. Keep the five annual counts for meeting 12 and test its new curve at year 0.05."},
+"more":[33,41,47,53,70,71,75,82],"bridge":"At year 0.5 the squared sine adds 12 fish. Keep the five annual counts for meeting 12 and test its new curve at year 0.05."},
 {"m":7,"date":"16 Mar","title":"Twenty residual checks and an undetected error","question":"Two curves agree in stock and slope at twenty dates. How far apart can the predicted stocks be between checks?","blocks":[[40,"Start from 150 fish at capacity 600. Show why five counts can agree while slopes differ. Mark the twenty training dates and the 400 reserved dates.",[3,4,11,12,37,38],[]],[45,"Combine three tanh units. At year two compute the residual at 300 fish. Raise the first weight to 0.32 and repeat. Keep the initial penalty separate.",[13,15,19,20,23,24,35,39,40,88],[]],[45,"Add 0.02 sin²(10πt) to the exact fraction. Compare the added slope with the change in the required rate at years 0.025, 0.045 and 0.05. Test the uniform hypothesis.",[45,46,47,49,50],[]],[50,"Update one bias. Recover the exact constant-rate curve. Read the five seasonal stopping codes. Set year two aside for estimating the rate.",[51,55,56,59,61,62,68,72,73,81,83],[]]],"check":"Why can one tanh unit reproduce the unit-rate solution? At year 0.05 the added slope vanishes. Does the residual vanish too?","answer":"With s = t/2 − 1 the constant-rate solution is 0.5 + 0.5 tanh(s + 1 − ln(3)/2). The log odds are affine. At year 0.05 the perturbation adds twelve fish, increasing the required rate. The trial slope is unchanged, so the residual is negative.","more":[33,34,43,66,67,74,77],"bridge":"The forward fits give later counts zero weight. In meeting 13 keep year two out of the fit even if the class has seen its count."},
 {"m":8,"date":"22 Mar","title":"Predict a withheld census","question":"With capacity 600 and counts 150, 282 and 518 at years 0, 1 and 3, what do you expect at year 2?","blocks":[
 [20,"Use years 1 and 3 alone to interpolate in log odds. Record the stock in fish before revealing the census.",[19],[]],
@@ -92,14 +92,14 @@ window.AMM_MEETINGS = [
 [30,"Omit each later count in turn. Which omission tests a forecast? Compare the five-year and ten-year Essex fits.",[61,66,74,77,79,80],[]]],
 "check":"Does the smallest error on all three observed counts identify the best predictor?",
 "answer":"The PINN has the smallest error on the three fitted counts and the largest RMS error across the three omissions. All 15 omission runs reached the evaluation limit. At year 2 the free and fixed intercepts give 421.79 and 421.87 fish against 432.",
-"more":[33,67],"bridge":"Two qubit states can give the same outcome probabilities. Which measurement distinguishes them?"},
+"more":[14,33,67],"bridge":"Two qubit states can give the same outcome probabilities. Which measurement distinguishes them?"},
 {"m":9,"date":"23 Mar","title":"Between two Hadamard gates","question":"A plus state and a fair mixture of the basis states both give a fair bit. Which gate distinguishes them?","blocks":[
 [60,"Recall module 01, slides 104–105. Normalise a pair of amplitudes and compare a common phase with a relative sign.",[4,9,12,16,17],[]],
 [60,"Compare a repeat with a fresh trial. Compute the variance of 100 readings in both cases. Apply H to each basis state.",[20,21,22,24,27,31,43],[]],
 [60,"Test the two sources with H. Start in ket zero and compare HH, HZH and HMH. M measures in the computational basis and discards the bit.",[51,54,57,59,62,67],[]]],
 "check":"Find P(1) for HH, HZH and HMH on ket zero. Which source stays fair after H?",
 "answer":"The probabilities are 0, 1 and 1/2. H maps plus to zero. Either basis state gives a fair bit after H, so the mixture stays fair. The intermediate meter produces this same mixture.",
-"more":[78,81,83],"bridge":"Encode 150 fish at capacity 600. Find the initial angular speed for a logistic rate of one per year."},
+"more":[60,64,78,81,83],"bridge":"Encode 150 fish at capacity 600. Find the initial angular speed for a logistic rate of one per year."},
 {"m":10,"date":"30 Mar","title":"Choose the next census","question":"Two growth laws agree at years 0, 2 and 4. Will the lake reach 450 fish by year 2.25?","blocks":[
 [40,"Encode 150 fish with one rotation. Compare two weekly slopes. Insert a phase between rotations, then build the annual circuit.",[5,7,9,10,13,17,19,27],[]],
 [45,"Shift one angle at π/3. Convert the half-difference into a slope per week. For the lake, compare the four terms with a centred difference.",[35,38,39,41,45],[]],
@@ -107,5 +107,5 @@ window.AMM_MEETINGS = [
 [50,"Integrate the seasonal rate and solve A(t) = ln 9 for each law. Compare the 450-fish dates with year 2.25. Choose a census and state the error bound.",[68,70,71,72,80,83],[]]],
 "check":"With an absolute counting error of at most 15 fish, which census can separate the two proposed laws?",
 "answer":"Choose year 1. The gap is 38.14 fish, larger than twice the error bound. At year 3 the gap is 18.96. The stocks reach 450 at years 2.197 and 2.320 respectively under the constant and seasonal laws. Only the constant law meets the deadline.",
-"more":[57,63,75,97,99],"bridge":"Transfer the same reasoning to a price report. Separate the continuous law, the numerical step and what the observations identify."}
+"more":[3,57,63,75,97,99],"bridge":"Transfer the same reasoning to a price report. Separate the continuous law, the numerical step and what the observations identify."}
 ];

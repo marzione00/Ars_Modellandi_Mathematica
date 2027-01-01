@@ -10,6 +10,14 @@ Take the linear model $N'=120-0.4N$ from 100. The Euler value at step $j$ is $30
 
 [Check the four pages and the 23 records](check_transitions.py) with `python3 Revisione/Confronti/check_transitions.py`. Install Playwright and its Chromium browser first or point `CHROMIUM` to a local executable. The same test checks Q04.
 
+## Conservation and numerical error
+
+[Two balances across Modules 03–06](balances.md) follows the dye concentration gap through the tank experiments and the transfer of energy in a resonant spring. Compare a true change in the system with a change caused by the update order or the time step.
+
+## From printed handouts to the online course
+
+[Check the guide links](check_guide_links.py) with `python3 -B Revisione/Confronti/check_guide_links.py`. In the E11 test the eight PDFs contained 1,086 links to 621 distinct addresses. Of those links, 661 identified specific PDF pages. The remaining links led to 123 distinct web destinations. The test checks each clickable area against the page boundary and looks for overlaps with other destinations. It checks the PDF page numbers and opens each web destination directly in a fresh document at a width of 390 pixels. The files are read locally. A separate comparison with the deployed edition is needed after publication.
+
 ## Q02 · Predict before opening the count
 
 [Four estimates at year two](inverse.md) separates interpolation, two choices of least-squares objective and a network prediction. Run `python3 Revisione/Confronti/check_inverse.py` with Python and Node.js. The test compares the guide and the actual classroom control with independent calculations.

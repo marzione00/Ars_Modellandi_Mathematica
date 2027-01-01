@@ -68,7 +68,11 @@ window.AMM_MAP=(()=>{
     const finish=chapter('Try it yourself','<p>'+path.task+'</p>'+reveal('Compare your reasoning','<p>'+path.answer+'</p>')+
       links(link('#'+where,label),path.practice?link('#revision/'+path.practice,'Revision '+path.practice):''),'One more problem');
     const next=paths[num], prev=paths[num-2];
-    return top+sections+finish+'<div class="travel">'+(prev?link(route(prev),'← '+prev.title):link('#calendar','← Calendar'))+
+    const comparison=path.id==='transfer'?chapter('Keep the pump settings fixed',
+      '<p>Start with 8 g and 2 g of dye in two 100 L tanks. Each pump moves 10 L/min. At five minutes compare the exact masses with one Euler step. Which calculation can conserve ten grams and still give the wrong split?</p>'+
+      '<p>Now double only the volume of B. Predict the two limiting masses before changing the volume in the experiment. Check the concentration in each tank in grams per litre.</p>'+
+      links(link('Corso/04/index.html#tanks','M04 · Measure the gap'),link('Corso/05/index.html#tanks','M05 · Change one volume'),link('Corso/06/index.html#tanks','M06 · Compare updates')),'Three experiments'):'';
+    return top+sections+comparison+finish+'<div class="travel">'+(prev?link(route(prev),'← '+prev.title):link('#calendar','← Calendar'))+
       link('#map','Course map')+(next?link(route(next),next.title+' →'):link('#assessment','Final problems →'))+'</div>';
   }
   return {paths,modules,locate,route,moduleList,forMeeting,overview,detail};
